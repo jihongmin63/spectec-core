@@ -4,6 +4,17 @@ Maude/AProVE), so the snapshots are stable.
 
   $ SPEC=../../specs/impty/base/spec.spectec
 
+confluence has the same per-symbol structure; it needs --symbol or --all too
+(neither, or both, is a usage error):
+
+  $ spectec confluence $SPEC
+  confluence needs --symbol NAME (repeatable) or --all
+  [2]
+
+  $ spectec confluence --all --symbol '$lookup_id_type' $SPEC
+  confluence needs --symbol NAME (repeatable) or --all
+  [2]
+
 --prune-signature drops the op declarations the slice's rules never use; the
 rule lines themselves are untouched:
 
