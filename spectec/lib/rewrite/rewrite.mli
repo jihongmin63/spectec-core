@@ -13,6 +13,7 @@ module Unravel = Unravel
 module Itrs = Itrs
 module Aprove = Aprove
 module Qdp = Qdp
+module Termination = Termination
 
 type target = Pipeline.target = Analysis | Termination_analysis | Execution
 
