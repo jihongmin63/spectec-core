@@ -9,6 +9,9 @@ module Maude_run = Maude_run
 module Of_maude = Of_maude
 module Mfe = Mfe
 module Subproc = Subproc
+module Unravel = Unravel
+module Aprove = Aprove
+module Qdp = Qdp
 
 type target = Pipeline.target = Analysis | Termination_analysis | Execution
 
