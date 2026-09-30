@@ -58,6 +58,10 @@ Usage errors exit 2:
   termination needs --symbol NAME (repeatable) or --all
   [2]
 
+  $ spectec scc $SPEC
+  scc needs --symbol NAME (repeatable) or --all
+  [2]
+
 confluence has the same per-symbol structure; it needs --symbol or --all too
 (neither, or both, is a usage error):
 
@@ -68,6 +72,29 @@ confluence has the same per-symbol structure; it needs --symbol or --all too
   $ spectec confluence --all --symbol '$lookup_id_type' $SPEC
   confluence needs --symbol NAME (repeatable) or --all
   [2]
+
+scc --emit prints the exact checker input: an old-Full-Maude FUNCTIONAL module
+with the BOOL includes off and the signature pruned:
+
+  $ spectec scc --emit --symbol '$lookup_id_type' $SPEC | head -3
+  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
+  reflect: no complement split for $lookup_id_type (conditional owise)
+  reflect: no complement split for $lookup_id_value (conditional owise)
+  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
+  unconditional: dropped conditions from 2 rule(s) (2 rhs replaced by lhs)
+  unconditional: linearized 1 non-left-linear lhs
+  (set include BOOL off .)
+  (set include BOOL-OPS off .)
+  (fmod SPEC is
+
+An unknown symbol's slice is DEGENERATE for scc too (fidelity still reported):
+
+  $ spectec scc --symbol '$no-such-symbol' $SPEC
+  $no-such-symbol	DEGENERATE	exact
+  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
+  reflect: no complement split for $lookup_id_type (conditional owise)
+  reflect: no complement split for $lookup_id_value (conditional owise)
+  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
 
 --prune-signature drops the op declarations the slice's rules never use; the
 rule lines themselves are untouched:
