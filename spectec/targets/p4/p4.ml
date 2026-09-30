@@ -219,6 +219,10 @@ module Typecheck_old = struct
   let save_output _filename _values = ()
 end
 
+let parse_for_run ~(includes : string list) (filename : string) :
+    (Lang.Il.value, Spectec.Error.t) result =
+  Frontend.parse_file ~handler:Target.handler includes filename
+
 module Typecheck_cli : Cli.Task_cli.S = struct
   module Task = Typecheck
 
