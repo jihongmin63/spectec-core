@@ -10,6 +10,7 @@ module U = Rewrite.Unravel
 module Mfe = Rewrite.Mfe
 module Aprove = Rewrite.Aprove
 module Subproc = Rewrite.Subproc
+module Itrs = Rewrite.Itrs
 module Qdp = Rewrite.Qdp
 
 let failures = ref 0
@@ -162,6 +163,87 @@ let () =
 
 (* ------------------------------------------------------------------------- *)
 (* Itrs: which guards reach the constraint solver. *)
+
+let itrs_exn ?(roots = []) sys =
+  match Itrs.of_system ~roots sys with
+  | Ok (text, _) -> text
+  | Error msg -> failwith ("unexpected itrs error: " ^ msg)
+
+let () =
+  (* A nat guard is written [-- if n =/= 0] and arrives as the condition
+     [eq(n, 0) = false]. Left as a chain step it hides the fact the recursion
+     rests on, exactly as an unlifted [leq] would; the integer LITERAL is what
+     makes it safe to read the generic [eq] as an integer comparison. *)
+  let text =
+    itrs_exn
+      (system
+         [
+           rule
+             ~conds:[ (app "eq" [ v "n"; app "bzero" [] ], app "false" []) ]
+             (app "$f" [ v "n" ])
+             (app "$f" [ app "sub" [ v "n"; app "bone" [] ] ]);
+         ])
+  in
+  check "itrs/eq-literal-guard-lifted"
+    (Subproc.contains text "d_f(itrsz1) -> d_f(sub(itrsz1, 1)) :|: itrsz1 != 0");
+  check "itrs/eq-literal-guard-leaves-no-chain-step"
+    (not (Subproc.contains text "u_1(eq("))
+
+let () =
+  (* Both operands variables: nothing says they are integers, so the guard stays
+     a chain step over the structural [eq]. *)
+  let text =
+    itrs_exn
+      (system
+         [
+           rule
+             ~conds:[ (app "eq" [ v "x"; v "y" ], app "false" []) ]
+             (app "$g" [ v "x"; v "y" ])
+             (app "true" []);
+         ])
+  in
+  check "itrs/eq-open-guard-kept"
+    (Subproc.contains text "d_g(x, y) -> u_1(eq(x, y), x, y)")
+
+let () =
+  (* A slice ROOT inside the replaced layer keeps none of its own rules, so
+     nothing left names it -- and the reachability prune would take its integer
+     replacement with it, exporting a system that does not contain the symbol
+     the proof is about. Naming the root is what keeps the replacement. *)
+  let codec = system [ rule (app "$bitstr_to_int" [ v "w"; v "n" ]) (v "n") ] in
+  let text = itrs_exn ~roots:[ "$bitstr_to_int" ] codec in
+  check "itrs/replaced-root-keeps-its-definition"
+    (Subproc.contains text "d_bitstr_to_int(w, n) -> itrs_dec1(pow(2, w), n)");
+  check "itrs/unnamed-replaced-root-is-empty"
+    (not (Subproc.contains (itrs_exn codec) "d_bitstr_to_int"))
+
+let () =
+  (* [blayer] retargets a CALL, so a b-layer head that is itself the root has
+     no call site left to retarget; the same table written out as a rule is its
+     definition. *)
+  let text =
+    itrs_exn ~roots:[ "bpow_nat" ]
+      (system [ rule (app "bpow_nat" [ v "x"; v "y" ]) (v "x") ])
+  in
+  check "itrs/blayer-root-gets-a-bridge"
+    (Subproc.contains text "bpow_nat(x, y) -> pow(x, y)");
+  check "itrs/blayer-root-bridge-target-is-defined"
+    (Subproc.contains text "pow(x, y) -> x * pow(x, y - 1)")
+
+let () =
+  (* A root the integer surface has no counterpart for is an error, not a
+     proof about the empty remainder. *)
+  match
+    Itrs.of_system ~roots:[ "bcompare" ]
+      (system [ rule (app "bcompare" [ v "x"; v "y" ]) (v "x") ])
+  with
+  | Error msg ->
+      check "itrs/undefined-root-errors"
+        (Subproc.contains msg "no integer definition: bcompare")
+  | Ok _ -> check "itrs/undefined-root-errors" false
+
+(* ------------------------------------------------------------------------- *)
+(* sanitize: the spellings the CTRS symbol names are built from. *)
 
 let () =
   (* Interior underscores round-trip (the join restores them) and every non-name
