@@ -1,0 +1,4 @@
+(test
+ (name test_rewrite)
+ (modules test_rewrite)
+ (libraries spectec.rewrite))
