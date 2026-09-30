@@ -6,6 +6,8 @@
 
 module R = Rewrite.Rewrite_system
 module Crc = Rewrite.Crc_surface
+module Mfe = Rewrite.Mfe
+module Subproc = Rewrite.Subproc
 
 let failures = ref 0
 
@@ -176,6 +178,188 @@ let () =
   in
   check "wll/both-sides-calls-over-report" (vars ambiguous = [ "a" ])
 
+let () =
+  (* The two normalizations differ in what they leave behind: unraveling binds
+     inlining reaches a binder whose pattern is a single variable, and the
+     unravel reaches the rest by splitting the rule at the binding point. *)
+  let aux = rule (app "d_f" [ v "z" ]) (app "k" []) in
+  let rules_of t = List.filter (fun (r : R.rule) -> r <> aux) t.R.rules in
+  (* A single-variable binder: the inline substitutes it away, so the unravel
+     arm has nothing left to do and the two agree. *)
+  let bare =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "a" ], v "x") ]
+          (app "d_g" [ v "a" ])
+          (app "c" [ v "x"; v "x" ]);
+        aux;
+      ]
+  in
+  let inlined = rules_of (Crc.crc_normalize ~strategy:Crc.Inline_only bare) in
+  check "crc_normalize/inline-removes-a-bare-binder" (List.length inlined = 1);
+  (* The inline leaves the existence guard behind; the unravel arm rebinds it and
+     moves the subject into a chain lhs, which is a position the guard form does
+     not offer. *)
+  check "crc_normalize/rebind-reopens-the-guard"
+    (match
+       rules_of (Crc.crc_normalize ~strategy:Crc.Rebind_and_unravel bare)
+     with
+    | [ a; b ] -> a.conds = [] && b.conds = []
+    | _ -> false);
+  (* Without the rebind there is nothing left for the unravel to move, which is
+     the interaction the ladder exists to cover. *)
+  check "crc_normalize/unravel-alone-cannot-reach-the-guard"
+    (rules_of (Crc.crc_normalize ~strategy:Crc.Inline_and_unravel bare)
+    = inlined);
+  (* The first two ladder strategies produce this same system. The checker must
+     see it once, in first-occurrence order, while the distinct rebind arm stays
+     available as the next retry. *)
+  check "mfe/normalization-candidates-deduplicate-equal-systems"
+    (List.map fst (Mfe.normalized_candidates bare)
+    = [ Crc.Inline_and_unravel; Crc.Rebind_and_unravel ]);
+  (* The inline copies [d_f(a)] to both uses, and keeps the partiality guard the
+     dropped binder was carrying. *)
+  check "crc_normalize/inline-copies-per-use"
+    (match inlined with
+    | [
+     {
+       rhs = R.App ("c", [ p; q ]);
+       conds = [ (R.App ("isStuckHead", _), _) ];
+       _;
+     };
+    ] ->
+        p = q && p = app "d_f" [ v "a" ]
+    | _ -> false);
+  (* The bare-binder gate, directly: a fresh single-variable pattern is left as
+     a condition unless [~bare_binders] takes it. *)
+  let one_bare =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "a" ], v "x") ]
+          (app "d_g" [ v "a" ])
+          (app "c" [ v "x" ]);
+        aux;
+      ]
+  in
+  check "crc_unravel/bare-binder-needs-the-flag"
+    (Crc.crc_unravel one_bare = one_bare
+    && List.length (Crc.crc_unravel ~bare_binders:true one_bare).R.rules = 3);
+  (* A constructor-pattern binder is what inlining CANNOT reach -- the fields it
+     introduces have to be bound somewhere -- so this is the shape the unravel
+     arm exists for, and the one the WLL premise is spent on. *)
+  let structured =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "a" ], app "tuple" [ v "x"; v "y" ]) ]
+          (app "d_g" [ v "a" ])
+          (app "c" [ v "x"; v "y" ]);
+        aux;
+      ]
+  in
+  let unravelled =
+    rules_of (Crc.crc_normalize ~strategy:Crc.Inline_and_unravel structured)
+  in
+  check "crc_normalize/unravel-splits-at-the-binder"
+    (List.length unravelled = 2
+    && List.for_all (fun (r : R.rule) -> r.conds = []) unravelled);
+  check "crc_normalize/inline-keeps-a-structured-binder"
+    (match
+       rules_of (Crc.crc_normalize ~strategy:Crc.Inline_only structured)
+     with
+    | [ { conds = [ (_, R.App ("tuple", _)) ]; _ } ] -> true
+    | _ -> false)
+
+(* ------------------------------------------------------------------------- *)
+(* Mfe.upgrade: YES transfers up, nothing else ever changes. *)
+
+let () =
+  let up o n = Mfe.upgrade ~original:o ~normalized:n in
+  check "upgrade/maybe+yes" (up Mfe.Maybe Mfe.Yes = Mfe.Yes);
+  check "upgrade/timeout+yes" (up Mfe.Timeout Mfe.Yes = Mfe.Yes);
+  check "upgrade/maybe+maybe" (up Mfe.Maybe Mfe.Maybe = Mfe.Maybe);
+  check "upgrade/maybe+timeout" (up Mfe.Maybe Mfe.Timeout = Mfe.Maybe);
+  check "upgrade/never-downgrade" (up Mfe.Maybe Mfe.No = Mfe.Maybe);
+  check "upgrade/yes-stays" (up Mfe.Yes Mfe.Maybe = Mfe.Yes);
+  check "upgrade/no-stays" (up Mfe.No Mfe.Yes = Mfe.No);
+  check "upgrade/error-stays" (up (Mfe.Error "e") Mfe.Yes = Mfe.Error "e")
+
+(* ------------------------------------------------------------------------- *)
+(* Mfe.batch_checks_done: in a batched session, a symbols read buffer holds
+   only that symbols output; its block is complete once the coherence check
+   output is followed by the next MFE prompt. *)
+let () =
+  let d = Mfe.batch_checks_done in
+  check "batch-done/complete"
+    (d "MFE> Coherence checking of S1\nnon-overlapping ...\nMFE> ");
+  check "batch-done/chc-running"
+    (not (d "MFE> Coherence checking of S1\nAll critical pairs"));
+  check "batch-done/crc-only"
+    (not (d "MFE> Church-Rosser check for S1\nlocally-confluent.\nMFE> "))
+
+(* Subproc session: send to a live childs stdin and read its echoed stdout
+   without respawning (the batched-sweep primitive). Exercised with [cat]. *)
+let () =
+  let sess = Subproc.session_start ~cmd:[ "/bin/cat" ] () in
+  (* Send and read share ONE deadline: a unit of work is the pair of them, and
+     a bound on the read alone leaves the write unbounded. *)
+  let deadline = Subproc.deadline_in 5 in
+  check "session/sent" (Subproc.session_send sess "hello\n" ~deadline);
+  let out, timed =
+    Subproc.session_read sess
+      ~done_when:(fun b -> Subproc.contains b "hello")
+      ~deadline
+  in
+  check "session/echo" (Subproc.contains out "hello");
+  check "session/echo-not-timed" (not timed);
+  let deadline = Subproc.deadline_in 5 in
+  check "session/sent-again" (Subproc.session_send sess "world\n" ~deadline);
+  let out2, _ =
+    Subproc.session_read sess
+      ~done_when:(fun b -> Subproc.contains b "world")
+      ~deadline
+  in
+  check "session/second-send" (Subproc.contains out2 "world");
+  check "session/buffer-reset" (not (Subproc.contains out2 "hello"));
+  Subproc.session_kill sess
+
+(* Rewrite_system.slicer: repeated slicing shares one head index; slice_with
+   must match the one-shot slice on every root set. *)
+let () =
+  let sys =
+    system
+      [
+        rule (app "$f" [ v "x" ]) (app "$g" [ v "x" ]);
+        rule (app "$g" [ v "x" ]) (v "x");
+        rule (app "$h" [ v "x" ]) (v "x");
+      ]
+  in
+  let sl = R.make_slicer sys in
+  check "slicer/matches-f"
+    (R.slice_with sl ~roots:[ "$f" ] = R.slice sys ~roots:[ "$f" ]);
+  check "slicer/matches-h"
+    (R.slice_with sl ~roots:[ "$h" ] = R.slice sys ~roots:[ "$h" ]);
+  check "slicer/reachable-count"
+    (List.length (R.slice_with sl ~roots:[ "$f" ]).R.rules = 2)
+
+(* Subproc.timed: wraps a thunk, returning its result paired with the wall-clock
+   seconds it took. The value passes through unchanged and the elapsed is a
+   non-negative float that reflects real time spent (a sweep records it per
+   symbol). *)
+let () =
+  let v, dt0 = Subproc.timed (fun () -> 42) in
+  check "timed/value" (v = 42);
+  check "timed/nonneg" (dt0 >= 0.0);
+  let (), dt1 = Subproc.timed (fun () -> Unix.sleepf 0.05) in
+  check "timed/measures-sleep" (dt1 >= 0.04)
+
+(* An AProVE run as it comes off the wire: the verdict, then the echo, whose
+   proof TREE runs from the "proof of" line to the first obligation separator.
+   The tree's own "(9) YES" is the trap both scanners below exist to survive --
+   it is one closed sub-problem, not the run's answer, and the run here is one
+   AProVE gave up on. *)
 let () =
   if !failures > 0 then (
     Printf.eprintf "%d test failure(s)\n" !failures;
