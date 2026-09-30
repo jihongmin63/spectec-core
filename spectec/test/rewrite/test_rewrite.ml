@@ -5,6 +5,7 @@
    tools themselves is left to the CLI cram tests and the calibration runs. *)
 
 module R = Rewrite.Rewrite_system
+module Crc = Rewrite.Crc_surface
 
 let failures = ref 0
 
@@ -116,6 +117,64 @@ let () =
   check "orient/leaves-destructure"
     (orient_last [ def_f; subject [ (v "a", app "cons" [ v "h"; v "t" ]) ] ]
     = [ (v "a", app "cons" [ v "h"; v "t" ]) ])
+
+let () =
+  let heads (t : R.t) = List.map fst (Crc.wll_violations t) in
+  let vars (t : R.t) = List.map snd (Crc.wll_violations t) in
+  (* Which heads are DEFINED decides both what counts as a call and what
+     {!Crc.crc_unravel} will chain, so the auxiliaries need defining rules. *)
+  let defs =
+    [
+      rule (app "d_f" [ v "z" ]) (app "k" []);
+      rule (app "d_h" [ v "z" ]) (app "k" []);
+    ]
+  in
+  let system rules = system (rules @ defs) in
+  (* [a] is matched twice (lhs and the condition's pattern) but produced
+     nowhere: linear enough for the unraveling's soundness premise. *)
+  let clean =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "b" ], v "a") ]
+          (app "d_g" [ v "a"; v "b" ])
+          (app "k" []);
+      ]
+  in
+  check "wll/matched-twice-not-produced" (Crc.wll_violations clean = []);
+  check "wll/clean-allows-unravel"
+    (Crc.select_strategy clean = Crc.Inline_and_unravel);
+  (* The same [a] now also produced (in the rhs): a violation, named by the
+     rule's defining head. *)
+  let dirty =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "b" ], v "a") ]
+          (app "d_g" [ v "a"; v "b" ])
+          (app "c" [ v "a" ]);
+      ]
+  in
+  check "wll/matched-twice-and-produced" (vars dirty = [ "a" ]);
+  check "wll/violation-names-head" (heads dirty = [ "d_g" ]);
+  check "wll/dirty-selects-inline" (Crc.select_strategy dirty = Crc.Inline_only);
+  (* Matched ONCE and produced is the ordinary shape of every rule -- WLL
+     constrains only repeated matches. *)
+  let linear = system [ rule (app "d_g" [ v "a" ]) (app "c" [ v "a" ]) ] in
+  check "wll/matched-once-and-produced" (Crc.wll_violations linear = []);
+  (* Calls on both sides have no canonical orientation. Read as printed this
+     rule is clean ([a] matched once); read the other way [a] is matched twice
+     and produced. Counting the condition on both slots reports it. *)
+  let ambiguous =
+    system
+      [
+        rule
+          ~conds:[ (app "d_f" [ v "a" ], app "d_h" [ v "b" ]) ]
+          (app "d_g" [ v "a" ])
+          (app "k" []);
+      ]
+  in
+  check "wll/both-sides-calls-over-report" (vars ambiguous = [ "a" ])
 
 let () =
   if !failures > 0 then (
