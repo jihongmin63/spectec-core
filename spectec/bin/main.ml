@@ -175,6 +175,7 @@ let command =
       ("annotate", annotate_command);
       ("splice", splice_command);
       ("rewrite", Rewrite_cli.Rewrite_command.command);
+      ("run", Rewrite_cli.Run_command.command);
       (P4.name, P4.command);
       (Impty.name, Impty.command);
     ]
