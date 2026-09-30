@@ -11,3 +11,14 @@ editors/vscode/*.vsix
 
 # MacOS
 *.DS_Store
+
+# Downloaded verification tools are installed locally, not versioned.
+spectec/tools/maude/
+spectec/tools/mfe/src/
+spectec/tools/mfe/examples/
+spectec/tools/mfe/license.txt
+spectec/tools/mfe/readme.md
+spectec/tools/aprove/
+spectec/tools/z3/
+spectec/tools/maude27-ceta/
+spectec/tools/mfe271/
