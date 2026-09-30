@@ -2502,20 +2502,26 @@ syntax parserStateList =
    | annotationList state name { parserStatementList transitionStatement } (from parserState)
    | parserStateList parserState (from parserStateList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1179:1-1180:32:
-def $flatten_parserStateList(parserStateList) : parserState* =
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1179:1-1180:34:
+def $name_of_parserState(parserState) : name =
 
    ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1181:1-1181:56:
+   clause 0(_annotationList state name { _parserStatementList _transitionStatement }) = name
+
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1183:1-1184:32:
+def $flatten_parserStateList(parserStateList) : parserState* =
+
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1185:1-1185:56:
    clause 0(parserStateList) = [parserState]
       -- if parserStateList <: parserState
       -- let parserState = parserStateList as parserState
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1182:1-1183:65:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1186:1-1187:65:
    clause 1(parserStateList') = $flatten_parserStateList(parserStateList) ++ [parserState]
       -- if parserStateList' matches `% %`
       -- let parserStateList parserState = parserStateList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1186:1-1189:24:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1190:1-1193:24:
 syntax parserLocalDeclaration = 
    | annotationList const type name initializer ; (from constantDeclaration)
    | annotationList type ( argumentList ) name ; (from instantiation)
@@ -2523,70 +2529,70 @@ syntax parserLocalDeclaration =
    | annotationList type name initializerOpt ; (from variableDeclaration)
    | annotationList value_set < valueSetType > ( expression ) name ; (from valueSetDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1192:1-1193:54:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1196:1-1197:54:
 syntax parserLocalDeclarationList = 
    |  (from parserLocalDeclarationList)
    | parserLocalDeclarationList parserLocalDeclaration (from parserLocalDeclarationList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1195:1-1197:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1199:1-1201:32:
 def $flatten_parserLocalDeclarationList(parserLocalDeclarationList) : parserLocalDeclaration* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1198:1-1198:54:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1202:1-1202:54:
    clause 0(parserLocalDeclarationList) = []
       -- if parserLocalDeclarationList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1199:1-1202:34:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1203:1-1206:34:
    clause 1(parserLocalDeclarationList') = $flatten_parserLocalDeclarationList(parserLocalDeclarationList) ++ [parserLocalDeclaration]
       -- if parserLocalDeclarationList' matches `% %`
       -- let parserLocalDeclarationList parserLocalDeclaration = parserLocalDeclarationList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1205:3-1207:53:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1209:3-1211:53:
 syntax parserDeclaration = 
    | annotationList parser name typeParameterListOpt ( parameterList ) constructorParameterListOpt { parserLocalDeclarationList parserStateList } (from parserDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1217:16-1217:21:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1221:16-1221:21:
 syntax const = 
    | const (from const)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1220:1-1221:10:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1224:1-1225:10:
 syntax constOpt = 
    |  (from constOpt)
    | const (from const)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1223:1-1224:54:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1227:1-1228:54:
 def $flatten_constOpt(constOpt) : const? =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1225:1-1225:36:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1229:1-1229:36:
    clause 0(constOpt) = ?()
       -- if constOpt matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1226:1-1226:37:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1230:1-1230:37:
    clause 1(constOpt) = ?(const)
       -- if constOpt <: const
       -- let const = constOpt as const
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1232:19-1232:57:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1236:19-1236:57:
 syntax tableKey = 
    | expression : name annotationList ; (from tableKey)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1235:1-1236:26:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1239:1-1240:26:
 syntax tableKeyList = 
    |  (from tableKeyList)
    | tableKeyList tableKey (from tableKeyList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1238:1-1239:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1242:1-1243:32:
 def $flatten_tableKeyList(tableKeyList) : tableKey* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1240:1-1240:40:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1244:1-1244:40:
    clause 0(tableKeyList) = []
       -- if tableKeyList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1241:1-1242:56:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1245:1-1246:56:
    clause 1(tableKeyList') = $flatten_tableKeyList(tableKeyList) ++ [tableKey]
       -- if tableKeyList' matches `% %`
       -- let tableKeyList tableKey = tableKeyList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1249:1-1250:43:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1253:1-1254:43:
 syntax tableActionReference = 
    | text (from identifier)
    | apply (from nonTypeName)
@@ -2599,90 +2605,90 @@ syntax tableActionReference =
    | . nonTypeName (from prefixedNonTypeName)
    | prefixedNonTypeName ( argumentList ) (from tableActionReference)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1252:22-1252:61:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1256:22-1256:61:
 syntax tableAction = 
    | annotationList tableActionReference ; (from tableAction)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1255:1-1256:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1259:1-1260:32:
 syntax tableActionList = 
    |  (from tableActionList)
    | tableActionList tableAction (from tableActionList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1258:1-1259:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1262:1-1263:32:
 def $flatten_tableActionList(tableActionList) : tableAction* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1260:1-1260:43:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1264:1-1264:43:
    clause 0(tableActionList) = []
       -- if tableActionList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1261:1-1262:63:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1265:1-1266:63:
    clause 1(tableActionList') = $flatten_tableActionList(tableActionList) ++ [tableAction]
       -- if tableActionList' matches `% %`
       -- let tableActionList tableAction = tableActionList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1269:1-1270:38:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1273:1-1274:38:
 syntax tableEntryPriority = 
    | priority = integerLiteral : (from tableEntryPriority)
    | priority = ( expression ) : (from tableEntryPriority)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1273:1-1274:74:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1277:1-1278:74:
 syntax tableEntry = 
    | constOpt tableEntryPriority keysetExpression : tableActionReference annotationList ; (from tableEntry)
    | constOpt keysetExpression : tableActionReference annotationList ; (from tableEntry)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1277:1-1278:30:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1281:1-1282:30:
 syntax tableEntryList = 
    |  (from tableEntryList)
    | tableEntryList tableEntry (from tableEntryList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1280:1-1281:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1284:1-1285:32:
 def $flatten_tableEntryList(tableEntryList) : tableEntry* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1282:1-1282:42:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1286:1-1286:42:
    clause 0(tableEntryList) = []
       -- if tableEntryList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1283:1-1284:62:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1287:1-1288:62:
    clause 1(tableEntryList') = $flatten_tableEntryList(tableEntryList) ++ [tableEntry]
       -- if tableEntryList' matches `% %`
       -- let tableEntryList tableEntry = tableEntryList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1291:1-1294:60:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1295:1-1298:60:
 syntax tableProperty = 
    | key = { tableKeyList } (from tableProperty)
    | actions = { tableActionList } (from tableProperty)
    | annotationList constOpt entries = { tableEntryList } (from tableProperty)
    | annotationList constOpt tableCustomName initializer ; (from tableProperty)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1297:1-1298:36:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1301:1-1302:36:
 syntax tablePropertyList = 
    |  (from tablePropertyList)
    | tablePropertyList tableProperty (from tablePropertyList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1300:1-1301:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1304:1-1305:32:
 def $flatten_tablePropertyList(tablePropertyList) : tableProperty* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1302:1-1302:45:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1306:1-1306:45:
    clause 0(tablePropertyList) = []
       -- if tablePropertyList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1303:1-1304:69:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1307:1-1308:69:
    clause 1(tablePropertyList') = $flatten_tablePropertyList(tablePropertyList) ++ [tableProperty]
       -- if tablePropertyList' matches `% %`
       -- let tablePropertyList tableProperty = tablePropertyList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1307:3-1307:52:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1311:3-1311:52:
 syntax tableDeclaration = 
    | annotationList table name { tablePropertyList } (from tableDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1314:3-1314:75:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1318:3-1318:75:
 syntax controlTypeDeclaration = 
    | annotationList control name typeParameterListOpt ( parameterList ) ; (from controlTypeDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1320:22-1320:36:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1324:22-1324:36:
 syntax controlBody = blockStatement
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1323:1-1327:21:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1327:1-1331:21:
 syntax controlLocalDeclaration = 
    | annotationList const type name initializer ; (from constantDeclaration)
    | annotationList type ( argumentList ) name ; (from instantiation)
@@ -2691,32 +2697,32 @@ syntax controlLocalDeclaration =
    | annotationList action name ( parameterList ) blockStatement (from actionDeclaration)
    | annotationList table name { tablePropertyList } (from tableDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1330:1-1331:56:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1334:1-1335:56:
 syntax controlLocalDeclarationList = 
    |  (from controlLocalDeclarationList)
    | controlLocalDeclarationList controlLocalDeclaration (from controlLocalDeclarationList)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1333:1-1335:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1337:1-1339:32:
 def $flatten_controlLocalDeclarationList(controlLocalDeclarationList) : controlLocalDeclaration* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1336:1-1336:55:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1340:1-1340:55:
    clause 0(controlLocalDeclarationList) = []
       -- if controlLocalDeclarationList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1337:1-1340:35:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1341:1-1344:35:
    clause 1(controlLocalDeclarationList') = $flatten_controlLocalDeclarationList(controlLocalDeclarationList) ++ [controlLocalDeclaration]
       -- if controlLocalDeclarationList' matches `% %`
       -- let controlLocalDeclarationList controlLocalDeclaration = controlLocalDeclarationList'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1343:3-1345:56:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1347:3-1349:56:
 syntax controlDeclaration = 
    | annotationList control name typeParameterListOpt ( parameterList ) constructorParameterListOpt { controlLocalDeclarationList apply controlBody } (from controlDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1352:3-1352:75:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1356:3-1356:75:
 syntax packageTypeDeclaration = 
    | annotationList package name typeParameterListOpt ( parameterList ) ; (from packageTypeDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1359:1-1363:27:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1363:1-1367:27:
 syntax typeDeclaration = 
    | annotationList enum name { nameList trailingCommaOpt } (from enumTypeDeclaration)
    | annotationList enum type name { namedExpressionList trailingCommaOpt } (from enumTypeDeclaration)
@@ -2729,7 +2735,7 @@ syntax typeDeclaration =
    | annotationList control name typeParameterListOpt ( parameterList ) ; (from controlTypeDeclaration)
    | annotationList package name typeParameterListOpt ( parameterList ) ; (from packageTypeDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1370:1-1379:20:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1374:1-1383:20:
 syntax declaration = 
    | annotationList const type name initializer ; (from constantDeclaration)
    | annotationList type ( argumentList ) name ; (from instantiation)
@@ -2753,7 +2759,7 @@ syntax declaration =
    | annotationList control name typeParameterListOpt ( parameterList ) ; (from controlTypeDeclaration)
    | annotationList package name typeParameterListOpt ( parameterList ) ; (from packageTypeDeclaration)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1386:1-1403:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1390:1-1407:32:
 syntax annotationToken = 
    | unexpected_token (from annotationToken)
    | abstract (from annotationToken)
@@ -2847,24 +2853,24 @@ syntax annotationToken =
    | ; (from annotationToken)
    | @ (from annotationToken)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1406:1-1408:35:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1410:1-1412:35:
 syntax annotationBody = 
    |  (from annotationBody)
    | annotationBody ( annotationBody ) (from annotationBody)
    | annotationBody annotationToken (from annotationBody)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1411:3-1411:53:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1415:3-1415:53:
 syntax structuredAnnotationBody = 
    | sequenceOrRecordElementExpression trailingCommaOpt (from structuredAnnotationBody)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1414:1-1421:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1418:1-1425:32:
 syntax annotation = 
    | @ name (from annotation) hint(print "@"#%0)
    | @ name ( annotationBody ) (from annotation) hint(print "@"#%0#"("#%1#")")
    | @ name [ structuredAnnotationBody ] (from annotation) hint(print "@"#%0#"["#%1#"]")
    | @ pragma name annotationBody (from annotation) hint(print "@pragma" %0 %1)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1424:1-1425:38:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1428:1-1429:38:
 syntax annotationListNonEmpty = 
    | @ name (from annotation) hint(print "@"#%0)
    | @ name ( annotationBody ) (from annotation) hint(print "@"#%0#"("#%1#")")
@@ -2872,7 +2878,7 @@ syntax annotationListNonEmpty =
    | @ pragma name annotationBody (from annotation) hint(print "@pragma" %0 %1)
    | annotationListNonEmpty annotation (from annotationListNonEmpty)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1428:1-1429:27:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1432:1-1433:27:
 syntax annotationList = 
    |  (from annotationList)
    | @ name (from annotation) hint(print "@"#%0)
@@ -2881,44 +2887,44 @@ syntax annotationList =
    | @ pragma name annotationBody (from annotation) hint(print "@pragma" %0 %1)
    | annotationListNonEmpty annotation (from annotationListNonEmpty)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1431:1-1432:32:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1435:1-1436:32:
 def $flatten_annotationList(annotationList) : annotation* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1433:1-1433:42:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1437:1-1437:42:
    clause 0(annotationList) = []
       -- if annotationList matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1434:1-1434:53:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1438:1-1438:53:
    clause 1(annotationList) = [annotation]
       -- if annotationList <: annotation
       -- let annotation = annotationList as annotation
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1435:1-1436:70:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1439:1-1440:70:
    clause 2(annotationList) = $flatten_annotationList(annotationListNonEmpty as annotationList) ++ [annotation]
       -- if annotationList <: annotationListNonEmpty
       -- let annotationListNonEmpty' = annotationList as annotationListNonEmpty
       -- if annotationListNonEmpty' matches `% %`
       -- let annotationListNonEmpty annotation = annotationListNonEmpty'
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1443:1-1445:18:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1447:1-1449:18:
 syntax p4program = 
    |  (from p4program)
    | p4program declaration (from p4program)
    | p4program ; (from p4program)
 
-;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1447:1-1448:50:
+;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1451:1-1452:50:
 def $flatten_p4program(p4program) : declaration* =
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1449:1-1449:37:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1453:1-1453:37:
    clause 0(p4program) = []
       -- if p4program matches `_EMPTY`
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1450:1-1451:53:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1454:1-1455:53:
    clause 1(p4program') = $flatten_p4program(p4program) ++ [declaration]
       -- if p4program' matches `% %`
       -- let p4program declaration = p4program'
 
-   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1452:1-1453:34:
+   ;; ../../../../../spectec/specs/p4/1-p4-surface/1-syntax.spectec:1456:1-1457:34:
    clause 2(p4program') = $flatten_p4program(p4program)
       -- if p4program' matches `% ;`
       -- let p4program ; = p4program'
@@ -4472,55 +4478,67 @@ def $id_of_parameterIR(parameterIR) : id =
    ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:7:1-7:40:
    clause 0(_annotationList _direction _typeIR id _parameterInitializerOptIR) = id
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:9:1-11:64:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:9:1-10:39:
+def $direction_of_parameterIR(parameterIR) : direction =
+
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:11:1-11:61:
+   clause 0(_annotationList direction _typeIR _id _parameterInitializerOptIR) = direction
+
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:13:1-14:34:
+def $typeIR_of_parameterIR(parameterIR) : typeIR =
+
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:15:1-15:52:
+   clause 0(_annotationList _direction typeIR _id _parameterInitializerOptIR) = typeIR
+
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:17:1-19:64:
 def $is_default_parameterIR(parameterIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:12:1-12:49:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:20:1-20:49:
    clause 0(_annotationList _direction _typeIR _id parameterInitializerIR?{parameterInitializerIR <- parameterInitializerIR?}) = false
       -- if parameterInitializerIR?{parameterInitializerIR <- parameterInitializerIR?} matches ()
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:13:1-14:15:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:21:1-22:15:
    clause 1(_annotationList _direction _typeIR _id _parameterInitializerOptIR) = true
       -- otherwise
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:20:1-21:41:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:28:1-29:41:
 def $annotationList_of_parameterIR(parameterIR) : annotationList =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:22:1-22:76:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:30:1-30:76:
    clause 0(annotationList _direction _typeIR _id _parameterInitializerOptIR) = annotationList
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:24:1-26:41:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:32:1-34:41:
 def $optional_annotation_of_parameterIR(parameterIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:34:1-36:69:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:42:1-44:69:
    clause 0(parameterIR) = $optional_annotation_of_parameterIR'(annotationList)
       -- let annotationList = $annotationList_of_parameterIR(parameterIR)
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:27:1-29:65:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:35:1-37:65:
 def $optional_annotation_of_parameterIR'(annotationList) : bool =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:37:1-39:65:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:45:1-47:65:
    clause 0(annotationList) = $exists_(b*{b <- b*})
       -- let annotation*{annotation <- annotation*} = $flatten_annotationList(annotationList)
       -- (let b = $optional_annotation_of_parameterIR''(annotation))*{annotation <- annotation*, b <- b*}
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:30:1-32:55:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:38:1-40:55:
 def $optional_annotation_of_parameterIR''(annotation) : bool =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:40:1-41:33:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:48:1-49:33:
    clause 0(annotation) = true
       -- if annotation matches `@ %`
       -- let @ name = annotation
       -- if ("optional" = $name(name))
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:42:1-43:15:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:50:1-51:15:
    clause 1(annotation) = false
       -- otherwise
 
-;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:45:1-47:54:
+;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:53:1-55:54:
 def $is_optional_parameterIR(parameterIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:48:1-49:53:
+   ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec:56:1-57:53:
    clause 0(parameterIR) = $optional_annotation_of_parameterIR(parameterIR)
 
 ;; ../../../../../spectec/specs/p4/2-static-runtime/2.3.3-type-callable-def.spectec:9:26-9:38:
@@ -8777,52 +8795,58 @@ syntax tableActionReferenceIR =
 syntax tableActionIR = 
    | annotationList tableActionReferenceIR # ( parameterListIR , parameterListIR ) ; (from tableActionIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:764:28-764:42:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:764:1-766:46:
+def $tableActionReferenceIR_of_tableActionIR(tableActionIR) : tableActionReferenceIR =
+
+   ;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:767:1-769:27:
+   clause 0(_annotationList tableActionReferenceIR # ( _parameterListIR , _parameterListIR' ) ;) = tableActionReferenceIR
+
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:771:28-771:42:
 syntax tableActionListIR = tableActionIR*
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:770:31-770:62:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:777:31-777:62:
 syntax tableEntryPriorityIR = 
    | priority = integerLiteral : (from tableEntryPriorityIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:772:34-772:55:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:779:34-779:55:
 syntax tableEntryPriorityOptIR = tableEntryPriorityIR?
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:775:3-776:69:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:782:3-783:69:
 syntax tableEntryIR = 
    | constOptIR tableEntryPriorityOptIR keysetExpressionIR : tableActionReferenceIR annotationList ; (from tableEntryIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:778:1-780:38:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:785:1-787:38:
 def $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR) : tableEntryPriorityOptIR =
 
-   ;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:781:1-783:63:
+   ;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:788:1-790:63:
    clause 0(tableEntryIR) = tableEntryPriorityOptIR
       -- let _constOptIR tableEntryPriorityOptIR _keysetExpressionIR : _tableActionReferenceIR _annotationList ; = tableEntryIR
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:785:27-785:40:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:792:27-792:40:
 syntax tableEntryListIR = tableEntryIR*
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:797:30-797:58:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:804:30-804:58:
 syntax tableKeysPropertyIR = 
    | key = { tableKeyListIR } (from tableKeysPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:799:33-799:68:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:806:33-806:68:
 syntax tableActionsPropertyIR = 
    | actions = { tableActionListIR } (from tableActionsPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:802:3-802:74:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:809:3-809:74:
 syntax tableDefaultActionPropertyIR = 
    | annotationList constOptIR default_action = tableActionReferenceIR ; (from tableDefaultActionPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:805:3-805:63:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:812:3-812:63:
 syntax tableEntriesPropertyIR = 
    | annotationList constOptIR entries = { tableEntryListIR } (from tableEntriesPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:809:1-810:76:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:816:1-817:76:
 syntax tableCustomPropertyIR = 
    | annotationList constOptIR custom nameIR initializerIR ; (from tableCustomPropertyIR)
    | annotationList constOptIR custom_const nameIR constantInitializerIR ; (from tableCustomPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:813:1-817:26:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:820:1-824:26:
 syntax tablePropertyIR = 
    | key = { tableKeyListIR } (from tableKeysPropertyIR)
    | actions = { tableActionListIR } (from tableActionsPropertyIR)
@@ -8831,21 +8855,21 @@ syntax tablePropertyIR =
    | annotationList constOptIR custom nameIR initializerIR ; (from tableCustomPropertyIR)
    | annotationList constOptIR custom_const nameIR constantInitializerIR ; (from tableCustomPropertyIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:819:30-819:46:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:826:30-826:46:
 syntax tablePropertyListIR = tablePropertyIR*
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:822:3-823:36:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:829:3-830:36:
 syntax tableDeclarationIR = 
    | annotationList table typeIR nameIR { tablePropertyListIR } (from tableDeclarationIR) hint(print %0 TABLE %2 `{%3})
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:830:3-832:30:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:837:3-839:30:
 syntax controlTypeDeclarationIR = 
    | annotationList control nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from controlTypeDeclarationIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:838:24-838:40:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:845:24-845:40:
 syntax controlBodyIR = blockStatementIR
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:841:1-845:23:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:848:1-852:23:
 syntax controlLocalDeclarationIR = 
    | annotationList const typeIR nameIR constantInitializerIR ; (from constantDeclarationIR)
    | annotationList typeIR constructorTargetIR ( argumentListIR ) nameIR objectInitializerOptIR ; (from instantiationIR) hint(prose_fields "annotations" "type" "constructor target" "arguments" "name" "object initializer")
@@ -8853,18 +8877,18 @@ syntax controlLocalDeclarationIR =
    | annotationList action nameIR ( parameterListIR ) blockStatementIR (from actionDeclarationIR)
    | annotationList table typeIR nameIR { tablePropertyListIR } (from tableDeclarationIR) hint(print %0 TABLE %2 `{%3})
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:848:3-848:29:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:855:3-855:29:
 syntax controlLocalDeclarationListIR = controlLocalDeclarationIR*
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:851:3-854:60:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:858:3-861:60:
 syntax controlDeclarationIR = 
    | annotationList control nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ( constructorParameterListIR ) { controlLocalDeclarationListIR apply controlBodyIR } (from controlDeclarationIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:861:3-863:30:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:868:3-870:30:
 syntax packageTypeDeclarationIR = 
    | annotationList package nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from packageTypeDeclarationIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:870:1-874:29:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:877:1-881:29:
 syntax typeDeclarationIR = 
    | annotationList enum nameIR { nameListIR } (from enumTypeDeclarationIR)
    | annotationList enum typeIR nameIR { namedValueListIR } (from enumTypeDeclarationIR)
@@ -8877,7 +8901,7 @@ syntax typeDeclarationIR =
    | annotationList control nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from controlTypeDeclarationIR)
    | annotationList package nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from packageTypeDeclarationIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:881:1-890:22:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:888:1-897:22:
 syntax declarationIR = 
    | annotationList const typeIR nameIR constantInitializerIR ; (from constantDeclarationIR)
    | annotationList typeIR constructorTargetIR ( argumentListIR ) nameIR objectInitializerOptIR ; (from instantiationIR) hint(prose_fields "annotations" "type" "constructor target" "arguments" "name" "object initializer")
@@ -8900,7 +8924,7 @@ syntax declarationIR =
    | annotationList control nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from controlTypeDeclarationIR)
    | annotationList package nameIR < typeParameterListIR , typeParameterListIR > ( parameterListIR ) ; (from packageTypeDeclarationIR)
 
-;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:896:22-896:40:
+;; ../../../../../spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:903:22-903:40:
 syntax p4programIR = 
    | declarationIR* ; (from p4programIR)
 
@@ -8946,7 +8970,7 @@ def $align_parameterListIR(parameterIR*, argumentIR*, nameIR*, nameIR*) : callAl
    ;; ../../../../../spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:66:1-79:23:
    clause 0(parameterIR*{parameterIR <- parameterIR*}, argumentIR*{argumentIR <- argumentIR*}, nameIR_default*{nameIR_default <- nameIR_default*}, nameIR_optional*{nameIR_optional <- nameIR_optional*}) = given parameterIR_given_aligned*{parameterIR_given_aligned <- parameterIR_given_aligned*} default parameterIR_default*{parameterIR_default <- parameterIR_default*}
       -- let (parameterIR_given*{parameterIR_given <- parameterIR_given*}, parameterIR_default*{parameterIR_default <- parameterIR_default*}, parameterIR_optional*{parameterIR_optional <- parameterIR_optional*}) = $partition_parameterListIR(parameterIR*{parameterIR <- parameterIR*}, nameIR_default*{nameIR_default <- nameIR_default*}, nameIR_optional*{nameIR_optional <- nameIR_optional*})
-      -- (let _annotationList _direction _typeIR nameIR_given _parameterInitializerOptIR = parameterIR_given)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, nameIR_given <- nameIR_given*, parameterIR_given <- parameterIR_given*}
+      -- (let nameIR_given = $id_of_parameterIR(parameterIR_given))*{nameIR_given <- nameIR_given*, parameterIR_given <- parameterIR_given*}
       -- let parameterIR_given_aligned*{parameterIR_given_aligned <- parameterIR_given_aligned*} = $align_parameterListIR_given({ nameIR_given : parameterIR_given*{nameIR_given <- nameIR_given*, parameterIR_given <- parameterIR_given*} }, parameterIR_given*{parameterIR_given <- parameterIR_given*}, argumentIR*{argumentIR <- argumentIR*})
 
 ;; ../../../../../spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:62:1-64:17:
@@ -11041,36 +11065,37 @@ relation ReturnType_wf: bound |- typeIR
 ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:29:1-33:90:
 relation CallableType_wf: bound |- callableTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:473:1-479:34:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:473:1-480:34:
    rule actionTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: actionTypeIR
       -- let _annotationList action _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) = callableTypeIR as actionTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
-      -- (let _annotationList' direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList' <- _annotationList'*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, direction <- direction*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let direction = $direction_of_parameterIR(parameterIR))*{direction <- direction*, parameterIR <- parameterIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- if $directionless_trailing(direction*{direction <- direction*})
       -- (if $nestable_action(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:492:1-498:36:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:493:1-499:36:
    rule definedFunctionTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: definedFunctionTypeIR
       -- let function _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_ret = callableTypeIR as definedFunctionTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_definedFunction(typeIR))*{typeIR <- typeIR*}
       -- if ReturnType_wf: B |- typeIR_ret holds
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:511:1-516:36:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:512:1-517:36:
    rule externFunctionTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: externFunctionTypeIR
       -- let extern_function _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_ret = callableTypeIR as externFunctionTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_externFunction(typeIR))*{typeIR <- typeIR*}
       -- if ReturnType_wf: B |- typeIR_ret holds
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:520:1-524:36:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:521:1-525:36:
    rule builtinMethodTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: builtinMethodTypeIR
       -- let builtin_method _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_ret = callableTypeIR as builtinMethodTypeIR
@@ -11078,18 +11103,18 @@ relation CallableType_wf: bound |- callableTypeIR
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
       -- if ReturnType_wf: B |- typeIR_ret holds
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:538:1-543:36:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:539:1-544:36:
    rule non-abstract: B |- callableTypeIR
       -- if callableTypeIR <: externMethodTypeIR
       -- let externMethodTypeIR = callableTypeIR as externMethodTypeIR
       -- if externMethodTypeIR matches `EXTERN_METHOD % (%) : %`
       -- let extern_method _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_ret = externMethodTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_externMethod(typeIR))*{typeIR <- typeIR*}
       -- if ReturnType_wf: B |- typeIR_ret holds
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:545:1-551:36:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:546:1-552:36:
    rule abstract: B |- callableTypeIR
       -- if callableTypeIR <: externMethodTypeIR
       -- let externMethodTypeIR = callableTypeIR as externMethodTypeIR
@@ -11097,29 +11122,29 @@ relation CallableType_wf: bound |- callableTypeIR
       -- let extern_method abstract _nameIR ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_ret = externMethodTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_externMethod(typeIR))*{typeIR <- typeIR*}
       -- if ReturnType_wf: B |- typeIR_ret holds
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:565:1-570:45:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:566:1-571:45:
    rule parserApplyMethodTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: parserApplyMethodTypeIR
       -- let parser_apply ( parameterIR*{parameterIR <- parameterIR*} ) = callableTypeIR as parserApplyMethodTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_parserApplyMethod(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:582:1-587:46:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:583:1-588:46:
    rule controlApplyMethodTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: controlApplyMethodTypeIR
       -- let control_apply ( parameterIR*{parameterIR <- parameterIR*} ) = callableTypeIR as controlApplyMethodTypeIR
       -- (if ParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_controlApplyMethod(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:589:1-590:49:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:590:1-591:49:
    rule tableApplyMethodTypeIR: B |- callableTypeIR
       -- if callableTypeIR <: tableApplyMethodTypeIR
       -- let table_apply : tableMetadataStructTypeIR = callableTypeIR as tableApplyMethodTypeIR
@@ -11127,7 +11152,7 @@ relation CallableType_wf: bound |- callableTypeIR
 ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:35:1-39:101:
 relation CallableTypeDef_wf: bound |- callableTypeDefIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:596:1-607:53:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:597:1-608:53:
    rule : B |- callableTypeDefIR
       -- let (typeParameterIR_expl*{typeParameterIR_expl <- typeParameterIR_expl*}, typeParameterIR_impl*{typeParameterIR_impl <- typeParameterIR_impl*}) = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR)
       -- let typeParameterIR*{typeParameterIR <- typeParameterIR*} = typeParameterIR_expl*{typeParameterIR_expl <- typeParameterIR_expl*} ++ typeParameterIR_impl*{typeParameterIR_impl <- typeParameterIR_impl*}
@@ -11139,7 +11164,7 @@ relation CallableTypeDef_wf: bound |- callableTypeDefIR
 ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:41:1-45:98:
 relation ConstructorParameterType_wf: bound |- parameterIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:613:1-616:51:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:614:1-617:51:
    rule : B |- constructorParameterIR
       -- let _annotationList direction _typeIR _id _parameterInitializerOptIR = constructorParameterIR
       -- if direction matches `_EMPTY`
@@ -11148,17 +11173,17 @@ relation ConstructorParameterType_wf: bound |- parameterIR
 ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:47:1-51:93:
 relation ConstructorType_wf: bound |- constructorTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:633:1-639:46:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:634:1-640:46:
    rule externObjectTypeIR: B |- constructor ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_object
       -- (if ConstructorParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- if Type_wf: B |- typeIR_object holds
       -- let typeIR' = $unroll_typeIR(typeIR_object)
       -- if typeIR' <: externObjectTypeIR
       -- let externObjectTypeIR = typeIR' as externObjectTypeIR
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_constructor_extern(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:651:1-658:46:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:652:1-659:46:
    rule parserObjectTypeIR: B |- constructor ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_object
       -- (if ConstructorParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
@@ -11166,10 +11191,10 @@ relation ConstructorType_wf: bound |- constructorTypeIR
       -- let typeIR' = $unroll_typeIR(typeIR_object)
       -- if typeIR' <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR' as parserObjectTypeIR
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_constructor_parser(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:669:1-676:47:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:670:1-677:47:
    rule controlObjectTypeIR: B |- constructor ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_object
       -- (if ConstructorParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- (if ~$is_optional_parameterIR(parameterIR))*{parameterIR <- parameterIR*}
@@ -11177,10 +11202,10 @@ relation ConstructorType_wf: bound |- constructorTypeIR
       -- let typeIR' = $unroll_typeIR(typeIR_object)
       -- if typeIR' <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR' as controlObjectTypeIR
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_constructor_control(typeIR))*{typeIR <- typeIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:678:1-681:58:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:679:1-682:58:
    rule tableObjectTypeIR: B |- constructor ( constructorParameterIR*{constructorParameterIR <- constructorParameterIR*} ) : typeIR_object
       -- if constructorParameterIR*{constructorParameterIR <- constructorParameterIR*} matches []
       -- if Type_wf: B |- typeIR_object holds
@@ -11188,20 +11213,20 @@ relation ConstructorType_wf: bound |- constructorTypeIR
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:690:1-696:47:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:691:1-697:47:
    rule packageObjectTypeIR: B |- constructor ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_object
       -- (if ConstructorParameterType_wf: B |- parameterIR holds)*{parameterIR <- parameterIR*}
       -- if Type_wf: B |- typeIR_object holds
       -- let typeIR' = $unroll_typeIR(typeIR_object)
       -- if typeIR' <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR' as packageObjectTypeIR
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- (if $nestable_constructor_package(typeIR))*{typeIR <- typeIR*}
 
 ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:53:1-57:104:
 relation ConstructorTypeDef_wf: bound |- constructorTypeDefIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:713:1-725:66:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:714:1-726:66:
    rule : B |- constructorTypeDefIR
       -- let constructor < typeParameterIR_expl*{typeParameterIR_expl <- typeParameterIR_expl*} , typeParameterIR_impl*{typeParameterIR_impl <- typeParameterIR_impl*} > ( parameterIR*{parameterIR <- parameterIR*} ) : typeIR_object = constructorTypeDefIR
       -- if $definable_constructor(typeIR_object)
@@ -11889,274 +11914,274 @@ def $nestable_action(typeIR) : bool =
    ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:471:1-471:31:
    clause 4(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:483:1-485:67:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:484:1-486:67:
 def $nestable_definedFunction(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:487:1-487:84:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:488:1-488:84:
    clause 0(typeIR') = $nestable_definedFunction(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:488:1-488:52:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:489:1-489:52:
    clause 1(typeIR) = false
       -- if typeIR <: objectTypeIR
       -- let objectTypeIR = typeIR as objectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:489:1-489:57:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:490:1-490:57:
    clause 2(typeIR) = false
       -- if typeIR <: synthesizedTypeIR
       -- let synthesizedTypeIR = typeIR as synthesizedTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:490:1-490:40:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:491:1-491:40:
    clause 3(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:500:1-502:67:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:501:1-503:67:
 def $nestable_externFunction(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:504:1-504:82:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:505:1-505:82:
    clause 0(typeIR') = $nestable_externFunction(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:505:1-505:57:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:506:1-506:57:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:506:1-506:58:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:507:1-507:58:
    clause 2(typeIR) = false
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:507:1-507:58:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:508:1-508:58:
    clause 3(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:508:1-508:56:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:509:1-509:56:
    clause 4(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:509:1-509:39:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:510:1-510:39:
    clause 5(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:526:1-528:65:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:527:1-529:65:
 def $nestable_externMethod(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:530:1-530:78:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:531:1-531:78:
    clause 0(typeIR') = $nestable_externMethod(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:531:1-531:55:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:532:1-532:55:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:532:1-532:56:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:533:1-533:56:
    clause 2(typeIR) = false
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:533:1-533:56:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:534:1-534:56:
    clause 3(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:534:1-534:54:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:535:1-535:54:
    clause 4(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:535:1-535:37:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:536:1-536:37:
    clause 5(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:554:1-556:70:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:555:1-557:70:
 def $nestable_parserApplyMethod(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:558:1-558:88:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:559:1-559:88:
    clause 0(typeIR') = $nestable_parserApplyMethod(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:559:1-559:60:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:560:1-560:60:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:560:1-560:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:561:1-561:61:
    clause 2(typeIR) = false
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:561:1-561:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:562:1-562:61:
    clause 3(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:562:1-562:59:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:563:1-563:59:
    clause 4(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:563:1-563:42:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:564:1-564:42:
    clause 5(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:572:1-574:71:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:573:1-575:71:
 def $nestable_controlApplyMethod(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:576:1-576:90:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:577:1-577:90:
    clause 0(typeIR') = $nestable_controlApplyMethod(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:577:1-577:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:578:1-578:61:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:578:1-578:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:579:1-579:62:
    clause 2(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:579:1-579:60:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:580:1-580:60:
    clause 3(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:580:1-580:43:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:581:1-581:43:
    clause 4(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:622:1-624:70:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:623:1-625:70:
 def $nestable_constructor_extern(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:626:1-626:90:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:627:1-627:90:
    clause 0(typeIR') = $nestable_constructor_extern(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:627:1-627:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:628:1-628:61:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:628:1-628:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:629:1-629:62:
    clause 2(typeIR) = false
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:629:1-629:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:630:1-630:62:
    clause 3(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:630:1-630:60:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:631:1-631:60:
    clause 4(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:631:1-631:43:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:632:1-632:43:
    clause 5(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:641:1-643:69:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:642:1-644:69:
 def $nestable_constructor_parser(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:645:1-645:90:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:646:1-646:90:
    clause 0(typeIR') = $nestable_constructor_parser(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:646:1-646:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:647:1-647:62:
    clause 1(typeIR) = false
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:647:1-647:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:648:1-648:62:
    clause 2(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:648:1-648:60:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:649:1-649:60:
    clause 3(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:649:1-649:43:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:650:1-650:43:
    clause 4(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:660:1-662:70:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:661:1-663:70:
 def $nestable_constructor_control(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:663:1-663:92:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:664:1-664:92:
    clause 0(typeIR') = $nestable_constructor_control(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:664:1-664:62:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:665:1-665:62:
    clause 1(typeIR) = false
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:665:1-665:63:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:666:1-666:63:
    clause 2(typeIR) = false
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:666:1-666:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:667:1-667:61:
    clause 3(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:667:1-667:44:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:668:1-668:44:
    clause 4(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:683:1-685:70:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:684:1-686:70:
 def $nestable_constructor_package(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:686:1-686:92:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:687:1-687:92:
    clause 0(typeIR') = $nestable_constructor_package(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:687:1-687:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:688:1-688:61:
    clause 1(typeIR) = false
       -- if typeIR <: tableObjectTypeIR
       -- let tableObjectTypeIR = typeIR as tableObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:688:1-688:44:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:689:1-689:44:
    clause 2(_typeIR) = true
 
-;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:702:1-704:47:
+;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:703:1-705:47:
 def $definable_constructor(typeIR) : bool =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:706:1-706:78:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:707:1-707:78:
    clause 0(typeIR') = $definable_constructor(typeIR)
       -- if typeIR' <: typedefTypeIR
       -- let typedef _typeId typeIR = typeIR' as typedefTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:707:1-707:54:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:708:1-708:54:
    clause 1(typeIR) = true
       -- if typeIR <: externObjectTypeIR
       -- let externObjectTypeIR = typeIR as externObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:708:1-708:54:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:709:1-709:54:
    clause 2(typeIR) = true
       -- if typeIR <: parserObjectTypeIR
       -- let parserObjectTypeIR = typeIR as parserObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:709:1-709:55:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:710:1-710:55:
    clause 3(typeIR) = true
       -- if typeIR <: controlObjectTypeIR
       -- let controlObjectTypeIR = typeIR as controlObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:710:1-710:55:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:711:1-711:55:
    clause 4(typeIR) = true
       -- if typeIR <: packageObjectTypeIR
       -- let packageObjectTypeIR = typeIR as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:711:1-711:38:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:712:1-712:38:
    clause 5(_typeIR) = false
 
 ;; ../../../../../spectec/specs/p4/5-typing/5.04-typing-relation.spectec:6:1-11:21:
@@ -15199,7 +15224,7 @@ relation ParserStateList_ok: typingContext |- parserStateList : parserStateIR*
    ;; ../../../../../spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec:36:1-50:77:
    rule : TC |- parserStateList : parserStateIR*{parserStateIR <- parserStateIR*}
       -- let parserState*{parserState <- parserState*} = $flatten_parserStateList(parserStateList)
-      -- (let _annotationList state name_state { _parserStatementList _transitionStatement } = parserState)*{_annotationList <- _annotationList*, _parserStatementList <- _parserStatementList*, _transitionStatement <- _transitionStatement*, name_state <- name_state*, parserState <- parserState*}
+      -- (let name_state = $name_of_parserState(parserState))*{name_state <- name_state*, parserState <- parserState*}
       -- (let nameIR_state = $name(name_state))*{nameIR_state <- nameIR_state*, name_state <- name_state*}
       -- if $distinct_<nameIR>(nameIR_state*{nameIR_state <- nameIR_state*})
       -- if "start" <- nameIR_state*{nameIR_state <- nameIR_state*}
@@ -15702,7 +15727,7 @@ relation TableProperties_ok: typingContext tableContext |- tableProperty* : tabl
 ;; ../../../../../spectec/specs/p4/5-typing/5.04-typing-relation.spectec:398:1-402:40:
 relation Table_ok: typingContext |- tableProperty* : tableContext tablePropertyListIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:998:1-1017:67:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:1000:1-1019:67:
    rule zero-default-action: TC |- tableProperty*{tableProperty <- tableProperty*} : TBLC_2 tablePropertyIR_updated*{tablePropertyIR_updated <- tablePropertyIR_updated*} ++ [tablePropertyIR_default_action]
       -- if (|$filter_<tableProperty>(tableProperty*{tableProperty <- tableProperty*}, $is_tableKeysProperty(tableProperty)*{tableProperty <- tableProperty*})| <= 1)
       -- if (|$filter_<tableProperty>(tableProperty*{tableProperty <- tableProperty*}, $is_tableActionsProperty(tableProperty)*{tableProperty <- tableProperty*})| = 1)
@@ -15712,7 +15737,7 @@ relation Table_ok: typingContext |- tableProperty* : tableContext tablePropertyL
       -- let tablePropertyIR_default_action = ?() default_action = "NoAction" ?() ( [] ) ; as tablePropertyIR
       -- let (TBLC_2, tablePropertyIR_updated*{tablePropertyIR_updated <- tablePropertyIR_updated*}) = $insert_NoAction_tablePropertyIR(TBLC_1, tablePropertyIR*{tablePropertyIR <- tablePropertyIR*})
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:1019:1-1032:79:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:1021:1-1034:79:
    rule one-default-action: TC |- tableProperty*{tableProperty <- tableProperty*} : TBLC_1 tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}
       -- if (|$filter_<tableProperty>(tableProperty*{tableProperty <- tableProperty*}, $is_tableKeysProperty(tableProperty)*{tableProperty <- tableProperty*})| <= 1)
       -- if (|$filter_<tableProperty>(tableProperty*{tableProperty <- tableProperty*}, $is_tableActionsProperty(tableProperty)*{tableProperty <- tableProperty*})| = 1)
@@ -15723,7 +15748,7 @@ relation Table_ok: typingContext |- tableProperty* : tableContext tablePropertyL
 ;; ../../../../../spectec/specs/p4/5-typing/5.04-typing-relation.spectec:404:1-408:54:
 relation TableType_ok: typingContext tableContext |- name : typingContext typeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:1035:1-1058:68:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:1037:1-1060:68:
    rule : TC_0 TBLC |- name : TC_1 typeIR_table
       -- let nameIR = $name(name)
       -- let typeId_enum = "action_list(" ++ nameIR ++ ")"
@@ -16245,7 +16270,7 @@ relation Decl_ok: typingContext |- declaration : typingContext declarationIR
       -- rel TypeParameterListOpt_ok: block TC_1 |- typeParameterListOpt : TC_2 typeId_expl*{typeId_expl <- typeId_expl*}
       -- rel ConstructorParameterListOpt_ok: TC_2 |- ( parameterList ) : TC_3 constructorParameterIR*{constructorParameterIR <- constructorParameterIR*} # typeId_impl*{typeId_impl <- typeId_impl*}
       -- let nameIR = $name(name)
-      -- (let _annotationList _direction typeIR_package_inner _id _parameterInitializerOptIR = constructorParameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, constructorParameterIR <- constructorParameterIR*, typeIR_package_inner <- typeIR_package_inner*}
+      -- (let typeIR_package_inner = $typeIR_of_parameterIR(constructorParameterIR))*{constructorParameterIR <- constructorParameterIR*, typeIR_package_inner <- typeIR_package_inner*}
       -- let packageObjectTypeDefIR = package nameIR < typeId_expl*{typeId_expl <- typeId_expl*} , typeId_impl*{typeId_impl <- typeId_impl*} > { typeIR_package_inner*{typeIR_package_inner <- typeIR_package_inner*} }
       -- if TypeDef_wf: B |- packageObjectTypeDefIR as typeDefIR holds
       -- let TC_4 = $add_typeDef_t(global, TC_0, nameIR, packageObjectTypeDefIR as typeDefIR)
@@ -16568,7 +16593,7 @@ relation CallableType_ok: cursor typingContext |- callableTargetIR < typeArgumen
       -- if typeIR <: parserObjectTypeIR
       -- let parser _typeId < _typeArgumentIR*{_typeArgumentIR <- _typeArgumentIR*} > ( parameterIR*{parameterIR <- parameterIR*} ) = typeIR as parserObjectTypeIR
       -- let parserApplyMethodTypeIR = parser_apply ( parameterIR*{parameterIR <- parameterIR*} )
-      -- (let _annotationList _direction _typeIR id_param _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, id_param <- id_param*, parameterIR <- parameterIR*}
+      -- (let id_param = $id_of_parameterIR(parameterIR))*{id_param <- id_param*, parameterIR <- parameterIR*}
       -- let callableId = "apply" ( id_param*{id_param <- id_param*} )
       -- let callTargetKey = $callTargetKey("apply", argumentIR*{argumentIR <- argumentIR*})
       -- let callResolution<parserApplyMethodTypeIR>?{callResolution<parserApplyMethodTypeIR> <- callResolution<parserApplyMethodTypeIR>?} = $find_overloaded<parserApplyMethodTypeIR>({ [callableId : parserApplyMethodTypeIR] }, callTargetKey, $parameterListIR_of_parserApplyMethodTypeIR)
@@ -16586,7 +16611,7 @@ relation CallableType_ok: cursor typingContext |- callableTargetIR < typeArgumen
       -- if typeIR <: controlObjectTypeIR
       -- let control _typeId < _typeArgumentIR*{_typeArgumentIR <- _typeArgumentIR*} > ( parameterIR*{parameterIR <- parameterIR*} ) = typeIR as controlObjectTypeIR
       -- let controlApplyMethodTypeIR = control_apply ( parameterIR*{parameterIR <- parameterIR*} )
-      -- (let _annotationList _direction _typeIR id_param _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, id_param <- id_param*, parameterIR <- parameterIR*}
+      -- (let id_param = $id_of_parameterIR(parameterIR))*{id_param <- id_param*, parameterIR <- parameterIR*}
       -- let callableId = "apply" ( id_param*{id_param <- id_param*} )
       -- let callTargetKey = $callTargetKey("apply", argumentIR*{argumentIR <- argumentIR*})
       -- let callResolution<controlApplyMethodTypeDefIR>?{callResolution<controlApplyMethodTypeDefIR> <- callResolution<controlApplyMethodTypeDefIR>?} = $find_overloaded<controlApplyMethodTypeDefIR>({ [callableId : controlApplyMethodTypeIR] }, callTargetKey, $parameterListIR_of_controlApplyMethodTypeIR)
@@ -18940,32 +18965,32 @@ def $insert_NoAction_tablePropertyIR(tableContext, tablePropertyIR*) : (tableCon
    clause 0(TBLC, tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}) = (TBLC, [])
       -- if tablePropertyIR*{tablePropertyIR <- tablePropertyIR*} matches []
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:964:1-978:71:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:964:1-979:71:
    clause 1(TBLC_0, tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}) = (TBLC_1, tablePropertyIR_h_updated :: tablePropertyIR_t*{tablePropertyIR_t <- tablePropertyIR_t*})
       -- if tablePropertyIR*{tablePropertyIR <- tablePropertyIR*} matches _ :: _
       -- let tablePropertyIR_h :: tablePropertyIR_t*{tablePropertyIR_t <- tablePropertyIR_t*} = tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}
       -- let tablePropertyIR' = tablePropertyIR_h
       -- if tablePropertyIR' <: tableActionsPropertyIR
       -- let actions = { tableActionIR*{tableActionIR <- tableActionIR*} } = tablePropertyIR' as tableActionsPropertyIR
-      -- (let _annotationList tableActionReferenceIR # ( _parameterListIR , _parameterListIR' ) ; = tableActionIR)*{_annotationList <- _annotationList*, _parameterListIR <- _parameterListIR*, _parameterListIR' <- _parameterListIR'*, tableActionIR <- tableActionIR*, tableActionReferenceIR <- tableActionReferenceIR*}
+      -- (let tableActionReferenceIR = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*{tableActionIR <- tableActionIR*, tableActionReferenceIR <- tableActionReferenceIR*}
       -- let tableActionReferenceIR_NoAction = . "NoAction" ?() ( [] )
       -- if ~tableActionReferenceIR_NoAction <- tableActionReferenceIR*{tableActionReferenceIR <- tableActionReferenceIR*}
       -- let TBLC_1 = $add_action_tbl(TBLC_0, . "NoAction", [], [])
       -- let tableActionIR_NoAction = tableActionReferenceIR_NoAction # ( [] , [] ) ;
       -- let tablePropertyIR_h_updated = actions = { tableActionIR*{tableActionIR <- tableActionIR*} ++ [tableActionIR_NoAction] } as tablePropertyIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:979:1-987:69:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:980:1-989:69:
    clause 2(TBLC_0, tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}) = (TBLC_0, tablePropertyIR_h :: tablePropertyIR_t*{tablePropertyIR_t <- tablePropertyIR_t*})
       -- if tablePropertyIR*{tablePropertyIR <- tablePropertyIR*} matches _ :: _
       -- let tablePropertyIR_h :: tablePropertyIR_t*{tablePropertyIR_t <- tablePropertyIR_t*} = tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}
       -- let tablePropertyIR' = tablePropertyIR_h
       -- if tablePropertyIR' <: tableActionsPropertyIR
       -- let actions = { tableActionIR*{tableActionIR <- tableActionIR*} } = tablePropertyIR' as tableActionsPropertyIR
-      -- (let _annotationList tableActionReferenceIR # ( _parameterListIR , _parameterListIR' ) ; = tableActionIR)*{_annotationList <- _annotationList*, _parameterListIR <- _parameterListIR*, _parameterListIR' <- _parameterListIR'*, tableActionIR <- tableActionIR*, tableActionReferenceIR <- tableActionReferenceIR*}
+      -- (let tableActionReferenceIR = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*{tableActionIR <- tableActionIR*, tableActionReferenceIR <- tableActionReferenceIR*}
       -- let tableActionReferenceIR_NoAction = . "NoAction" ?() ( [] )
       -- if tableActionReferenceIR_NoAction <- tableActionReferenceIR*{tableActionReferenceIR <- tableActionReferenceIR*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:988:1-995:38:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec:990:1-997:38:
    clause 3(TBLC_0, tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}) = (TBLC_1, tablePropertyIR_h :: tablePropertyIR_t_updated*{tablePropertyIR_t_updated <- tablePropertyIR_t_updated*})
       -- if tablePropertyIR*{tablePropertyIR <- tablePropertyIR*} matches _ :: _
       -- let tablePropertyIR_h :: tablePropertyIR_t*{tablePropertyIR_t <- tablePropertyIR_t*} = tablePropertyIR*{tablePropertyIR <- tablePropertyIR*}
@@ -19211,48 +19236,50 @@ def $gen_constraint(constraint, typeIR, typeIR) : constraint =
       -- let extern typeId' < typeIR_arg_b*{typeIR_arg_b <- typeIR_arg_b*} > { _pair<callableId, externMethodTypeDefIR>'*{_pair<callableId, externMethodTypeDefIR>' <- _pair<callableId, externMethodTypeDefIR>'*} } = typeIR' as externObjectTypeIR
       -- if (typeId = typeId')
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:154:1-160:56:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:154:1-162:64:
    clause 11(constraint, typeIR, typeIR') = $gen_constraints(constraint, typeIR_param*{typeIR_param <- typeIR_param*}, typeIR_arg*{typeIR_arg <- typeIR_arg*})
       -- if typeIR <: parserObjectTypeIR
       -- let parser _typeId < _typeArgumentIR*{_typeArgumentIR <- _typeArgumentIR*} > ( parameterIR_param*{parameterIR_param <- parameterIR_param*} ) = typeIR as parserObjectTypeIR
       -- if typeIR' <: parserObjectTypeIR
       -- let parser _typeId' < _typeArgumentIR'*{_typeArgumentIR' <- _typeArgumentIR'*} > ( parameterIR_arg*{parameterIR_arg <- parameterIR_arg*} ) = typeIR' as parserObjectTypeIR
-      -- (let _annotationList direction typeIR_param _id _parameterInitializerOptIR = parameterIR_param)*{_annotationList <- _annotationList*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, direction <- direction*, parameterIR_param <- parameterIR_param*, typeIR_param <- typeIR_param*}
-      -- (let _annotationList' direction' typeIR_arg _id' _parameterInitializerOptIR' = parameterIR_arg)*{_annotationList' <- _annotationList'*, _id' <- _id'*, _parameterInitializerOptIR' <- _parameterInitializerOptIR'*, direction' <- direction'*, parameterIR_arg <- parameterIR_arg*, typeIR_arg <- typeIR_arg*}
-      -- (if (direction' = direction))*{direction <- direction*, direction' <- direction'*}
+      -- (let direction = $direction_of_parameterIR(parameterIR_param))*{direction <- direction*, parameterIR_param <- parameterIR_param*}
+      -- (let typeIR_param = $typeIR_of_parameterIR(parameterIR_param))*{parameterIR_param <- parameterIR_param*, typeIR_param <- typeIR_param*}
+      -- (if (direction = $direction_of_parameterIR(parameterIR_arg)))*{direction <- direction*, parameterIR_arg <- parameterIR_arg*}
+      -- (let typeIR_arg = $typeIR_of_parameterIR(parameterIR_arg))*{parameterIR_arg <- parameterIR_arg*, typeIR_arg <- typeIR_arg*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:162:1-168:56:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:164:1-172:64:
    clause 12(constraint, typeIR, typeIR') = $gen_constraints(constraint, typeIR_param*{typeIR_param <- typeIR_param*}, typeIR_arg*{typeIR_arg <- typeIR_arg*})
       -- if typeIR <: controlObjectTypeIR
       -- let control _typeId < _typeArgumentIR*{_typeArgumentIR <- _typeArgumentIR*} > ( parameterIR_param*{parameterIR_param <- parameterIR_param*} ) = typeIR as controlObjectTypeIR
       -- if typeIR' <: controlObjectTypeIR
       -- let control _typeId' < _typeArgumentIR'*{_typeArgumentIR' <- _typeArgumentIR'*} > ( parameterIR_arg*{parameterIR_arg <- parameterIR_arg*} ) = typeIR' as controlObjectTypeIR
-      -- (let _annotationList direction typeIR_param _id _parameterInitializerOptIR = parameterIR_param)*{_annotationList <- _annotationList*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, direction <- direction*, parameterIR_param <- parameterIR_param*, typeIR_param <- typeIR_param*}
-      -- (let _annotationList' direction' typeIR_arg _id' _parameterInitializerOptIR' = parameterIR_arg)*{_annotationList' <- _annotationList'*, _id' <- _id'*, _parameterInitializerOptIR' <- _parameterInitializerOptIR'*, direction' <- direction'*, parameterIR_arg <- parameterIR_arg*, typeIR_arg <- typeIR_arg*}
-      -- (if (direction' = direction))*{direction <- direction*, direction' <- direction'*}
+      -- (let direction = $direction_of_parameterIR(parameterIR_param))*{direction <- direction*, parameterIR_param <- parameterIR_param*}
+      -- (let typeIR_param = $typeIR_of_parameterIR(parameterIR_param))*{parameterIR_param <- parameterIR_param*, typeIR_param <- typeIR_param*}
+      -- (if (direction = $direction_of_parameterIR(parameterIR_arg)))*{direction <- direction*, parameterIR_arg <- parameterIR_arg*}
+      -- (let typeIR_arg = $typeIR_of_parameterIR(parameterIR_arg))*{parameterIR_arg <- parameterIR_arg*, typeIR_arg <- typeIR_arg*}
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:170:1-174:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:174:1-178:61:
    clause 13(constraint, typeIR, typeIR') = $gen_constraints(constraint, typeIR_param*{typeIR_param <- typeIR_param*}, typeIR_arg*{typeIR_arg <- typeIR_arg*})
       -- if typeIR <: packageObjectTypeIR
       -- let package _typeId < _typeArgumentIR*{_typeArgumentIR <- _typeArgumentIR*} > { typeIR_param*{typeIR_param <- typeIR_param*} } = typeIR as packageObjectTypeIR
       -- if typeIR' <: packageObjectTypeIR
       -- let package _typeId' < _typeArgumentIR'*{_typeArgumentIR' <- _typeArgumentIR'*} > { typeIR_arg*{typeIR_arg <- typeIR_arg*} } = typeIR' as packageObjectTypeIR
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:176:1-178:15:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:180:1-182:15:
    clause 14(constraint, typeIR_param, typeIR_arg) = constraint
       -- otherwise
 
 ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:27:1-27:64:
 def $gen_constraints(constraint, typeIR*, typeIR*) : constraint =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:182:1-185:64:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:186:1-189:64:
    clause 0(constraint, typeIR_param*{typeIR_param <- typeIR_param*}, typeIR_arg*{typeIR_arg <- typeIR_arg*}) = $merge_constraints(constraint, constraint_pair*{constraint_pair <- constraint_pair*})
       -- (let constraint_pair = $gen_constraint(constraint, typeIR_param, typeIR_arg))*{constraint_pair <- constraint_pair*, typeIR_arg <- typeIR_arg*, typeIR_param <- typeIR_param*}
 
 ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:29:1-29:59:
 def $merge_constraint(constraint, constraint) : constraint =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:191:1-195:63:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:195:1-199:63:
    clause 0(constraint_pre, constraint_post) = $merge_constraint'(constraint_pre, constraint_post, typeId_pre*{typeId_pre <- typeId_pre*}, { [] })
       -- let { typeId_pre*{typeId_pre <- typeId_pre*} } = $dom_map<typeId, infer>(constraint_pre)
       -- let { typeId_post*{typeId_post <- typeId_post*} } = $dom_map<typeId, infer>(constraint_post)
@@ -19261,11 +19288,11 @@ def $merge_constraint(constraint, constraint) : constraint =
 ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:30:1-30:81:
 def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:197:1-199:15:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:201:1-203:15:
    clause 0(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = constraint
       -- if typeId*{typeId <- typeId*} matches []
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:201:1-209:66:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:205:1-213:66:
    clause 1(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = $merge_constraint'(constraint_pre, constraint_post, typeId_t*{typeId_t <- typeId_t*}, constraint_updated)
       -- if typeId*{typeId <- typeId*} matches _ :: _
       -- let typeId_h :: typeId_t*{typeId_t <- typeId_t*} = typeId*{typeId <- typeId*}
@@ -19273,7 +19300,7 @@ def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint
       -- if (?(unknown) = $find_map<typeId, infer>(constraint_post, typeId_h))
       -- let constraint_updated = $update_map<typeId, infer>(constraint, typeId_h, unknown)
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:211:1-219:79:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:215:1-223:79:
    clause 2(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = $merge_constraint'(constraint_pre, constraint_post, typeId_t*{typeId_t <- typeId_t*}, constraint_updated)
       -- if typeId*{typeId <- typeId*} matches _ :: _
       -- let typeId_h :: typeId_t*{typeId_t <- typeId_t*} = typeId*{typeId <- typeId*}
@@ -19285,7 +19312,7 @@ def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint
       -- let known as typeIR_post = infer
       -- let constraint_updated = $update_map<typeId, infer>(constraint, typeId_h, known as typeIR_post)
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:221:1-229:78:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:225:1-233:78:
    clause 3(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = $merge_constraint'(constraint_pre, constraint_post, typeId_t*{typeId_t <- typeId_t*}, constraint_updated)
       -- if typeId*{typeId <- typeId*} matches _ :: _
       -- let typeId_h :: typeId_t*{typeId_t <- typeId_t*} = typeId*{typeId <- typeId*}
@@ -19297,7 +19324,7 @@ def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint
       -- if (?(unknown) = $find_map<typeId, infer>(constraint_post, typeId_h))
       -- let constraint_updated = $update_map<typeId, infer>(constraint, typeId_h, known as typeIR_pre)
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:231:1-240:79:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:235:1-244:79:
    clause 4(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = $merge_constraint'(constraint_pre, constraint_post, typeId_t*{typeId_t <- typeId_t*}, constraint_updated)
       -- if typeId*{typeId <- typeId*} matches _ :: _
       -- let typeId_h :: typeId_t*{typeId_t <- typeId_t*} = typeId*{typeId <- typeId*}
@@ -19314,7 +19341,7 @@ def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint
       -- if Cast_impl: typeIR_pre -> typeIR_post holds
       -- let constraint_updated = $update_map<typeId, infer>(constraint, typeId_h, known as typeIR_post)
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:242:1-252:78:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:246:1-256:78:
    clause 5(constraint_pre, constraint_post, typeId*{typeId <- typeId*}, constraint) = $merge_constraint'(constraint_pre, constraint_post, typeId_t*{typeId_t <- typeId_t*}, constraint_updated)
       -- if typeId*{typeId <- typeId*} matches _ :: _
       -- let typeId_h :: typeId_t*{typeId_t <- typeId_t*} = typeId*{typeId <- typeId*}
@@ -19335,11 +19362,11 @@ def $merge_constraint'(constraint, constraint, typeId*, constraint) : constraint
 ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:31:1-31:61:
 def $merge_constraints(constraint, constraint*) : constraint =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:254:1-254:61:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:258:1-258:61:
    clause 0(constraint_pre, constraint*{constraint <- constraint*}) = constraint_pre
       -- if constraint*{constraint <- constraint*} matches []
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:256:1-263:65:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:260:1-267:65:
    clause 1(constraint_pre_0, constraint*{constraint <- constraint*}) = constraint_pre_2
       -- if constraint*{constraint <- constraint*} matches _ :: _
       -- let constraint_post_h :: constraint_post_t*{constraint_post_t <- constraint_post_t*} = constraint*{constraint <- constraint*}
@@ -19349,7 +19376,7 @@ def $merge_constraints(constraint, constraint*) : constraint =
 ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:33:1-33:48:
 def $resolve_constraint(constraint) : inference =
 
-   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:269:1-271:35:
+   ;; ../../../../../spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:273:1-275:35:
    clause 0({ typeId : infer*{infer <- infer*, typeId <- typeId*} }) = { typeId : typeIR*{typeIR <- typeIR*, typeId <- typeId*} }
       -- (let infer' = infer)*{infer <- infer*, infer' <- infer'*}
       -- (if infer' matches `KNOWN AS %`)*{infer' <- infer'*}
@@ -19649,9 +19676,9 @@ def $callable_tableApplyMethod(cursor, typingContext) : bool =
 ;; ../../../../../spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5:1-6:59:
 def $callableId_IR(nameIR, parameterListIR) : callableId =
 
-   ;; ../../../../../spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:8:1-10:36:
+   ;; ../../../../../spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:8:1-10:48:
    clause 0(nameIR, parameterIR*{parameterIR <- parameterIR*}) = nameIR ( id*{id <- id*} )
-      -- (let _annotationList _direction _typeIR id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, id <- id*, parameterIR <- parameterIR*}
+      -- (let id = $id_of_parameterIR(parameterIR))*{id <- id*, parameterIR <- parameterIR*}
 
 ;; ../../../../../spectec/specs/p4/6-dynamic-runtime/6.1-storage-reference.spectec:6:1-10:44:
 syntax storageReference = 
@@ -21611,7 +21638,7 @@ relation Decl_inst: instContext store |- declarationIR : instContext store
    rule packageTypeDeclarationIR: IC_0 STO |- declarationIR : IC_2 STO
       -- if declarationIR <: packageTypeDeclarationIR
       -- let annotationList package nameIR < typeParameterListIR , typeParameterListIR_inferred > ( parameterIR*{parameterIR <- parameterIR*} ) ; = declarationIR as packageTypeDeclarationIR
-      -- (let _annotationList _direction typeIR _id _parameterInitializerOptIR = parameterIR)*{_annotationList <- _annotationList*, _direction <- _direction*, _id <- _id*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, parameterIR <- parameterIR*, typeIR <- typeIR*}
+      -- (let typeIR = $typeIR_of_parameterIR(parameterIR))*{parameterIR <- parameterIR*, typeIR <- typeIR*}
       -- let packageObjectTypeDefIR = package nameIR < typeParameterListIR , typeParameterListIR_inferred > { typeIR*{typeIR <- typeIR*} }
       -- let IC_1 = $add_typeDef_i(global, IC_0, nameIR, packageObjectTypeDefIR as typeDefIR)
       -- let callableId = $callableId_IR(nameIR, parameterIR*{parameterIR <- parameterIR*})
@@ -21751,14 +21778,14 @@ relation Constructor_call: cursor instContext store |- constructorDef < typeArgu
       -- let theta = { typeParameterIR : typeArgumentIR*{typeArgumentIR <- typeArgumentIR*, typeParameterIR <- typeParameterIR*} }
       -- let IC_callee_1 = IC_callee_0[block.type = theta]
       -- let given constructorParameterIR_aligned*{constructorParameterIR_aligned <- constructorParameterIR_aligned*} default constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} = $align_parameterListIR(constructorParameterIR*{constructorParameterIR <- constructorParameterIR*}, argumentIR*{argumentIR <- argumentIR*}, id_default*{id_default <- id_default*}, id_optional*{id_optional <- id_optional*})
-      -- (let _annotationList _direction _typeIR id_aligned _parameterInitializerOptIR = constructorParameterIR_aligned)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
+      -- (let id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*{constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
       -- rel Copy_in_inst: STO_0 p IC argumentIR*{argumentIR <- argumentIR*} @ p_callee IC_callee_1 id_aligned*{id_aligned <- id_aligned*} ~> STO_1 IC_callee_2
       -- rel Copy_in_inst_default: STO_0 p IC @ p_callee IC_callee_2 constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} ~> STO_2 IC_callee_3
       -- rel ExternMethods_inst: IC_callee_3 |- externMethodPrototypeIR*{externMethodPrototypeIR <- externMethodPrototypeIR*} : IC_callee_4
       -- let { callableId : callableDef*{callableDef <- callableDef*, callableId <- callableId*} } = IC_callee_4.block.callable
       -- (if callableDef <: externMethodDef)*{callableDef <- callableDef*}
       -- (let externMethodDef = callableDef as externMethodDef)*{callableDef <- callableDef*, externMethodDef <- externMethodDef*}
-      -- (let _annotationList' _direction' _typeIR' id_cparam _parameterInitializerOptIR' = constructorParameterIR)*{_annotationList' <- _annotationList'*, _direction' <- _direction'*, _parameterInitializerOptIR' <- _parameterInitializerOptIR'*, _typeIR' <- _typeIR'*, constructorParameterIR <- constructorParameterIR*, id_cparam <- id_cparam*}
+      -- (let id_cparam = $id_of_parameterIR(constructorParameterIR))*{constructorParameterIR <- constructorParameterIR*, id_cparam <- id_cparam*}
       -- (let value?{value <- value?} = $find_map<id, value>(IC_callee_4.block.frame, id_cparam))*{id_cparam <- id_cparam*, value? <- value?*}
       -- (if value?{value <- value?} matches (_))*{value? <- value?*}
       -- (let ?(value_cparam) = value?{value <- value?})*{value? <- value?*, value_cparam <- value_cparam*}
@@ -21778,7 +21805,7 @@ relation Constructor_call: cursor instContext store |- constructorDef < typeArgu
       -- let theta_parser = { typeParameterIR : typeArgumentIR*{typeArgumentIR <- typeArgumentIR*, typeParameterIR <- typeParameterIR*} }
       -- let IC_callee_1 = IC_callee_0[block.type = theta_parser]
       -- let given constructorParameterIR_aligned*{constructorParameterIR_aligned <- constructorParameterIR_aligned*} default constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} = $align_parameterListIR(constructorParameterIR*{constructorParameterIR <- constructorParameterIR*}, argumentIR*{argumentIR <- argumentIR*}, id_default*{id_default <- id_default*}, id_optional*{id_optional <- id_optional*})
-      -- (let _annotationList _direction _typeIR id_aligned _parameterInitializerOptIR = constructorParameterIR_aligned)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
+      -- (let id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*{constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
       -- rel Copy_in_inst: STO_0 p IC argumentIR*{argumentIR <- argumentIR*} @ p_callee IC_callee_1 id_aligned*{id_aligned <- id_aligned*} ~> STO_1 IC_callee_2
       -- rel Copy_in_inst_default: STO_0 p IC @ p_callee IC_callee_2 constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} ~> STO_2 IC_callee_3
       -- rel ParserLocalDecls_inst: IC_callee_3 STO_2 |- parserLocalDeclarationIR*{parserLocalDeclarationIR <- parserLocalDeclarationIR*} : IC_local STO_3 parserLocalDeclarationIR_inst*{parserLocalDeclarationIR_inst <- parserLocalDeclarationIR_inst*}
@@ -21797,7 +21824,7 @@ relation Constructor_call: cursor instContext store |- constructorDef < typeArgu
       -- let theta_control = { typeParameterIR : typeArgumentIR*{typeArgumentIR <- typeArgumentIR*, typeParameterIR <- typeParameterIR*} }
       -- let IC_callee_1 = IC_callee_0[block.type = theta_control]
       -- let given constructorParameterIR_aligned*{constructorParameterIR_aligned <- constructorParameterIR_aligned*} default constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} = $align_parameterListIR(constructorParameterIR*{constructorParameterIR <- constructorParameterIR*}, argumentIR*{argumentIR <- argumentIR*}, id_default*{id_default <- id_default*}, id_optional*{id_optional <- id_optional*})
-      -- (let _annotationList _direction _typeIR id_aligned _parameterInitializerOptIR = constructorParameterIR_aligned)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
+      -- (let id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*{constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
       -- rel Copy_in_inst: STO_0 p IC argumentIR*{argumentIR <- argumentIR*} @ p_callee IC_callee_1 id_aligned*{id_aligned <- id_aligned*} ~> STO_1 IC_callee_2
       -- rel Copy_in_inst_default: STO_0 p IC @ p_callee IC_callee_2 constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} ~> STO_2 IC_callee_3
       -- rel ControlLocalDecls_inst: IC_callee_3 STO_2 |- controlLocalDeclarationIR*{controlLocalDeclarationIR <- controlLocalDeclarationIR*} : IC_local_0 STO_3 controlLocalDeclarationIR_inst*{controlLocalDeclarationIR_inst <- controlLocalDeclarationIR_inst*}
@@ -21818,7 +21845,7 @@ relation Constructor_call: cursor instContext store |- constructorDef < typeArgu
       -- let IC_callee_0 = $inherit_i(global, IC)
       -- let IC_callee_1 = IC_callee_0[block.type = { typeParameterIR : typeArgumentIR*{typeArgumentIR <- typeArgumentIR*, typeParameterIR <- typeParameterIR*} }]
       -- let given constructorParameterIR_aligned*{constructorParameterIR_aligned <- constructorParameterIR_aligned*} default constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} = $align_parameterListIR(constructorParameterIR*{constructorParameterIR <- constructorParameterIR*}, argumentIR*{argumentIR <- argumentIR*}, id_default*{id_default <- id_default*}, id_optional*{id_optional <- id_optional*})
-      -- (let _annotationList _direction _typeIR id_aligned _parameterInitializerOptIR = constructorParameterIR_aligned)*{_annotationList <- _annotationList*, _direction <- _direction*, _parameterInitializerOptIR <- _parameterInitializerOptIR*, _typeIR <- _typeIR*, constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
+      -- (let id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*{constructorParameterIR_aligned <- constructorParameterIR_aligned*, id_aligned <- id_aligned*}
       -- rel Copy_in_inst: STO_0 p IC argumentIR*{argumentIR <- argumentIR*} @ p_callee IC_callee_1 id_aligned*{id_aligned <- id_aligned*} ~> STO_1 IC_callee_2
       -- rel Copy_in_inst_default: STO_1 p IC @ p_callee IC_callee_2 constructorParameterIR_default*{constructorParameterIR_default <- constructorParameterIR_default*} ~> STO_2 IC_callee_3
       -- let theta_package = IC_callee_3.block.type

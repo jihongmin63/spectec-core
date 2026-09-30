@@ -1372,6 +1372,11 @@ syntax parserStateList =
   | parserState
   | parserStateList parserState
 
+dec $name_of_parserState(parserState) : name
+  hint(prose_in "the name of" %0)
+
+def $name_of_parserState(_ STATE name `{_ _`}) = name
+
 dec $flatten_parserStateList(parserStateList) : parserState*
   hint(prose_in %0 "flattened")
 
@@ -2704,6 +2709,16 @@ dec $id_of_parameterIR(parameterIR) : id
   hint(prose_in "the identifier of" %0)
 
 def $id_of_parameterIR(_ _ _ id _) = id
+
+dec $direction_of_parameterIR(parameterIR) : direction
+  hint(prose_in "the direction of" %0)
+
+def $direction_of_parameterIR(_ direction _ _ _) = direction
+
+dec $typeIR_of_parameterIR(parameterIR) : typeIR
+  hint(prose_in "the type of" %0)
+
+def $typeIR_of_parameterIR(_ _ typeIR _ _) = typeIR
 
 dec $is_default_parameterIR(parameterIR) : bool
   hint(prose_true %0 "is a parameter with a default value")
@@ -5495,6 +5510,17 @@ syntax tableActionIR =
     `(parameterListIR ',' parameterListIR`)
     ';'
 
+dec $tableActionReferenceIR_of_tableActionIR(tableActionIR)
+  : tableActionReferenceIR
+  hint(prose_in "the action reference of" %0)
+
+def $tableActionReferenceIR_of_tableActionIR(_
+                                             tableActionReferenceIR
+                                             '#'
+                                             `(_ ',' _`)
+                                             ';')
+  = tableActionReferenceIR
+
 syntax tableActionListIR = tableActionIR*
 
 syntax tableEntryPriorityIR =
@@ -5681,7 +5707,7 @@ def $align_parameterListIR(parameterIR*,
         = $partition_parameterListIR(parameterIR*,
                                      nameIR_default*,
                                      nameIR_optional*)
-  -- (if (_ _ _ nameIR_given _ = parameterIR_given))*
+  -- (if (nameIR_given = $id_of_parameterIR(parameterIR_given)))*
   -- if parameterIR_given_aligned*
         = $align_parameterListIR_given(`{(nameIR_given ':' parameterIR_given)*`},
                                        parameterIR_given*,
@@ -7776,7 +7802,8 @@ rule CallableType_wf/actionTypeIR:
   B |- _ ACTION _ `(parameterIR*`)
   -- (ParameterType_wf: B |- parameterIR)*
   -- (if (~$is_optional_parameterIR(parameterIR)))*
-  -- (if (_ direction typeIR _ _ = parameterIR))*
+  -- (if (direction = $direction_of_parameterIR(parameterIR)))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- if $directionless_trailing(direction*)
   -- (if $nestable_action(typeIR))*
 
@@ -7797,7 +7824,7 @@ rule CallableType_wf/definedFunctionTypeIR:
   B |- FUNCTION _ `(parameterIR*`) ':' typeIR_ret
   -- (ParameterType_wf: B |- parameterIR)*
   -- (if (~$is_optional_parameterIR(parameterIR)))*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_definedFunction(typeIR))*
   -- ReturnType_wf: B |- typeIR_ret
 
@@ -7821,7 +7848,7 @@ def $nestable_externFunction(_) = true
 rule CallableType_wf/externFunctionTypeIR:
   B |- EXTERN_FUNCTION _ `(parameterIR*`) ':' typeIR_ret
   -- (ParameterType_wf: B |- parameterIR)*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_externFunction(typeIR))*
   -- ReturnType_wf: B |- typeIR_ret
 
@@ -7850,7 +7877,7 @@ def $nestable_externMethod(_) = true
 rule CallableType_wf/non-abstract:
   B |- EXTERN_METHOD _ `(parameterIR*`) ':' typeIR_ret
   -- (ParameterType_wf: B |- parameterIR)*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_externMethod(typeIR))*
   -- ReturnType_wf: B |- typeIR_ret
 
@@ -7858,7 +7885,7 @@ rule CallableType_wf/abstract:
   B |- EXTERN_METHOD ABSTRACT _ `(parameterIR*`) ':' typeIR_ret
   -- (ParameterType_wf: B |- parameterIR)*
   -- (if (~$is_optional_parameterIR(parameterIR)))*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_externMethod(typeIR))*
   -- ReturnType_wf: B |- typeIR_ret
 
@@ -7883,7 +7910,7 @@ rule CallableType_wf/parserApplyMethodTypeIR:
   B |- PARSER_APPLY `(parameterIR*`)
   -- (ParameterType_wf: B |- parameterIR)*
   -- (if (~$is_optional_parameterIR(parameterIR)))*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_parserApplyMethod(typeIR))*
 
 dec $nestable_controlApplyMethod(typeIR) : bool
@@ -7905,7 +7932,7 @@ rule CallableType_wf/controlApplyMethodTypeIR:
   B |- CONTROL_APPLY `(parameterIR*`)
   -- (ParameterType_wf: B |- parameterIR)*
   -- (if (~$is_optional_parameterIR(parameterIR)))*
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_controlApplyMethod(typeIR))*
 
 rule CallableType_wf/tableApplyMethodTypeIR:
@@ -7949,7 +7976,7 @@ rule ConstructorType_wf/externObjectTypeIR:
   -- (ConstructorParameterType_wf: B |- parameterIR)*
   -- Type_wf: B |- typeIR_object
   -- if externObjectTypeIR = $unroll_typeIR(typeIR_object)
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_constructor_extern(typeIR))*
 
 dec $nestable_constructor_parser(typeIR) : bool
@@ -7973,7 +8000,7 @@ rule ConstructorType_wf/parserObjectTypeIR:
   -- (if (~$is_optional_parameterIR(parameterIR)))*
   -- Type_wf: B |- typeIR_object
   -- if parserObjectTypeIR = $unroll_typeIR(typeIR_object)
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_constructor_parser(typeIR))*
 
 dec $nestable_constructor_control(typeIR) : bool
@@ -7997,7 +8024,7 @@ rule ConstructorType_wf/controlObjectTypeIR:
   -- (if (~$is_optional_parameterIR(parameterIR)))*
   -- Type_wf: B |- typeIR_object
   -- if controlObjectTypeIR = $unroll_typeIR(typeIR_object)
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_constructor_control(typeIR))*
 
 rule ConstructorType_wf/tableObjectTypeIR:
@@ -8021,7 +8048,7 @@ rule ConstructorType_wf/packageObjectTypeIR:
   -- (ConstructorParameterType_wf: B |- parameterIR)*
   -- Type_wf: B |- typeIR_object
   -- if packageObjectTypeIR = $unroll_typeIR(typeIR_object)
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- (if $nestable_constructor_package(typeIR))*
 
 dec $definable_constructor(typeIR) : bool
@@ -12699,7 +12726,7 @@ rule Decl_ok/packageTypeDeclaration:
   -- ConstructorParameterListOpt_ok:
        TC_2 |- `(parameterList`) : TC_3 constructorParameterIR* '#' typeId_impl*
   -- if nameIR = $name(name)
-  -- (if (_ _ typeIR_package_inner _ _ = constructorParameterIR))*
+  -- (if (typeIR_package_inner = $typeIR_of_parameterIR(constructorParameterIR)))*
   -- if packageObjectTypeDefIR
         = PACKAGE
           nameIR
@@ -13188,7 +13215,7 @@ rule ParserState_ok:
 rule ParserStateList_ok:
   TC |- parserStateList : parserStateIR*
   -- if parserState* = $flatten_parserStateList(parserStateList)
-  -- (if (_ STATE name_state `{_ _`} = parserState))*
+  -- (if (name_state = $name_of_parserState(parserState)))*
   -- (if (nameIR_state = $name(name_state)))*
   -- if $distinct_<nameIR>(nameIR_state*)
   -- if "start" <- nameIR_state*
@@ -13989,7 +14016,8 @@ def $insert_NoAction_tablePropertyIR(TBLC_0,
                                      tablePropertyIR_h :: tablePropertyIR_t*)
   = (TBLC_1, tablePropertyIR_h_updated :: tablePropertyIR_t*)
   -- if ACTIONS '=' `{tableActionIR*`} = tablePropertyIR_h
-  -- (if (_ tableActionReferenceIR '#' `(_ ',' _`) ';' = tableActionIR))*
+  -- (if (tableActionReferenceIR
+         = $tableActionReferenceIR_of_tableActionIR(tableActionIR)))*
   -- if tableActionReferenceIR_NoAction = ('.' "NoAction") eps `(eps`)
   -- if ~(tableActionReferenceIR_NoAction <- tableActionReferenceIR*)
   -- if TBLC_1 = $add_action_tbl(TBLC_0, '.' "NoAction", eps, eps)
@@ -14002,7 +14030,8 @@ def $insert_NoAction_tablePropertyIR(TBLC_0,
                                      tablePropertyIR_h :: tablePropertyIR_t*)
   = (TBLC_0, tablePropertyIR_h :: tablePropertyIR_t*)
   -- if ACTIONS '=' `{tableActionIR*`} = tablePropertyIR_h
-  -- (if (_ tableActionReferenceIR '#' `(_ ',' _`) ';' = tableActionIR))*
+  -- (if (tableActionReferenceIR
+         = $tableActionReferenceIR_of_tableActionIR(tableActionIR)))*
   -- if tableActionReferenceIR_NoAction = ('.' "NoAction") eps `(eps`)
   -- if (tableActionReferenceIR_NoAction <- tableActionReferenceIR*)
 
@@ -14356,15 +14385,19 @@ def $gen_constraint(constraint,
                     PARSER _ `<_`> `(parameterIR_param*`),
                     PARSER _ `<_`> `(parameterIR_arg*`))
   = $gen_constraints(constraint, typeIR_param*, typeIR_arg*)
-  -- (if (_ direction typeIR_param _ _ = parameterIR_param))*
-  -- (if (_ direction typeIR_arg _ _ = parameterIR_arg))*
+  -- (if (direction = $direction_of_parameterIR(parameterIR_param)))*
+  -- (if (typeIR_param = $typeIR_of_parameterIR(parameterIR_param)))*
+  -- (if (direction = $direction_of_parameterIR(parameterIR_arg)))*
+  -- (if (typeIR_arg = $typeIR_of_parameterIR(parameterIR_arg)))*
 
 def $gen_constraint(constraint,
                     CONTROL _ `<_`> `(parameterIR_param*`),
                     CONTROL _ `<_`> `(parameterIR_arg*`))
   = $gen_constraints(constraint, typeIR_param*, typeIR_arg*)
-  -- (if (_ direction typeIR_param _ _ = parameterIR_param))*
-  -- (if (_ direction typeIR_arg _ _ = parameterIR_arg))*
+  -- (if (direction = $direction_of_parameterIR(parameterIR_param)))*
+  -- (if (typeIR_param = $typeIR_of_parameterIR(parameterIR_param)))*
+  -- (if (direction = $direction_of_parameterIR(parameterIR_arg)))*
+  -- (if (typeIR_arg = $typeIR_of_parameterIR(parameterIR_arg)))*
 
 def $gen_constraint(constraint,
                     PACKAGE _ `<_`> `{typeIR_param*`},
@@ -14794,7 +14827,7 @@ rule CallableType_ok/parserApplyMethodTypeIR:
   -- if typeIR_base = $type_of_typedExpressionIR(typedExpressionIR_base)
   -- if PARSER _ `<_`> `(parameterIR*`) = $unroll_typeIR(typeIR_base)
   -- if parserApplyMethodTypeIR = PARSER_APPLY `(parameterIR*`)
-  -- (if (_ _ _ id_param _ = parameterIR))*
+  -- (if (id_param = $id_of_parameterIR(parameterIR)))*
   -- if callableId = "apply" `(id_param*`)
   -- if callTargetKey = $callTargetKey("apply", argumentIR*)
   -- if _ ':' _ '#' id_default* '#' id_optional*
@@ -14811,7 +14844,7 @@ rule CallableType_ok/controlApplyMethodTypeIR:
   -- if typeIR_base = $type_of_typedExpressionIR(typedExpressionIR_base)
   -- if CONTROL _ `<_`> `(parameterIR*`) = $unroll_typeIR(typeIR_base)
   -- if controlApplyMethodTypeIR = CONTROL_APPLY `(parameterIR*`)
-  -- (if (_ _ _ id_param _ = parameterIR))*
+  -- (if (id_param = $id_of_parameterIR(parameterIR)))*
   -- if callableId = "apply" `(id_param*`)
   -- if callTargetKey = $callTargetKey("apply", argumentIR*)
   -- if _ ':' _ '#' id_default* '#' id_optional*
@@ -15147,7 +15180,7 @@ dec $callableId_IR(nameIR, parameterListIR) : callableId
   hint(prose_in "the callable identifier for" %0 `(%1`))
 
 def $callableId_IR(nameIR, parameterIR*) = nameIR `(id*`)
-  -- (if (_ _ _ id _ = parameterIR))*
+  -- (if (id = $id_of_parameterIR(parameterIR)))*
 ;; === 6-dynamic-runtime/6.1-storage-reference.spectec ===
 syntax storageReference =
   | referenceExpressionIR
@@ -17162,7 +17195,7 @@ rule Decl_inst/packageTypeDeclarationIR:
        `(parameterIR*`)
        ';'
     : IC_2 STO
-  -- (if (_ _ typeIR _ _ = parameterIR))*
+  -- (if (typeIR = $typeIR_of_parameterIR(parameterIR)))*
   -- if packageObjectTypeDefIR
         = PACKAGE
           nameIR
@@ -17776,7 +17809,7 @@ rule Constructor_call/externConstructorDef:
                                  argumentIR*,
                                  id_default*,
                                  id_optional*)
-  -- (if (_ _ _ id_aligned _ = constructorParameterIR_aligned))*
+  -- (if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned)))*
   -- Copy_in_inst:
        STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
          ~> STO_1 IC_callee_2
@@ -17785,7 +17818,7 @@ rule Constructor_call/externConstructorDef:
          ~> STO_2 IC_callee_3
   -- ExternMethods_inst: IC_callee_3 |- externMethodPrototypeIR* : IC_callee_4
   -- if `{(callableId ':' externMethodDef)*`} = IC_callee_4.BLOCK.CALLABLE
-  -- (if (_ _ _ id_cparam _ = constructorParameterIR))*
+  -- (if (id_cparam = $id_of_parameterIR(constructorParameterIR)))*
   -- (if (value_cparam
          = $find_map<id, value>(IC_callee_4.BLOCK.FRAME, id_cparam)))*
   -- if objectState = $init_objectState(nameIR, typeArgumentIR*, value_cparam*)
@@ -17822,7 +17855,7 @@ rule Constructor_call/parserConstructorDef:
                                  argumentIR*,
                                  id_default*,
                                  id_optional*)
-  -- (if (_ _ _ id_aligned _ = constructorParameterIR_aligned))*
+  -- (if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned)))*
   -- Copy_in_inst:
        STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
          ~> STO_1 IC_callee_2
@@ -17866,7 +17899,7 @@ rule Constructor_call/controlConstructorDef:
                                  argumentIR*,
                                  id_default*,
                                  id_optional*)
-  -- (if (_ _ _ id_aligned _ = constructorParameterIR_aligned))*
+  -- (if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned)))*
   -- Copy_in_inst:
        STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
          ~> STO_1 IC_callee_2
@@ -17911,7 +17944,7 @@ rule Constructor_call/packageConstructorDef:
                                  argumentIR*,
                                  id_default*,
                                  id_optional*)
-  -- (if (_ _ _ id_aligned _ = constructorParameterIR_aligned))*
+  -- (if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned)))*
   -- Copy_in_inst:
        STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
          ~> STO_1 IC_callee_2
