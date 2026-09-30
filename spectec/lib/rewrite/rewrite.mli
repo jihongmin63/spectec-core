@@ -4,6 +4,8 @@ module To_ctrs = To_ctrs
 module Maude_ident = Maude_ident
 module To_maude = To_maude
 module Maude_sorts = Maude_sorts
+module Maude_run = Maude_run
+module Of_maude = Of_maude
 
 type target = Pipeline.target = Analysis | Termination_analysis | Execution
 
