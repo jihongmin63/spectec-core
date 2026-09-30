@@ -174,6 +174,7 @@ let command =
       ("struct", structure_command);
       ("annotate", annotate_command);
       ("splice", splice_command);
+      ("rewrite", Rewrite_cli.Rewrite_command.command);
       (P4.name, P4.command);
       (Impty.name, Impty.command);
     ]
