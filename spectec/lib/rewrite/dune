@@ -1,0 +1,6 @@
+(include_subdirs unqualified)
+
+(library
+ (name rewrite)
+ (public_name spectec.rewrite)
+ (libraries spectec.lang spectec.common spectec.lang.xl bignum.bigint unix))
