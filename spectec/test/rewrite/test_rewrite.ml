@@ -12,6 +12,7 @@ module Aprove = Rewrite.Aprove
 module Subproc = Rewrite.Subproc
 module Itrs = Rewrite.Itrs
 module Qdp = Rewrite.Qdp
+module Termination = Rewrite.Termination
 
 let failures = ref 0
 
@@ -642,6 +643,140 @@ let () =
 (* Aprove.proof_tree: exactly the outline, with the obligations behind it and
    the temp-file path in front of it left out -- the path is a fresh name on
    every run and would make two identical proofs compare unequal. *)
+let () =
+  let tree = Aprove.proof_tree aprove_killed_run in
+  check "tree/starts-at-commit-id"
+    (String.starts_with ~prefix:"# AProVE Commit ID:" tree);
+  check "tree/keeps-steps" (Subproc.contains tree "(1) DependencyPairsProof");
+  check "tree/keeps-sub-verdict" (Subproc.contains tree "(5) YES");
+  check "tree/drops-temp-path" (not (Subproc.contains tree "spectec_aprove123"));
+  check "tree/drops-separator"
+    (not (Subproc.contains tree "----------------------------------------"));
+  check "tree/drops-obligations" (not (Subproc.contains tree "Obligation:"));
+  check "tree/no-trailing-blank" (String.trim tree = tree);
+  (* No echo at all -- a parse error, a crashed JVM -- is an empty tree, which
+     is what [Termination.report] turns into [None] rather than a blank file. *)
+  check "tree/no-echo-empty" (Aprove.proof_tree "MAYBE\n" = "")
+
+(* Termination.budget_ladder: the budgets a search tries, ascending. AProVE
+   announces at its deadline, so a rung costs its own budget -- the ladder must
+   start small, grow fast enough that overshooting stays cheap, and END AT THE
+   CAP so a search that runs out of rungs is exactly the single capped run it
+   replaces. *)
+let () =
+  check "ladder/default-cap"
+    (Termination.budget_ladder ~cap:300 () = [ 5; 20; 80; 300 ]);
+  check "ladder/big-cap"
+    (Termination.budget_ladder ~cap:1800 () = [ 5; 20; 80; 320; 1280; 1800 ]);
+  (* a cap that is already a rung is not repeated *)
+  check "ladder/cap-on-a-rung"
+    (Termination.budget_ladder ~cap:80 () = [ 5; 20; 80 ]);
+  (* ...and one that is not lands as the final rung, never overshooting it *)
+  check "ladder/cap-off-a-rung"
+    (Termination.budget_ladder ~cap:100 () = [ 5; 20; 80; 100 ]);
+  check "ladder/cap-below-first-rung"
+    (Termination.budget_ladder ~cap:3 () = [ 3 ]);
+  check "ladder/last-rung-is-cap"
+    (List.for_all
+       (fun cap ->
+         let l = Termination.budget_ladder ~cap () in
+         l <> [] && List.nth l (List.length l - 1) = cap)
+       [ 1; 5; 6; 20; 21; 99; 300; 601; 1800 ]);
+  check "ladder/ascending"
+    (List.for_all
+       (fun cap ->
+         let l = Termination.budget_ladder ~cap () in
+         fst
+           (List.fold_left
+              (fun (ok, prev) b -> (ok && b > prev, b))
+              (true, 0) l))
+       [ 5; 20; 100; 300; 1800 ])
+
+(* [from] raises the first rung, for a region already measured to sit above it.
+   The default has to stay exactly the old ladder, or every recorded second
+   silently changes meaning. *)
+let () =
+  check "ladder/from-default-is-the-old-ladder"
+    (Termination.budget_ladder ~from:5 ~cap:1800 ()
+    = Termination.budget_ladder ~cap:1800 ());
+  (* the point of the option: one run, no climb through budgets already known
+     to be too small *)
+  check "ladder/from-equal-to-cap-is-a-single-run"
+    (Termination.budget_ladder ~from:1280 ~cap:1280 () = [ 1280 ]);
+  check "ladder/from-skips-lower-rungs"
+    (Termination.budget_ladder ~from:320 ~cap:1800 () = [ 320; 1280; 1800 ]);
+  (* still ends at the cap, and never overshoots it *)
+  check "ladder/from-above-cap-collapses-to-cap"
+    (Termination.budget_ladder ~from:1280 ~cap:300 () = [ 300 ]);
+  check "ladder/from-last-rung-is-cap"
+    (List.for_all
+       (fun (from, cap) ->
+         let l = Termination.budget_ladder ~from ~cap () in
+         l <> [] && List.nth l (List.length l - 1) = cap)
+       [ (1, 5); (80, 80); (320, 1800); (1280, 1280); (1280, 300) ])
+
+(* A ladder path reports two different times: [secs] is the answering/final
+   rung retained by the historical TSV column, while [total_secs] is the real
+   wall spent finding it. Every rung stays visible so the difference is
+   attributable rather than becoming an unexplained gap in a sweep log. *)
+let () =
+  let rungs : Termination.rung list =
+    [
+      { budget = 5; verdict = Timeout; secs = 5.25; total_secs = 5.25 };
+      { budget = 20; verdict = Timeout; secs = 20.5; total_secs = 20.5 };
+      { budget = 80; verdict = Yes; secs = 40.0; total_secs = 40.0 };
+    ]
+  in
+  let step = Termination.step_of_rungs Termination.Integer_trs rungs "" in
+  check "ladder-step/keeps-final-rung-time" (step.secs = 40.0);
+  check "ladder-step/sums-real-search-time" (step.total_secs = 65.75);
+  check "ladder-step/keeps-every-rung" (step.rungs = rungs);
+  check_str "ladder-step/prints-attributable-total"
+    (Termination.string_of_step step)
+    "itrs:YES@40.0s(total=65.8s; \
+     rungs=5:TIMEOUT@5.2s,20:TIMEOUT@20.5s,80:YES@40.0s)"
+
+let () =
+  (* A single final rung can still spend additional wall time streaming the
+     dependency-pair obligations needed by the child split. Keep the historical
+     proof-tree time before [total=], but make that capture tail visible. *)
+  let rung : Termination.rung =
+    { budget = 5; verdict = Timeout; secs = 5.0; total_secs = 6.25 }
+  in
+  let step = Termination.step_of_rungs Termination.Whole_trs [ rung ] "" in
+  check_str "ladder-step/prints-single-rung-capture-tail"
+    (Termination.string_of_step step)
+    "whole:TIMEOUT@5.0s(total=6.2s; rungs=5:TIMEOUT@5.0s)"
+
+(* Termination.decisive: which rung verdict ends the climb. Only an answer
+   about the TRS does. An Error must NOT: AProVE at a budget too small to
+   finish prints no verdict line at all, which Aprove.check reports as an
+   Error that reads exactly like a crashed run -- and the same TRS answers at
+   the next rung. Stopping (or jumping to the cap) on Error skips the rung
+   that would have answered. *)
+let () =
+  check "decisive/yes" (Termination.decisive Aprove.Yes);
+  check "decisive/no" (Termination.decisive Aprove.No);
+  check "decisive/maybe" (not (Termination.decisive Aprove.Maybe));
+  check "decisive/timeout" (not (Termination.decisive Aprove.Timeout));
+  check "decisive/no-verdict-line-keeps-climbing"
+    (not
+       (Termination.decisive
+          (Aprove.Error "no YES/NO/MAYBE line in the AProVE output")));
+  check "decisive/any-error-keeps-climbing"
+    (not (Termination.decisive (Aprove.Error "anything at all")))
+
+(* ------------------------------------------------------------------------- *)
+(* Qdp: reading AProVE's dependency-graph children back out of a run, and
+   re-posing one of them as a problem of its own. Every step here is text
+   parsing against a format we do not control, and each of the three has a
+   failure mode that is silent rather than loud: a tree misread reports a closed
+   child as open (or worse, an open one as closed), an echo misread builds a
+   child out of the wrong rules, and an identifier misclassified as a constant
+   narrows the problem so the proof says less than it claims. *)
+
+(* One whole run: verdict, tree, then the obligation echo. Child (5) closed,
+   child (8) did not -- the case the split exists for. *)
 let aprove_split_run =
   "KILLED\n\
    proof of /tmp/x.trs\n\
@@ -874,6 +1009,163 @@ let () =
   | Ok _ -> check "qdp/unknown-identifier-refused" false
   | Error msg ->
       check "qdp/unknown-identifier-refused" (Subproc.contains msg "mystery")
+
+let () =
+  (* The final whole-system rung already streams the proof tree. When child
+     splitting is enabled, keep that process alive just long enough to capture
+     its open obligation; starting a second whole-system run doubles the hard
+     part before the child itself is even tried. *)
+  let counter = Filename.temp_file "spectec_aprove_count" ".txt" in
+  let fake = Filename.temp_file "spectec_aprove_fake" ".sh" in
+  let cleanup () =
+    List.iter
+      (fun path -> try Sys.remove path with Sys_error _ -> ())
+      [ counter; fake ]
+  in
+  Fun.protect ~finally:cleanup (fun () ->
+      let oc = open_out counter in
+      output_string oc "0\n";
+      close_out oc;
+      let script =
+        Printf.sprintf
+          {|#!/bin/sh
+n=$(cat %s)
+n=$((n + 1))
+printf '%%s\n' "$n" > %s
+case "$1" in
+  *.qdp) printf 'YES\n' ;;
+  *) cat <<'OUT'
+KILLED
+proof of /tmp/fake.trs
+# AProVE Commit ID: fake
+(0) QTRS
+(1) DependencyPairsProof [EQUIVALENT, 0 ms]
+(2) QDP
+(3) DependencyGraphProof [EQUIVALENT, 0 ms]
+(4) AND
+    (8) QDP
+
+----------------------------------------
+
+(8)
+Obligation:
+Q DP problem:
+The TRS P consists of the following rules:
+  D_F(cons(x0, x1)) -> D_F(x1)
+The TRS R consists of the following rules:
+  d_f(cons(x0, x1)) -> d_f(x1)
+Q is empty.
+OUT
+    printf 'We have to consider all minimal (P,Q,R)-chains.'
+  ;;
+esac
+|}
+          (Filename.quote counter) (Filename.quote counter)
+      in
+      let oc = open_out fake in
+      output_string oc script;
+      close_out oc;
+      Unix.chmod fake 0o755;
+      let sys =
+        system
+          [
+            rule (app "$f" [ app "cons" [ v "h"; v "t" ] ]) (app "$f" [ v "t" ]);
+          ]
+      in
+      let report =
+        Termination.check ~aprove_bin:fake ~budget:1 ~budget_from:1
+          ~integer_retry:false ~roots:[ "$f" ] sys
+      in
+      let ic = open_in counter in
+      let invocations = int_of_string (input_line ic) in
+      close_in ic;
+      check "termination/split-reuses-final-whole-run"
+        (report.verdict = Termination.Yes && invocations = 2))
+
+let () =
+  (* AProVE can reach EOF before echoing an obligation for every open leaf.
+     Reusing that incomplete run would silently skip the child split. Retry the
+     whole export once in capture mode, then pose the recovered child. *)
+  let counter = Filename.temp_file "spectec_aprove_count" ".txt" in
+  let fake = Filename.temp_file "spectec_aprove_fake" ".sh" in
+  let cleanup () =
+    List.iter
+      (fun path -> try Sys.remove path with Sys_error _ -> ())
+      [ counter; fake ]
+  in
+  Fun.protect ~finally:cleanup (fun () ->
+      let oc = open_out counter in
+      output_string oc "0\n";
+      close_out oc;
+      let script =
+        Printf.sprintf
+          {|#!/bin/sh
+n=$(cat %s)
+n=$((n + 1))
+printf '%%s\n' "$n" > %s
+case "$1" in
+  *.qdp) printf 'YES\n' ;;
+  *)
+    cat <<'TREE'
+KILLED
+proof of /tmp/fake.trs
+# AProVE Commit ID: fake
+(0) QTRS
+(1) DependencyPairsProof [EQUIVALENT, 0 ms]
+(2) QDP
+(3) DependencyGraphProof [EQUIVALENT, 0 ms]
+(4) AND
+    (8) QDP
+
+----------------------------------------
+TREE
+    if [ "$n" -ge 2 ]; then
+      cat <<'OBLIGATION'
+
+(8)
+Obligation:
+Q DP problem:
+The TRS P consists of the following rules:
+  D_F(cons(x0, x1)) -> D_F(x1)
+The TRS R consists of the following rules:
+  d_f(cons(x0, x1)) -> d_f(x1)
+Q is empty.
+We have to consider all minimal (P,Q,R)-chains.
+----------------------------------------
+OBLIGATION
+    fi
+  ;;
+esac
+|}
+          (Filename.quote counter) (Filename.quote counter)
+      in
+      let oc = open_out fake in
+      output_string oc script;
+      close_out oc;
+      Unix.chmod fake 0o755;
+      let sys =
+        system
+          [
+            rule (app "$f" [ app "cons" [ v "h"; v "t" ] ]) (app "$f" [ v "t" ]);
+          ]
+      in
+      let report =
+        Termination.check ~aprove_bin:fake ~budget:1 ~budget_from:1
+          ~integer_retry:false ~roots:[ "$f" ] sys
+      in
+      let ic = open_in counter in
+      let invocations = int_of_string (input_line ic) in
+      close_in ic;
+      check "termination/split-recaptures-incomplete-final-run"
+        (report.verdict = Termination.Yes && invocations = 3))
+
+(* ------------------------------------------------------------------------- *)
+(* Answering a child by proving a SYSTEM instead of re-posing the child.
+
+   The dangerous failure here is the quiet one: a system that does NOT prove the
+   child, proved anyway, and its YES read as the child closed. Two inclusions
+   stand between those, so every test below is about one of them holding or
+   being refused. *)
 
 let () =
   (* Where each emitted symbol came from. A chain helper is numbered by a
