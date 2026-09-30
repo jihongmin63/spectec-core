@@ -20,6 +20,12 @@ The unified runner validates mode combinations before loading a spec:
   --unconditional and --crc-normalize are mutually exclusive
   [2]
 
+The emit spelling is shared with SCC and does not invoke AProVE:
+
+  $ spectec termination --emit --all
+  --emit takes exactly one --symbol
+  [2]
+
 The rewrite and run commands emit the same native module:
 
   $ SPEC=../../specs/impty/base/spec.spectec
@@ -76,3 +82,14 @@ A batch with a bad source still exits non-zero; a single result stays unlabelled
   $ spectec run --imp good.imp --maude-bin ./maude-stub $SPEC
   result: true
 
+Equal slices reuse the first row and record its source. Resuming skips recorded
+symbols and can reuse their result for another symbol in the same sweep:
+
+  $ spectec termination --symbol '$missing-a' --symbol '$missing-b' --out rows.tsv $SPEC 2>/dev/null
+  $missing-a	DEGENERATE	-	-	-
+  $missing-b	DEGENERATE	-	-	-	=$missing-a
+  $ spectec termination --symbol '$missing-a' --symbol '$missing-b' --out rows.tsv $SPEC 2>/dev/null
+  $ spectec termination --symbol '$missing-a' --symbol '$missing-c' --out rows.tsv $SPEC 2>/dev/null
+  $missing-c	DEGENERATE	-	-	-	=$missing-a
+  $ wc -l < rows.tsv | tr -d ' '
+  3
