@@ -1,6 +1,9 @@
 module Rewrite_system = Rewrite_system
 module Crc_surface = Crc_surface
 module To_ctrs = To_ctrs
+module Maude_ident = Maude_ident
+module To_maude = To_maude
+module Maude_sorts = Maude_sorts
 
 type target = Pipeline.target = Analysis | Termination_analysis | Execution
 
