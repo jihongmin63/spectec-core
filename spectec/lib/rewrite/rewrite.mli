@@ -1,2 +1,18 @@
 module Rewrite_system = Rewrite_system
+module Crc_surface = Crc_surface
 module To_ctrs = To_ctrs
+
+type target = Pipeline.target = Analysis | Termination_analysis | Execution
+
+type compilation = Pipeline.compilation = {
+  spec : Lang.Il.spec;
+  system : Rewrite_system.t;
+}
+
+(** Compile an elaborated spec for analysis or execution through the shared
+    pipeline. Use the returned [spec] and [system] together for emission and
+    start-term encoding; see {!Pipeline.compile} for the pass order. *)
+val compile : target:target -> Lang.Il.spec -> compilation
+
+(** Specialized slice roots in declaration order; does not build the system. *)
+val def_symbols : Lang.Il.spec -> string list
