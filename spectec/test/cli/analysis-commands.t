@@ -1,5 +1,5 @@
-Analysis subcommands over the impty base spec: the termination TRS emitter,
-the SCC module emitter, and the signature prune. Everything here is
+Analysis subcommands over the impty base spec: the termination TRS emitter
+and the SCC module emitter. Everything here is
 translation-only (no Maude/AProVE), so the snapshots are stable.
 
   $ SPEC=../../specs/impty/base/spec.spectec
@@ -95,33 +95,6 @@ An unknown symbol's slice is DEGENERATE for scc too (fidelity still reported):
   reflect: no complement split for $lookup_id_type (conditional owise)
   reflect: no complement split for $lookup_id_value (conditional owise)
   reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
-
---prune-signature drops the op declarations the slice's rules never use; the
-rule lines themselves are untouched:
-
-  $ spectec rewrite --ctrs --symbol '$lookup_id_type' $SPEC | grep -c '^  op '
-  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
-  reflect: no complement split for $lookup_id_type (conditional owise)
-  reflect: no complement split for $lookup_id_value (conditional owise)
-  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
-  35
-  $ spectec rewrite --ctrs --symbol '$lookup_id_type' --prune-signature $SPEC | grep -c '^  op '
-  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
-  reflect: no complement split for $lookup_id_type (conditional owise)
-  reflect: no complement split for $lookup_id_value (conditional owise)
-  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
-  20
-  $ spectec rewrite --ctrs --symbol '$lookup_id_type' $SPEC | grep -E '^  c?eq ' > full.eqs
-  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
-  reflect: no complement split for $lookup_id_type (conditional owise)
-  reflect: no complement split for $lookup_id_value (conditional owise)
-  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
-  $ spectec rewrite --ctrs --symbol '$lookup_id_type' --prune-signature $SPEC | grep -E '^  c?eq ' > pruned.eqs
-  reflect: subty expansion: 6 clause(s) -> 6 clone(s) (4 dead, 0 vacuous guard(s) dropped)
-  reflect: no complement split for $lookup_id_type (conditional owise)
-  reflect: no complement split for $lookup_id_value (conditional owise)
-  reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
-  $ diff full.eqs pruned.eqs
 
 rewrite --list-symbols lists the sliceable symbols (the names --symbol/--all
 take); --sizes adds each slice's rule count, smallest first -- the cheap

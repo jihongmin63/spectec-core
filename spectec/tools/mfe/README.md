@@ -9,11 +9,11 @@ separately and are not included in the repository.
 
 | Tool | Default path from the repository root | Override |
 |---|---|---|
-| Maude | `spectec/tools/maude/maude` | `SPECTEC_MAUDE_BIN` or `--maude-bin` |
-| Maude Formal Environment | `spectec/tools/mfe/`, containing `src/mfe.maude` | `SPECTEC_MFE_DIR` or `--mfe-dir` |
-| AProVE WST runner | `spectec/tools/aprove/runme` | `SPECTEC_APROVE_BIN` or `--aprove-bin` |
-| CETA-enabled Maude 2.7 | `spectec/tools/maude27-ceta/maude` | `SPECTEC_CETA_MAUDE_BIN` or `--ceta-maude-bin` |
-| MFE 2.7.1 for SCC | `spectec/tools/mfe271/MFE-mfe-2.7.1/` | `SPECTEC_MFE271_DIR` or `--mfe271-dir` |
+| Maude | `spectec/tools/maude/maude` | `SPECTEC_MAUDE_BIN` |
+| Maude Formal Environment | `spectec/tools/mfe/`, containing `src/mfe.maude` | `SPECTEC_MFE_DIR` |
+| AProVE WST runner | `spectec/tools/aprove/runme` | `SPECTEC_APROVE_BIN` |
+| CETA-enabled Maude 2.7 | `spectec/tools/maude27-ceta/maude` | `SPECTEC_CETA_MAUDE_BIN` |
+| MFE 2.7.1 for SCC | `spectec/tools/mfe271/MFE-mfe-2.7.1/` | `SPECTEC_MFE271_DIR` |
 
 Obtain Maude from <https://github.com/maude-lang/Maude>, MFE from
 <https://github.com/maude-team/MFE>, and AProVE from
@@ -65,7 +65,7 @@ Termination first checks the unraveled structural TRS, then can retry open
 dependency-graph children, an integer model, and a list-length model. The output
 records the path, verdict, budget attempts, and elapsed times. An `itrs` or
 `itrs-lengths` YES is a proof about that model and must be distinguished from a
-structural TRS proof. `--no-integer-retry` disables both model retries.
+structural TRS proof.
 
 TIMEOUT and MAYBE mean unproven. A structural TRS NO requires investigation
 because dropping sorts over-approximates the source system. SCC results also

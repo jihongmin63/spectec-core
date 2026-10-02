@@ -2,9 +2,9 @@ open Spectec
 open Common
 
 type source_kind = Program | P4 of string
-type input = Application of string * Lang.Il.value list | Raw of string
+type input = Application of string * Lang.Il.value list
 
-let sources ~imp ~p4 ~includes ~task ~start =
+let sources ~imp ~p4 ~includes ~task =
   List.map
     (fun filename ->
       ( filename,
@@ -23,18 +23,13 @@ let sources ~imp ~p4 ~includes ~task ~start =
               (fun value -> Application ("Program_ok", [ value ]))
               (Targets_p4.P4.parse_for_run ~includes filename) ))
       p4
-  @
-  match start with
-  | Some term -> [ ("--start", Program, fun () -> Ok (Raw term)) ]
-  | None -> []
 
-let encode ~structural { Rewrite.spec; system } = function
-  | Raw term -> term
-  | Application (relation, values) ->
-      if structural then Rewrite.To_mfe.start_app spec system relation values
-      else
-        Rewrite.To_maude.meta_start_app spec system relation
-          (List.map (Rewrite.To_maude.meta_term_of_value spec) values)
+let encode ~structural { Rewrite.spec; system } (Application (relation, values))
+    =
+  if structural then Rewrite.To_mfe.start_app spec system relation values
+  else
+    Rewrite.To_maude.meta_start_app spec system relation
+      (List.map (Rewrite.To_maude.meta_term_of_value spec) values)
 
 (* A malformed source must leave the other programs in the batch runnable.
    Frontends report both Error values and exceptions, including lexer errors. *)
@@ -120,49 +115,49 @@ let render ~compare ~check_p4 outcomes =
   in
   (text, List.exists (fun (_, _, failed) -> failed) rendered)
 
-let run ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit ~mode
-    ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4 =
+let run ~filenames ~structural ~imp ~p4 ~includes ~check_p4 =
   let* spec_il = load_spec filenames in
   let target = if structural then Rewrite.Analysis else Rewrite.Execution in
   let compiled = Rewrite.compile ~target spec_il in
   let { Rewrite.spec; system } = compiled in
-  let predicates = predicates_of_flag wide_predicates in
   let module_text =
     if structural then
-      Rewrite.To_mfe.module_of_system ~full_maude:false ~predicates spec system
-    else
-      Rewrite.To_maude.module_of_system ~relations_as_rules ~predicates spec
-        system
+      Rewrite.To_mfe.module_of_system ~full_maude:false spec system
+    else Rewrite.To_maude.module_of_system spec system
   in
-  if emit then Ok (module_text, false)
-  else
-    let resolved =
-      sources ~imp ~p4 ~includes ~task ~start
-      |> List.map (resolve (encode ~structural compiled))
-    in
-    let starts =
-      List.filter_map
-        (fun (_, _, outcome) ->
-          match outcome with Ok term -> Some term | Error _ -> None)
-        resolved
-    in
-    let defined_heads =
-      if structural then
-        List.map Rewrite.Maude_ident.id
-          (Rewrite.Rewrite_system.defined_heads system)
-      else Rewrite.To_maude.maude_defined_heads system
-    in
-    let run_batch =
-      if structural then Rewrite.Maude_run.run_batch_direct
-      else Rewrite.Maude_run.run_batch
-    in
-    let results =
-      run_batch ?maude_bin ~timeout ~defined_heads ~mode ~module_text ~starts ()
-    in
-    Ok
-      (render
-         ~compare:(compare_p4 ~includes ~spec_il compiled)
-         ~check_p4 (stitch resolved results))
+  (* Impty programs run [Run_prog] natively and [Check_prog] on the structural
+     oracle. *)
+  let task = if structural then "check" else "run" in
+  let resolved =
+    sources ~imp ~p4 ~includes ~task
+    |> List.map (resolve (encode ~structural compiled))
+  in
+  let starts =
+    List.filter_map
+      (fun (_, _, outcome) ->
+        match outcome with Ok term -> Some term | Error _ -> None)
+      resolved
+  in
+  let defined_heads =
+    if structural then
+      List.map Rewrite.Maude_ident.id
+        (Rewrite.Rewrite_system.defined_heads system)
+    else Rewrite.To_maude.maude_defined_heads system
+  in
+  let run_batch =
+    if structural then Rewrite.Maude_run.run_batch_direct
+    else Rewrite.Maude_run.run_batch
+  in
+  (* No Maude time limit: internalizing the P4 module alone takes minutes, so
+     any fixed limit turns a good run into a timeout. Bound it from outside. *)
+  let results =
+    run_batch ~timeout:0 ~defined_heads ~mode:Rewrite.Maude_run.Reduce
+      ~module_text ~starts ()
+  in
+  Ok
+    (render
+       ~compare:(compare_p4 ~includes ~spec_il compiled)
+       ~check_p4 (stitch resolved results))
 
 let command =
   Core.Command.basic ~summary:"run a translated spec in Maude"
@@ -175,9 +170,6 @@ let command =
     flag "--structural" no_arg
       ~doc:
         " directly reduce the structural analysis module (interpreter oracle)"
-  and start =
-    flag "--start" (optional string)
-      ~doc:"TERM native Maude META-TERM to run; may accompany program inputs"
   and imp =
     flag "--imp" (listed string)
       ~doc:"FILE parse and run an impty program (repeatable; batched)"
@@ -188,55 +180,15 @@ let command =
          batched)"
   and includes =
     flag "-i" (listed string) ~doc:"DIR P4 include path (with --p4)"
-  and task =
-    flag "--task" (optional string)
-      ~doc:
-        "WHICH impty relation: run | eval | check (default run; structural: \
-         check)"
-  and emit = flag "--emit" no_arg ~doc:" print the Maude module and exit"
-  and search =
-    flag "--search" no_arg ~doc:" explore rules and equations with search"
-  and rewrite = flag "--rewrite" no_arg ~doc:" apply rules along one path"
-  and relations_as_rules = relations_as_rules_flag
-  and wide_predicates = wide_predicates_flag
-  and bound =
-    flag "--bound" (optional int) ~doc:"N cap search solutions (with --search)"
-  and maude_bin = maude_bin_flag
-  and timeout =
-    flag "--timeout"
-      (optional_with_default 0 int)
-      ~doc:"S Maude time limit in seconds (default 0: no limit)"
   and check_p4 =
     flag "--check-p4" no_arg
       ~doc:
         " compare each --p4 typing result with the interpreter (MATCH/MISMATCH)"
   in
   fun () ->
-    require
-      (emit || start <> None || imp <> [] || p4 <> [])
-      "run needs --start TERM, --imp FILE, or --p4 FILE (or --emit to just \
-       print the module)";
-    require
-      (not (search && rewrite))
-      "--search and --rewrite are mutually exclusive";
-    require
-      ((not structural)
-      || start = None && (not search) && (not rewrite) && not relations_as_rules
-      )
-      "--structural supports program inputs and equation reduction only";
-    require (bound = None || search) "--bound requires --search";
+    require (imp <> [] || p4 <> []) "run needs --imp FILE or --p4 FILE";
     require ((not check_p4) || p4 <> []) "--check-p4 requires --p4";
-    let task =
-      Option.value task ~default:(if structural then "check" else "run")
-    in
-    let mode =
-      if search then Rewrite.Maude_run.Search bound
-      else if rewrite then Rewrite.Maude_run.Rewrite
-      else Rewrite.Maude_run.Reduce
-    in
     Cli.Error_handling.guard ~color ~on_ok:(fun (out, failed) ->
         Format.printf "%s\n" out;
         if failed then exit 1)
-    @@ fun () ->
-    run ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit ~mode
-      ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4
+    @@ fun () -> run ~filenames ~structural ~imp ~p4 ~includes ~check_p4

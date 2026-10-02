@@ -29,7 +29,7 @@ let report_row sym (report : Rewrite.Scc.report) =
       Printf.eprintf "scc: %s: %s\n" sym msg;
       (Printf.sprintf "%s\tERROR\t%s\t" sym fid, true)
 
-let check ~filenames ~all ~symbols ~timeout ~ceta_bin ~mfe271_dir ~emit ~out =
+let check ~filenames ~all ~symbols ~timeout ~emit ~out =
   let* { Rewrite.spec = spec_tr; system } =
     load ~target:Rewrite.Analysis filenames
   in
@@ -59,8 +59,7 @@ let check ~filenames ~all ~symbols ~timeout ~ceta_bin ~mfe271_dir ~emit ~out =
              Rewrite.Rewrite_system.slice_with slicer ~roots:[ sym ]
            in
            let report : Rewrite.Scc.report =
-             Rewrite.Scc.check ~timeout ?ceta_bin ?mfe271_dir ~sig_rules spec_tr
-               slice
+             Rewrite.Scc.check ~timeout ~sig_rules spec_tr slice
            in
            report_row sym report))
 
@@ -84,12 +83,6 @@ let command =
     flag "--timeout"
       (optional_with_default 600 int)
       ~doc:"S kill the checker after S seconds per symbol (default 600)"
-  and ceta_bin =
-    flag "--ceta-maude-bin" (optional string)
-      ~doc:"PATH path to the CETA-enabled maude 2.7 binary"
-  and mfe271_dir =
-    flag "--mfe271-dir" (optional string)
-      ~doc:"DIR directory holding the old MFE 2.7.1 (bundles SCC 2a)"
   and emit =
     flag "--emit" no_arg
       ~doc:
@@ -101,5 +94,4 @@ let command =
     if emit then
       Cli.Analysis_sweep.require_single_symbol ~flag:"--emit" ~all ~symbols;
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
-    @@ fun () ->
-    check ~filenames ~all ~symbols ~timeout ~ceta_bin ~mfe271_dir ~emit ~out
+    @@ fun () -> check ~filenames ~all ~symbols ~timeout ~emit ~out

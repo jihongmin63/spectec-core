@@ -72,8 +72,8 @@ let resolve_mfe271_dir = function
           | Some dir -> Ok dir
           | None ->
               Error
-                "old MFE 2.7.1 not found; pass --mfe271-dir or set \
-                 SPECTEC_MFE271_DIR (see spectec/tools/mfe/README.md)"))
+                "old MFE 2.7.1 not found; set SPECTEC_MFE271_DIR (see \
+                 spectec/tools/mfe/README.md)"))
 
 let unconditional (slice : R.t) : R.t * fidelity =
   let uncond = Scc_surface.linearize_lhs (Scc_surface.drop_conds slice) in
@@ -245,8 +245,8 @@ let check ?(timeout = 600) ?ceta_bin ?mfe271_dir ?sig_rules
             verdict =
               Error
                 (bin
-               ^ " not found; pass --ceta-maude-bin or set \
-                  SPECTEC_CETA_MAUDE_BIN (see spectec/tools/mfe/README.md)");
+               ^ " not found; set SPECTEC_CETA_MAUDE_BIN (see \
+                  spectec/tools/mfe/README.md)");
             fidelity;
             analysis = None;
           }

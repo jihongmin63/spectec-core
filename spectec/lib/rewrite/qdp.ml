@@ -262,9 +262,7 @@ let capture_complete (captured : string) : bool =
 (* A node id is unique and says nothing. What a child IS, is the recursion its
    dependency pairs run around, and the root symbols of those pairs name it --
    which is what turns a residue list from "nodes 1410, 1411, ..." into the
-   families it consists of. Returned in the EXPORT's own spelling, so a caller
-   holding the spec can look the symbol up (the declaration's own name and its
-   source line are the spec's to give, not ours: {!To_ctrs.symbol_origins}).
+   families it consists of. Returned in the EXPORT's own spelling.
 
    Chain helpers [u_<n>] drop out whenever anything else is present -- there is
    one per condition of the source rule, so they name the unraveling rather than

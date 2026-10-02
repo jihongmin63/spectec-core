@@ -19,7 +19,7 @@ open Rewrite_system
    the whole RHS is replaced by the LHS -- always well-sorted, never unbound --
    rather than marking the rule [nonexec], which the SCC's [is-exec?] filter
    would discard again. Never applied to the canonical analysis or execution
-   surfaces; only the [rewrite --ctrs --unconditional] dump. *)
+   surfaces; only {!Scc.unconditional}. *)
 let drop_conds (t : t) : t =
   let dropped = ref 0 and identity_rhs = ref 0 in
   let drop_rule (r : rule) : rule =

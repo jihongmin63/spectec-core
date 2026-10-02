@@ -66,11 +66,10 @@ val problems : string -> problem list
 (** The symbols a child's dependency pairs recurse through -- the child's NAME,
     which its node id is not: it is what turns a residue list from "nodes 1410,
     1411, ..." into the families it consists of. In the export's own spelling
-    (the dependency-pair symbols the echo prints are its uppercase), so a caller
-    holding the spec can resolve each one to the declaration and its source line
-    through {!To_ctrs.symbol_origins}. Chain helpers [u_<n>] drop out whenever
-    anything else is present: one per condition of the source rule, they name
-    the unraveling rather than the recursion. *)
+    (the dependency-pair symbols the echo prints are its uppercase). Chain
+    helpers [u_<n>] drop out whenever anything else is present: one per
+    condition of the source rule, they name the unraveling rather than the
+    recursion. *)
 val pair_heads : export:Unravel.export -> problem -> string list
 
 (** Everything re-posing one child needs, derived once so {!document} and any

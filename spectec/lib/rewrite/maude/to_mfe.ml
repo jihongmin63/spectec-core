@@ -54,7 +54,7 @@ let print_rule vs (r : R.rule) : string =
   | [] -> head ^ attr ^ " ."
   | cs -> head ^ " if " ^ string_of_conds vs cs ^ attr ^ " ."
 
-(* [--prune-signature]: keep only the ops the rules apply, the sorts those ops
+(* [prune_signature]: keep only the ops the rules apply, the sorts those ops
    and the rules' variable annotations name, and every sort on a subsort path
    between two kept sorts. The interior of a path must survive (a rule may
    pass a term to a distant position via a two-step chain; pruning the middle

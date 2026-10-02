@@ -236,10 +236,7 @@ let string_of_children_error = function
   | Missing_echo msg | Child_unavailable msg -> msg
 
 (* The children of one whole-system run, in tree order, with the export they are
-   to be re-posed against. Separated from the running because two callers want
-   the same children for different reasons: {!split} stops at the first that
-   does not close (a checker has its answer there), while {!child_report} runs
-   every one of them (a measurement wants the distribution). *)
+   to be re-posed against. *)
 let children ~(system : Rewrite_system.t) (run : Aprove.run) :
     (Unravel.export * Qdp.problem list, children_error) result =
   (* The child carries OUR rules, not the ones the echo printed back: the same
@@ -327,68 +324,6 @@ let split ?aprove_bin ~budget ~(system : Rewrite_system.t) ~(trs : string)
       in
       close 0 problems
 
-(* One row per open child, every one of them run: what {!split} answers with a
-   verdict, measured instead. The distribution is the thing a residue is read
-   from -- which children close, which recursion the ones that do not are around
-   ([heads]), and what each cost -- and the early exit that makes {!split} a
-   cheap checker is exactly what hides it.
-
-   The budget is the child's own ([child_budget]), so a row says what the child
-   costs when nothing else is competing for the deadline -- which is the
-   comparison {!split} is built on. *)
-type attempt = { verdict : verdict; secs : float; rules : int; proof : string }
-type child = { node : int; heads : string list; pairs : int; qdp : attempt }
-
-let child_report ?aprove_bin ?(budget = 300) ?child_budget
-    ?(on_child = fun (_ : child) -> ()) (system : Rewrite_system.t) :
-    (child list, string) result =
-  let child_budget = Option.value child_budget ~default:budget in
-  match export ~roots:[] Plain system with
-  | Error msg -> Error msg
-  | Ok (trs, _) -> (
-      let whole = capture_whole ?aprove_bin ~budget ~trs () in
-      match children ~system whole with
-      | Error error -> Error (string_of_children_error error)
-      | Ok (export, problems) ->
-          let attempt ~ext ~rules text =
-            let run, secs =
-              Subproc.timed (fun () ->
-                  Aprove.check ?aprove_bin ~budget:child_budget ~ext ~trs:text
-                    ())
-            in
-            {
-              verdict = of_aprove run.Aprove.verdict;
-              secs;
-              rules;
-              proof = run.Aprove.proof;
-            }
-          in
-          Ok
-            (List.map
-               (fun (p : Qdp.problem) ->
-                 let qdp =
-                   match Qdp.standalone ~export p with
-                   | Error msg ->
-                       {
-                         verdict = Error msg;
-                         secs = 0.0;
-                         rules = 0;
-                         proof = "";
-                       }
-                   | Ok (text, rules) -> attempt ~ext:".qdp" ~rules text
-                 in
-                 let row =
-                   {
-                     node = p.Qdp.node;
-                     heads = Qdp.pair_heads ~export p;
-                     pairs = List.length p.Qdp.pairs;
-                     qdp;
-                   }
-                 in
-                 on_child row;
-                 row)
-               problems))
-
 (* ------------------------------------------------------------------------- *)
 
 let direct_step path verdict secs note =
@@ -421,8 +356,8 @@ let report_of ~stats ~(tree : string option) (steps : step list) : report =
   }
 
 let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
-    ?(split_children = true) ?(integer_retry = true) ?(surface = Plain)
-    ~(roots : string list) (system : Rewrite_system.t) : report =
+    ?(split_children = true) ?(integer_retry = true) ~(roots : string list)
+    (system : Rewrite_system.t) : report =
   let failed verdict =
     {
       verdict;
@@ -435,14 +370,14 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
   in
   if system.Rewrite_system.rules = [] then failed Degenerate
   else
-    match export ~roots surface system with
+    match trs_of_slice system with
     | Error msg -> failed (Error msg)
     | Ok (trs, stats) ->
         let tree_of (run : Aprove.run) =
           if run.Aprove.proof = "" then None else Some run.Aprove.proof
         in
         let final_capture =
-          if surface = Plain && split_children then
+          if split_children then
             Some
               {
                 Aprove.keep = Qdp.capture_filter ();
@@ -453,14 +388,13 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
         in
         let whole, _, whole_rungs =
           probe ?aprove_bin ?final_capture ~budget ~budget_from
-            ~ext:(extension surface) ~trs ()
+            ~ext:(extension Plain) ~trs ()
         in
         let steps = [ step_of_rungs Whole_trs whole_rungs "" ] in
         (* The two fallback paths are about the plain surface's failure: the
            split reads the run that just happened, and the integer surface is
-           the answer to arithmetic the plain one could not see. A check asked
-           for one surface alone gets exactly that surface. *)
-        if decisive whole.Aprove.verdict || surface <> Plain then
+           the answer to arithmetic the plain one could not see. *)
+        if decisive whole.Aprove.verdict then
           report_of ~stats ~tree:(tree_of whole) steps
         else
           let steps =

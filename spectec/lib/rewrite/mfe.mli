@@ -79,7 +79,7 @@ val normalized_candidates :
     {!upgrade}d independently. A system the normalization leaves unchanged is
     not re-run. The base check stays unpruned, matching the plain {!check}
     baseline; the [sig_rules] default recovers the signature from the ORIGINAL
-    system's rules, matching the [rewrite --ctrs --crc-normalize] dump. *)
+    system's rules. *)
 val check_normalize_upgrade :
   ?timeout:int ->
   ?maude_bin:string ->
