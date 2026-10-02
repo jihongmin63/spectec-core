@@ -69,6 +69,12 @@ confluence has the same per-symbol structure; it needs --symbol or --all too
   confluence needs --symbol NAME (repeatable) or --all
   [2]
 
+rewrite --ctrs --symbol emits the slice as confluence checks it, with the
+signature pruned to the ops its rules use:
+
+  $ spectec rewrite --ctrs --symbol '$lookup_id_type' $SPEC 2>/dev/null | grep -c '^  op '
+  20
+
 rewrite --list-symbols lists the sliceable symbols (the names --symbol/--all
 take); --sizes adds each slice's rule count, smallest first -- the cheap
 tractability proxy that used to live on verify (stderr elided for a stable
