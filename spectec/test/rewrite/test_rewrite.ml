@@ -746,112 +746,34 @@ let () =
      is what [Termination.report] turns into [None] rather than a blank file. *)
   check "tree/no-echo-empty" (Aprove.proof_tree "MAYBE\n" = "")
 
-(* Termination.budget_ladder: the budgets a search tries, ascending. AProVE
-   announces at its deadline, so a rung costs its own budget -- the ladder must
-   start small, grow fast enough that overshooting stays cheap, and END AT THE
-   CAP so a search that runs out of rungs is exactly the single capped run it
-   replaces. *)
+(* A path reports two times: [secs] stops at the proof tree, [total_secs] also
+   covers the obligation capture the child split streams after it. The tail is
+   spelled out only when it is visible at the row's precision. *)
 let () =
-  check "ladder/default-cap"
-    (Termination.budget_ladder ~cap:300 () = [ 5; 20; 80; 300 ]);
-  check "ladder/big-cap"
-    (Termination.budget_ladder ~cap:1800 () = [ 5; 20; 80; 320; 1280; 1800 ]);
-  (* a cap that is already a rung is not repeated *)
-  check "ladder/cap-on-a-rung"
-    (Termination.budget_ladder ~cap:80 () = [ 5; 20; 80 ]);
-  (* ...and one that is not lands as the final rung, never overshooting it *)
-  check "ladder/cap-off-a-rung"
-    (Termination.budget_ladder ~cap:100 () = [ 5; 20; 80; 100 ]);
-  check "ladder/cap-below-first-rung"
-    (Termination.budget_ladder ~cap:3 () = [ 3 ]);
-  check "ladder/last-rung-is-cap"
-    (List.for_all
-       (fun cap ->
-         let l = Termination.budget_ladder ~cap () in
-         l <> [] && List.nth l (List.length l - 1) = cap)
-       [ 1; 5; 6; 20; 21; 99; 300; 601; 1800 ]);
-  check "ladder/ascending"
-    (List.for_all
-       (fun cap ->
-         let l = Termination.budget_ladder ~cap () in
-         fst
-           (List.fold_left
-              (fun (ok, prev) b -> (ok && b > prev, b))
-              (true, 0) l))
-       [ 5; 20; 100; 300; 1800 ])
-
-(* [from] raises the first rung, for a region already measured to sit above it.
-   The default has to stay exactly the old ladder, or every recorded second
-   silently changes meaning. *)
-let () =
-  check "ladder/from-default-is-the-old-ladder"
-    (Termination.budget_ladder ~from:5 ~cap:1800 ()
-    = Termination.budget_ladder ~cap:1800 ());
-  (* the point of the option: one run, no climb through budgets already known
-     to be too small *)
-  check "ladder/from-equal-to-cap-is-a-single-run"
-    (Termination.budget_ladder ~from:1280 ~cap:1280 () = [ 1280 ]);
-  check "ladder/from-skips-lower-rungs"
-    (Termination.budget_ladder ~from:320 ~cap:1800 () = [ 320; 1280; 1800 ]);
-  (* still ends at the cap, and never overshoots it *)
-  check "ladder/from-above-cap-collapses-to-cap"
-    (Termination.budget_ladder ~from:1280 ~cap:300 () = [ 300 ]);
-  check "ladder/from-last-rung-is-cap"
-    (List.for_all
-       (fun (from, cap) ->
-         let l = Termination.budget_ladder ~from ~cap () in
-         l <> [] && List.nth l (List.length l - 1) = cap)
-       [ (1, 5); (80, 80); (320, 1800); (1280, 1280); (1280, 300) ])
-
-(* A ladder path reports two different times: [secs] is the answering/final
-   rung retained by the historical TSV column, while [total_secs] is the real
-   wall spent finding it. Every rung stays visible so the difference is
-   attributable rather than becoming an unexplained gap in a sweep log. *)
-let () =
-  let rungs : Termination.rung list =
-    [
-      { budget = 5; verdict = Timeout; secs = 5.25; total_secs = 5.25 };
-      { budget = 20; verdict = Timeout; secs = 20.5; total_secs = 20.5 };
-      { budget = 80; verdict = Yes; secs = 40.0; total_secs = 40.0 };
-    ]
+  let step secs total_secs : Termination.step =
+    { path = Whole_trs; verdict = Timeout; secs; total_secs; note = "" }
   in
-  let step = Termination.step_of_rungs Termination.Integer_trs rungs "" in
-  check "ladder-step/keeps-final-rung-time" (step.secs = 40.0);
-  check "ladder-step/sums-real-search-time" (step.total_secs = 65.75);
-  check "ladder-step/keeps-every-rung" (step.rungs = rungs);
-  check_str "ladder-step/prints-attributable-total"
-    (Termination.string_of_step step)
-    "itrs:YES@40.0s(total=65.8s; \
-     rungs=5:TIMEOUT@5.2s,20:TIMEOUT@20.5s,80:YES@40.0s)"
+  check_str "step/prints-capture-tail"
+    (Termination.string_of_step (step 5.0 6.25))
+    "whole:TIMEOUT@5.0s(total=6.2s)";
+  check_str "step/hides-invisible-tail"
+    (Termination.string_of_step (step 5.0 5.04))
+    "whole:TIMEOUT@5.0s"
 
-let () =
-  (* A single final rung can still spend additional wall time streaming the
-     dependency-pair obligations needed by the child split. Keep the historical
-     proof-tree time before [total=], but make that capture tail visible. *)
-  let rung : Termination.rung =
-    { budget = 5; verdict = Timeout; secs = 5.0; total_secs = 6.25 }
-  in
-  let step = Termination.step_of_rungs Termination.Whole_trs [ rung ] "" in
-  check_str "ladder-step/prints-single-rung-capture-tail"
-    (Termination.string_of_step step)
-    "whole:TIMEOUT@5.0s(total=6.2s; rungs=5:TIMEOUT@5.0s)"
-
-(* Termination.decisive: which rung verdict ends the climb. Only an answer
-   about the TRS does. An Error must NOT: AProVE at a budget too small to
-   finish prints no verdict line at all, which Aprove.check reports as an
-   Error that reads exactly like a crashed run -- and the same TRS answers at
-   the next rung. Stopping (or jumping to the cap) on Error skips the rung
-   that would have answered. *)
+(* Termination.decisive: whether the whole run settles the slice. Only an answer
+   about the TRS does. An Error must NOT: a run that ran out of budget before
+   printing a verdict line reports an Error that reads exactly like a crashed
+   run, and the fallback paths may still prove the slice. *)
 let () =
   check "decisive/yes" (Termination.decisive Aprove.Yes);
   check "decisive/no" (Termination.decisive Aprove.No);
   check "decisive/maybe" (not (Termination.decisive Aprove.Maybe));
   check "decisive/timeout" (not (Termination.decisive Aprove.Timeout));
-  check "decisive/no-verdict-line-keeps-climbing"
+  check "decisive/no-verdict-line-falls-through"
     (not
        (Termination.decisive
           (Aprove.Error "no YES/NO/MAYBE line in the AProVE output")));
-  check "decisive/any-error-keeps-climbing"
+  check "decisive/any-error-falls-through"
     (not (Termination.decisive (Aprove.Error "anything at all")))
 
 (* ------------------------------------------------------------------------- *)
@@ -1099,7 +1021,7 @@ let () =
       check "qdp/unknown-identifier-refused" (Subproc.contains msg "mystery")
 
 let () =
-  (* The final whole-system rung already streams the proof tree. When child
+  (* The whole-system run already streams the proof tree. When child
      splitting is enabled, keep that process alive just long enough to capture
      its open obligation; starting a second whole-system run doubles the hard
      part before the child itself is even tried. *)
@@ -1161,8 +1083,8 @@ esac
           ]
       in
       let report =
-        Termination.check ~aprove_bin:fake ~budget:1 ~budget_from:1
-          ~integer_retry:false ~roots:[ "$f" ] sys
+        Termination.check ~aprove_bin:fake ~budget:1 ~integer_retry:false
+          ~roots:[ "$f" ] sys
       in
       let ic = open_in counter in
       let invocations = int_of_string (input_line ic) in
@@ -1238,8 +1160,8 @@ esac
           ]
       in
       let report =
-        Termination.check ~aprove_bin:fake ~budget:1 ~budget_from:1
-          ~integer_retry:false ~roots:[ "$f" ] sys
+        Termination.check ~aprove_bin:fake ~budget:1 ~integer_retry:false
+          ~roots:[ "$f" ] sys
       in
       let ic = open_in counter in
       let invocations = int_of_string (input_line ic) in

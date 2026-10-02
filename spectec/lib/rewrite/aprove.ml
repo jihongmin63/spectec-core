@@ -82,8 +82,8 @@ let verdict_line (output : string) : verdict option =
   header_lines output |> List.find_map verdict_of_line
 
 (* AProVE announcing its own deadline is not an answer, and not our timeout
-   either -- it is the same "ask again with more time" the budget ladder climbs
-   for, so it reports as [Timeout] rather than a parse [Error]. *)
+   either -- the run simply needed more time -- so it reports as [Timeout]
+   rather than a parse [Error]. *)
 let hit_deadline (output : string) : bool =
   header_lines output
   |> List.exists (fun line -> String.trim line = deadline_marker)

@@ -47,18 +47,6 @@ type verdict = Yes | No | Maybe | Timeout | Degenerate | Error of string
       already failed. *)
 type path = Whole_trs | Children | Integer_trs | Length_trs
 
-(** One budget-ladder attempt. [secs] is that subprocess's wall clock, not the
-    nominal [budget]. *)
-type rung = {
-  budget : int;
-  verdict : verdict;
-  secs : float;
-      (** Time until the proof tree was available, preserving the historical
-          path timing. *)
-  total_secs : float;
-      (** Full rung wall clock, including obligation capture when requested. *)
-}
-
 (** What one path came back with. Kept per path rather than collapsed, because a
     failed split's own numbers ("48/75 closed, node 911 TIMEOUT") are the
     diagnostic the verdict alone does not carry. *)
@@ -66,12 +54,11 @@ type step = {
   path : path;
   verdict : verdict;
   secs : float;
-      (** The final or answering rung, preserving the historical TSV meaning. *)
+      (** Wall clock until the path's answer: the proof tree of an AProVE run,
+          or every child run of a split. *)
   total_secs : float;
-      (** Every rung and direct subprocess spent on this path. *)
-  rungs : rung list;
-      (** Ordered ladder attempts; empty for non-ladder paths such as a child
-          split or an export error. *)
+      (** Everything the path spent, including an obligation capture past the
+          proof tree. *)
   note : string;
 }
 
@@ -83,13 +70,11 @@ type report = {
           the slice rather than the slice ({!Itrs.of_system}). *)
   stats : Unravel.stats option;
   secs : float option;
-      (** Wall clock of the ANSWERING path: for a budget-ladder run the
-          answering rung alone (the rungs below it are excluded, so this is what
-          the verdict cost rather than what finding it cost), for a split every
-          child run it made. [None] when no AProVE run happened. *)
+      (** [step.secs] of the ANSWERING path. [None] when no AProVE run happened.
+      *)
   total_secs : float option;
-      (** Sum of [step.total_secs] over every attempted path. This is the AProVE
-          search wall omitted by the historical answering-path [secs]. *)
+      (** Sum of [step.total_secs] over every attempted path -- what the check
+          cost, which [secs] alone does not say. *)
   proof : string option;
       (** {!Aprove.proof_tree} of the WHOLE-SYSTEM run -- the outline of the
           steps it took, which is what says how far an unproven symbol got, and
@@ -105,73 +90,35 @@ type report = {
 val string_of_verdict : verdict -> string
 val string_of_path : path -> string
 
-(** One step as a row cell: [children:YES(all children closed)@412.0s]. A ladder
-    path appends its total and attempts when it climbed multiple rungs or when
-    obligation capture made a single rung's total visibly exceed its proof-tree
-    time, without changing the five-column TSV shape. *)
+(** One step as a row cell: [children:YES(all children closed)@412.0s], with
+    [(total=..s)] appended when the step spent visibly more than its [secs] (an
+    obligation capture), without changing the five-column TSV shape. *)
 val string_of_step : step -> string
 
-(** Build one ladder step from its ordered, non-empty attempts. Exposed so the
-    accounting and stable row spelling can be tested without running AProVE. *)
-val step_of_rungs : path -> rung list -> string -> step
-
-(** The budgets {!check} tries, ascending, ending at [cap]. The ladder lets a
-    symbol AProVE would search to a large deadline stop at a small budget that
-    already answers, instead of running to the cap; the budget it stops at is a
-    mechanism detail, not reported (AProVE answers before its deadline for most
-    symbols, so the answering run's wall clock is the honest measurement).
-
-    [from] (default 5) raises the first rung, skipping the climb through budgets
-    a region is already known to exceed -- over slices that all answer near 330s
-    the default ladder burns 425s per symbol before reaching the rung that
-    answers. The saving costs the ladder's guarantee: a rung set above a
-    symbol's real cost is reported as the cost whenever AProVE runs to its
-    deadline, so seconds measured with a raised [from] are not comparable to
-    default-ladder ones. *)
-val budget_ladder : ?from:int -> cap:int -> unit -> int list
-
-(** Whether a rung's verdict ends the climb. Only [Yes] and [No] do: they are
-    answers about the TRS. A too-small budget can leave AProVE with no verdict
-    line at all, which {!Aprove.check} reports as an [Error] indistinguishable
-    from a crash, so [Error] climbs like [Maybe] rather than settling. *)
+(** Whether the whole-system run settled the slice, so no fallback path runs.
+    Only [Yes] and [No] do: they are answers about the TRS. A run that ran out
+    of budget before printing a verdict line is an [Error] indistinguishable
+    from a crash, so [Error] falls through like [Maybe]. *)
 val decisive : Aprove.verdict -> bool
 
-(** The system every export is taken from: the slice with
-    {!Crc_surface.rebind_stuck_guards} applied.
-
-    The rebind is not optional polish. {!Crc_surface.fold_premise_binders}
-    trades a dead binder [$g(A) = v] for [isStuckHead($g(A)) = false], a
-    faithful restatement only where [isStuckHead] is defined -- the execution
-    module defines it, neither analysis surface does. Unraveled, the guard
-    leaves a consumer [u(false, ..) -> r] that can never fire, so the rule's
-    right-hand side and any recursion in it drop out of the exported system and
-    the proof is about a system missing them. Restoring the binder puts them
-    back; the condition count, and so the helper count, is unchanged. *)
-val proof_surface : Rewrite_system.t -> Rewrite_system.t
-
-(** The TRS {!check} proves terminating: {!proof_surface}, then
-    {!Unravel.trs_of_system}. Exposed so [--emit] shows the TRS AProVE is given
-    rather than one derived a second way. *)
 val trs_of_slice : Rewrite_system.t -> (string * Unravel.stats, string) result
 
 (** [check ?aprove_bin ?budget system]: [system] is the already-sliced CTRS
     ({!Rewrite_system.slice}). A slice with no rules is [Degenerate] (nothing to
     prove); an export failure is [Error] with no AProVE run. [aprove_bin] is
-    {!Aprove.check}'s; [budget] is the CAP of the budget search, whose last rung
-    it is -- so a path's verdict is the one a single [Aprove.check ~budget]
-    would have given, reached for as little time as the proof actually needs.
-    [budget_from] is {!budget_ladder}'s [from]: it skips the rungs below it, at
-    the cost of that "as little time as needed" guarantee.
+    {!Aprove.check}'s; [budget] is AProVE's own proof budget for each run a path
+    makes. AProVE announces at its own deadline, so an unproven path costs the
+    whole budget.
 
     [split_children] (default true) and [integer_retry] (default true) enable
     the two fallback paths. Both run only where the plain whole-system run left
     the slice unproven -- and [integer_retry] only where the slice computes
     arithmetic at all ({!Itrs.has_arithmetic}), since without it the integer
     surface re-proves the same system under another name. Both cost real time on
-    a symbol that stays unproven: the final whole-system rung streams the open
+    a symbol that stays unproven: the whole-system run streams the open
     obligations after its proof tree, then the split pays one run per open
-    child; the integer retry pays another ladder. [step.secs] stops at the proof
-    tree as before, while [step.total_secs] includes that capture tail.
+    child; the integer retry pays a run per integer surface. [step.secs] stops
+    at the proof tree, while [step.total_secs] includes that capture tail.
 
     [roots] are the heads [system] was sliced from. Only the integer surface
     reads them, and only because it DELETES the arithmetic layer: see
@@ -180,7 +127,6 @@ val trs_of_slice : Rewrite_system.t -> (string * Unravel.stats, string) result
 val check :
   ?aprove_bin:string ->
   ?budget:int ->
-  ?budget_from:int ->
   ?split_children:bool ->
   ?integer_retry:bool ->
   roots:string list ->

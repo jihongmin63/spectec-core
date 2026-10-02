@@ -63,7 +63,7 @@ only justified successful retries upgrade the original result.
 
 Termination first checks the unraveled structural TRS, then can retry open
 dependency-graph children, an integer model, and a list-length model. The output
-records the path, verdict, budget attempts, and elapsed times. An `itrs` or
+records the path, verdict, and elapsed times. An `itrs` or
 `itrs-lengths` YES is a proof about that model and must be distinguished from a
 structural TRS proof.
 
