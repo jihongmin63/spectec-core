@@ -1,19 +1,11 @@
 type verdict = Yes | No | Maybe | Timeout | Degenerate | Error of string
 type path = Whole_trs | Children | Integer_trs | Length_trs
 
-type rung = {
-  budget : int;
-  verdict : verdict;
-  secs : float;
-  total_secs : float;
-}
-
 type step = {
   path : path;
   verdict : verdict;
   secs : float;
   total_secs : float;
-  rungs : rung list;
   note : string;
 }
 
@@ -48,31 +40,8 @@ let string_of_step (s : step) : string =
       s.secs
   in
   let rounded_tenth x = Float.round (x *. 10.0) in
-  match s.rungs with
-  | [] -> base
-  | [ _ ] when rounded_tenth s.total_secs = rounded_tenth s.secs -> base
-  | rungs ->
-      let rung (r : rung) =
-        Printf.sprintf "%d:%s@%.1fs" r.budget
-          (string_of_verdict r.verdict)
-          r.secs
-      in
-      Printf.sprintf "%s(total=%.1fs; rungs=%s)" base s.total_secs
-        (String.concat "," (List.map rung rungs))
-
-let step_of_rungs path (rungs : rung list) note : step =
-  match List.rev rungs with
-  | [] -> invalid_arg "Termination.step_of_rungs: empty ladder"
-  | final :: _ ->
-      {
-        path;
-        verdict = final.verdict;
-        secs = final.secs;
-        total_secs =
-          List.fold_left (fun n (r : rung) -> n +. r.total_secs) 0.0 rungs;
-        rungs;
-        note;
-      }
+  if rounded_tenth s.total_secs = rounded_tenth s.secs then base
+  else Printf.sprintf "%s(total=%.1fs)" base s.total_secs
 
 let of_aprove : Aprove.verdict -> verdict = function
   | Aprove.Yes -> Yes
@@ -81,46 +50,10 @@ let of_aprove : Aprove.verdict -> verdict = function
   | Aprove.Timeout -> Timeout
   | Aprove.Error msg -> Error msg
 
-(* AProVE announces its verdict at its own deadline rather than when the proof
-   lands (see {!Aprove.proof_printed}), so one run at a fixed budget costs
-   that budget whatever the proof was worth -- and the seconds it reports
-   measure our setting, not the difficulty. Climbing instead from a small
-   budget and stopping at the first decisive answer records the SMALLEST budget
-   that still answers, an upper bound on the real cost.
-
-   Rungs grow by 4 so the total spent staying under an answer is about a third
-   of the next rung: overshooting a proof's cost is cheap, and the ladder ends
-   at [cap] so a search that runs out of rungs makes exactly the run a single
-   [cap] call would have made.
-
-   [from] raises the first rung for a region already measured to sit far above
-   it. Climbing from 5 burns 5+20+80+320 = 425s before the 1280 rung even
-   starts, which is pure waste over a stretch of slices that all answer near
-   330s -- there [~from:1280] spends only the answering run. It is a
-   measurement trade, not a free speedup: the ladder exists to record the
-   SMALLEST budget that still answers, and AProVE announces at its own deadline
-   for every symbol that does not finish early, so a rung raised above a
-   symbol's real cost reports that rung instead of the cost. Raise it only
-   where the region's difficulty is already known, and do not compare the
-   seconds it produces against default-ladder rows. *)
-let budget_ladder ?(from = 5) ~(cap : int) () : int list =
-  let first = max 1 from in
-  let rec go b acc =
-    if b >= cap then List.rev (cap :: acc) else go (b * 4) (b :: acc)
-  in
-  if cap <= first then [ cap ] else go first []
-
-(* Which verdicts end the climb. [Yes] and [No] are answers about the TRS and a
-   larger budget cannot overturn them.
-
-   Everything else is "ask again with more time", INCLUDING [Error]. A small
-   budget is not just a MAYBE machine: on the $bitacc_offset_op TRS AProVE runs
-   out at budget 5 having printed nothing but its narrative, so
-   {!Aprove.check} reports "no YES/NO/MAYBE line" -- and the very same TRS
-   answers YES at budget 20. Treating that as a permanent failure (it looks like
-   one -- a crashed JVM reads identically) would skip the rung that answers and
-   fall through to the cap. The one error that really is permanent, a missing
-   binary, is checked once before the climb starts. *)
+(* Whether the whole-system run settled the slice. [Yes] and [No] are answers
+   about the TRS; anything else -- including an [Error], which is also what a
+   run that ran out of budget before printing a verdict line looks like --
+   leaves the slice to the fallback paths. *)
 let decisive : Aprove.verdict -> bool = function
   | Aprove.Yes | Aprove.No -> true
   | Aprove.Maybe | Aprove.Timeout | Aprove.Error _ -> false
@@ -176,41 +109,18 @@ let extension = function
    splitting on the ones that made it. *)
 let echo_slack = 900
 
-(* The budget search: the ladder, stopping at the first rung that answers, and
-   timing THAT rung alone -- the ones below it were cut off before AProVE had
-   said anything worth keeping. A missing binary is an Error at every rung, so
-   it skips straight to the one run whose message the caller reports. *)
-let probe ?aprove_bin ?final_capture ~budget ~budget_from ~ext ~trs () :
-    Aprove.run * float * rung list =
-  let run ?capture b =
-    let result = Aprove.check ?aprove_bin ?capture ~budget:b ~ext ~trs () in
-    let rung =
-      {
-        budget = b;
-        verdict = of_aprove result.verdict;
-        secs = result.proof_secs;
-        total_secs = result.total_secs;
-      }
-    in
-    (result, result.proof_secs, rung)
-  in
-  let ladder =
-    if Sys.file_exists (Aprove.resolve_bin aprove_bin) then
-      budget_ladder ~from:budget_from ~cap:budget ()
-    else [ budget ]
-  in
-  let rec climb attempted = function
-    | [] -> assert false
-    | [ last ] ->
-        let result, secs, rung = run ?capture:final_capture last in
-        (result, secs, List.rev (rung :: attempted))
-    | b :: rest ->
-        let result, secs, rung = run b in
-        let attempted = rung :: attempted in
-        if decisive result.Aprove.verdict then (result, secs, List.rev attempted)
-        else climb attempted rest
-  in
-  climb [] ladder
+(* One AProVE run at the budget, as a path's step. [secs] stops at the proof
+   tree; [total_secs] also covers an obligation [capture]. *)
+let probe ?aprove_bin ?capture ~budget ~ext ~trs path : Aprove.run * step =
+  let run = Aprove.check ?aprove_bin ?capture ~budget ~ext ~trs () in
+  ( run,
+    {
+      path;
+      verdict = of_aprove run.verdict;
+      secs = run.proof_secs;
+      total_secs = run.total_secs;
+      note = "";
+    } )
 
 (* ------------------------------------------------------------------------- *)
 (* The child split.
@@ -289,7 +199,7 @@ let split ?aprove_bin ~budget ~(system : Rewrite_system.t) ~(trs : string)
     | Ok children -> Ok children
     | Error (Missing_echo _) ->
         (* Some AProVE runs reach EOF without echoing every obligation named by
-           their own proof tree. The final-rung capture is then unusable: a
+           their own proof tree. The whole run's capture is then unusable: a
            split over only the obligations that arrived would prove a strict
            subset. Preserve the historical behavior with one dedicated retry;
            complete same-run captures still avoid it. *)
@@ -327,7 +237,7 @@ let split ?aprove_bin ~budget ~(system : Rewrite_system.t) ~(trs : string)
 (* ------------------------------------------------------------------------- *)
 
 let direct_step path verdict secs note =
-  { path; verdict; secs; total_secs = secs; rungs = []; note }
+  { path; verdict; secs; total_secs = secs; note }
 
 (* The verdict of a check that took several paths: a [Yes] from ANY of them is
    the slice's, since each path proves the same slice through a different
@@ -355,9 +265,9 @@ let report_of ~stats ~(tree : string option) (steps : step list) : report =
     steps;
   }
 
-let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
-    ?(split_children = true) ?(integer_retry = true) ~(roots : string list)
-    (system : Rewrite_system.t) : report =
+let check ?aprove_bin ?(budget = 300) ?(split_children = true)
+    ?(integer_retry = true) ~(roots : string list) (system : Rewrite_system.t) :
+    report =
   let failed verdict =
     {
       verdict;
@@ -376,7 +286,7 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
         let tree_of (run : Aprove.run) =
           if run.Aprove.proof = "" then None else Some run.Aprove.proof
         in
-        let final_capture =
+        let capture =
           if split_children then
             Some
               {
@@ -386,11 +296,11 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
               }
           else None
         in
-        let whole, _, whole_rungs =
-          probe ?aprove_bin ?final_capture ~budget ~budget_from
-            ~ext:(extension Plain) ~trs ()
+        let whole, whole_step =
+          probe ?aprove_bin ?capture ~budget ~ext:(extension Plain) ~trs
+            Whole_trs
         in
-        let steps = [ step_of_rungs Whole_trs whole_rungs "" ] in
+        let steps = [ whole_step ] in
         (* The two fallback paths are about the plain surface's failure: the
            split reads the run that just happened, and the integer surface is
            the answer to arithmetic the plain one could not see. *)
@@ -433,11 +343,11 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
                         (steps @ [ direct_step path (Error msg) 0.0 "export" ])
                         tree rest
                   | Ok (text, _) ->
-                      let run, _, rungs =
-                        probe ?aprove_bin ~budget ~budget_from
-                          ~ext:(extension surface) ~trs:text ()
+                      let run, step =
+                        probe ?aprove_bin ~budget ~ext:(extension surface)
+                          ~trs:text path
                       in
-                      let steps = steps @ [ step_of_rungs path rungs "" ] in
+                      let steps = steps @ [ step ] in
                       if run.Aprove.verdict = Aprove.Yes then
                         report_of ~stats ~tree:(tree_of run) steps
                       else climb steps tree rest)

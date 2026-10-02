@@ -30,7 +30,6 @@ let report_row sym (report : Rewrite.Termination.report) =
     | Some s -> Rewrite.Unravel.string_of_stats s
     | None -> "-"
   in
-  (* Answering-path time excludes unsuccessful lower budget rungs. *)
   let secs =
     match report.secs with Some s -> Printf.sprintf "%.1f" s | None -> "-"
   in
@@ -48,8 +47,8 @@ let report_row sym (report : Rewrite.Termination.report) =
     | Rewrite.Termination.Yes | Rewrite.Termination.Degenerate -> false
     | _ -> true )
 
-let check ~filenames ~all ~symbols ~budget ~budget_from ~emit ~no_child_split
-    ~proof_dir ~out =
+let check ~filenames ~all ~symbols ~budget ~emit ~no_child_split ~proof_dir ~out
+    =
   let* { Rewrite.spec = spec_tr; system } =
     load ~target:Rewrite.Analysis filenames
   in
@@ -81,7 +80,7 @@ let check ~filenames ~all ~symbols ~budget ~budget_from ~emit ~no_child_split
              Rewrite.Rewrite_system.slice_with slicer ~roots:[ sym ]
            in
            let report : Rewrite.Termination.report =
-             Rewrite.Termination.check ~budget ~budget_from
+             Rewrite.Termination.check ~budget
                ~split_children:(not no_child_split) ~roots:[ sym ] slice
            in
            Option.iter
@@ -105,19 +104,8 @@ let command =
     flag "--budget"
       (optional_with_default 300 int)
       ~doc:
-        "S AProVE's own proof budget per symbol (default 300); the process is \
-         killed S+120s in"
-  and budget_from =
-    flag "--budget-from"
-      (optional_with_default 5 int)
-      ~doc:
-        "S start the budget ladder at S instead of 5, skipping the rungs below \
-         it -- over a stretch of slices already known to answer near the top \
-         rung the climb is pure waste (425s per symbol before the 1280 rung). \
-         The saving costs the ladder's guarantee: AProVE announces at its own \
-         deadline, so a rung above a symbol's real cost is reported AS that \
-         cost, and seconds measured this way are not comparable to \
-         default-ladder rows"
+        "S AProVE's own proof budget for each run (default 300); the process \
+         is killed S+120s in"
   and emit =
     flag "--emit" no_arg
       ~doc:
@@ -148,5 +136,4 @@ let command =
       Cli.Analysis_sweep.require_single_symbol ~flag:"--emit" ~all ~symbols;
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
     @@ fun () ->
-    check ~filenames ~all ~symbols ~budget ~budget_from ~emit ~no_child_split
-      ~proof_dir ~out
+    check ~filenames ~all ~symbols ~budget ~emit ~no_child_split ~proof_dir ~out
