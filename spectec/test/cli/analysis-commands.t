@@ -96,6 +96,12 @@ An unknown symbol's slice is DEGENERATE for scc too (fidelity still reported):
   reflect: no complement split for $lookup_id_value (conditional owise)
   reflect: 2 owise rule(s) reflected, 0 complement-enumerated, 0 kept
 
+rewrite --ctrs --symbol emits the slice as confluence checks it, with the
+signature pruned to the ops its rules use:
+
+  $ spectec rewrite --ctrs --symbol '$lookup_id_type' $SPEC 2>/dev/null | grep -c '^  op '
+  20
+
 rewrite --list-symbols lists the sliceable symbols (the names --symbol/--all
 take); --sizes adds each slice's rule count, smallest first -- the cheap
 tractability proxy that used to live on verify (stderr elided for a stable

@@ -12,16 +12,16 @@ let list_symbols ~sizes spec =
     |> List.map (fun (size, symbol) -> Printf.sprintf "%d\t%s" size symbol)
     |> String.concat "\n"
 
+(* A slice is emitted the way {!Confluence_command} hands it to the MFE: its
+   signature pruned to what its rules use, while predicate domains still see
+   every call site of the whole system. *)
 let emit_analysis ~symbol spec system =
-  (* Predicate domains must see every call site, even when a slice removes some
-     of them from the emitted rules. *)
-  let sig_rules = system.R.rules in
-  let slice =
-    match symbol with
-    | Some symbol -> R.slice_with (R.make_slicer system) ~roots:[ symbol ]
-    | None -> system
-  in
-  Rewrite.To_mfe.module_of_system ~sig_rules spec slice
+  match symbol with
+  | None -> Rewrite.To_mfe.module_of_system spec system
+  | Some symbol ->
+      Rewrite.To_mfe.module_of_system ~prune_signature:true
+        ~sig_rules:system.R.rules spec
+        (R.slice_with (R.make_slicer system) ~roots:[ symbol ])
 
 let translate ~filenames ~ctrs ~symbol ~list ~sizes =
   let* spec = load_spec filenames in
@@ -48,7 +48,7 @@ let command =
     flag "--symbol" (optional string)
       ~doc:
         "NAME with --ctrs, dump only this function/relation's dependency slice \
-         (the unit confluence checks per-symbol)"
+         with its signature pruned -- the module confluence checks for it"
   and list_symbols =
     flag "--list-symbols" no_arg
       ~doc:
