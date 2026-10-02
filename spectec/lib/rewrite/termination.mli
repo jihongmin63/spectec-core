@@ -15,9 +15,9 @@
     verdicts says anything about the others. Nor do their [Yes]es weigh the
     same: the two plain-TRS paths over-approximate the slice, so their [Yes] is
     the slice's, while [Integer_trs] and [Length_trs] prove a MODEL of it (see
-    {!surface}) and their [Yes] is a statement about that model. A row tells the
-    two apart by the path named in {!report.steps}, not by the verdict, which is
-    spelled [YES] either way. *)
+    {!Itrs.of_system}) and their [Yes] is a statement about that model. A row
+    tells the two apart by the path named in {!report.steps}, not by the
+    verdict, which is spelled [YES] either way. *)
 
 type verdict = Yes | No | Maybe | Timeout | Degenerate | Error of string
 
@@ -80,7 +80,7 @@ type report = {
       (** [Yes] if any path answered [Yes]; otherwise the whole-system run's own
           verdict, since no other path refutes anything. Which path it was is in
           {!steps}, and it matters -- an [Integer_trs] [Yes] is about a model of
-          the slice rather than the slice ({!surface}). *)
+          the slice rather than the slice ({!Itrs.of_system}). *)
   stats : Unravel.stats option;
   secs : float option;
       (** Wall clock of the ANSWERING path: for a budget-ladder run the
@@ -154,77 +154,6 @@ val proof_surface : Rewrite_system.t -> Rewrite_system.t
     rather than one derived a second way. *)
 val trs_of_slice : Rewrite_system.t -> (string * Unravel.stats, string) result
 
-(** Which export a proof runs on. [Plain] is {!trs_of_slice}'s TPDB TRS;
-    [Integer] is {!Itrs.of_system}, the same unraveling with the structural
-    arithmetic layer handed to AProVE's native integers and constraints.
-
-    These are two SURFACES, not two settings of one, and they do not carry the
-    same weight. [Plain] only ever ADDS to the slice -- it drops the sorts,
-    drops [owise], flattens what a chain step carries -- so it over-approximates
-    and its [Yes] is the slice's. [Integer] is a MODEL: {!Itrs.of_system} begins
-    by DELETING the rules of the arithmetic layer and substituting hand-written
-    integer definitions, which is the direction that makes a proof easier rather
-    than harder, so its [Yes] is a statement about the model and does not
-    transfer to the slice on its own. The codec ([$bitstr_to_int] /
-    [$int_to_bitstr]) is a step weaker again: there the substitute is not the
-    same algorithm but a closed formula in place of a correction loop.
-
-    [Integer_lengths] is that surface with one more layer replaced: lists come
-    down to their LENGTHS, so [drop(t, len(p))] is [t - p] and a recursion that
-    shortens a list has a measure the constraint solver reads. It is a model in
-    the same sense and one step further along it -- two lists of equal length
-    are one term there -- and it applies only where the lift covers the slice,
-    reporting an [Error] rather than a weaker system where it does not.
-
-    Neither surface's MAYBE says anything about the other either, so a column
-    measured on one must not be compared row-wise against a column measured on
-    the other. In a row, an [Integer] answer is told apart by the [itrs:] entry
-    in the paths column (and a length-lifted one by [itrs-lengths:]), not by the
-    verdict, which is spelled the same. *)
-type surface = Plain | Integer | Integer_lengths
-
-(** The export a surface uses, and the temp-file extension it must be handed to
-    AProVE under (which is how AProVE selects the problem type -- ITRS text in a
-    [.trs] file is a parse error, not an ITRS run). *)
-val export :
-  roots:string list ->
-  surface ->
-  Rewrite_system.t ->
-  (string * Unravel.stats, string) result
-
-val extension : surface -> string
-
-(** What one AProVE run on one child came back with. *)
-type attempt = { verdict : verdict; secs : float; rules : int; proof : string }
-
-(** One open child of the whole-system run, measured on its own: the recursion
-    it is around ([heads], the symbols its dependency pairs run through -- the
-    export's spelling, which {!To_ctrs.symbol_origins} turns into the
-    declaration and its source line), how many dependency pairs it has, and what
-    it cost re-posed as a standalone dependency-pair problem ({!Qdp.standalone})
-    with the budget to itself -- which is exactly what {!check}'s split asks of
-    it, minus the early exit. *)
-type child = { node : int; heads : string list; pairs : int; qdp : attempt }
-
-(** Every open child of an unproven whole-system run, each given the budget to
-    itself -- the measurement behind {!check}'s [Children] path, which answers
-    with a verdict and therefore stops at the first child that does not close.
-    Here none is skipped, so the result is the distribution: which children
-    close, which recursions the rest are around, and what each cost.
-
-    [budget] runs the whole-system capture, [child_budget] (default [budget])
-    each of the up-to-three runs per child. [on_child] is called as each row
-    lands, since a run over a large slice takes an hour and a sweep wants its
-    rows before the end. [Error] when the run gave no children to measure -- the
-    same conditions under which {!check}'s split reports [Unavailable]. *)
-val child_report :
-  ?aprove_bin:string ->
-  ?budget:int ->
-  ?child_budget:int ->
-  ?on_child:(child -> unit) ->
-  Rewrite_system.t ->
-  (child list, string) result
-
 (** [check ?aprove_bin ?budget system]: [system] is the already-sliced CTRS
     ({!Rewrite_system.slice}). A slice with no rules is [Degenerate] (nothing to
     prove); an export failure is [Error] with no AProVE run. [aprove_bin] is
@@ -244,10 +173,6 @@ val child_report :
     child; the integer retry pays another ladder. [step.secs] stops at the proof
     tree as before, while [step.total_secs] includes that capture tail.
 
-    [surface] (default [Plain]) pins the check to ONE surface and takes the
-    fallbacks away with it -- [~surface:Integer] is the integer-only column, not
-    an integer-first pipeline.
-
     [roots] are the heads [system] was sliced from. Only the integer surface
     reads them, and only because it DELETES the arithmetic layer: see
     {!Itrs.of_system} for why a root inside that layer has to be named to
@@ -258,7 +183,6 @@ val check :
   ?budget_from:int ->
   ?split_children:bool ->
   ?integer_retry:bool ->
-  ?surface:surface ->
   roots:string list ->
   Rewrite_system.t ->
   report

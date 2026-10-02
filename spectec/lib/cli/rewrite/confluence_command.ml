@@ -9,8 +9,7 @@ open Common
    pairs, so there is no whole-system mode -- and with each definition's rules
    under their own head, [--all] over the slices is as sound as it. The listing
    of sliceable symbols moved to [rewrite --list-symbols]. *)
-let check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
-    ~out =
+let check ~filenames ~all ~symbols ~timeout ~crc_normalize ~out =
   let* { Rewrite.spec = spec_tr; system } =
     load ~target:Rewrite.Analysis filenames
   in
@@ -85,8 +84,7 @@ let check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
          symbol's base result and base time. *)
       let held = Hashtbl.create 16 in
       let _ =
-        Rewrite.Mfe.check_batch ~timeout ?maude_bin ?mfe_dir
-          ~prune_signature:true ~sig_rules
+        Rewrite.Mfe.check_batch ~timeout ~prune_signature:true ~sig_rules
           ~on_result:(fun label (r : Rewrite.Mfe.result) secs ->
             if
               crc_normalize
@@ -124,8 +122,7 @@ let check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
         in
         if norm_slices <> [] then
           ignore
-            (Rewrite.Mfe.check_batch ~timeout ?maude_bin ?mfe_dir
-               ~prune_signature:true ~sig_rules
+            (Rewrite.Mfe.check_batch ~timeout ~prune_signature:true ~sig_rules
                ~on_result:(fun label (n : Rewrite.Mfe.result) n_secs ->
                  let (b : Rewrite.Mfe.result), b_secs =
                    Hashtbl.find held label
@@ -186,22 +183,16 @@ let command =
     flag "--timeout"
       (optional_with_default 60 int)
       ~doc:"S kill Maude after S seconds per symbol (default 60, 0 disables)"
-  and maude_bin = maude_bin_flag
-  and mfe_dir =
-    flag "--mfe-dir" (optional string)
-      ~doc:"DIR directory holding the MFE (Full Maude + CRC/ChC loader)"
   and crc_normalize =
     flag "--crc-normalize" no_arg
       ~doc:
         " retry an inconclusive verdict (MAYBE/TIMEOUT) on the crc-normalized \
          system and upgrade it to YES only when the retry proves it \
          (upgrade-only, never a downgrade); an upgraded verdict prints as 'YES \
-         (normalized:unravel)' or 'YES (normalized:inline)', naming which \
-         normalization the slice's weak left-linearity allowed"
+         (normalized:<rung>)', naming the ladder rung that proved it (inline, \
+         unravel, unravel-bare or rebind)"
   and out = out_flag in
   fun () ->
     Cli.Analysis_sweep.require_roots ~cmd:"confluence" ~all ~symbols;
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
-    @@ fun () ->
-    check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
-      ~out
+    @@ fun () -> check ~filenames ~all ~symbols ~timeout ~crc_normalize ~out

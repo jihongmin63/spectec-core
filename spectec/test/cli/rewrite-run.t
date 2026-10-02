@@ -1,19 +1,19 @@
-The unified runner validates mode combinations before loading a spec:
+The unified runner validates its inputs before loading a spec:
 
-  $ spectec run --structural --search --emit
-  --structural supports program inputs and equation reduction only
+  $ spectec run
+  run needs --imp FILE or --p4 FILE
   [2]
 
-  $ spectec run --search --rewrite --emit
-  --search and --rewrite are mutually exclusive
-  [2]
-
-  $ spectec run --bound 2 --emit
-  --bound requires --search
+  $ spectec run --check-p4 --imp x.imp
+  --check-p4 requires --p4
   [2]
 
   $ spectec rewrite --sizes
   --sizes requires --list-symbols
+  [2]
+
+  $ spectec rewrite --symbol '$f'
+  --symbol requires --ctrs
   [2]
 
 termination --emit exports one slice without invoking AProVE:
@@ -22,12 +22,7 @@ termination --emit exports one slice without invoking AProVE:
   --emit takes exactly one --symbol
   [2]
 
-The rewrite and run commands emit the same native module:
-
   $ SPEC=../../specs/impty/base/spec.spectec
-  $ spectec rewrite $SPEC > native.mod
-  $ spectec run --emit $SPEC > run.mod
-  $ diff native.mod run.mod
 
 A stand-in for Maude checks batch assembly and result attribution without
 requiring an external Maude installation. It logs the actual input file and
@@ -46,7 +41,7 @@ answers once for each runnable start term.
   $ cp good.imp also-good.imp
   $ printf '@\n' > bad.imp
 
-  $ spectec run --imp good.imp --imp bad.imp --imp also-good.imp --maude-bin ./maude-stub $SPEC 2>/dev/null | sed -n '/^===/p; /^result:/p'
+  $ SPECTEC_MAUDE_BIN=./maude-stub spectec run --imp good.imp --imp bad.imp --imp also-good.imp $SPEC 2>/dev/null | sed -n '/^===/p; /^result:/p'
   === good.imp ===
   result: true
   === bad.imp ===
@@ -60,7 +55,7 @@ answers once for each runnable start term.
 Structural execution shares input resolution and attribution, using direct
 reduction and its existing default task (Check_prog):
 
-  $ spectec run --structural --imp good.imp --imp bad.imp --imp also-good.imp --maude-bin ./maude-stub $SPEC 2>/dev/null | sed -n '/^===/p; /^result:/p'
+  $ SPECTEC_MAUDE_BIN=./maude-stub spectec run --structural --imp good.imp --imp bad.imp --imp also-good.imp $SPEC 2>/dev/null | sed -n '/^===/p; /^result:/p'
   === good.imp ===
   result: true
   === bad.imp ===
@@ -73,9 +68,9 @@ reduction and its existing default task (Check_prog):
 
 A batch with a bad source still exits non-zero; a single result stays unlabelled:
 
-  $ spectec run --imp good.imp --imp bad.imp --maude-bin ./maude-stub $SPEC >/dev/null 2>/dev/null
+  $ SPECTEC_MAUDE_BIN=./maude-stub spectec run --imp good.imp --imp bad.imp $SPEC >/dev/null 2>/dev/null
   [1]
-  $ spectec run --imp good.imp --maude-bin ./maude-stub $SPEC
+  $ SPECTEC_MAUDE_BIN=./maude-stub spectec run --imp good.imp $SPEC
   result: true
 
 Equal slices reuse the first row and record its source. Resuming skips recorded

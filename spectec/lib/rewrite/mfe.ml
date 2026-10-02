@@ -104,7 +104,7 @@ let resolve_mfe_dir = function
           | Some dir -> Ok dir
           | None ->
               Error
-                "MFE not found; pass --mfe-dir or set SPECTEC_MFE_DIR (see \
+                "MFE not found; set SPECTEC_MFE_DIR (see \
                  spectec/tools/mfe/README.md)"))
 
 (* The Maude library directory to export as [MAUDE_LIB]: the binary's own
@@ -300,8 +300,7 @@ let normalized_candidates (system : Rewrite_system.t) :
 let check_normalize_upgrade ?timeout ?maude_bin ?mfe_dir ?sig_rules
     (orig : Lang.Il.spec) (system : Rewrite_system.t) : upgrade_result =
   (* Pin the signature to the ORIGINAL system's rules, so the normalized re-run
-     declares the same domains (matching [rewrite --ctrs --crc-normalize],
-     whose signature also comes from the un-normalized system). *)
+     declares the same domains as the base check. *)
   let sig_rules =
     match sig_rules with Some r -> r | None -> system.Rewrite_system.rules
   in

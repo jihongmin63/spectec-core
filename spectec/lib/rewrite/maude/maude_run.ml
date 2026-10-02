@@ -270,8 +270,8 @@ let result_of_failed_status bin output = function
   | Unix.WEXITED 127 ->
       Error
         (Printf.sprintf
-           "maude not found (tried %S); pass --maude-bin or set \
-            SPECTEC_MAUDE_BIN (see tools/maude/README.md)"
+           "maude not found (tried %S); set SPECTEC_MAUDE_BIN (see \
+            tools/maude/README.md)"
            bin)
   | Unix.WEXITED n ->
       Error (Printf.sprintf "maude exited with status %d:\n%s" n output)
