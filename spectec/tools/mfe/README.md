@@ -11,8 +11,7 @@ The MFE is not checked into this repo (it carries its own license and is sizable
 3. Place its files in a directory whose **entry file is `src/mfe.maude`** and
    which loads the CRC and ChC tools, then point the bridge at it by either:
    - placing it at `spectec/tools/mfe/` (the default lookup path), or
-   - setting `SPECTEC_MFE_DIR=/path/to/mfe`, or
-   - passing `--mfe-dir /path/to/mfe` to `confluence`.
+   - setting `SPECTEC_MFE_DIR=/path/to/mfe`.
 
 If no MFE is found the bridge reports a clean `ERROR: MFE not found …` rather than
 crashing.
