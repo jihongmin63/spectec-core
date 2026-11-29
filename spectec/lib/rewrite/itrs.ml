@@ -8,8 +8,7 @@
    b-layer alone is ~145 rules). A termination proof over that surface must
    re-derive facts as basic as "subtracting one decreases" from the digit
    recursion, and the measure that would witness a caller's descent lives inside
-   that black box -- the "modular-(B) arith-blindness" family in
-   [CLAUDE.md]'s triage. Handing those operations to AProVE as integers instead
+   that black box. Handing those operations to AProVE as integers instead
    makes the descent a linear arithmetic fact its solver already knows.
 
    The b-layer is not the bottleneck by itself: measured alone it is YES in 0s,
@@ -509,7 +508,7 @@ let lift_signs (next : int ref) (lhs : R.term) :
    budget to 300s; as constraints it reaches the dependency graph and closes the
    arithmetic cycle with [IDPNonInfProof].
 
-   This is the dual of the MTT defect in [CLAUDE.md]: MTT rewrote MATCHING
+   This is the dual of MTT's condition-encoding defect: MTT rewrote MATCHING
    conditions into equality tests and hid structural descent; unraveling rewrites
    ARITHMETIC guards into function results and hides arithmetic descent. Both are
    fixed by putting the condition back where the checker can read it.

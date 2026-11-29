@@ -24,7 +24,7 @@ val canonicalize : Lang.Il.value list -> Lang.Il.value list
     [system] (the translated system the run used, {!Rewrite.compile}) supplies
     which relations thread the gensym state. *)
 val values_of_result :
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   rel:string ->
   system:Rewrite_system.t ->
   string ->
@@ -34,7 +34,7 @@ val values_of_result :
     parsing or normalizing the search state. Unwraps the gensym result/state
     pair before splitting multiple relation outputs. *)
 val values_of_term :
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   rel:string ->
   system:Rewrite_system.t ->
   Rewrite_system.term ->

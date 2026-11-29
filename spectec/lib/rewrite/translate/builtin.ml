@@ -1,6 +1,6 @@
 module R = Rewrite_system
 module T = Ctrs_term
-open Lang.Il
+open Lang.Al
 
 (* Shared list helpers used by more than one set builtin, named for what they
    decide rather than the builtin that reaches them. Pruned when unused (the

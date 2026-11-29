@@ -1,4 +1,5 @@
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 module MI = Maude_ident
 module MS = Maude_sorts

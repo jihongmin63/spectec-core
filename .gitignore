@@ -47,8 +47,7 @@ spectec/.hook-check
 /check_diff_structural_*.log
 /pass_ok.txt
 
-# Personal research notes (not part of the spec/docs; see todo.md/CORE_LOGIC.md
-# for the tracked design docs).
+# Personal research notes.
 /RESEARCH_NOTES.md
 
 # Optional locally built NaTT executable.
@@ -58,3 +57,38 @@ spectec/tools/nti/bin/
 spectec/tools/mint/bin/
 spectec/tools/nattpp/bin/
 spectec/tools/termination/.cache/
+
+# Local research, design notes, and measurement artifacts.
+/.claude/
+/AGENTS.md
+/docs/research/
+/docs/superpowers/
+/sweeps/
+/CLAUDE.md
+/PAPER.md
+/recalibration.md
+/spectec-crc-termination-recalibration.md
+/spectec-structural-completeness-soundness.md
+/verification.md
+/verification-notes.md
+/spectec/lib/rewrite/CLAUDE.md
+/spectec/lib/rewrite/CORE_LOGIC.md
+/spectec/lib/rewrite/TRS_RUN.md
+/spectec/lib/rewrite/al-entry.md
+/spectec/lib/rewrite/refactoring.md
+/spectec/lib/rewrite/todo.md
+/spectec/test/rewrite/snapshot_pipeline.ml
+/crc_after_cap.tsv
+/crc_normalized.tsv
+/crc_sweep.tsv
+/sizes.tsv
+/term_all20.tsv
+/term_arith13_300.tsv
+/term_no23_300.tsv
+/term_program_ok.tsv
+/term_rebind20.tsv
+/term_rebind300.tsv
+/term_sweep.tsv
+
+/spectec/tools/mfe/prune_modular.py
+/spectec/tools/mfe/prune_root.py

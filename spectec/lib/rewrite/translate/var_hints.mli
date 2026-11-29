@@ -4,4 +4,4 @@
     restore a variable's declared (narrow) type instead of the widened argument
     type a relation position would impose. A variable whose occurrences disagree
     is omitted. *)
-val of_spec : Lang.Il.spec -> (string, (string * Lang.Il.typ') list) Hashtbl.t
+val of_spec : Lang.Al.spec -> (string, (string * Lang.Il.typ') list) Hashtbl.t

@@ -4,7 +4,7 @@
     direct structural execution leg ({!Maude_run.run_batch_direct}). *)
 
 (** [module_of_system ?module_name ?full_maude ?prune_signature ?sig_rules orig
-     sys]. [orig] is the elaborated IL spec (for sort recovery); [sys] the
+     sys]. [orig] is the algorithmized AL spec (for sort recovery); [sys] the
     structural CTRS.
 
     [full_maude] (default [true]) wraps the module in Full Maude's
@@ -28,7 +28,7 @@ val module_of_system :
   ?full_maude:bool ->
   ?prune_signature:bool ->
   ?sig_rules:Rewrite_system.rule list ->
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   Rewrite_system.t ->
   string
 
@@ -37,4 +37,4 @@ val module_of_system :
     (plus the gensym seed when [system] threads [rel]) in the module's object
     syntax. *)
 val start_app :
-  Lang.Il.spec -> Rewrite_system.t -> string -> Lang.Il.value list -> string
+  Lang.Al.spec -> Rewrite_system.t -> string -> Lang.Il.value list -> string

@@ -1,6 +1,7 @@
 open Common.Annotated
 open Lang.Il.Expression
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 module T = Ctrs_term
 
@@ -96,7 +97,9 @@ let subst_iterinstr (th : theta) (ii : iterinstr) : iterinstr =
    are ({!Ctrs_term.abbrev}), since it goes on to become a CTRS symbol. *)
 
 let mono_id (id : id) (targs : targ list) : id =
-  let part (t : targ) = "_" ^ T.abbrev (R.sanitize (Print.string_of_typ t)) in
+  let part (t : targ) =
+    "_" ^ T.abbrev (R.sanitize (Lang.Il.Print.string_of_typ t))
+  in
   { id with it = id.it ^ String.concat "" (List.map part targs) }
 
 (* -------------------------------------------------------------------------- *)

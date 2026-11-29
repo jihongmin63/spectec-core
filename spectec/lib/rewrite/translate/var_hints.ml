@@ -1,6 +1,7 @@
 open Common.Annotated
 open Lang.Il.Expression
 open Lang.Il
+open Lang.Al
 open Ctrs_term
 
 (** Variable type hints. The CTRS term layer keeps a variable's name but drops

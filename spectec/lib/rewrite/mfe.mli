@@ -46,7 +46,7 @@ val check :
   ?mfe_dir:string ->
   ?prune_signature:bool ->
   ?sig_rules:Rewrite_system.rule list ->
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   Rewrite_system.t ->
   result
 
@@ -83,6 +83,6 @@ val check_batch :
   ?prune_signature:bool ->
   ?sig_rules:Rewrite_system.rule list ->
   ?on_result:(string -> result -> float -> unit) ->
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   (string * Rewrite_system.t) list ->
   (string * result) list

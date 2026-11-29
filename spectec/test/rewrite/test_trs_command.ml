@@ -17,7 +17,7 @@ relation Answer : nat |- nat
 rule Answer : nat |- 1
 |};
     }
-  |> ok |> Spectec.elaborate |> ok
+  |> ok |> Spectec.elaborate_and_algorithmize |> ok
 
 let base = Rewrite.compile ~target:Rewrite.Analysis il
 let n = Lang.Il.Value.nat Bigint.one

@@ -9,7 +9,7 @@ let spec source =
   let parsed =
     Spectec.parse_spec_source { filename = "<trs-test>"; contents = source }
   in
-  match Result.bind parsed Spectec.elaborate with
+  match Result.bind parsed Spectec.elaborate_and_algorithmize with
   | Ok il -> il
   | Error e ->
       failwith

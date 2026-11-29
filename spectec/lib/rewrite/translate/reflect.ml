@@ -4,7 +4,7 @@
    applies. The execution surface keeps that as Maude's [owise] attribute, but
    the analysis (MFE) surface cannot: the Church-Rosser checker ignores [owise]
    when it builds critical pairs, so every owise/sibling overlap surfaces as a
-   spurious non-joinable pair (todo.md M1). This pass makes the semantics
+   spurious non-joinable pair. This pass makes the semantics
    explicit instead: for each owise rule it builds, per preceding sibling, a
    total boolean term [g_i] meaning "sibling i applies", replaces the owise
    marker with the condition
@@ -74,6 +74,7 @@
 
 open Common.Annotated
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 module T = Ctrs_term
 module SI = Spec_index
@@ -1119,8 +1120,8 @@ let sibling_guard ?(prep = Fun.id) ~scalars (tbl : SI.t) (sup : support)
    the sibling's own hypotheses under the critical-pair unifier) -- never
    the ground pattern-form disjuncts the CRC's nested-or feasibility check
    cannot see, and does not normalize away, when a true disjunct sits buried
-   in a left-nested [or] (the [$join_ctk]/[$assignop_as_binop] MAYBEs; see
-   todo.md M1 2026-07-15). Analysis-only, like the rest of this pass.
+   in a left-nested [or] (the [$join_ctk]/[$assignop_as_binop] MAYBEs).
+   Analysis-only, like the rest of this pass.
 
    A non-nullary case enumerates like a nullary one: the clause head takes
    fresh variables in the payload positions, and a covering sibling's

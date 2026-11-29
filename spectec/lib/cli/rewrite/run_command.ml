@@ -54,12 +54,12 @@ let rec stitch resolved results =
       | result :: more -> (label, kind, result) :: stitch rest more
       | [] -> invalid_arg "Maude batch returned fewer results than start terms")
 
-let compare_p4 ~includes ~spec_il { Rewrite.spec; system } filename result =
+let compare_p4 ~includes ~spec_al { Rewrite.spec; system } filename result =
   match result with
   | Rewrite.Maude_run.Reduced term -> (
       match
         Result.bind (P4_frontend.get ()) (fun (frontend : P4_frontend.t) ->
-            frontend.typecheck ~spec_il ~includes filename)
+            frontend.typecheck ~spec_al ~includes filename)
       with
       | Error _ -> ("result: interp FAILED (not compared)", false)
       | Ok interp_values -> (
@@ -111,9 +111,9 @@ let render ~compare ~check_p4 outcomes =
   (text, List.exists (fun (_, _, failed) -> failed) rendered)
 
 let run ~filenames ~structural ~start ~p4 ~includes ~timeout ~check_p4 =
-  let* spec_il = load_spec filenames in
+  let* spec_al = load_spec filenames in
   let target = if structural then Rewrite.Analysis else Rewrite.Execution in
-  let compiled = Rewrite.compile ~target spec_il in
+  let compiled = Rewrite.compile ~target spec_al in
   let { Rewrite.spec; system } = compiled in
   let module_text =
     if structural then
@@ -143,7 +143,7 @@ let run ~filenames ~structural ~start ~p4 ~includes ~timeout ~check_p4 =
   let results = run_batch ~timeout ~defined_heads ~module_text ~starts () in
   Ok
     (render
-       ~compare:(compare_p4 ~includes ~spec_il compiled)
+       ~compare:(compare_p4 ~includes ~spec_al compiled)
        ~check_p4 (stitch resolved results))
 
 let diagnostic error =
@@ -152,8 +152,8 @@ let diagnostic error =
 
 let run_trs ~filenames ~start ~p4 ~includes ~timeout ~max_states ~check_p4
     ~trace_dir ~replay_trace =
-  let* spec_il = load_spec filenames in
-  let compiled = Rewrite.compile ~target:Rewrite.Analysis spec_il in
+  let* spec_al = load_spec filenames in
+  let compiled = Rewrite.compile ~target:Rewrite.Analysis spec_al in
   let runner = Trs_command.create compiled in
   match replay_trace with
   | Some path -> Ok (Trs_command.replay runner path)
@@ -187,7 +187,7 @@ let run_trs ~filenames ~start ~p4 ~includes ~timeout ~max_states ~check_p4
                                  (try
                                     Result.bind (P4_frontend.get ())
                                       (fun frontend ->
-                                        frontend.typecheck ~spec_il ~includes
+                                        frontend.typecheck ~spec_al ~includes
                                           filename)
                                     |> Result.map_error diagnostic
                                   with exn -> Error (Printexc.to_string exn))

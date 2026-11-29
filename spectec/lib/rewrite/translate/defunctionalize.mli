@@ -13,4 +13,4 @@
     by physical equality so every consumer of the same elaborated spec sees the
     same physical result. *)
 
-val defunctionalize : Lang.Il.spec -> Lang.Il.spec
+val defunctionalize : Lang.Al.spec -> Lang.Al.spec

@@ -5,10 +5,10 @@ let () =
         (fun ~includes filename ->
           Targets_p4.P4.Frontend.parse_file includes filename);
       typecheck =
-        (fun ~spec_il ~includes filename ->
+        (fun ~spec_al ~includes filename ->
           Spectec.eval_task
             (module Targets_p4.P4.Typecheck)
-            ~mode:Spectec.Interp_mode.Il ~spec_il
+            ~mode:Spectec.Interp_mode.Il ~spec_al
             {
               Targets_p4.P4.Typecheck.includes;
               filename;

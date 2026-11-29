@@ -3,8 +3,8 @@
 # (`run --structural`, the CTRS/Maude analysis surface run as real ground-term
 # reduction) against the reference interpreter, over the whole P4 corpus.
 #
-# This is check_diff_p4.sh's sibling for the THIRD oracle leg (todo.md's
-# "CTRS(구조적) differential"), not a replacement: check_diff_p4.sh compares
+# This is check_diff_p4.sh's sibling for the structural differential oracle.
+# check_diff_p4.sh compares
 # interp vs the NATIVE execution module (to_maude.ml, machine arithmetic,
 # META-TERM reflection); this compares interp vs the STRUCTURAL analysis
 # module (to_mfe.ml, the SAME module the Church-Rosser/coherence checker

@@ -48,7 +48,7 @@ val has_defined : t -> Rewrite_system.term -> bool
 (** Structural encoding of relation inputs, appending the gensym seed exactly
     when the analysis system threads the relation. *)
 val start_app :
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   Rewrite_system.t ->
   string ->
   Lang.Il.value list ->
