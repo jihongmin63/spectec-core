@@ -24,7 +24,7 @@ module Builtin = Builtin
 type target = Pipeline.target = Analysis | Execution
 
 type compilation = Pipeline.compilation = {
-  spec : Lang.Il.spec;
+  spec : Lang.Al.spec;
   system : Rewrite_system.t;
 }
 

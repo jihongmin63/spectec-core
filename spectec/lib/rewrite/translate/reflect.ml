@@ -74,6 +74,7 @@
 
 open Common.Annotated
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 module T = Ctrs_term
 module SI = Spec_index

@@ -20,14 +20,14 @@ module Termination = Termination
 type target = Pipeline.target = Analysis | Execution
 
 type compilation = Pipeline.compilation = {
-  spec : Lang.Il.spec;
+  spec : Lang.Al.spec;
   system : Rewrite_system.t;
 }
 
-(** Compile an elaborated spec for analysis or execution through the shared
-    pipeline. Use the returned [spec] and [system] together for emission and
-    start-term encoding; see {!Pipeline.compile} for the pass order. *)
-val compile : target:target -> Lang.Il.spec -> compilation
+(** Compile an algorithmized AL spec for analysis or execution through the
+    shared pipeline. Use the returned [spec] and [system] together for emission
+    and start-term encoding; see {!Pipeline.compile} for the pass order. *)
+val compile : target:target -> Lang.Al.spec -> compilation
 
 (** Specialized slice roots in declaration order; does not build the system. *)
-val def_symbols : Lang.Il.spec -> string list
+val def_symbols : Lang.Al.spec -> string list

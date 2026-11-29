@@ -35,7 +35,9 @@ MAYBE도 해소** — B′ 7심볼 전부 YES(2026-07-07, `Reflect.expand_subty_
 
 ## 현재 구조
 
-- 번역 진입점: `Rewrite.compile ~target:(Analysis | Execution)` → `{ spec; system }`.
+- 번역 진입점: upstream #153의 `Lang.Al.spec`을 받는
+  `Rewrite.compile ~target:(Analysis | Execution)` → `{ spec; system }`.
+  CLI는 `Spectec.elaborate_and_algorithmize`로 실제 AL을 생성한다.
   `Defunctionalize → Monomorphize → To_ctrs (+Builtin) → Gensym → orient_conds`를
   공유하고, 분석 목표에만 `Reflect`/`Crc_surface`를 적용한다.
 - 항등 모듈 `Simplify`와 `To_ctrs.of_spec`의 중복 명세 인자를 제거했다.
@@ -53,17 +55,22 @@ MAYBE도 해소** — B′ 7심볼 전부 YES(2026-07-07, `Reflect.expand_subty_
 합의한 분석 목적·근사 범위·종료성 연결 조건은
 [CORE_LOGIC.md §1.1](CORE_LOGIC.md)에 기록했다. spectecx를 유지하고 AL에서
 출발하는 방향이며, 현재 IL→CTRS의 규칙 직접 번역 방식과 분석 백엔드를 살린다.
-현재 구현은 여전히 IL 입력이다. 합류성은 후보 규칙들의 결과 일관성으로 해석하며,
+같은 날 upstream #153을 도입해 실제 AL 입력을 연결했다. 합류성은 후보 규칙들의 결과 일관성으로 해석하며,
 AL의 중복 성공 오류 부재와 동일시하지 않는다.
 
-- [ ] spectecx에서 AL을 생성하거나 받아오는 경로와 지원 부분집합을 정하고,
-      AL의 모드·바인딩·공통 전제를 기존 CTRS 생성부에 연결할 범위를 확인한다.
+- [x] spectecx upstream #153 (`3662f95f`)의 AL 생성 패스를 도입하고,
+      AL의 모드·바인딩·반복 전제를 기존 CTRS 생성부에 연결했다.
+      AL 본문·조건 변경 및 `LetPr` 직접 삽입 회귀 검사를 통과했다.
+      버전과 지원 제한은 [AL 입력 전환 검증](al-entry.md)에 기록한다.
 - [ ] `metasq@226be9a8` AL 평가와 번역의 대응을 정리한다. `otherwise`, 부정,
       출력 평가, debug, builtin·extern·fresh를 포함해 보존·근사·제한을 구분한다.
 - [ ] 실패 후보와 분기 간 재귀를 포함한 평가 보존을 확인해 AL 종료성과 연결한다.
       개별 규칙을 고립시킨 종료성 증명으로 대체하지 않는다.
-- [ ] AL 입력 연결 후 생성 시스템과 검사 설정을 기존 IL 실험과 대조한다.
-      기존 결과는 IL 기록으로 보존하고, 달라진 문제는 별도로 측정한다.
+- [x] AL 입력 연결 후 보존한 `1e73f5bf` IL 기준선과 생성 시스템·설정을 대조했다.
+      P4·P4-old·impty 두 종류·작은 증인 6개의 6,864개 생성 파일과
+      1,349개 종료성 TRS가 정규화 없이 동일했다. 실행 원문·종료 코드도 같았다.
+      기존 장시간 실험은 IL 기록으로 보존하며, 해당 실험을 AL로 재명명하지 않는다.
+      비교 범위·기존 실패·미검증 의미는 [검증 기록](al-entry.md)에 명시했다.
 
 ### 2026-09-21 — 중첩 반복 출력 바인더 수정 원본 이식
 

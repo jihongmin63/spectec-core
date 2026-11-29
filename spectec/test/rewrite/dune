@@ -10,6 +10,11 @@
  (deps ../../specs/impty/base/spec.spectec))
 
 (test
+ (name test_al_entry)
+ (modules test_al_entry)
+ (libraries spectec spectec.rewrite))
+
+(test
  (name test_solver)
  (modules test_solver)
  (libraries spectec.rewrite))
@@ -18,6 +23,11 @@
  (name solver_integration)
  (modules solver_integration)
  (libraries spectec.rewrite))
+
+(executable
+ (name snapshot_pipeline)
+ (modules snapshot_pipeline)
+ (libraries spectec spectec.rewrite unix))
 
 (test
  (name test_termination_results)

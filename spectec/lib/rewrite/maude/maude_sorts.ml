@@ -1,5 +1,6 @@
 open Common.Annotated
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 module MI = Maude_ident
 module T = Ctrs_term

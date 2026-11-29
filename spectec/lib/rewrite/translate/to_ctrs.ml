@@ -1,8 +1,9 @@
 open Common.Annotated
 open Lang.Il.Expression
 open Lang.Il
+open Lang.Al
 
-(** Translation from specialized IL into the CTRS representation
+(** Translation from specialized AL into the CTRS representation
     ({!Rewrite_system}).
 
     Two families of rules are produced:
@@ -152,7 +153,8 @@ let spine_disamb (spines : spine list) : string list =
     List.map
       (function
         | SBare _ -> "b"
-        | SFused e -> "f" ^ abbrev (R.sanitize (Print.string_of_exp e.be_body)))
+        | SFused e ->
+            "f" ^ abbrev (R.sanitize (Lang.Il.Print.string_of_exp e.be_body)))
       spines
 
 (* The co-iterated variables' ids, in iterexp order -- these name the list-level
@@ -235,8 +237,10 @@ let rec rename_step_prem (ids : string list) (prem : prem) : prem =
    qualify -- a binding (output) is produced, never read as a full stream. *)
 let iter_captured (inner : prem) (vars : var list) (bound_ids : string list) :
     string list =
-  let base = captured_fvs (Free.free_prem inner) vars in
-  let stepped_free = Free.free_prem (rename_step_prem bound_ids inner) in
+  let base = captured_fvs (Lang.Al.Free.free_prem inner) vars in
+  let stepped_free =
+    Lang.Al.Free.free_prem (rename_step_prem bound_ids inner)
+  in
   let rebound =
     List.filter
       (fun id -> IdSet.mem (id $ Common.Location.Unknown) stepped_free)
@@ -250,8 +254,8 @@ let iter_captured (inner : prem) (vars : var list) (bound_ids : string list) :
    full-stream depth (one re-bound by a structured nested [IterE]). *)
 let iter_captured_exp (body : exp) (vars : var list) (ids : string list) :
     string list =
-  let base = captured_fvs (Free.free_exp body) vars in
-  let stepped_free = Free.free_exp (rename_step_exp ids body) in
+  let base = captured_fvs (Lang.Il.Free.free_exp body) vars in
+  let stepped_free = Lang.Il.Free.free_exp (rename_step_exp ids body) in
   let rebound =
     List.filter
       (fun id -> IdSet.mem (id $ Common.Location.Unknown) stepped_free)
@@ -298,7 +302,9 @@ let spine_forms (iter : iter) (fv_terms : R.term list)
    [spine_disamb] additionally distinguishes a fused-spine variant. *)
 let iter_map_sym (body : exp) (iter : iter) (spines : spine list) : string =
   let elem_typ = Option.value (typ_name_of body.note.typ) ~default:"" in
-  iter_helper_sym "$itermap" (Print.string_of_exp body) iter
+  iter_helper_sym "$itermap"
+    (Lang.Il.Print.string_of_exp body)
+    iter
     ((string_of_int (List.length spines) :: spine_disamb spines) @ [ elem_typ ])
 
 (* -------------------------------------------------------------------------- *)
@@ -316,7 +322,8 @@ let iter_map_sym (body : exp) (iter : iter) (spines : spine list) : string =
    pretty-printed descriptor, bounded the same way as [iter_helper_sym]'s. *)
 let subty_helper_sym (shape : string) (t : typ') : string =
   Printf.sprintf "subty_%s_%s" shape
-    (abbrev (R.sanitize (Print.string_of_typ (t $ Common.Location.Unknown))))
+    (abbrev
+       (R.sanitize (Lang.Il.Print.string_of_typ (t $ Common.Location.Unknown))))
 
 let subty_tup_sym (ts : typ list) : string = subty_helper_sym "tup" (TupleT ts)
 let subty_list_sym (elem : typ') : string = subty_helper_sym "list" elem
@@ -357,7 +364,8 @@ let sub_pred ~scalars (t : typ') (x : R.term) : R.term =
    [eq_ ^ name] where there are no arguments, so a monomorphic type keeps its
    spelling. *)
 let typ_key (t : typ') : string =
-  abbrev (R.sanitize (Print.string_of_typ (t $ Common.Location.Unknown)))
+  abbrev
+    (R.sanitize (Lang.Il.Print.string_of_typ (t $ Common.Location.Unknown)))
 
 let eq_helper_sym (shape : string) (t : typ') : string =
   Printf.sprintf "%s%s_%s" eq_prefix shape (typ_key t)
@@ -378,7 +386,9 @@ let eq_pred (t : typ') (a : R.term) (b : R.term) : R.term =
    equality instead of the polymorphic one ({!mem_helper_defs} defines it). *)
 let mem_sym (elem : typ') : string =
   Printf.sprintf "mem_%s"
-    (abbrev (R.sanitize (Print.string_of_typ (elem $ Common.Location.Unknown))))
+    (abbrev
+       (R.sanitize
+          (Lang.Il.Print.string_of_typ (elem $ Common.Location.Unknown))))
 
 let mem_pred (elem : typ') (a : R.term) (b : R.term) : R.term =
   app_t (mem_sym elem) [ a; b ]
@@ -407,7 +417,9 @@ let builtin_compares (id : string) : bool =
   | _ -> false
 
 let builtin_spec_suffix (t : typ') : string =
-  "_" ^ abbrev (R.sanitize (Print.string_of_typ (t $ Common.Location.Unknown)))
+  "_"
+  ^ abbrev
+      (R.sanitize (Lang.Il.Print.string_of_typ (t $ Common.Location.Unknown)))
 
 (* The symbol a call to [id] reaches: the copy specialized at its compared type
    when [id] is a comparing collection builtin, its plain symbol otherwise. *)
@@ -603,7 +615,10 @@ let iter_map_def ~scalars (ctx : iter_ctx option) (e : exp) :
    [iter_map_def] column), or the synthetic tuple stream a multi-component
    [$itercollect] returns (see [iterpr_defs]). *)
 let iter_proj_sym (body : exp) (iter : iter) (v : string) : string =
-  iter_helper_sym "$iterproj" (Print.string_of_exp body) iter [ R.sanitize v ]
+  iter_helper_sym "$iterproj"
+    (Lang.Il.Print.string_of_exp body)
+    iter
+    [ R.sanitize v ]
 
 (* Defining rules for a single-spine helper [sym]: recurse over a [List]/[Opt]
    spine, matching each element against [elem_pat] and returning the element's
@@ -647,7 +662,9 @@ let iter_proj_defs ~scalars (e : exp) : (string * R.rule list) list =
   match e.it with
   | IterE ({ it = VarE _; _ }, _) -> []
   | IterE (body, (iter, vars)) ->
-      let fv_terms = List.map var_t (captured_fvs (Free.free_exp body) vars) in
+      let fv_terms =
+        List.map var_t (captured_fvs (Lang.Il.Free.free_exp body) vars)
+      in
       let ids = iter_var_ids vars in
       let elem_pat = R.subst (elem_renaming ids) (term_of_exp ~scalars body) in
       List.map
@@ -997,7 +1014,8 @@ let rel_invocation ~scalars (orig : spec) (id : id) (ne : notexp) : R.cond =
 let rec prem_binder_names (orig : spec) (prem : prem) : string list =
   let names_of es =
     List.concat_map
-      (fun e -> List.map (fun id -> id.it) (IdSet.elements (Free.free_exp e)))
+      (fun e ->
+        List.map (fun id -> id.it) (IdSet.elements (Lang.Il.Free.free_exp e)))
       es
   in
   match prem.it with
@@ -1021,7 +1039,7 @@ let rec prem_binder_names (orig : spec) (prem : prem) : string list =
 let iter_split (orig : spec) (inner : prem) (vars : var list) :
     string list * string list =
   let binders = prem_binder_names orig inner in
-  let free = Free.free_prem inner in
+  let free = Lang.Al.Free.free_prem inner in
   let live id = IdSet.mem (id $ Common.Location.Unknown) free in
   iter_var_ids vars |> List.filter live
   |> List.partition (fun id -> not (List.mem id binders))
@@ -1035,14 +1053,14 @@ let iter_split (orig : spec) (inner : prem) (vars : var list) :
    distinguishes a fused variant. *)
 let iter_all_sym (inner : prem) (iter : iter) (spines : spine list) : string =
   iter_helper_sym "$iterall"
-    (Print.string_of_prem inner)
+    (Lang.Al.Print.string_of_prem inner)
     iter
     (string_of_int (List.length spines) :: spine_disamb spines)
 
 let iter_collect_sym (inner : prem) (iter : iter) (spines : spine list)
     (comps : string list) : string =
   iter_helper_sym "$itercollect"
-    (Print.string_of_prem inner)
+    (Lang.Al.Print.string_of_prem inner)
     iter
     ((string_of_int (List.length spines) :: spine_disamb spines)
     @ [ String.concat "_" (List.map R.sanitize comps) ])
@@ -1139,7 +1157,9 @@ let rec pattern_of_exp ~scalars ?ctx (fresh : unit -> string) (e : exp) :
   | IterE ({ it = VarE id; _ }, _) -> (var_t id.it, [])
   | IterE (body, (iter, vars)) ->
       let t = fresh () in
-      let fv_terms = List.map var_t (captured_fvs (Free.free_exp body) vars) in
+      let fv_terms =
+        List.map var_t (captured_fvs (Lang.Il.Free.free_exp body) vars)
+      in
       let conds =
         List.map
           (fun v ->

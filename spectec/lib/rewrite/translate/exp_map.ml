@@ -1,5 +1,6 @@
 open Lang.Il.Expression
 open Lang.Il
+open Lang.Al
 
 (* -------------------------------------------------------------------------- *)
 (* Shallow expression map                                                      *)

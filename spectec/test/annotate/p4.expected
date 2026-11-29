@@ -112,19 +112,29 @@ xref:ends_with[The text ``t`` ends with ``t~suffix~``]
 
 xref:strip_prefix_rec[The text ``t`` with the prefix ``t~prefix~`` removed many times as possible]
 
-. If xref:starts_with[the text ``t`` starts with ``t~prefix~``]:
- .. Let ``t~stripped~`` be xref:strip_prefix[the text ``t`` with the prefix ``t~prefix~`` removed].
- .. Return xref:strip_prefix_rec[the text ``t~stripped~`` with the prefix ``t~prefix~`` removed many times as possible].
-. Else:
- .. Return ``t``.
+. Check that the length of ``t~prefix~`` is greater than ``0``.
+
+. Check that xref:starts_with[the text ``t`` starts with ``t~prefix~``].
+
+. Let ``t~stripped~`` be xref:strip_prefix[the text ``t`` with the prefix ``t~prefix~`` removed].
+. Return xref:strip_prefix_rec[the text ``t~stripped~`` with the prefix ``t~prefix~`` removed many times as possible].
+
+. Otherwise:
+ .. Otherwise:
+  ... Return ``t``.
 
 xref:strip_suffix_rec[The text ``t`` with the suffix ``t~suffix~`` removed many times as possible]
 
-. If xref:ends_with[the text ``t`` ends with ``t~suffix~``]:
- .. Let ``t~stripped~`` be xref:strip_suffix[the text ``t`` with the suffix ``t~suffix~`` removed].
- .. Return xref:strip_suffix_rec[the text ``t~stripped~`` with the suffix ``t~suffix~`` removed many times as possible].
-. Else:
- .. Return ``t``.
+. Check that the length of ``t~suffix~`` is greater than ``0``.
+
+. Check that xref:ends_with[the text ``t`` ends with ``t~suffix~``].
+
+. Let ``t~stripped~`` be xref:strip_suffix[the text ``t`` with the suffix ``t~suffix~`` removed].
+. Return xref:strip_suffix_rec[the text ``t~stripped~`` with the suffix ``t~suffix~`` removed many times as possible].
+
+. Otherwise:
+ .. Otherwise:
+  ... Return ``t``.
 
 xref:contains[The text ``t`` contains ``t~c~``]
 
@@ -702,6 +712,10 @@ xref:flatten_parserBlockElementStatementList[``parserBlockElementStatementList''
  .. Let ``parserBlockElementStatement'^{asterisk}^`` be xref:flatten_parserBlockElementStatementList[``parserBlockElementStatementList`` flattened].
  .. Return ``parserBlockElementStatement'^{asterisk}^`` concatenated with ``parserBlockElementStatement``.
 
+xref:name_of_parserState[The name of ``++_++ +STATE+ name +{+++_++ ++_+++}+``]
+
+. Return ``name``.
+
 xref:flatten_parserStateList[``parserStateList''`` flattened]
 
 . Try:
@@ -1057,17 +1071,22 @@ xref:write_value_from_bits'[$write_value_from_bits'(value'', n~var'~, bool'^{ast
 
   ... Let!~type~ ``n~max~ +.+ ++_++ +V+ i`` be ``integerValue``.
 
-  ... If ``n~var'~`` is equal to ``0``:
-   .... Return ( ``n~max~ +.+ 0 +V+ i``, ``bool'^{asterisk}^`` ).
-  ... Else:
-   .... Check that the length of ``bool'^{asterisk}^`` is greater than or equal to ``n~var'~``.
+  ... Try:
+   .... {empty}
+    ..... Check that ``n~var'~`` is equal to ``0``.
 
-   .... Let ``b~h~^{asterisk}^`` be ``bool'^{asterisk}^[0 : n~var'~]``.
-   .... Let ``n~t~`` be the length of ``bool'^{asterisk}^`` - ``n~var'~``.
-   .... Let ``b~t~^{asterisk}^`` be ``bool'^{asterisk}^[n~var'~ : n~t~]``.
-   .... Let ``int''`` be ``xref:bits_to_int_signed[$bits_to_int_signed(b~h~^{asterisk}^)]``.
-   .... Let ``i`` be xref:int_to_bitstr[the bitstring of width ``n~var'~`` representing the integer ``int''``].
-   .... Return ( ``n~max~ +.+ n~var'~ +V+ i``, ``b~t~^{asterisk}^`` ).
+    ..... Return ( ``n~max~ +.+ 0 +V+ i``, ``bool'^{asterisk}^`` ).
+   .... {empty}
+    ..... Check that ``n~var'~`` is greater than ``0``.
+
+    ..... Check that the length of ``bool'^{asterisk}^`` is greater than or equal to ``n~var'~``.
+
+    ..... Let ``b~h~^{asterisk}^`` be ``bool'^{asterisk}^[0 : n~var'~]``.
+    ..... Let ``n~t~`` be the length of ``bool'^{asterisk}^`` - ``n~var'~``.
+    ..... Let ``b~t~^{asterisk}^`` be ``bool'^{asterisk}^[n~var'~ : n~t~]``.
+    ..... Let ``int''`` be ``xref:bits_to_int_signed[$bits_to_int_signed(b~h~^{asterisk}^)]``.
+    ..... Let ``i`` be xref:int_to_bitstr[the bitstring of width ``n~var'~`` representing the integer ``int''``].
+    ..... Return ( ``n~max~ +.+ n~var'~ +V+ i``, ``b~t~^{asterisk}^`` ).
 
 xref:write_values_from_bits'[$write_values_from_bits'(value^{asterisk}^, n~var~, b^{asterisk}^)]
 
@@ -1450,6 +1469,14 @@ xref:signature_of_builtinMethodTypeIR[$signature_of_builtinMethodTypeIR(builtinM
 xref:id_of_parameterIR[The identifier of ``++_++ ++_++ ++_++ id ++_++``]
 
 . Return ``id``.
+
+xref:direction_of_parameterIR[The direction of ``++_++ direction ++_++ ++_++ ++_++``]
+
+. Return ``direction``.
+
+xref:typeIR_of_parameterIR[The type of ``++_++ ++_++ typeIR ++_++ ++_++``]
+
+. Return ``typeIR``.
 
 xref:is_default_parameterIR[``++_++ ++_++ ++_++ ++_++ ++_++`` is a parameter with a default value]
 
@@ -4126,6 +4153,10 @@ xref:flatten_objectInitializerOptIR[The list of object declarations in ``objectI
 
   ... Return ``objectDeclarationListIR``.
 
+xref:tableActionReferenceIR_of_tableActionIR[The action reference of ``++_++ tableActionReferenceIR +#+ +(+++_++ +,+ ++_+++)+ +;+``]
+
+. Return ``tableActionReferenceIR``.
+
 xref:tableEntryPriorityOptIR_of_tableEntryIR[The priority of ``tableEntryIR``]
 
 . Let ``++_++ tableEntryPriorityOptIR ++_++ +:+ ++_++ ++_++ +;+`` be ``tableEntryIR``.
@@ -4154,7 +4185,7 @@ xref:partition_parameterListIR[$partition_parameterListIR(parameterIR^{asterisk}
 xref:align_parameterListIR[Aligning ``parameterIR^{asterisk}^`` with ``argumentIR^{asterisk}^`` where defaults are ``nameIR~default~^{asterisk}^`` and optionals are ``nameIR~optional~^{asterisk}^``]
 
 . Let ``( parameterIR~given~^{asterisk}^, parameterIR~default~^{asterisk}^, parameterIR~optional~^{asterisk}^ )`` be ``xref:partition_parameterListIR[$partition_parameterListIR(parameterIR^{asterisk}^, nameIR~default~^{asterisk}^, nameIR~optional~^{asterisk}^)]``.
-. Let ``++_++ ++_++ ++_++ nameIR~given~ ++_++`` be ``parameterIR~given~``, for all ``parameterIR~given~`` in ``parameterIR~given~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``nameIR~given~`` in ``nameIR~given~^{asterisk}^``.
+. Let ``nameIR~given~`` be xref:id_of_parameterIR[the identifier of ``parameterIR~given~``], for all ``parameterIR~given~`` in ``parameterIR~given~^{asterisk}^`` and ``nameIR~given~`` in ``nameIR~given~^{asterisk}^``.
 . Let ``parameterIR~given_aligned~^{asterisk}^`` be ``xref:align_parameterListIR_given[$align_parameterListIR_given(+{+( nameIR~given~ +:+ parameterIR~given~ )^{asterisk}^+}+, parameterIR~given~^{asterisk}^, argumentIR^{asterisk}^)]``.
 . Return ``+GIVEN+ parameterIR~given_aligned~^{asterisk}^ +DEFAULT+ parameterIR~default~^{asterisk}^ +OPTIONAL+ parameterIR~optional~^{asterisk}^``.
 
@@ -7505,7 +7536,8 @@ xref:CallableType_wf[CallableType_wf]:
  .. If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
   ... Check that xref:is_optional_parameterIR[``parameterIR`` is not an optional parameter], for all ``parameterIR`` in ``parameterIR^{asterisk}^``.
 
-  ... Let ``++_++ direction typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``direction`` in ``direction^{asterisk}^``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+  ... Let ``direction`` be xref:direction_of_parameterIR[the direction of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``direction`` in ``direction^{asterisk}^``.
+  ... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
   ... Check that xref:directionless_trailing[directionless parameters in ``direction^{asterisk}^`` only appear at the end].
 
   ... Check that xref:nestable_action[``typeIR`` can be used in an action type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
@@ -7515,14 +7547,14 @@ xref:CallableType_wf[CallableType_wf]:
  .. If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
   ... Check that xref:is_optional_parameterIR[``parameterIR`` is not an optional parameter], for all ``parameterIR`` in ``parameterIR^{asterisk}^``.
 
-  ... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+  ... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
   ... Check that xref:nestable_definedFunction[``typeIR`` can be used in a defined function type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
   ... If xref:ReturnType_wf[``typeIR~ret~`` is a well-formed return type, with bound type variables ``B``]:
    .... The relation holds.
 . Else if let ``+EXTERN_FUNCTION+ ++_++ +(+parameterIR^{asterisk}^+)+ +:+ typeIR~ret~`` be ``callableTypeIR``:
  .. If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
-  ... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+  ... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
   ... Check that xref:nestable_externFunction[``typeIR`` can be used in an extern function type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
   ... If xref:ReturnType_wf[``typeIR~ret~`` is a well-formed return type, with bound type variables ``B``]:
@@ -7532,7 +7564,7 @@ xref:CallableType_wf[CallableType_wf]:
 . Else if let ``externMethodTypeIR`` be ``callableTypeIR``:
  .. If let ``+EXTERN_METHOD+ ++_++ +(+parameterIR^{asterisk}^+)+ +:+ typeIR~ret~`` be ``externMethodTypeIR``:
   ... If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
-   .... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+   .... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
    .... Check that xref:nestable_externMethod[``typeIR`` can be used in an extern method type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
    .... If xref:ReturnType_wf[``typeIR~ret~`` is a well-formed return type, with bound type variables ``B``]:
@@ -7541,7 +7573,7 @@ xref:CallableType_wf[CallableType_wf]:
   ... If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
    .... Check that xref:is_optional_parameterIR[``parameterIR`` is not an optional parameter], for all ``parameterIR`` in ``parameterIR^{asterisk}^``.
 
-   .... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+   .... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
    .... Check that xref:nestable_externMethod[``typeIR`` can be used in an extern method type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
    .... If xref:ReturnType_wf[``typeIR~ret~`` is a well-formed return type, with bound type variables ``B``]:
@@ -7550,7 +7582,7 @@ xref:CallableType_wf[CallableType_wf]:
  .. If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
   ... Check that xref:is_optional_parameterIR[``parameterIR`` is not an optional parameter], for all ``parameterIR`` in ``parameterIR^{asterisk}^``.
 
-  ... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+  ... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
   ... Check that xref:nestable_parserApplyMethod[``typeIR`` can be used in a parser apply method type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
   ... The relation holds.
@@ -7558,7 +7590,7 @@ xref:CallableType_wf[CallableType_wf]:
  .. If xref:ParameterType_wf[``parameterIR`` is a well-formed parameter, with bound type variables ``B``], for all ``parameterIR`` in ``parameterIR^{asterisk}^``:
   ... Check that xref:is_optional_parameterIR[``parameterIR`` is not an optional parameter], for all ``parameterIR`` in ``parameterIR^{asterisk}^``.
 
-  ... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+  ... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
   ... Check that xref:nestable_controlApplyMethod[``typeIR`` can be used in a control apply method type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
   ... The relation holds.
@@ -7601,7 +7633,7 @@ xref:ConstructorType_wf[ConstructorType_wf]:
       ....... Let ``typeIR'`` be xref:unroll_typeIR[``typeIR~object~`` with typedefs unrolled].
       ....... Let!~type~ ``externObjectTypeIR`` be ``typeIR'``.
 
-      ....... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR'``, for all ``parameterIR'`` in ``parameterIR'^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+      ....... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR'``], for all ``parameterIR'`` in ``parameterIR'^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
       ....... Check that xref:nestable_constructor_extern[``typeIR`` can be used in an extern constructor type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
       ....... The relation holds.
@@ -7611,12 +7643,12 @@ xref:ConstructorType_wf[ConstructorType_wf]:
      ...... If xref:Type_wf[``typeIR~object~`` is a well-formed type, with bound type variables ``B``]:
       ....... Let ``typeIR'`` be xref:unroll_typeIR[``typeIR~object~`` with typedefs unrolled].
       ....... If let ``parserObjectTypeIR`` be ``typeIR'``:
-       ........ Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR'``, for all ``parameterIR'`` in ``parameterIR'^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+       ........ Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR'``], for all ``parameterIR'`` in ``parameterIR'^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
        ........ Check that xref:nestable_constructor_parser[``typeIR`` can be used in a parser constructor type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
        ........ The relation holds.
       ....... Else if let ``controlObjectTypeIR`` be ``typeIR'``:
-       ........ Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR'``, for all ``parameterIR'`` in ``parameterIR'^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+       ........ Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR'``], for all ``parameterIR'`` in ``parameterIR'^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
        ........ Check that xref:nestable_constructor_control[``typeIR`` can be used in a control constructor type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
        ........ The relation holds.
@@ -7634,7 +7666,7 @@ xref:ConstructorType_wf[ConstructorType_wf]:
     ..... Let ``typeIR'`` be xref:unroll_typeIR[``typeIR~object~`` with typedefs unrolled].
     ..... Let!~type~ ``packageObjectTypeIR`` be ``typeIR'``.
 
-    ..... Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR'``, for all ``parameterIR'`` in ``parameterIR'^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+    ..... Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR'``], for all ``parameterIR'`` in ``parameterIR'^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
     ..... Check that xref:nestable_constructor_package[``typeIR`` can be used in a package constructor type], for all ``typeIR`` in ``typeIR^{asterisk}^``.
 
     ..... The relation holds.
@@ -10488,7 +10520,7 @@ xref:ParserStateList_ok[ParserStateList_ok]:
 * Typing ``parserStateList``, under context ``TC``.
 
 . Let ``parserState^{asterisk}^`` be xref:flatten_parserStateList[``parserStateList`` flattened].
-. Let ``++_++ +STATE+ name~state~ +{+++_++ ++_+++}+`` be ``parserState``, for all ``parserState`` in ``parserState^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``name~state~`` in ``name~state~^{asterisk}^``.
+. Let ``name~state~`` be xref:name_of_parserState[the name of ``parserState``], for all ``parserState`` in ``parserState^{asterisk}^`` and ``name~state~`` in ``name~state~^{asterisk}^``.
 . Let ``nameIR~state~`` be xref:name[the name of ``name~state~``], for all ``name~state~`` in ``name~state~^{asterisk}^`` and ``nameIR~state~`` in ``nameIR~state~^{asterisk}^``.
 . Check that xref:distinct_[the elements of ``nameIR~state~^{asterisk}^`` are distinct].
 
@@ -11428,7 +11460,7 @@ xref:Decl_ok[Decl_ok]:
  .. Let context ``TC~2~`` and type parameters ``typeId~expl~^{asterisk}^`` be the result of xref:TypeParameterListOpt_ok[typing ``typeParameterListOpt``, under context ``TC~1~`` at ``+BLOCK+``].
  .. Let context ``TC~3~``, ``constructorParameterIR^{asterisk}^``, and fresh type variables ``typeId~impl~^{asterisk}^`` be the result of xref:ConstructorParameterListOpt_ok[typing ``+(+parameterList+)+`` under context ``TC~2~``].
  .. Let ``nameIR`` be xref:name[the name of ``name``].
- .. Let ``++_++ ++_++ typeIR~package_inner~ ++_++ ++_++`` be ``constructorParameterIR``, for all ``constructorParameterIR`` in ``constructorParameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR~package_inner~`` in ``typeIR~package_inner~^{asterisk}^``.
+ .. Let ``typeIR~package_inner~`` be xref:typeIR_of_parameterIR[the type of ``constructorParameterIR``], for all ``constructorParameterIR`` in ``constructorParameterIR^{asterisk}^`` and ``typeIR~package_inner~`` in ``typeIR~package_inner~^{asterisk}^``.
  .. Let ``packageObjectTypeDefIR`` be ``+PACKAGE+ nameIR +<+typeId~expl~^{asterisk}^ +,+ typeId~impl~^{asterisk}^+>+ +{+typeIR~package_inner~^{asterisk}^+}+``.
  .. If xref:TypeDef_wf[``packageObjectTypeDefIR`` is a well-formed type definition, with bound type variables ``B``]:
   ... Let ``TC~4~`` be xref:add_typeDef_t[``TC~0~`` where ``nameIR`` to ``packageObjectTypeDefIR`` is added to the ``+GLOBAL+`` layer].
@@ -11724,14 +11756,14 @@ xref:CallableType_ok[CallableType_ok]:
        ........ Let ``typeIR`` be xref:unroll_typeIR[``typeIR~base~`` with typedefs unrolled].
        ........ If let ``+PARSER+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR^{asterisk}^+)+`` be ``typeIR``:
         ......... Let ``parserApplyMethodTypeIR`` be ``+PARSER_APPLY+ +(+parameterIR^{asterisk}^+)+``.
-        ......... Let ``++_++ ++_++ ++_++ id~param~ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~param~`` in ``id~param~^{asterisk}^``.
+        ......... Let ``id~param~`` be xref:id_of_parameterIR[the identifier of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``id~param~`` in ``id~param~^{asterisk}^``.
         ......... Let ``callableId`` be ``"apply" +(+id~param~^{asterisk}^+)+``.
         ......... Let ``callTargetKey`` be xref:callTargetKey[the call target key for ``"apply"`` ``+(+`` ``argumentIR''^{asterisk}^`` ``+)+``].
         ......... Let ``++_++ +:+ ++_++ +#+ id~default~^{asterisk}^ +#+ id~optional~^{asterisk}^`` be xref:option_get[*!*] xref:find_overloaded[finding the item in ``+{+callableId +:+ parserApplyMethodTypeIR+}+`` matching ``callTargetKey`` using parameter getter ``$parameterListIR_of_parserApplyMethodTypeIR``].
         ......... Result in callable type ``parserApplyMethodTypeIR`` with fresh type variables ``·``, defaults ``id~default~^{asterisk}^`` and optionals ``id~optional~^{asterisk}^``.
        ........ Else if let ``+CONTROL+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR^{asterisk}^+)+`` be ``typeIR``:
         ......... Let ``controlApplyMethodTypeIR`` be ``+CONTROL_APPLY+ +(+parameterIR^{asterisk}^+)+``.
-        ......... Let ``++_++ ++_++ ++_++ id~param~ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~param~`` in ``id~param~^{asterisk}^``.
+        ......... Let ``id~param~`` be xref:id_of_parameterIR[the identifier of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``id~param~`` in ``id~param~^{asterisk}^``.
         ......... Let ``callableId`` be ``"apply" +(+id~param~^{asterisk}^+)+``.
         ......... Let ``callTargetKey`` be xref:callTargetKey[the call target key for ``"apply"`` ``+(+`` ``argumentIR''^{asterisk}^`` ``+)+``].
         ......... Let ``++_++ +:+ ++_++ +#+ id~default~^{asterisk}^ +#+ id~optional~^{asterisk}^`` be xref:option_get[*!*] xref:find_overloaded[finding the item in ``+{+callableId +:+ controlApplyMethodTypeIR+}+`` matching ``callTargetKey`` using parameter getter ``$parameterListIR_of_controlApplyMethodTypeIR``].
@@ -13553,7 +13585,7 @@ xref:insert_NoAction_tablePropertyIR[$insert_NoAction_tablePropertyIR(TBLC', tab
 . Else:
  .. If ``tablePropertyIR~h~`` has type ``tableActionsPropertyIR``:
   ... Let ``+ACTIONS+ +=+ +{+tableActionIR^{asterisk}^+}+`` be ``tablePropertyIR~h~``.
-  ... Let ``++_++ tableActionReferenceIR +#+ +(+++_++ +,+ ++_+++)+ +;+`` be ``tableActionIR``, for all ``tableActionIR`` in ``tableActionIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``tableActionReferenceIR`` in ``tableActionReferenceIR^{asterisk}^``.
+  ... Let ``tableActionReferenceIR`` be xref:tableActionReferenceIR_of_tableActionIR[the action reference of ``tableActionIR``], for all ``tableActionIR`` in ``tableActionIR^{asterisk}^`` and ``tableActionReferenceIR`` in ``tableActionReferenceIR^{asterisk}^``.
   ... Let ``tableActionReferenceIR~NoAction~`` be ``+.+ "NoAction" · +(+·+)+``.
   ... If ``tableActionReferenceIR~NoAction~`` is not in ``tableActionReferenceIR^{asterisk}^``:
    .... Let ``TBLC~1~`` be xref:add_action_tbl[``TBLC'`` with match action ``+.+ "NoAction"`` ``+(+`` ``·`` ``+)+`` applied using ``·`` added].
@@ -13714,18 +13746,20 @@ xref:gen_constraint_pair[$gen_constraint_pair(constraint, typeIR'', typeIR~arg'~
   ... Else if let ``+PARSER+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR~param~^{asterisk}^+)+`` be ``typeIR''``:
    .... Let!~type~ ``+PARSER+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR~arg~^{asterisk}^+)+`` be ``typeIR~arg'~``.
 
-   .... Let ``++_++ direction typeIR~param~ ++_++ ++_++`` be ``parameterIR~param~``, for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``direction`` in ``direction^{asterisk}^``, and ``typeIR~param~`` in ``typeIR~param~^{asterisk}^``.
-   .... Let ``++_++ direction' typeIR~arg~ ++_++ ++_++`` be ``parameterIR~arg~``, for all ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``direction'`` in ``direction'^{asterisk}^``, and ``typeIR~arg~`` in ``typeIR~arg~^{asterisk}^``.
-   .... Check that ``direction'`` is equal to ``direction``, for all ``direction`` in ``direction^{asterisk}^`` and ``direction'`` in ``direction'^{asterisk}^``.
+   .... Let ``direction`` be xref:direction_of_parameterIR[the direction of ``parameterIR~param~``], for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^`` and ``direction`` in ``direction^{asterisk}^``.
+   .... Let ``typeIR~param~`` be xref:typeIR_of_parameterIR[the type of ``parameterIR~param~``], for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^`` and ``typeIR~param~`` in ``typeIR~param~^{asterisk}^``.
+   .... Check that ``direction`` is equal to xref:direction_of_parameterIR[the direction of ``parameterIR~arg~``], for all ``direction`` in ``direction^{asterisk}^`` and ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^``.
 
+   .... Let ``typeIR~arg~`` be xref:typeIR_of_parameterIR[the type of ``parameterIR~arg~``], for all ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^`` and ``typeIR~arg~`` in ``typeIR~arg~^{asterisk}^``.
    .... Return ``xref:gen_constraint[$gen_constraint(constraint, typeIR~param~^{asterisk}^, typeIR~arg~^{asterisk}^)]``.
   ... Else if let ``+CONTROL+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR~param~^{asterisk}^+)+`` be ``typeIR''``:
    .... Let!~type~ ``+CONTROL+ ++_++ +<+++_++^{asterisk}^+>+ +(+parameterIR~arg~^{asterisk}^+)+`` be ``typeIR~arg'~``.
 
-   .... Let ``++_++ direction typeIR~param~ ++_++ ++_++`` be ``parameterIR~param~``, for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``direction`` in ``direction^{asterisk}^``, and ``typeIR~param~`` in ``typeIR~param~^{asterisk}^``.
-   .... Let ``++_++ direction' typeIR~arg~ ++_++ ++_++`` be ``parameterIR~arg~``, for all ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``direction'`` in ``direction'^{asterisk}^``, and ``typeIR~arg~`` in ``typeIR~arg~^{asterisk}^``.
-   .... Check that ``direction'`` is equal to ``direction``, for all ``direction`` in ``direction^{asterisk}^`` and ``direction'`` in ``direction'^{asterisk}^``.
+   .... Let ``direction`` be xref:direction_of_parameterIR[the direction of ``parameterIR~param~``], for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^`` and ``direction`` in ``direction^{asterisk}^``.
+   .... Let ``typeIR~param~`` be xref:typeIR_of_parameterIR[the type of ``parameterIR~param~``], for all ``parameterIR~param~`` in ``parameterIR~param~^{asterisk}^`` and ``typeIR~param~`` in ``typeIR~param~^{asterisk}^``.
+   .... Check that ``direction`` is equal to xref:direction_of_parameterIR[the direction of ``parameterIR~arg~``], for all ``direction`` in ``direction^{asterisk}^`` and ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^``.
 
+   .... Let ``typeIR~arg~`` be xref:typeIR_of_parameterIR[the type of ``parameterIR~arg~``], for all ``parameterIR~arg~`` in ``parameterIR~arg~^{asterisk}^`` and ``typeIR~arg~`` in ``typeIR~arg~^{asterisk}^``.
    .... Return ``xref:gen_constraint[$gen_constraint(constraint, typeIR~param~^{asterisk}^, typeIR~arg~^{asterisk}^)]``.
   ... Else:
    .... Let!~type~ ``+PACKAGE+ ++_++ +<+++_++^{asterisk}^+>+ +{+typeIR~arg~^{asterisk}^+}+`` be ``typeIR~arg'~``.
@@ -13973,7 +14007,7 @@ xref:callable_tableApplyMethod[$callable_tableApplyMethod(cursor, TC)]
 
 xref:callableId_IR[The callable identifier for ``nameIR`` ``+(+`` ``parameterIR^{asterisk}^`` ``+)+``]
 
-. Let ``++_++ ++_++ ++_++ id ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id`` in ``id^{asterisk}^``.
+. Let ``id`` be xref:id_of_parameterIR[the identifier of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``id`` in ``id^{asterisk}^``.
 . Return ``nameIR +(+id^{asterisk}^+)+``.
 
 xref:parameterListIR_of_callableDef[$parameterListIR_of_callableDef(callableDef)]
@@ -15162,7 +15196,7 @@ xref:Decl_inst[Decl_inst]:
  .. Let ``IC~1~`` be xref:add_typeDef_i[``IC~0~`` where ``nameIR`` to ``controlObjectTypeDefIR`` is added to the ``+GLOBAL+`` layer].
  .. Result in context ``IC~1~`` and store ``STO'``.
 . Else:
- .. Let ``++_++ ++_++ typeIR ++_++ ++_++`` be ``parameterIR``, for all ``parameterIR`` in ``parameterIR^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``typeIR`` in ``typeIR^{asterisk}^``.
+ .. Let ``typeIR`` be xref:typeIR_of_parameterIR[the type of ``parameterIR``], for all ``parameterIR`` in ``parameterIR^{asterisk}^`` and ``typeIR`` in ``typeIR^{asterisk}^``.
  .. Let ``packageObjectTypeDefIR`` be ``+PACKAGE+ nameIR +<+typeParameterListIR +,+ typeParameterListIR~inferred~+>+ +{+typeIR^{asterisk}^+}+``.
  .. Let ``IC~1~`` be xref:add_typeDef_i[``IC~0~`` where ``nameIR`` to ``packageObjectTypeDefIR`` is added to the ``+GLOBAL+`` layer].
  .. Let ``callableId`` be xref:callableId_IR[the callable identifier for ``nameIR`` ``+(+`` ``parameterIR^{asterisk}^`` ``+)+``].
@@ -15279,7 +15313,7 @@ xref:Constructor_call[Constructor_call]:
  .. Let ``theta`` be ``+{+( typeParameterIR +:+ typeArgumentIR )^{asterisk}^+}+``.
  .. Let ``IC~callee_1~`` be ``IC~callee_0~`` with ``+BLOCK+.+TYPE+`` set to ``theta``.
  .. Let ``+GIVEN+ constructorParameterIR~aligned~^{asterisk}^ +DEFAULT+ constructorParameterIR~default~^{asterisk}^ +OPTIONAL+ ++_++^{asterisk}^`` be xref:align_parameterListIR[aligning ``constructorParameterIR^{asterisk}^`` with ``argumentIR^{asterisk}^`` where defaults are ``id~default~^{asterisk}^`` and optionals are ``id~optional~^{asterisk}^``].
- .. Let ``++_++ ++_++ ++_++ id~aligned~ ++_++`` be ``constructorParameterIR~aligned~``, for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
+ .. Let ``id~aligned~`` be xref:id_of_parameterIR[the identifier of ``constructorParameterIR~aligned~``], for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^`` and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
  .. Let store ``STO~1~`` and context ``IC~callee_2~`` be the result of xref:Copy_in_inst[copy-in from ``IC`` at ``p`` with ``argumentIR^{asterisk}^`` to ``IC~callee_1~`` at ``p~callee~`` with ``id~aligned~^{asterisk}^``, under store ``STO~0~``].
  .. Let store ``STO~2~`` and context ``IC~callee_3~`` be the result of xref:Copy_in_inst_default[copying defaults ``constructorParameterIR~default~^{asterisk}^`` from ``p`` at ``IC`` to ``IC~callee_2~`` at ``p~callee~``, under store ``STO~1~``].
  .. Let context ``IC~callee_4~`` be the result of xref:ExternMethods_inst[compile-time evaluation of ``externMethodPrototypeIR^{asterisk}^``, under context ``IC~callee_3~``].
@@ -15287,7 +15321,7 @@ xref:Constructor_call[Constructor_call]:
  .. Check that ``callableDef`` has type ``externMethodDef``, for all ``callableDef`` in ``callableDef^{asterisk}^``.
 
  .. Let ``externMethodDef`` be ``callableDef``, for all ``callableDef`` in ``callableDef^{asterisk}^`` and ``externMethodDef`` in ``externMethodDef^{asterisk}^``.
- .. Let ``++_++ ++_++ ++_++ id~cparam_default~ ++_++`` be ``constructorParameterIR~default~``, for all ``constructorParameterIR~default~`` in ``constructorParameterIR~default~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~cparam_default~`` in ``id~cparam_default~^{asterisk}^``.
+ .. Let ``id~cparam_default~`` be xref:id_of_parameterIR[the identifier of ``constructorParameterIR~default~``], for all ``constructorParameterIR~default~`` in ``constructorParameterIR~default~^{asterisk}^`` and ``id~cparam_default~`` in ``id~cparam_default~^{asterisk}^``.
  .. Let ``id~cparam~^{asterisk}^`` be ``id~aligned~^{asterisk}^`` concatenated with ``id~cparam_default~^{asterisk}^``.
  .. Let ``value^?^`` be xref:find_map[the value of ``id~cparam~`` in map ``IC~callee_4~.+BLOCK+.+FRAME+``], for all ``id~cparam~`` in ``id~cparam~^{asterisk}^`` and ``value^?^`` in ``value^?^^{asterisk}^``.
  .. Check that ``value^?^`` is defined, for all ``value^?^`` in ``value^?^^{asterisk}^``.
@@ -15306,7 +15340,7 @@ xref:Constructor_call[Constructor_call]:
  .. Let ``theta~parser~`` be ``+{+( typeParameterIR +:+ typeArgumentIR )^{asterisk}^+}+``.
  .. Let ``IC~callee_1~`` be ``IC~callee_0~`` with ``+BLOCK+.+TYPE+`` set to ``theta~parser~``.
  .. Let ``+GIVEN+ constructorParameterIR~aligned~^{asterisk}^ +DEFAULT+ constructorParameterIR~default~^{asterisk}^ +OPTIONAL+ ++_++^{asterisk}^`` be xref:align_parameterListIR[aligning ``constructorParameterIR^{asterisk}^`` with ``argumentIR^{asterisk}^`` where defaults are ``id~default~^{asterisk}^`` and optionals are ``id~optional~^{asterisk}^``].
- .. Let ``++_++ ++_++ ++_++ id~aligned~ ++_++`` be ``constructorParameterIR~aligned~``, for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
+ .. Let ``id~aligned~`` be xref:id_of_parameterIR[the identifier of ``constructorParameterIR~aligned~``], for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^`` and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
  .. Let store ``STO~1~`` and context ``IC~callee_2~`` be the result of xref:Copy_in_inst[copy-in from ``IC`` at ``p`` with ``argumentIR^{asterisk}^`` to ``IC~callee_1~`` at ``p~callee~`` with ``id~aligned~^{asterisk}^``, under store ``STO~0~``].
  .. Let store ``STO~2~`` and context ``IC~callee_3~`` be the result of xref:Copy_in_inst_default[copying defaults ``constructorParameterIR~default~^{asterisk}^`` from ``p`` at ``IC`` to ``IC~callee_2~`` at ``p~callee~``, under store ``STO~1~``].
  .. Let context ``IC~local~``, store ``STO~3~``, and ``parserLocalDeclarationIR~inst~^{asterisk}^`` be the result of xref:ParserLocalDecls_inst[compile-time evaluation of ``parserLocalDeclarationIR^{asterisk}^``, under context ``IC~callee_3~`` and store ``STO~2~``].
@@ -15322,7 +15356,7 @@ xref:Constructor_call[Constructor_call]:
  .. Let ``theta~control~`` be ``+{+( typeParameterIR +:+ typeArgumentIR )^{asterisk}^+}+``.
  .. Let ``IC~callee_1~`` be ``IC~callee_0~`` with ``+BLOCK+.+TYPE+`` set to ``theta~control~``.
  .. Let ``+GIVEN+ constructorParameterIR~aligned~^{asterisk}^ +DEFAULT+ constructorParameterIR~default~^{asterisk}^ +OPTIONAL+ ++_++^{asterisk}^`` be xref:align_parameterListIR[aligning ``constructorParameterIR^{asterisk}^`` with ``argumentIR^{asterisk}^`` where defaults are ``id~default~^{asterisk}^`` and optionals are ``id~optional~^{asterisk}^``].
- .. Let ``++_++ ++_++ ++_++ id~aligned~ ++_++`` be ``constructorParameterIR~aligned~``, for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
+ .. Let ``id~aligned~`` be xref:id_of_parameterIR[the identifier of ``constructorParameterIR~aligned~``], for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^`` and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
  .. Let store ``STO~1~`` and context ``IC~callee_2~`` be the result of xref:Copy_in_inst[copy-in from ``IC`` at ``p`` with ``argumentIR^{asterisk}^`` to ``IC~callee_1~`` at ``p~callee~`` with ``id~aligned~^{asterisk}^``, under store ``STO~0~``].
  .. Let store ``STO~2~`` and context ``IC~callee_3~`` be the result of xref:Copy_in_inst_default[copying defaults ``constructorParameterIR~default~^{asterisk}^`` from ``p`` at ``IC`` to ``IC~callee_2~`` at ``p~callee~``, under store ``STO~1~``].
  .. Let context ``IC~local_0~``, store ``STO~3~``, and ``controlLocalDeclarationIR~inst~^{asterisk}^`` be the result of xref:ControlLocalDecls_inst[compile-time evaluation of ``controlLocalDeclarationIR^{asterisk}^``, under context ``IC~callee_3~``and store ``STO~2~``].
@@ -15341,7 +15375,7 @@ xref:Constructor_call[Constructor_call]:
  .. Let ``IC~callee_0~`` be xref:inherit_i[an instantiation context same as ``IC`` up to the ``+GLOBAL+`` layer].
  .. Let ``IC~callee_1~`` be ``IC~callee_0~`` with ``+BLOCK+.+TYPE+`` set to ``+{+( typeParameterIR +:+ typeArgumentIR )^{asterisk}^+}+``.
  .. Let ``+GIVEN+ constructorParameterIR~aligned~^{asterisk}^ +DEFAULT+ constructorParameterIR~default~^{asterisk}^ +OPTIONAL+ ++_++^{asterisk}^`` be xref:align_parameterListIR[aligning ``constructorParameterIR^{asterisk}^`` with ``argumentIR^{asterisk}^`` where defaults are ``id~default~^{asterisk}^`` and optionals are ``id~optional~^{asterisk}^``].
- .. Let ``++_++ ++_++ ++_++ id~aligned~ ++_++`` be ``constructorParameterIR~aligned~``, for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, ``++_++`` in ``++_++``, and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
+ .. Let ``id~aligned~`` be xref:id_of_parameterIR[the identifier of ``constructorParameterIR~aligned~``], for all ``constructorParameterIR~aligned~`` in ``constructorParameterIR~aligned~^{asterisk}^`` and ``id~aligned~`` in ``id~aligned~^{asterisk}^``.
  .. Let store ``STO~1~`` and context ``IC~callee_2~`` be the result of xref:Copy_in_inst[copy-in from ``IC`` at ``p`` with ``argumentIR^{asterisk}^`` to ``IC~callee_1~`` at ``p~callee~`` with ``id~aligned~^{asterisk}^``, under store ``STO~0~``].
  .. Let store ``STO~2~`` and context ``IC~callee_3~`` be the result of xref:Copy_in_inst_default[copying defaults ``constructorParameterIR~default~^{asterisk}^`` from ``p`` at ``IC`` to ``IC~callee_2~`` at ``p~callee~``, under store ``STO~1~``].
  .. Let ``theta~package~`` be ``IC~callee_3~.+BLOCK+.+TYPE+``.

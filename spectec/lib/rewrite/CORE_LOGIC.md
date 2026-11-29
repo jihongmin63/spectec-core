@@ -11,7 +11,8 @@ SCC 전용 모듈은 제거됐고 `termination`은 plain TRS와 sound child spli
 ## 1. 아키텍처 — 하나의 컴파일 진입점
 
 ```text
-Rewrite.compile ~target spec_il
+EL → IL → AL (Spectec.elaborate_and_algorithmize)
+Rewrite.compile ~target spec_al
   → Defunctionalize → Monomorphize
   → To_ctrs.of_spec ~scalars (+ Builtin)
   → Gensym.thread → Rewrite_system.orient_conds
@@ -30,7 +31,7 @@ fold가 앞에 삽입한 `isStuckHead` 조건을 바인딩 순서로 정렬한�
 조건을 순서대로 읽기 때문에 이 단계의 위치를 바꾸면 안 된다.
 
 컴파일 결과의 `spec`은 특수화 후의 명세이며 `system`과 반드시 함께 사용한다.
-특수화는 정의를 복제·재명명하므로 입력 IL에서 시그니처를 찾으면 생성된 이름을
+특수화는 정의를 복제·재명명하므로 입력 AL에서 시그니처를 찾으면 생성된 이름을
 놓친다. Maude 방출·시작항 인코딩·결과 디코딩·슬라이스 루트 조회는 반환된 명세를
 사용한다. `Rewrite.def_symbols`는 시스템을 만들지 않고 특수화된 루트만 조회한다.
 
@@ -48,13 +49,22 @@ CLI 구현은 `lib/cli/rewrite/`의 별도 `spectec.rewrite_cli` 라이브러리
 **2026-11-29 KST 합의 방향.** 작업 기반은 spectecx의 `rewrite` 라이브러리로
 유지한다. 작동 방식에 대한 명세가 있는 AL을 번역의 출발점으로 삼되,
 규칙을 재작성 규칙으로, 전제를 조건으로 옮기는 현재 분석 방식과
-CTRS·Maude/MFE·종료성 백엔드를 유지한다. 현재 구현의 입력은 여전히
-`Lang.Il.spec`이며, AL 입력 경로는 아직 구현하지 않았다.
+CTRS·Maude/MFE·종료성 백엔드를 유지한다. **같은 날 구현한 입력 경로는
+spectecx upstream PR #153 (`3662f95f`)의 실제 `Lang.Al.spec`을 받는다.**
+이 버전은 기존 elaboration의 바인딩·반복 차원 분석을 `pass/algo/`로 분리한다.
+CLI는 `Spectec.elaborate_and_algorithmize`를 사용하고, rewrite의 특수화와
+CTRS 생성부가 그 AL을 직접 소비한다. 표현식·타입·값은 upstream 설계대로
+IL 자료형을 공유한다. 새 분석 알고리즘이나 p4-spectec 어댑터를 도입하지 않았다.
+버전·지원 범위·검증 원자료는 [AL 입력 전환 검증](al-entry.md)에 기록한다.
+P4·P4-old·impty 두 종류와 작은 증인 6개에서 생성 파일 6,864개를 정규화 없이
+대조해 모두 같았고, 종료성 TRS 1,349개와 실행 패널 결과도 같았다.
+이는 보존한 `1e73f5bf` IL 경로와의 비교이며, AL 전체 의미 보존 정리를 대신하지 않는다.
 
 여기서 **번역 방식 유지**는 AL 인터프리터의 후보 순회·중복 성공 검사를
 통째로 재현하지 않는다는 뜻이다. AL 자료형·입출력 모드·바인딩·공통 전제를
 기존 CTRS 생성부에 연결하는 입력 처리까지 무수정으로 둔다는 뜻은 아니다.
-AL을 생성하거나 받아오는 경로와 지원할 AL 부분집합은 후속 설계 사항이다.
+지원하는 AST는 위 버전의 AL이며, 생성 경로는 upstream 패스를 그대로 쓴다.
+기존 builtin 지원 범위와 debug 평가 생략 등의 제한은 별도 유지한다.
 
 **의미론적 기준.** 이 논의에서 확인한 것은 사용자가 지정한
 [`metasq@226be9a8`의 AL 명세](https://github.com/kaist-plrg/p4-spectec/tree/226be9a8a5c2580c54c0a8c25f471e6692ee5e77/spec-meta)다.

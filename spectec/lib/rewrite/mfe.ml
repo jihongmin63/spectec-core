@@ -231,7 +231,7 @@ let chc_verdict ~(timed_out : bool) (norm : string) : verdict =
   else Error "could not find a coherence verdict in the MFE output"
 
 let check ?(timeout = 60) ?maude_bin ?mfe_dir ?(prune_signature = false)
-    ?sig_rules (orig : Lang.Il.spec) (system : Rewrite_system.t) : result =
+    ?sig_rules (orig : Lang.Al.spec) (system : Rewrite_system.t) : result =
   match resolve_mfe_dir mfe_dir with
   | Error msg -> { church_rosser = Error msg; coherence = Error msg }
   | Ok mfe_dir ->
@@ -314,7 +314,7 @@ let check_commands_for (name : string) : string list =
    the rest (the load is folded into the first symbol's -- and any respawn's --
    deadline). Verdicts match {!check} run per symbol. *)
 let check_batch ?(timeout = 60) ?maude_bin ?mfe_dir ?(prune_signature = false)
-    ?sig_rules ?(on_result = fun _ _ _ -> ()) (orig : Lang.Il.spec)
+    ?sig_rules ?(on_result = fun _ _ _ -> ()) (orig : Lang.Al.spec)
     (slices : (string * Rewrite_system.t) list) : (string * result) list =
   match slices with
   (* One slice has nothing to amortize -- the session exists only to pay the

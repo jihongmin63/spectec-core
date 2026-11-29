@@ -12,7 +12,7 @@
     arguments substituted). A [dec] with no instantiation is left polymorphic.
     Identity on a spec with no polymorphic [dec]. *)
 
-val monomorphize : Lang.Il.spec -> Lang.Il.spec
+val monomorphize : Lang.Al.spec -> Lang.Al.spec
 
 (** A type parameter -> argument substitution. *)
 type theta = (string * Lang.Il.typ') list

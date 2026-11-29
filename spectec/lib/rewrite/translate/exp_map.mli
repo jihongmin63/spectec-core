@@ -1,4 +1,5 @@
 open Lang.Il
+open Lang.Al
 
 (** Shallow, one-level expression maps. [map_subexps f e'] rebuilds [e'],
     applying [f] to each immediate sub-expression and leaving everything else

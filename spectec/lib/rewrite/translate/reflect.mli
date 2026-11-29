@@ -2,7 +2,7 @@
     (defunctionalized) spec the type/constructor tables are read from. A future
     selective-rl mode (the LTL [--rules-for] wiring) adds its rule-head
     selection here instead of threading another label through every pass. *)
-type ctx = { scalars : Ctrs_term.scalar_theory; orig : Lang.Il.spec }
+type ctx = { scalars : Ctrs_term.scalar_theory; orig : Lang.Al.spec }
 
 (** Analysis-only owise reflection: replace each [owise] rule's implicit "no
     earlier sibling applied" semantics with an explicit total-boolean guard

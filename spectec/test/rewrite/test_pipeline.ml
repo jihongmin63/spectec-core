@@ -34,7 +34,7 @@ let check_input_constructors label module_text =
 let () =
   let spec =
     Spectec.parse_spec_files [ "../../specs/impty/base/spec.spectec" ]
-    |> unwrap |> Spectec.elaborate |> unwrap
+    |> unwrap |> Spectec.elaborate_and_algorithmize |> unwrap
   in
   let native = Rewrite.compile ~target:Rewrite.Execution spec in
   let analysis = Rewrite.compile ~target:Rewrite.Analysis spec in

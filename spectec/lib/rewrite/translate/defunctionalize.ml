@@ -8,6 +8,7 @@
 
 open Lang.Il.Expression
 open Lang.Il
+open Lang.Al
 open Common.Annotated
 module StrSet = Set.Make (String)
 module StrMap = Map.Make (String)

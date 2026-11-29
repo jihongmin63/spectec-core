@@ -1,4 +1,4 @@
-(** Shared index of an elaborated (defunctionalized) IL spec: the type,
+(** Shared index of an elaborated (defunctionalized) AL spec: the type,
     constructor and signature tables the reflection passes and the Maude
     backends all need, built in one spec traversal and memoized per spec
     (physical equality). Keys are the CTRS symbol spellings ({!Ctrs_term}); a
@@ -7,6 +7,7 @@
     the spec. *)
 
 open Lang.Il
+open Lang.Al
 
 type t = {
   typdef_order : (string * deftyp') list;

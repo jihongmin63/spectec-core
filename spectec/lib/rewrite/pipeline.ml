@@ -1,9 +1,9 @@
 type target = Analysis | Execution
-type compilation = { spec : Lang.Il.spec; system : Rewrite_system.t }
+type compilation = { spec : Lang.Al.spec; system : Rewrite_system.t }
 
 (* Specialization renames definitions. Keep its result physically shared so
    signature recovery and start-term encoding use the same per-spec indices. *)
-let memo : (Lang.Il.spec * Lang.Il.spec) option ref = ref None
+let memo : (Lang.Al.spec * Lang.Al.spec) option ref = ref None
 
 let prepare spec =
   match !memo with

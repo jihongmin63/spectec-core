@@ -30,7 +30,7 @@ let slice_key slicer sym =
 
 let load_spec filenames =
   let* spec = parse_spec_files filenames in
-  elaborate spec
+  elaborate_and_algorithmize spec
 
 let load ~target filenames =
   let* spec = load_spec filenames in

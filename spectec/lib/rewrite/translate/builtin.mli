@@ -18,4 +18,4 @@
     declares no collection builtin, leaving such a spec (e.g. impty) untouched.
 *)
 val rules_of_builtins :
-  scalars:Ctrs_term.scalar_theory -> Lang.Il.spec -> Rewrite_system.rule list
+  scalars:Ctrs_term.scalar_theory -> Lang.Al.spec -> Rewrite_system.rule list

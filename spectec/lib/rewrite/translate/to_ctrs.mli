@@ -9,7 +9,7 @@
       ({!Prelude.scalar_rules}) are omitted, for the Maude execution backend. *)
 type scalar_theory = Ctrs_term.scalar_theory = Structural | Native
 
-(** Translate an elaborated IL spec into a CTRS ({!Rewrite_system.t}).
+(** Translate an algorithmized AL spec into a CTRS ({!Rewrite_system.t}).
 
     The same spec supplies type definitions, relation signatures, function
     clauses, and relation rules. Use {!Pipeline.compile} to specialize an
@@ -19,12 +19,12 @@ type scalar_theory = Ctrs_term.scalar_theory = Structural | Native
 val of_spec :
   ?scalars:scalar_theory ->
   ?extra_defs:Rewrite_system.rule list ->
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   Rewrite_system.t
 
 (** The slice roots of [spec]: the CTRS symbol each top-level function/relation
     defines, in declaration order. *)
-val def_symbols : Lang.Il.spec -> string list
+val def_symbols : Lang.Al.spec -> string list
 
 (** Where a CTRS symbol came from: the name the SPEC declares it under, and the
     line that declares it. *)
@@ -42,13 +42,13 @@ type origin = { name : string; at : Common.Location.t }
     Diagnostics only, and partial by construction: a symbol a later pass
     invented (an iteration helper, a monomorphized instance) has no declaration
     to point at, so a caller falls back on the CTRS spelling. *)
-val symbol_origins : Lang.Il.spec -> (string, origin) Hashtbl.t
+val symbol_origins : Lang.Al.spec -> (string, origin) Hashtbl.t
 
 (** The constructor of a one-case variant type [name] in the spec: a builder
     wrapping its arguments in that case's [variant_<origin>_<mixop>] symbol.
     [None] when the name is undefined or not a single-case variant. *)
 val single_case_ctor :
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   string ->
   (Rewrite_system.term list -> Rewrite_system.term) option
 
@@ -56,7 +56,7 @@ val single_case_ctor :
     variant type [name] whose generated symbol equals [case_sym]. [None] when
     [name] is undefined or has no such case. *)
 val case_ctor :
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   string ->
   string ->
   (Rewrite_system.term list -> Rewrite_system.term) option
@@ -89,4 +89,4 @@ val builtin_spec_suffix : Lang.Il.typ' -> string
 
 (** Every (comparing collection builtin, compared type) the spec calls for, one
     entry per distinct specialization. *)
-val builtin_specializations : Lang.Il.spec -> (string * Lang.Il.typ') list
+val builtin_specializations : Lang.Al.spec -> (string * Lang.Il.typ') list

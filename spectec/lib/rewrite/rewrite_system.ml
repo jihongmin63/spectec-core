@@ -1,8 +1,8 @@
 (** Conditional term-rewriting system (CTRS) representation produced from an
-    specialized IL spec.
+    specialized AL spec.
 
     Only the representation, the term/rule queries and symbol slicing, the
-    diagnostic printer, and the shared Maude lexical layer live here; the IL ->
+    diagnostic printer, and the shared Maude lexical layer live here; the AL ->
     CTRS translation is in {!To_ctrs}, the checker-facing pass is {!Crc_surface}
     (analysis normalization), and the order-sorted Maude module surfaces are
     {!To_maude} (execution) and {!To_mfe} (analysis, for the Maude Formal
@@ -26,7 +26,7 @@ type t = {
   rules : rule list;
 }
 
-(* The IL -> CTRS translation lives in {!To_ctrs}; this module is only the data
+(* The AL -> CTRS translation lives in {!To_ctrs}; this module is only the data
    model and printer. *)
 
 (* -------------------------------------------------------------------------- *)

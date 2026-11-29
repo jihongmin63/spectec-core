@@ -2,7 +2,7 @@
     executable one ({!To_maude}, native scalar theory) and the analysis one
     ({!To_mfe}, structural scalar theory). A CTRS term carries no sorts
     ({!Rewrite_system}), so each operator's Maude signature is recovered here
-    from the specialized IL spec's [TypD]/[RelD]/[DecD], using the same naming
+    from the specialized AL spec's [TypD]/[RelD]/[DecD], using the same naming
     functions {!To_ctrs} used in the rules.
 
     Everything sits under a single universal supersort [Val]; the internal sort
@@ -12,6 +12,7 @@
     {!print_term}. *)
 
 open Lang.Il
+open Lang.Al
 module R = Rewrite_system
 
 type scalar_theory = Ctrs_term.scalar_theory = Structural | Native
@@ -103,7 +104,7 @@ val ctor_attr : scalar_theory -> spec -> defined:string list -> string -> string
     in the rules (one pair per arity a symbol is used at). *)
 val symbol_arities : scalar_theory -> R.rule list -> (string * int) list
 
-(** Arities of every IL-declared constructor/accessor present in the recovered
+(** Arities of every AL-declared constructor/accessor present in the recovered
     signature table, so ops stay declarable even when no rule mentions the case
     (a start term must still be formable). *)
 val ctor_arities : sigs -> spec -> (string * int) list

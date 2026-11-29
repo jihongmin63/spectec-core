@@ -13,7 +13,7 @@ val maude_defined_heads : Rewrite_system.t -> string list
 (** Emit the native execution module for the specialized [spec] and [system]
     returned by {!Pipeline.compile}. *)
 val module_of_system :
-  ?module_name:string -> Lang.Il.spec -> Rewrite_system.t -> string
+  ?module_name:string -> Lang.Al.spec -> Rewrite_system.t -> string
 
 (** A spec symbol as it appears in the emitted module (sanitized + mangled), so
     a caller can name a relation/function to apply (e.g. ["Run_prog"] ->
@@ -50,7 +50,7 @@ val stuck_head_eqs : (string * int) list -> string list
     of the bare result. [system] is the one the module was emitted from
     ({!Rewrite.compile}). *)
 val meta_start_app :
-  Lang.Il.spec -> Rewrite_system.t -> string -> string list -> string
+  Lang.Al.spec -> Rewrite_system.t -> string -> string list -> string
 
 (** Encode a value to a ground {!Rewrite_system.term} in [scalars]' theory --
     the inverse [Of_maude.decode]/[Of_mfe]-style back-translation decodes.
@@ -63,7 +63,7 @@ val meta_start_app :
     resolution this does. *)
 val encode_value :
   scalars:Ctrs_term.scalar_theory ->
-  Lang.Il.spec ->
+  Lang.Al.spec ->
   Lang.Il.value ->
   Rewrite_system.term
 
@@ -74,4 +74,4 @@ val encode_value :
     dominant per-program cost). Scalars encode as the built-in meta literals
     Maude reflects them to (the [Native] scalar theory,
     {!To_ctrs.scalar_theory}); self-contained, nothing extra to declare. *)
-val meta_term_of_value : Lang.Il.spec -> Lang.Il.value -> string
+val meta_term_of_value : Lang.Al.spec -> Lang.Il.value -> string
