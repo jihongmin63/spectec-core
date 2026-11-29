@@ -1,6 +1,15 @@
-\section{Discussion and Limitations}
+\section{Discussion}
 \label{sec:discussion}
 
-% Draft pending: semantic correspondence and property transfer; representation
-% choices and tool dependence; model-level results; inconclusive outcomes and
-% resource limits; generalization beyond P4.
+Our translation makes existing rewriting tools useful for finding
+specification bugs while leaving broader verification questions open.
+AL evaluates rules sequentially whereas our translation represents them
+as separate rewrite rules.
+Differential testing checks agreement with the SpecTecX interpreter on
+tested executions but does not establish a general semantic correspondence
+with AL. Analysis results also depend on representation choices.
+Despite these issues, investigating the
+analysis results can still uncover bugs in the original specification.
+However, termination and confluence remain unproved for some larger systems
+within our analysis budget. Alternative translations may make these cases
+more tractable for the same tools.

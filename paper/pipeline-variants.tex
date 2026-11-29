@@ -1,0 +1,62 @@
+% Review alternatives; kept separate from the manuscript until a layout is chosen.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shapes.misc}
+\input{figures/pipeline-variant-style}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\section*{A. Paths as rows; tools across the boundary}
+Each row shows a configured use of the common translation, its exported
+artifact, and the external tool that consumes it. Native and Structural are
+translation choices, not conversions applied after a fixed translation.
+
+\bigskip
+\resizebox{\linewidth}{!}{\input{figures/pipeline-a-paths}}
+
+\bigskip
+Rounded white boxes are internal stages, folded-corner boxes are generated
+artifacts, and double-border boxes are external tools. Blue boxes show results.
+The figure shows the currently connected paths, not every possible use of a
+rewriting system. The order-sorted Maude representation is executable; the
+unsorted TRS could also be executed by a rewriting engine, but this project
+currently exports it for termination analysis.
+
+\clearpage
+\section*{B. Internal pipeline above external tools}
+The internal panel exposes shared preparation and the Native/Structural
+branch. Generated artifacts sit along its bottom edge, above their external
+consumers. Whole-system and sliced Maude modules are shown separately.
+
+\bigskip
+\resizebox{\linewidth}{!}{\input{figures/pipeline-b-layers}}
+
+\bigskip
+Both Native and Structural Maude modules execute in Maude. Execution outcomes
+are compared with the SpecTec interpreter on the same P4 inputs. Confluence
+uses a sliced, order-sorted Structural module; termination uses an unraveled,
+unsorted TRS. Folded corners mark artifacts; double borders mark external tools.
+
+\clearpage
+\section*{C. Artifacts with multiple consumers}
+The shared Structural Maude representation is emphasized by grouping its
+whole-system and sliced modules into one artifact family. Labeled arrows show
+the distinct use of each variant.
+
+\bigskip
+\resizebox{\linewidth}{!}{\input{figures/pipeline-c-artifacts}}
+
+\bigskip
+The shared artifact box does not mean that the same physical module is sent
+to Maude and MFE: execution and analysis select different emission options,
+and analysis uses definition slices. The unsorted TRS has only a prover edge
+because the current implementation has no TRS execution path.
+
+\medskip
+All three alternatives omit ITRS and list-length models. CRC normalization
+retries and condition-orientation details can be explained in the text.
+The Structural target includes guard normalization before slicing or emission.
+\end{document}

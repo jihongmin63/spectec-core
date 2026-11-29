@@ -1,6 +1,10 @@
-\section{Translation Validation}
+\subsection{Validation Against the SpecTec Interpreter}
 \label{sec:validation}
 
-% Draft pending: interpreter versus Native and Structural execution;
-% acceptance and result-value comparisons; mismatches and unresolved cases;
-% the scope of the empirical evidence.
+We use the SpecTec interpreter as the oracle for checking executions of
+the complete order-sorted CTRS and unsorted TRS on the same P4 programs.
+Maude executes both the structural CTRS used for analysis and the unsorted TRS.
+For each P4 program, we compare whether execution succeeds in each system
+and, for successful executions, whether the returned specification values agree.
+We investigate mismatches and record timeouts and execution errors
+separately.

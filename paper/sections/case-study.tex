@@ -1,6 +1,38 @@
-\section{P4 Case Study}
+\section{Evaluation of the P4 Specification}
 \label{sec:case-study}
 
-% Draft pending: frozen inputs and tool versions, environment, budgets,
-% and reporting rules; RQ1 coverage and cost; RQ2 termination-tool comparisons;
-% RQ3 confirmed defects, witnesses, reachability, and fixes.
+\subsection{Experimental Setup}
+
+The evaluation covers all functions and relations in a fixed version of
+the P4 specification in SpecTecX~\cite{lee2026p4spectec,spectecx}.
+For each function and relation, the analysis input includes its translated
+rules and all definitions on which they transitively depend.
+
+Termination analysis uses AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI
+on a common unsorted TRS~\cite{giesl2017aprove,yamada2014natt,yamadaNattpp,saito2025lexicographic,gutierrez2020muterm,payetNti}.
+Confluence analysis uses the Church-Rosser Checker (CRC) in the Maude
+Formal Environment (MFE) on the order-sorted CTRS~\cite{duran2010crc}.
+
+We apply the same 30-minute limit per problem and tool to both termination
+and confluence.
+Confluence counts as verified only when CRC succeeds and its side
+conditions, including operational termination, are
+established~\cite{duran2012churchrosser}.
+For both analyses, we record proof times and results.
+
+\input{sections/validation}
+
+\subsection{Verification Results}
+
+For termination and confluence, we report the proportion of all P4
+specification functions and relations whose translated systems are verified
+within each time budget. We show how this proportion changes with the
+budget, reporting functions and relations separately.
+
+For termination, we compare each tool's verified proportion with the
+union of their successes, counting each function or relation once.
+
+\subsection{Confirmed Specification Bugs}
+
+We investigate results reported as \texttt{MAYBE} or \texttt{NO} to identify
+which reveal actual bugs in the source specification.

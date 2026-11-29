@@ -1,0 +1,28 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shapes.misc}
+\input{figures/pipeline-hierarchy-style}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\section*{A. Inputs left, final outcomes right}
+Amber: inputs. Pale blue: intermediate representations. Teal: analysis verdicts.
+Purple: test evidence. Dashed regions and double borders identify external tools.
+\begin{center}\resizebox{.95\linewidth}{!}{\input{figures/pipeline-hierarchy-a}}\end{center}
+Generated artifacts feed analysis and execution. The original interpreter supplies the reference result.
+The same test input is encoded for the two execution engines. Internal transformations are summarized.
+\clearpage
+\section*{B. Separate analysis from differential testing (recommended)}
+Panel (a) produces analysis verdicts. Panel (b) uses the generated artifacts to collect execution agreement evidence.
+\begin{center}\resizebox{.95\linewidth}{!}{\input{figures/pipeline-hierarchy-b}}\end{center}
+The generated Maude module and TRS feed both analysis and execution. The original specification feeds the reference interpreter. All executions use the same test inputs; encoding and decoding are omitted from this overview.
+\clearpage
+\section*{C. Inputs at the top, final outcomes at the bottom}
+The vertical order shows the dependency stages. Generated code stays in the middle; only final reports occupy the footer.
+\begin{center}\resizebox{.65\linewidth}{!}{\input{figures/pipeline-hierarchy-c}}\end{center}
+This arrangement is compact horizontally but summarizes the two analysis tools and the two execution engines in grouped boxes.
+\end{document}

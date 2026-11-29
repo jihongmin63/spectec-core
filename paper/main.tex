@@ -1,24 +1,35 @@
-% ACM two-column working draft.
+% ACM single-column journal layout, matching /workspace/spec4pbt_paper.
 % nonacm suppresses publication metadata until a venue is selected.
 % anonymous avoids guessing the final author list.
-\documentclass[sigconf,nonacm,anonymous]{acmart}
+\documentclass[acmsmall,screen,review,anonymous,nonacm]{acmart}
 
 \settopmatter{printfolios=true}
-\hypersetup{hidelinks}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shapes.misc}
+\input{figures/pipeline-hierarchy-style}
+\input{figures/pipeline-overview-style}
+
+% Keep spare space at the page bottom instead of stretching headings and lists.
+\raggedbottom
 
 \title[Automated Metatheory Verification of SpecTec Specifications]%
-{Automated Metatheory Verification of SpecTec Specifications via Rewriting Systems}
+{Automated Metatheory Verification of SpecTec Specifications via Term Rewriting Systems}
+
+\subtitle{Research Story, Research Question, and Paper Skeleton}
 
 \begin{document}
 
-% TODO: Add the abstract, author information, and submission metadata
-% when the case study and target venue have been finalized.
+% TODO: Add author information and submission metadata when finalized.
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
 \maketitle
 
 \input{sections/introduction}
 \input{sections/background}
 \input{sections/pipeline}
-\input{sections/validation}
 \input{sections/case-study}
 \input{sections/discussion}
 \input{sections/related-work}

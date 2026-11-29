@@ -1,5 +1,43 @@
 \section{Related Work}
 \label{sec:related-work}
 
-% Draft pending: SpecTec and language-specification verification;
-% rewriting-based analysis; the relationship between existing techniques and this study.
+\subsection{Automated Checkers and Proof Assistants}
+
+\paragraph{Specialized automated checkers.}
+These tools search for proofs of fixed properties of a supplied term rewriting
+system, without a user-directed proof for each definition.
+We use six termination tools: AProVE~\cite{giesl2017aprove},
+NaTT~\cite{yamada2014natt}, NaTT++~\cite{yamadaNattpp},
+Mint~\cite{saito2025lexicographic}, MU-TERM~\cite{gutierrez2020muterm},
+and NTI~\cite{payetNti}.
+For confluence, we use MFE's CRC, which checks conditional order-sorted
+specifications~\cite{duran2010crc,duran2012churchrosser}.
+
+\paragraph{Tools outside this evaluation.}
+Other confluence tools include
+CONFident~\cite{gutierrez2021logicform,gutierrez2024confident},
+CSI~\cite{zhang2025strategy}, ACP~\cite{aoto2016acp},
+CO3~\cite{nishida2015co3}, and crest~\cite{schoepf2025crest}.
+We do not include them because we lack a justified common encoding for
+comparing their results on our order-sorted systems.
+
+\paragraph{Logical frameworks and interactive proof assistants.}
+These systems support a broader workflow in which users formalize
+definitions and theorems and discharge the resulting proof obligations,
+with automation where available. Twelf supports inductive
+metatheorem proving over LF~\cite{schurmann1998metalogic}, while Isabelle/HOL
+generates termination and pattern-compatibility obligations for recursive
+definitions~\cite{krauss2006functions}.
+We use specialized checkers to analyze generated term rewriting systems.
+Proof assistants can also verify that the translation preserves source semantics.
+
+\subsection{Semantic Translations and Proof Transfer}
+
+Prior work establishes when confluence proved for a transformed system
+also holds for the original system.
+Gmeiner et al. transform a class of CTRSs into unconditional TRSs so that
+confluence of the transformed TRS guarantees confluence of the original
+CTRS~\cite{gmeiner2013unravelings}.
+Aoto and Toyama transform many-sorted TRSs into unsorted TRSs by removing
+sort restrictions while preserving
+confluence~\cite{aoto1997persistency,aoto1996ordered}.

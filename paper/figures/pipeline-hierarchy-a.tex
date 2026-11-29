@@ -1,0 +1,39 @@
+\begin{tikzpicture}[h]
+\begin{scope}[on background layer]
+ \draw[area] (-.3,-2.2) rectangle (2.9,8.2);
+ \draw[area] (3.5,3.6) rectangle (10.3,8.2);
+ \draw[external] (10.7,1.4) rectangle (14.2,8.2);
+ \draw[proofarea] (18.2,3.6) rectangle (21.8,8.2);
+ \draw[testarea] (18.2,-.8) rectangle (21.8,1.9);
+\end{scope}
+\node[hcap] at (0,7.95) {INPUTS};
+\node[hcap] at (3.75,7.95) {INTERNAL TRANSLATION};
+\node[hcap] at (10.95,7.95) {EXTERNAL TOOLS};
+\node[hcap,text=hProof] at (18.45,7.95) {ANALYSIS VERDICTS};
+\node[hcap,text=hTest] at (18.45,1.65) {TEST EVIDENCE};
+\node[hin,text width=2.1cm] (s) at (1.3,5.8) {Original spec $S$\\elaborated IL};
+\node[hin,text width=2.1cm] (i) at (1.3,-1.2) {Test inputs $I$};
+\node[n,text width=2.1cm,minimum height=2cm] (translate) at (5,5.8) {Specialize\\Translate to CTRS\\Normalize guards};
+\node[art,text width=2.3cm,minimum height=2cm] (artifacts) at (8.6,5.8) {Maude modules $M$\\[7pt]Unsorted TRSs $T$};
+\draw[flow] (s) -- (translate);
+\draw[trans] (translate) -- node[note,above] {emit /\\unravel} (artifacts);
+\node[ext,text width=2.3cm] (crc) at (12.45,6.8) {MFE / CRC};
+\node[ext,text width=2.3cm] (term) at (12.45,4.8) {Termination provers};
+\node[ext,text width=2.3cm] (exec) at (12.45,2.4) {Maude execution\\TRS execution\\same input $I$};
+\draw[flow] (artifacts.east) -- (10.2,5.8) -- (10.2,6.8) -- node[note,above] {$M$ slice} (crc);
+\draw[flow] (artifacts.east) -- (10.2,5.8) -- (10.2,4.8) -- node[note,above] {$T$ slice} (term);
+\draw[flow] (artifacts.south) -- (8.6,2.4) -- node[note,above] {$M,T$} (exec.west);
+\node[proof,text width=2.5cm] (cr) at (20,6.8) {Confluence verdicts};
+\node[proof,text width=2.5cm] (tr) at (20,4.8) {Termination verdicts};
+\draw[flow] (crc) -- (cr);
+\draw[flow] (term) -- (tr);
+\node[n,text width=2.4cm] (interp) at (5,.3) {Original SpecTec\\interpreter $(S,I)$};
+\node[n,text width=2.3cm] (diff) at (15.9,.3) {Decode / normalize\\Compare with reference};
+\node[test,text width=2.5cm] (dr) at (20,.3) {Matches / discrepancies\\on tested inputs};
+\draw[flow] (s.south) -- (1.3,.3) -- (interp.west);
+\draw[flow] (i.east) -- (5,-1.2) -- (interp.south);
+\draw[flow] (interp) -- node[note,above] {reference result} (diff);
+\draw[flow] (exec.east) -- (15.9,2.4) -- (diff.north);
+\draw[flow] (diff) -- (dr);
+\node[note] at (10.8,-1.5) {The same $I$ is encoded for both generated representations.};
+\end{tikzpicture}

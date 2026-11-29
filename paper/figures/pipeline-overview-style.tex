@@ -1,0 +1,22 @@
+% Node vocabulary of Fig. 1 (pipeline-overview); extends pipeline-hierarchy-style.
+% One box = one artifact or one step. A step names its role; the concrete
+% tool goes in the smaller second line.
+\tikzset{
+  proc/.style={n,text width=1.9cm},
+  tool/.style={ext,text width=2.9cm},
+  doc/.style={art,text width=2.6cm},
+  input/.style={hin,text width=2.0cm},
+  verdict/.style={proof,text width=2.4cm},
+  ours/.style={fill=hInk!8,draw=hInk!60},
+  phase/.style={area},
+  group/.style={draw=hInk!45,dash pattern=on 2pt off 1.5pt,rounded corners=3pt,
+    line width=.5pt},
+  lane/.style={draw=hInk!30,dash pattern=on 3pt off 2pt,line width=.5pt},
+  hnote/.style={note,anchor=north west,font=\sffamily\itshape\fontsize{8}{10}\selectfont,
+    text=hInk!75},
+  gap/.style={draw=white,line width=6pt},
+  key/.style={text width=0pt,minimum width=.5cm,minimum height=.42cm,inner sep=0pt},
+  keylabel/.style={note,anchor=west}
+}
+\newcommand{\sub}[1]{\\[-1pt]{\fontsize{7.5}{9}\selectfont\color{hInk!65}#1}}
+\newcommand{\subw}[1]{\\[-1pt]{\fontsize{7.5}{9}\selectfont\color{white!85!hProof}#1}}

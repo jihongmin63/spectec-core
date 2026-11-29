@@ -1,113 +1,28 @@
 \section{Introduction}
 \label{sec:intro}
 
-A language specification provides a common reference for language designers,
-implementers, and users. To serve these audiences, it may describe the same
-semantics through mathematical rules, explanatory prose, and a reference
-implementation. Maintaining these descriptions separately requires changes to
-be carried through several artifacts, each of which can introduce omissions or
-inconsistencies. SpecTec addresses this problem with a domain-specific language
-for writing semantics and a toolchain that derives a typeset specification,
-prose descriptions, and an interpreter from a common source
-\cite{youn2024spectec}. This common representation
-also creates an opportunity to analyze the definitions from which those
-artifacts are generated.
+Mechanized language specifications, such as those written in SpecTec, reduce
+ambiguity in language definitions by expressing syntax and semantics in a
+formal notation \cite{youn2024spectec}.
 
-Many of these definitions are intended to terminate and produce an
-unambiguous result. A typing procedure, for instance, should finish checking
-a finite input without becoming trapped in an auxiliary computation.
-An arithmetic helper should give consistent results when different clauses
-apply to the same operands. Termination and confluence formalize these
-expectations: termination excludes infinite computation, while confluence
-requires alternative reductions to be reconcilable. A mistake in a recursive
-boundary case or an overlap between clauses can violate these expectations
-even when the individual rules are precisely stated. Checking these
-properties therefore helps establish whether the definitions behave as
-their authors intend.
+However, mechanization alone does not establish a specification's
+metatheoretic properties.
 
-Our aim is to make automatic checks of these properties available within the
-workflow for maintaining a SpecTec specification. Testing already provides a
-way to examine how a specification behaves on concrete inputs, including
-boundary cases that may expose a defect. Its conclusions, however, are limited
-to the inputs and executions exercised. Interactive theorem proving can
-establish properties for all inputs in a stated domain, but requires proof
-development and, as definitions evolve, may require corresponding proof
-revisions. Automated analysis offers a complementary option: generate a
-verification problem from the specification and attempt to establish the
-property without a separate manual proof for each definition. The usefulness
-of this option depends on how much of an existing specification it can verify
-and how much time and computational resources those checks require.
+Existing checkers for term rewriting systems analyze termination and confluence
+\cite{giesl2017aprove,yamada2014natt,duran2010crc}.
 
-Term rewriting provides a suitable basis for this analysis because its rules
-closely match the computational structure of SpecTec definitions. A function
-clause identifies an input pattern and the result to be computed from it;
-an inference rule specifies a conclusion that follows when its premises hold.
-Both can be represented by rewrite rules, with premises represented as
-conditions on rule application. The resulting conditional term rewriting
-system (CTRS) makes recursive calls and dependencies between premises explicit.
-It also connects the specification to established verification techniques.
-For example, AProVE supports automatic termination analysis of rewrite systems,
-and the Maude Church-Rosser Checker (CRC) analyzes confluence of conditional
-equational specifications
-\cite{giesl2017aprove,duran2010crc}.
+We translate functions and relations in SpecTecX's algorithmic language (AL)
+into conditional term rewriting systems (CTRSs) to make these tools
+applicable.
 
-We implement this connection as a translation and analysis pipeline that
-operates on SpecTec's elaborated intermediate language. It translates function
-definitions and judgments into a CTRS, extracts the rules needed to analyze
-each definition, and prepares inputs for the analyzers. It then records their
-outcomes together with the resources consumed. Because these inputs are
-generated from the specification, they can be regenerated when its
-definitions change. Dependency slices associate each result with a
-particular function or judgment and the definitions it uses. The translation
-also supports execution in Maude, which lets us compare
-translated computations with the SpecTec interpreter as part of validating
-the implementation.
+Using the P4 specification as a case study~\cite{lee2026p4spectec}, we examine
+how far these checkers can verify termination and confluence of
+the generated systems.
 
-Applying this pipeline raises empirical questions that the availability of
-the underlying verification tools alone cannot answer. A tool may handle
-some forms of recursion effectively while leaving other definitions
-unresolved within the available budget. Different tools may establish
-termination for different subsets of the same problems. Moreover, an
-unsuccessful proof attempt does not explain whether the difficulty lies in
-the specification, its representation as a rewriting problem, or the
-analyzer. Assessing the pipeline therefore requires both measurements of
-verification coverage and cost and an investigation of results that may
-point to defects in the source definitions.
-
-We conduct this assessment as a case study of the P4 specification written
-in SpecTec. P4 is a language for describing packet processing in programmable
-network data planes
-\cite{p4spec2024}.
-Its SpecTec specification combines judgments about programs with auxiliary
-operations on environments, types, collections, and numeric values. This
-combination provides a setting in which the analysis must handle interactions
-among definitions, as well as individual recursive functions. We use the
-case study to address three research questions:
-
-\begin{description}
-\item[RQ1.] Verification coverage and cost. To what extent, and at what cost,
-   can termination and confluence be automatically verified for the P4
-   specification?
-\item[RQ2.] Differences between tools. How do termination analyzers differ in
-   verification coverage and cost on the same analysis problems?
-\item[RQ3.] Specification defects. Which defects in the P4 specification can
-   be confirmed through follow-up investigation of the analysis results?
-\end{description}
-
-This paper contributes an automated analysis pipeline and a case study of
-its use on P4. The pipeline integrates the translation, construction of
-analysis problems, and analyzer interfaces into SpecTec. The evaluation
-measures verification coverage and cost, including the additional coverage
-obtained by using different termination tools on common inputs. The defect
-cases document confirmed problems in the specification, with reproducing
-inputs or rewriting witnesses and an account of the investigation that
-established their causes. Together, these contributions assess what the
-approach provides to specification authors and identify the assumptions
-and unresolved cases that limit its conclusions.
-
-The rest of the paper develops the translation and the evidence needed to
-interpret these results. Section~\ref{sec:background} introduces the relevant features of
-SpecTec and conditional rewriting. Section~\ref{sec:pipeline} describes the analysis pipeline,
-and Section~\ref{sec:validation} evaluates the translation by comparing executions. Section~\ref{sec:case-study}
-presents the P4 case study. Sections~\ref{sec:discussion} and~\ref{sec:related-work} discuss limitations and related
-work, and Section~\ref{sec:conclusion} concludes.
+Our contributions are:
+\begin{itemize}
+\item We provide a translation from AL to CTRSs for analysis with existing
+termination and confluence tools.
+\item We measure termination and confluence verification coverage for the
+P4 specification and investigate specification bugs revealed by the analysis.
+\end{itemize}

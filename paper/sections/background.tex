@@ -1,215 +1,43 @@
-\section{Background and Scope}
+\section{Specifications and Metatheoretic Properties}
 \label{sec:background}
 
-\subsection{SpecTec Definitions and Judgments}
+\subsection{From SpecTec to SpecTecX}
+\label{sec:background-spectec}
+SpecTec is a language mechanization framework that supports specification
+documents and execution from a common notation based on BNF and inference
+rules~\cite{youn2024spectec,lee2026p4spectec}.
+Wasm-SpecTec uses animation to turn declarative reduction rules into an
+algorithmic representation. P4-SpecTec instead uses algorithmic inference
+rules with explicit inputs, outputs, and ordered premises, checked for
+executable dataflow.
 
-SpecTec represents language semantics using data definitions, auxiliary
-functions, and judgments. Data definitions describe syntax and semantic
-objects, such as expressions, types, environments, and execution states.
-Auxiliary functions compute over these objects through clauses with argument
-patterns, result expressions, and premises. Judgments are defined by
-inference rules whose conclusions follow from their premises. This
-organization allows a specification to retain the structure of a
-mathematical definition while making its components available to the
-toolchain \cite{youn2024spectec}.
-Our analysis operates on the elaborated intermediate language, where the
-types and structure of these definitions have been made explicit.
+We choose SpecTecX, an executable subset derived from
+P4-SpecTec~\cite{spectecx}, as the source specification language for our
+translation to CTRSs.
+Its algorithmic language (AL), produced by elaboration and algorithmization,
+makes variable bindings and iteration inputs and outputs explicit for
+translation. Its interpreter provides executions against which to test
+the generated systems.
 
-Premises connect the definitions by specifying computations and checks that
-must succeed before a clause or rule can apply. A premise may invoke an
-auxiliary function, require another judgment to hold, test a Boolean
-expression, or bind a value used in a later premise or result. For a
-schematic example, consider a rule that obtains the type of a variable from
-an environment:
+\subsection{Properties of Executable Specifications}
+\label{sec:background-metatheory}
+We consider two metatheoretic properties of executable specifications.
+Termination requires every computation, including premise evaluation, to
+finish; determinism requires successful computations on the same inputs to
+return the same outputs. For example, successful type-checking derivations
+for the same expression must agree on its type.
+The executability provided by frameworks such as SpecTec does not by itself
+guarantee either property.
 
-\[
-\frac{\mathit{lookup}(E,x)=\mathit{some}(T)}
-     {E\vdash\mathit{var}(x):T}.
-\]
+\subsection{Checking Properties through Term Rewriting Systems}
+\label{sec:background-ctrs}
+Building dedicated metatheory checkers requires substantial work on proof
+procedures and their implementation.
 
-Here, \(E\) and \(x\) determine the lookup, and its result supplies \(T\) for
-the conclusion. The premise thus does more than test a proposition about
-already known values: it can produce information needed to finish the
-computation. We use this schematic rule to illustrate the translation
-throughout this section.
+Term rewriting systems have been used for executable language
+specifications, with tools such as ASF+SDF~\cite{vandenbrand2002asfsdf} and
+K~\cite{meseguer2007rls,rosu2010k}.
 
-Input modes make this flow of information explicit for judgments in the P4
-SpecTec implementation. A mode identifies which positions of a judgment
-are inputs and which are outputs. In the example, treating \(E\) and
-\(\mathit{var}(x)\) as inputs and \(T\) as an output gives a computation that
-attempts to obtain a type from an expression and its environment. This
-direction allows judgments and function clauses to use a common translation:
-input patterns identify the call, premises determine its applicability,
-and outputs form its result. A mode does not itself establish that an
-output exists or is unique. Those questions depend on the rules defining
-the judgment and on the input domain.
-
-\subsection{Conditional Term Rewriting}
-
-Term rewriting describes computation as the repeated replacement of a term
-by another term according to a set of rules. Terms are built from variables
-and symbols with fixed arities. In the systems considered here, constructor
-symbols represent data, while defined symbols represent operations on that
-data. A rewrite rule \(l\to r\) applies when a term contains an instance
-\(l\sigma\), where \(\sigma\) maps variables to terms. Replacing that instance
-with \(r\sigma\) constitutes one step, written \(t\to t'\); the replacement
-may occur at the root or inside a larger term. We write \(t\to^*u\) for a
-sequence of zero or more such steps.
-
-Conditional rules extend this account to computations that depend on
-premises. A conditional term rewriting system consists of rules of the form
-
-\[
-l\to r \quad\Leftarrow\quad c_1,\ldots,c_n,
-\]
-
-where the conditions \(c_i\) must be satisfied for the rule to apply.
-For a premise that computes a value and matches it against a pattern, we
-write the condition as \(s\to^*t\). Its satisfaction requires the instantiated
-term on the left to reduce to the instantiated term on the right. When
-\(t\) is a constructor pattern, this gives an operational reading in which
-evaluating \(s\) supplies the values of variables in \(t\).
-
-The variable-typing example shows how a binding premise becomes such a
-condition. Using \(\mathit{typeOf}\) as the defined symbol for the judgment,
-the schematic rule can be written as
-
-\[
-\begin{gathered}
-\mathit{typeOf}(E,\mathit{var}(x))\to T\\
-\Leftarrow\quad
-\mathit{lookup}(E,x)\to^*\mathit{some}(T).
-\end{gathered}
-\]
-
-Matching the left-hand side determines \(E\) and \(x\). Evaluating the
-condition then obtains a successful lookup result and binds \(T\), which
-becomes the result of the entire call. A lookup that returns
-\(\mathit{none}\) does not satisfy this condition. With several premises,
-the same pattern extends to a sequence of computations whose outputs may
-be used by later conditions. Consequently, the translation must preserve
-both the direction of each computation and the dependencies between
-variables bound in different premises.
-
-Sorts preserve distinctions between the kinds of data involved in these
-computations. An order-sorted signature assigns argument and result sorts
-to symbols and allows subsort relations, so that a value of a more specific
-sort can also be used where a more general one is expected. In the example,
-sorts distinguish environments and variable expressions from the types
-returned by the judgment. These restrictions determine which terms can
-match a rule and which rules can overlap. Our confluence analysis retains
-an order-sorted representation through Maude; the representations used by
-other analyzers and their treatment of this information are described in
-Section~\ref{sec:pipeline}.
-
-\subsection{Termination and Confluence}
-
-Termination expresses the requirement that rewriting cannot continue
-indefinitely. For an unconditional rewrite system, it means that no infinite
-sequence
-
-\[
-t_0\to t_1\to t_2\to\cdots
-\]
-
-exists in the domain under consideration. A proof must account for every
-possible continuation of a reduction, including recursive calls introduced
-by other rules. In the typing example, this includes the lookup operation
-and any functions it invokes. A recursive lookup that moves to the tail
-of a finite environment has a natural decreasing argument; a recursive
-call on an unchanged environment would require a different justification
-or could indicate a defect.
-
-For conditional rules, termination analysis must also account for the
-computations used to establish premises. A call can spend indefinitely long
-trying to satisfy a condition without ever completing an outer rewrite step.
-Operational termination accounts for this possibility by including condition evaluation,
-as well as the reductions of the main term
-\cite{winkler2015unravelings}.
-For the example above, it is therefore insufficient to observe that the
-right-hand side \(T\) contains no recursive call: evaluation of
-\(\mathit{lookup}(E,x)\) must also terminate. This is the termination notion
-relevant to executing the conditional rules.
-
-Confluence addresses the agreement of computations when more than one
-reduction is possible. A rewrite relation is confluent if
-
-\[
-\begin{gathered}
-t\to^*u \;\land\; t\to^*v\\
-\Longrightarrow\quad
-\exists w.\;u\to^*w \;\land\; v\to^*w.
-\end{gathered}
-\]
-
-Thus, two reductions from the same term may take different intermediate
-steps, but their results must be joinable. For example, two applicable
-typing clauses need not produce syntactically identical intermediate terms
-if those terms can reduce to a common result. They do violate confluence
-if the same input can produce two distinct irreducible type terms. The
-property therefore captures agreement among alternative computations
-without requiring that only one rule ever be applicable.
-
-Termination and confluence together give a precise account of unique
-normalization. A normal form is a term to which no rule applies.
-Termination ensures that reduction eventually reaches a normal form, and
-confluence ensures that all normal forms reachable from the same initial
-term are identical. Whether that normal form is an intended result is a
-further question. For instance, if lookup returns \(\mathit{none}\) and
-no clause handles an unbound variable, the call to \(\mathit{typeOf}\) may
-itself remain irreducible. Proving termination and confluence does not by
-itself establish that every input is accepted or reduced to a value of the
-expected form.
-
-Confluence checking often reduces this global requirement to obligations
-about competing rule applications. Local confluence concerns pairs of
-single-step reductions from a common term; critical pairs represent
-potential conflicts induced by overlapping rules. Under appropriate
-hypotheses, establishing that these conflicts are joinable is sufficient
-to establish confluence. The CRC's criteria for conditional order-sorted
-specifications depend on operational termination and additional
-applicability conditions
-\cite{duran2010crc}.
-Accordingly, a report that the relevant local obligations have been
-discharged must be combined with those premises before it supports a
-confluence claim. The evaluation distinguishes the checker's reported
-outcome from the complete set of properties established for a slice.
-
-\subsection{Analysis Scope and Outcomes}
-
-The analysis focuses on computations defined by the specification,
-including the auxiliary operations needed to perform them. For each
-selected function or judgment, we construct a dependency slice containing
-its translated rules and the rules for symbols referenced transitively
-from their patterns, results, and conditions. The slice for the schematic
-typing judgment, for example, would include lookup and its dependencies.
-This provides a unit of analysis that can be related to a source definition.
-Since different definitions may use the same helpers, slices can overlap;
-their results cannot be counted as proofs of independent pieces of the
-specification.
-
-The scope of a result is determined by both this slice and the
-representation submitted to the analyzer. A termination proof for a
-typing computation concerns evaluation of that computation, not execution
-of every program that it types. Likewise, confluence of translated
-functions and judgments does not establish type safety of P4. Some analysis
-representations also admit terms or computations beyond those reachable
-from valid source inputs. A result about such a representation transfers
-to the source only through the argument appropriate to the property being
-checked. Section~\ref{sec:pipeline} states these relationships, and Section~\ref{sec:validation} uses execution
-comparisons to assess the implementation of the translation. Agreement on
-those comparisons provides empirical evidence, without replacing the
-property-transfer argument.
-
-Analyzer outcomes must be interpreted within this stated scope. A successful
-proof attempt establishes the reported property of the submitted problem,
-subject to the analyzer's assumptions. An inconclusive result or a timeout
-leaves that property unresolved. A reported violation warrants examination
-of the witness and its relationship to the original definitions: a reduction
-admitted by an analysis representation may not correspond to a possible
-source computation. For this reason, the case study separates proof coverage
-from defect investigation. Coverage is measured from the analysis results;
-a specification defect is reported only after its cause and applicable
-input domain have been checked against the source. This distinction allows
-the evaluation to account for both automated proofs and the manual follow-up
-needed to turn analysis results into confirmed findings.
+Operational termination and confluence are properties of term rewriting
+systems that correspond to our requirements, and existing checkers can analyze
+both~\cite{giesl2017aprove,duran2010crc}.

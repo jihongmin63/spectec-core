@@ -1,0 +1,53 @@
+% C: emphasize that an artifact family can have more than one consumer.
+% Structural Maude modules group whole-system and sliced emission variants;
+% this is not a claim that the same physical module is sent to both tools.
+\begin{tikzpicture}[pipeline]
+  \begin{scope}[on background layer]
+    \draw[panel] (0,-2.5) rectangle (9.7,8.55);
+    \draw[panel] (10.25,-2.5) rectangle (14.6,6.05);
+  \end{scope}
+  \node[heading] at (.22,8.3) {Internal: translation and artifacts};
+  \node[heading] at (10.47,5.8) {External tools};
+  \node[input,text width=2.0cm] (il) at (1.5,7.25) {Elaborated\\SpecTec IL};
+  \node[box,text width=2.3cm] (prep) at (4.5,7.25)
+    {Defunctionalize\\Monomorphize};
+  \node[box,text width=2.75cm] (translate) at (8.0,7.25)
+    {CTRS translation\\state threading};
+  \draw[transform] (il) -- (prep);
+  \draw[transform] (prep) -- (translate);
+  \draw[dashed,draw=pipelinegray,line width=.65pt,rounded corners=3pt]
+    (translate.south) -- (8,6.15) -- (.6,6.15) -- (.6,1.65);
+  \node[box,text width=2.6cm] (native) at (2.8,4.75) {Native system};
+  \node[box,text width=2.6cm] (structural) at (2.8,1.65) {Structural CTRS};
+  \draw[transform] (.6,4.75) -- (native.west);
+  \draw[transform] (.6,1.65) -- (structural.west);
+  \node[lbl] at (2.8,5.55) {native scalars};
+  \node[lbl] at (2.8,2.6) {structural scalars;\\normalize guards};
+
+  \node[artifact,text width=2.85cm] (nm) at (7.3,4.75) {Native Maude\\module};
+  \node[artifact,text width=2.85cm] (sm) at (7.3,1.65) {Structural Maude\\modules (order-sorted)\\whole system / slice};
+  \node[artifact,text width=2.85cm] (trs) at (7.3,-1.45) {Unsorted TRS\\definition slice};
+  \draw[transform] (native.east) -- node[lbl,above] {emit} (nm.west);
+  \draw[transform] (structural.east) -- node[lbl,above] {emit} (sm.west);
+  \draw[transform] (structural.south) -- (2.8,-1.45)
+    -- node[lbl,above] {slice; unravel;\\erase sorts} (trs.west);
+
+  \node[tool,text width=2.8cm] (maude) at (12.45,4.75) {Maude execution};
+  \node[tool,text width=2.8cm] (crc) at (12.45,1.65) {MFE / CRC};
+  \node[tool,text width=2.8cm] (prover) at (12.45,-1.45) {Termination provers};
+  \draw[edge] (nm.east) -- (maude.west);
+  \draw[edge] (sm.east) -- node[lbl,above,pos=.7] {slice} (crc.west);
+  \draw[edge] (sm.east) -- (9.6,1.65) -- (9.6,4.45)
+    -- ([yshift=-3mm]maude.west);
+  \node[lbl,fill=white] at (9.6,3.4) {whole\\system};
+  \draw[edge] (trs.east) -- (prover.west);
+  \node[lbl,text=pipelineblue] at (12.45,3.55) {execution outcomes\\and returned values};
+  \node[lbl,text=pipelineblue] at (12.45,.55) {confluence outcome};
+  \node[lbl,text=pipelineblue] at (12.45,-2.2) {termination outcome};
+  \node[lbl,text width=4.0cm] at (12.45,7.15)
+    {The same representation family\\supports execution and analysis.};
+  \draw[transform] (.4,-3.15) -- (1.15,-3.15);
+  \node[lbl,anchor=west] at (1.25,-3.15) {translation / transformation};
+  \draw[edge] (8.15,-3.15) -- (8.9,-3.15);
+  \node[lbl,anchor=west] at (9.0,-3.15) {tool input};
+\end{tikzpicture}

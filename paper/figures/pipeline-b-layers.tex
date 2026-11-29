@@ -1,0 +1,56 @@
+% B: internal stages above exported artifacts; external tools in a bottom lane.
+\begin{tikzpicture}[pipeline]
+  \begin{scope}[on background layer]
+    \draw[panel] (0,1.55) rectangle (14.8,9.5);
+    \draw[panel] (0,-2.55) rectangle (14.8,1.1);
+  \end{scope}
+  \node[heading] at (.22,9.25) {Internal: translation and transformations};
+  \node[heading] at (.22,.85) {External tools};
+  \node[input,text width=2.0cm] (il) at (1.7,8.2) {Elaborated\\SpecTec IL};
+  \node[box,text width=2.65cm] (prep) at (5.45,8.2)
+    {Defunctionalize\\Monomorphize};
+  \node[box,text width=3.4cm] (translate) at (10.9,8.2)
+    {CTRS translation\\state threading\\condition orientation};
+  \draw[transform] (il) -- (prep);
+  \draw[transform] (prep) -- (translate);
+  \node[box,text width=2.5cm] (native) at (1.8,6.05) {Native system};
+  \node[box,text width=3.0cm] (structural) at (9.1,6.05) {Structural CTRS};
+  \draw[transform] ([xshift=-6mm]translate.south) -- (10.3,7.1)
+    -| (native.north);
+  \node[lbl] at (4.6,7.32) {native scalars};
+  \draw[transform] ([xshift=6mm]translate.south) -- (11.5,7.1)
+    -- (13.2,7.1) -- (13.2,6.05) -- (structural.east);
+  \node[lbl] at (12.65,6.65) {structural scalars;\\normalize guards};
+  \node[box,text width=2.7cm] (slice) at (10.9,4.45)
+    {Definition slice\\with dependencies};
+  \draw[transform] (structural.south) |- (slice.west);
+
+  \node[artifact,text width=2.65cm] (nm) at (1.8,2.65) {Native Maude\\module\\whole system};
+  \node[artifact,text width=2.65cm] (sm) at (5.45,2.65) {Structural Maude\\module\\whole system};
+  \node[artifact,text width=2.65cm] (cm) at (9.1,2.65) {Structural Maude\\module\\definition slice};
+  \node[artifact,text width=2.65cm] (trs) at (12.75,2.65) {Unsorted TRS\\definition slice};
+  \draw[transform] (native.south) -- node[lbl,left] {emit} (nm.north);
+  \draw[transform] (structural.west) -| node[lbl,left,pos=.8] {emit} (sm.north);
+  \draw[transform] ([xshift=-5mm]slice.south) -- (10.4,3.65) -| (cm.north);
+  \node[lbl] at (8.6,3.85) {recover sorts};
+  \draw[transform] ([xshift=5mm]slice.south) -- (11.4,3.65) -| (trs.north);
+  \node[lbl] at (12.9,4.02) {unravel;\\erase sorts};
+
+  \node[tool,text width=3.0cm] (maude) at (3.6,-.05) {Maude execution};
+  \node[tool,text width=2.65cm] (crc) at (9.1,-.05) {MFE / CRC};
+  \node[tool,text width=2.65cm] (prover) at (12.75,-.05) {Termination provers};
+  \draw[edge] (nm.south) -- (1.8,1.35) -| ([xshift=-5mm]maude.north);
+  \draw[edge] (sm.south) -- (5.45,1.35) -| ([xshift=5mm]maude.north);
+  \draw[edge] (cm.south) -- (crc.north);
+  \draw[edge] (trs.south) -- (prover.north);
+  \node[result,text width=3cm] (values) at (3.6,-1.65) {Execution outcomes\\and returned values};
+  \node[result,text width=2.65cm] (cv) at (9.1,-1.65) {Confluence\\outcome};
+  \node[result,text width=2.65cm] (tv) at (12.75,-1.65) {Termination\\outcome};
+  \draw[edge] (maude) -- (values);
+  \draw[edge] (crc) -- (cv);
+  \draw[edge] (prover) -- (tv);
+  \draw[transform] (.4,-3.15) -- (1.15,-3.15);
+  \node[lbl,anchor=west] at (1.25,-3.15) {translation / transformation};
+  \draw[edge] (8.15,-3.15) -- (8.9,-3.15);
+  \node[lbl,anchor=west] at (9.0,-3.15) {tool input / output};
+\end{tikzpicture}

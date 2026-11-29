@@ -1,5 +1,44 @@
-\section{Analysis Pipeline}
+\section{Translating AL into Term Rewriting Systems}
 \label{sec:pipeline}
+\subsection{Translation Overview}
+\label{sec:pipeline-overview}
 
-% Draft pending: IL-to-CTRS translation; iterations, premises, and otherwise;
-% dependency slicing; analyzer integration; result reporting; representative examples.
+We translate SpecTec's AL into term rewriting systems and use existing tools
+to check the translated specifications for termination and confluence.
+Figure~\ref{fig:pipeline-overview} presents the overall structure of our
+codebase, including differential testing against the SpecTec interpreter.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/pipeline-overview}}
+  \caption{Translation, static analysis, and validation against the SpecTec
+    interpreter. The order-sorted CTRS is analyzed for confluence, and the
+    unsorted TRS for termination. Maude runs both generated systems on the same P4
+    programs as the interpreter. We compare whether executions succeed and
+    which values they return. Gray panels group phases, amber boxes
+    mark inputs, folded boxes mark generated systems, double borders mark
+    existing tools, and teal boxes mark results.}
+  \Description{The AL specification is translated into an order-sorted CTRS
+    (a Maude module) and an unsorted TRS (a TPDB file). The CTRS feeds the
+    confluence checker, and the TRS feeds termination provers. Maude
+    executes both generated systems on the same P4 programs as
+    the SpecTec interpreter. We compare whether executions succeed and
+    which values they return.}
+  \label{fig:pipeline-overview}
+\end{figure}
+
+\subsection{Translating AL into a CTRS}
+\label{sec:translation}
+
+\emph{TODO: Explain preprocessing and the translation of AL values,
+functions, relations, and premises into a CTRS.}
+
+\subsection{Adapting the Specification for Analysis}
+\label{sec:automated-analysis}
+
+The translated CTRS requires further transformations for the analysis tools.
+For confluence checking with MFE, we replace \texttt{otherwise} with explicit guards, retaining
+the sort restrictions~\cite{duran2010crc}.
+For termination provers, we unravel condition evaluation into
+unconditional rewrite steps and erase sorts, producing an unsorted
+TRS~\cite{marchiori1996unravelings}.

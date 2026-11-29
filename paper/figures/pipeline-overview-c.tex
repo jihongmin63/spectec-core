@@ -1,0 +1,62 @@
+% Candidate C: one internal CTRS, two encodings of it. Shading marks the steps
+% implemented in this work; double borders mark existing tools.
+\begin{tikzpicture}[h]
+\node[hcap] at (0,5.7) {INPUTS};
+\node[hcap] at (2.85,5.7) {TRANSLATION};
+\node[hcap] at (9.6,5.7) {TRANSLATED SYSTEMS};
+\node[hcap] at (13.75,5.7) {ANALYSIS AND TESTING};
+\node[hcap,text=hProof] at (20.85,5.7) {RESULTS};
+\draw[lane] (13.6,1.65) -- (23.6,1.65);
+\node[hnote,anchor=south west] at (13.6,1.68) {static analysis on per-definition slices};
+\node[hnote] at (13.6,1.6) {differential testing on whole systems};
+
+\node[input] (spec) at (1.2,3.675) {SpecTec specification\sub{elaborated IL}};
+\node[input] (tests) at (1.2,-4.4) {Test inputs\sub{P4 programs}};
+\node[proc,ours,text width=2.1cm] (translate) at (4.15,3.675) {Translation\\to CTRS\sub{after specialization}};
+\node[doc,text width=1.0cm] (ctrs) at (6.7,3.675) {CTRS};
+\node[doc] (sorted) at (11.0,4.4) {Order-sorted CTRS\sub{Maude module}};
+\node[doc] (unsorted) at (11.0,2.95) {Unsorted TRS\sub{TPDB file}};
+\node[tool] (crc) at (15.4,4.4) {Confluence checker\sub{MFE CRC}};
+\node[tool] (term) at (15.4,2.95) {Termination provers\sub{AProVE, NaTT, \dots}};
+\node[tool] (maude) at (15.4,-.15) {Rewriting engine\sub{Maude}};
+\node[tool] (trs) at (15.4,-1.45) {Rewriting engine\sub{TRS evaluator}};
+\node[tool] (interp) at (15.4,-2.75) {Reference interpreter\sub{SpecTec}};
+\node[proc,ours,minimum height=1.7cm] (compare) at (19.0,-1.45) {Result comparator\sub{decode, normalize}};
+\node[verdict,minimum height=1.9cm] (analysis) at (22.25,3.675) {Analysis verdicts\subw{confluence,\\termination}};
+\node[verdict] (agree) at (22.25,-1.45) {Agreement verdicts\subw{per test input}};
+\begin{scope}[on background layer]
+  \draw[group] (13.75,-3.4) rectangle (17.05,.55);
+\end{scope}
+
+\draw[flow] (spec) -- (translate);
+\draw[flow] (translate) -- (ctrs);
+\draw[flow] (ctrs.east) -- (7.55,3.675) -- (7.55,4.4) -- node[note,above] {emission} (sorted.west);
+\draw[flow] (ctrs.east) -- (7.55,3.675) -- (7.55,2.95) -- node[note,below] {unraveling} (unsorted.west);
+\draw[flow] (sorted) -- (crc);
+\draw[flow] (13.15,4.4) -- (13.15,-.15) -- (maude.west);
+\draw[gap] (13.0,2.95) -- (13.3,2.95);
+\draw[flow] (unsorted) -- (term);
+\draw[flow] (12.8,2.95) -- (12.8,-1.45) -- (trs.west);
+\draw[flow] (spec.south) -- (1.2,-2.75) -- (interp.west);
+\draw[flow] (tests.east) -- node[note,above,pos=.5] {same test inputs for every execution}
+  (15.4,-4.4) -- (15.4,-3.4);
+\draw[flow] (crc.east) -- (18.9,4.4) -- (18.9,3.98) -- ([yshift=.3cm]analysis.west);
+\draw[flow] (term.east) -- (18.9,2.95) -- (18.9,3.38) -- ([yshift=-.3cm]analysis.west);
+\draw[flow] (maude.east) -- (17.45,-.15) -- (17.45,-1.1) -- ([yshift=.35cm]compare.west);
+\draw[flow] (trs) -- (compare);
+\draw[flow] (interp.east) -- (17.45,-2.75) -- (17.45,-1.8) -- ([yshift=-.35cm]compare.west);
+\draw[flow] (compare) -- (agree);
+
+\begin{scope}[shift={(0,-5.6)}]
+  \node[hin,key] (k1) at (.2,0) {};
+  \node[keylabel] at (k1.east) {input};
+  \node[art,key,chamfered rectangle xsep=1mm] (k2) at (2.4,0) {};
+  \node[keylabel] at (k2.east) {generated system};
+  \node[n,ours,key] (k3) at (6.0,0) {};
+  \node[keylabel] at (k3.east) {step implemented in this work};
+  \node[ext,key] (k4) at (11.4,0) {};
+  \node[keylabel] at (k4.east) {existing tool};
+  \node[proof,key] (k5) at (14.4,0) {};
+  \node[keylabel] at (k5.east) {result};
+\end{scope}
+\end{tikzpicture}
