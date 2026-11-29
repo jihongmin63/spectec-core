@@ -491,29 +491,40 @@ let relation_output_typs (orig : spec) (rel : string) : typ' list =
    [term] is the object-syntax normal form (as in {!Maude_run.Reduced}). A run
    that does not denote a clean value (e.g. a stuck term) raises
    {!Parse_error}. *)
-let values_of_result (orig : spec) ~(rel : string) ~(system : R.t)
-    (term : string) : value list =
+let values_of_parsed (orig : spec) ~rel ~(system : R.t) parsed =
   let tbl = tables_of orig in
-  let parsed = parse term in
   let out_typs = relation_output_typs orig rel in
-  let nout = List.length out_typs in
   let effectful = List.mem (R.sanitize rel) (Gensym.effectful_syms system) in
-  let total = nout + if effectful then 1 else 0 in
-  (* The components of the result: a single output is the bare term; several (or
-     a single output plus the threaded state) are a [tuple(..)]. *)
-  let comps =
-    if total <= 1 then [ parsed ]
+  (* Gensym wraps the entire result: tuple(tuple(out1, out2), state),
+     not a flattened tuple of outputs and state. *)
+  let payload =
+    if not effectful then parsed
     else
       match parsed with
-      | MApp ("tuple", parts) when List.length parts = total -> parts
-      | _ ->
-          raise
-            (Parse_error
-               (Printf.sprintf "expected tuple of %d for %s, got: %s" total rel
-                  term))
+      | MApp ("tuple", [ output; state ]) ->
+          ignore (decode tbl (Some TextT) state);
+          output
+      | _ -> raise (Parse_error ("expected result/state pair for " ^ rel))
   in
-  (* drop the trailing gensym state, then decode each output at its declared type *)
   let outputs =
-    if effectful then List.filteri (fun i _ -> i < nout) comps else comps
+    match (out_typs, payload) with
+    | [], MApp ("true", []) | [], MApp ("bool", [ MApp ("true", []) ]) -> []
+    | [], _ -> raise (Parse_error ("expected successful predicate for " ^ rel))
+    | [ _ ], output -> [ output ]
+    | types, MApp ("tuple", parts) when List.length types = List.length parts ->
+        parts
+    | _ -> raise (Parse_error ("wrong output tuple arity for " ^ rel))
   in
   List.map2 (fun ty m -> decode tbl (Some ty) m) out_typs outputs
+
+let values_of_result orig ~rel ~system term =
+  values_of_parsed orig ~rel ~system (parse term)
+
+let values_of_term orig ~rel ~system term =
+  let rec convert = function
+    | R.Var v -> raise (Parse_error ("variable in result: " ^ v))
+    | R.App (f, args) -> MApp (MI.id f, List.map convert args)
+  in
+  try values_of_parsed orig ~rel ~system (convert term)
+  with Invalid_argument message | Failure message ->
+    raise (Parse_error message)

@@ -23,3 +23,27 @@
  (name test_termination_results)
  (modules test_termination_results)
  (libraries spectec.rewrite spectec.rewrite_cli unix))
+
+(test
+ (name test_trs_run)
+ (modules test_trs_run)
+ (libraries spectec.rewrite))
+
+(test
+ (name test_trs_pipeline)
+ (modules test_trs_pipeline)
+ (libraries spectec spectec.rewrite spectec.interp))
+
+(test
+ (name test_trs_command)
+ (modules test_trs_command)
+ (libraries spectec spectec.rewrite spectec.rewrite_cli))
+
+(rule
+ (alias runtest)
+ (deps test_trs_corpus.py ../../../check_diff_trs_p4.py)
+ (action
+  (setenv
+   PYTHONDONTWRITEBYTECODE
+   1
+   (run python3 %{dep:test_trs_corpus.py}))))

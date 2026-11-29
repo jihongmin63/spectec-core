@@ -16,6 +16,8 @@ module Natt = Natt
 module Termination_tools = Termination_tools
 module Aprove = Aprove
 module Termination = Termination
+module Trs_run = Trs_run
+module Trs_trace = Trs_trace
 
 type target = Pipeline.target = Analysis | Execution
 
