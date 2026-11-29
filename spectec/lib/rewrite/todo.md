@@ -1,8 +1,8 @@
 # `rewrite` 재구현 TODO (new-rewrite)
 
-> **현재 표면 (2026-11-04):** rewrite 관련 명령은 `rewrite`, `run`,
+> **현재 표면 (2026-11-29):** rewrite 관련 명령은 `rewrite`, `run`,
 > `confluence`, `termination` 네 개다. SCC 명령/전용 코드는 제거됐다.
-> `run`은 raw `--start`와 P4만 받는다. 종료성은 공통 실행기와 도구별 어댑터를
+> `run`은 raw `--start`와 P4를 받으며, `--trs`는 proof TRS를 분기 탐색한다. 종료성은 공통 실행기와 도구별 어댑터를
 > 사용하며 예산 사다리와 자동 child split은 없다. `Itrs`는 모델 API로 남는다.
 > 현재 종료성 계약은 [termination.mli](termination.mli), [solver.mli](solver.mli)에 있다.
 > 아래 날짜별 실험 항목은 당시 인터페이스와 측정 사실로 보존한다.
@@ -47,6 +47,27 @@ MAYBE도 해소** — B′ 7심볼 전부 YES(2026-07-07, `Reflect.expand_subty_
 - 백엔드와 판정 로직은 유지한다. 날짜별 과거 측정은 아래 기록의 시점에 한정된다.
 
 이번 리팩토링의 변경 범위와 검증: [refactoring.md](refactoring.md).
+
+### 2026-11-29 — proof TRS 실행 및 IL diff
+
+`run --trs --p4 ... --check-p4`가 Analysis → dependency slice →
+`Termination.prepare.input.rules` 그대로 실행한다. 모든 위치·규칙 BFS,
+원 term 중복 제거, 시간/상태 한도, 일치/차이와 탐색 완료의 독립 기록,
+`--trace-dir`/`--replay-trace`를 추가했다. native/structural 실행과 corpus TSV는
+섞지 않는다. `check_diff_trs_p4.py`는 새 출력 디렉터리만 허용한다.
+
+실측(2026-11-29 KST): 작은 명세의 IL diff 및 실제 Maude native/structural 대조
+통과. 빈 P4·typedef·action 3개를 상태 10,000/탐색 1초로 직렬 실행했으며 모두
+STATE_LIMIT. 빈 P4만 MATCH_FOUND, DIFFERENT_FOUND/decode 오류는 0이다.
+이것은 전체 일치나 다른 결과 부재의 증명이 아니다. 빈 P4의 일치 trace는 6단계다.
+실제 corpus의 작은 파일 3개는 별도 배치에서 60초 PROCESS_TIMEOUT으로
+기록했다(입력별 관측 없음). 탐색 폭 증가와 기존 종료성 측정 실행을 고려해
+전체 corpus는 실행하지 않았다.
+
+남긴 증인: 최소 `$fresh_typeId` 명세에서 gensym 주입 뒤 `cat` 규칙이 없는 proof
+slice가 생성되어 `cat(FRESH, "'")`가 정상형에 남는다. 새 실행기는 decode 오류로
+드러낸다. proof 규칙·번역·원본 명세는 수정하지 않았다. 상세 명령·수치·제약은
+[TRS_RUN.md](TRS_RUN.md), 현지 원자료는 `_test/trs-run/`에 있다.
 
 ### 2026-09-21 — 중첩 반복 출력 바인더 수정 원본 이식
 

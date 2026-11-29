@@ -43,6 +43,19 @@ CLI 구현은 `lib/cli/rewrite/`의 별도 `spectec.rewrite_cli` 라이브러리
 시스템을 reflection으로 실행한다. 입력 파싱·배치 오류 처리·P4 비교는 공유하며,
 한 번 컴파일한 결과로 모듈과 모든 입력을 인코딩한다.
 
+
+`run --trs`는 별도 OCaml 실행 경로이다. Analysis 시스템을 시작항의 정의 심볼
+의존 폐포로 자른 뒤 `Termination.prepare.input.rules`를 그대로 `Trs_run`에 준다.
+정렬·조건·Maude 보충 규칙 없이 모든 위치/규칙을 BFS로 열거한다. 방문 동등성은
+원래 term의 구조적 동등성이고, `Of_maude.canonicalize`는 최종 값 비교에만 쓴다.
+`MATCH_FOUND`/`DIFFERENT_FOUND` 관측과 `COMPLETE`/`STATE_LIMIT`/`TIME_LIMIT`를
+독립 기록한다. `COMPLETE`는 유한 도달 그래프 소진이지 종료성 증명이 아니다.
+실패한 `u_*` 정상형은 해당 분기의 stuck 증인이며 다른 성공 분기를 무효화하지 않는다.
+Structural 인코딩과 gensym seed를 재사용하고, decoder는 바깥 `tuple(result,state)`를
+벗긴 다음 다중 출력 tuple을 나눈다. trace는 규칙 순서 digest, 시작항, 규칙 번호,
+적용 위치, 종료항을 보존하며 재생 시 실제 매칭을 다시 검사한다.
+사용법·종료 코드·실측·한계는 [TRS_RUN.md](TRS_RUN.md)에 있다.
+
 ---
 
 ## 2. 데이터 모델 (`rewrite_system.ml` — 골격에 유지)

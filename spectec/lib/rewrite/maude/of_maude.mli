@@ -29,3 +29,13 @@ val values_of_result :
   system:Rewrite_system.t ->
   string ->
   Lang.Il.value list
+
+(** Decode a structural ground term directly through the same decoder, without
+    parsing or normalizing the search state. Unwraps the gensym result/state
+    pair before splitting multiple relation outputs. *)
+val values_of_term :
+  Lang.Il.spec ->
+  rel:string ->
+  system:Rewrite_system.t ->
+  Rewrite_system.term ->
+  Lang.Il.value list
