@@ -12,6 +12,11 @@ editors/vscode/*.vsix
 # MacOS
 *.DS_Store
 
+# Python bytecode caches
+__pycache__/
+*.pyc
+*.pyo
+
 # Downloaded tools (not checked in -- own licenses, sizable):
 # the Maude binary + prelude, and the Maude Formal Environment (CRC/ChC/MTT).
 # See spectec/tools/mfe/README.md for how to obtain them.

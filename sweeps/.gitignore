@@ -1,3 +1,6 @@
 logs/
 *.sh
 RESTART.md
+
+# Local full-sweep snapshots, proof output, logs, and runtime state.
+/termination-full-2026-11-14/
