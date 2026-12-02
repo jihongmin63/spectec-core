@@ -7,13 +7,9 @@
 % handling and the reason for choosing this analysis representation.
 Our translation makes existing rewriting tools useful for finding
 specification bugs while leaving broader verification questions open.
-AL evaluates rules sequentially whereas our translation represents them
-as separate rewrite rules.
-Differential testing checks agreement with the SpecTecX interpreter on
-tested executions but does not establish a general semantic correspondence
-with AL. Analysis results also depend on representation choices.
-Despite these issues, investigating the
-analysis results can still uncover bugs in the original specification.
+AL evaluates rules sequentially; the CTRS represents separate rules.
+Execution validation covers tested executions, leaving general AL
+correspondence open. Analysis also depends on representation choices.
 % TODO(discussion): Support the following provisional observation with the
 % finalized results in Section~\ref{sec:case-study}; revise it if needed.
 However, termination and confluence remain unproved for some larger systems

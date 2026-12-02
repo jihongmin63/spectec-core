@@ -3,51 +3,42 @@
 
 \subsection{Experimental Setup}
 
-The evaluation covers all functions and relations in a fixed version of
-the P4 specification in SpecTecX~\cite{lee2026p4spectec,spectecx}.
-For each function and relation, the analysis input includes its translated
-rules and all definitions on which they transitively depend.
-
+The evaluation pairs each function and relation in a fixed SpecTecX P4
+specification with its transitive dependencies for termination and
+confluence analysis~\cite{lee2026p4spectec,spectecx}.
 Termination analysis uses AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI
 on a common unsorted TRS~\cite{giesl2017aprove,yamada2014natt,yamadaNattpp,saito2025lexicographic,gutierrez2020muterm,payetNti}.
-Confluence analysis uses the Church-Rosser Checker (CRC) in the Maude
-Formal Environment (MFE) on the order-sorted CTRS~\cite{duran2010crc}.
-
-We apply the same 30-minute limit per problem and tool to both termination
-and confluence.
-Confluence counts as verified only when CRC succeeds and its side
-conditions, including operational termination, are
-established~\cite{duran2012churchrosser}.
-For both analyses, we record proof times and results.
+The planned 30-minute MFE CRC analysis of the order-sorted
+CTRS~\cite{duran2010crc} has not run.
+Termination checks use a 30-minute limit per problem and tool; we plan
+the same limit for confluence.
+Verified confluence requires CRC success and established side
+conditions~\cite{duran2012churchrosser}.
 
 % SOURCE: sweeps/termination-full-30m-20261125-153402/config.json,
 % symbols: count all entries, separating function names (leading $) from
 % relations. These are configuration counts, not measured outcomes.
-% DECISION: D1. Fix the evaluated specification commit and content hash.
-% The November 25 run uses the November 14 binary/specification snapshot,
-% preceding the AL-entry commit 9fda5b60. Check whether the byte-identical
-% IL/AL comparison in spectec/lib/rewrite/al-entry.md:60--80 applies to
-% that snapshot before treating the run as AL-based evaluation.
+% Provenance and full hashes: data/2026-12-02/metadata.json.
+% D1 remains open only for correspondence with the current AL exports:
+% al-entry.md compares against 1e73f5bf, not this frozen run.
 We count each definition separately, including definitions with identical
 analysis inputs.
-The evaluated specification is
-\pending{commit and content hash of the evaluated specification}, with
-\pending{795; candidate function count from config.json} functions and
-\pending{225; candidate relation count from config.json} relations,
-totalling \pending{1,020; candidate total from config.json} definitions.
+The November 14, 2026 archive contains 795 functions and 225 relations
+(1,020 definitions), with revision \texttt{2b913d6c} and artifact hashes
+in its manifest. Its translator predates AL entry migration; equivalence
+of these exported TRSs with current AL exports remains unchecked.
 
 % SOURCE: the run's config.json (timeout_seconds, job_wall_seconds,
 % max_parallel, slots, tool_slots); README.txt and termination_full.py.
 % The README records resource retries and preemption/requeue attempts;
 % do not describe the entire run as exactly one attempt per pair.
-Table~\ref{tab:checker-versions} records checker and execution versions.
-Each definition--checker pair runs in a separate process with a
-1,800-second checker limit and a 2,400-second outer limit including CLI
-preprocessing.
-At most six jobs run concurrently, each assigned a fixed group of four
-logical CPUs; AProVE runs at most once concurrently.
-The memory monitor can cancel the largest job; resource retries are
-recorded separately.
+Table~\ref{tab:checker-versions} identifies the recorded executable artifacts.
+Each definition--checker process has a 1,800-second checker limit and
+2,400-second outer limit including CLI preprocessing. At most six jobs
+run concurrently on four logical CPUs each, with at most one AProVE job.
+Per-checker queues changed to shared slots on November 30. Memory-monitor
+deferrals, cancellations, and separately recorded retries mean elapsed
+times reflect concurrent workloads.
 
 % SOURCE: spectec/lib/rewrite/solver.mli;
 % spectec/lib/cli/rewrite/termination_results.mli and
@@ -55,54 +46,43 @@ recorded separately.
 % SOURCE: the run's results.tsv: select YES and compare the chosen elapsed
 % time with b; group by checker and definition kind, retaining every
 % configured definition in the denominator. Union deduplicates definitions.
-% DECISION: D2. Choose seconds (checker elapsed time) or wall_seconds
-% (including CLI preprocessing); use that field consistently for all curves.
+% D2: use seconds (reported checker elapsed time), excluding CLI preprocessing.
 % DECISION: D3. The 30-minute CRC run has not yet been performed. Decide
 % whether to include the upgrade-only normalization retry and how to charge
 % its time. Specify evidence for every CRC side condition. A termination YES
 % is not automatically sufficient: check the common CTRS, residual fallback
 % removal, and the unresolved simulation for normalized rules (Section 3.3).
 \texttt{YES} proves termination of the supplied TRS.
-\texttt{NO} reports its nontermination, without establishing source
-nontermination (Section~\ref{sec:automated-analysis}).
-\texttt{MAYBE} records an inconclusive answer.
-\texttt{TIMEOUT} records expiration of the checker limit.
-Both mean not proved within the time limit.
-The remaining outcomes are not checker verdicts:
-\texttt{ERROR} records preparation or execution failure.
-\texttt{DEGENERATE} records an analysis input without rules.
-\texttt{RESOURCE\_LIMIT} records cancellation by the memory monitor.
-\texttt{HARNESS\_TIMEOUT} records expiration of the outer limit.
-Only \texttt{YES} contributes to verified termination.
-Coverage at budget $b$ counts proofs completed within $b$ in the
-1,800-second execution; these are not separate $b$-second runs, and search
-strategies can depend on the allocated time.
-Union counts definitions proved by any checker with $b$ allocated
-independently to each, requiring up to six such budgets per definition.
+\texttt{NO} reports TRS nontermination without establishing source
+nontermination (Section~\ref{sec:automated-analysis}); \texttt{MAYBE}
+(inconclusive) and \texttt{TIMEOUT} (checker limit expired) leave it unproved.
+Non-verdict outcomes distinguish preparation/execution failure
+(\texttt{ERROR}), empty inputs (\texttt{DEGENERATE}), memory cancellation
+(\texttt{RESOURCE\_LIMIT}), and outer-limit expiration
+(\texttt{HARNESS\_TIMEOUT}).
+Coverage at $b$ counts \texttt{YES} answers within $b$ checker seconds,
+excluding CLI preprocessing, of 1,800-second runs; independent shorter
+runs may use different search strategies. Union allows each checker its
+own $b$, costing up to six budgets per definition.
 
-% SOURCE: spectec/tools/termination/sources.toml and install.py pin and
-% verify MU-TERM/Mint/NaTT++ artifacts and NTI source. AProVE and NaTT are
-% absent from that manifest: obtain their identities from the frozen run's
-% binaries and logs. Match every identity to the run, not a later install.
-% SOURCE: spectec/tools/mfe/README.md:50--60 documents Maude 3.5.1 and
-% MFE 3.0 / CRC 3t; fix the actual MFE commit and binary hashes for D3.
+% SOURCE: data/2026-12-02/metadata.json, artifacts from the run manifest.
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Version identities to be fixed for the evaluated executions.}
+  \caption{Executable identities: first 12 hexadecimal digits of SHA-256 hashes;
+    full hashes are retained in the data snapshot.}
   \label{tab:checker-versions}
-  \begin{tabular}{@{}lp{.72\linewidth}@{}}
+  \begin{tabular}{@{}lc@{}}
     \toprule
-    Checker or engine & Version and artifact identity \\
+    Artifact & SHA-256 prefix \\
     \midrule
-    AProVE & \pending{release and binary hash from the frozen run} \\
-    NaTT & \pending{release and binary hash from the frozen run} \\
-    NaTT++ & \pending{tag and layer hash from sources.toml; confirm run} \\
-    Mint & \pending{tag and layer hash from sources.toml; confirm run} \\
-    MU-TERM & \pending{tag and layer hash from sources.toml; confirm run} \\
-    NTI & \pending{version and source hash from sources.toml; confirm run} \\
-    Maude & \pending{version and binary hash; candidate 3.5.1} \\
-    MFE / CRC & \pending{commit and versions; candidates 3.0 / 3t} \\
+    AProVE & \texttt{8b9ee0c9255c} \\
+    NaTT & \texttt{da1e2caa3e7f} \\
+    NaTT++ & \texttt{c2c3038abb21} \\
+    Mint & \texttt{36a41d3203c8} \\
+    MU-TERM & \texttt{a588ed234471} \\
+    NTI & \texttt{e62e51055a60} \\
+    SpecTecX translator & \texttt{146fa693e0a0} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -111,228 +91,161 @@ independently to each, requiring up to six such budgets per definition.
 
 \subsection{Verification Results}
 
-% TODO(results): Add the finalized AL-based coverage and proof-time results,
-% identifying the larger systems left unproved within the analysis budget
-% to support the observation in Section~\ref{sec:discussion}.
-For termination and confluence, we report the proportion of all P4
-specification functions and relations whose translated systems are verified
-within each time budget. We show how this proportion changes with the
-budget, reporting functions and relations separately.
+We report termination and confluence separately, with functions and
+relations counted over the same evaluation population.
 
-For termination, we compare each tool's verified proportion with the
-union of their successes, counting each function or relation once.
+\subsubsection{Termination}
+\label{sec:termination-results}
 
-Table~\ref{tab:termination} separates termination outcomes by checker and
-definition kind; Table~\ref{tab:confluence} distinguishes CRC answers from
-confluence verified with its side conditions.
-Figure~\ref{fig:budget} reserves the proof-time curves, and
-Table~\ref{tab:size} relates verification to analysis-input rule counts.
+The termination results provide incomplete coverage of the planned
+6,120 definition--checker pairs, limiting comparisons between checkers.
+The December 2, 2026, 16:13 KST cutoff contains 4,436 outcomes (72.5\%):
+3,098 of 4,770 function checks and 1,338 of 1,350 relation checks.
+The run resumed after disk exhaustion that day; missing records remain
+unrecorded, without a verdict.
+% SOURCE: data/2026-12-02/termination.tsv and metadata.json.
+% The intact consolidated TSV is the reporting boundary. The experiment
+% resumed independently during editing; this paper update did not run it.
+NaTT++ and NTI have recorded outcomes for all 1,020 definitions, whereas
+the other four checkers have incomplete coverage.
+Table~\ref{tab:termination} retains the full population as denominators.
+Non-verdict outcomes include 135 memory cancellations, four errors,
+and six empty-input records for one relation; no outer-limit timeout
+occurred. Incompleteness prevents a full checker ranking.
 
-% SOURCE: sweeps/termination-full-30m-20261125-153402/results.tsv;
-% join symbol to config.json's complete definition list, group by tool,
-% kind, and verdict. Do not count missing rows as any verdict. For Union,
-% count distinct definitions with at least one YES, never sum checker rows.
-% Denominators F/R include every configured function/relation, respectively.
-% Other sums ERROR, DEGENERATE, RESOURCE_LIMIT, HARNESS_TIMEOUT only.
-\begin{table}[htbp]
-  \centering
-  \scriptsize
-  \setlength{\tabcolsep}{2pt}
-  \caption{Termination outcomes at the 1,800-second checker limit.
-    Each entry gives the category count over all functions ($F$) or
-    relations ($R$). Other includes \texttt{ERROR}, \texttt{DEGENERATE},
-    \texttt{RESOURCE\_LIMIT}, and \texttt{HARNESS\_TIMEOUT}, all separate
-    from checker verdicts. Union has a meaning only for \texttt{YES}:
-    different checkers can give different remaining outcomes for one
-    definition, so the other Union cells are left as dashes.}
-  \label{tab:termination}
-  \begin{tabular}{@{}l*{10}{c}@{}}
-    \toprule
-    & \multicolumn{5}{c}{Functions ($n=\pending{F}$)}
-    & \multicolumn{5}{c}{Relations ($n=\pending{R}$)} \\
-    \cmidrule(lr){2-6}\cmidrule(l){7-11}
-    Checker & YES & NO & MAYBE & TIMEOUT & Other
-      & YES & NO & MAYBE & TIMEOUT & Other \\
-    \midrule
-    AProVE & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    NaTT & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    NaTT++ & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    Mint & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    MU-TERM & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    NTI & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    Union & \pending{$n/F$} & --- & --- & --- & ---
-      & \pending{$n/R$} & --- & --- & --- & --- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-% DECISION: D3. Fix CRC input, retry policy, timing, and side-condition
-% evidence before filling this table. No 30-minute CRC results exist yet.
-% SOURCE: pending finalized CRC run directory: per-definition verdicts,
-% timing logs, input hashes, and side-condition evidence. Count YES/MAYBE/
-% TIMEOUT/ERROR separately; verified is the YES subset with all conditions
-% established. Join against the D1 definition list for denominators F/R.
 \begin{table}[htbp]
   \centering
   \small
-  \caption{CRC outcomes and verified confluence. Counts use all functions
-    ($F$) or all relations ($R$) as denominator. The verified column is
-    the subset of \texttt{YES} answers with all side conditions established.}
-  \label{tab:confluence}
-  \begin{tabular}{@{}lccccc@{}}
-    \toprule
-    Definitions & YES & MAYBE & TIMEOUT & ERROR & Verified \\
-    \midrule
-    Functions & \pending{$n/F$} & \pending{$n/F$} & \pending{$n/F$}
-      & \pending{$n/F$} & \pending{$n/F$} \\
-    Relations & \pending{$n/R$} & \pending{$n/R$} & \pending{$n/R$}
-      & \pending{$n/R$} & \pending{$n/R$} \\
-    \bottomrule
-  \end{tabular}
+  \setlength{\tabcolsep}{4pt}
+  \caption{Recorded termination outcomes at 1,800 seconds, December 2,
+    2026. Recorded plus Unrecorded gives each population. Other covers
+    errors, empty inputs, and memory cancellations; no \texttt{NO} was
+    recorded. Union counts distinct definitions with a \texttt{YES}.}
+  \label{tab:termination}
+  \input{data/2026-12-02/termination-table}
 \end{table}
 
-% DECISION: D2. Choose seconds or wall_seconds for the x-axis. The latter
-% includes preprocessing, so a YES can fall beyond the plotted endpoint.
-% Do not equate the 1,800-second plot endpoint with all checker-limit YESs.
-% SOURCE: the finalized termination results.tsv and D3 CRC timing records;
-% for each b, count definitions with YES and chosen time <= b, divided by
-% all definitions of the same kind. Union uses each definition's minimum
-% successful time across checkers. CRC additionally requires D3 evidence;
-% specify whether time for establishing side conditions is charged.
+The union of recorded successes summarizes termination coverage by
+definition kind and proof-completion time.
+It proves the exported TRSs for 690 of
+795 functions (86.8\%) and 28 of 225 relations (12.4\%).
+Together these cover 718 of 1,020 definitions (70.4\%). MU-TERM adds
+\texttt{\$un\_bnot} to NaTT++'s proofs. Inconclusive outcomes, resource
+limits, and missing records do not establish nontermination.
+The proof-time curves show when the recorded proofs completed within
+their 1,800-second executions (Figure~\ref{fig:budget}).
+All 28 relation proofs finish within 600 seconds. Further records may
+increase coverage.
+
 \begin{figure}[htbp]
   \centering
-  \begin{minipage}{.47\linewidth}
-    \centering
-    Functions\par\smallskip
-    \begin{tikzpicture}
-      \node[draw,minimum width=.95\linewidth,minimum height=22mm]
-        {plot pending};
-    \end{tikzpicture}
-  \end{minipage}\hfill
-  \begin{minipage}{.47\linewidth}
-    \centering
-    Relations\par\smallskip
-    \begin{tikzpicture}
-      \node[draw,minimum width=.95\linewidth,minimum height=22mm]
-        {plot pending};
-    \end{tikzpicture}
-  \end{minipage}
-  \caption{Proof completion within the 1,800-second executions, separately
-    for functions and relations. The horizontal axis is time budget $b$
-    on a logarithmic scale from 1 to 1,800 seconds; the vertical axis is
-    the proportion of all definitions in the panel whose proof completes
-    within $b$. Curves represent each termination checker, their Union,
-    and CRC with its side conditions established. Union gives each
-    checker its own budget $b$, costing up to six times that budget per
-    definition. The time field is \pending{seconds or wall\_seconds (D2)}.}
-  \Description{Two empty panels for functions and relations, each containing
-    the text plot pending. No measured curves are shown.}
+  \input{figures/termination-budget}
+  \caption{Recorded termination proofs by checker elapsed time (log scale),
+    excluding CLI preprocessing. Each panel's denominator includes all
+    definitions of its kind. Union uses each definition's earliest recorded proof
+    across independently budgeted checkers; the run is incomplete.}
+  \Description{Two cumulative step plots for functions and relations.
+    At 1,800 seconds the union reaches 86.8 percent of functions and
+    12.4 percent of relations. NaTT++ contributes all but one function
+    in the union and all its relations.}
   \label{fig:budget}
 \end{figure}
 
-% SOURCE: at the D1 revision, run (do not use a different spec snapshot):
-% TZ=Asia/Seoul ./spectecx rewrite --ctrs --list-symbols <fixed-spec-files>
-% This gives analysis-CTRS rule counts per definition. For termination-TRS
-% counts, use ./spectecx termination --emit --symbol <name>
-% <fixed-spec-files> and its Unravel statistics; keep these sizes separate.
-% Join each size series to its finalized verdict records by definition;
-% fix intervals before reporting. Denominator N is all definitions of the
-% stated kind in that interval, including non-verdict outcomes.
+Grouping definitions by their archived CTRS slice sizes identifies where
+proof coverage remains limited (Table~\ref{tab:size}).
+These sizes precede unraveling; the incomplete run does not isolate
+size as the cause of unproved cases.
+
 \begin{table}[htbp]
   \centering
   \small
-  \setlength{\tabcolsep}{3pt}
-  \caption{Verification by rule-count interval. Each row specifies the
-    generated representation and definition kind; $N$ counts all
-    definitions in that interval. Verified fractions use termination Union
-    or CRC with side conditions, as appropriate for the representation.}
+  \caption{Recorded TRS proof coverage by archived CTRS rule count,
+    before unraveling. Total includes all definitions; proofs count the
+    union of \texttt{YES} answers. The empty relation is \texttt{DEGENERATE}.}
   \label{tab:size}
-  \begin{tabular}{@{}p{.22\linewidth}p{.17\linewidth}
-      p{.17\linewidth}p{.15\linewidth}p{.15\linewidth}@{}}
+  \input{data/2026-12-02/size-table}
+\end{table}
+
+\subsubsection{Confluence}
+\label{sec:confluence-results}
+
+Confluence analysis reports both CRC outcomes and the subset that
+establish confluence of the order-sorted CTRS.
+Table~\ref{tab:confluence} awaits the unperformed 30-minute experiment
+on the same population.
+% SOURCE: verification.md:15--24,110--128 (historical baseline).
+% The old --timeout 60 setting effectively supplied about 300 checker
+% seconds. This historical population is not merged with the current run.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Confluence results awaiting the current CRC experiment.
+    Verified confluence requires all side conditions. Other covers
+    preparation/execution failures; dashes denote unavailable results.}
+  \label{tab:confluence}
+  \begin{tabular}{@{}lrr@{}}
     \toprule
-    Input & Definitions & Rule interval & Total & Verified \\
+    Measure & Functions & Relations \\
     \midrule
-    \pending{TRS or CTRS} & \pending{kind} & \pending{bounds}
-      & \pending{$N$ in interval} & \pending{$n/N$} \\
+    Total & 795 & 225 \\
+    Recorded & 0 & 0 \\
+    CRC \texttt{YES} & --- & --- \\
+    CRC \texttt{MAYBE} & --- & --- \\
+    \texttt{TIMEOUT} & --- & --- \\
+    Other & --- & --- \\
+    Unmeasured & 795 & 225 \\
+    \midrule
+    Verified confluence & --- & --- \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-% RESULT: Union and side-condition-qualified CRC proportions at b=1,800.
-% SOURCE: finalized timing records; filter chosen time <= 1,800 as for
-% fig:budget, using all F/R definitions, not only completed checks.
-At 1,800 seconds on the selected time axis, termination Union verifies
-\pending{proved functions / all functions; proved relations / all relations},
-and CRC with its side conditions verifies
-\pending{verified functions / all functions; verified relations / all relations}.
-% RESULT: Locate proof completions on the curves without anticipating shape.
-% SOURCE: differences between cumulative YES counts at interval endpoints,
-% divided by all functions or all relations for each checker and Union.
-Proof completions occur in
-\pending{time intervals and additional proved definitions / all definitions
-of each kind, for each curve}.
-% RESULT: Compare checker coverage without presupposing an ordering.
-% SOURCE: tab:termination and fig:budget, using the same F/R denominators;
-% compare successful-definition sets as well as proportions.
-The checkers differ in
-\pending{verified proportions and successful-definition sets, by kind and
-time budget, relative to all definitions of that kind}.
-% RESULT: Relate unproved cases to size without asserting a trend in advance.
-% SOURCE: tab:size; separate MAYBE/TIMEOUT from NO and non-verdict outcomes.
-For the rule-count intervals in Table~\ref{tab:size}, the cases not proved
-within the time limit comprise
-\pending{MAYBE and TIMEOUT counts / all definitions in each interval and
-kind, with NO and non-verdict outcomes reported separately}.
+Verified confluence requires evidence for CRC's side conditions,
+including operational termination.
+CRC \texttt{YES} alone is insufficient; Section~\ref{sec:termination-results}'s
+TRS proofs also leave Section~\ref{sec:automated-analysis}'s correspondence
+obligation open.
+% RESULT: Headline confluence coverage, followed by the gap between CRC
+% successes and proofs with all side conditions discharged. Keep functions
+% and relations separate; do not treat a pending side condition as failure.
+\pending{Report verified confluence as counts and percentages of functions
+and relations, and account for CRC successes with unresolved side conditions.}
+
+% RESULT: Add the confluence proof-time figure here, with separate function
+% and relation panels. Resolve D3's retry and timing policy before plotting;
+% never draw a zero curve for an unmeasured run.
+% RESULT: Use the same CTRS rule-count intervals as Table~\ref{tab:size}
+% for the confluence size analysis, retaining the full population per bin.
+\pending{Report confluence coverage at 60, 300, and 1,800 seconds, then
+analyze coverage by the CTRS size intervals in Table~\ref{tab:size}.}
 
 \subsection{Confirmed Specification Bugs}
 
-We investigate results reported as \texttt{MAYBE} or \texttt{NO} to identify
-which reveal actual bugs in the source specification.
-
+We investigate \texttt{MAYBE} and \texttt{NO} for source bugs using
+explicit case selection and counts restricted to completed diagnoses.
 % RESULT: State how cases were selected for investigation.
 % SOURCE: pending diagnosis records linked to finalized checker outputs;
 % record the selection rule and the investigated population by kind.
 We select cases for investigation using
 \pending{selection criteria and selected definitions / eligible definitions}.
 % SOURCE: evaluation counting protocol supplied with this revision request.
-The denominator for bug frequencies is the set of functions and relations
-whose diagnosis is complete.
-Reports from different checkers about the same definition count as one case.
-Uninvestigated cases and cases still in progress are recorded separately.
-We do not extrapolate this frequency to all unverified definitions.
+Bug frequencies count distinct definitions with completed diagnoses;
+uninvestigated and in-progress cases remain separate. Frequencies do not
+extend to all unverified definitions.
 
 % SOURCE: requested diagnosis taxonomy; Sections 3.3 and 5 constrain the
 % interpretation of approximation and translation; each classification
 % requires the case evidence specified here, not a verdict alone.
+Case classification distinguishes specification bugs, analysis
+approximations, unproved properties, translation bugs, and incomplete diagnoses.
 A \emph{specification bug} has a witness that reproduces the offending
 behavior in the SpecTecX interpreter.
-An \emph{analysis approximation} is a verdict attributable to sort
-erasure, removal of fallback annotations, or unraveling, with evidence
-that the reported behavior is introduced by that transformation.
-An \emph{unproved property} holds by an independent argument recorded
-with the case but is not proved by the checker.
-A \emph{translation bug} is a defect in the generated rules' representation
-of the intended AL computation.
-A case \emph{in progress} has no completed diagnosis.
-
+An \emph{analysis approximation} needs evidence of behavior introduced by
+sort erasure, fallback removal, or unraveling. An \emph{unproved property}
+holds by a recorded independent argument but lacks a checker proof;
+a \emph{translation bug} misrepresents AL computation.
+An \emph{in progress} case lacks a completed diagnosis.
 Table~\ref{tab:bugs} records the diagnosis and evidence for each case.
 % DECISION: D5. Decide whether to include bugs found in older specification
 % revisions during development. Candidates already fixed in the source are
@@ -346,8 +259,8 @@ Table~\ref{tab:bugs} records the diagnosis and evidence for each case.
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \caption{Investigated definitions and their evidence. Verdicts pair each
-    checker with its answer; status is fixed, reported, or open.}
+  \caption{Investigated definitions, diagnoses, and evidence;
+    status is fixed, reported, or open.}
   \label{tab:bugs}
   \begin{tabular}{@{}p{.14\linewidth}p{.10\linewidth}
       p{.14\linewidth}p{.15\linewidth}p{.22\linewidth}

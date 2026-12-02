@@ -1,0 +1,46 @@
+% Curves generated from the frozen snapshot by scripts/render_measurements.py.
+\begin{tikzpicture}
+  \pgfplotsset{proofaxis/.style={
+    width=.48\linewidth,height=4.7cm,
+    xmode=log,xmin=1,xmax=1800,ymin=0,ymax=100,
+    xtick={1,10,100,1800},xticklabels={1,10,100,{1,800}},
+    ytick={0,25,50,75,100},
+    xlabel={Checker time (s)},
+    tick label style={font=\scriptsize},label style={font=\small},
+    title style={font=\small},grid=major,grid style={black!10},
+    axis line style={black!45},tick style={black!45},
+    no marks,const plot,unbounded coords=discard,
+    cycle list={
+      {blue!70!black,solid},
+      {orange!85!black,dashed},
+      {teal!80!black,solid},
+      {purple!75!black,dashdotted},
+      {red!70!black,densely dashed},
+      {gray!80!black,dotted},
+      {black,dashed,line width=1pt}
+    },every axis plot/.append style={line width=.7pt}
+  }}
+  \begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.0cm},proofaxis]
+    \nextgroupplot[title={Functions ($n=795$)},ylabel={Proved (\%)},
+      legend to name=terminationlegend,legend columns=4,
+      legend style={font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=6pt}}]
+      \addplot table[x=seconds,y=aprove] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=natt] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=nattpp] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=mint] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=muterm] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=nti] {data/2026-12-02/function-curves.tsv};
+      \addplot table[x=seconds,y=union] {data/2026-12-02/function-curves.tsv};
+      \legend{AProVE,NaTT,NaTT++,Mint,MU-TERM,NTI,Union}
+    \nextgroupplot[title={Relations ($n=225$)}]
+      \addplot table[x=seconds,y=aprove] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=natt] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=nattpp] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=mint] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=muterm] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=nti] {data/2026-12-02/relation-curves.tsv};
+      \addplot table[x=seconds,y=union] {data/2026-12-02/relation-curves.tsv};
+  \end{groupplot}
+\end{tikzpicture}
+\par\smallskip
+\ref*{terminationlegend}
