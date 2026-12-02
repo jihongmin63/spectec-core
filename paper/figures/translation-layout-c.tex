@@ -1,0 +1,106 @@
+% Candidate C: a vertical algorithm index with an independent equation rail.
+% The common analysis sequence precedes both exported checker surfaces.
+\begin{tikzpicture}[tl,x=1.17cm,y=1cm]
+  \tikzset{
+    cstage/.style={tlstep,anchor=west,align=left,text=hInk,
+      font=\sffamily\bfseries\fontsize{11}{13}\selectfont},
+    csub/.style={tlmuted,anchor=west,align=left},
+    cnum/.style={circle,fill=white,draw=hArtifact,line width=.8pt,
+      minimum size=5.3mm,inner sep=0pt,text=hArtifact,
+      font=\sffamily\fontsize{9}{10}\selectfont},
+    cref/.style={tleq,fill=white,minimum width=9mm,minimum height=6mm},
+    cleader/.style={draw=hInk!33,line width=.45pt,densely dotted}
+  }
+
+  % Left section marks bracket the translation and common analysis in place.
+  \draw[hArtifact,line width=.7pt]
+    (1.05,-.75)--(.83,-.75)--(.83,-4.72)--(1.05,-4.72);
+  \node[tlsection,text=hArtifact,rotate=90,anchor=center]
+    at (.24,-2.74) {\S\,3.2};
+  \draw[hProof,line width=.7pt]
+    (1.05,-5.45)--(.83,-5.45)--(.83,-12.0)--(1.05,-12.0);
+  \node[tlsection,text=hProof,rotate=90,anchor=center]
+    at (.24,-8.72) {\S\,3.3};
+
+  % The spine is deliberately thin: the typography carries the algorithm.
+  \draw[tlline,draw=hArtifact!55] (2.02,-.5)--(2.02,-4.45);
+  \draw[tlline,draw=hProof!55] (2.02,-5.25)--(2.02,-8.12);
+  \node[tlartifact,text=hInput,anchor=west,inner sep=0pt]
+    at (1.78,0) {AL specification};
+  \fill[hInput] (2.02,-.47) circle (1.35mm);
+
+  \node[cnum] (cs1) at (2.02,-1.25) {1};
+  \node[cstage] (cl1) at (2.55,-1.15) {Specialize arguments};
+  \node[csub] at (2.61,-1.52) {Function \(\cdot\) type};
+
+  \node[cnum] (cs2) at (2.02,-2.63) {2};
+  \node[cstage] (cl2) at (2.55,-2.53) {Encode and bind};
+  \node[csub] at (2.61,-2.90) {Structural scalars \(\cdot\) rules};
+
+  \node[cnum] (cs3) at (2.02,-3.95) {3};
+  \node[cstage] at (2.55,-3.77) {Thread state};
+  \node[cstage] at (2.55,-4.15) {Orient conditions};
+
+  % CTRS is the only horizontal boundary, not a containing panel.
+  \draw[hArtifact!35,line width=.6pt] (1.45,-4.95)--(10.25,-4.95);
+  \node[tlartifact,text=hArtifact,anchor=west]
+    at (1.70,-4.95) {CTRS};
+
+  \node[cnum,draw=hProof,text=hProof] (cs4) at (2.02,-5.92) {4};
+  \node[cstage] at (2.55,-5.73) {Normalize patterns};
+  \node[cstage] at (2.55,-6.11) {Fold binders};
+
+  \node[cnum,draw=hProof,text=hProof] (cs5) at (2.02,-7.00) {5};
+  \node[cstage] (cl5) at (2.55,-7.00) {Explicit fallback};
+
+  \node[cnum,draw=hProof,text=hProof] (cs6) at (2.02,-8.05) {6};
+  \node[cstage] at (2.55,-8.05) {Select slice};
+
+  % A single split follows normalization, reflection, and slicing.
+  \draw[tlflow,draw=hProof!70] (2.02,-8.32)--(2.02,-9.40);
+  \draw[tlflow,draw=hProof!70,rounded corners=3pt]
+    (2.02,-8.53)--(7.45,-8.53)--(7.45,-9.05);
+  \fill[hProof] (2.02,-8.53) circle (.8mm);
+  \node[tlartifact,text=hProof,anchor=north west,align=left,
+    font=\sffamily\bfseries\fontsize{12}{14}\selectfont]
+    at (1.74,-9.43) {Order-sorted CTRS};
+  \node[csub,text=hProof] at (1.92,-10.07) {Confluence};
+
+  \draw[tlline,draw=hProof!55] (7.45,-9.15)--(7.45,-11.28);
+  \node[tldot,draw=hProof] (cg) at (7.45,-9.20) {};
+  \node[cstage] at (7.87,-9.20) {Prepare guards};
+  \node[tldot,draw=hProof] (cu) at (7.45,-10.15) {};
+  \node[cstage] (clu) at (7.87,-10.15) {Unravel};
+  \node[tldot,draw=hProof] (ce) at (7.45,-11.10) {};
+  \node[cstage] at (7.87,-11.10) {Erase sorts};
+  \draw[tlflow,draw=hProof!70] (7.45,-11.28)--(7.45,-11.72);
+  \node[tlartifact,text=hProof,anchor=north west,align=left,
+    font=\sffamily\bfseries\fontsize{12}{14}\selectfont]
+    at (7.17,-11.75) {Unsorted TRS};
+  \node[csub,text=hProof] at (7.35,-12.40) {Termination};
+
+  % Equation rail: references are graphical anchors, not prose captions.
+  \node[tlmuted,text=hInk!65] at (11.54,0) {Equations};
+  \draw[hInk!19,line width=.55pt] (11.54,-.45)--(11.54,-11.15);
+  \node[cref] (cr3) at (11.54,-1.25)
+    {(\algref{eq:lookup-specialization})};
+  \node[cref] (cr4) at (11.54,-2.26)
+    {(\algref{eq:constructor-translation})};
+  \node[cref] (cr5) at (11.54,-2.85)
+    {(\algref{eq:lookup-ctrs})};
+  \node[cref] (cr6) at (11.54,-3.44)
+    {(\algref{eq:assignment-ctrs})};
+  \node[cref,text=hProof] (cr8) at (11.54,-7.00)
+    {(\algref{eq:lookup-guards})};
+  \node[cref,text=hProof] (cr9) at (11.54,-9.85)
+    {(\algref{eq:assignment-unraveled})};
+  \node[cref,text=hProof] (cr11) at (11.54,-10.45)
+    {(\algref{eq:lookup-unraveled})};
+  \draw[cleader] (cl1.east)--(cr3.west);
+  \draw[cleader] (cl2.east)--(8.92,-2.53)--(cr4.west);
+  \draw[cleader] (8.92,-2.53)--(cr5.west);
+  \draw[cleader] (8.92,-2.53)--(cr6.west);
+  \draw[cleader] (cl5.east)--(cr8.west);
+  \draw[cleader] (clu.east)--(10.20,-10.15)--(cr9.west);
+  \draw[cleader] (10.20,-10.15)--(cr11.west);
+\end{tikzpicture}

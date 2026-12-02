@@ -1,6 +1,10 @@
 \section{Discussion}
 \label{sec:discussion}
 
+% TODO(discussion): Explain first-success selection and the optional rejection
+% of multiple successful ordinary rules, including equal outputs, versus
+% result consistency in the generated CTRS. Discuss success/failure/error
+% handling and the reason for choosing this analysis representation.
 Our translation makes existing rewriting tools useful for finding
 specification bugs while leaving broader verification questions open.
 AL evaluates rules sequentially whereas our translation represents them
@@ -10,6 +14,8 @@ tested executions but does not establish a general semantic correspondence
 with AL. Analysis results also depend on representation choices.
 Despite these issues, investigating the
 analysis results can still uncover bugs in the original specification.
+% TODO(discussion): Support the following provisional observation with the
+% finalized results in Section~\ref{sec:case-study}; revise it if needed.
 However, termination and confluence remain unproved for some larger systems
 within our analysis budget. Alternative translations may make these cases
 more tractable for the same tools.

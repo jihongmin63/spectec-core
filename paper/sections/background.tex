@@ -26,18 +26,94 @@ Termination requires every computation, including premise evaluation, to
 finish; determinism requires successful computations on the same inputs to
 return the same outputs. For example, successful type-checking derivations
 for the same expression must agree on its type.
+A computation evaluates a function or relation on given inputs, including
+premise evaluation and recursive calls in rule attempts that eventually
+fail.
+Determinism constrains only successful computations, so failure because no
+rule applies does not violate it.
+A failure of termination leaves a computation without a result; a failure
+of determinism makes the returned output depend on the choice of a
+successful rule.
+
 The executability provided by frameworks such as SpecTec does not by itself
 guarantee either property.
+By default, the SpecTecX interpreter tries ordinary rules in order and
+returns the first successful result.
+It tries \texttt{otherwise} rules only after all ordinary rules fail.
+Another ordinary rule that could return a different output on the same
+inputs can consequently remain untried.
+An optional check rejects two successful ordinary rules even when their
+outputs agree, but reports this only for calls executed.
+An execution that does not finish supplies no verdict.
+Exceeding a time limit does not distinguish nontermination from a longer
+computation.
+Since both properties quantify over all inputs, establishing them requires
+analysis beyond execution.
 
 \subsection{Checking Properties through Term Rewriting Systems}
 \label{sec:background-ctrs}
 Building dedicated metatheory checkers requires substantial work on proof
 procedures and their implementation.
+For SpecTecX, a termination checker needs decrease arguments across
+premises, iteration, and mutual recursion among functions and relations.
+A determinism checker must consider pairs of rules that can succeed on the
+same inputs with different outputs, accounting for premises and
+\texttt{otherwise} restrictions.
+Each procedure needs a soundness argument and an implementation maintained
+as SpecTecX changes.
+Reuse replaces dedicated checker development with the task of representing
+the specification in a formalism with existing analyses.
 
 Term rewriting systems have been used for executable language
 specifications, with tools such as ASF+SDF~\cite{vandenbrand2002asfsdf} and
 K~\cite{meseguer2007rls,rosu2010k}.
+ASF+SDF expresses language definitions as conditional equations executed
+by rewriting.
+OBJ and Maude support order-sorted equational
+specifications~\cite{goguen2000obj,clavel2002maude}.
+Rewriting logic provides a semantic framework for specifying languages and
+systems~\cite{martioliet1996framework}.
+Rewriting-logic semantics and K define language semantics as rewrite
+theories~\cite{meseguer2007rls,rosu2010k}.
+A CTRS contains rules $l\to r\mid s_1=t_1,\ldots,s_n=t_n$, with left-hand
+side $l$, right-hand side $r$, and conditions $s_i=t_i$.
+For the matching conditions in Section~\ref{sec:translation}, application
+matches $l$ against a subterm, then checks conditions from left to right.
+Each condition succeeds when $s_i$, under existing bindings, reduces to an
+instance of $t_i$.
+Matching extends these bindings with variables first introduced in $t_i$.
+When all conditions succeed, the corresponding instance of $r$ replaces
+the matched subterm.
+A system without conditions is a TRS.
+In an order-sorted system, variables and operator arguments and results
+have sorts, with a subsort order between sorts.
+Each variable must match a term belonging to its declared sort, including
+its subsorts.
+These frameworks specify semantics directly by rewrite rules; we generate
+the system from SpecTecX specifications.
 
 Operational termination and confluence are properties of term rewriting
 systems that correspond to our requirements, and existing checkers can analyze
 both~\cite{giesl2017aprove,duran2010crc}.
+Operational termination requires every computation to finish, including
+attempts to establish conditions~\cite{lucas2005operational}.
+With distinct constants, the sole rule
+$\mathsf{a}\to\mathsf{b}\mid\mathsf{a}=\mathsf{c}$ induces an empty, hence
+terminating, rewrite relation: $\mathsf{a}$ cannot reduce to $\mathsf{c}$.
+Attempting the rule nevertheless repeats the same condition evaluation
+indefinitely.
+A system is confluent if $t\to^{*}u$ and $t\to^{*}v$ imply the existence
+of $w$ with $u\to^{*}w$ and $v\to^{*}w$.
+Translated values are constructor terms with no applicable rules, hence
+normal forms.
+Confluence gives at most one normal form per term, so two values reached
+from the same call coincide.
+This argument concerns generated systems; Section~\ref{sec:discussion}
+discusses their relation to AL execution.
+CRC checks the Church--Rosser property of conditional order-sorted
+equational specifications, equivalent to confluence of the rewrite
+relation~\cite{duran2010crc}.
+Its conclusion requires side conditions including operational
+termination~\cite{duran2012churchrosser}.
+AProVE checks TRS termination~\cite{giesl2017aprove};
+Section~\ref{sec:automated-analysis} describes how we obtain its input.

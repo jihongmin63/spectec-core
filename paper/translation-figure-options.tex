@@ -1,0 +1,46 @@
+% Three visual drafts for Sections 3.2 and 3.3. Not included in main.tex.
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,positioning,fit,shapes.misc}
+\input{figures/translation-examples-style}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\optionheading}[2]{\section*{#1}\vspace{-2mm}#2\par\medskip}
+\begin{document}
+\optionheading{A. Translation stages}{A map of the transformations and their two analysis outputs.}
+\begin{center}
+\resizebox{\linewidth}{!}{\input{figures/translation-example-a}}
+\end{center}
+\small\textbf{Draft caption.} From an AL specification to conditional rules and analysis inputs.
+Structural encodings, relation modes, and premise bindings determine the CTRS.
+Pattern normalization and fallback reflection prepare the rules for analysis.
+Confluence uses the sorted conditional representation; termination uses an
+unraveled representation with sorts removed. The displayed assignment rule
+retains its intermediate binding to illustrate the translation.
+
+\clearpage
+\optionheading{B. Following one binding}{An example-centered view of where a type is produced, carried, and checked.}
+\begin{center}
+\resizebox{\linewidth}{!}{\input{figures/translation-example-b}}
+\end{center}
+\small\textbf{Draft caption.} Translation of assignment typing with an explicit intermediate type.
+The first condition introduces $t$; the second requires lookup to return the
+same type. Unraveling carries this binding between auxiliary rules.
+The accompanying lookup example illustrates how a fallback becomes an explicit
+condition. The diagrams use abbreviated symbols and retain explicit bindings.
+
+\clearpage
+\optionheading{C. Source-to-target correspondence}{Two examples read across the same three columns.}
+\begin{center}
+\resizebox{\linewidth}{!}{\input{figures/translation-example-c}}
+\end{center}
+\small\textbf{Draft caption.} Correspondence between source rules, conditional rules, and
+selected analysis transformations. Lookup illustrates fallback reflection;
+assignment typing illustrates how modes and bindings determine a conditional
+rule and its auxiliary-rule chain. Guards are schematic on ground,
+well-formed environments; the assignment retains explicit bindings.
+\end{document}

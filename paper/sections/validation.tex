@@ -1,10 +1,100 @@
-\subsection{Validation Against the SpecTec Interpreter}
+\subsection{Validation Against the SpecTecX Interpreter}
 \label{sec:validation}
 
-We use the SpecTec interpreter as the oracle for checking executions of
+We use the SpecTecX interpreter as the oracle for checking executions of
 the complete order-sorted CTRS and unsorted TRS on the same P4 programs.
 Maude executes both the structural CTRS used for analysis and the unsorted TRS.
 For each P4 program, we compare whether execution succeeds in each system
 and, for successful executions, whether the returned specification values agree.
 We investigate mismatches and record timeouts and execution errors
 separately.
+
+% SOURCE: check_diff_p4.sh:36--53 and check_diff_structural_p4.sh:75--113;
+% enumerate distinct .p4 paths in the selected corpus, using a fresh run
+% manifest tied to the D1 specification revision and executable identity.
+The corpus contains \pending{number of distinct programs in the corpus}
+P4 programs from \path{p4_16_samples} and \path{p4_16_errors}
+under \path{spectec/testdata/interp/p4/p4c/}, evaluated against the same
+specification revision in every execution.
+% SOURCE: spectec/lib/rewrite/maude/of_maude.ml:430--469, canonicalize.
+Before comparing returned values, we normalize generated names and map
+entry order.
+Table~\ref{tab:validation} separates success comparisons, execution
+diagnostics, and value comparisons for each selected system.
+
+% DECISION: D4. Select structural CTRS, unsorted TRS, and/or the native
+% execution module as rows; duplicate the placeholder row for each selected
+% system in both panels. The native and structural drivers are on this
+% branch; TRS execution and check_diff_trs_p4.py exist only at a555fdcf on
+% feat/rewrite-trs-run, not on the current branch. Do not infer execution
+% evidence for the TRS from the existing figure or preserved paragraph.
+% SOURCE: fresh check_diff_p4_{interp,maude,completeness,soundness,
+% resultmatch}.tsv and check_diff_p4_structural_{maude,completeness,
+% soundness,resultmatch}.tsv, joined by program path; never use 92618dc2's
+% July IL-input results. Fix run paths after D1/D4 are resolved.
+% LIMITATION: both existing drivers' Phase A collapses interpreter timeout
+% and execution error into FAIL (native:70, structural:127). These TSVs alone
+% cannot populate the timeout/error columns or distinguish ordinary failure.
+% Require per-engine exit status and diagnostics in the finalized records.
+% TRS branch records completion/search bounds separately; incomplete search
+% is not ordinary failure. Resolve its mapping to this table under D4.
+% COUNT: N is all distinct tested programs for the row; B is the subset
+% where both executions succeed. Count each outcome per program, then join
+% MATCH/MISMATCH only on B; keep timeouts and errors outside failure cells.
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Execution comparisons by generated system. $N$ is the number
+    of tested programs and $B$ the number on which both executions succeed.
+    Entries give category counts over $N$, except value comparisons, which
+    use $B$. Success/failure cells exclude timeouts and execution errors;
+    timeouts are recorded separately for each engine.}
+  \label{tab:validation}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    System & Programs & \shortstack{Both\\succeed}
+      & \shortstack{Both\\fail} & \shortstack{Interpreter\\only succeeds}
+      & \shortstack{Maude\\only succeeds} \\
+    \midrule
+    \pending{system (D4)} & \pending{$N$}
+      & \pending{$B/N$} & \pending{$n/N$}
+      & \pending{$n/N$} & \pending{$n/N$} \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    System & \shortstack{Timeout\\interpreter}
+      & \shortstack{Timeout\\Maude} & \shortstack{Execution\\error}
+      & \shortstack{Values\\match} & \shortstack{Values\\differ} \\
+    \midrule
+    \pending{system (D4)} & \pending{$n/N$} & \pending{$n/N$}
+      & \pending{$n/N$} & \pending{$n/B$} & \pending{$n/B$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% RESULT: Count each mismatch category with its stated denominator.
+% SOURCE: the finalized path-joined records for tab:validation; exclude
+% timeout/error rows from interpreter-only and Maude-only success counts.
+For \pending{selected system}, the interpreter alone succeeds on
+\pending{programs / all tested programs}, Maude alone succeeds on
+\pending{programs / all tested programs}, and returned values differ on
+\pending{programs / programs where both executions succeed}.
+% RESULT: Supply a diagnosis for every mismatch, without assuming its cause.
+% SOURCE: pending per-program diagnosis records linked to the raw outputs;
+% classify as fixed/unresolved translation defect, interpreter-side cause,
+% or unresolved diagnosis. Use all mismatches of the category as denominator.
+For each mismatch category, the causes are
+\pending{fixed translation defects, unresolved translation defects,
+interpreter-side causes, and unresolved diagnoses / all mismatches in
+that category, with a record for each program}.
+% RESULT: Limit the conclusion to tested executions and comparison stage.
+% SOURCE: tab:validation and its diagnosis records; use N for success
+% agreement and B for returned-value agreement, with diagnostics explicit.
+On these tested executions, success agreement is
+\pending{programs with matching success outcomes / all tested programs}
+and returned-value agreement is
+\pending{value matches / programs where both executions succeed}.

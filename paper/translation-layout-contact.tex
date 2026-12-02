@@ -1,0 +1,27 @@
+% A compact comparison sheet; individual vector figures remain available.
+\documentclass[10pt]{article}
+\usepackage[paperwidth=42cm,paperheight=29.7cm,margin=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{layoutInk}{HTML}{333B43}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\layoutcard}[3]{%
+  \begin{minipage}[t][12.65cm][t]{.485\linewidth}
+    {\large\bfseries\color{layoutInk}#1. #2}\par
+    \vspace{5mm}
+    \begin{minipage}[c][11.5cm][c]{\linewidth}
+      \centering
+      \includegraphics[width=.99\linewidth,height=11.2cm,keepaspectratio]{build/translation-layout-#3.pdf}
+    \end{minipage}
+  \end{minipage}%
+}
+\begin{document}
+\layoutcard{A}{One continuous route}{a}\hfill
+\layoutcard{B}{Two phases meet at the CTRS}{b}
+\par\vspace{8mm}
+\layoutcard{C}{An algorithm with equation references}{c}\hfill
+\layoutcard{D}{Transformation as an equation}{d}
+\end{document}
