@@ -9,7 +9,14 @@ module D = Instrumentation.Success_derivation
 
 type t
 
-val encode : ?archives:D.record list -> D.record -> (string, string list) result
+(** [progress] observes phase entry for resource accounting; it does not alter
+    the archive or its validation. *)
+val encode :
+  ?archives:D.record list ->
+  ?progress:(string -> unit) ->
+  D.record ->
+  (string, string list) result
+
 val decode : string -> (t, string list) result
 val check : t -> (unit, string list) result
 val digest : t -> string

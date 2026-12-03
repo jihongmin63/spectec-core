@@ -62,6 +62,31 @@ let timed f =
   let v = f () in
   (v, Unix.gettimeofday () -. started)
 
+let stage_report out name phase =
+  let stat = Gc.quick_stat () in
+  let now = Unix.gettimeofday () in
+  let kst = Unix.gmtime (now +. (9. *. 3600.)) in
+  save_json out
+    ("stage-" ^ name ^ "-" ^ phase ^ ".json")
+    (`Assoc
+       [
+         ("phase", str phase);
+         ("unix_time", secs now);
+         ( "time_kst",
+           str
+             (Printf.sprintf "%04d-%02d-%02dT%02d:%02d:%02d+09:00"
+                (kst.tm_year + 1900) (kst.tm_mon + 1) kst.tm_mday kst.tm_hour
+                kst.tm_min kst.tm_sec) );
+         ("heap_words", int stat.heap_words);
+         ("allocated_bytes", secs (Gc.allocated_bytes ()));
+       ])
+
+let timed_stage out name f =
+  stage_report out name "start";
+  let result = timed f in
+  stage_report out name "end";
+  result
+
 let equal a b =
   Lang.Il.Eq.eq_values
     (Rewrite.Of_maude.canonicalize a)
@@ -344,32 +369,57 @@ let export out config =
     else config
   in
   save_json out "config.json" (config_json config);
-  let (spec, inputs), load_s = timed (fun () -> base config) in
+  let (spec, inputs), load_s = timed_stage out "load" (fun () -> base config) in
   let (compiled, compile_s, p, prepare_s, sorted_ids, proof_ids), _, journal =
     P.capture spec (fun () ->
         let compiled, compile_s =
-          timed (fun () -> Rewrite.compile ~target:Analysis spec)
+          timed_stage out "compile" (fun () ->
+              Rewrite.compile ~target:Analysis spec)
         in
         let sorted_ids = P.output_ids compiled.system in
         let p, prepare_s =
-          timed (fun () -> assemble config spec inputs compiled)
+          timed_stage out "prepare" (fun () ->
+              assemble config spec inputs compiled)
         in
         let proof_ids = P.output_ids p.proof_sliced in
         ( (compiled, compile_s, p, prepare_s, sorted_ids, proof_ids),
           compiled.system ))
   in
   let journal = { journal with P.outputs = sorted_ids } in
-  let (expected, record), collect_s = timed (fun () -> observed ~out p) in
+  let (expected, record), collect_s =
+    timed_stage out "collect" (fun () -> observed ~out p)
+  in
+  save_json out "record-stats.json"
+    (`Assoc
+       [
+         ("nodes", int (List.length record.nodes));
+         ("discarded_nodes", int record.discarded_nodes);
+       ]);
   D.validate record |> audit;
   ensure "interpreter record did not finish successfully"
     (record.exit = D.Success);
   let (archive_text, guide), serialize_s =
-    timed (fun () ->
-        let archive_text = Success_archive.encode record |> audit in
-        let guide =
-          Derivation_guide.create ~source:spec ~compiled ~journal
-            ~slice_indices:p.indices ~groups:p.groups record
+    timed_stage out "serialize-guide" (fun () ->
+        let guide, _ =
+          timed_stage out "guide" (fun () ->
+              Derivation_guide.create
+                ~progress:(fun phase ->
+                  stage_report out ("guide-" ^ phase) "start")
+                ~source:spec ~compiled ~journal ~slice_indices:p.indices
+                ~groups:p.groups record)
         in
+        let _, _ = timed_stage out "guide-release" Gc.full_major in
+        let archive_text, _ =
+          timed_stage out "archive" (fun () ->
+              Success_archive.encode
+                ~progress:(fun phase ->
+                  stage_report out ("archive-" ^ phase) "start")
+                record
+              |> audit)
+        in
+        (* Release the audit's parsed JSON/value graph before export. All
+           phase-boundary collection remains inside serialize_guide_s. *)
+        let _, _ = timed_stage out "archive-release" Gc.full_major in
         (archive_text, guide))
   in
   save out "derivation.json" archive_text;
@@ -380,7 +430,7 @@ let export out config =
   save out "interpreter.txt"
     (String.concat "\n" (List.map Lang.Il.Print.string_of_value expected) ^ "\n");
   let _, provenance_s =
-    timed (fun () ->
+    timed_stage out "provenance" (fun () ->
         let ch = open_out_bin (Filename.concat out "provenance.jsonl") in
         Fun.protect
           ~finally:(fun () -> close_out ch)
@@ -591,6 +641,10 @@ let construct out result budget guided =
           match so.certificate with
           | None -> `Null
           | Some c -> int (sorted_length c.proof) );
+        ( "sorted_top_steps",
+          match so.certificate with
+          | None -> `Null
+          | Some c -> int (List.length c.proof.steps) );
         ("raw_visited", int ro.visited);
         ("raw_attempts", int ro.attempts);
         ("raw_transitions", int ro.transitions);
@@ -697,6 +751,15 @@ let local out result budget guided obligation_file =
   let p = regenerate out in
   ignore (archive out p);
   let guide = Derivation_guide.decode (get out "guide.json") in
+  let old_bundle =
+    Filename.concat
+      (Filename.dirname (Filename.dirname obligation_file))
+      "bundle"
+  in
+  ensure "local comparison raw rules changed"
+    (get old_bundle "rules.tsv" = Trace.rules_text p.problem.input.rules);
+  ensure "local comparison source input changed"
+    (Trace.parse_term (get old_bundle "start.term") |> ok = p.start);
   let obligations =
     J.(Yojson.Safe.from_file obligation_file |> member "obligations" |> to_list)
   in
@@ -704,6 +767,7 @@ let local out result budget guided obligation_file =
     List.find (fun o -> J.(member "consumer" o |> to_int) = 20142) obligations
   in
   let helper = J.(member "helper" o |> to_string) |> Trace.parse_term |> ok in
+  ensure "old helper is not ground" (R.vars_of_term helper = []);
   let subject, wrap =
     match helper with
     | R.App (f, subject :: carried) ->
@@ -712,6 +776,15 @@ let local out result budget guided obligation_file =
   in
   let replay = T.create p.problem.input.rules |> ok in
   let consumer = J.(member "consumer" o |> to_int) in
+  let old_consumer =
+    match J.(member "consumer_rule" o |> to_list) with
+    | [ left; right ] ->
+        ( Trace.parse_term (J.to_string left) |> ok,
+          Trace.parse_term (J.to_string right) |> ok )
+    | _ -> failwith "old consumer rule shape"
+  in
+  ensure "local comparison consumer changed"
+    (List.nth p.problem.input.rules consumer = old_consumer);
   let accept t =
     Result.is_ok
       (T.replay replay ~start:(wrap t) [ { T.rule = consumer; position = [] } ])

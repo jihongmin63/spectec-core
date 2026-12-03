@@ -262,6 +262,8 @@ let () =
   let j = json () in
   assert (member "schema_version" j = `Int 1);
   let payload = member "payload" j in
+  (* Independent legacy encoder pins the persisted canonical checksum bytes. *)
+  assert (member "content_digest" j = member "content_digest" (reseal payload));
   assert (A.spec_digest archive = "fixture-spec");
   reject_payload
     (change_node 7
@@ -279,6 +281,35 @@ let () =
   print_endline
     "test_success_archive: lossless values, shared DAG and separate process \
      passed"
+
+let () =
+  (* Preprocessor line directives can move the right lexer position backwards.
+     Location.of_lexing deliberately preserves both coordinates. *)
+  let pos line column =
+    {
+      Lexing.pos_fname = "expanded.p4";
+      pos_lnum = line;
+      pos_bol = 0;
+      pos_cnum = column;
+    }
+  in
+  let reversed = Common.Location.of_lexing (pos 90 8, pos 4 2) in
+  let shifted =
+    {
+      record with
+      nodes =
+        List.map (fun (n : D.node) -> { n with at = reversed }) record.nodes;
+    }
+  in
+  let text = get_ok (A.encode shifted) in
+  assert (A.check (get_ok (A.decode text)) = Ok ());
+  let nodes =
+    J.from_string text |> member "payload" |> member "record" |> member "nodes"
+    |> U.to_list
+  in
+  let stored = member "at" (List.hd nodes) in
+  assert (member "line" (member "left" stored) = `Int 90);
+  assert (member "line" (member "right" stored) = `Int 4)
 
 let () =
   let j = json () and payload = member "payload" (json ()) in

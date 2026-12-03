@@ -40,8 +40,55 @@ let rec canonical = function
   | `List xs -> `List (List.map canonical xs)
   | x -> x
 
+(* Keep the canonical checksum bytes, without cloning the entire JSON tree or
+   holding an additional payload-sized string. Per-object sorting also checks
+   duplicate fields. The stream is unlinked before writing, including when the
+   experiment supervisor later enforces its resource limit with SIGKILL. *)
+let rec canonical_to_channel buf ch = function
+  | `Assoc xs ->
+      let xs = List.sort (fun (a, _) (b, _) -> compare a b) xs in
+      output_char ch '{';
+      let rec fields previous = function
+        | [] -> ()
+        | (key, value) :: rest ->
+            if previous = Some key then fail ("duplicate JSON field: " ^ key);
+            if Option.is_some previous then output_char ch ',';
+            J.to_channel ~buf ch (`String key);
+            output_char ch ':';
+            canonical_to_channel buf ch value;
+            fields (Some key) rest
+      in
+      fields None xs;
+      output_char ch '}'
+  | `List xs ->
+      output_char ch '[';
+      List.iteri
+        (fun i value ->
+          if i <> 0 then output_char ch ',';
+          canonical_to_channel buf ch value)
+        xs;
+      output_char ch ']'
+  | value -> J.to_channel ~buf ch value
+
 let hash payload =
-  Digest.to_hex (Digest.string (J.to_string (canonical payload)))
+  let path, ch = Filename.open_temp_file "spectec-archive-digest" ".json" in
+  let input =
+    try open_in_bin path
+    with exn ->
+      close_out_noerr ch;
+      Sys.remove path;
+      raise exn
+  in
+  Fun.protect
+    ~finally:(fun () ->
+      close_out_noerr ch;
+      close_in_noerr input;
+      if Sys.file_exists path then Sys.remove path)
+    (fun () ->
+      Sys.remove path;
+      canonical_to_channel (Buffer.create 256) ch payload;
+      flush ch;
+      Digest.to_hex (Digest.channel input (-1)))
 
 let digest t = t.content_digest
 
@@ -123,8 +170,8 @@ let parse_location j =
       let f = fields [ "tag"; "file"; "left"; "right" ] j in
       let left = parse_position (f "left")
       and right = parse_position (f "right") in
-      if (left.line, left.column) > (right.line, right.column) then
-        fail "reversed source span";
+      (* Location.of_lexing preserves preprocessor coordinates even across a
+         line reset. Source metadata is lossless; ordering is not a proof rule. *)
       L.Span { file = as_string (f "file"); left; right }
   | _ -> fail "invalid location"
 
@@ -681,7 +728,7 @@ let write_record w (r : D.record) =
       ("discarded_nodes", int r.discarded_nodes);
     ]
 
-let encode_unchecked ?(archives = []) record =
+let encode_unchecked ?(archives = []) ~progress record =
   let rec validate_all = function
     | [] -> Ok ()
     | (r : D.record) :: rest -> (
@@ -701,6 +748,7 @@ let encode_unchecked ?(archives = []) record =
       | Error e -> Error e
       | Ok () ->
           protect (fun () ->
+              progress "write-record";
               let w = writer () in
               let archived = List.map (write_record w) archives in
               let current = write_record w record in
@@ -713,18 +761,20 @@ let encode_unchecked ?(archives = []) record =
                     ("snapshots", arr (List.rev w.snapshot_nodes));
                   ]
               in
+              progress "hash";
+              let content_digest = hash payload in
+              progress "write-json";
               J.to_string
                 (obj
                    [
                      ("schema_version", int 1);
-                     ("content_digest", str (hash payload));
+                     ("content_digest", str content_digest);
                      ("payload", payload);
                    ])))
 
 let decode bytes =
   protect (fun () ->
       let j = try J.from_string bytes with Yojson.Json_error e -> fail e in
-      ignore (canonical j);
       let f = fields [ "schema_version"; "content_digest"; "payload" ] j in
       if as_int (f "schema_version") <> 1 then
         fail "unsupported archive schema version";
@@ -1227,11 +1277,13 @@ let root_calls t =
           | _ -> fail "root is not a Call")
         r.roots)
 
-let encode ?archives record =
-  match encode_unchecked ?archives record with
+let encode ?archives ?(progress = fun _ -> ()) record =
+  match encode_unchecked ?archives ~progress record with
   | Error e -> Error e
   | Ok bytes -> (
+      progress "decode";
       match decode bytes with
       | Error e -> Error e
       | Ok archive -> (
+          progress "check";
           match check archive with Error e -> Error e | Ok () -> Ok bytes))

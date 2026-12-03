@@ -24,9 +24,7 @@ type t = {
 }
 
 let unique xs = List.sort_uniq Int.compare xs
-
-let digest_args args =
-  C.List (List.map C.term args) |> C.encode |> Digest.string |> Digest.to_hex
+let digest_args args = C.encode_terms args |> Digest.string |> Digest.to_hex
 
 let initialize entries missing =
   let exact = Hashtbl.create 4096 and fallback = Hashtbl.create 1024 in
@@ -52,18 +50,12 @@ let initialize entries missing =
     entries;
   { entries; missing; exact; fallback; exact_hits = 0; fallback_hits = 0 }
 
-module Values = Hashtbl.Make (struct
-  type t = Lang.Il.value
-
-  let equal a b = a == b
-  let hash (a : Lang.Il.value) = a.note.vhash
-end)
-
-let create ~source ~compiled ~journal ~slice_indices ~groups (record : D.record)
-    =
+let create ?(progress = fun _ -> ()) ~source ~compiled ~journal ~slice_indices
+    ~groups (record : D.record) =
   (match D.validate record with
   | Ok () -> ()
   | Error es -> failwith (String.concat "; " es));
+  progress "index";
   let rules = Array.of_list compiled.Rewrite.system.rules in
   let raw = Hashtbl.create 32768 in
   List.iter
@@ -115,6 +107,7 @@ let create ~source ~compiled ~journal ~slice_indices ~groups (record : D.record)
             :: Option.value (Hashtbl.find_opt by_source key) ~default:[])
       | _ -> ())
     journal.outputs;
+  progress "calls";
   let nodes = Hashtbl.create (List.length record.nodes) in
   List.iter (fun (n : D.node) -> Hashtbl.add nodes n.node_id n) record.nodes;
   let rec selected (n : D.node) =
@@ -133,21 +126,16 @@ let create ~source ~compiled ~journal ~slice_indices ~groups (record : D.record)
         match child.D.kind with D.Candidate _ -> selected child | _ -> None)
       n.D.children
   in
-  let values = Values.create 8192 in
-  let encode v =
-    match Values.find_opt values v with
-    | Some t -> t
-    | None ->
-        let t =
-          Rewrite.To_maude.encode_value ~scalars:Structural compiled.spec v
-        in
-        Values.add values v t;
-        t
+  let encode =
+    Rewrite.To_maude.value_encoder ~scalars:Structural compiled.spec
   in
   let missing = ref [] in
+  let count = ref 0 in
   let entries =
     List.concat_map
       (fun (n : D.node) ->
+        if !count mod 20000 = 0 then progress ("nodes-" ^ string_of_int !count);
+        incr count;
         match (n.kind, n.outcome, n.source) with
         | D.Call { inputs; targs; _ }, D.Success, Some src -> (
             try
@@ -242,6 +230,7 @@ let create ~source ~compiled ~journal ~slice_indices ~groups (record : D.record)
         | _ -> [])
       record.nodes
   in
+  progress "initialize";
   initialize entries (List.rev !missing)
 
 let hints t target = function

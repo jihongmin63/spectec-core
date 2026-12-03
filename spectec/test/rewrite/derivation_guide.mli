@@ -3,6 +3,7 @@ module R = Rewrite.Rewrite_system
 type t
 
 val create :
+  ?progress:(string -> unit) ->
   source:Lang.Al.spec ->
   compiled:Rewrite.compilation ->
   journal:Rewrite.Provenance.journal ->

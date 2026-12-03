@@ -67,6 +67,16 @@ val encode_value :
   Lang.Il.value ->
   Rewrite_system.term
 
+(** A per-run encoder sharing exact value subtrees and list tails. Cache keys
+    include the expected field type, so nat-to-int coercion and variant origin
+    resolution remain context-sensitive. It emits the same terms as
+    [encode_value], without retaining a separate unfolded tree for each call. *)
+val value_encoder :
+  scalars:Ctrs_term.scalar_theory ->
+  Lang.Al.spec ->
+  Lang.Il.value ->
+  Rewrite_system.term
+
 (** Encode an IL [value] (e.g. a program parsed by a language front-end) to a
     ground Maude {e META-TERM} text in the module's vocabulary, for the
     reflective [metaReduce] start-term path ({!Maude_run}). Parses through the

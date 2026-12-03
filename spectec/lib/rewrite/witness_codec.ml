@@ -73,6 +73,37 @@ let rec term = function
   | Rewrite_system.App (name, args) ->
       List [ Atom "app"; Atom name; List (List.map term args) ]
 
+(* Byte-identical to [encode (List (List.map term terms))], without first
+   allocating an expanded codec tree for large, shared ground inputs. *)
+let encode_terms terms =
+  let b = Buffer.create 4096 in
+  let atom text =
+    Buffer.add_char b 'A';
+    Buffer.add_string b (string_of_int (String.length text));
+    Buffer.add_char b ':';
+    Buffer.add_string b text
+  in
+  let list count =
+    Buffer.add_char b 'L';
+    Buffer.add_string b (string_of_int count);
+    Buffer.add_char b ':'
+  in
+  let rec put = function
+    | Rewrite_system.Var name ->
+        list 2;
+        atom "var";
+        atom name
+    | Rewrite_system.App (name, args) ->
+        list 3;
+        atom "app";
+        atom name;
+        list (List.length args);
+        List.iter put args
+  in
+  list (List.length terms);
+  List.iter put terms;
+  Buffer.contents b
+
 let to_term data =
   let rec parse = function
     | List [ Atom "var"; Atom name ] -> Rewrite_system.Var name

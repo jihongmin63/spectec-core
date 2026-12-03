@@ -1082,9 +1082,24 @@ let encode_index (orig : spec) : encode_index =
    (a [bit<64>] literal, say) encode without any Peano blowup. [expected] is
    the type the surrounding position wants, used only to put a numeric leaf in
    the [int] vs [nat] wrapper/constructor. *)
-let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
-    =
+module Encoded_values = Hashtbl.Make (struct
+  type t = typ' option * value
+
+  let equal (a, x) (b, y) = x == y && a = b
+  let hash (expected, v) = Hashtbl.hash (expected, v.note.vhash)
+end)
+
+module Encoded_lists = Hashtbl.Make (struct
+  type t = value list
+
+  let equal a b = a == b
+  let hash = Hashtbl.hash_param 4 16
+end)
+
+let make_value_encoder ~shared ~(scalars : T.scalar_theory) (orig : spec) =
   let idx = encode_index orig in
+  let values = Encoded_values.create (if shared then 1024 else 0) in
+  let lists = Encoded_lists.create (if shared then 1024 else 0) in
   (* The declared field types of the variant case [origin]/[mixop], so a numeric
      leaf can be coerced to the [int]/[nat] the case expects. *)
   let case_field_typs (origin : string) (mixop : Lang.Il.mixop) :
@@ -1092,6 +1107,26 @@ let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
     Hashtbl.find_opt idx.field_typs (origin, mixop_key mixop)
   in
   let rec enc (expected : typ' option) (v : value) : R.term =
+    if not shared then encode expected v
+    else
+      match Encoded_values.find_opt values (expected, v) with
+      | Some term -> term
+      | None ->
+          let term = encode expected v in
+          Encoded_values.add values (expected, v) term;
+          term
+  and enc_list vs =
+    match Encoded_lists.find_opt lists vs with
+    | Some term -> term
+    | None ->
+        let term =
+          match vs with
+          | [] -> T.nil_t
+          | v :: tail -> T.cons_t (enc None v) (enc_list tail)
+        in
+        Encoded_lists.add lists vs term;
+        term
+  and encode expected v =
     match v.it with
     | BoolV b -> T.bool_t ~scalars b
     | NumV num -> (
@@ -1120,7 +1155,8 @@ let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
     | OptV None -> T.none_t
     | OptV (Some v) -> T.some_t (enc None v)
     | ListV vs ->
-        List.fold_right (fun v acc -> T.cons_t (enc None v) acc) vs T.nil_t
+        if shared then enc_list vs
+        else List.fold_right (fun v acc -> T.cons_t (enc None v) acc) vs T.nil_t
     | TupleV vs -> T.tuple_t (List.map (enc None) vs)
     | StructV fields ->
         let name = Option.value (T.typ_name_of v.note.typ) ~default:"anon" in
@@ -1187,7 +1223,12 @@ let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
           (Printf.sprintf "meta_term_of_value: an opaque %s value has no term"
              (Opaque.name o))
   in
-  enc None v
+  enc None
+
+let encode_value ~scalars orig v =
+  make_value_encoder ~shared:false ~scalars orig v
+
+let value_encoder ~scalars orig = make_value_encoder ~shared:true ~scalars orig
 
 (* -------------------------------------------------------------------------- *)
 (* Meta-level (reflective) start-term encoding.

@@ -37,13 +37,14 @@ def memory():
     return dict(current=current, limit=limit, working=working, headroom=limit-working)
 
 
-def run(directory, args, wall_limit=300):
+def run(directory, args, wall_limit=300, rss_limit=4 * 2**30):
     directory.mkdir()
     before = memory()
-    if before['headroom'] < 6 * 2**30:
+    if before['headroom'] < rss_limit + 2 * 2**30:
         raise RuntimeError('insufficient cgroup working-memory headroom; existing jobs untouched')
     command = [str(EXE), *map(str, args)]
-    save(directory / 'command.json', dict(argv=command, cwd=str(ROOT), started_kst=now(), memory=before))
+    save(directory / 'command.json', dict(argv=command, cwd=str(ROOT), started_kst=now(), memory=before,
+                                         rss_limit_bytes=rss_limit, wall_limit_s=wall_limit))
     started = time.monotonic()
     rss = 0
     status = 'COMPLETED'
@@ -61,7 +62,7 @@ def run(directory, args, wall_limit=300):
                 rss = max(rss, int(fields.get('VmHWM', '0 kB').split()[0]) * 1024)
             except (FileNotFoundError, ProcessLookupError):
                 pass
-            if rss > 4 * 2**30:
+            if rss > rss_limit:
                 status = 'RSS_LIMIT'
             elif time.monotonic() - started > wall_limit:
                 status = 'PROCESS_TIME_LIMIT'
@@ -85,11 +86,14 @@ def load(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def run_case(out, name, export_args, budgets, *, local=False):
+def run_case(out, name, export_args, budgets, *, local=False, rss_limit=4 * 2**30):
+    def execute(directory, args, wall_limit=300):
+        return run(directory, args, wall_limit=wall_limit, rss_limit=rss_limit)
+
     case = out / name
     case.mkdir()
     export_dir = case / 'export'
-    collected = run(case / 'collect', [*export_args[:1], export_dir, *export_args[1:]])
+    collected = execute(case / 'collect', [*export_args[:1], export_dir, *export_args[1:]], wall_limit=900)
     if collected['status'] != 'COMPLETED':
         return [dict(case=name, budget_s='', collect_status=collected['status'],
                      max_rss_bytes=collected['max_rss_bytes'])]
@@ -97,22 +101,22 @@ def run_case(out, name, export_args, budgets, *, local=False):
     if local:
         old = ROOT / '_test/trs-guided-20261203-1203/final-v1/routing/budget-30/obligations.json'
         for guided in ['off', 'on']:
-            run(case / ('local-process-' + guided), ['local', export_dir, case / ('local-' + guided),
+            execute(case / ('local-process-' + guided), ['local', export_dir, case / ('local-' + guided),
                 10, guided, old], wall_limit=180)
     rows = []
     for budget in budgets:
         result = case / f'budget-{budget:g}'
-        build = run(case / f'construct-{budget:g}', ['construct', export_dir, result, budget, 'on'],
+        build = execute(case / f'construct-{budget:g}', ['construct', export_dir, result, budget, 'on'],
                     wall_limit=300+2*budget)
         construction = load(result / 'construction.json')
         replays = {}
         for target, filename in [('sorted', 'sorted.cert'), ('raw', 'raw.trace')]:
             if (result / filename).exists():
-                replays[target] = run(case / f'replay-{target}-{budget:g}',
+                replays[target] = execute(case / f'replay-{target}-{budget:g}',
                     [f'replay-{target}', export_dir, result])
         compared = None
         if replays and all(r['status'] == 'COMPLETED' for r in replays.values()):
-            compared = run(case / f'compare-{budget:g}', ['compare', export_dir, result])
+            compared = execute(case / f'compare-{budget:g}', ['compare', export_dir, result])
         reports = [collected, build, *replays.values(), *([compared] if compared else [])]
         comparison = load(result / 'comparison.json')
         row = dict(case=name, budget_s=budget, collect_status=collected['status'],
@@ -131,15 +135,37 @@ def run_case(out, name, export_args, budgets, *, local=False):
                    max_rss_bytes=max(r['max_rss_bytes'] for r in reports),
                    interpreter_raw=comparison.get('interpreter_raw'),
                    interpreter_sorted=comparison.get('interpreter_sorted'), sorted_raw=comparison.get('sorted_raw'))
+        for field in ['load_s', 'compile_s', 'prepare_s', 'provenance_s', 'nodes', 'discarded_nodes']:
+            row[field] = collection.get(field)
+        for field in ['setup_s', 'signature_s', 'raw_setup_s', 'raw_backtracks', 'sorted_top_steps']:
+            row[field] = construction.get(field)
+        for field in ['entries', 'unmapped_calls']:
+            row['guide_'+field] = collection.get('guide', {}).get(field)
+        for field in ['exact_hits', 'fallback_hits']:
+            row['guide_'+field] = construction.get('guide', {}).get(field)
+        elapsed = collected['wall_s'] + build['wall_s']
+        verified_times = {}
+        for target, process in replays.items():
+            elapsed += process['wall_s']
+            if process['status'] == 'COMPLETED':
+                verified_times[target] = elapsed
         for target in ['raw', 'sorted']:
             replay = load(result / f'{target}-replay.json')
+            row[target+'_candidate_status'] = row[target+'_status']
             row[target+'_replay_status'] = replays.get(target, {}).get('status', 'NO_WITNESS')
+            if target in replays:
+                row[target+'_status'] = replay.get('status', replays[target]['status'])
+            row[target+'_replay_setup_s'] = replay.get('setup_s')
+            row[target+'_replay_wall_s'] = replays.get(target, {}).get('wall_s')
+            row[target+'_first_verified_s'] = verified_times.get(target)
             row[target+'_replay_s'] = replay.get('replay_s')
             row[target+'_decode_s'] = replay.get('decode_s')
             row[target+'_compare_s'] = replay.get('compare_s')
             obligations = load(result / f'{target}-obligations.json')
             row[target+'_first_obligation'] = str(result / f'{target}-obligations.json') if obligations else ''
         row['value_comparison_s'] = comparison.get('comparison_s')
+        row['comparison_recheck_s'] = comparison.get('recheck_s')
+        row['comparison_process_status'] = compared['status'] if compared else 'NO_COMPARISON'
         rows.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
     return rows
@@ -150,10 +176,14 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--budgets', nargs='+', type=float, default=[2, 10, 30])
     parser.add_argument('--cases', nargs='+', default=['toy', 'empty', 'typedef', 'action', 'routing', 'parser', 'entries'])
+    parser.add_argument('--rss-limit-gib', type=float, default=4)
     args = parser.parse_args()
+    if args.rss_limit_gib <= 0:
+        parser.error('--rss-limit-gib must be positive')
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     save(out / 'run.json', dict(started_kst=now(), budgets=args.budgets, cases=args.cases,
+                              rss_limit_gib=args.rss_limit_gib,
                               executable=str(EXE), executable_digest=hashlib.sha256(EXE.read_bytes()).hexdigest(),
                               git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                               memory=memory()))
@@ -168,7 +198,8 @@ def main():
     for name in args.cases:
         (out / 'progress.json').write_text(json.dumps(dict(case=name, time_kst=now(), completed_rows=len(rows))))
         export_args = ['toy'] if name == 'toy' else ['export', paths[name], include, *specs]
-        rows += run_case(out, name, export_args, [2] if name == 'toy' else args.budgets, local=name=='routing')
+        rows += run_case(out, name, export_args, [2] if name == 'toy' else args.budgets, local=name=='routing',
+                         rss_limit=int(args.rss_limit_gib * 2**30))
         # One new table belongs to this run; only append measurements from this run.
         columns = sorted({key for row in rows for key in row})
         with (out / 'results.tsv').open('w', newline='') as stream:

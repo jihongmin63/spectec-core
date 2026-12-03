@@ -53,6 +53,57 @@ let run compiled rel values =
     forms
 
 let () =
+  let encode = Rewrite.To_maude.value_encoder ~scalars:Structural [] in
+  let shared = V.text "shared input" in
+  let values =
+    List.init 200 (fun _ -> shared)
+    |> List.fold_left
+         (fun (tail, values) v ->
+           let tail = v :: tail in
+           ( tail,
+             V.list
+               Common.Annotated.(Lang.Il.Typ.text $ Common.Location.Unknown)
+               tail
+             :: values ))
+         ([], [])
+    |> snd
+  in
+  let terms = List.map encode values in
+  let module C = Rewrite.Witness_codec in
+  List.iter
+    (fun terms ->
+      check "direct term codec retains exact byte format"
+        (C.encode_terms terms = C.encode (C.List (List.map C.term terms))))
+    [ []; [ R.Var "x:?\000λ"; R.App ("f,:()", []) ]; terms ];
+  List.iter2
+    (fun value term ->
+      check "shared encoder preserves exact ground term"
+        (term = Rewrite.To_maude.encode_value ~scalars:Structural [] value))
+    values terms;
+  (match terms with
+  | R.App ("cons", [ _; tail ]) :: next :: _ ->
+      check "successive inputs share their encoded list tail" (tail == next)
+  | _ -> failwith "encoded list shape");
+  let nat = V.nat (Bigint.of_int 3) in
+  check "shared encoder retains scalar distinction"
+    (encode nat <> encode (V.int (Bigint.of_int 3)));
+  let boxes = spec "syntax box = _N nat | _I int" in
+  let encode_box = Rewrite.To_maude.value_encoder ~scalars:Structural boxes in
+  let box name =
+    V.Make.case (Lang.Il.Typ.var "box" [])
+      [
+        Lang.Il.Mixfix.Atom
+          Common.Annotated.(Lang.Xl.Atom.tag name $ Common.Location.Unknown);
+        Lang.Il.Mixfix.Arg nat;
+      ]
+  in
+  let n = encode_box (box "N") and i = encode_box (box "I") in
+  match (n, i) with
+  | R.App (_, [ natural ]), R.App (_, [ R.App ("int_pos", [ integer ]) ]) ->
+      check "shared value respects expected field type" (natural = integer)
+  | _ -> failwith "field coercion lost during memoized encoding"
+
+let () =
   let source =
     {|
 var n : nat
