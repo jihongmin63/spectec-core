@@ -9,6 +9,7 @@ val create :
   journal:Rewrite.Provenance.journal ->
   slice_indices:int array ->
   groups:Rewrite.Unravel.rule_origin list ->
+  proof_ids:int list ->
   Instrumentation.Success_derivation.record ->
   t
 
@@ -17,3 +18,5 @@ val encode : t -> string
 val decode : string -> t
 val statistics : t -> Yojson.Safe.t
 val calls_for_rule : t -> [ `Sorted | `Raw ] -> int -> int list
+val guidance : t -> Rewrite.Raw_guided.guidance
+val scope_json : t -> int -> Yojson.Safe.t

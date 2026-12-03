@@ -100,7 +100,7 @@ def run_case(out, name, export_args, budgets, *, local=False, rss_limit=4 * 2**3
     collection = load(export_dir / 'export.json')
     if local:
         old = ROOT / '_test/trs-guided-20261203-1203/final-v1/routing/budget-30/obligations.json'
-        for guided in ['off', 'on']:
+        for guided in ['candidates', 'on']:
             execute(case / ('local-process-' + guided), ['local', export_dir, case / ('local-' + guided),
                 10, guided, old], wall_limit=180)
     rows = []
@@ -135,13 +135,17 @@ def run_case(out, name, export_args, budgets, *, local=False, rss_limit=4 * 2**3
                    max_rss_bytes=max(r['max_rss_bytes'] for r in reports),
                    interpreter_raw=comparison.get('interpreter_raw'),
                    interpreter_sorted=comparison.get('interpreter_sorted'), sorted_raw=comparison.get('sorted_raw'))
+        row.update(collection.get('phase_seconds', {}))
+        row['guide_write_s'] = collection.get('guide_write_s')
+        for field in ['raw_subtrace_hits', 'raw_premise_scopes', 'raw_position_hints']:
+            row[field] = construction.get(field)
         for field in ['load_s', 'compile_s', 'prepare_s', 'provenance_s', 'nodes', 'discarded_nodes']:
             row[field] = collection.get(field)
         for field in ['setup_s', 'signature_s', 'raw_setup_s', 'raw_backtracks', 'sorted_top_steps']:
             row[field] = construction.get(field)
         for field in ['entries', 'unmapped_calls']:
             row['guide_'+field] = collection.get('guide', {}).get(field)
-        for field in ['exact_hits', 'fallback_hits']:
+        for field in ['exact_hits', 'fallback_hits', 'scoped_hits', 'iteration_hits', 'cache_origins']:
             row['guide_'+field] = construction.get('guide', {}).get(field)
         elapsed = collected['wall_s'] + build['wall_s']
         verified_times = {}

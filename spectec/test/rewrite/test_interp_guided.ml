@@ -34,11 +34,29 @@ let () =
     ]
   in
   let engine = G.create ~rules ~groups ~hints:(fun _ -> []) in
+  let contexts = ref [] in
+  let engine =
+    G.with_guidance engine
+      {
+        positions = (fun _ _ -> []);
+        candidates =
+          (fun scope term ->
+            contexts := scope :: !contexts;
+            if term = a "f" then [ (0, Some 10) ]
+            else if term = a "g" then [ (3, Some 20); (4, Some 21) ]
+            else []);
+        condition =
+          (fun scope ~producer:_ ~consumer ->
+            match scope with Some _ -> Some (100 + consumer) | None -> None);
+      }
+  in
   let result =
     G.find engine ~timeout:2. ~max_states:10000 ~start:(a "f")
       ~accept:(( = ) (a "good"))
   in
   let w = Option.get result.witness in
+  assert (result.premise_scopes > 0 && result.subtrace_hits > 0);
+  assert (List.mem (Some 102) !contexts);
   let replay = Result.get_ok (T.create rules) in
   assert (T.replay replay ~start:(a "f") w.trace = Ok (a "good"));
   assert (List.exists (fun (s : T.step) -> s.position = [ 0; 0 ]) w.trace);

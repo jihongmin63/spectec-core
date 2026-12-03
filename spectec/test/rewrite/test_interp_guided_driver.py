@@ -40,7 +40,11 @@ def audit(exe, root):
             if command != 'compare' or suffix == 'comparison.json':
                 (pr/suffix).unlink(missing_ok=True)
         mutate(ex, pr)
-        completed=run(command, ex, pr, error=error)
+        if command == 'construct':
+            shutil.rmtree(pr)
+            completed=run(command, ex, pr, 2, 'on', error=error)
+        else:
+            completed=run(command, ex, pr, error=error)
         (directory/'stderr.log').write_text(completed.stderr)
         results.append(dict(case=name, passed=True, rejection=completed.stderr.strip()))
 
@@ -72,6 +76,26 @@ def audit(exe, root):
             if row[0] == name:
                 row[1]=hashlib.md5((ex/name).read_bytes()).hexdigest()
         p.write_text(json.dumps(data))
+
+    def metadata_change(key, value):
+        def change(ex, _):
+            p=ex/'manifest.json'; data=json.loads(p.read_text()); data[key]=value
+            p.write_text(json.dumps(data))
+        return change
+    attack('collection-settings-bound', metadata_change('collection_settings', {}),
+           'replay-raw', 'collection settings changed')
+    attack('include-content-bound', metadata_change('includes', [['foreign.h', 'changed']]),
+           'replay-raw', 'include content changed')
+
+    def guide_change(change):
+        def mutate(ex, _):
+            p=ex/'guide.json'; doc=json.loads(p.read_text()); change(doc)
+            p.write_text(json.dumps(doc)); reseal_manifest(ex, 'guide.json')
+        return mutate
+    attack('guide-missing-child', guide_change(lambda d:d['scopes'][0].__setitem__('children',[999999])),
+           'construct', 'invalid guide child')
+    attack('guide-cache-cycle', guide_change(lambda d:d['scopes'][-1].__setitem__('origin', d['scopes'][0]['id'])),
+           'construct', 'cyclic guide subtrace')
 
     def spec_swap(ex, _):
         p=ex/'derivation.json'; doc=json.loads(p.read_text())

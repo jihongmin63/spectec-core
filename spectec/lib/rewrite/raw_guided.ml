@@ -1,7 +1,14 @@
 module R = Rewrite_system
 module T = Trs_run
 
+type guidance = {
+  positions : int option -> R.term -> (int list * int) list;
+  candidates : int option -> R.term -> (int * int option) list;
+  condition : int option -> producer:int -> consumer:int -> int option;
+}
+
 type obligation = {
+  scope : int option;
   producer : int;
   consumer : int;
   helper : R.term;
@@ -10,6 +17,8 @@ type obligation = {
 }
 
 type result = {
+  frontier : R.term;
+  frontier_scope : int option;
   witness : T.witness option;
   reason : string;
   seconds : float;
@@ -19,6 +28,9 @@ type result = {
   backtracks : int;
   cache_hits : int;
   hints_used : int;
+  subtrace_hits : int;
+  premise_scopes : int;
+  position_hints : int;
   obligations : obligation list;
 }
 
@@ -28,6 +40,7 @@ type t = {
   index : (string * int, int list) Hashtbl.t;
   groups : (int, int) Hashtbl.t;
   hints : R.term -> int list;
+  guidance : guidance option;
   cache : (R.term, T.witness list) Hashtbl.t;
   defined : (string * int, unit) Hashtbl.t;
   live : (R.term, bool) Hashtbl.t;
@@ -75,10 +88,13 @@ let create ~rules ~groups ~hints =
     index;
     groups = counts;
     hints;
+    guidance = None;
     cache = Hashtbl.create 4096;
     defined;
     live = Hashtbl.create 4096;
   }
+
+let with_guidance t guidance = { t with guidance = Some guidance }
 
 exception Limit of string
 
@@ -87,11 +103,15 @@ let find t ~timeout ~max_states ~start ~accept =
     invalid_arg "invalid guided budget";
   if R.vars_of_term start <> [] then invalid_arg "guided start must be ground";
   let started = Unix.gettimeofday () in
+  let frontier = ref start and frontier_scope = ref None in
   let seen = Hashtbl.create 4096
   and attempts = ref 0
   and transitions = ref 0
   and backtracks = ref 0
   and cache_hits = ref 0
+  and position_hints = ref 0
+  and subtrace_hits = ref 0
+  and premise_scopes = ref 0
   and hints_used = ref 0
   and pending = ref []
   and failed = ref []
@@ -101,8 +121,10 @@ let find t ~timeout ~max_states ~start ~accept =
       raise (Limit "TIME_LIMIT");
     if Hashtbl.length seen >= max_states then raise (Limit "STATE_LIMIT")
   in
-  let visit term =
+  let visit term scope =
     check ();
+    frontier := term;
+    frontier_scope := scope;
     Hashtbl.replace seen term ()
   in
   let rec matching env p s =
@@ -149,11 +171,11 @@ let find t ~timeout ~max_states ~start ~accept =
     w
   in
   let singleton term trace = Seq.return { T.term; trace } in
-  let rec reach start accept active path skip_zero () =
+  let rec reach start accept active path skip_zero scope () =
     check ();
     if List.mem start path then Seq.Nil
     else (
-      visit start;
+      visit start scope;
       let zero =
         if (not skip_zero) && accept start then singleton start []
         else Seq.empty
@@ -171,7 +193,7 @@ let find t ~timeout ~max_states ~start ~accept =
                       | Ok term -> term
                       | Error e -> failwith ("constructed invalid path: " ^ e)
                     in
-                    visit current;
+                    visit current scope;
                     incr transitions;
                     let rev_prefix = s :: rev_prefix in
                     let here =
@@ -181,15 +203,25 @@ let find t ~timeout ~max_states ~start ~accept =
                     in
                     Seq.append here (scan current rev_prefix rest) ()
             in
+            let tail_scope =
+              match (t.guidance, w.trace) with
+              | Some g, first :: _ when first.T.position = [] -> (
+                  match
+                    List.assoc_opt first.rule (g.candidates scope start)
+                  with
+                  | Some chosen -> chosen
+                  | None -> scope)
+              | _ -> scope
+            in
             Seq.append (scan start [] w.trace)
               (Seq.map
                  (fun (tail : T.witness) ->
                    { tail with trace = w.trace @ tail.trace })
-                 (reach w.term accept active (start :: path) true)))
-          (reductions start active)
+                 (reach w.term accept active (start :: path) true tail_scope)))
+          (reductions start active scope)
       in
       Seq.append zero more ())
-  and reductions subject active () =
+  and reductions subject active scope () =
     check ();
     if not (live subject) then Seq.Nil
     else
@@ -219,7 +251,13 @@ let find t ~timeout ~max_states ~start ~accept =
               (Hashtbl.find_opt t.index (f, List.length args))
               ~default:[]
       in
-      let hints = t.hints subject in
+      let choices =
+        match t.guidance with
+        | None -> []
+        | Some g -> g.candidates scope subject
+      in
+      if choices <> [] then incr subtrace_hits;
+      let hints = List.map fst choices @ t.hints subject in
       if hints <> [] then incr hints_used;
       let rank rid =
         let rec go n = function
@@ -250,7 +288,10 @@ let find t ~timeout ~max_states ~start ~accept =
                          (fun (w : T.witness) ->
                            { w with trace = step rid [] :: w.trace })
                          (chain after (rid + 1) (rid + count)
-                            ((rid, subject) :: active) rid)
+                            ((rid, subject) :: active) rid
+                            (match List.assoc_opt rid choices with
+                            | Some c -> c
+                            | None -> scope))
                    in
                    Seq.map (remember subject) paths ())
           (List.to_seq ids)
@@ -276,12 +317,60 @@ let find t ~timeout ~max_states ~start ~accept =
                             { s with position = i :: s.position })
                           w.trace;
                     })
-                  (reductions arg active))
+                  (reductions arg active scope))
               args
             |> List.to_seq |> Seq.concat
       in
+      let scheduled =
+        match t.guidance with
+        | None -> Seq.empty
+        | Some g ->
+            let rec at term = function
+              | [] -> Some term
+              | i :: rest -> (
+                  match term with
+                  | R.App (_, args) ->
+                      Option.bind (List.nth_opt args i) (fun t -> at t rest)
+                  | _ -> None)
+            in
+            let rec replace term path value =
+              match (term, path) with
+              | _, [] -> value
+              | R.App (f, args), i :: rest ->
+                  R.App
+                    ( f,
+                      List.mapi
+                        (fun j t -> if i = j then replace t rest value else t)
+                        args )
+              | _ -> invalid_arg "invalid scheduled position"
+            in
+            Seq.flat_map
+              (fun (position, call) ->
+                fun () ->
+                 check ();
+                 if position = [] then Seq.Nil
+                 else
+                   match at subject position with
+                   | None -> Seq.Nil
+                   | Some sub ->
+                       incr position_hints;
+                       Seq.map
+                         (fun (w : T.witness) ->
+                           {
+                             T.term = replace subject position w.term;
+                             trace =
+                               List.map
+                                 (fun (s : T.step) ->
+                                   { s with position = position @ s.position })
+                                 w.trace;
+                           })
+                         (reductions sub active (Some call))
+                         ())
+              (List.to_seq (g.positions scope subject))
+      in
       let uncached =
-        if hints = [] then Seq.append children roots
+        if hints = [] || (t.guidance <> None && choices = []) then
+          Seq.append children roots
         else Seq.append roots children
       in
       Seq.append cached_seq
@@ -291,9 +380,9 @@ let find t ~timeout ~max_states ~start ~accept =
                (List.exists
                   (fun (old : T.witness) -> old.trace = w.trace)
                   cached))
-           uncached)
+           (Seq.append scheduled uncached))
         ()
-  and chain helper consumer last active producer () =
+  and chain helper consumer last active producer scope () =
     check ();
     match (helper, fst t.rules.(consumer)) with
     | R.App (h, subject :: carried), R.App (_, pattern :: _) ->
@@ -301,8 +390,23 @@ let find t ~timeout ~max_states ~start ~accept =
         let accepts s =
           Option.is_some (matching [] (fst t.rules.(consumer)) (wrap s))
         in
-        let obligation = { producer; consumer; helper; subject; pattern } in
-        let paths = reach subject accepts active [] false in
+        let condition_scope =
+          match t.guidance with
+          | None -> scope
+          | Some g -> g.condition scope ~producer ~consumer
+        in
+        if condition_scope <> scope then incr premise_scopes;
+        let obligation =
+          {
+            scope = condition_scope;
+            producer;
+            consumer;
+            helper;
+            subject;
+            pattern;
+          }
+        in
+        let paths = reach subject accepts active [] false condition_scope in
         let succeeded = ref false in
         let guarded seq () =
           pending := obligation :: !pending;
@@ -339,7 +443,7 @@ let find t ~timeout ~max_states ~start ~accept =
                       (fun (tail : T.witness) ->
                         succeeded := true;
                         { tail with trace = prefix @ tail.trace })
-                      (chain after (consumer + 1) last active producer))
+                      (chain after (consumer + 1) last active producer scope))
             paths
         in
         let rec finished seq () =
@@ -356,13 +460,15 @@ let find t ~timeout ~max_states ~start ~accept =
   in
   let witness, reason =
     try
-      match reach start accept [] [] false () with
+      match reach start accept [] [] false None () with
       | Seq.Nil -> (None, "UNRESOLVED")
       | Seq.Cons (w, _) -> (Some w, "WITNESS_FOUND")
     with Limit reason -> (None, reason)
   in
   {
     witness;
+    frontier = !frontier;
+    frontier_scope = !frontier_scope;
     reason;
     seconds = Unix.gettimeofday () -. started;
     visited = Hashtbl.length seen;
@@ -371,5 +477,8 @@ let find t ~timeout ~max_states ~start ~accept =
     backtracks = !backtracks;
     cache_hits = !cache_hits;
     hints_used = !hints_used;
+    subtrace_hits = !subtrace_hits;
+    premise_scopes = !premise_scopes;
+    position_hints = !position_hints;
     obligations = (if !limited <> [] then !limited else List.rev !failed);
   }

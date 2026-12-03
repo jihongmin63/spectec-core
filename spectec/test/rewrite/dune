@@ -72,8 +72,14 @@
 (rule
  (alias runtest)
  (deps test_interp_guided_driver.py)
- (action (setenv TZ Asia/Seoul
-  (run python3 %{dep:test_interp_guided_driver.py} %{exe:interp_guided_experiment.exe}))))
+ (action
+  (setenv
+   TZ
+   Asia/Seoul
+   (run
+    python3
+    %{dep:test_interp_guided_driver.py}
+    %{exe:interp_guided_experiment.exe}))))
 
 (test
  (name test_sorted_certificate)
@@ -83,16 +89,36 @@
 (library
  (name success_archive_support)
  (wrapped false)
- (modules success_archive derivation_guide)
+ (modules success_archive derivation_guide condition_routes)
  (libraries spectec.instrumentation spectec.lang spectec.rewrite yojson))
 
 (test
  (name test_success_archive)
  (modules test_success_archive)
- (libraries success_archive_support spectec.instrumentation spectec.lang yojson))
+ (libraries
+  success_archive_support
+  spectec.instrumentation
+  spectec.lang
+  yojson))
 
 (executable
  (name interp_guided_experiment)
  (modules interp_guided_experiment)
- (libraries success_archive_support spectec spectec.rewrite spectec.rewrite_cli spectec.interp spectec-target-p4.rewrite yojson unix)
+ (libraries
+  success_archive_support
+  spectec
+  spectec.rewrite
+  spectec.rewrite_cli
+  spectec.interp
+  spectec-target-p4.rewrite
+  yojson
+  unix)
  (link_flags -linkall))
+
+(test
+ (name test_derivation_guide)
+ (modules test_derivation_guide)
+ (libraries success_archive_support spectec spectec.rewrite spectec.interp)
+ (deps
+  ../interp/relation/iteration.spectec
+  ../interp/relation/success_derivation.spectec))

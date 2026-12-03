@@ -251,6 +251,32 @@ let input_identity c =
        (fun path -> `List [ str path; str (file_digest path) ])
        (c.specs @ if c.kind = "p4" then [ c.p4 ] else []))
 
+let include_identity c =
+  let rec files dir =
+    Sys.readdir dir |> Array.to_list |> List.sort String.compare
+    |> List.concat_map (fun name ->
+           let p = Filename.concat dir name in
+           if Sys.is_directory p then files p else [ p ])
+  in
+  if c.kind <> "p4" then `List []
+  else
+    `List
+      (List.map
+         (fun path -> `List [ str path; str (file_digest path) ])
+         (files c.include_dir))
+
+let collection_settings =
+  `Assoc
+    [
+      ("interpreter", str "AL via Interp_mode.Il");
+      ("fresh_target_state", `Bool true);
+      ("fresh_value_ids", `Bool true);
+      ( "cache",
+        str "fresh per context; target impurity and state-version policy" );
+      ("check_determinism", `Bool false);
+      ("canonicalize_intermediate", `Bool false);
+    ]
+
 let observed ~out p =
   let collector = D.create ~spec:p.spec in
   try
@@ -321,6 +347,10 @@ let archive out p =
   let meta = Yojson.Safe.from_string (get out "manifest.json") in
   ensure "input/spec content changed"
     (J.member "inputs" meta = input_identity p.config);
+  ensure "include content changed"
+    (J.member "includes" meta = include_identity p.config);
+  ensure "collection settings changed"
+    (J.member "collection_settings" meta = collection_settings);
   List.iter
     (function
       | `List [ `String name; `String expected ] ->
@@ -335,7 +365,9 @@ let archive out p =
     (get out "rules.tsv" = Trace.rules_text p.problem.input.rules);
   ensure "exact prepared TPDB differs"
     (get out "proof.trs" = p.problem.input.tpdb);
-  let archive = Success_archive.decode (get out "derivation.json") |> audit in
+  let archive =
+    Success_archive.load (Filename.concat out "derivation.json") |> audit
+  in
   Success_archive.check archive |> audit;
   let expected_digest = (D.record (D.create ~spec:p.spec)).spec_digest in
   ensure "record spec differs from regenerated spec"
@@ -358,7 +390,7 @@ let decode p term =
   Rewrite.Of_maude.values_of_term p.compiled.spec ~rel:p.config.rel
     ~system:p.compiled.system term
 
-let export out config =
+let export ?(stream = true) out config =
   let begun = Unix.gettimeofday () in
   ensure "fresh export directory required" (not (Sys.file_exists out));
   Unix.mkdir out 0o755;
@@ -398,7 +430,7 @@ let export out config =
   D.validate record |> audit;
   ensure "interpreter record did not finish successfully"
     (record.exit = D.Success);
-  let (archive_text, guide), serialize_s =
+  let guide, serialize_s =
     timed_stage out "serialize-guide" (fun () ->
         let guide, _ =
           timed_stage out "guide" (fun () ->
@@ -406,24 +438,32 @@ let export out config =
                 ~progress:(fun phase ->
                   stage_report out ("guide-" ^ phase) "start")
                 ~source:spec ~compiled ~journal ~slice_indices:p.indices
-                ~groups:p.groups record)
+                ~groups:p.groups ~proof_ids record)
         in
         let _, _ = timed_stage out "guide-release" Gc.full_major in
-        let archive_text, _ =
+        let (), _ =
           timed_stage out "archive" (fun () ->
-              Success_archive.encode
-                ~progress:(fun phase ->
-                  stage_report out ("archive-" ^ phase) "start")
-                record
-              |> audit)
+              let progress phase =
+                stage_report out ("archive-" ^ phase) "start"
+              in
+              if stream then
+                Success_archive.save ~progress
+                  (Filename.concat out "derivation.json")
+                  record
+                |> audit
+              else
+                save out "derivation.json"
+                  (Success_archive.encode ~progress record |> audit))
         in
         (* Release the audit's parsed JSON/value graph before export. All
            phase-boundary collection remains inside serialize_guide_s. *)
         let _, _ = timed_stage out "archive-release" Gc.full_major in
-        (archive_text, guide))
+        guide)
   in
-  save out "derivation.json" archive_text;
-  save out "guide.json" (Derivation_guide.encode guide);
+  let (), guide_write_s =
+    timed_stage out "guide-write" (fun () ->
+        save out "guide.json" (Derivation_guide.encode guide))
+  in
   save out "start.term" (term_text p.start);
   save out "rules.tsv" (Trace.rules_text p.problem.input.rules);
   save out "proof.trs" p.problem.input.tpdb;
@@ -479,6 +519,8 @@ let export out config =
          ("sorted_target", str "pure Analysis CTRS");
          ("raw_target", str "Termination.prepare(analysis slice).input.rules");
          ("inputs", input_identity config);
+         ("includes", include_identity config);
+         ("collection_settings", collection_settings);
          ( "files",
            `List
              (List.map
@@ -487,6 +529,34 @@ let export out config =
                     [ str name; str (file_digest (Filename.concat out name)) ])
                 files) );
        ]);
+  let stamp name =
+    J.(
+      Yojson.Safe.from_file (Filename.concat out ("stage-" ^ name ^ ".json"))
+      |> member "unix_time" |> to_float)
+  in
+  let duration name = stamp (name ^ "-end") -. stamp (name ^ "-start") in
+  let archive_phases =
+    [ "write-record"; "hash"; "write-json" ]
+    @ (if stream then [ "write-release" ] else [])
+    @ [ "decode"; "check" ]
+  in
+  let rec phase_times = function
+    | [] -> []
+    | phase :: rest ->
+        let until =
+          match rest with
+          | next :: _ -> stamp ("archive-" ^ next ^ "-start")
+          | [] -> stamp "archive-end"
+        in
+        ( "archive_" ^ phase ^ "_s",
+          secs (until -. stamp ("archive-" ^ phase ^ "-start")) )
+        :: phase_times rest
+  in
+  let phase_seconds =
+    ("guide_build_s", secs (duration "guide"))
+    :: ("archive_total_s", secs (duration "archive"))
+    :: phase_times archive_phases
+  in
   let report =
     `Assoc
       [
@@ -496,6 +566,9 @@ let export out config =
         ("prepare_s", secs prepare_s);
         ("collect_s", secs collect_s);
         ("serialize_guide_s", secs serialize_s);
+        ("archive_io", str (if stream then "stream" else "buffered"));
+        ("phase_seconds", `Assoc phase_seconds);
+        ("guide_write_s", secs guide_write_s);
         ("provenance_s", secs provenance_s);
         ("total_s", secs (Unix.gettimeofday () -. begun));
         ("nodes", int (List.length record.nodes));
@@ -518,6 +591,10 @@ let raw_obligation p guide (o : Rewrite.Raw_guided.obligation) =
   let calls = Derivation_guide.calls_for_rule guide `Raw o.producer in
   `Assoc
     ([
+       ( "scope",
+         Option.fold ~none:`Null
+           ~some:(Derivation_guide.scope_json guide)
+           o.scope );
        ("producer", int o.producer);
        ("consumer", int o.consumer);
        ("helper", jt o.helper);
@@ -541,7 +618,24 @@ let raw_obligation p guide (o : Rewrite.Raw_guided.obligation) =
             int (List.nth g.condition_order (o.consumer - o.producer - 1)) );
         ])
 
-let construct out result budget guided =
+let save_frontier result guide (r : Rewrite.Raw_guided.result) =
+  if r.witness = None then
+    save_json result "raw-frontier.json"
+      (`Assoc
+         [
+           ("reason", str r.reason);
+           ("term", jt r.frontier);
+           ( "scope",
+             Option.fold ~none:`Null
+               ~some:(Derivation_guide.scope_json guide)
+               r.frontier_scope );
+           ( "meaning",
+             str "last visited local ground term, not a resumable full frontier"
+           );
+         ])
+
+let construct out result budget mode =
+  let guided = mode <> "off" in
   ensure "fresh construction directory required" (not (Sys.file_exists result));
   Unix.mkdir result 0o755;
   let (p, (arch, expected)), setup_s =
@@ -573,14 +667,20 @@ let construct out result budget guided =
   in
   let (raw, accept), raw_setup_s =
     timed (fun () ->
-        ( Rewrite.Raw_guided.create ~rules:p.problem.input.rules
-            ~groups:p.groups ~hints:(hint `Raw),
+        ( ( Rewrite.Raw_guided.create ~rules:p.problem.input.rules
+              ~groups:p.groups ~hints:(hint `Raw)
+          |> fun raw ->
+            if mode = "on" then
+              Rewrite.Raw_guided.with_guidance raw
+                (Derivation_guide.guidance guide)
+            else raw ),
           raw_constructor p ))
   in
   let ro =
     Rewrite.Raw_guided.find raw ~timeout:budget ~max_states:500000
       ~start:p.start ~accept
   in
+  save_frontier result guide ro;
   let raw_status =
     match ro.witness with
     | None -> ro.reason
@@ -624,6 +724,7 @@ let construct out result budget guided =
         ("raw_status", str raw_status);
         ("budget_s", secs budget);
         ("guided", `Bool guided);
+        ("mode", str mode);
         ("setup_s", secs setup_s);
         ("signature_s", secs signature_s);
         ("sorted_build_s", secs sorted_s);
@@ -651,6 +752,9 @@ let construct out result budget guided =
         ("raw_backtracks", int ro.backtracks);
         ("raw_cache_hits", int ro.cache_hits);
         ("raw_hints_used", int ro.hints_used);
+        ("raw_subtrace_hits", int ro.subtrace_hits);
+        ("raw_premise_scopes", int ro.premise_scopes);
+        ("raw_position_hints", int ro.position_hints);
         ("sorted_states", int so.states);
         ("guide", Derivation_guide.statistics guide);
       ]
@@ -745,7 +849,8 @@ let compare_values out result =
   save_json result "comparison.json" report;
   print_endline (Yojson.Safe.to_string report)
 
-let local out result budget guided obligation_file =
+let local out result budget mode obligation_file =
+  let guided = mode <> "off" in
   ensure "fresh local directory required" (not (Sys.file_exists result));
   Unix.mkdir result 0o755;
   let p = regenerate out in
@@ -793,11 +898,16 @@ let local out result budget guided obligation_file =
     Rewrite.Raw_guided.create ~rules:p.problem.input.rules ~groups:p.groups
       ~hints:(fun t ->
         if guided then Derivation_guide.hints guide `Raw t else [])
+    |> fun raw ->
+    if mode = "on" then
+      Rewrite.Raw_guided.with_guidance raw (Derivation_guide.guidance guide)
+    else raw
   in
   let r =
     Rewrite.Raw_guided.find engine ~timeout:budget ~max_states:500000
       ~start:subject ~accept
   in
+  save_frontier result guide r;
   (match r.witness with
   | None -> ()
   | Some w ->
@@ -810,6 +920,7 @@ let local out result budget guided obligation_file =
       [
         ("status", str r.reason);
         ("guided", `Bool guided);
+        ("mode", str mode);
         ("seconds", secs r.seconds);
         ("visited", int r.visited);
         ("attempts", int r.attempts);
@@ -817,6 +928,9 @@ let local out result budget guided obligation_file =
         ("backtracks", int r.backtracks);
         ("cache_hits", int r.cache_hits);
         ("hints", int r.hints_used);
+        ("subtrace_hits", int r.subtrace_hits);
+        ("premise_scopes", int r.premise_scopes);
+        ("position_hints", int r.position_hints);
         ("guide", Derivation_guide.statistics guide);
       ]
   in
@@ -829,15 +943,19 @@ let () =
     | [ _; "toy"; out ] ->
         export out
           { kind = "toy"; p4 = ""; include_dir = ""; specs = []; rel = "Pair" }
-    | _ :: "export" :: out :: p4 :: include_dir :: (_ :: _ as specs) ->
-        export out { kind = "p4"; p4; include_dir; specs; rel = "Program_ok" }
+    | _
+      :: (("export" | "export-buffered") as command)
+      :: out :: p4 :: include_dir
+      :: (_ :: _ as specs) ->
+        export ~stream:(command = "export") out
+          { kind = "p4"; p4; include_dir; specs; rel = "Program_ok" }
     | [ _; "construct"; out; result; budget; guided ] ->
-        construct out result (float_of_string budget) (guided = "on")
+        construct out result (float_of_string budget) guided
     | [ _; "replay-raw"; out; result ] -> replay "raw" out result
     | [ _; "replay-sorted"; out; result ] -> replay "sorted" out result
     | [ _; "compare"; out; result ] -> compare_values out result
     | [ _; "local"; out; result; budget; guided; obligation ] ->
-        local out result (float_of_string budget) (guided = "on") obligation
+        local out result (float_of_string budget) guided obligation
     | _ ->
         failwith
           "usage: toy OUT | export OUT P4 INCLUDE SPEC... | construct OUT \
