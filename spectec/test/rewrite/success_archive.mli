@@ -34,3 +34,14 @@ val root_calls :
   ( (int * D.callee * Lang.Il.value list * Lang.Il.value list) list,
     string list )
   result
+
+(** Streaming file IO; [save] independently loads and audits the written file.
+    Both decode and audit retain their checksum and reference validation. *)
+val save :
+  ?archives:D.record list ->
+  ?progress:(string -> unit) ->
+  string ->
+  D.record ->
+  (unit, string list) result
+
+val load : string -> (t, string list) result

@@ -503,3 +503,29 @@ let () =
   print_endline
     "test_success_archive: failure/exception, persistent state, warm caches \
      and opaque rejection passed"
+
+let () =
+  let path = Filename.temp_file "archive-stream" ".json" in
+  Sys.remove path;
+  Fun.protect
+    ~finally:(fun () -> if Sys.file_exists path then Sys.remove path)
+    (fun () ->
+      get_ok (A.save path record);
+      assert (read path = Lazy.force bytes);
+      let loaded = get_ok (A.load path) in
+      get_ok (A.check loaded);
+      assert (get_ok (A.root_calls loaded) = get_ok (A.root_calls loaded));
+      let payload =
+        member "payload" (json ())
+        |> change_node 0 (set "children" (`List [ `Int 999999 ]))
+      in
+      write path (J.to_string (reseal payload));
+      (* A fresh load must audit the changed file, even after a previous load
+       cached its checked roots. The new file has a valid content checksum. *)
+      let changed = get_ok (A.load path) in
+      rejected (A.check changed);
+      write path "{truncated";
+      rejected (A.load path));
+  print_endline
+    "test_success_archive: streamed bytes and resealed on-disk reference \
+     attack checked"

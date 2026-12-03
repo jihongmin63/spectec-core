@@ -9,7 +9,13 @@ open Common.Annotated
 (* This format audits structure and observed identities. It neither reconstructs
    ASTs from printer output nor claims to re-typecheck nominal values without
    the independently regenerated source specification. *)
-type t = { payload : J.t; content_digest : string }
+type root_call = int * D.callee * I.value list * I.value list
+
+type t = {
+  payload : J.t;
+  content_digest : string;
+  mutable checked_roots : root_call list option;
+}
 
 exception Invalid of string
 
@@ -728,7 +734,7 @@ let write_record w (r : D.record) =
       ("discarded_nodes", int r.discarded_nodes);
     ]
 
-let encode_unchecked ?(archives = []) ~progress record =
+let encode_unchecked ?(archives = []) ~progress ~render record =
   let rec validate_all = function
     | [] -> Ok ()
     | (r : D.record) :: rest -> (
@@ -764,7 +770,7 @@ let encode_unchecked ?(archives = []) ~progress record =
               progress "hash";
               let content_digest = hash payload in
               progress "write-json";
-              J.to_string
+              render
                 (obj
                    [
                      ("schema_version", int 1);
@@ -772,9 +778,8 @@ let encode_unchecked ?(archives = []) ~progress record =
                      ("payload", payload);
                    ])))
 
-let decode bytes =
+let decode_json j =
   protect (fun () ->
-      let j = try J.from_string bytes with Yojson.Json_error e -> fail e in
       let f = fields [ "schema_version"; "content_digest"; "payload" ] j in
       if as_int (f "schema_version") <> 1 then
         fail "unsupported archive schema version";
@@ -782,7 +787,14 @@ let decode bytes =
       and content_digest = as_string (f "content_digest") in
       if hash payload <> content_digest then
         fail "archive content digest mismatch";
-      { payload; content_digest })
+      { payload; content_digest; checked_roots = None })
+
+let decode bytes =
+  try decode_json (J.from_string bytes)
+  with Yojson.Json_error e -> Error [ e ]
+
+let load path =
+  try decode_json (J.from_file path) with Yojson.Json_error e -> Error [ e ]
 
 let rec check_value_type (v : I.value) expected =
   match (expected, v.it) with
@@ -1257,28 +1269,35 @@ let audit t =
     records;
   primary
 
-let check t = protect (fun () -> ignore (audit t))
+(* [t] is abstract and its JSON is immutable. Both decode and audit verify
+   the content digest. Cache only roots from a completed structural audit. *)
+let checked_roots t =
+  match t.checked_roots with
+  | Some roots -> roots
+  | None ->
+      let r = audit t in
+      let roots =
+        List.map
+          (fun id ->
+            let n = List.find (fun n -> n.id = id) r.nodes in
+            match n.kind with
+            | KCall call -> (id, call.callee, call.inputs, n.outputs)
+            | _ -> fail "root is not a Call")
+          r.roots
+      in
+      t.checked_roots <- Some roots;
+      roots
+
+let check t = protect (fun () -> ignore (checked_roots t))
 
 let root_outputs t =
   protect (fun () ->
-      let r = audit t in
-      List.map
-        (fun id -> (id, (List.find (fun n -> n.id = id) r.nodes).outputs))
-        r.roots)
+      List.map (fun (id, _, _, outputs) -> (id, outputs)) (checked_roots t))
 
-let root_calls t =
-  protect (fun () ->
-      let r = audit t in
-      List.map
-        (fun id ->
-          let n = List.find (fun n -> n.id = id) r.nodes in
-          match n.kind with
-          | KCall call -> (id, call.callee, call.inputs, n.outputs)
-          | _ -> fail "root is not a Call")
-        r.roots)
+let root_calls t = protect (fun () -> checked_roots t)
 
 let encode ?archives ?(progress = fun _ -> ()) record =
-  match encode_unchecked ?archives ~progress record with
+  match encode_unchecked ?archives ~progress ~render:J.to_string record with
   | Error e -> Error e
   | Ok bytes -> (
       progress "decode";
@@ -1287,3 +1306,24 @@ let encode ?archives ?(progress = fun _ -> ()) record =
       | Ok archive -> (
           progress "check";
           match check archive with Error e -> Error e | Ok () -> Ok bytes))
+
+let save ?archives ?(progress = fun _ -> ()) path record =
+  let render j =
+    let ch =
+      open_out_gen
+        [ Open_wronly; Open_creat; Open_excl; Open_binary ]
+        0o644 path
+    in
+    Fun.protect ~finally:(fun () -> close_out ch) (fun () -> J.to_channel ch j)
+  in
+  match encode_unchecked ?archives ~progress ~render record with
+  | Error e -> Error e
+  | Ok () -> (
+      progress "write-release";
+      Gc.full_major ();
+      progress "decode";
+      match load path with
+      | Error e -> Error e
+      | Ok t ->
+          progress "check";
+          check t)
