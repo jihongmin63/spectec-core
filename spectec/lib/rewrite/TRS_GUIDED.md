@@ -1,5 +1,11 @@
 # Sorted 실행으로 안내한 raw TRS 성공 증인
 
+> 이 문서는 `68959259`에 보존한 sorted-guided 구현의 과거 실측이다.
+> 해당 전용 구현은 `849b32f2`에서 interpreter 공통 기록 방식으로 교체했다.
+> 새 결과는 [INTERP_GUIDED.md](INTERP_GUIDED.md)에 별도로 기록한다.
+> 이 문서의 sorted는 실행 보충식이 있는 `run --structural` 표면이며,
+> 새 실험의 순수 Analysis CTRS와 다르다. 아래 수치·원자료는 그대로 보존한다.
+
 2026-12-03 KST. 측정 당시 브랜치는 `new-rewrite`, HEAD는
 `22d2822841d358a167c0c2236823abbb1de85867`이며, 그 위 작업 트리의 구현을 측정했다.
 검증 대상은 analysis slice의 `Termination.prepare.input.rules` 그대로다.

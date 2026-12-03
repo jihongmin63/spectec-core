@@ -75,11 +75,19 @@ remain unresolved and does not suppress the raw experiment.
 
 ### Task 5: Case study and review
 
-- [ ] Run empty → typedef → action → routing → parser → init-entries serially.
-- [ ] Compare routing Decls_ok search work against preserved old artifacts.
-- [ ] Run saved-artifact replay/tamper audits and relevant regression suite.
-- [ ] Report observed outcomes and limitations; fresh code review, fix material
+- [x] Run empty → typedef → action → routing → parser → init-entries serially.
+- [x] Compare routing Decls_ok search work against preserved old artifacts.
+- [x] Run saved-artifact replay/tamper audits and relevant regression suite.
+- [x] Report observed outcomes and limitations; fresh code review, fix material
   findings, update CORE_LOGIC/todo/TRS_GUIDED and commit report.
+
+Final evidence: [INTERP_GUIDED.md](INTERP_GUIDED.md), measured implementation
+`43b31ecb`, `_test/interp-guided-final-20261203-190027/` (19 rows and 10/10 audit).
+P4 dual success remains unmet on pure Analysis. The guide orders call candidates;
+full premise/iteration scheduling, complete composite condition provenance,
+frontier checkpoints and explicit collection settings/include-content manifest
+remain limitations, not completed implementation claims. CORE_LOGIC/todo are
+ignored local orientation files; this tracked report preserves their new findings.
 
 Each task records actual commands and outcomes in the implementation ledger.
 Expected verification outcomes: tests exit 0 after an observed failing regression;
