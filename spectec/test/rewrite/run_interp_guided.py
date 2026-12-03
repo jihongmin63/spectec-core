@@ -40,8 +40,16 @@ def memory():
 def run(directory, args, wall_limit=300, rss_limit=4 * 2**30):
     directory.mkdir()
     before = memory()
-    if before['headroom'] < rss_limit + 2 * 2**30:
-        raise RuntimeError('insufficient cgroup working-memory headroom; existing jobs untouched')
+    waiting = time.monotonic()
+    waits = []
+    while before['headroom'] < rss_limit + 2 * 2**30:
+        waits.append(dict(time_kst=now(), memory=before))
+        (directory / 'resource-wait.json').write_text(json.dumps(waits, indent=2) + '\n')
+        print(json.dumps(dict(waiting_for_memory=str(directory), time_kst=now(), memory=before)), flush=True)
+        if time.monotonic() - waiting >= 1800:
+            raise RuntimeError('working-memory headroom unavailable for 30 minutes; existing jobs untouched')
+        time.sleep(15)
+        before = memory()
     command = [str(EXE), *map(str, args)]
     save(directory / 'command.json', dict(argv=command, cwd=str(ROOT), started_kst=now(), memory=before,
                                          rss_limit_bytes=rss_limit, wall_limit_s=wall_limit))
