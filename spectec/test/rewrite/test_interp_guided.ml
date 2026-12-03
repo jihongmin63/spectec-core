@@ -156,6 +156,39 @@ let () =
   print_endline "test_interp_guided: passed"
 
 let () =
+  (* A successful proof for one gensym state must not be reused at another. *)
+  let zero = a "zero" in
+  let one = app "succ" [ zero ] in
+  let two = app "succ" [ one ] in
+  let start seed = app "fresh" [ seed ] in
+  let result seed next = app "tuple" [ app "name" [ seed ]; next ] in
+  let rules =
+    [ (start zero, result zero one); (start one, result one two) ]
+  in
+  let engine =
+    G.create ~rules ~groups:[ group 0 0 1 []; group 1 1 1 [] ]
+      ~hints:(fun _ -> [])
+  in
+  let run seed next =
+    G.find engine ~timeout:1. ~max_states:100 ~start:(start seed)
+      ~accept:(( = ) (result seed next))
+  in
+  let first = run zero one in
+  assert (first.witness <> None && first.cache_hits = 0);
+  let second = run one two in
+  assert (second.witness <> None && second.cache_hits = 0);
+  let replay = Result.get_ok (T.create rules) in
+  assert (
+    T.replay replay ~start:(start one) (Option.get second.witness).trace
+    = Ok (result one two));
+  let repeated = run zero one in
+  assert (repeated.cache_hits > 0);
+  assert (
+    T.replay replay ~start:(start zero) (Option.get repeated.witness).trace
+    = Ok (result zero one));
+  print_endline "test_interp_guided: proof cache preserves raw gensym state"
+
+let () =
   (* The left child can keep reducing forever. The recorded right-child
      subtrace reaches the consumer without normalizing that left child. *)
   let loop = app "loop" [ a "zero" ] in
