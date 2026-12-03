@@ -1,5 +1,8 @@
 # Interpreter 기록을 공통 안내로 사용한 성공 증인 실험
 
+이 문서는 `43b31ecb`의 보존된 측정이다. 전제·반복 subtrace 안내 및 archive 비용의
+후속 구현·실측은 [후속 보고서](INTERP_GUIDED_SUBTRACE.md)에 기록한다.
+
 2026-12-03 KST. `new-rewrite`, 측정 구현 `43b31ecb18144340a3262005ab8fe91a55bc34dd`.
 작업 트리는 `/root/spectec-core/.worktrees/rewrite-trs-run`이다.
 [승인된 설계](INTERP_GUIDED_DESIGN.md)와 [구현 계획](INTERP_GUIDED_PLAN.md)에 따라
