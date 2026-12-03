@@ -151,6 +151,48 @@ increase coverage.
   \label{fig:budget}
 \end{figure}
 
+% SOURCE: data/2026-12-03/figure-metadata.json, verdict-counts.tsv,
+% symbol-verdicts.tsv, and matrix-order.tsv. These figures use the later
+% frozen snapshot; the preceding tables and time curves retain December 2.
+Figures~\ref{fig:termination-verdicts} and~\ref{fig:termination-matrix}
+show a later progress snapshot, frozen on December 3, 2026, at
+16:29:51 KST, with 4,765 of 6,120 recorded outcomes (77.9\%).
+Their cutoff is separate from the December 2 tables and proof-time curves.
+Both figures retain every configured definition and separate functions
+from relations. Here, \emph{Other} combines all recorded outcomes other
+than \texttt{YES}, \texttt{MAYBE}, and \texttt{NO}, including timeouts;
+\emph{Pending} denotes an unrecorded definition--checker pair.
+No \texttt{NO} is recorded in this snapshot.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[page=1,width=\linewidth]{figures/termination-verdicts-20261203.pdf}
+  \caption{Termination verdict distribution at the December 3 snapshot.
+    Each bar includes all 795 functions or 225 relations, including pending
+    checks. The right-hand columns report proved and recorded counts.
+    Different completion rates limit comparisons between checkers.}
+  \Description{Two panels of six stacked horizontal bars, one for functions
+    and one for relations. Blue is YES, amber is MAYBE, red is NO, gray is
+    Other, and hatching is Pending. NaTT++ proves 689 functions and 28
+    relations; all NaTT++ and NTI checks have recorded outcomes.}
+  \label{fig:termination-verdicts}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[page=2,width=\linewidth]{figures/termination-verdicts-20261203.pdf}
+  \caption{Verdicts for all 1,020 definitions at the December 3 snapshot.
+    Each column is one definition and each row is one checker, yielding
+    6,120 cells. Within each kind, columns are ordered by decreasing number
+    of \texttt{YES} answers, then by the set of proving checkers and name;
+    every checker shares the same column order.}
+  \Description{Two categorical matrices with six checker rows each.
+    The function panel has 795 columns and the relation panel has 225.
+    Colors distinguish YES, MAYBE, NO, Other, and Pending. Shared columns
+    expose checker disagreements and gaps in the ongoing measurement.}
+  \label{fig:termination-matrix}
+\end{figure}
+
 Grouping definitions by their archived CTRS slice sizes identifies where
 proof coverage remains limited (Table~\ref{tab:size}).
 These sizes precede unraveling; the incomplete run does not isolate
