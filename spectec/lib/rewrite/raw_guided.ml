@@ -205,9 +205,19 @@ let find t ~timeout ~max_states ~start ~accept =
             in
             let tail_scope =
               match (t.guidance, w.trace) with
-              | Some g, first :: _ when first.T.position = [] -> (
+              | Some g, first :: _ -> (
+                  let rec at term = function
+                    | [] -> Some term
+                    | i :: rest -> (
+                        match term with
+                        | R.App (_, args) ->
+                            Option.bind (List.nth_opt args i) (fun child ->
+                                at child rest)
+                        | _ -> None)
+                  in
                   match
-                    List.assoc_opt first.rule (g.candidates scope start)
+                    Option.bind (at start first.T.position) (fun subject ->
+                        List.assoc_opt first.rule (g.candidates scope subject))
                   with
                   | Some chosen -> chosen
                   | None -> scope)

@@ -649,6 +649,36 @@ let guidance t =
         Hashtbl.add frontier id xs;
         xs
   in
+  (* Folding moves earlier producers into later conditions. After entering a
+     nested call, retain its enclosing committed subtraces for those prerequisites
+     and for the siblings that remain at other target positions. *)
+  let parents = Hashtbl.create (Hashtbl.length t.scopes) in
+  Hashtbl.iter
+    (fun id s ->
+      List.iter (fun child -> Hashtbl.replace parents child id) s.children)
+    t.scopes;
+  let inherited = Hashtbl.create 8192 in
+  let rec scope_calls id =
+    match Hashtbl.find_opt inherited id with
+    | Some xs -> xs
+    | None ->
+        let own = id :: calls id in
+        let outer =
+          Option.fold ~none:[] ~some:scope_calls (Hashtbl.find_opt parents id)
+        in
+        let seen = Hashtbl.create 32 in
+        let xs =
+          List.filter
+            (fun id ->
+              if Hashtbl.mem seen id then false
+              else (
+                Hashtbl.add seen id ();
+                true))
+            (own @ outer)
+        in
+        Hashtbl.add inherited id xs;
+        xs
+  in
   let candidates scope subject =
     match subject with
     | R.Var _ -> []
@@ -675,7 +705,7 @@ let guidance t =
                   |> List.concat_map (fun e -> e.calls)
                 in
                 exact false d @ exact true (Lazy.force ds)
-            | Some id -> id :: calls id
+            | Some id -> scope_calls id
           in
           let found =
             List.find_map
@@ -726,7 +756,7 @@ let guidance t =
         b
   in
   let positions scope term =
-    let allowed = Option.map (fun id -> id :: calls id) scope in
+    let allowed = Option.map scope_calls scope in
     let found = ref [] in
     let rec walk rev_path term =
       if relevant term then

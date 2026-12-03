@@ -154,3 +154,93 @@ let () =
   assert (
     Result.is_error (C.decode (String.sub bytes 0 (String.length bytes - 1))));
   print_endline "test_interp_guided: passed"
+
+let () =
+  (* The left child can keep reducing forever. The recorded right-child
+     subtrace reaches the consumer without normalizing that left child. *)
+  let loop = app "loop" [ a "zero" ] in
+  let subject = app "pair" [ loop; a "task" ] in
+  let rules =
+    [
+      (a "start", app "u" [ subject ]);
+      (app "u" [ app "pair" [ loop; a "ok" ] ], a "yes");
+      (app "loop" [ v "x" ], app "loop" [ app "s" [ v "x" ] ]);
+      (a "task", a "ok");
+    ]
+  in
+  let groups = [ group 0 0 2 [ 0 ]; group 1 2 1 []; group 2 3 1 [] ] in
+  let engine () = G.create ~rules ~groups ~hints:(fun _ -> []) in
+  let find engine =
+    G.find engine ~timeout:2. ~max_states:100 ~start:(a "start")
+      ~accept:(( = ) (a "yes"))
+  in
+  assert ((find (engine ())).reason = "STATE_LIMIT");
+  let guided =
+    G.with_guidance (engine ())
+      {
+        positions =
+          (fun _ term -> if term = subject then [ ([ 1 ], 42) ] else []);
+        candidates =
+          (fun _ term -> if term = a "task" then [ (3, Some 42) ] else []);
+        condition = (fun scope ~producer:_ ~consumer:_ -> scope);
+      }
+  in
+  let result = find guided in
+  let proof = Option.get result.witness in
+  assert (result.position_hints = 1);
+  assert (
+    List.map (fun (s : T.step) -> (s.rule, s.position)) proof.trace
+    = [ (0, []); (3, [ 0; 1 ]); (1, []) ]);
+  assert (
+    T.replay (Result.get_ok (T.create rules)) ~start:(a "start") proof.trace
+    = Ok (a "yes"));
+  print_endline
+    "test_interp_guided: recorded nested position bypasses divergent sibling \
+     with exact replay"
+
+let () =
+  let loop = app "loop" [ a "zero" ] in
+  let pair x = app "pair" [ loop; x ] in
+  let rules =
+    [
+      (a "start", pair (a "f"));
+      (a "f", a "g");
+      (a "g", a "ok");
+      (app "loop" [ v "x" ], app "loop" [ app "s" [ v "x" ] ]);
+    ]
+  in
+  let engine =
+    G.create ~rules
+      ~groups:(List.init 4 (fun i -> group i i 1 []))
+      ~hints:(fun _ -> [])
+  in
+  let engine =
+    G.with_guidance engine
+      {
+        candidates =
+          (fun _ term ->
+            if term = a "start" then [ (0, Some 0) ]
+            else if term = a "f" then [ (1, Some 10) ]
+            else if term = a "g" then [ (2, Some 11) ]
+            else []);
+        condition = (fun scope ~producer:_ ~consumer:_ -> scope);
+        positions =
+          (fun scope term ->
+            if scope = Some 0 && term = pair (a "f") then [ ([ 1 ], 10) ]
+            else if scope = Some 10 && term = pair (a "g") then [ ([ 1 ], 11) ]
+            else []);
+      }
+  in
+  let result =
+    G.find engine ~timeout:2. ~max_states:100 ~start:(a "start")
+      ~accept:(( = ) (pair (a "ok")))
+  in
+  let proof = Option.get result.witness in
+  assert (
+    List.map (fun (s : T.step) -> (s.rule, s.position)) proof.trace
+    = [ (0, []); (1, [ 1 ]); (2, [ 1 ]) ]);
+  assert (
+    T.replay (Result.get_ok (T.create rules)) ~start:(a "start") proof.trace
+    = Ok (pair (a "ok")));
+  print_endline
+    "test_interp_guided: nested producer scope survives its RHS continuation"
