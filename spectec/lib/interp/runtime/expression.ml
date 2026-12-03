@@ -7,6 +7,7 @@ open Il.Expression
 open Il
 open Envs.Make
 module Typ = Envs.Il.Typ
+module Observation = Instrumentation_api.Success_derivation
 
 module type Context = sig
   type t
@@ -15,6 +16,11 @@ module type Context = sig
   module Func : sig
     type t
   end
+
+  val observation_state : t -> int
+
+  val observation_snapshot :
+    t -> Instrumentation_api.Success_derivation.snapshot
 
   val find_value_exn : t -> var:Envs.Interp.Var.t -> Lang.Il.value
   val opaque_types : t -> Opaque_types.t
@@ -68,6 +74,38 @@ module Make (Ctx : Context) = struct
     Ctx.set_values ctx ~bindings
 
   let rec assign_exp (ctx : Ctx.t) ~(exp : exp) ~(value : value) : Ctx.t =
+    Observation.observe
+      ~kind:(fun () -> Binding (Observation.plain_expression exp))
+      ~source:(fun () -> Observation.source_of exp)
+      ~at:exp.at
+      ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+      ~state:(fun () -> Ctx.observation_state ctx)
+      ~success:(fun _ -> true)
+      ~after:Ctx.observation_snapshot
+      ~outputs:(fun _ -> [ value ])
+      (fun () ->
+        match exp.it with
+        | IterE (_, (iter, vars)) ->
+            let count =
+              match value.it with
+              | ListV vs -> List.length vs
+              | OptV v -> List.length (Option.to_list v)
+              | _ -> 0
+            in
+            Observation.observe
+              ~kind:(fun () -> Iteration { iter; inputs = vars; count })
+              ~source:(fun () -> Observation.source_of exp)
+              ~at:exp.at
+              ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+              ~state:(fun () -> Ctx.observation_state ctx)
+              ~success:(fun _ -> true)
+              ~after:Ctx.observation_snapshot
+              ~outputs:(fun _ -> [ value ])
+              (fun () -> assign_exp_unobserved ctx ~exp ~value)
+        | _ -> assign_exp_unobserved ctx ~exp ~value)
+
+  and assign_exp_unobserved (ctx : Ctx.t) ~(exp : exp) ~(value : value) : Ctx.t
+      =
     match (exp.it, value.it) with
     | VarE id, _ -> Ctx.set_value ctx ~var:(id, []) ~value
     | TupleE exps, TupleV values | ListE exps, ListV values ->
@@ -91,7 +129,12 @@ module Make (Ctx : Context) = struct
         let bindings = Ctx.collect_iteration_bindings [] ~iter:Opt ~vars in
         set_iteration_bindings ctx ~bindings ~source:value
     | IterE (exp, (Opt, vars)), OptV (Some value_inner) ->
-        let ctx_inner = assign_exp ctx ~exp ~value:value_inner in
+        let ctx_inner =
+          Observation.observe_element
+            ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+            ~after:Ctx.observation_snapshot 0
+            (fun () -> assign_exp ctx ~exp ~value:value_inner)
+        in
         let bindings =
           Ctx.collect_iteration_bindings [ ctx_inner ] ~iter:Opt ~vars
         in
@@ -99,7 +142,13 @@ module Make (Ctx : Context) = struct
     | IterE (exp, (List, vars)), ListV values ->
         let ctx_inner = Ctx.without_values ctx in
         let ctxs =
-          List.map (fun value -> assign_exp ctx_inner ~exp ~value) values
+          List.mapi
+            (fun i value ->
+              Observation.observe_element
+                ~snapshot:(fun () -> Ctx.observation_snapshot ctx_inner)
+                ~after:Ctx.observation_snapshot i
+                (fun () -> assign_exp ctx_inner ~exp ~value))
+            values
         in
         let bindings = Ctx.collect_iteration_bindings ctxs ~iter:List ~vars in
         set_iteration_bindings ctx ~bindings ~source:value
@@ -367,6 +416,17 @@ module Make (Ctx : Context) = struct
 
   let eval_exp exp ~ctx ~call_func =
     let rec eval_exp (ctx : Ctx.t) (exp : exp) : value =
+      Observation.observe
+        ~kind:(fun () -> Expression (Observation.plain_expression exp))
+        ~source:(fun () -> Observation.source_of exp)
+        ~at:exp.at
+        ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+        ~state:(fun () -> Ctx.observation_state ctx)
+        ~success:(fun _ -> true)
+        ~after:(fun _ -> Ctx.observation_snapshot ctx)
+        ~outputs:(fun value -> [ value ])
+        (fun () -> eval_exp_unobserved ctx exp)
+    and eval_exp_unobserved (ctx : Ctx.t) (exp : exp) : value =
       let at, typ = (exp.at, exp.note.typ) in
       match exp.it with
       | BoolE b -> Value.Make.bool typ b
@@ -702,7 +762,25 @@ module Make (Ctx : Context) = struct
       let ctxs_sub =
         Ctx.expand_iteration_inputs ctx ~iter ~vars |> Ctx.get_exn
       in
-      let values = List.map (fun ctx_sub -> eval_exp ctx_sub exp) ctxs_sub in
+      let values =
+        Observation.observe
+          ~kind:(fun () ->
+            Iteration { iter; inputs = vars; count = List.length ctxs_sub })
+          ~source:Observation.current_source ~at:exp.at
+          ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+          ~state:(fun () -> Ctx.observation_state ctx)
+          ~success:(fun _ -> true)
+          ~after:(fun _ -> Ctx.observation_snapshot ctx)
+          ~outputs:(fun values -> values)
+          (fun () ->
+            List.mapi
+              (fun i ctx_sub ->
+                Observation.observe_element
+                  ~snapshot:(fun () -> Ctx.observation_snapshot ctx_sub)
+                  i
+                  (fun () -> eval_exp ctx_sub exp))
+              ctxs_sub)
+      in
       let value = Ctx.collect_iteration_value values ~iter ~result_typ:typ in
       Ctx.emit_iteration ctx ~vars ~iter ~value;
       value

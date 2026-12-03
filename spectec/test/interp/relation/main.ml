@@ -13,4 +13,5 @@ let () =
   Casts.run ();
   Determinism.run ();
   Structuring.run ();
-  Value_handlers.run ()
+  Value_handlers.run ();
+  Success_derivation.run ()

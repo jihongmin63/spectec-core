@@ -1,0 +1,59 @@
+var x : nat
+var y : nat
+var z : nat
+
+dec $child(nat) : nat
+def $child(x) = $(x + 1)
+
+relation Rollback:
+  nat |- nat
+  hint(input %0)
+
+rule Rollback:
+  x |- y
+  -- if y = $child(x)
+  -- if $(y > 100)
+
+rule Rollback:
+  x |- z
+  -- if z = $child(x)
+
+
+builtin dec $fresh(nat) : nat
+builtin dec $explode(nat) : nat
+
+relation Effects:
+  nat |- nat
+  hint(input %0)
+
+rule Effects:
+  x |- y
+  -- if y = $fresh(x)
+  -- if $(y > 100)
+
+rule Effects:
+  x |- z
+  -- if z = $fresh(x)
+
+relation Explodes:
+  nat |- nat
+  hint(input %0)
+
+rule Explodes:
+  x |- $explode(x)
+
+dec $keep<X>(X) : X
+def $keep<X>(X) = X
+
+dec $one(nat) : nat
+def $one(x) = 1
+
+dec $apply(def $f(nat) : nat, nat) : nat
+def $apply(def $f, x) = $f(x)
+
+relation Arguments:
+  nat |- nat
+  hint(input %0)
+
+rule Arguments:
+  x |- $apply(def $one, $keep<nat>(x))

@@ -6,6 +6,13 @@ type t = {
     includes:string list ->
     string ->
     (Lang.Il.Value.t list, Spectec.Error.t) result;
+  typecheck_observed :
+    ?collector:Instrumentation.Success_derivation.t ->
+    spec_al:Lang.Al.spec ->
+    includes:string list ->
+    string ->
+    (Lang.Il.Value.t list, Spectec.Error.t) result
+    * Instrumentation.Success_derivation.record;
 }
 
 let registered = ref None

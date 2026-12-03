@@ -6,6 +6,7 @@ module Il = Lang.Il
 open Error
 open Attempt
 module Events = Instrumentation.Event
+module Observation = Instrumentation.Success_derivation
 module F = Format
 
 (* Structuring also identifies fallback paths by a trailing ElsePr. *)
@@ -27,10 +28,34 @@ let describe_rule (id_rel : id) (rule : rule) : string =
     F.asprintf "the rule at %s" (Location.to_string rule.at)
   else F.asprintf "rule %s/%s" id_rel.it id_rule.it
 
+let source_of_func id func =
+  let source =
+    match Observation.source_of func with
+    | Some _ as source -> source
+    | None -> (
+        match Observation.definition_source (Function id.it) with
+        | Some _ as source -> source
+        | None -> (
+            match func with
+            | Ctx.Func.Defined (_, _, clause :: _) ->
+                Option.map
+                  (fun (s : Observation.source) ->
+                    { s with candidate = None; path = [] })
+                  (Observation.source_of clause)
+            | _ -> None))
+  in
+  Observation.register_alias func source;
+  source
+
 module Expressions = Interp_runtime.Expression.Make (struct
   include Ctx
 
   type annotation = unit
+
+  let find_func_exn ctx ~id =
+    let func = Ctx.find_func_exn ctx ~id in
+    ignore (source_of_func id func);
+    func
 
   let get_exn = Attempt.unwrap_or_error
   let error = Error.error
@@ -51,6 +76,20 @@ and call_func_or_error ctx id targs args =
 (* Premise evaluation *)
 
 and eval_prem (ctx : Ctx.t) (prem : prem) : Ctx.t attempt =
+  Observation.observe
+    ~kind:(fun () -> Premise prem)
+    ~source:(fun () -> Observation.source_of prem)
+    ~at:prem.at
+    ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+    ~state:(fun () -> Ctx.observation_state ctx)
+    ~success:Result.is_ok
+    ~after:(function
+      | Ok ctx -> Ctx.observation_snapshot ctx
+      | Error _ -> Ctx.observation_snapshot ctx)
+    ~outputs:(fun _ -> [])
+    (fun () -> eval_prem_unobserved ctx prem)
+
+and eval_prem_unobserved (ctx : Ctx.t) (prem : prem) : Ctx.t attempt =
   let eval_rule_prem ctx id notexp =
     let reltyp, _ = Ctx.find_rel_exn ctx ~id in
     let exps_input, exps_output =
@@ -152,6 +191,20 @@ and eval_iter_prem (ctx : Ctx.t) (prem : prem) (iterinstr : iterinstr) :
 
 and invoke_rel (ctx : Ctx.t) (id : id) (values_input : value list) :
     value list attempt =
+  Observation.observe
+    ~kind:(fun () ->
+      Call { callee = Relation id.it; targs = []; inputs = values_input })
+    ~source:(fun () -> Observation.definition_source (Relation id.it))
+    ~at:id.at
+    ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+    ~state:(fun () -> Ctx.observation_state ctx)
+    ~success:Result.is_ok
+    ~after:(fun _ -> Ctx.observation_snapshot ctx)
+    ~outputs:(function Ok values -> values | Error _ -> [])
+    (fun () -> invoke_rel_unobserved ctx id values_input)
+
+and invoke_rel_unobserved (ctx : Ctx.t) (id : id) (values_input : value list) :
+    value list attempt =
   Instrumentation.Dispatcher.emit
     (Events.Rel_enter { id = id.it; at = id.at; inputs = values_input });
   (* Rule matching *)
@@ -169,38 +222,52 @@ and invoke_rel (ctx : Ctx.t) (id : id) (values_input : value list) :
     (ctx, prems, exps_output)
   in
   let reltyp, rules = Ctx.find_rel_exn ctx ~id in
-  let attempt_of_rule rule =
+  let attempt_of_rule (ordinal, rule) =
+    let rule = Observation.observed_rule ~ordinal rule in
     let { ruleid = id_rule; _ } = rule.it in
+    let final_ctx = ref (Ctx.for_call ctx) in
     let attempt_rule' (ctx_local : Ctx.t) (prems : prem list)
         (exps_output : exp list) : value list attempt =
       let* ctx_local = eval_prems ctx_local prems in
+      final_ctx := ctx_local;
       let values_output = eval_exps ctx_local exps_output in
       Ok values_output
     in
     let attempt_rule () : value list attempt =
-      Instrumentation.Dispatcher.emit
-        (Events.Rule_enter { id = id.it; rule_id = id_rule.it; at = id.at });
-      (* Create a subtrace for the rule *)
-      let ctx_local = Ctx.for_call ctx in
-      (* Try to match the rule *)
-      let ctx_local, prems, exps_output =
-        match_rule ctx_local reltyp rule values_input
-      in
-      (* Try evaluating the rule *)
-      let result =
-        attempt_rule' ctx_local prems exps_output
-        |> nest id.at
-             (F.asprintf "application of rule %s/%s failed" id.it id_rule.it)
-      in
-      Instrumentation.Dispatcher.emit
-        (Events.Rule_exit
-           {
-             id = id.it;
-             rule_id = id_rule.it;
-             at = id.at;
-             success = Result.is_ok result;
-           });
-      result
+      Observation.observe
+        ~kind:(fun () -> Candidate ordinal)
+        ~source:(fun () -> Observation.source_of rule)
+        ~at:rule.at
+        ~snapshot:(fun () -> Ctx.observation_snapshot (Ctx.for_call ctx))
+        ~state:(fun () -> Ctx.observation_state ctx)
+        ~success:Result.is_ok
+        ~after:(fun _ -> Ctx.observation_snapshot !final_ctx)
+        ~outputs:(function Ok values -> values | Error _ -> [])
+        (fun () ->
+          Instrumentation.Dispatcher.emit
+            (Events.Rule_enter { id = id.it; rule_id = id_rule.it; at = id.at });
+          (* Create a subtrace for the rule *)
+          let ctx_local = Ctx.for_call ctx in
+          (* Try to match the rule *)
+          let ctx_local, prems, exps_output =
+            match_rule ctx_local reltyp rule values_input
+          in
+          final_ctx := ctx_local;
+          (* Try evaluating the rule *)
+          let result =
+            attempt_rule' ctx_local prems exps_output
+            |> nest id.at
+                 (F.asprintf "application of rule %s/%s failed" id.it id_rule.it)
+          in
+          Instrumentation.Dispatcher.emit
+            (Events.Rule_exit
+               {
+                 id = id.it;
+                 rule_id = id_rule.it;
+                 at = id.at;
+                 success = Result.is_ok result;
+               });
+          result)
     in
     attempt_rule
   in
@@ -209,11 +276,14 @@ and invoke_rel (ctx : Ctx.t) (id : id) (values_input : value list) :
     check_warnf (rules <> []) id.at "relation has no rules";
     let attempt_rules () =
       let rules_fallback, rules_ordinary =
-        List.partition is_fallback_rule rules
+        List.mapi (fun i r -> (i, r)) rules
+        |> List.partition (fun (_, rule) -> is_fallback_rule rule)
       in
       let attempt_ordinary () =
         if Ctx.has_determinism_checks ctx then
-          let labelled rule = (rule, attempt_of_rule rule) in
+          let labelled ((_, rule) as indexed) =
+            (rule, attempt_of_rule indexed)
+          in
           match choice_unique (List.map labelled rules_ordinary) with
           | Unique (_, result) -> Ok result
           | Overlapping (rule_l, rule_r) ->
@@ -262,6 +332,23 @@ and invoke_func (ctx : Ctx.t) (id : id) (targs : targ list) (args : arg list) :
 
 and invoke_func_values (ctx : Ctx.t) (id : id) (targs : targ list)
     (values_input : value list) : value attempt =
+  Observation.observe
+    ~kind:(fun () ->
+      Call { callee = Function id.it; targs; inputs = values_input })
+    ~source:(fun () ->
+      match Ctx.find_func_opt ctx ~id with
+      | Some func -> source_of_func id func
+      | None -> Observation.definition_source (Function id.it))
+    ~at:id.at
+    ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+    ~state:(fun () -> Ctx.observation_state ctx)
+    ~success:Result.is_ok
+    ~after:(fun _ -> Ctx.observation_snapshot ctx)
+    ~outputs:(function Ok value -> [ value ] | Error _ -> [])
+    (fun () -> invoke_func_values_unobserved ctx id targs values_input)
+
+and invoke_func_values_unobserved (ctx : Ctx.t) (id : id) (targs : targ list)
+    (values_input : value list) : value attempt =
   Instrumentation.Dispatcher.emit
     (Events.Func_enter { id = id.it; at = id.at; inputs = values_input });
   (* Clause matching *)
@@ -300,55 +387,81 @@ and invoke_func_values (ctx : Ctx.t) (id : id) (targs : targ list)
            { id = id.it; clause_idx = 0; at = id.at; success = true });
       Ok value_output
     in
-    invoke_func_builtin' ()
+    Observation.observe
+      ~kind:(fun () -> Candidate 0)
+      ~source:(fun () ->
+        Option.map
+          (fun (s : Observation.source) -> { s with candidate = Some 0 })
+          (Observation.definition_source (Function id.it)))
+      ~at:id.at
+      ~snapshot:(fun () -> Ctx.observation_snapshot ctx)
+      ~state:(fun () -> Ctx.observation_state ctx)
+      ~success:Result.is_ok
+      ~after:(fun _ -> Ctx.observation_snapshot ctx)
+      ~outputs:(function Ok value -> [ value ] | Error _ -> [])
+      invoke_func_builtin'
   in
   (* User-defined function invocation *)
   let invoke_func_def tparams clauses =
     let attempt_of_clause idx_clause clause =
+      let clause = Observation.observed_clause ~ordinal:idx_clause clause in
+      let final_ctx = ref (Ctx.for_call ctx) in
       let attempt_clause' (ctx_local : Ctx.t) (prems : prem list)
           (exp_output : exp) : value attempt =
         let* ctx_local = eval_prems ctx_local prems in
+        final_ctx := ctx_local;
         let value_output = eval_exp ctx_local exp_output in
         Ok value_output
       in
       let attempt_clause () : value attempt =
-        Instrumentation.Dispatcher.emit
-          (Events.Clause_enter
-             { id = id.it; clause_idx = idx_clause; at = id.at });
-        (* Create a subtrace for the clause *)
-        let ctx_local = Ctx.for_call ctx in
-        (* Add type arguments to the context *)
-        checkf
-          (List.length targs = List.length tparams)
-          id.at "arity mismatch in type arguments";
-        let typdef_bindings =
-          List.map2
-            (fun tparam targ -> (tparam, ([], PlainT targ $ targ.at)))
-            tparams targs
-        in
-        let ctx_local =
-          Ctx.add_typdefs_exn ctx_local ~bindings:typdef_bindings
-        in
-        (* Try to match the clause *)
-        let ctx_local, args_input, prems, exp_output =
-          match_clause ctx ctx_local clause values_input
-        in
-        (* Try evaluating the clause *)
-        let result =
-          attempt_clause' ctx_local prems exp_output
-          |> nest id.at
-               (F.asprintf "application of clause %s%s failed" id.it
-                  (Il.Print.string_of_args args_input))
-        in
-        Instrumentation.Dispatcher.emit
-          (Events.Clause_exit
-             {
-               id = id.it;
-               clause_idx = idx_clause;
-               at = id.at;
-               success = Result.is_ok result;
-             });
-        result
+        Observation.observe
+          ~kind:(fun () -> Candidate idx_clause)
+          ~source:(fun () -> Observation.source_of clause)
+          ~at:clause.at
+          ~snapshot:(fun () -> Ctx.observation_snapshot (Ctx.for_call ctx))
+          ~state:(fun () -> Ctx.observation_state ctx)
+          ~success:Result.is_ok
+          ~after:(fun _ -> Ctx.observation_snapshot !final_ctx)
+          ~outputs:(function Ok value -> [ value ] | Error _ -> [])
+          (fun () ->
+            Instrumentation.Dispatcher.emit
+              (Events.Clause_enter
+                 { id = id.it; clause_idx = idx_clause; at = id.at });
+            (* Create a subtrace for the clause *)
+            let ctx_local = Ctx.for_call ctx in
+            (* Add type arguments to the context *)
+            checkf
+              (List.length targs = List.length tparams)
+              id.at "arity mismatch in type arguments";
+            let typdef_bindings =
+              List.map2
+                (fun tparam targ -> (tparam, ([], PlainT targ $ targ.at)))
+                tparams targs
+            in
+            let ctx_local =
+              Ctx.add_typdefs_exn ctx_local ~bindings:typdef_bindings
+            in
+            (* Try to match the clause *)
+            let ctx_local, args_input, prems, exp_output =
+              match_clause ctx ctx_local clause values_input
+            in
+            final_ctx := ctx_local;
+            (* Try evaluating the clause *)
+            let result =
+              attempt_clause' ctx_local prems exp_output
+              |> nest id.at
+                   (F.asprintf "application of clause %s%s failed" id.it
+                      (Il.Print.string_of_args args_input))
+            in
+            Instrumentation.Dispatcher.emit
+              (Events.Clause_exit
+                 {
+                   id = id.it;
+                   clause_idx = idx_clause;
+                   at = id.at;
+                   success = Result.is_ok result;
+                 });
+            result)
       in
       attempt_clause
     in
@@ -444,20 +557,27 @@ let global_definition_of_def ~opaque_types (def : def) : Ctx.Global.definition =
         match param.it with ExpP typ -> typ | DefP _ -> FuncT $ param.at)
       params
   in
-  match def.it with
-  | TypD { synid = id; tparams; deftyp } ->
-      (match Opaque_types.check_declaration opaque_types ~id ~deftyp with
-      | Ok () -> ()
-      | Error message -> error id.at message);
-      Ctx.Global.Syntax (id, (tparams, deftyp))
-  | RelD { relid = id; reltyp; rules } ->
-      Ctx.Global.Relation (id, (reltyp, rules))
-  | BuiltinDecD { defid = id; tparams; params; typ; _ } ->
-      Ctx.Global.Function
-        (id, Ctx.Func.Builtin (tparams, input_types params, typ))
-  | DecD { defid = id; tparams; params; clauses; _ } ->
-      Ctx.Global.Function
-        (id, Ctx.Func.Defined (tparams, input_types params, clauses))
+  let definition =
+    match def.it with
+    | TypD { synid = id; tparams; deftyp } ->
+        (match Opaque_types.check_declaration opaque_types ~id ~deftyp with
+        | Ok () -> ()
+        | Error message -> error id.at message);
+        Ctx.Global.Syntax (id, (tparams, deftyp))
+    | RelD { relid = id; reltyp; rules } ->
+        Ctx.Global.Relation (id, (reltyp, rules))
+    | BuiltinDecD { defid = id; tparams; params; typ; _ } ->
+        Ctx.Global.Function
+          (id, Ctx.Func.Builtin (tparams, input_types params, typ))
+    | DecD { defid = id; tparams; params; clauses; _ } ->
+        Ctx.Global.Function
+          (id, Ctx.Func.Defined (tparams, input_types params, clauses))
+  in
+  (match definition with
+  | Ctx.Global.Function (_, func) ->
+      Observation.register_alias func (Observation.source_of def)
+  | _ -> ());
+  definition
 
 let context_of_spec (spec : spec) ~builtins ~cache ~opaque_types
     ~check_determinism : Ctx.t =

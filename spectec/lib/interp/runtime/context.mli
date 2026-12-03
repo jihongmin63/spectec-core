@@ -124,6 +124,11 @@ end) : sig
     f:(t -> bool) ->
     bool Common.Attempt.attempt
 
+  val observation_state : t -> int
+
+  val observation_snapshot :
+    t -> Instrumentation_api.Success_derivation.snapshot
+
   val has_determinism_checks : t -> bool
   val opaque_types : t -> Opaque_types.t
   val has_builtin : t -> id:Lang.Il.id -> bool

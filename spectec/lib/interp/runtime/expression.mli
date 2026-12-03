@@ -8,6 +8,11 @@ module type Context = sig
     type t
   end
 
+  val observation_state : t -> int
+
+  val observation_snapshot :
+    t -> Instrumentation_api.Success_derivation.snapshot
+
   val find_value_exn : t -> var:Envs.Interp.Var.t -> Lang.Il.value
   val opaque_types : t -> Opaque_types.t
   val find_typdef_exn : t -> id:Common.Domain.TId.t -> Envs.Il.Typdef.t

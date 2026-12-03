@@ -27,8 +27,15 @@ module Table = Hashtbl.Make (Entry)
 type t = {
   is_impure_func : string -> bool;
   is_impure_rel : string -> bool;
-  func_cache : Il.Value.t Table.t ref;
-  rel_cache : Il.Value.t list Table.t ref;
+  func_cache :
+    (Il.Value.t * Instrumentation_api.Success_derivation.cache_reference option)
+    Table.t
+    ref;
+  rel_cache :
+    (Il.Value.t list
+    * Instrumentation_api.Success_derivation.cache_reference option)
+    Table.t
+    ref;
   state_version : int ref;
 }
 
@@ -45,22 +52,38 @@ let make ~is_impure_func ~is_impure_rel ~state_version =
 let with_cache_unconditional cache (id, values) compute =
   let key = (id, values) in
   match Table.find_opt !cache key with
-  | Some v -> (Ok v, true)
+  | Some (v, reference) ->
+      Instrumentation_api.Success_derivation.note_cache reference;
+      (Ok v, true)
   | None ->
       let result = compute () in
-      (match result with Ok v -> Table.add !cache key v | _ -> ());
+      (match result with
+      | Ok v ->
+          Table.add !cache key
+            ( v,
+              Instrumentation_api.Success_derivation.current_cache_reference ()
+            )
+      | _ -> ());
       (result, false)
 
 (* Cache with purity guard — only store if no side effects occurred *)
 let with_cache_guarded version cache (id, values) compute =
   let key = (id, values) in
   match Table.find_opt !cache key with
-  | Some v -> (Ok v, true)
+  | Some (v, reference) ->
+      Instrumentation_api.Success_derivation.note_cache reference;
+      (Ok v, true)
   | None ->
       let snap = !version in
       let result = compute () in
       (if !version = snap then
-         match result with Ok v -> Table.add !cache key v | _ -> ());
+         match result with
+         | Ok v ->
+             Table.add !cache key
+               ( v,
+                 Instrumentation_api.Success_derivation.current_cache_reference
+                   () )
+         | _ -> ());
       (result, false)
 
 let with_func_cache t (id, values) compute =

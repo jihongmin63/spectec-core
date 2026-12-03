@@ -103,6 +103,24 @@ struct
     check_determinism : bool;
   }
 
+  let observation_state ctx = !(ctx.cache.state_version)
+
+  let observation_snapshot ctx : Instrumentation_api.Success_derivation.snapshot
+      =
+    let module D = Instrumentation_api.Success_derivation in
+    D.cached_snapshot ctx.local (fun () ->
+        {
+          values =
+            List.map
+              (fun ((id, iters), value) -> D.{ id; iters; value })
+              (VEnv.bindings ctx.local.values);
+          types = TDEnv.bindings ctx.local.syntaxes;
+          functions =
+            List.map
+              (fun (id, func) -> (id, D.source_of func))
+              (FIdMap.bindings ctx.local.functions);
+        })
+
   let empty_local =
     { syntaxes = TDEnv.empty; functions = FIdMap.empty; values = VEnv.empty }
 
@@ -312,22 +330,45 @@ struct
 
   let iteration_outputs ctx ~iterinstr:Al.{ iter; vars_input; vars_output } ~f =
     let* ctxs = expand_iteration_inputs ctx ~iter ~vars:vars_input in
-    let* ctxs_output_rev =
-      List.fold_left
-        (fun ctxs_output_rev ctx ->
-          let* ctxs_output_rev = ctxs_output_rev in
-          let* ctx_output = f ctx in
-          Ok (ctx_output :: ctxs_output_rev))
-        (Ok []) ctxs
-    in
-    let ctxs_output = List.rev ctxs_output_rev in
-    let bindings =
-      collect_iteration_bindings ctxs_output ~iter ~vars:vars_output
-    in
-    List.iter
-      (fun (_, value) -> emit_iteration ctx ~vars:vars_input ~iter ~value)
-      bindings;
-    Ok bindings
+    let module D = Instrumentation_api.Success_derivation in
+    D.observe
+      ~kind:(fun () ->
+        Iteration { iter; inputs = vars_input; count = List.length ctxs })
+      ~source:D.current_source ~at:Location.Unknown
+      ~snapshot:(fun () -> observation_snapshot ctx)
+      ~state:(fun () -> !(ctx.cache.state_version))
+      ~success:Result.is_ok
+      ~after:(function
+        | Ok bindings -> observation_snapshot (set_values ctx ~bindings)
+        | Error _ -> observation_snapshot ctx)
+      ~outputs:(function Ok bindings -> List.map snd bindings | Error _ -> [])
+      (fun () ->
+        let* ctxs_output_rev =
+          List.fold_left
+            (fun ctxs_output_rev (index, ctx) ->
+              let* ctxs_output_rev = ctxs_output_rev in
+              let* ctx_output =
+                D.observe_element
+                  ~snapshot:(fun () -> observation_snapshot ctx)
+                  ~success:Result.is_ok
+                  ~after:(function
+                    | Ok ctx -> observation_snapshot ctx
+                    | Error _ -> observation_snapshot ctx)
+                  index
+                  (fun () -> f ctx)
+              in
+              Ok (ctx_output :: ctxs_output_rev))
+            (Ok [])
+            (List.mapi (fun i ctx -> (i, ctx)) ctxs)
+        in
+        let ctxs_output = List.rev ctxs_output_rev in
+        let bindings =
+          collect_iteration_bindings ctxs_output ~iter ~vars:vars_output
+        in
+        List.iter
+          (fun (_, value) -> emit_iteration ctx ~vars:vars_input ~iter ~value)
+          bindings;
+        Ok bindings)
 
   let eval_iterations ctx ~iterinstrs ~f =
     let iterate body iterinstr ctx =
