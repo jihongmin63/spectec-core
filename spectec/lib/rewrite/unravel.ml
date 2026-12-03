@@ -50,24 +50,24 @@ let subset (xs : string list) (ys : string list) : bool =
    take the first condition whose evaluated side is fully bound, then treat its
    pattern side as a binder. [None] on a residue nothing can bind (a cycle). *)
 let schedule_conds (lhs_vars : string list) (conds : R.cond list) :
-    R.cond list option =
+    (int * R.cond) list option =
   let rec go bound pending acc =
     match pending with
     | [] -> Some (List.rev acc)
     | _ -> (
         let rec take before = function
           | [] -> None
-          | ((s, _) as c) :: after ->
+          | ((_, (s, _)) as c) :: after ->
               if subset (vars_of s) bound then
                 Some (c, List.rev_append before after)
               else take (c :: before) after
         in
         match take [] pending with
         | None -> None
-        | Some (((_, pat) as c), rest) ->
+        | Some (((_, (_, pat)) as c), rest) ->
             go (bound @ vars_of pat) rest (c :: acc))
   in
-  go lhs_vars conds []
+  go lhs_vars (List.mapi (fun i c -> (i, c)) conds) []
 
 (* What the chain step CARRIES across a condition: the lhs VARIABLES, as direct
    arguments of [u_i]. The alternative -- wrapping the lhs argument list
@@ -106,7 +106,17 @@ let schedule_conds (lhs_vars : string list) (conds : R.cond list) :
    identical: a divergence there would make the two surfaces prove different
    systems while claiming to be the same one. *)
 
+(** Zero-based provenance of one source rule's contiguous raw TRS chain.
+    [condition_order] lists the original condition indices in binding order. *)
+type rule_origin = {
+  source_rule : int;
+  first_trs_rule : int;
+  rule_count : int;
+  condition_order : int list;
+}
+
 type unraveled = {
+  provenance : rule_origin list;
   unconditional : (R.term * R.term) list;
   defines : (string * string) list;
   steps : int;
@@ -119,6 +129,8 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
     let counter = ref 0 in
     let owise = ref 0 in
     let emitted = ref [] in
+    let emitted_count = ref 0 in
+    let provenance = ref [] in
     (* Which CTRS symbol each emitted symbol came from: a defined head from
        itself, a chain helper from the head of the rule whose condition
        introduced it. A helper's NUMBER is assigned by a counter over the whole
@@ -131,13 +143,18 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
     let define sym origin =
       if origin <> "" then Hashtbl.replace defines sym origin
     in
-    let emit lhs rhs = emitted := (lhs, rhs) :: !emitted in
-    List.iter
-      (fun (r : R.rule) ->
+    let emit lhs rhs =
+      emitted := (lhs, rhs) :: !emitted;
+      incr emitted_count
+    in
+    List.iteri
+      (fun source_rule (r : R.rule) ->
+        let first_trs_rule = !emitted_count in
+        let condition_order = ref [] in
         if r.owise then incr owise;
         let origin = Option.value (R.defined_head r) ~default:"" in
         define origin origin;
-        match r.conds with
+        (match r.conds with
         | [] -> emit r.lhs r.rhs
         | conds ->
             let args = match r.lhs with R.App (_, a) -> a | R.Var _ -> [] in
@@ -153,10 +170,11 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
                        ("unorderable conditions in a rule for "
                        ^ Option.value (R.defined_head r) ~default:"?"))
             in
+            condition_order := List.map fst ordered;
             let bound = ref [] in
             let cur = ref r.lhs in
             List.iter
-              (fun (s, pat) ->
+              (fun (_, (s, pat)) ->
                 incr counter;
                 let i = !counter in
                 let u = Printf.sprintf "u_%d" i in
@@ -170,7 +188,15 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
                   (vars_of pat);
                 cur := R.App (u, pat :: carried))
               ordered;
-            emit !cur r.rhs)
+            emit !cur r.rhs);
+        provenance :=
+          {
+            source_rule;
+            first_trs_rule;
+            rule_count = !emitted_count - first_trs_rule;
+            condition_order = !condition_order;
+          }
+          :: !provenance)
       t.R.rules;
     let rules = List.rev !emitted in
     (* Every rhs variable must be lhs-bound, or the TRS is malformed. *)
@@ -190,6 +216,7 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
       rules;
     Ok
       {
+        provenance = List.rev !provenance;
         unconditional = rules;
         defines =
           List.sort compare

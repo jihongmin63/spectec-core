@@ -43,11 +43,21 @@ type stats = {
 
 val string_of_stats : stats -> string
 
+(** Zero-based provenance of one source rule's contiguous raw TRS chain.
+    [condition_order] lists the original condition indices in binding order. *)
+type rule_origin = {
+  source_rule : int;
+  first_trs_rule : int;
+  rule_count : int;
+  condition_order : int list;
+}
+
 (** One unraveled system before any surface's spelling. Shared with {!Itrs},
     which spells the same rules with integer constraints -- the chain
     construction and its coverage checks must not diverge between the two
     surfaces, or they would prove different systems under the same name. *)
 type unraveled = {
+  provenance : rule_origin list;
   unconditional : (Rewrite_system.term * Rewrite_system.term) list;
   defines : (string * string) list;
       (** every symbol the unraveling defines, paired with the CTRS symbol whose

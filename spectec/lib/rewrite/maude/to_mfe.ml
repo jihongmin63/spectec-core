@@ -113,7 +113,8 @@ let prune_signature_view ~sg ~(used : (string * int) list) ~typed_rules
    nothing loaded -- Full Maude's parenthesized form is not valid input there.
    Signature pruning is documented in to_mfe.mli. *)
 let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
-    ?(prune_signature = false) ?sig_rules (orig : spec) (sys : R.t) : string =
+    ?(prune_signature = false) ?(rule_labels = false) ?sig_rules (orig : spec)
+    (sys : R.t) : string =
   if prune_signature && not full_maude then
     invalid_arg "To_mfe.module_of_system: prune_signature requires full_maude";
   (* [sys] is built from the defunctionalized spec ({!Pipeline}), so signature
@@ -382,7 +383,7 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
     buf_line b
       ("  op " ^ MI.id Maude_run.batch_sep ^ " : -> " ^ MS.val_sort ^ " .");
   buf_line b "";
-  let emit (r, vs) =
+  let emit index (r, vs) =
     let line =
       if full_maude then print_rule vs r
       else
@@ -392,9 +393,17 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
            be [reduce]d directly. *)
         To_maude.print_rule ~scalars:Structural vs defined_heads r
     in
+    let line =
+      if rule_labels then
+        let split = String.index line ' ' in
+        String.sub line 0 split
+        ^ Printf.sprintf " [sg-%d] :" index
+        ^ String.sub line split (String.length line - split)
+      else line
+    in
     buf_line b ("  " ^ line)
   in
-  List.iter emit typed_rules;
+  List.iteri emit typed_rules;
   if (not full_maude) && stuck_arities <> [] then (
     buf_line b "";
     List.iter (buf_line b) (To_maude.stuck_head_eqs stuck_arities));

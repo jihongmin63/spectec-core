@@ -20,6 +20,10 @@
     touches the rules, so a checker's verdict is preserved; without it every
     slice carries the whole ~460-sort P4 signature.
 
+    [rule_labels] (default [false]) labels each original [sys.rules] equation
+    [sg-N] using its zero-based index. Execution-only mirror, stuckness, and
+    [eqg] fallback equations remain unlabelled.
+
     [sig_rules] are the rules the signature is recovered from (default: [sys]'s
     own) -- pass the whole system when [sys] is a slice, as {!Mfe.check} does.
 *)
@@ -27,6 +31,7 @@ val module_of_system :
   ?module_name:string ->
   ?full_maude:bool ->
   ?prune_signature:bool ->
+  ?rule_labels:bool ->
   ?sig_rules:Rewrite_system.rule list ->
   Lang.Al.spec ->
   Rewrite_system.t ->
