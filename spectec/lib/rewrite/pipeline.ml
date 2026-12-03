@@ -7,7 +7,9 @@ let memo : (Lang.Al.spec * Lang.Al.spec) option ref = ref None
 
 let prepare spec =
   match !memo with
-  | Some (source, prepared) when source == spec || prepared == spec -> prepared
+  | Some (source, prepared)
+    when (source == spec || prepared == spec) && not (Provenance.enabled ()) ->
+      prepared
   | _ ->
       let prepared =
         spec |> Defunctionalize.defunctionalize |> Monomorphize.monomorphize
@@ -24,7 +26,7 @@ let analysis_surface spec system =
     (* Folding can prepend an isStuckHead guard ahead of its binder.
        Reflection reads conditions in binding order, so schedule it here. *)
     |> Crc_surface.order_conds
-    |> Reflect.align_guards ctx
+    |> Provenance.system_map "Reflect.align_guards" (Reflect.align_guards ctx)
   in
   Reflect.owise ctx ~effectful:(Gensym.effectful_syms system) system
   |> Crc_surface.order_conds
@@ -40,7 +42,8 @@ let compile ~target spec =
     To_ctrs.of_spec ~scalars
       ~extra_defs:(Builtin.rules_of_builtins ~scalars spec)
       spec
-    |> Gensym.thread ~scalars |> Rewrite_system.orient_conds
+    |> Gensym.thread ~scalars
+    |> Provenance.system_map "orient_conds" Rewrite_system.orient_conds
   in
   let system =
     match target with
@@ -48,5 +51,13 @@ let compile ~target spec =
     | Execution -> system
   in
   { spec; system }
+
+let compile_with_provenance ~target source =
+  let spec, system, journal =
+    Provenance.capture source (fun () ->
+        let c = compile ~target source in
+        (c.spec, c.system))
+  in
+  ({ spec; system }, journal)
 
 let def_symbols spec = To_ctrs.def_symbols (prepare spec)

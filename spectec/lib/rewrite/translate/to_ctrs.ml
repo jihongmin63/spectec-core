@@ -1432,7 +1432,9 @@ module Helper_defs = struct
   let mem (t : t) (sym : string) : bool = Hashtbl.mem t sym
 
   let add (t : t) (sym : string) (rules : R.rule list) : unit =
-    if not (mem t sym) then Hashtbl.add t sym rules
+    if not (mem t sym) then
+      Hashtbl.add t sym (Provenance.generated "To_ctrs.helper" rules)
+    else Provenance.reuse "To_ctrs.helper.reuse" (Hashtbl.find t sym)
 
   let rules (t : t) : R.rule list =
     Hashtbl.fold (fun _ rules acc -> rules @ acc) t []
@@ -1485,34 +1487,139 @@ let blocks_of_def (def : def) : (exp list * exp list * prem list) list =
      with [Some ctx] instead emits a fused-named definition while the helper
      body calls the bare name, leaving that call undefined (and the fused
      definition unreachable, hence pruned). *)
+(* Source child numbering agrees with Success_derivation: syntax order, not
+   OCaml's evaluation order of the callbacks in Exp_map.map_subexps. Helper
+   discovery still visits the old order, so recording never reorders rules. *)
+let source_children (e : exp) =
+  let rec path_exps (p : path) =
+    match p.it with
+    | RootP -> []
+    | DotP (p, _) -> path_exps p
+    | IdxP (p, e) -> path_exps p @ [ e ]
+    | SliceP (p, e, n) -> path_exps p @ [ e; n ]
+  in
+  match e.it with
+  | BoolE _ | NumE _ | TextE _ | VarE _ | OptE None -> []
+  | UnE (_, _, e)
+  | UpCastE (_, e)
+  | DownCastE (_, e)
+  | SubE (e, _)
+  | MatchE (e, _)
+  | LenE e
+  | DotE (e, _)
+  | OptE (Some e)
+  | IterE (e, _) ->
+      [ e ]
+  | BinE (_, _, a, b)
+  | CmpE (_, _, a, b)
+  | ConsE (a, b)
+  | CatE (a, b)
+  | MemE (a, b)
+  | IdxE (a, b) ->
+      [ a; b ]
+  | TupleE es | ListE es -> es
+  | CaseE ne -> Mixfix.args ne
+  | StrE fs -> List.map snd fs
+  | SliceE (a, b, c) -> [ a; b; c ]
+  | UpdE (a, p, b) -> (a :: path_exps p) @ [ b ]
+  | CallE (_, _, args) ->
+      List.filter_map
+        (fun (a : arg) -> match a.it with ExpA e -> Some e | DefA _ -> None)
+        args
+
 let iter_helper_defs ~scalars (spec : spec) : R.rule list =
   let defs = Helper_defs.create 32 in
   let add (sym, rules) = Helper_defs.add defs sym rules in
   let rec visit_exp ctx (e : exp) =
     (match iter_map_def ~scalars ctx e with Some d -> add d | None -> ());
     List.iter add (iter_proj_defs ~scalars e);
-    List.iter (visit_exp ctx) (Exp_map.subexps e.it)
+    let children = Exp_map.subexps e.it in
+    if not (Provenance.enabled ()) then List.iter (visit_exp ctx) children
+    else
+      let unused = ref (List.mapi (fun i e -> (i, e)) (source_children e)) in
+      List.iter
+        (fun e ->
+          let i, _ = List.find (fun (_, child) -> child == e) !unused in
+          unused := List.filter (fun (j, _) -> i <> j) !unused;
+          Provenance.with_path
+            [ "child"; string_of_int i ]
+            (fun () -> visit_exp ctx e))
+        children
   in
   let rec visit_prem ctx (p : prem) =
     match p.it with
     | IterPr (inner, _) ->
         List.iter add (iterpr_defs ~scalars spec ctx p);
-        visit_prem None inner
-    | _ -> List.iter (visit_exp ctx) (Exp_map.exps_of_prem p)
+        Provenance.with_path [ "body" ] (fun () -> visit_prem None inner)
+    | _ ->
+        let expressions =
+          match p.it with
+          | RelPr { notexp; _ } | RelAssertPr { call = { notexp; _ }; _ } ->
+              List.mapi
+                (fun i e -> ([ "arg"; string_of_int i ], e))
+                (Mixfix.args notexp)
+          | IfPr { cond; _ } -> [ ([ "condition" ], cond) ]
+          | LetPr (l, r) -> [ ([ "lhs" ], l); ([ "rhs" ], r) ]
+          | DebugPr e -> [ ([ "debug" ], e) ]
+          | ElsePr -> []
+          | IterPr _ -> assert false
+        in
+        List.iter
+          (fun (path, e) ->
+            Provenance.with_path path (fun () -> visit_exp ctx e))
+          expressions
   in
   List.iter
-    (fun (heads, results, prems) ->
-      let ctx = empty_ctx () in
-      let fresh = fresh_binder () in
-      (* Populate the registry (and [absorbed]) as the rule assembly does; the
+    (fun def ->
+      List.iteri
+        (fun candidate (heads, results, prems) ->
+          Provenance.with_definition def (Some candidate) [] (fun () ->
+              let ctx = empty_ctx () in
+              let fresh = fresh_binder () in
+              (* Populate the registry (and [absorbed]) as the rule assembly does; the
          resulting terms/conditions are only used for their side effects here. *)
-      List.iter (fun e -> ignore (pattern_of_exp ~scalars ~ctx fresh e)) heads;
-      ignore (conds_of_prems ~scalars spec ~ctx fresh prems);
-      List.iter (fun e -> ignore (term_of_exp ~scalars ~ctx e)) results;
-      List.iter (visit_exp (Some ctx)) heads;
-      List.iter (visit_exp (Some ctx)) results;
-      List.iter (visit_prem (Some ctx)) prems)
-    (List.concat_map blocks_of_def spec);
+              List.iter
+                (fun e -> ignore (pattern_of_exp ~scalars ~ctx fresh e))
+                heads;
+              ignore (conds_of_prems ~scalars spec ~ctx fresh prems);
+              List.iter (fun e -> ignore (term_of_exp ~scalars ~ctx e)) results;
+              let head_paths, result_paths =
+                match def.it with
+                | DecD _ ->
+                    ( List.mapi
+                        (fun i _ -> [ "argument"; string_of_int i ])
+                        heads,
+                      [ [ "body" ] ] )
+                | RelD { reltyp; _ } ->
+                    let indices =
+                      List.init
+                        (List.length (Mixfix.args (Mode.notation reltyp.it)))
+                        Fun.id
+                    in
+                    let inputs, _ = Mode.partition reltyp.it indices in
+                    let ins, outs = split_inputs inputs indices in
+                    let paths =
+                      List.map (fun i -> [ "conclusion"; string_of_int i ])
+                    in
+                    (paths ins, paths outs)
+                | _ -> assert false
+              in
+              List.iter2
+                (fun path e ->
+                  Provenance.with_path path (fun () -> visit_exp (Some ctx) e))
+                head_paths heads;
+              List.iter2
+                (fun path e ->
+                  Provenance.with_path path (fun () -> visit_exp (Some ctx) e))
+                result_paths results;
+              List.iteri
+                (fun i p ->
+                  Provenance.with_path
+                    [ "premise"; string_of_int i ]
+                    (fun () -> visit_prem (Some ctx) p))
+                prems))
+        (blocks_of_def def))
+    spec;
   Helper_defs.rules defs
 
 (* The structural subtype helpers ([subty_tup]/[subty_list]/[subty_opt]) the
@@ -1905,7 +2012,32 @@ let pattern_of_arg ~scalars ?ctx (fresh : unit -> string) (a : arg) :
 let has_otherwise (prems : prem list) : bool =
   List.exists (fun p -> match p.it with ElsePr -> true | _ -> false) prems
 
-let rule_of_clause ~scalars (orig : spec) (id : id) (clause : clause) : R.rule =
+let condition_recipes arg_groups prem_groups kept =
+  if not (Provenance.enabled ()) then []
+  else
+    let groups groups =
+      List.concat_map
+        (fun (path, cs) ->
+          List.mapi
+            (fun j ((l, r) as c) ->
+              let slots =
+                List.mapi (fun k old -> (k, old)) kept
+                |> List.filter_map (fun (k, old) ->
+                       if old == c then Some (string_of_int k) else None)
+              in
+              ( "source-condition",
+                path @ [ "local"; string_of_int j; "retained" ] @ slots,
+                [ l; r ] ))
+            cs)
+        groups
+    in
+    groups arg_groups
+    @ groups
+        (List.mapi
+           (fun i cs -> ([ "premise"; string_of_int i ], cs))
+           prem_groups)
+
+let rule_of_clause ~scalars (orig : spec) (id : id) (clause : clause) =
   let { args; body = exp; prems } = clause.it in
   let fresh = fresh_binder () in
   let ctx = empty_ctx () in
@@ -1915,17 +2047,24 @@ let rule_of_clause ~scalars (orig : spec) (id : id) (clause : clause) : R.rule =
      result iterates over, and [iter_helper_defs] populates the registry in this
      same order -- so the result's fused spines (and thus the helper symbol it
      calls) match the helper definitions. *)
-  let prem_conds = conds_of_prems ~scalars orig ~ctx fresh prems in
+  let prem_groups = List.map (conds_of_prem ~scalars orig ~ctx fresh) prems in
+  let prem_conds = List.concat prem_groups in
   let rhs = term_of_exp ~scalars ~ctx exp in
-  {
-    R.lhs = app_t (func_sym id) (List.filter_map fst arg_pairs);
-    rhs;
-    conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds);
-    owise = has_otherwise prems;
-  }
+  let conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds) in
+  ( {
+      R.lhs = app_t (func_sym id) (List.filter_map fst arg_pairs);
+      rhs;
+      conds;
+      owise = has_otherwise prems;
+    },
+    condition_recipes
+      (List.mapi
+         (fun i (_, cs) -> ([ "argument"; string_of_int i ], cs))
+         arg_pairs)
+      prem_groups conds )
 
 let rule_of_rel_rule ~scalars (orig : spec) (id : id) (inputs : int list)
-    (rl : rule) : R.rule =
+    (rl : rule) =
   let { concl = ne; prems; _ } = rl.it in
   let args = Mixfix.args ne in
   let in_args, out_args = split_inputs inputs args in
@@ -1933,25 +2072,55 @@ let rule_of_rel_rule ~scalars (orig : spec) (id : id) (inputs : int list)
   let ctx = empty_ctx () in
   let in_pairs = List.map (pattern_of_exp ~scalars ~ctx fresh) in_args in
   let arg_conds = List.concat_map snd in_pairs in
-  let prem_conds = conds_of_prems ~scalars orig ~ctx fresh prems in
+  let prem_groups = List.map (conds_of_prem ~scalars orig ~ctx fresh) prems in
+  let prem_conds = List.concat prem_groups in
   let rhs =
     output_term ~scalars (List.map (term_of_exp ~scalars ~ctx) out_args)
   in
-  {
-    R.lhs = app_t (rel_sym id) (List.map fst in_pairs);
-    rhs;
-    conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds);
-    owise = has_otherwise prems;
-  }
+  let conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds) in
+  ( {
+      R.lhs = app_t (rel_sym id) (List.map fst in_pairs);
+      rhs;
+      conds;
+      owise = has_otherwise prems;
+    },
+    let input_slots, _ =
+      split_inputs inputs (List.init (List.length args) Fun.id)
+    in
+    let arg_groups =
+      List.map2
+        (fun i (_, cs) -> ([ "conclusion"; string_of_int i ], cs))
+        input_slots in_pairs
+    in
+    condition_recipes arg_groups prem_groups conds
+    @
+    if not (Provenance.enabled ()) then []
+    else
+      List.mapi
+        (fun i original ->
+          ( "input-position",
+            [
+              "argument"; string_of_int i; "conclusion"; string_of_int original;
+            ],
+            [] ))
+        input_slots )
 
 let rules_of_def ~scalars (orig : spec) (def : def) : R.rule list =
   match def.it with
   | DecD { defid = id; clauses; _ } ->
-      List.map (rule_of_clause ~scalars orig id) clauses
+      List.mapi
+        (fun i c ->
+          let rule, recipes = rule_of_clause ~scalars orig id c in
+          Provenance.source_rule ~recipes def i c.it.prems rule)
+        clauses
   | RelD { relid = id; reltyp; rules } ->
       let n = List.length (Mixfix.args (Mode.notation reltyp.it)) in
       let inputs, _ = Mode.partition reltyp.it (List.init n Fun.id) in
-      List.map (rule_of_rel_rule ~scalars orig id inputs) rules
+      List.mapi
+        (fun i (r : rule) ->
+          let rule, recipes = rule_of_rel_rule ~scalars orig id inputs r in
+          Provenance.source_rule ~recipes def i r.it.prems rule)
+        rules
   | TypD _ | BuiltinDecD _ -> []
 
 (* -------------------------------------------------------------------------- *)
@@ -1974,14 +2143,24 @@ let prune_unused (defs : R.rule list) (body : R.rule list) : R.rule list =
 
 let of_spec ?(scalars = Structural) ?(extra_defs = []) (spec : spec) : R.t =
   let type_rules =
-    Prelude.rules ~scalars @ List.concat_map (defs_of_typ ~scalars) spec
+    Provenance.generated "Prelude" (Prelude.rules ~scalars)
+    @ List.concat_map
+        (fun d ->
+          Provenance.with_definition d None [ "type" ] (fun () ->
+              Provenance.generated "To_ctrs.type" (defs_of_typ ~scalars d)))
+        spec
   in
   let body_rules = List.concat_map (rules_of_def ~scalars spec) spec in
   let iter_rules = iter_helper_defs ~scalars spec in
   let sub_rules =
-    sub_helper_defs ~scalars spec @ sub_complement_defs ~scalars spec
+    Provenance.generated "To_ctrs.subtype"
+      (sub_helper_defs ~scalars spec @ sub_complement_defs ~scalars spec)
   in
-  let eq_rules = eq_helper_defs ~scalars spec @ mem_helper_defs ~scalars spec in
+  let eq_rules =
+    Provenance.generated "To_ctrs.equality"
+      (eq_helper_defs ~scalars spec @ mem_helper_defs ~scalars spec)
+  in
+  let extra_defs = Provenance.generated "Builtin" extra_defs in
   let type_rules =
     prune_unused
       (type_rules @ iter_rules @ sub_rules @ eq_rules @ extra_defs)

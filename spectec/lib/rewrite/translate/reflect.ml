@@ -85,6 +85,42 @@ module SI = Spec_index
    instead of threading another label through every pass. *)
 type ctx = { scalars : T.scalar_theory; orig : spec }
 
+(* Each group is the exact ordered replacement of ONE input condition. Record
+   explicit occurrence indices, including [] for deletion, before flattening;
+   equal-looking conditions must never be matched back structurally. *)
+let rewrite_conditions stage (before : R.rule) groups =
+  let after = { before with R.conds = List.concat groups } in
+  if not (Provenance.enabled ()) then after
+  else
+    let next = ref 0 in
+    let recipes =
+      List.mapi
+        (fun old ((l, r), cs) ->
+          let slots = List.mapi (fun i _ -> string_of_int (!next + i)) cs in
+          next := !next + List.length cs;
+          ( "condition-map",
+            [ "old"; string_of_int old; "new" ] @ slots,
+            l :: r :: List.concat_map (fun (l, r) -> [ l; r ]) cs ))
+        (List.combine before.R.conds groups)
+    in
+    Provenance.rewrite stage ~before ~recipes after
+
+(* Composite reflected predicates/complements do not yet carry an exact
+   per-condition source recipe. Their rule parents are useful context, but are
+   not a substitute for that correspondence. Keep the missing part explicit. *)
+let unmapped_conditions reason (r : R.rule) =
+  if r.R.conds = [] || not (Provenance.enabled ()) then r
+  else
+    Provenance.rewrite "Reflect.condition-origin-obligation" ~before:r
+      ~recipes:
+        (List.mapi
+           (fun i (l, rr) ->
+             ( "unmapped-condition-origin",
+               [ "condition"; string_of_int i; reason ],
+               [ l; rr ] ))
+           r.R.conds)
+      r
+
 (* -------------------------------------------------------------------------- *)
 (* (B) discriminator hoist: respell an opaque matcher test [match_K(v) = true]
    as the structural equation [v = K(fresh..)], for a bare-variable subject
@@ -226,12 +262,12 @@ let hoist_matchers (ctx : ctx) (sys : R.t) : R.t =
               else Some (l, r))
       | _ -> Some (l, r)
     in
-    let conds =
-      List.mapi hoist_cond (Array.to_list orig_conds) |> List.filter_map Fun.id
+    let groups =
+      List.mapi hoist_cond (Array.to_list orig_conds) |> List.map Option.to_list
     in
-    { r with R.conds }
+    rewrite_conditions "Reflect.hoist_matchers.conditions" r groups
   in
-  let rules = List.map hoist_rule sys.R.rules in
+  let rules = Provenance.map "Reflect.hoist_matchers" hoist_rule sys.R.rules in
   R.of_rules rules
 
 (* -------------------------------------------------------------------------- *)
@@ -283,7 +319,9 @@ let align_guards (ctx : ctx) (sys : R.t) : R.t =
   in
   let rules =
     List.map
-      (fun (r : R.rule) -> { r with R.conds = List.map normalize r.R.conds })
+      (fun (r : R.rule) ->
+        rewrite_conditions "Reflect.align_guards.conditions" r
+          (List.map (fun c -> [ normalize c ]) r.R.conds))
       sys.R.rules
   in
   { sys with R.rules }
@@ -475,69 +513,90 @@ let expand_subty_guards (ctx : ctx) (sys : R.t) : R.t =
           && (not (List.mem w (R.vars_of_term t)))
           && pattern_safe t
         in
+        (* These edits are indexed against this exact intermediate rule,
+           before any later simplification or clone changes the positions. *)
+        let edit reason pre rest replacement substitution =
+          let after =
+            subst_rule substitution
+              { r with R.conds = List.rev_append pre (replacement @ rest) }
+          in
+          let recipes =
+            if not (Provenance.enabled ()) then []
+            else
+              let old = List.length pre in
+              let l, rr = List.nth r.R.conds old in
+              ( "condition-edit",
+                [
+                  "condition";
+                  string_of_int old;
+                  "replacement-count";
+                  string_of_int (List.length replacement);
+                  "reason";
+                  reason;
+                ],
+                l :: rr :: List.concat_map (fun (l, r) -> [ l; r ]) replacement
+              )
+              :: List.map
+                   (fun (v, t) -> ("substitution", [ v ], [ t ]))
+                   substitution
+          in
+          Some
+            (Provenance.rewrite "Reflect.expand.simplify" ~before:r ~recipes
+               after)
+        in
+        let dead reason pre =
+          ignore
+            (Provenance.rewrite "Reflect.expand.dead" ~before:r
+               ~recipes:
+                 [
+                   ( "dropped-rule",
+                     [ "condition"; string_of_int (List.length pre); reason ],
+                     [] );
+                 ]
+               r);
+          raise Dead
+        in
         (* one pass: rewrite the first condition a step applies to *)
         let rec step pre = function
           | [] -> None
-          | (l, rr) :: rest when l = rr ->
-              Some { r with R.conds = List.rev_append pre rest }
+          | (l, rr) :: rest when l = rr -> edit "true-condition" pre rest [] []
           | (R.App (m, [ R.App (c, _) ]), rr) :: rest
             when rr = yes && is_ctor c && Hashtbl.mem mtbl m ->
               if c = (Hashtbl.find mtbl m).ctor then
-                Some { r with R.conds = List.rev_append pre rest }
-              else raise Dead
+                edit "true-condition" pre rest [] []
+              else dead "constructor-mismatch" pre
           | ((R.App (s, [ R.App (c, args) ]), rr) as cond) :: rest
             when rr = yes && has_prefix "subty_" s && is_ctor c -> (
               match family [] s with
-              | Always_true ->
-                  Some { r with R.conds = List.rev_append pre rest }
+              | Always_true -> edit "true-condition" pre rest [] []
               | Members ms -> (
                   match List.find_opt (fun (mc, _, _) -> mc = c) ms with
                   | Some (_, ps, residual)
                     when List.length ps = List.length args ->
                       let resid = R.subst (List.combine ps args) residual in
-                      Some
-                        {
-                          r with
-                          R.conds = List.rev_append pre ((resid, yes) :: rest);
-                        }
+                      edit "subtype-residual" pre rest [ (resid, yes) ] []
                   | Some _ -> step (cond :: pre) rest
-                  | None -> raise Dead)
+                  | None -> dead "subtype-nonmember" pre)
               | Opaque _ -> step (cond :: pre) rest)
           | (R.App (c1, xs), R.App (c2, ys)) :: rest
             when is_ctor c1 && is_ctor c2 ->
               if c1 = c2 && List.length xs = List.length ys then
-                Some
-                  {
-                    r with
-                    R.conds = List.rev_append pre (List.combine xs ys @ rest);
-                  }
-              else raise Dead
+                edit "constructor-components" pre rest (List.combine xs ys) []
+              else dead "constructor-mismatch" pre
           | (R.Var v, t) :: rest
             when Hashtbl.mem fresh_set v
                  && (not (List.mem v (R.vars_of_term t)))
                  && pattern_safe t ->
-              Some
-                (subst_rule
-                   [ (v, t) ]
-                   { r with R.conds = List.rev_append pre rest })
+              edit "binder-substitution" pre rest [] [ (v, t) ]
           | (t, R.Var v) :: rest
             when Hashtbl.mem fresh_set v
                  && (not (List.mem v (R.vars_of_term t)))
                  && pattern_safe t ->
-              Some
-                (subst_rule
-                   [ (v, t) ]
-                   { r with R.conds = List.rev_append pre rest })
+              edit "binder-substitution" pre rest [] [ (v, t) ]
           | (R.Var w, t) :: rest when existential w t ->
-              Some
-                (subst_rule
-                   [ (w, t) ]
-                   { r with R.conds = List.rev_append pre rest })
+              edit "binder-substitution" pre rest [] [ (w, t) ]
           | (t, R.Var w) :: rest when existential w t ->
-              Some
-                (subst_rule
-                   [ (w, t) ]
-                   { r with R.conds = List.rev_append pre rest })
+              edit "binder-substitution" pre rest [] [ (w, t) ]
           | cond :: rest -> step (cond :: pre) rest
         in
         match step [] r.R.conds with Some r' -> go (fuel - 1) r' | None -> r
@@ -587,7 +646,22 @@ let expand_subty_guards (ctx : ctx) (sys : R.t) : R.t =
             match family [] s with
             | Always_true ->
                 incr vacuous_dropped;
-                go { r with R.conds = pre @ rest }
+                let i = List.length pre in
+                let l, rr = List.nth r.R.conds i in
+                go
+                  (Provenance.rewrite "Reflect.expand.vacuous" ~before:r
+                     ~recipes:
+                       [
+                         ( "condition-edit",
+                           [
+                             "condition";
+                             string_of_int i;
+                             "replacement-count";
+                             "0";
+                           ],
+                           [ l; rr ] );
+                       ]
+                     { r with R.conds = pre @ rest })
             | Opaque reason ->
                 skip (Printf.sprintf "%s: %s" s reason);
                 [ r ]
@@ -629,6 +703,41 @@ let expand_subty_guards (ctx : ctx) (sys : R.t) : R.t =
                              owise = r.R.owise;
                            }
                          in
+                         let recipes =
+                           if not (Provenance.enabled ()) then []
+                           else
+                             let i = List.length pre in
+                             let l, rr = List.nth r.R.conds i in
+                             [
+                               ( "condition-edit",
+                                 [
+                                   "condition";
+                                   string_of_int i;
+                                   "replacement-count";
+                                   "0";
+                                 ],
+                                 [ l; rr ] );
+                               ("substitution", [ v ], [ List.assoc v theta ]);
+                             ]
+                             @
+                             if resid = yes then []
+                             else
+                               [
+                                 ( "condition-insert",
+                                   [
+                                     "condition";
+                                     string_of_int
+                                       (List.length pre + List.length rest);
+                                     "source-condition";
+                                     string_of_int i;
+                                   ],
+                                   [ resid; yes ] );
+                               ]
+                         in
+                         let r' =
+                           Provenance.rewrite "Reflect.expand.clone" ~before:r
+                             ~recipes r'
+                         in
                          match simplify fresh_set r' with
                          | None ->
                              incr clones_dead;
@@ -639,7 +748,9 @@ let expand_subty_guards (ctx : ctx) (sys : R.t) : R.t =
       in
       go r0
   in
-  let rules = List.concat_map expand_rule sys.R.rules in
+  let rules =
+    Provenance.concat_map "Reflect.expand_subty_guards" expand_rule sys.R.rules
+  in
   if !clauses_expanded > 0 || !vacuous_dropped > 0 then
     Printf.eprintf
       "reflect: subty expansion: %d clause(s) -> %d clone(s) (%d dead, %d \
@@ -660,22 +771,27 @@ type support = {
 }
 
 let have (sup : support) (sym : string) : bool =
+  if Provenance.enabled () && Hashtbl.mem sup.emitted sym then
+    Provenance.reuse "Reflect.support.reuse"
+      (List.filter (fun r -> R.defined_head r = Some sym) sup.rules);
   Hashtbl.mem sup.defined sym || Hashtbl.mem sup.emitted sym
 
 let emit (sup : support) (sym : string) (rules : R.rule list) : unit =
   if not (Hashtbl.mem sup.emitted sym) then (
     Hashtbl.add sup.emitted sym ();
     sup.keys <- sym :: sup.keys;
-    sup.rules <- sup.rules @ rules)
+    sup.rules <- sup.rules @ Provenance.generated "Reflect.support" rules)
 
 (* Support emission is transactional per owise rule: a gated (abandoned)
    reflection must not leave the matchers/projections its attempt pulled in
    as orphan rules. *)
-type mark = int * string list
+type mark = int * string list * Provenance.mark
 
-let snapshot (sup : support) : mark = (List.length sup.rules, sup.keys)
+let snapshot (sup : support) : mark =
+  (List.length sup.rules, sup.keys, Provenance.mark ())
 
-let rollback (sup : support) ((n, keys) : mark) : unit =
+let rollback (sup : support) ((n, keys, provenance) : mark) : unit =
+  Provenance.rollback provenance;
   List.iter
     (fun k -> if not (List.mem k keys) then Hashtbl.remove sup.emitted k)
     sup.keys;
@@ -1904,19 +2020,22 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
           (fun f ->
             try
               let rs = Hashtbl.find by_head f in
-              if is_iterall f then
-                gen_iterall_holds ~scalars ~prep tbl sup effectful cands f rs
-              else if is_itercollect f then
-                gen_itercollect_holds ~scalars ~prep tbl sup effectful cands f
-                  rs
-              else
-                let arity =
-                  match (List.hd rs).R.lhs with
-                  | R.App (_, args) -> List.length args
-                  | R.Var _ -> 0
-                in
-                gen_rel_holds ~scalars ~prep tbl sup effectful cands f
-                  (argtyps_of f arity) rs
+              Provenance.with_rules rs (fun () ->
+                  Provenance.derive "Reflect.holds" rs
+                    (if is_iterall f then
+                       gen_iterall_holds ~scalars ~prep tbl sup effectful cands
+                         f rs
+                     else if is_itercollect f then
+                       gen_itercollect_holds ~scalars ~prep tbl sup effectful
+                         cands f rs
+                     else
+                       let arity =
+                         match (List.hd rs).R.lhs with
+                         | R.App (_, args) -> List.length args
+                         | R.Var _ -> 0
+                       in
+                       gen_rel_holds ~scalars ~prep tbl sup effectful cands f
+                         (argtyps_of f arity) rs))
             with Gate reason ->
               failed := Some (f, reason);
               raise (Gate reason))
@@ -1931,6 +2050,9 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
         attempt (List.filter (fun c -> c <> f) cands)
   in
   let succ, holds_rules = attempt candidates in
+  let holds_rules =
+    List.map (unmapped_conditions "holds-composite") holds_rules
+  in
   if succ <> [] then
     Printf.eprintf "reflect: judgment reflection for %s\n"
       (String.concat ", " succ);
@@ -1964,14 +2086,15 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
   (* Respell every judgment/iteration-helper condition over the reflected
      set, then insert the collecting helpers' success tests. *)
   let base_rules =
-    List.map
+    Provenance.map "Reflect.success_tests"
       (fun (r : R.rule) ->
-        {
-          r with
-          R.conds =
-            List.map (replace_cond ~scalars tbl succ) r.R.conds
-            |> insert_success_test succ;
-        })
+        let groups =
+          List.map
+            (fun c ->
+              insert_success_test succ [ replace_cond ~scalars tbl succ c ])
+            r.R.conds
+        in
+        rewrite_conditions "Reflect.success_tests.conditions" r groups)
       sys.R.rules
   in
   (* ---- owise phase. ---- *)
@@ -2000,8 +2123,9 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
                  let mark = snapshot sup in
                  match
                    try
-                     complement_clauses ~scalars tbl sup effectful succ f r
-                       ow_args argtyps siblings
+                     Provenance.with_rules (r :: siblings) (fun () ->
+                         complement_clauses ~scalars tbl sup effectful succ f r
+                           ow_args argtyps siblings)
                    with Gate reason -> Error reason
                  with
                  | Ok cls ->
@@ -2014,7 +2138,8 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
                        "reflect: owise complement-enumerated on %s (%d \
                         clause(s), %d guarded)\n"
                        f (List.length cls) guarded;
-                     cls
+                     Provenance.derive "Reflect.complement" (r :: siblings) cls
+                     |> List.map (unmapped_conditions "complement-composite")
                  | Error reason -> (
                      Printf.eprintf "reflect: no complement split for %s (%s)\n"
                        f reason;
@@ -2022,10 +2147,11 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
                      let mark = snapshot sup in
                      try
                        let guards =
-                         List.map
-                           (sibling_guard ~scalars tbl sup effectful succ
-                              ow_args argtyps)
-                           siblings
+                         Provenance.with_rules (r :: siblings) (fun () ->
+                             List.map
+                               (sibling_guard ~scalars tbl sup effectful succ
+                                  ow_args argtyps)
+                               siblings)
                        in
                        let guard =
                          match guards with
@@ -2053,14 +2179,29 @@ let owise (ctx : ctx) ~(effectful : string list) (sys : R.t) : R.t =
                                descent: the analysis surface would not \
                                terminate)");
                        incr reflected;
-                       [
-                         {
-                           r with
-                           R.conds =
-                             r.R.conds @ [ (guard, T.bool_t ~scalars false) ];
-                           owise = false;
-                         };
-                       ]
+                       Provenance.derive "Reflect.sibling_guard" (r :: siblings)
+                         [
+                           Provenance.rewrite "Reflect.sibling_guard.insert"
+                             ~before:r
+                             ~recipes:
+                               [
+                                 ( "condition-insert",
+                                   [
+                                     "condition";
+                                     string_of_int (List.length r.R.conds);
+                                     "source";
+                                     "sibling-parents";
+                                   ],
+                                   [ guard; T.bool_t ~scalars false ] );
+                               ]
+                             {
+                               r with
+                               R.conds =
+                                 r.R.conds
+                                 @ [ (guard, T.bool_t ~scalars false) ];
+                               owise = false;
+                             };
+                         ]
                      with Gate reason ->
                        rollback sup mark;
                        incr kept;

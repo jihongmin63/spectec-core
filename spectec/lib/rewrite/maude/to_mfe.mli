@@ -43,3 +43,16 @@ val module_of_system :
     syntax. *)
 val start_app :
   Lang.Al.spec -> Rewrite_system.t -> string -> Lang.Il.value list -> string
+
+(** The exact unpruned [full_maude=true] Analysis declarations. Includes only
+    emitted operators, explicit subsorts and the implicit universal Val edges;
+    no execution supplements or additional input constructors. Variable sorts
+    follow rule order in the complete supplied system. *)
+type signature_view = {
+  sorts : string list;
+  subsorts : (string * string) list;
+  operators : (string * (string list * string) * bool) list;
+  variables : (string * string) list list;
+}
+
+val analysis_signature : Lang.Al.spec -> Rewrite_system.t -> signature_view

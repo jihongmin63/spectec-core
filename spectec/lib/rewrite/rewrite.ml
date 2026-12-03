@@ -18,6 +18,10 @@ module Aprove = Aprove
 module Termination = Termination
 module Trs_run = Trs_run
 module Trs_trace = Trs_trace
+module Provenance = Provenance
+module Raw_guided = Raw_guided
+module Witness_codec = Witness_codec
+module Sorted_certificate = Sorted_certificate
 module Defunctionalize = Defunctionalize
 module Monomorphize = Monomorphize
 module Gensym = Gensym
@@ -31,4 +35,5 @@ type compilation = Pipeline.compilation = {
 }
 
 let compile = Pipeline.compile
+let compile_with_provenance = Pipeline.compile_with_provenance
 let def_symbols = Pipeline.def_symbols

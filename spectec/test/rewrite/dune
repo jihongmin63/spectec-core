@@ -58,33 +58,41 @@
  (modules test_trs_provenance)
  (libraries spectec.rewrite))
 
+(test
+ (name test_interp_provenance)
+ (modules test_interp_provenance)
+ (libraries spectec spectec.rewrite)
+ (deps ../../specs/impty/base/spec.spectec))
+
+(test
+ (name test_interp_guided)
+ (modules test_interp_guided)
+ (libraries spectec.rewrite))
+
 (rule
  (alias runtest)
- (deps
-  trs_guided.py trs_sorted_trace.py run_trs_guided.py
-  test_trs_guided.py test_trs_sorted_trace.py test_trs_guided_driver.py)
- (action
-  (setenv TZ Asia/Seoul
-   (setenv PYTHONDONTWRITEBYTECODE 1
-    (run python3 -m unittest
-     test_trs_guided test_trs_sorted_trace test_trs_guided_driver)))))
+ (deps test_interp_guided_driver.py)
+ (action (setenv TZ Asia/Seoul
+  (run python3 %{dep:test_interp_guided_driver.py} %{exe:interp_guided_experiment.exe}))))
+
+(test
+ (name test_sorted_certificate)
+ (modules test_sorted_certificate)
+ (libraries spectec.rewrite))
+
+(library
+ (name success_archive_support)
+ (wrapped false)
+ (modules success_archive derivation_guide)
+ (libraries spectec.instrumentation spectec.lang spectec.rewrite yojson))
+
+(test
+ (name test_success_archive)
+ (modules test_success_archive)
+ (libraries success_archive_support spectec.instrumentation spectec.lang yojson))
 
 (executable
- (name trs_guided_experiment)
- (modules trs_guided_experiment)
- (libraries spectec spectec.rewrite spectec.rewrite_cli spectec-target-p4.rewrite unix)
+ (name interp_guided_experiment)
+ (modules interp_guided_experiment)
+ (libraries success_archive_support spectec spectec.rewrite spectec.rewrite_cli spectec.interp spectec-target-p4.rewrite yojson unix)
  (link_flags -linkall))
-
-(rule
- (alias runtest)
- (action
-  (run python3 -c
-   "import json, subprocess, sys; name = \"(typedExpressionIR, typedExpressionIR)' \" + ''.join(map(chr, [34, 92, 10, 9, 13, 8, 0, 31])); actual = json.loads(subprocess.check_output([sys.argv[1], 'json-fixture'], text=True)); assert actual == [[['app', 'fixture', [['var', name]]], ['var', name]]], actual"
-   %{exe:trs_guided_experiment.exe})))
-
-(rule
- (alias runtest)
- (action
-  (run python3 -c
-   "import pathlib, subprocess, sys, tempfile\nwith tempfile.TemporaryDirectory() as directory:\n    log = pathlib.Path(directory) / 'sorted.log'\n    result = pathlib.Path(directory) / 'sorted-result.txt'\n    def run(log_text, result_text):\n        log.write_text(log_text)\n        result.write_text(result_text)\n        return subprocess.run([sys.argv[1], 'log-fixture', str(log), str(result)], capture_output=True, text=True)\n    good = 'rewrites: 2\\nresult Val: tuple(\\n    zero, true)\\nBye.\\n'\n    outcome = run(good, 'tuple(zero,true)\\n')\n    assert outcome.returncode == 0, outcome.stderr\n    for name, log_text, result_text in [\n        ('mismatch', good, 'tuple(zero,false)'),\n        ('missing', 'rewrites: 2\\nBye.\\n', 'true'),\n        ('multiple', 'result Val: true\\nresult Val: false\\nBye.\\n', 'true'),\n        ('truncated', 'result Val: tuple(\\n    zero, true)\\n', 'tuple(zero,true)'),\n        ('malformed', 'result Val: tuple(\\nBye.\\n', 'tuple('),\n    ]:\n        outcome = run(log_text, result_text)\n        assert outcome.returncode != 0, name\n"
-   %{exe:trs_guided_experiment.exe})))

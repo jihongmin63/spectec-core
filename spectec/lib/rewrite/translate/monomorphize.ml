@@ -339,10 +339,24 @@ let monomorphize (spec : spec) : spec =
                                 };
                           }
                         in
-                        d' :: acc)
+                        Provenance.clone ~stage:"Monomorphize.clone" ~parent:d
+                          ~substitutions:
+                            (List.map
+                               (fun (name, typ) ->
+                                 ( "type:" ^ name,
+                                   Lang.Il.Print.string_of_typ (typ $ defid.at)
+                                 ))
+                               th)
+                          d'
+                        :: acc)
                 insts []
             in
-            if copies = [] then [ rw_def (rewriting []) d ]
+            if copies = [] then
+              [
+                Provenance.clone ~stage:"Monomorphize.rewrite" ~parent:d
+                  ~substitutions:[]
+                  (rw_def (rewriting []) d);
+              ]
             else
               List.sort
                 (fun (a : def) (b : def) ->
@@ -350,5 +364,10 @@ let monomorphize (spec : spec) : spec =
                   | DecD x, DecD y -> compare x.defid.it y.defid.it
                   | _ -> 0)
                 copies
-        | _ -> [ rw_def (rewriting []) d ])
+        | _ ->
+            [
+              Provenance.clone ~stage:"Monomorphize.rewrite" ~parent:d
+                ~substitutions:[]
+                (rw_def (rewriting []) d);
+            ])
       spec

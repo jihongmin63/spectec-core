@@ -112,11 +112,27 @@ let prune_signature_view ~sg ~(used : (string * int) list) ~typed_rules
    (non-reflective) execution path, which runs a bare [maude] binary with
    nothing loaded -- Full Maude's parenthesized form is not valid input there.
    Signature pruning is documented in to_mfe.mli. *)
-let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
-    ?(prune_signature = false) ?(rule_labels = false) ?sig_rules (orig : spec)
-    (sys : R.t) : string =
-  if prune_signature && not full_maude then
-    invalid_arg "To_mfe.module_of_system: prune_signature requires full_maude";
+type signature_view = {
+  sorts : string list;
+  subsorts : (string * string) list;
+  operators : (string * (string list * string) * bool) list;
+  variables : (string * string) list list;
+}
+
+type prepared_signature = {
+  orig : spec;
+  sg : string -> int -> string list * string;
+  used : (string * int) list;
+  ops : (string * int) list;
+  op_sigs : (string * (string list * string)) list;
+  inj_pairs : (string * string) list;
+  sorts : string list;
+  typed_rules : (R.rule * (string, string) Hashtbl.t) list;
+}
+
+(* Shared with emission: keep the persisted Analysis contract exactly equal to
+   the declarations the unpruned Full-Maude module emits. *)
+let prepare_signature ?sig_rules ~full_maude (orig : spec) (sys : R.t) =
   (* [sys] is built from the defunctionalized spec ({!Pipeline}), so signature
      recovery and variable hints must read the same form. *)
   let orig = Defunctionalize.defunctionalize orig in
@@ -281,6 +297,40 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
     List.map (fun r -> (r, MS.infer_var_sorts edges sg (hint r) r)) sys.R.rules
   in
   let inj_pairs = MS.dedup inj_subsorts in
+  { orig; sg; used; ops; op_sigs; inj_pairs; sorts; typed_rules }
+
+let analysis_signature (orig : spec) (sys : R.t) =
+  let p = prepare_signature ~full_maude:true orig sys in
+  let ctor = MS.ctor_attr Structural p.orig ~defined:(R.defined_heads sys) in
+  {
+    sorts = p.sorts;
+    subsorts =
+      p.inj_pairs
+      @ List.filter_map
+          (fun s -> if s = MS.val_sort then None else Some (s, MS.val_sort))
+          p.sorts;
+    operators = List.map (fun (s, sg) -> (s, sg, ctor s <> "")) p.op_sigs;
+    variables =
+      List.map
+        (fun (_, vs) ->
+          Hashtbl.fold (fun v s acc -> (v, s) :: acc) vs [] |> List.sort compare)
+        p.typed_rules;
+  }
+
+let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
+    ?(prune_signature = false) ?(rule_labels = false) ?sig_rules (orig : spec)
+    (sys : R.t) : string =
+  if prune_signature && not full_maude then
+    invalid_arg "To_mfe.module_of_system: prune_signature requires full_maude";
+  let p = prepare_signature ?sig_rules ~full_maude orig sys in
+  let orig = p.orig in
+  let sg = p.sg in
+  let used = p.used in
+  let ops = p.ops in
+  let op_sigs = p.op_sigs in
+  let inj_pairs = p.inj_pairs in
+  let sorts = p.sorts in
+  let typed_rules = p.typed_rules in
   let op_sigs, inj_pairs, sorts =
     if not prune_signature then (op_sigs, inj_pairs, sorts)
     else prune_signature_view ~sg ~used ~typed_rules ~inj_pairs ~sorts

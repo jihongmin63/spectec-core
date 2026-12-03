@@ -18,6 +18,10 @@ module Aprove = Aprove
 module Termination = Termination
 module Trs_run = Trs_run
 module Trs_trace = Trs_trace
+module Provenance = Provenance
+module Raw_guided = Raw_guided
+module Witness_codec = Witness_codec
+module Sorted_certificate = Sorted_certificate
 
 type target = Pipeline.target = Analysis | Execution
 
@@ -30,6 +34,9 @@ type compilation = Pipeline.compilation = {
     shared pipeline. Use the returned [spec] and [system] together for emission
     and start-term encoding; see {!Pipeline.compile} for the pass order. *)
 val compile : target:target -> Lang.Al.spec -> compilation
+
+val compile_with_provenance :
+  target:target -> Lang.Al.spec -> compilation * Provenance.journal
 
 (** Specialized slice roots in declaration order; does not build the system. *)
 val def_symbols : Lang.Al.spec -> string list

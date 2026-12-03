@@ -1,0 +1,138 @@
+module R = Rewrite.Rewrite_system
+module G = Rewrite.Raw_guided
+module T = Rewrite.Trs_run
+
+let a x = R.App (x, [])
+let app f xs = R.App (f, xs)
+let v x = R.Var x
+
+let group source_rule first_trs_rule rule_count condition_order =
+  { Rewrite.Unravel.source_rule; first_trs_rule; rule_count; condition_order }
+
+let () =
+  (* A failed final premise must roll back both the earlier binding and trace.
+     The successful inner conditional is lifted through two condition slots. *)
+  let rules =
+    [
+      (app "f" [], app "u0" [ app "g" [] ]);
+      (app "u0" [ v "x" ], app "u1" [ app "ok" [ v "x" ]; v "x" ]);
+      (app "u1" [ a "true"; v "x" ], v "x");
+      (app "g" [], a "bad");
+      (app "g" [], app "ug" [ app "h" [] ]);
+      (app "ug" [ a "good" ], a "good");
+      (app "h" [], a "good");
+      (app "ok" [ a "good" ], a "true");
+    ]
+  in
+  let groups =
+    [
+      group 0 0 3 [ 0; 1 ];
+      group 1 3 1 [];
+      group 2 4 2 [ 0 ];
+      group 3 6 1 [];
+      group 4 7 1 [];
+    ]
+  in
+  let engine = G.create ~rules ~groups ~hints:(fun _ -> []) in
+  let result =
+    G.find engine ~timeout:2. ~max_states:10000 ~start:(a "f")
+      ~accept:(( = ) (a "good"))
+  in
+  let w = Option.get result.witness in
+  let replay = Result.get_ok (T.create rules) in
+  assert (T.replay replay ~start:(a "f") w.trace = Ok (a "good"));
+  assert (List.exists (fun (s : T.step) -> s.position = [ 0; 0 ]) w.trace);
+  assert (List.for_all (fun (s : T.step) -> s.rule <> 3) w.trace);
+  (* Consumer matches a defined head at zero steps; normalization would miss it. *)
+  let rs =
+    [
+      (a "z", app "uz" [ a "p" ]); (app "uz" [ a "p" ], a "yes"); (a "p", a "no");
+    ]
+  in
+  let g =
+    G.create ~rules:rs
+      ~groups:[ group 0 0 2 [ 0 ]; group 1 2 1 [] ]
+      ~hints:(fun _ -> [])
+  in
+  let r =
+    G.find g ~timeout:1. ~max_states:100 ~start:(a "z")
+      ~accept:(( = ) (a "yes"))
+  in
+  assert (List.length (Option.get r.witness).trace = 2);
+  (* Cache stores full paths, checked in the new invocation, never timeouts. *)
+  let retry =
+    G.find engine ~timeout:2. ~max_states:10000 ~start:(a "f")
+      ~accept:(( = ) (a "good"))
+  in
+  assert (retry.cache_hits > 0);
+  assert (
+    T.replay replay ~start:(a "f") (Option.get retry.witness).trace
+    = Ok (a "good"));
+  let pars = Rewrite.Trs_trace.parse_term in
+  let engine pairs counts =
+    let rules =
+      List.map
+        (fun (a, b) -> (Result.get_ok (pars a), Result.get_ok (pars b)))
+        pairs
+    in
+    let offset = ref 0 in
+    let groups =
+      List.mapi
+        (fun i count ->
+          let g = group i !offset count (List.init (count - 1) Fun.id) in
+          offset := !offset + count;
+          g)
+        counts
+    in
+    (G.create ~rules ~groups ~hints:(fun _ -> [ 99 ]), rules)
+  in
+  let e, rs =
+    engine
+      [
+        ("f", "u(g)");
+        ("u(len(nil))", "ok");
+        ("g", "len(nil)");
+        ("len(nil)", "zero");
+      ]
+      [ 2; 1; 1 ]
+  in
+  let w =
+    Option.get
+      (G.find e ~timeout:1. ~max_states:100 ~start:(a "f")
+         ~accept:(( = ) (a "ok")))
+        .witness
+  in
+  assert (
+    List.map (fun (s : T.step) -> (s.rule, s.position)) w.trace
+    = [ (0, []); (2, [ 0 ]); (1, []) ]);
+  let replay = Result.get_ok (T.create rs) in
+  assert (
+    Result.is_error
+      (T.replay replay ~start:(a "f") [ { T.rule = 99; position = [] } ]));
+  assert (
+    Result.is_error
+      (T.replay replay ~start:(a "f") [ { T.rule = 0; position = [ 0 ] } ]));
+  let e, _ =
+    engine [ ("f", "u(a)"); ("u(b)", "ok"); ("a", "c"); ("b", "c") ] [ 2; 1; 1 ]
+  in
+  assert (
+    (G.find e ~timeout:1. ~max_states:100 ~start:(a "f")
+       ~accept:(( = ) (a "ok")))
+      .witness = None);
+  let e, _ = engine [ ("f", "g"); ("g", "ok") ] [ 1; 1 ] in
+  assert (
+    (G.find e ~timeout:1. ~max_states:1 ~start:(a "f") ~accept:(( = ) (a "ok")))
+      .reason = "STATE_LIMIT");
+  assert (
+    Option.is_some
+      (G.find e ~timeout:1. ~max_states:100 ~start:(a "f")
+         ~accept:(( = ) (a "ok")))
+        .witness);
+  let module C = Rewrite.Witness_codec in
+  let strange = R.App ("tuple", [ R.Var "(x, y)' \000\n\t\"\\"; a "ok" ]) in
+  let bytes = C.encode (C.term strange) in
+  assert (Result.bind (C.decode bytes) C.to_term = Ok strange);
+  assert (Result.is_error (C.decode (bytes ^ "x")));
+  assert (
+    Result.is_error (C.decode (String.sub bytes 0 (String.length bytes - 1))));
+  print_endline "test_interp_guided: passed"

@@ -82,6 +82,11 @@ let issue_rule ~scalars (sym : string) : R.rule =
    each hoisted call inserted before the condition (or the right-hand side)
    it was nested in. *)
 let thread_rule (eff : SS.t) (r : R.rule) : R.rule =
+  let recipes = ref [] in
+  let note path terms =
+    if Provenance.enabled () then
+      recipes := ("state-hoist", path, terms) :: !recipes
+  in
   let taken = SS.of_list (R.vars_of_rule r) in
   let mk base i =
     let rec free s = if SS.mem s taken then free (s ^ "_") else s in
@@ -97,33 +102,42 @@ let thread_rule (eff : SS.t) (r : R.rule) : R.rule =
      condition, threading the state left-to-right, innermost first.
      [(cur, n, extra)]: the current state term, the next fresh index, the
      hoisted conditions (reversed). *)
-  let rec hoist (cur, n, extra) t =
+  let rec hoist path (cur, n, extra) t =
     match t with
     | R.Var _ -> ((cur, n, extra), t)
     | R.App (f, args) ->
         let (cur, n, extra), args =
-          List.fold_left_map hoist (cur, n, extra) args
+          List.fold_left_map
+            (fun state (i, arg) -> hoist (path @ [ string_of_int i ]) state arg)
+            (cur, n, extra)
+            (List.mapi (fun i a -> (i, a)) args)
         in
-        if SS.mem f eff then
+        if SS.mem f eff then (
           let v = R.Var (mk "Sh" n) and cur' = st n in
           let cond = (R.App (f, args @ [ cur ]), T.tuple_t [ v; cur' ]) in
-          ((cur', n + 1, cond :: extra), v)
+          note path [ t; fst cond; snd cond ];
+          ((cur', n + 1, cond :: extra), v))
         else ((cur, n, extra), R.App (f, args))
   in
-  let thread_cond (cur, n, conds) (l, p) =
+  let thread_cond (cur, n, conds) (i, (l, p)) =
+    let path = [ "condition"; string_of_int i; "subject" ] in
     if mentions eff p then fail "a condition pattern";
     match l with
     | R.App (f, args) when SS.mem f eff ->
         (* The call is the whole condition subject: rewrite it in place, the
            pattern side gaining the state component. *)
         let (cur, n, extra), args =
-          List.fold_left_map hoist (cur, n, []) args
+          List.fold_left_map
+            (fun state (i, arg) -> hoist (path @ [ string_of_int i ]) state arg)
+            (cur, n, [])
+            (List.mapi (fun i a -> (i, a)) args)
         in
         let cur' = st n in
         let cond = (R.App (f, args @ [ cur ]), T.tuple_t [ p; cur' ]) in
+        note path [ l; p; fst cond; snd cond ];
         (cur', n + 1, (cond :: extra) @ conds)
     | _ ->
-        let (cur, n, extra), l = hoist (cur, n, []) l in
+        let (cur, n, extra), l = hoist path (cur, n, []) l in
         (cur, n, ((l, p) :: extra) @ conds)
   in
   match r.R.lhs with
@@ -131,14 +145,19 @@ let thread_rule (eff : SS.t) (r : R.rule) : R.rule =
       if List.exists (mentions eff) args then fail "the left-hand side";
       let st0 = st 0 in
       let lhs = R.App (f, args @ [ st0 ]) in
-      let cur, n, rev_conds = List.fold_left thread_cond (st0, 1, []) r.conds in
-      let (cur, _, extra), rhs = hoist (cur, n, []) r.rhs in
-      {
-        r with
-        lhs;
-        rhs = T.tuple_t [ rhs; cur ];
-        conds = List.rev (extra @ rev_conds);
-      }
+      let cur, n, rev_conds =
+        List.fold_left thread_cond (st0, 1, [])
+          (List.mapi (fun i c -> (i, c)) r.conds)
+      in
+      let (cur, _, extra), rhs = hoist [ "rhs" ] (cur, n, []) r.rhs in
+      Provenance.rewrite "Gensym.state-occurrences" ~before:r
+        ~recipes:(List.rev !recipes)
+        {
+          r with
+          lhs;
+          rhs = T.tuple_t [ rhs; cur ];
+          conds = List.rev (extra @ rev_conds);
+        }
   | _ ->
       (* The fixpoint puts every mentioning rule's head in [eff], so a pure
          rule cannot mention an effectful symbol (a [Var] head would). *)
@@ -155,7 +174,8 @@ let thread ~scalars (sys : R.t) : R.t =
   else
     let eff = effectful_set sys in
     let rules =
-      List.map (thread_rule eff) sys.R.rules
-      @ List.map (issue_rule ~scalars) used_roots
+      Provenance.map "Gensym.thread" (thread_rule eff) sys.R.rules
+      @ Provenance.generated "Gensym.issue"
+          (List.map (issue_rule ~scalars) used_roots)
     in
     R.of_rules rules

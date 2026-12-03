@@ -310,15 +310,31 @@ module Apply = struct
             { c with it = { args = drop_def_args args; body; prems } })
           clauses
       in
-      DecD
-        {
-          defid = { defid with it = InstMap.find inst names };
-          tparams;
-          params;
-          typ;
-          clauses;
-        }
-      $ defid.at
+      let copy =
+        DecD
+          {
+            defid = { defid with it = InstMap.find inst names };
+            tparams;
+            params;
+            typ;
+            clauses;
+          }
+        $ defid.at
+      in
+      let parent =
+        List.find
+          (fun (d : def) ->
+            match d.it with
+            | DecD { defid; _ } -> defid.it = template_id
+            | _ -> false)
+          spec
+      in
+      Provenance.clone ~stage:"Defunctionalize.clone" ~parent
+        ~substitutions:
+          (List.mapi
+             (fun i name -> ("def-argument:" ^ string_of_int i, name))
+             def_ids)
+        copy
     in
     (* The copies, grouped by template. [InstMap] keys sort template-first, so
        each template's instantiations are visited together. *)
@@ -334,34 +350,44 @@ module Apply = struct
     (* Splice each template's copies in at its position; rewrite everything else. *)
     List.concat_map
       (fun (d : def) ->
+        let copies =
+          match d.it with
+          | DecD { defid; _ } when is_template defid.it ->
+              Option.value
+                (StrMap.find_opt defid.it copies_by_template)
+                ~default:[]
+          | DecD { defid; tparams; params; typ; clauses } ->
+              [
+                {
+                  d with
+                  it =
+                    DecD
+                      {
+                        defid;
+                        tparams;
+                        params;
+                        typ;
+                        clauses = List.map (rewrite_clause StrMap.empty) clauses;
+                      };
+                };
+              ]
+          | RelD { relid; reltyp; rules } ->
+              [
+                {
+                  d with
+                  it =
+                    RelD { relid; reltyp; rules = List.map rewrite_rule rules };
+                };
+              ]
+          | TypD _ | BuiltinDecD _ -> [ d ]
+        in
         match d.it with
-        | DecD { defid; _ } when is_template defid.it ->
-            Option.value
-              (StrMap.find_opt defid.it copies_by_template)
-              ~default:[]
-        | DecD { defid; tparams; params; typ; clauses } ->
-            [
-              {
-                d with
-                it =
-                  DecD
-                    {
-                      defid;
-                      tparams;
-                      params;
-                      typ;
-                      clauses = List.map (rewrite_clause StrMap.empty) clauses;
-                    };
-              };
-            ]
-        | RelD { relid; reltyp; rules } ->
-            [
-              {
-                d with
-                it = RelD { relid; reltyp; rules = List.map rewrite_rule rules };
-              };
-            ]
-        | TypD _ | BuiltinDecD _ -> [ d ])
+        | DecD { defid; _ } when is_template defid.it -> copies
+        | _ ->
+            List.map
+              (Provenance.clone ~stage:"Defunctionalize.rewrite" ~parent:d
+                 ~substitutions:[])
+              copies)
       spec
 end
 
@@ -370,7 +396,9 @@ let memo : (spec * spec) option ref = ref None
 
 let defunctionalize (spec : spec) : spec =
   match !memo with
-  | Some (s, defunctionalized_spec) when s == spec -> defunctionalized_spec
+  | Some (s, defunctionalized_spec)
+    when s == spec && not (Provenance.enabled ()) ->
+      defunctionalized_spec
   | _ ->
       let templates = templates_of_spec spec in
       let names = Discover.run templates spec in

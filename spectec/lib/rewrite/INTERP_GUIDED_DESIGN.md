@@ -1,6 +1,6 @@
 # Interpreter 성공 기록을 공통 안내로 쓰는 두 증인
 
-2026-12-03 KST. 별도 builder 검토 완료, 사용자 설계 승인 대기. 구현 미착수.
+2026-12-03 KST. 별도 builder 검토 완료. 사용자 설계 승인 및 구현·case study 지시 수신.
 저장소가 `docs/superpowers/`를 제외하므로 기존 rewrite 설계 문서들과 함께 보관한다.
 
 작업 트리: `/root/spectec-core/.worktrees/rewrite-trs-run`

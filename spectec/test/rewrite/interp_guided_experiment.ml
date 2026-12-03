@@ -1,0 +1,775 @@
+(* Experimental, auditable pipeline. The verifier never invokes the interpreter. *)
+module R = Rewrite.Rewrite_system
+module T = Rewrite.Trs_run
+module Trace = Rewrite.Trs_trace
+module S = Rewrite.Sorted_certificate
+module U = Rewrite.Unravel
+module P = Rewrite.Provenance
+module D = Instrumentation.Success_derivation
+module C = Rewrite.Witness_codec
+module V = Lang.Il.Value
+module J = Yojson.Safe.Util
+
+let ok = function Ok x -> x | Error e -> failwith e
+let audit = function Ok x -> x | Error es -> failwith (String.concat "; " es)
+let ensure label yes = if not yes then failwith label
+
+let spectec_ok = function
+  | Ok x -> x
+  | Error e ->
+      failwith
+        (Spectec.Diagnostic.Render.render_bag
+           ~ansi:Spectec.Diagnostic.Ansi.plain
+           (Spectec.Error.to_diagnostics e))
+
+let read path =
+  let ch = open_in_bin path in
+  Fun.protect
+    ~finally:(fun () -> close_in ch)
+    (fun () -> really_input_string ch (in_channel_length ch))
+
+let write path text =
+  let ch =
+    open_out_gen [ Open_wronly; Open_creat; Open_excl; Open_binary ] 0o644 path
+  in
+  Fun.protect
+    ~finally:(fun () -> close_out ch)
+    (fun () -> output_string ch text)
+
+let json path j = write path (Yojson.Safe.pretty_to_string j ^ "\n")
+let get out name = read (Filename.concat out name)
+let save out name text = write (Filename.concat out name) text
+let save_json out name j = json (Filename.concat out name) j
+let str s = `String s
+let int i = `Int i
+let secs x = `Float x
+
+let rec sorted_length (p : S.proof) =
+  List.fold_left
+    (fun count (s : S.step) ->
+      count + 1
+      + List.fold_left
+          (fun count (j : S.join) ->
+            count + sorted_length j.left + sorted_length j.right)
+          0 s.conditions)
+    0 p.steps
+
+let digest s = Digest.to_hex (Digest.string s)
+let file_digest p = Digest.to_hex (Digest.file p)
+
+let timed f =
+  let started = Unix.gettimeofday () in
+  let v = f () in
+  (v, Unix.gettimeofday () -. started)
+
+let equal a b =
+  Lang.Il.Eq.eq_values
+    (Rewrite.Of_maude.canonicalize a)
+    (Rewrite.Of_maude.canonicalize b)
+
+let rec jt = function
+  | R.Var x -> `List [ str "var"; str x ]
+  | R.App (f, args) -> `List [ str "app"; str f; `List (List.map jt args) ]
+
+let term_text t = C.encode (C.term t)
+let term_load s = C.decode s |> ok |> C.to_term |> ok
+let location at = Common.Location.to_string at
+
+let source (s : P.source) =
+  `Assoc
+    [
+      ("definition", int s.definition);
+      ("candidate", match s.candidate with Some i -> int i | None -> `Null);
+      ("path", `List (List.map str s.path));
+      ("name", str s.name);
+      ("location", str (location s.at));
+    ]
+
+let rule_json (r : R.rule) =
+  `Assoc
+    [
+      ("lhs", jt r.lhs);
+      ("rhs", jt r.rhs);
+      ( "conditions",
+        `List (List.map (fun (l, r) -> `List [ jt l; jt r ]) r.conds) );
+      ("owise", `Bool r.owise);
+    ]
+
+let journal_line (n : P.node) =
+  `Assoc
+    [
+      ("id", int n.id);
+      ("stage", str n.stage);
+      ("parents", `List (List.map int n.parents));
+      ("sources", `List (List.map source n.sources));
+      ( "substitutions",
+        `List (List.map (fun (k, v) -> `List [ str k; str v ]) n.substitutions)
+      );
+      ( "recipes",
+        `List
+          (List.map
+             (fun (tag, path, ts) ->
+               `List
+                 [ str tag; `List (List.map str path); `List (List.map jt ts) ])
+             n.recipes) );
+      ("rule", match n.rule with None -> `Null | Some r -> rule_json r);
+    ]
+
+let toy_source =
+  {|var n : nat
+relation Pair : nat |- nat text
+  hint(input %0)
+rule Pair : n |- $(n + 1) ""
+|}
+
+module Toy_target = struct
+  let builtins = []
+  let opaque_types = []
+  let with_state f = f ()
+  let is_impure_func _ = false
+  let is_impure_rel _ = false
+  let state_version = ref 0
+end
+
+type config = {
+  kind : string;
+  p4 : string;
+  include_dir : string;
+  specs : string list;
+  rel : string;
+}
+
+let config_json c =
+  `Assoc
+    [
+      ("kind", str c.kind);
+      ("p4", str c.p4);
+      ("include", str c.include_dir);
+      ("specs", `List (List.map str c.specs));
+      ("relation", str c.rel);
+    ]
+
+let config_of_json j =
+  {
+    kind = J.(member "kind" j |> to_string);
+    p4 = J.(member "p4" j |> to_string);
+    include_dir = J.(member "include" j |> to_string);
+    specs = J.(member "specs" j |> to_list |> List.map to_string);
+    rel = J.(member "relation" j |> to_string);
+  }
+
+let base c =
+  let spec = Rewrite_cli.Common.load_spec c.specs |> spectec_ok in
+  let inputs =
+    if c.kind = "toy" then [ V.nat (Bigint.of_int 2) ]
+    else
+      let frontend = Rewrite_cli.P4_frontend.get () |> spectec_ok in
+      [ frontend.parse ~includes:[ c.include_dir ] c.p4 |> spectec_ok ]
+  in
+  (spec, inputs)
+
+type prepared = {
+  config : config;
+  compiled : Rewrite.compilation;
+  start : R.term;
+  sliced : R.t;
+  proof_sliced : R.t;
+  problem : Rewrite.Termination.problem;
+  groups : U.rule_origin list;
+  indices : int array;
+  inputs : Lang.Il.value list;
+  spec : Lang.Al.spec;
+}
+
+let assemble config spec inputs compiled =
+  let start =
+    T.start_app compiled.Rewrite.spec compiled.system config.rel inputs
+  in
+  let sliced = R.slice compiled.system ~roots:(R.heads_of_term start) in
+  let problem = Rewrite.Termination.prepare sliced |> ok in
+  let proof_sliced = Rewrite.Termination.proof_surface sliced in
+  let unravel = U.unconditional_rules proof_sliced |> ok in
+  ensure "exact raw rules changed" (unravel.unconditional = problem.input.rules);
+  let remaining = ref sliced.rules and indices = ref [] in
+  List.iteri
+    (fun i r ->
+      match !remaining with
+      | x :: xs when x == r ->
+          remaining := xs;
+          indices := i :: !indices
+      | _ -> ())
+    compiled.system.rules;
+  ensure "slice lost rule occurrence identity" (!remaining = []);
+  {
+    config;
+    compiled;
+    start;
+    sliced;
+    proof_sliced;
+    problem;
+    groups = unravel.provenance;
+    indices = Array.of_list (List.rev !indices);
+    inputs;
+    spec;
+  }
+
+let regenerate out =
+  let config =
+    config_of_json (Yojson.Safe.from_string (get out "config.json"))
+  in
+  let spec, inputs = base config in
+  assemble config spec inputs (Rewrite.compile ~target:Analysis spec)
+
+let input_identity c =
+  `List
+    (List.map
+       (fun path -> `List [ str path; str (file_digest path) ])
+       (c.specs @ if c.kind = "p4" then [ c.p4 ] else []))
+
+let observed ~out p =
+  let collector = D.create ~spec:p.spec in
+  try
+    if p.config.kind = "toy" then
+      let interp_ok = function
+        | Ok x -> x
+        | Error _ -> failwith "toy interpreter error"
+      in
+      let values =
+        D.with_session collector (fun () ->
+            Interp.with_target_state
+              (module Toy_target)
+              (fun state ->
+                let ctx = Interp.context_of_il_spec state p.spec |> interp_ok in
+                Interp.eval_rel ctx ~rel:p.config.rel ~values:p.inputs
+                |> interp_ok))
+      in
+      (values, D.record collector)
+    else
+      let frontend = Rewrite_cli.P4_frontend.get () |> spectec_ok in
+      let values, record =
+        frontend.typecheck_observed ~collector ~spec_al:p.spec
+          ~includes:[ p.config.include_dir ] p.config.p4
+      in
+      (spectec_ok values, record)
+  with exn ->
+    (match Success_archive.encode (D.record collector) with
+    | Ok text -> save out "derivation-partial.json" text
+    | Error errors ->
+        save_json out "derivation-partial-error.json"
+          (`List (List.map str errors)));
+    raise exn
+
+let raw_constructor p =
+  let module MS = Rewrite.Maude_sorts in
+  let sigs, _ =
+    MS.recover ~rules:p.compiled.system.rules Structural p.compiled.spec
+      (MS.type_env p.compiled.spec)
+  in
+  let defined = R.defined_heads p.compiled.system in
+  let pairs =
+    MS.builtin_ctor_arities Structural
+    @ MS.ctor_arities sigs p.compiled.spec
+    @ MS.symbol_arities Structural p.compiled.system.rules
+  in
+  let ctors = Hashtbl.create 2048 in
+  let ctor = MS.ctor_attr Structural p.compiled.spec ~defined in
+  List.iter
+    (fun (f, n) -> if ctor f <> "" then Hashtbl.replace ctors (f, n) ())
+    pairs;
+  let memo = Hashtbl.create 16384 in
+  let rec check t =
+    match Hashtbl.find_opt memo t with
+    | Some b -> b
+    | None ->
+        let b =
+          match t with
+          | R.Var _ -> false
+          | R.App (f, args) ->
+              Hashtbl.mem ctors (f, List.length args) && List.for_all check args
+        in
+        Hashtbl.add memo t b;
+        b
+  in
+  check
+
+let archive out p =
+  let meta = Yojson.Safe.from_string (get out "manifest.json") in
+  ensure "input/spec content changed"
+    (J.member "inputs" meta = input_identity p.config);
+  List.iter
+    (function
+      | `List [ `String name; `String expected ] ->
+          ensure "invalid artifact filename" (Filename.basename name = name);
+          ensure
+            ("artifact digest changed: " ^ name)
+            (file_digest (Filename.concat out name) = expected)
+      | _ -> failwith "manifest file row")
+    J.(member "files" meta |> to_list);
+  ensure "reencoded start differs" (term_load (get out "start.term") = p.start);
+  ensure "exact prepared rules differ"
+    (get out "rules.tsv" = Trace.rules_text p.problem.input.rules);
+  ensure "exact prepared TPDB differs"
+    (get out "proof.trs" = p.problem.input.tpdb);
+  let archive = Success_archive.decode (get out "derivation.json") |> audit in
+  Success_archive.check archive |> audit;
+  let expected_digest = (D.record (D.create ~spec:p.spec)).spec_digest in
+  ensure "record spec differs from regenerated spec"
+    (Success_archive.spec_digest archive = expected_digest);
+  let calls = Success_archive.root_calls archive |> audit in
+  let outputs =
+    match
+      List.filter
+        (fun (_, callee, inputs, _) ->
+          callee = D.Relation p.config.rel
+          && Lang.Il.Eq.eq_values inputs p.inputs)
+        calls
+    with
+    | [ (_, _, _, outputs) ] -> outputs
+    | _ -> failwith "record root differs from parsed input/relation"
+  in
+  (archive, outputs)
+
+let decode p term =
+  Rewrite.Of_maude.values_of_term p.compiled.spec ~rel:p.config.rel
+    ~system:p.compiled.system term
+
+let export out config =
+  let begun = Unix.gettimeofday () in
+  ensure "fresh export directory required" (not (Sys.file_exists out));
+  Unix.mkdir out 0o755;
+  let config =
+    if config.kind = "toy" then (
+      save out "toy.spectec" toy_source;
+      { config with specs = [ Filename.concat out "toy.spectec" ] })
+    else config
+  in
+  save_json out "config.json" (config_json config);
+  let (spec, inputs), load_s = timed (fun () -> base config) in
+  let (compiled, compile_s, p, prepare_s, sorted_ids, proof_ids), _, journal =
+    P.capture spec (fun () ->
+        let compiled, compile_s =
+          timed (fun () -> Rewrite.compile ~target:Analysis spec)
+        in
+        let sorted_ids = P.output_ids compiled.system in
+        let p, prepare_s =
+          timed (fun () -> assemble config spec inputs compiled)
+        in
+        let proof_ids = P.output_ids p.proof_sliced in
+        ( (compiled, compile_s, p, prepare_s, sorted_ids, proof_ids),
+          compiled.system ))
+  in
+  let journal = { journal with P.outputs = sorted_ids } in
+  let (expected, record), collect_s = timed (fun () -> observed ~out p) in
+  D.validate record |> audit;
+  ensure "interpreter record did not finish successfully"
+    (record.exit = D.Success);
+  let (archive_text, guide), serialize_s =
+    timed (fun () ->
+        let archive_text = Success_archive.encode record |> audit in
+        let guide =
+          Derivation_guide.create ~source:spec ~compiled ~journal
+            ~slice_indices:p.indices ~groups:p.groups record
+        in
+        (archive_text, guide))
+  in
+  save out "derivation.json" archive_text;
+  save out "guide.json" (Derivation_guide.encode guide);
+  save out "start.term" (term_text p.start);
+  save out "rules.tsv" (Trace.rules_text p.problem.input.rules);
+  save out "proof.trs" p.problem.input.tpdb;
+  save out "interpreter.txt"
+    (String.concat "\n" (List.map Lang.Il.Print.string_of_value expected) ^ "\n");
+  let _, provenance_s =
+    timed (fun () ->
+        let ch = open_out_bin (Filename.concat out "provenance.jsonl") in
+        Fun.protect
+          ~finally:(fun () -> close_out ch)
+          (fun () ->
+            Array.iter
+              (fun n ->
+                Yojson.Safe.to_channel ch (journal_line n);
+                output_char ch '\n')
+              journal.nodes))
+  in
+  save_json out "origins.json"
+    (`Assoc
+       [
+         ("outputs", `List (List.map int journal.outputs));
+         ("proof_outputs", `List (List.map int proof_ids));
+         ("slice_indices", `List (Array.to_list (Array.map int p.indices)));
+         ( "raw_groups",
+           `List
+             (List.map
+                (fun (g : U.rule_origin) ->
+                  `Assoc
+                    [
+                      ("source_rule", int g.source_rule);
+                      ("first", int g.first_trs_rule);
+                      ("count", int g.rule_count);
+                      ("condition_order", `List (List.map int g.condition_order));
+                    ])
+                p.groups) );
+       ]);
+  let files =
+    [
+      "config.json";
+      "derivation.json";
+      "guide.json";
+      "start.term";
+      "rules.tsv";
+      "proof.trs";
+      "provenance.jsonl";
+      "origins.json";
+    ]
+  in
+  save_json out "manifest.json"
+    (`Assoc
+       [
+         ("version", int 1);
+         ("sorted_target", str "pure Analysis CTRS");
+         ("raw_target", str "Termination.prepare(analysis slice).input.rules");
+         ("inputs", input_identity config);
+         ( "files",
+           `List
+             (List.map
+                (fun name ->
+                  `List
+                    [ str name; str (file_digest (Filename.concat out name)) ])
+                files) );
+       ]);
+  let report =
+    `Assoc
+      [
+        ("status", str "COLLECTED");
+        ("load_s", secs load_s);
+        ("compile_s", secs compile_s);
+        ("prepare_s", secs prepare_s);
+        ("collect_s", secs collect_s);
+        ("serialize_guide_s", secs serialize_s);
+        ("provenance_s", secs provenance_s);
+        ("total_s", secs (Unix.gettimeofday () -. begun));
+        ("nodes", int (List.length record.nodes));
+        ("discarded_nodes", int record.discarded_nodes);
+        ("slice_rules", int (List.length p.sliced.rules));
+        ("raw_rules", int (List.length p.problem.input.rules));
+        ("raw_digest", str (digest (Trace.rules_text p.problem.input.rules)));
+        ("guide", Derivation_guide.statistics guide);
+      ]
+  in
+  save_json out "export.json" report;
+  print_endline (Yojson.Safe.to_string report)
+
+let raw_obligation p guide (o : Rewrite.Raw_guided.obligation) =
+  let group =
+    List.find_opt
+      (fun (g : U.rule_origin) -> o.producer = g.first_trs_rule)
+      p.groups
+  in
+  let calls = Derivation_guide.calls_for_rule guide `Raw o.producer in
+  `Assoc
+    ([
+       ("producer", int o.producer);
+       ("consumer", int o.consumer);
+       ("helper", jt o.helper);
+       ("source_call_ids", `List (List.map int calls));
+       ( "source_mapping",
+         str
+           (if calls = [] then
+              "GENERATED_OR_UNMAPPED: follow origins/provenance parents"
+            else "RECORDED_CALL") );
+       ("subject", jt o.subject);
+       ("pattern", jt o.pattern);
+       ("ground", `Bool (R.vars_of_term o.subject = []));
+     ]
+    @
+    match group with
+    | None -> []
+    | Some g ->
+        [
+          ("analysis_rule", int p.indices.(g.source_rule));
+          ( "analysis_condition",
+            int (List.nth g.condition_order (o.consumer - o.producer - 1)) );
+        ])
+
+let construct out result budget guided =
+  ensure "fresh construction directory required" (not (Sys.file_exists result));
+  Unix.mkdir result 0o755;
+  let (p, (arch, expected)), setup_s =
+    timed (fun () ->
+        let p = regenerate out in
+        (p, archive out p))
+  in
+  let guide = Derivation_guide.decode (get out "guide.json") in
+  let hint target t =
+    if guided then Derivation_guide.hints guide target t else []
+  in
+  let sorted, signature_s =
+    timed (fun () -> S.create ~spec:p.compiled.spec ~system:p.compiled.system)
+  in
+  let so, sorted_s =
+    timed (fun () ->
+        S.find sorted ~guide_digest:(Success_archive.digest arch)
+          ~hints:(hint `Sorted) ~timeout:budget ~max_states:500000
+          ~start:p.start ~accept:(fun term ->
+            Result.is_ok (S.check_value sorted term)))
+  in
+  let sorted_status =
+    match so.certificate with
+    | None -> so.reason
+    | Some cert ->
+        S.save (Filename.concat result "sorted.cert") cert;
+        if equal (decode p cert.proof.finish) expected then "MATCH_FOUND"
+        else "DIFFERENT_FOUND"
+  in
+  let (raw, accept), raw_setup_s =
+    timed (fun () ->
+        ( Rewrite.Raw_guided.create ~rules:p.problem.input.rules
+            ~groups:p.groups ~hints:(hint `Raw),
+          raw_constructor p ))
+  in
+  let ro =
+    Rewrite.Raw_guided.find raw ~timeout:budget ~max_states:500000
+      ~start:p.start ~accept
+  in
+  let raw_status =
+    match ro.witness with
+    | None -> ro.reason
+    | Some w -> (
+        save result "raw.trace"
+          (Trace.encode ~rules:p.problem.input.rules ~start:p.start w);
+        try
+          if equal (decode p w.term) expected then "MATCH_FOUND"
+          else "DIFFERENT_FOUND"
+        with Rewrite.Of_maude.Parse_error _ -> "DECODE_ERROR")
+  in
+  save_json result "sorted-obligations.json"
+    (`List
+       (List.map
+          (fun (o : S.obligation) ->
+            `Assoc
+              [
+                ("reason", str o.reason);
+                ("subject", jt o.subject);
+                ( "pattern",
+                  match o.pattern with None -> `Null | Some t -> jt t );
+                ( "analysis_rule",
+                  match o.rule with None -> `Null | Some i -> int i );
+                ( "source_call_ids",
+                  `List
+                    (List.map int
+                       (match o.rule with
+                       | None -> []
+                       | Some i ->
+                           Derivation_guide.calls_for_rule guide `Sorted i)) );
+                ( "condition",
+                  match o.condition with None -> `Null | Some i -> int i );
+              ])
+          so.obligations));
+  save_json result "raw-obligations.json"
+    (`List (List.map (raw_obligation p guide) ro.obligations));
+  let report =
+    `Assoc
+      [
+        ("sorted_status", str sorted_status);
+        ("raw_status", str raw_status);
+        ("budget_s", secs budget);
+        ("guided", `Bool guided);
+        ("setup_s", secs setup_s);
+        ("signature_s", secs signature_s);
+        ("sorted_build_s", secs sorted_s);
+        ("raw_setup_s", secs raw_setup_s);
+        ("raw_build_s", secs ro.seconds);
+        ( "raw_first_witness_s",
+          match ro.witness with None -> `Null | Some _ -> secs ro.seconds );
+        ( "sorted_first_witness_s",
+          match so.certificate with None -> `Null | Some _ -> secs sorted_s );
+        ( "raw_steps",
+          match ro.witness with
+          | None -> `Null
+          | Some w -> int (List.length w.trace) );
+        ( "sorted_steps",
+          match so.certificate with
+          | None -> `Null
+          | Some c -> int (sorted_length c.proof) );
+        ("raw_visited", int ro.visited);
+        ("raw_attempts", int ro.attempts);
+        ("raw_transitions", int ro.transitions);
+        ("raw_backtracks", int ro.backtracks);
+        ("raw_cache_hits", int ro.cache_hits);
+        ("raw_hints_used", int ro.hints_used);
+        ("sorted_states", int so.states);
+        ("guide", Derivation_guide.statistics guide);
+      ]
+  in
+  save_json result "construction.json" report;
+  print_endline (Yojson.Safe.to_string report)
+
+let verify_proof p arch target proof_text =
+  if target = "raw" then (
+    let doc = Trace.decode proof_text |> ok in
+    ensure "raw saved start mismatch" (doc.start = p.start);
+    let term = Trace.replay ~rules:p.problem.input.rules doc |> ok in
+    let engine = T.create p.problem.input.rules |> ok in
+    ensure "raw endpoint is not a constructor normal form"
+      (raw_constructor p term
+      && (not (T.has_defined engine term))
+      && T.steps engine term = []);
+    term)
+  else
+    let ctx = S.create ~spec:p.compiled.spec ~system:p.compiled.system in
+    S.check ctx
+      ~guide_digest:(Success_archive.digest arch)
+      ~start:p.start
+      (S.decode proof_text |> ok)
+    |> ok
+
+let replay target out result =
+  let (p, (arch, expected)), setup_s =
+    timed (fun () ->
+        let p = regenerate out in
+        (p, archive out p))
+  in
+  let filename = if target = "raw" then "raw.trace" else "sorted.cert" in
+  let proof_text = get result filename in
+  let term, replay_s =
+    timed (fun () -> verify_proof p arch target proof_text)
+  in
+  let actual, decode_s = timed (fun () -> decode p term) in
+  let matches, compare_s = timed (fun () -> equal actual expected) in
+  let report =
+    `Assoc
+      [
+        ("status", str (if matches then "MATCH_FOUND" else "DIFFERENT_FOUND"));
+        ("target", str target);
+        ("proof_digest", str (digest proof_text));
+        ("guide_digest", str (Success_archive.digest arch));
+        ("setup_s", secs setup_s);
+        ("replay_s", secs replay_s);
+        ("decode_s", secs decode_s);
+        ("compare_s", secs compare_s);
+        ("raw_term_digest", str (digest (term_text term)));
+      ]
+  in
+  save_json result (target ^ "-replay.json") report;
+  print_endline (Yojson.Safe.to_string report)
+
+let compare_values out result =
+  let p = regenerate out in
+  let arch, expected = archive out p in
+  let verified target filename =
+    if not (Sys.file_exists (Filename.concat result filename)) then None
+    else
+      let check =
+        Yojson.Safe.from_string (get result (target ^ "-replay.json"))
+      in
+      ensure "proof changed after replay"
+        (J.(member "proof_digest" check |> to_string)
+        = digest (get result filename));
+      let term = verify_proof p arch target (get result filename) in
+      Some (decode p term)
+  in
+  let (raw, sorted), recheck_s =
+    timed (fun () ->
+        (verified "raw" "raw.trace", verified "sorted" "sorted.cert"))
+  in
+  let pair a b =
+    match (a, b) with Some a, Some b -> `Bool (equal a b) | _ -> `Null
+  in
+  let comparisons, comparison_s =
+    timed (fun () ->
+        [
+          ("interpreter_raw", pair (Some expected) raw);
+          ("interpreter_sorted", pair (Some expected) sorted);
+          ("sorted_raw", pair sorted raw);
+        ])
+  in
+  let report =
+    `Assoc
+      (comparisons
+      @ [ ("comparison_s", secs comparison_s); ("recheck_s", secs recheck_s) ])
+  in
+  save_json result "comparison.json" report;
+  print_endline (Yojson.Safe.to_string report)
+
+let local out result budget guided obligation_file =
+  ensure "fresh local directory required" (not (Sys.file_exists result));
+  Unix.mkdir result 0o755;
+  let p = regenerate out in
+  ignore (archive out p);
+  let guide = Derivation_guide.decode (get out "guide.json") in
+  let obligations =
+    J.(Yojson.Safe.from_file obligation_file |> member "obligations" |> to_list)
+  in
+  let o =
+    List.find (fun o -> J.(member "consumer" o |> to_int) = 20142) obligations
+  in
+  let helper = J.(member "helper" o |> to_string) |> Trace.parse_term |> ok in
+  let subject, wrap =
+    match helper with
+    | R.App (f, subject :: carried) ->
+        (subject, fun s -> R.App (f, s :: carried))
+    | _ -> failwith "old helper shape"
+  in
+  let replay = T.create p.problem.input.rules |> ok in
+  let consumer = J.(member "consumer" o |> to_int) in
+  let accept t =
+    Result.is_ok
+      (T.replay replay ~start:(wrap t) [ { T.rule = consumer; position = [] } ])
+  in
+  let engine =
+    Rewrite.Raw_guided.create ~rules:p.problem.input.rules ~groups:p.groups
+      ~hints:(fun t ->
+        if guided then Derivation_guide.hints guide `Raw t else [])
+  in
+  let r =
+    Rewrite.Raw_guided.find engine ~timeout:budget ~max_states:500000
+      ~start:subject ~accept
+  in
+  (match r.witness with
+  | None -> ()
+  | Some w ->
+      save result "local.trace"
+        (Trace.encode ~rules:p.problem.input.rules ~start:subject w));
+  save_json result "obligations.json"
+    (`List (List.map (raw_obligation p guide) r.obligations));
+  let report =
+    `Assoc
+      [
+        ("status", str r.reason);
+        ("guided", `Bool guided);
+        ("seconds", secs r.seconds);
+        ("visited", int r.visited);
+        ("attempts", int r.attempts);
+        ("transitions", int r.transitions);
+        ("backtracks", int r.backtracks);
+        ("cache_hits", int r.cache_hits);
+        ("hints", int r.hints_used);
+        ("guide", Derivation_guide.statistics guide);
+      ]
+  in
+  save_json result "local.json" report;
+  print_endline (Yojson.Safe.to_string report)
+
+let () =
+  try
+    match Array.to_list Sys.argv with
+    | [ _; "toy"; out ] ->
+        export out
+          { kind = "toy"; p4 = ""; include_dir = ""; specs = []; rel = "Pair" }
+    | _ :: "export" :: out :: p4 :: include_dir :: (_ :: _ as specs) ->
+        export out { kind = "p4"; p4; include_dir; specs; rel = "Program_ok" }
+    | [ _; "construct"; out; result; budget; guided ] ->
+        construct out result (float_of_string budget) (guided = "on")
+    | [ _; "replay-raw"; out; result ] -> replay "raw" out result
+    | [ _; "replay-sorted"; out; result ] -> replay "sorted" out result
+    | [ _; "compare"; out; result ] -> compare_values out result
+    | [ _; "local"; out; result; budget; guided; obligation ] ->
+        local out result (float_of_string budget) (guided = "on") obligation
+    | _ ->
+        failwith
+          "usage: toy OUT | export OUT P4 INCLUDE SPEC... | construct OUT \
+           RESULT SECONDS on|off | replay-raw|replay-sorted|compare OUT RESULT \
+           | local OUT RESULT SECONDS on|off OLD_OBLIGATIONS"
+  with exn ->
+    Printf.eprintf "ERROR: %s\n%!" (Printexc.to_string exn);
+    exit 1

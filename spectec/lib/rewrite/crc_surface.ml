@@ -126,12 +126,12 @@ let fold_premise_binders ?(aggressive = false) (t : t) : t =
         | c :: after -> (
             let others = List.rev_append before after in
             match binding lhs_vars ~rhs:r.rhs ~others c with
-            | Some sub -> Some (sub, others)
+            | Some sub -> Some (List.length before, sub, others)
             | None -> find (c :: before) after)
       in
       match find [] r.conds with
       | None -> r
-      | Some ((v, repl), others) ->
+      | Some (condition, (v, repl), others) ->
           let sub = subst_var v repl in
           (* [inline] (above) substitutes a dec-function call [repl] straight
              into the rule because it has no relation head ("deterministic"),
@@ -160,18 +160,37 @@ let fold_premise_binders ?(aggressive = false) (t : t) : t =
             | _ -> []
           in
           loop
-            {
-              r with
-              lhs = sub r.lhs;
-              rhs = sub r.rhs;
-              conds = guard @ List.map (fun (l, rr) -> (sub l, sub rr)) others;
-            }
+            (Provenance.rewrite "Crc_surface.fold.substitute" ~before:r
+               ~recipes:
+                 [
+                   ( "fold",
+                     [ "condition"; string_of_int condition; "variable"; v ],
+                     [ repl ] );
+                 ]
+               {
+                 r with
+                 lhs = sub r.lhs;
+                 rhs = sub r.rhs;
+                 conds =
+                   guard @ List.map (fun (l, rr) -> (sub l, sub rr)) others;
+               })
     in
     let r = loop r in
     (* Drop conditions a substitution made trivially true ([t = t]). *)
-    { r with conds = List.filter (fun (l, rr) -> l <> rr) r.conds }
+    let kept =
+      List.mapi (fun i c -> (i, c)) r.conds
+      |> List.filter (fun (_, (l, rr)) -> l <> rr)
+    in
+    Provenance.rewrite "Crc_surface.fold.drop_trivial" ~before:r
+      ~recipes:
+        [
+          ("kept-conditions", List.map (fun (i, _) -> string_of_int i) kept, []);
+        ]
+      { r with conds = List.map snd kept }
   in
-  let rules = List.map fold_rule t.rules in
+  let rules =
+    Provenance.map "Crc_surface.fold_premise_binders" fold_rule t.rules
+  in
   of_rules rules
 
 (* Restore every rule's conditions to binding order. A condition [s = t]
@@ -232,9 +251,21 @@ let order_conds (t : t) : t =
                   (match defined_head r with Some h -> h | None -> "?");
                 List.rev_append acc pending)
       in
-      { r with conds = schedule (vars_of_term r.lhs) r.conds [] }
+      let conds = schedule (vars_of_term r.lhs) r.conds [] in
+      let unused = ref (List.mapi (fun i c -> (i, c)) r.conds) in
+      let order =
+        List.map
+          (fun c ->
+            let i, _ = List.find (fun (_, old) -> old == c) !unused in
+            unused := List.filter (fun (j, _) -> i <> j) !unused;
+            string_of_int i)
+          conds
+      in
+      Provenance.rewrite "Crc_surface.condition_order" ~before:r
+        ~recipes:[ ("condition-order", order, []) ]
+        { r with conds }
   in
-  let rules = List.map order_rule t.rules in
+  let rules = Provenance.map "Crc_surface.order_conds" order_rule t.rules in
   of_rules rules
 
 (* Unravel every binding condition [s = t] (t a pattern introducing fresh
@@ -284,9 +315,20 @@ let rebind_stuck_guards (t : t) : t =
           | _ -> c)
         r.conds
     in
-    { r with conds }
+    Provenance.rewrite "Crc_surface.rebind" ~before:r
+      ~recipes:
+        (List.filter_map
+           (fun (i, (a, b)) ->
+             if a = b then None
+             else
+               Some
+                 ( "rebound",
+                   [ "condition"; string_of_int i ],
+                   [ fst a; snd a; fst b; snd b ] ))
+           (List.mapi (fun i c -> (i, c)) (List.combine r.conds conds)))
+      { r with conds }
   in
-  of_rules (List.map rebind t.rules)
+  of_rules (Provenance.map "Crc_surface.rebind_stuck_guards" rebind t.rules)
 
 let crc_unravel ?(bare_binders = false) (t : t) : t =
   (* Only a binding condition whose SUBJECT is a defined-function application

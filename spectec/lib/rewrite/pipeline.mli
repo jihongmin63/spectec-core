@@ -13,6 +13,9 @@ type compilation = { spec : Lang.Al.spec; system : Rewrite_system.t }
     and their binding order are kept out of the other targets. *)
 val compile : target:target -> Lang.Al.spec -> compilation
 
+val compile_with_provenance :
+  target:target -> Lang.Al.spec -> compilation * Provenance.journal
+
 (** Specialized function/relation names in declaration order, without building a
     rewriting system. *)
 val def_symbols : Lang.Al.spec -> string list
