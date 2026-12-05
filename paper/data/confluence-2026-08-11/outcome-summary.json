@@ -1,0 +1,27 @@
+{
+  "measurement_revision": "43ed519d457ddca7d859e4ecec52dc00cf1fbf26",
+  "population": 650,
+  "recorded": 262,
+  "kinds": {
+    "function": {
+      "population": 498,
+      "counts": {
+        "YES": 219,
+        "NO": 0,
+        "MAYBE": 0,
+        "TIMEOUT": 33,
+        "Unrecorded": 246
+      }
+    },
+    "relation": {
+      "population": 152,
+      "counts": {
+        "YES": 6,
+        "NO": 0,
+        "MAYBE": 0,
+        "TIMEOUT": 4,
+        "Unrecorded": 142
+      }
+    }
+  }
+}

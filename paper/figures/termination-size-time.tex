@@ -1,0 +1,51 @@
+% One selected checker outcome per definition; TIMEOUTs are right-censored.
+\begingroup
+\input{data/2026-12-05-143657/proof-size-time-data}
+\begin{tikzpicture}[text=hInk,font=\scriptsize]
+\begin{groupplot}[
+  group style={group size=2 by 1,horizontal sep=30pt},
+  scale only axis,width=.40\linewidth,height=.39\linewidth,
+  xmin=-.08,xmax=4.58,
+  xtick={0,1.041392685,2.004321374,3.000434077,4.000043427},
+  xticklabels={0,10,$10^2$,$10^3$,$10^4$},
+  ymode=log,ymin=.001,ymax=2600,ytick={.01,1,100,1800},
+  yticklabels={0.01,1,100,{1,800}},
+  grid=major,grid style={hInk!10,line width=.3pt},
+  axis line style={hInk!40,line width=.4pt},tick style={hInk!45},
+  tick label style={font=\scriptsize,text=hInk},
+  title style={font=\small,text=hInk},label style={font=\scriptsize,text=hInk},
+]
+  \nextgroupplot[title={\functionkind\ ($n=795$)},
+    ylabel={Selected checker outcome time (s)}]
+  \addplot[no marks,color=hInk!45,densely dashed,line width=.45pt]
+    coordinates {(-.08,1800) (4.58,1800)};
+  \addplot[only marks,color=hInput,mark=square*,mark size=1.35pt,opacity=.55]
+    coordinates {\functionmaybepoints};
+  \addplot[only marks,color=hProof,mark=*,mark size=1.05pt,opacity=.55]
+    coordinates {\functionyespoints};
+  \addplot[only marks,color=hInk!80,mark=triangle*,mark size=2.0pt,
+    mark options={fill=white,line width=.5pt}]
+    coordinates {\functiontimeoutpoints};
+  \nextgroupplot[title={\relationkind\ ($n=225$)}]
+  \addplot[no marks,color=hInk!45,densely dashed,line width=.45pt]
+    coordinates {(-.08,1800) (4.58,1800)};
+  \addplot[only marks,color=hInput,mark=square*,mark size=1.4pt,opacity=.60]
+    coordinates {\relationmaybepoints};
+  \addplot[only marks,color=hProof,mark=*,mark size=1.35pt,opacity=.8]
+    coordinates {\relationyespoints};
+  \addplot[only marks,color=hInk!80,mark=triangle*,mark size=2.0pt,
+    mark options={fill=white,line width=.5pt}]
+    coordinates {\relationtimeoutpoints};
+\end{groupplot}
+\node[anchor=north,yshift=-19pt] at
+  ($(group c1r1.south west)!.5!(group c2r1.south east)$)
+  {CTRS slice rules, $|R|$ (scale: $\log_{10}(1+|R|)$)};
+\end{tikzpicture}
+\par\smallskip
+{\scriptsize\color{hInk}
+  \tikz[baseline=-.5ex]{\fill[hProof] (0,0) circle (1.4pt);}\,YES (fastest proof)\qquad
+  \tikz[baseline=-.5ex]{\fill[hInput] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt);}\,MAYBE (fastest, no YES)\qquad
+  \tikz[baseline=-.5ex]{\draw[hInk!80,line width=.5pt]
+    (-2pt,-1.5pt) -- (2pt,-1.5pt) -- (0,2pt) -- cycle;}
+  \,TIMEOUT (1,800 s cap)}
+\endgroup

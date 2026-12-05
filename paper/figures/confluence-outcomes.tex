@@ -1,0 +1,37 @@
+% One checker, two historical populations; segment widths count definitions.
+\begingroup
+\input{data/confluence-2026-08-11/outcome-data}
+\tikzset{verdict TIMEOUT/.style={fill=hInk!23}}
+\newcommand{\crcsegment}[3]{%
+  \path[verdict #3] (#1,-.2) rectangle (#2,.2);%
+}
+\newcommand{\crcbar}[4]{%
+  \node[anchor=east,xshift=-6pt] at (0,0) {#1 ($n=#2$)};
+  #3%
+  \draw[verdict outline] (0,-.2) rectangle (1,.2);
+  \node[anchor=west,xshift=6pt] at (1,0) {#4};%
+}
+\pgfmathsetlengthmacro{\crcxunit}{\linewidth-170pt}
+\begin{tikzpicture}[verdict figure,x=\crcxunit,y=.8cm]
+  \node[anchor=west,xshift=6pt] at (1,.55) {CRC YES / total};
+  \crcbar{\functionkind}{\crcfunctiontotal}
+    {\crcfunctionsegments}{\crcfunctionyeslabel}
+  \begin{scope}[shift={(0,-.85)}]
+    \crcbar{\relationkind}{\crcrelationtotal}
+      {\crcrelationsegments}{\crcrelationyeslabel}
+  \end{scope}
+  \draw[verdict axis] (0,-1.35) -- (1,-1.35);
+  \foreach \tick in {0,25,50,75,100} {%
+    \draw[verdict axis] ({\tick/100},-1.35) -- ++(0,-.08);
+    \node[anchor=north,yshift=-2pt] at ({\tick/100},-1.43) {\tick\%};
+  }
+  \node[anchor=north] at (.5,-1.95) {Fraction of all definitions in the historical population};
+\end{tikzpicture}
+\par\smallskip
+{\scriptsize\color{hInk}%
+  \verdictkey{YES}{YES}\qquad
+  \verdictkey{NO}{NO (0)}\qquad
+  \verdictkey{MAYBE}{MAYBE (0)}\qquad
+  \verdictkey{TIMEOUT}{TIMEOUT}\qquad
+  \verdictkey{Unrecorded}{Unrecorded}}
+\endgroup

@@ -1,0 +1,483 @@
+{
+  "run": "sweeps/termination-full-30m-20261125-153402",
+  "cutoff": "2026-12-05T14:36:57+09:00",
+  "recorded_rows": 6088,
+  "planned_rows": 6120,
+  "results_sha256": "0b44ee3b00b81fea87b0980dde3aef4b673ef4e6e91c66c830237eb069e269f2",
+  "definitions_sha256": "45fbd2e6c931fa7a333e99222a205cb44836689fba3f334dd8ecec71a55749ef",
+  "run_manifest_sha256": "03b80fa430d8a84a20363a4d8674f863ba15c3f527c808e01e268cd4f1e3b1ba",
+  "recorded_git_commit": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "translator_snapshot": "2026-11-14; predates the AL entry migration",
+  "time_field": "seconds",
+  "checker_limit_seconds": 1800,
+  "outer_limit_seconds": 2400,
+  "artifacts": {
+    "aprove": {
+      "path": "spectec/tools/aprove/aprove.jar",
+      "sha256": "8b9ee0c9255cbde2c514306997fb9347afc3bb6d9c39b18763053088f671178a"
+    },
+    "natt": {
+      "path": "spectec/tools/natt/bin/NaTT.exe",
+      "sha256": "da1e2caa3e7f7e225163c2ce7677db53903b5e7b5dbede07db82e5c67d3f4828"
+    },
+    "nattpp": {
+      "path": "spectec/tools/nattpp/bin/natt++",
+      "sha256": "c2c3038abb215702e2dd506e6d82610dbf7fa39ec4acc1be2d97e4d28758f021"
+    },
+    "mint": {
+      "path": "spectec/tools/mint/bin/mint",
+      "sha256": "36a41d3203c84dedb381b1f614d34034de0547490456b1c953d8dba81eb26653"
+    },
+    "muterm": {
+      "path": "spectec/tools/muterm/bin/muterm",
+      "sha256": "a588ed23447185369cfcb54a45378bba5b1464868b82286c762ffff0dee7f665"
+    },
+    "nti": {
+      "path": "spectec/tools/nti/bin/nti.jar",
+      "sha256": "e62e51055a609c646f762fe9bfa9a0c6ae4b480ad3c9a79457bfe4b18a819f18"
+    },
+    "translator": {
+      "path": "sweeps/termination-full-30m-20261125-153402/bin/spectec",
+      "sha256": "146fa693e0a0cd9deedfad12f8ce349add0131387a03082b99995ed368b0aefd"
+    }
+  },
+  "spec_sha256": "3e599321e56fa561eaf3a1c6b72f3a5f20a726ed5cc92bc7de80f73303f5498d",
+  "spec_hash_format": "SHA-256 of sorted lines: <file SHA-256><two spaces><relative path><LF>",
+  "spec_files": [
+    {
+      "path": "0-aux/0.0-stdlib.spectec",
+      "sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48"
+    },
+    {
+      "path": "0-aux/0.2-example.spectec",
+      "sha256": "9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d"
+    },
+    {
+      "path": "1-p4-surface/1-syntax.spectec",
+      "sha256": "e7dbdb862d17e5ae3d31acbfa1b0809361b3f6dbf91dc624699dfcb3656f4aef"
+    },
+    {
+      "path": "2-static-runtime/2.0-domain.spectec",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5"
+    },
+    {
+      "path": "2-static-runtime/2.1.1-value.spectec",
+      "sha256": "d5ac138816352a4a1dbe55563fc6a5bf8339fc1661a1ae07c26fb5afb1213e42"
+    },
+    {
+      "path": "2-static-runtime/2.1.2-value-aux.spectec",
+      "sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158"
+    },
+    {
+      "path": "2-static-runtime/2.2.1-type.spectec",
+      "sha256": "3b88f664b01f06e476978edf02e14e176ef1d2dee8fea8b51aed6d497a318c50"
+    },
+    {
+      "path": "2-static-runtime/2.2.2-type-def.spectec",
+      "sha256": "be40b899bd53428a4c233793f462f7d14de71c68af99f7ee5ecaf3e56578f102"
+    },
+    {
+      "path": "2-static-runtime/2.2.3-type-aux.spectec",
+      "sha256": "1ca2fef13899e842a4cd542c42d420401b111d65b404cf5075e4ee7ef6eb120a"
+    },
+    {
+      "path": "2-static-runtime/2.2.4-type-def-aux.spectec",
+      "sha256": "ca7e404051ea611acf7d11e9fc8058b2582f41a47f7f114051bba7358f752038"
+    },
+    {
+      "path": "2-static-runtime/2.3.1-type-callable.spectec",
+      "sha256": "56c613ceeaf1089e8a700335afefa42847b1047a3a69e3db73c676a08cd87294"
+    },
+    {
+      "path": "2-static-runtime/2.3.2-type-callable-aux.spectec",
+      "sha256": "02ff48d9229558d1227483c52afb556d0f698ee4fefef855aaa44dfc1b306387"
+    },
+    {
+      "path": "2-static-runtime/2.3.3-type-callable-def.spectec",
+      "sha256": "74c129ce6d386a02ab0bba71aae078146608d8454700cc053040571e71044c19"
+    },
+    {
+      "path": "2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+      "sha256": "c0a626571c63a1145a98263dd02c6ae9cca5d018f9d5699715fac15ff0cca4af"
+    },
+    {
+      "path": "2-static-runtime/2.4.1-type-constructor.spectec",
+      "sha256": "e97c31b016eb4f0241b00e4840cb6727d00902a8f21bbce7117c8a18be650649"
+    },
+    {
+      "path": "2-static-runtime/2.4.2-type-constructor-def.spectec",
+      "sha256": "31d85c97ae55b9855079f1d0162090662fb28d5900369019e6d66918ff446b15"
+    },
+    {
+      "path": "2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+      "sha256": "b859a19c172209af02b2286fe0e9148c1ee7f84d2b9eee52c4c9b23791cb6568"
+    },
+    {
+      "path": "2-static-runtime/2.5.1-type-free.spectec",
+      "sha256": "c4fd6693c1f648a7dd7d802756de04be47b1b9077bd051fddbb4f45a3513130f"
+    },
+    {
+      "path": "2-static-runtime/2.5.2-type-subst.spectec",
+      "sha256": "b052cef1ffab9a3bf0d1e1e65533c66566b1556062e553fa83bbe2f47f4b8ab8"
+    },
+    {
+      "path": "2-static-runtime/2.5.3-type-specialization.spectec",
+      "sha256": "1edb6626d7deea78ec7901a50b6189b81d41377a52512498723f372b4b10a6b5"
+    },
+    {
+      "path": "2-static-runtime/2.6-type-alpha.spectec",
+      "sha256": "72247de0b822f1c2bf83e9b4c5aa37eb31262a84fe9b885ba264805f24d7dc0d"
+    },
+    {
+      "path": "2-static-runtime/2.7-compile-time-known.spectec",
+      "sha256": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358"
+    },
+    {
+      "path": "3-operations/3-operations.spectec",
+      "sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe"
+    },
+    {
+      "path": "4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "27314fa59724e5e8b3fc62aec7d9841d3a5e8f4ead728ae5dee259193d2b2bc3"
+    },
+    {
+      "path": "4-p4-ir/4.1-ir-call-helper.spectec",
+      "sha256": "0b4c398af13ecd95d8df1c4c5b6b5df3f997ae5b395e97eb6b731c40d5a76e39"
+    },
+    {
+      "path": "4-p4-ir/4.2-ir-call-overload.spectec",
+      "sha256": "1242412fea046828d2797281b68ee1a14f93491022342c59a205cbc8baaf3158"
+    },
+    {
+      "path": "4-p4-ir/4.3-annotation.spectec",
+      "sha256": "e61e6bd595a5aec4571a0ffb4c0507646db0abcf67ef9f12795bc08e851f731e"
+    },
+    {
+      "path": "4-p4-ir/4.4-ir-subexpression.spectec",
+      "sha256": "61fd48ed0a0021cb2cf64e62e7e21d0a3a65abe4b79f975b227f50c94e137724"
+    },
+    {
+      "path": "4-p4-ir/4.5-ir-to-surface.spectec",
+      "sha256": "c9d19fd4c235d75d78d87ff5823318c875dc3d3356beedaf2598970469c127e8"
+    },
+    {
+      "path": "5-typing/5.00.1-flow.spectec",
+      "sha256": "5ac866e157e5375d13436ee1428252893cb3ff6b2facb0c15585c8d2bc12cd11"
+    },
+    {
+      "path": "5-typing/5.00.2-loop.spectec",
+      "sha256": "aa24382bdcdd54996717e1184c14074f9e20fac681fbda1a0a8507caa2fd119f"
+    },
+    {
+      "path": "5-typing/5.01-static-env.spectec",
+      "sha256": "9af196c901a1d278912fb138ae4b2aae67477f10310dcf1c79db38602518c915"
+    },
+    {
+      "path": "5-typing/5.02.1-typing-context.spectec",
+      "sha256": "a116971a4fdd4f7ae7089eb957c5fd5bc7a4b2978a3b2fb13ee67c3a48910302"
+    },
+    {
+      "path": "5-typing/5.02.2-typing-table-context.spectec",
+      "sha256": "33db144a8d33160eee086dc49d03619101d56bf7b1f732f598a931d9da2e011c"
+    },
+    {
+      "path": "5-typing/5.03-typing-wellformed.spectec",
+      "sha256": "6a004b833d51cc07376706d400b09348cd830c4b5f83c541089a0c032246a887"
+    },
+    {
+      "path": "5-typing/5.04-typing-relation.spectec",
+      "sha256": "4ef8f80c8b21dd328d13e3495927127f06b6496e1d8e89fe6fe0159b1813a5ed"
+    },
+    {
+      "path": "5-typing/5.05.1-typing-type.spectec",
+      "sha256": "8ebb19096d2681a4e6aa7c15f3aca3fa3aeb3036e759d6bd390bfd2124febfbd"
+    },
+    {
+      "path": "5-typing/5.05.2-typing-casting.spectec",
+      "sha256": "2e993a9de9562d7bbbb27fd490606f651ded72db11f88ab198d543ff52dca583"
+    },
+    {
+      "path": "5-typing/5.05.3-typing-type-argument.spectec",
+      "sha256": "d60020fb889b3a4a1383606be5c9b9054fffe9f4b2d12843bdba1a09639978f4"
+    },
+    {
+      "path": "5-typing/5.05.4-typing-type-parameter.spectec",
+      "sha256": "c1d0196ca820a712fa8ed10504741b930705e2240eaf8ce00884b1134cb240a9"
+    },
+    {
+      "path": "5-typing/5.06.1-typing-expression.spectec",
+      "sha256": "59b0a0ff3038eb11a64b8bca0651b1c9ff3c48ad0f43a9ea0172bc0b6d38c484"
+    },
+    {
+      "path": "5-typing/5.06.2-typing-expression-eval.spectec",
+      "sha256": "614f39d5bc30da52bd589866e37cce24f7519a0350ab46ac516ecdf679ffc574"
+    },
+    {
+      "path": "5-typing/5.07-typing-argument.spectec",
+      "sha256": "7f391d8402880bcc382abd7ba90de03d4a93261462b7751fac640a6768c043e4"
+    },
+    {
+      "path": "5-typing/5.08-typing-lvalue.spectec",
+      "sha256": "7066640f0c721478c95dcdb2a86839dd748869663c8ed90bbe3e1444509eead4"
+    },
+    {
+      "path": "5-typing/5.09-typing-parameter.spectec",
+      "sha256": "9747d437bccbb026bf9eb7a9fca2071bd43affe5d435981b80693e134f7951cf"
+    },
+    {
+      "path": "5-typing/5.10-typing-statement.spectec",
+      "sha256": "cba72cd90ca0f94b1313ade031d4af86cd8725061e2521decd95e71b61e87a64"
+    },
+    {
+      "path": "5-typing/5.11-typing-declaration.spectec",
+      "sha256": "e9b615b626a2a17f39ae4ae6cec548e62869fc37e14387afe627cd8c65502581"
+    },
+    {
+      "path": "5-typing/5.12-typing-extern-method.spectec",
+      "sha256": "1af70c7b973f70f2fa8577ebf511abf203356165d0e835ef939b3dde5b3e2b04"
+    },
+    {
+      "path": "5-typing/5.13.1-typing-parser-statement.spectec",
+      "sha256": "c851e0a83ffdf140521a2fdde9113ebe78011f527a604a23c1b728ad9ee689ac"
+    },
+    {
+      "path": "5-typing/5.13.2-typing-parser-state.spectec",
+      "sha256": "5214273088285d65f2ca8c69d4a0081cdefccc66650376f753f3c5f209ca8cf0"
+    },
+    {
+      "path": "5-typing/5.13.3-typing-parser-declaration.spectec",
+      "sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+    },
+    {
+      "path": "5-typing/5.14.1-typing-control-table.spectec",
+      "sha256": "e757daa3824988cbdd546eca24618bc53bb5e3945ec82fac0184a613f1c5bcc2"
+    },
+    {
+      "path": "5-typing/5.14.2-typing-control-declaration.spectec",
+      "sha256": "15bba728c7b893e6303cf77f8ac9406c5481cc466e17487cf1a7cd6acf3ffff0"
+    },
+    {
+      "path": "5-typing/5.15.1-typing-call-convention.spectec",
+      "sha256": "4cb86432f417b084fba2320e62c72f678eff3666b77f7bdf9e1a7ec35fe0b196"
+    },
+    {
+      "path": "5-typing/5.15.2-typing-call-inference.spectec",
+      "sha256": "b4e345e24c658b56210f2db415ed1afce04fc422af420e5431adba959ce87e42"
+    },
+    {
+      "path": "5-typing/5.15.3-typing-constructor-call.spectec",
+      "sha256": "4857652b0d2bc4e33cedb8620b9d71e2266d1d7f0de71f77b5948bafced2221f"
+    },
+    {
+      "path": "5-typing/5.15.4-typing-callable-call.spectec",
+      "sha256": "ed17693e4575da22054dce30b3bf930482cbdea839172cb4d8fec12dad7e6aaa"
+    },
+    {
+      "path": "6-dynamic-runtime/6.0-domain.spectec",
+      "sha256": "74a8018640c027279f4390ff926399dd19acb43e11e4994d2b0b31c6fc32af40"
+    },
+    {
+      "path": "6-dynamic-runtime/6.1-storage-reference.spectec",
+      "sha256": "27e26d14ed0e48f15c345ae3c4994253203030932c90774a5c3b2e7d8f41e755"
+    },
+    {
+      "path": "6-dynamic-runtime/6.2.1-callable-def.spectec",
+      "sha256": "bc6e8814e2b50c29ebd0cf702f6bcd7ea201c107b77e9d59309a968a8ff3967c"
+    },
+    {
+      "path": "6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "sha256": "2cbb2856a35d93e152ff76a9baaef4f2da39194be513484a157f5db2cd6e418b"
+    },
+    {
+      "path": "6-dynamic-runtime/6.2.3-callable-callee.spectec",
+      "sha256": "e42314eb5ef222e714e9c09aeea8f683f0a701e378cadaee501f8710c2258641"
+    },
+    {
+      "path": "6-dynamic-runtime/6.3.1-constructor-def.spectec",
+      "sha256": "1bccfe9b7ce37aa52b8779acd913bf4292119d3732f495325227fab0b7ec5c88"
+    },
+    {
+      "path": "6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+      "sha256": "6fd8e83b7f567e554debed2517cd5d2b0847d8117d4644a8565d31eec5253d00"
+    },
+    {
+      "path": "6-dynamic-runtime/6.4.1-object.spectec",
+      "sha256": "815a7c46ae13716199e471a131094dfa733df1584312449fb5647e765f8997fa"
+    },
+    {
+      "path": "7-instantiation/7.01.1-dynamic-env.spectec",
+      "sha256": "e919d77bcbec88e7fbd186a7b97c96a7f92710d56cdf4bc5733a067ed63a3901"
+    },
+    {
+      "path": "7-instantiation/7.01.2-dynamic-store.spectec",
+      "sha256": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822"
+    },
+    {
+      "path": "7-instantiation/7.02-inst-context.spectec",
+      "sha256": "51c06339efccc192cdb10e8076a65bf5e819bc841e747f2e40a555ac846bc687"
+    },
+    {
+      "path": "7-instantiation/7.03-inst-relation.spectec",
+      "sha256": "cfc94f4270f7c7c37be74a8520d04c9c4c6f0ac84b4765507cf226f99570adaa"
+    },
+    {
+      "path": "7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "d7c2b7d54e7f754587b444ff471742219a1a2eb47cffe114b4d5a41282fa4bbf"
+    },
+    {
+      "path": "7-instantiation/7.05-inst-argument.spectec",
+      "sha256": "227626296719390aca05d72c44d3e673cb0d961bd7107130510ee21c5058e417"
+    },
+    {
+      "path": "7-instantiation/7.06-inst-statement.spectec",
+      "sha256": "7dce011c85ea0a980b3b89555237f87f613ad317b1251a085549a3c791dc8a73"
+    },
+    {
+      "path": "7-instantiation/7.07-inst-declaration.spectec",
+      "sha256": "be3ea3db9f9faed1a5eff88d49cf51ee5cc473800eba8ded09a390c22d4e3c39"
+    },
+    {
+      "path": "7-instantiation/7.08-inst-extern-method.spectec",
+      "sha256": "c72a762f86cc3ff7d0c3e5368c2351bba82201537f85c69dcc0b9000fd1ab1cf"
+    },
+    {
+      "path": "7-instantiation/7.09.1-inst-parser-statement.spectec",
+      "sha256": "501a7230df78d71f6a92e4d7456edaa090612c04be3df0add2d439b0f67c20f0"
+    },
+    {
+      "path": "7-instantiation/7.09.2-inst-parser-state.spectec",
+      "sha256": "52bf2bfab2c1afb7ffdf6be46352edd1d35b1288e4a6787591bf7cfb58078e9e"
+    },
+    {
+      "path": "7-instantiation/7.09.3-parser-declaration.spectec",
+      "sha256": "2ddd6d91b5b41448cf792113ca392657b6f347cc3588fb85cb6bb9e1d5917125"
+    },
+    {
+      "path": "7-instantiation/7.10.1-inst-control-table.spectec",
+      "sha256": "3bb331b533a8bc9e634d940ab7a39b239cc25e663e517d58d8227430fc4a8e73"
+    },
+    {
+      "path": "7-instantiation/7.10.2-inst-control-declaration.spectec",
+      "sha256": "6d703a057b8bbbe9405b25439a751195f644f74aa09c01eaad6fdaa383d337bd"
+    },
+    {
+      "path": "7-instantiation/7.11.1-inst-constructor.spectec",
+      "sha256": "80c8de72d57e53cc934dd835d5bc732e8c33542ef387718ca2eda7e2e7a434f5"
+    },
+    {
+      "path": "7-instantiation/7.11.2-inst-constructor-call.spectec",
+      "sha256": "1e6adfbe211aed9c2a602e400470032221cb362735303fc9aa946c095d008d53"
+    },
+    {
+      "path": "8-dynamic/8.01.1-eval-context.spectec",
+      "sha256": "9f6cdc45456702e86d71c2bb3247d51cd3f54b7fb1723a7ca5b14a62a9d4c438"
+    },
+    {
+      "path": "8-dynamic/8.01.2-eval-arch.spectec",
+      "sha256": "08cf9e251d4926335dc50befc2d6f524b623b929866d3aa35c94fae74cf773af"
+    },
+    {
+      "path": "8-dynamic/8.02-evaluation-relation.spectec",
+      "sha256": "4e4da3ceb950221aa71ca4aba4c60d653167653241eb07445206d09e97d1ed2a"
+    },
+    {
+      "path": "8-dynamic/8.03.1-eval-expression.spectec",
+      "sha256": "2c2809749225a4061cf851c41df70d10010b7b285c1ddd5b0348f6e0d02e8c37"
+    },
+    {
+      "path": "8-dynamic/8.03.2-eval-keyset-expression.spectec",
+      "sha256": "03b36675d30810032fd5dea9c293421443da77b7a989f0b55b3da78295188537"
+    },
+    {
+      "path": "8-dynamic/8.04-eval-argument.spectec",
+      "sha256": "5ab71608829a1c3d3c7f44e89735f2decb3c0f5a853bcd1c2dc70e4b04f12ad1"
+    },
+    {
+      "path": "8-dynamic/8.05-eval-lvalue.spectec",
+      "sha256": "bd68d8f7806b5e1403996832626314b41d869c4ef4e4b411cc0e6fde71a791b2"
+    },
+    {
+      "path": "8-dynamic/8.06-eval-statement.spectec",
+      "sha256": "5b97782fb95e7ebc136af99fede14f95ebdbeaee87d382cee3d87e208f9a7bfc"
+    },
+    {
+      "path": "8-dynamic/8.07-eval-declaration.spectec",
+      "sha256": "9133fcbb2f00fdbccd18dec939e6749664929381b4efc13f93d5f165e7ecf4cf"
+    },
+    {
+      "path": "8-dynamic/8.08.1-eval-parser-statement.spectec",
+      "sha256": "987c2e8d27104ecad0c49da1fd67e029de5803eda4c0c7c254af9b98a8a69bb0"
+    },
+    {
+      "path": "8-dynamic/8.08.2-eval-parser-declaration.spectec",
+      "sha256": "a709f2c94a78149baaaa01aea07c78b23a12d639bac3eaebd0ea0c3a721a8ea8"
+    },
+    {
+      "path": "8-dynamic/8.08.3-eval-parser-state.spectec",
+      "sha256": "be2e7dd7913c5fdb95150cca8fd80f88ec5294747b3ead3aa61228f6d1391a6b"
+    },
+    {
+      "path": "8-dynamic/8.09.1-eval-control-table.spectec",
+      "sha256": "b0a774e4bc02a557deba3762bb243ad1589f9162352be68ffea841d01389bff7"
+    },
+    {
+      "path": "8-dynamic/8.09.2-eval-control-statement.spectec",
+      "sha256": "aa39e8234fbba831a2040623cb058edb57c95145119a851be977f45c00f3eb34"
+    },
+    {
+      "path": "8-dynamic/8.09.3-eval-control-declaration.spectec",
+      "sha256": "ff6e2f09552c5906602a7e3c10b5b85c145c1b1a534ba61133dac456ccb2f2a9"
+    },
+    {
+      "path": "8-dynamic/8.10.1-eval-call-callee.spectec",
+      "sha256": "95e0eb7bb2ed6412794ba7f94eec668422dcfd50ab04705df3c2650f9a072aad"
+    },
+    {
+      "path": "8-dynamic/8.10.2-eval-call-copyin.spectec",
+      "sha256": "61d0ec0b137e9e446e874778096a8a1bee2ea3bacdcaa7aee63da152cd69b6a7"
+    },
+    {
+      "path": "8-dynamic/8.10.3-eval-call-copyout.spectec",
+      "sha256": "2f51e18906adb8a2471a2e6cc28fbd9d6929eee7ac9a1befefd80deb43e3ff3d"
+    },
+    {
+      "path": "8-dynamic/8.10.4-eval-call.spectec",
+      "sha256": "6f8fdb914581253ca88ec28f598d14bcf8085d4ab8366511b55b430660fa1dd3"
+    },
+    {
+      "path": "8-dynamic/8.11-eval-extern.spectec",
+      "sha256": "479355f5beeeceaab4147c060ce7fa29ef976aa869bb19ab3d21e56eb2cbba04"
+    },
+    {
+      "path": "9-arch/9.0-eval-arch.spectec",
+      "sha256": "98a5564881d607a85131c51d2978c263f355d64ea149585ddde224aca6345072"
+    },
+    {
+      "path": "9-arch/9.B-ebpf.spectec",
+      "sha256": "f1fda6efd79e84e1414b63fdf09113e1dcda59bbac4fc166f5724bdb82ac6c4a"
+    }
+  ],
+  "note": "Intact consolidated results from the ongoing November 25 run, frozen on December 4. No rows from other runs or standalone retries were merged. All Section 4.3 termination tables and figures use this cutoff. Missing pairs are unrecorded, not checker verdicts.",
+  "progress_updated_at": "2026-12-05T14:36:53+09:00",
+  "progress_sha256": "a88ab9b444c4c22b213ddad9dfcba9ecdb2df8f36fcd453fcd8d8386142e11a7",
+  "config_sha256": "c0f9581ddafcfb6ffc362d947d94e9445c7d52993363c19bc61a0ac851b70964",
+  "yes_elapsed_over_limit": [
+    {
+      "symbol": "$find_constructorDef_i",
+      "tool": "mint",
+      "verdict": "YES",
+      "seconds": "1800.079",
+      "wall_seconds": "1802.0240187761374",
+      "peak_rss_bytes": "1715126272",
+      "finished_at": "2026-12-03T17:24:48+09:00",
+      "slot": "4"
+    }
+  ],
+  "timing_note": "Outcome tables retain the recorded YES at 1800.079 seconds for Mint / $find_constructorDef_i. Proof-time curves exclude it through 1800 seconds; times are not clamped. Another checker proves the same definition within budget, so the union is unchanged. The archived Mint stdout starts with the global YES verdict; elapsed time is not the timestamp of that line.",
+  "previous_snapshot": "paper/data/2026-12-04-142945",
+  "figure_time_fields": {
+    "3": "seconds",
+    "5": "wall_seconds",
+    "6": "wall_seconds"
+  }
+}

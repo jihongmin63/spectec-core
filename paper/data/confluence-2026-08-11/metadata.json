@@ -1,0 +1,22 @@
+{
+  "measurement_revision": "43ed519d457ddca7d859e4ecec52dc00cf1fbf26",
+  "results_archive_commit": "068ce8c7a53ac8c0009d4655a7977720b43462c4",
+  "population_archive_commit": "d6c25588b03047a8cd5c5c15843b0c58473e7465",
+  "source_files": {
+    "crc_after_cap.tsv": "86bbf41ffe588675c31e75d028f5031a648bd43bb62e5d711705d09d9af5b55a",
+    "sizes.tsv": "647e9550f449ffdb218c118adfc759e0c2c0d9a06d4ae9fbf5224df2e1078f3e"
+  },
+  "population": 650,
+  "recorded": 262,
+  "invoked_timeout_seconds": 60,
+  "effective_combined_deadline_seconds": 300,
+  "timing_usable_for_cost_analysis": false,
+  "selection": "225 earlier CRC YES definitions union 40 affected definitions; 262 unique targets",
+  "definition_kind": "leading $ means function; other definition names mean relation",
+  "population_source": "sizes.tsv; all 650 symbol names match verification.md",
+  "provenance": [
+    "verification.md",
+    "sweeps/RESULTS-2026-08-07.md"
+  ],
+  "scope": "Historical IL-derived P4 analysis, distinct from the November 2026 termination population; no retries merged."
+}

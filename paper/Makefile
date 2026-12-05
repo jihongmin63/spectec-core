@@ -3,10 +3,14 @@ export TZ := Asia/Seoul
 LATEXMK ?= latexmk
 LATEX_FLAGS := -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build
 
-.PHONY: all clean watch
+.PHONY: all figures clean watch
 
-all:
+all: figures
 	$(LATEXMK) $(LATEX_FLAGS) main.tex
+
+figures:
+	python3 scripts/render_verification_figures.py
+	python3 scripts/render_confluence_figures.py
 
 watch:
 	$(LATEXMK) $(LATEX_FLAGS) -pvc -view=none main.tex

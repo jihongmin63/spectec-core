@@ -8,8 +8,10 @@ specification with its transitive dependencies for termination and
 confluence analysis~\cite{lee2026p4spectec,spectecx}.
 Termination analysis uses AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI
 on a common unsorted TRS~\cite{giesl2017aprove,yamada2014natt,yamadaNattpp,saito2025lexicographic,gutierrez2020muterm,payetNti}.
-The planned 30-minute MFE CRC analysis of the order-sorted
-CTRS~\cite{duran2010crc} has not run.
+Confluence analysis uses MFE's CRC on the order-sorted
+CTRS~\cite{duran2010crc}. Section~\ref{sec:confluence-results} reports
+an earlier partial measurement on a separate specification revision;
+the planned 30-minute run on the termination population has not run.
 Termination checks use a 30-minute limit per problem and tool; we plan
 the same limit for confluence.
 Verified confluence requires CRC success and established side
@@ -18,7 +20,7 @@ conditions~\cite{duran2012churchrosser}.
 % SOURCE: sweeps/termination-full-30m-20261125-153402/config.json,
 % symbols: count all entries, separating function names (leading $) from
 % relations. These are configuration counts, not measured outcomes.
-% Provenance and full hashes: data/2026-12-02/metadata.json.
+% Provenance and full hashes: data/2026-12-05-143657/metadata.json.
 % D1 remains open only for correspondence with the current AL exports:
 % al-entry.md compares against 1e73f5bf, not this frozen run.
 We count each definition separately, including definitions with identical
@@ -65,7 +67,7 @@ excluding CLI preprocessing, of 1,800-second runs; independent shorter
 runs may use different search strategies. Union allows each checker its
 own $b$, costing up to six budgets per definition.
 
-% SOURCE: data/2026-12-02/metadata.json, artifacts from the run manifest.
+% SOURCE: data/2026-12-05-143657/metadata.json, artifacts from the run manifest.
 \begin{table}[htbp]
   \centering
   \small
@@ -91,176 +93,214 @@ own $b$, costing up to six budgets per definition.
 
 \subsection{Verification Results}
 
-We report termination and confluence separately, with functions and
-relations counted over the same evaluation population.
+We report termination and confluence separately, distinguishing functions
+from relations in each experiment. The available confluence results use
+an earlier specification revision and a different population.
 
-\subsubsection{Termination}
+\subsubsection{Termination (six checkers)}
 \label{sec:termination-results}
 
-The termination results provide incomplete coverage of the planned
-6,120 definition--checker pairs, limiting comparisons between checkers.
-The December 2, 2026, 16:13 KST cutoff contains 4,436 outcomes (72.5\%):
-3,098 of 4,770 function checks and 1,338 of 1,350 relation checks.
-The run resumed after disk exhaustion that day; missing records remain
-unrecorded, without a verdict.
-% SOURCE: data/2026-12-02/termination.tsv and metadata.json.
-% The intact consolidated TSV is the reporting boundary. The experiment
-% resumed independently during editing; this paper update did not run it.
-NaTT++ and NTI have recorded outcomes for all 1,020 definitions, whereas
-the other four checkers have incomplete coverage.
-Table~\ref{tab:termination} retains the full population as denominators.
-Non-verdict outcomes include 135 memory cancellations, four errors,
+All six checkers, including AProVE, analyze termination of the same
+exported TRSs. Figures~\ref{fig:termination-matrix}--\ref{fig:termination-size-time}
+report this property only; confluence is treated separately in
+Section~\ref{sec:confluence-results}.
+% SOURCE: data/2026-12-05-143657/config.json: every tools.*.command
+% invokes the termination subcommand, including --tool aprove.
+
+\pending{TODO: Treat the specializations of each source definition induced
+by higher-order function arguments as one analysis and reporting unit.
+Check the mapping back to the original definition and specify how to
+combine instance verdicts, time budgets, and costs before updating counts,
+percentages, tables, and plots. The current results count specialized
+definitions separately.}
+
+The December 5, 2026, 14:36:57 KST cutoff contains 6,088 of the
+planned 6,120 definition--checker outcomes (99.5\%): 4,748 of 4,770
+function checks and 1,340 of 1,350 relation checks. The run was active
+at the cutoff after resuming from disk exhaustion on December 3;
+32 pairs remain unrecorded. NaTT++, MU-TERM, and NTI have outcomes for
+all 1,020 definitions; the other three checkers have incomplete coverage.
+Non-verdict outcomes include 157 memory cancellations, seven errors,
 and six empty-input records for one relation; no outer-limit timeout
-occurred. Incompleteness prevents a full checker ranking.
+occurred. All three figures use this same frozen snapshot.
+% SOURCE: data/2026-12-05-143657/{definitions,termination}.tsv and metadata.json.
+% scripts/render_verification_figures.py verifies the source hashes and retains
+% identities in proof-matrix-order.tsv and fastest-proofs.tsv.
 
-\begin{table}[htbp]
+Figure~\ref{fig:termination-matrix} compares the six checkers on each
+definition. From left to right, columns have decreasing numbers of
+\texttt{YES} checkers. Within each count, columns are grouped by the
+exact checker combination and then ordered by definition name; slice
+size does not determine their position.
+\texttt{MAYBE} has its own color. \emph{Other} combines timeouts,
+resource limits, execution failures, and empty inputs;
+\emph{Unrecorded} denotes a missing outcome.
+No \texttt{NO} occurs, so the recorded results contain no
+\texttt{YES}--\texttt{NO} conflict on the common TRS inputs.
+A \texttt{YES} from one checker and a \texttt{MAYBE} or \texttt{TIMEOUT}
+from another differ in proof coverage, without contradicting each other.
+
+\begin{figure}[!htbp]
   \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \caption{Recorded termination outcomes at 1,800 seconds, December 2,
-    2026. Recorded plus Unrecorded gives each population. Other covers
-    errors, empty inputs, and memory cancellations; no \texttt{NO} was
-    recorded. Union counts distinct definitions with a \texttt{YES}.}
-  \label{tab:termination}
-  \input{data/2026-12-02/termination-table}
-\end{table}
-
-The union of recorded successes summarizes termination coverage by
-definition kind and proof-completion time.
-It proves the exported TRSs for 690 of
-795 functions (86.8\%) and 28 of 225 relations (12.4\%).
-Together these cover 718 of 1,020 definitions (70.4\%). MU-TERM adds
-\texttt{\$un\_bnot} to NaTT++'s proofs. Inconclusive outcomes, resource
-limits, and missing records do not establish nontermination.
-The proof-time curves show when the recorded proofs completed within
-their 1,800-second executions (Figure~\ref{fig:budget}).
-All 28 relation proofs finish within 600 seconds. Further records may
-increase coverage.
-
-\begin{figure}[htbp]
-  \centering
-  \input{figures/termination-budget}
-  \caption{Recorded termination proofs by checker elapsed time (log scale),
-    excluding CLI preprocessing. Each panel's denominator includes all
-    definitions of its kind. Union uses each definition's earliest recorded proof
-    across independently budgeted checkers; the run is incomplete.}
-  \Description{Two cumulative step plots for functions and relations.
-    At 1,800 seconds the union reaches 86.8 percent of functions and
-    12.4 percent of relations. NaTT++ contributes all but one function
-    in the union and all its relations.}
-  \label{fig:budget}
-\end{figure}
-
-% SOURCE: data/2026-12-03/figure-metadata.json, verdict-counts.tsv,
-% symbol-verdicts.tsv, and matrix-order.tsv. These figures use the later
-% frozen snapshot; the preceding tables and time curves retain December 2.
-Figures~\ref{fig:termination-verdicts} and~\ref{fig:termination-matrix}
-show a later progress snapshot, frozen on December 3, 2026, at
-16:29:51 KST, with 4,765 of 6,120 recorded outcomes (77.9\%).
-Their cutoff is separate from the December 2 tables and proof-time curves.
-Both figures retain every configured definition and separate functions
-from relations. Here, \emph{Other} combines all recorded outcomes other
-than \texttt{YES}, \texttt{MAYBE}, and \texttt{NO}, including timeouts;
-\emph{Pending} denotes an unrecorded definition--checker pair.
-No \texttt{NO} is recorded in this snapshot.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[page=1,width=\linewidth]{figures/termination-verdicts-20261203.pdf}
-  \caption{Termination verdict distribution at the December 3 snapshot.
-    Each bar includes all 795 functions or 225 relations, including pending
-    checks. The right-hand columns report proved and recorded counts.
-    Different completion rates limit comparisons between checkers.}
-  \Description{Two panels of six stacked horizontal bars, one for functions
-    and one for relations. Blue is YES, amber is MAYBE, red is NO, gray is
-    Other, and hatching is Pending. NaTT++ proves 689 functions and 28
-    relations; all NaTT++ and NTI checks have recorded outcomes.}
-  \label{fig:termination-verdicts}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[page=2,width=\linewidth]{figures/termination-verdicts-20261203.pdf}
-  \caption{Verdicts for all 1,020 definitions at the December 3 snapshot.
-    Each column is one definition and each row is one checker, yielding
-    6,120 cells. Within each kind, columns are ordered by decreasing number
-    of \texttt{YES} answers, then by the set of proving checkers and name;
-    every checker shares the same column order.}
-  \Description{Two categorical matrices with six checker rows each.
-    The function panel has 795 columns and the relation panel has 225.
-    Colors distinguish YES, MAYBE, NO, Other, and Pending. Shared columns
-    expose checker disagreements and gaps in the ongoing measurement.}
+  \input{figures/termination-matrix}
+  \caption{Termination outcomes by definition and checker. Each column
+    is one definition, shared across all six rows, and has equal width
+    within its panel. The horizontal index orders definitions by
+    decreasing number of \texttt{YES} checkers, then checker combination
+    and name; it does not represent slice size. Row annotations
+    give proofs over the full population. Ochre is \texttt{MAYBE}; gray
+    includes timeouts, resource limits, execution failures, and empty
+    inputs; white is unrecorded. No \texttt{NO} was recorded.}
+  \Description{Two matrices, for 795 functions and 225 relations, with
+    one row per checker. Teal cells indicate YES, ochre cells MAYBE,
+    gray cells other recorded outcomes, and white cells unrecorded outcomes.
+    Each row ends with its proof count and percentage. The function
+    un\_bnot is marked as the only proof added to NaTT++ by another checker.}
   \label{fig:termination-matrix}
 \end{figure}
 
-Grouping definitions by their archived CTRS slice sizes identifies where
-proof coverage remains limited (Table~\ref{tab:size}).
-These sizes precede unraveling; the incomplete run does not isolate
-size as the cause of unproved cases.
+The union proves the exported TRSs for 690 of 795 functions (86.8\%)
+and 28 of 225 relations (12.4\%), totaling 718 of 1,020 definitions
+(70.4\%). All six checkers prove 444 definitions. NaTT++ proves 717
+of the 718 in the union, including 33 with no recorded proof from
+another checker. MU-TERM supplies the remaining definition,
+\texttt{\$un\_bnot}. These are observed proof sets at the cutoff;
+missing or inconclusive outcomes do not establish nontermination or
+show that another checker cannot prove a definition.
 
-\begin{table}[htbp]
+Figure~\ref{fig:budget} shows how coverage accumulates with checker
+time, retaining the full population in each denominator.
+Each thin curve counts one checker's proofs by time threshold $b$;
+the thick Union curve counts each definition once if any checker
+proved it by $b$. These thresholds truncate observations from the
+1,800-second runs, rather than rerunning the checkers with shorter
+caps. Each checker has its own budget, so Union is not the coverage
+of a single run with a total budget of $b$.
+At 60 seconds, Union proves 604 functions, 26 more than NaTT++;
+at 1,800 seconds, the difference is one. All 28 relation proofs
+are available within 600 seconds. One Mint \texttt{YES}, for
+\texttt{\$find\_constructorDef\_i}, records 1,800.079 seconds;
+the matrix retains that verdict, but the curve through 1,800 seconds
+excludes it. Another checker proves this definition within the limit,
+so the distinction does not change Union.
+
+\begin{figure}[!htbp]
   \centering
-  \small
-  \caption{Recorded TRS proof coverage by archived CTRS rule count,
-    before unraveling. Total includes all definitions; proofs count the
-    union of \texttt{YES} answers. The empty relation is \texttt{DEGENERATE}.}
-  \label{tab:size}
-  \input{data/2026-12-02/size-table}
-\end{table}
+  \input{figures/termination-budget}
+  \caption{Fraction of all functions or relations proved by each checker
+    within a recorded time threshold. The horizontal logarithmic axis
+    includes subsecond proofs; time excludes CLI preprocessing.
+    The thick Union curve deduplicates proofs across independently
+    budgeted checkers. The run is incomplete.}
+  \Description{Two cumulative step plots with six thin checker curves
+    and one thick Union curve, using the same zero-to-100-percent scale.
+    At 1,800 seconds Union reaches 86.8 percent of functions and
+    12.4 percent of relations.}
+  \label{fig:budget}
+\end{figure}
 
-\subsubsection{Confluence}
+Figure~\ref{fig:termination-size-time} relates slice size to recorded
+checker outcome time. Each definition contributes at most one point:
+the fastest \texttt{YES} when available (690 functions and 28 relations),
+otherwise the fastest \texttt{MAYBE} (95 functions and 194 relations).
+Both use actual checker elapsed time. A fast \texttt{MAYBE} means the
+checker reached an inconclusive answer quickly, not that the definition
+was nearly proved. Sizes count dependency-inclusive CTRS rules before
+unraveling. Ten functions and two relations with neither \texttt{YES}
+nor \texttt{MAYBE} have \texttt{TIMEOUT} records and appear at the
+1,800-second limit as censored observations; their eventual resolution
+times are unknown. One zero-rule relation is \texttt{DEGENERATE} for
+all six checkers and has no meaningful time coordinate. A definition
+with any \texttt{YES} remains a proof point even if another checker
+returned \texttt{MAYBE}.
+All 97 relations with more than 10,000 CTRS rules remain unproved.
+The plots describe observed costs and coverage; they do not isolate
+size as a cause of proof difficulty.
+
+\begin{figure}[!htbp]
+  \centering
+  \input{figures/termination-size-time}
+  \caption{CTRS slice size and selected checker outcome time, with one
+    point per timed definition. Teal circles show the fastest recorded
+    \texttt{YES}; ochre squares show the fastest \texttt{MAYBE} among
+    definitions without a \texttt{YES}. Open triangles at 1,800 seconds
+    denote censored \texttt{TIMEOUT}s. Time excludes CLI preprocessing
+    and is not the total cost of running all six checkers. The horizontal
+    scale is $\log_{10}(1+|R|)$; the one empty relation has no time point.
+    Coincident points overlap.}
+  \Description{Side-by-side function and relation scatter plots show
+    690 and 28 YES proofs as teal circles, 95 and 194 MAYBE outcomes as
+    ochre squares, and 10 and two timeout-only definitions as open
+    triangles at the 1,800-second cap. One empty relation is omitted
+    because it has no meaningful checker time.}
+  \label{fig:termination-size-time}
+\end{figure}
+\FloatBarrier
+
+\subsubsection{Confluence (MFE CRC)}
 \label{sec:confluence-results}
 
-Confluence analysis reports both CRC outcomes and the subset that
-establish confluence of the order-sorted CTRS.
-Table~\ref{tab:confluence} awaits the unperformed 30-minute experiment
-on the same population.
-% SOURCE: verification.md:15--24,110--128 (historical baseline).
-% The old --timeout 60 setting effectively supplied about 300 checker
-% seconds. This historical population is not merged with the current run.
+\pending{TODO: Apply the same source-definition grouping as in
+Section~\ref{sec:termination-results}: specializations induced by
+higher-order function arguments should form one analysis and reporting
+unit. Confirm how instance verdicts and side conditions combine into a
+definition-level result, then update the population and coverage figures.}
 
-\begin{table}[htbp]
+MFE's Church-Rosser Checker (CRC) has recorded outcomes for an earlier
+P4 analysis at revision \texttt{43ed519d}, archived on August 11, 2026.
+That population contains 498 functions and 152 relations (650 definitions).
+The measured subset is the union of 225 earlier CRC successes and
+40 definitions affected by translation changes, totaling 262 definitions.
+This selection serves a regression check; it is not a representative
+sample of the whole population.
+% SOURCE: data/confluence-2026-08-11/{crc_after_cap,sizes}.tsv;
+% metadata.json records hashes and archival commits. The population names
+% match all 650 rows of verification.md. No earlier or normalized retries
+% are merged with these verdicts. Size values from the earlier sizes.tsv
+% are not used for the later measurement surface.
+
+Figure~\ref{fig:confluence-outcomes} reports CRC outcomes over the full
+population of each kind. CRC returns \texttt{YES} for 219 of 498 functions
+(44.0\%) and six of 152 relations (3.9\%), totaling 225 of 650 definitions
+(34.6\%). The remaining recorded outcomes are 33 function and four relation
+\texttt{TIMEOUT}s. No \texttt{MAYBE} or \texttt{NO} occurs in this measurement;
+246 functions and 142 relations are unrecorded. All 225 earlier successes
+remain \texttt{YES}. With one confluence checker, this experiment does not
+provide a comparison of conflicting checker verdicts.
+
+\begin{figure}[!htbp]
   \centering
-  \small
-  \caption{Confluence results awaiting the current CRC experiment.
-    Verified confluence requires all side conditions. Other covers
-    preparation/execution failures; dashes denote unavailable results.}
-  \label{tab:confluence}
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-    Measure & Functions & Relations \\
-    \midrule
-    Total & 795 & 225 \\
-    Recorded & 0 & 0 \\
-    CRC \texttt{YES} & --- & --- \\
-    CRC \texttt{MAYBE} & --- & --- \\
-    \texttt{TIMEOUT} & --- & --- \\
-    Other & --- & --- \\
-    Unmeasured & 795 & 225 \\
-    \midrule
-    Verified confluence & --- & --- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \input{figures/confluence-outcomes}
+  \caption{Historical MFE CRC outcomes, with the full population of each
+    kind as denominator. Teal is \texttt{YES}, gray is \texttt{TIMEOUT},
+    and white is unrecorded; \texttt{MAYBE} and \texttt{NO} each have zero
+    records. This August experiment uses a different specification
+    revision and population from Figures~\ref{fig:termination-matrix}--\ref{fig:termination-size-time}.
+    CRC success still requires its side conditions to establish confluence.}
+  \Description{Two stacked bars for 498 functions and 152 relations.
+    Functions have 219 YES, 33 TIMEOUT, and 246 unrecorded outcomes.
+    Relations have six YES, four TIMEOUT, and 142 unrecorded outcomes.
+    The right column shows CRC YES coverage of 44.0 and 3.9 percent.}
+  \label{fig:confluence-outcomes}
+\end{figure}
 
-Verified confluence requires evidence for CRC's side conditions,
-including operational termination.
-CRC \texttt{YES} alone is insufficient; Section~\ref{sec:termination-results}'s
-TRS proofs also leave Section~\ref{sec:automated-analysis}'s correspondence
-obligation open.
-% RESULT: Headline confluence coverage, followed by the gap between CRC
-% successes and proofs with all side conditions discharged. Keep functions
-% and relations separate; do not treat a pending side condition as failure.
-\pending{Report verified confluence as counts and percentages of functions
-and relations, and account for CRC successes with unresolved side conditions.}
+The historical command specified a 60-second timeout, but its shared
+deadline included 240 seconds of loading allowance, giving an effective
+combined limit of about 300 seconds. Subsequent measurements also exposed
+workload effects on elapsed time. We retain the recorded verdicts but do
+not use these times for a budget curve or a size--time plot.
+The planned 1,800-second CRC experiment on the November termination
+population has no recorded results at the December 5 cutoff; these
+historical percentages do not estimate its coverage.
 
-% RESULT: Add the confluence proof-time figure here, with separate function
-% and relation panels. Resolve D3's retry and timing policy before plotting;
-% never draw a zero curve for an unmeasured run.
-% RESULT: Use the same CTRS rule-count intervals as Table~\ref{tab:size}
-% for the confluence size analysis, retaining the full population per bin.
-\pending{Report confluence coverage at 60, 300, and 1,800 seconds, then
-analyze coverage by the CTRS size intervals in Table~\ref{tab:size}.}
+CRC \texttt{YES} is a checker outcome. Establishing confluence also
+requires CRC's side conditions, including operational termination.
+The available records do not establish all of these conditions, and
+Section~\ref{sec:termination-results}'s TRS proofs concern a different
+revision and leave Section~\ref{sec:automated-analysis}'s correspondence
+obligation open. Thus, the 225 CRC successes are not a count of completed
+confluence proofs for the current pipeline.
+\FloatBarrier
 
 \subsection{Confirmed Specification Bugs}
 
