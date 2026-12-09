@@ -44,10 +44,12 @@ val module_of_system :
 val start_app :
   Lang.Al.spec -> Rewrite_system.t -> string -> Lang.Il.value list -> string
 
-(** The exact unpruned [full_maude=true] Analysis declarations. Includes only
-    emitted operators, explicit subsorts and the implicit universal Val edges;
-    no execution supplements or additional input constructors. Variable sorts
-    follow rule order in the complete supplied system. *)
+(** The exact [full_maude=true] Analysis declarations. Optional [sig_rules] and
+    [prune_signature] have precisely the emitter's meaning and defaults.
+    Includes only emitted operators, explicit subsorts and the implicit
+    universal Val edges; no execution supplements or additional input
+    constructors. Variable sorts follow rule order in the complete supplied
+    system. *)
 type signature_view = {
   sorts : string list;
   subsorts : (string * string) list;
@@ -55,4 +57,9 @@ type signature_view = {
   variables : (string * string) list list;
 }
 
-val analysis_signature : Lang.Al.spec -> Rewrite_system.t -> signature_view
+val analysis_signature :
+  ?sig_rules:Rewrite_system.rule list ->
+  ?prune_signature:bool ->
+  Lang.Al.spec ->
+  Rewrite_system.t ->
+  signature_view

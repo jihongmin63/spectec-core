@@ -13,6 +13,8 @@ let check ~filenames ~all ~symbols ~timeout ~out =
   let* { Rewrite.spec = spec_tr; system } =
     load ~target:Rewrite.Analysis filenames
   in
+  let confluence = Rewrite.Confluence_surface.prepare ~spec:spec_tr system in
+  let system = confluence.system in
   let sig_rules = system.Rewrite.Rewrite_system.rules in
   let slicer = Rewrite.Rewrite_system.make_slicer system in
   let roots =
@@ -111,7 +113,8 @@ let check ~filenames ~all ~symbols ~timeout ~out =
                   | None -> None
                   | Some strategy ->
                       let ns =
-                        Rewrite.Crc_surface.crc_normalize ~strategy slice
+                        Rewrite.Confluence_surface.normalize confluence
+                          ~strategy slice
                       in
                       Hashtbl.replace strategies sym
                         (Rewrite.Crc_surface.string_of_strategy strategy);

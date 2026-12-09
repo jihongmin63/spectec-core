@@ -107,13 +107,13 @@ let signature t = t.view
 let rules_digest t = t.rd
 let signature_digest t = t.sd
 
-let create ~spec ~system =
+let create_context ?sig_rules ?(prune_signature = false) ~spec ~system () =
   if
     List.exists
       (fun (r : R.rule) -> match r.lhs with R.Var _ -> true | _ -> false)
       system.R.rules
   then invalid_arg "Sorted_certificate.create: variable lhs";
-  let v = To_mfe.analysis_signature spec system in
+  let v = To_mfe.analysis_signature ?sig_rules ~prune_signature spec system in
   let view =
     {
       sorts = List.sort_uniq compare v.sorts;
@@ -155,6 +155,11 @@ let create ~spec ~system =
     ops;
     order_cache = Hashtbl.create 256;
   }
+
+let create ~spec ~system = create_context ~spec ~system ()
+
+let create_slice ~spec ~sig_rules ~system =
+  create_context ~spec ~sig_rules ~prune_signature:true ~system ()
 
 let known_sort t s =
   if not (List.mem s t.view.sorts) then fail ("UNKNOWN_SORT: " ^ s);

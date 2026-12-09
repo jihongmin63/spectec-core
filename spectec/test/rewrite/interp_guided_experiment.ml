@@ -162,11 +162,13 @@ type config = {
   include_dir : string;
   specs : string list;
   rel : string;
+  confluence : bool;
 }
 
 let config_json c =
   `Assoc
     [
+      ("confluence", `Bool c.confluence);
       ("kind", str c.kind);
       ("p4", str c.p4);
       ("include", str c.include_dir);
@@ -176,6 +178,8 @@ let config_json c =
 
 let config_of_json j =
   {
+    confluence =
+      (match J.member "confluence" j with `Null -> false | x -> J.to_bool x);
     kind = J.(member "kind" j |> to_string);
     p4 = J.(member "p4" j |> to_string);
     include_dir = J.(member "include" j |> to_string);
@@ -244,6 +248,50 @@ let regenerate out =
   in
   let spec, inputs = base config in
   assemble config spec inputs (Rewrite.compile ~target:Analysis spec)
+
+let sorted_context p =
+  if p.config.confluence then
+    let full =
+      (Rewrite.Confluence_surface.prepare ~spec:p.compiled.spec
+         p.compiled.system)
+        .system
+    in
+    let slice = R.slice full ~roots:(R.heads_of_term p.start) in
+    S.create_slice ~spec:p.compiled.spec ~sig_rules:full.rules ~system:slice
+  else S.create ~spec:p.compiled.spec ~system:p.compiled.system
+
+let sorted_contract ctx =
+  let sg = S.signature ctx in
+  `Assoc
+    [
+      ("rules_digest", str (S.rules_digest ctx));
+      ("signature_digest", str (S.signature_digest ctx));
+      ("sorts", `List (List.map str sg.sorts));
+      ( "subsorts",
+        `List (List.map (fun (a, b) -> `List [ str a; str b ]) sg.subsorts) );
+      ( "operators",
+        `List
+          (List.map
+             (fun (o : S.operator) ->
+               `List
+                 [
+                   str o.symbol;
+                   `List (List.map str o.arguments);
+                   str o.result;
+                   `Bool o.constructor;
+                 ])
+             sg.operators) );
+      ( "variables",
+        `List
+          (List.map
+             (fun vs ->
+               `List (List.map (fun (v, s) -> `List [ str v; str s ]) vs))
+             sg.variables) );
+    ]
+
+let sorted_target c =
+  if c.confluence then "confluence constructor-head CTRS"
+  else "pure Analysis CTRS"
 
 let input_identity c =
   `List
@@ -345,6 +393,8 @@ let raw_constructor p =
 
 let archive out p =
   let meta = Yojson.Safe.from_string (get out "manifest.json") in
+  ensure "sorted target changed"
+    (J.member "sorted_target" meta = str (sorted_target p.config));
   ensure "input/spec content changed"
     (J.member "inputs" meta = input_identity p.config);
   ensure "include content changed"
@@ -516,7 +566,7 @@ let export ?(stream = true) out config =
     (`Assoc
        [
          ("version", int 1);
-         ("sorted_target", str "pure Analysis CTRS");
+         ("sorted_target", str (sorted_target config));
          ("raw_target", str "Termination.prepare(analysis slice).input.rules");
          ("inputs", input_identity config);
          ("includes", include_identity config);
@@ -645,11 +695,22 @@ let construct out result budget mode =
   in
   let guide = Derivation_guide.decode (get out "guide.json") in
   let hint target t =
-    if guided then Derivation_guide.hints guide target t else []
+    if not guided then []
+    else
+      let ids = Derivation_guide.hints guide target t in
+      if target = `Sorted && p.config.confluence then
+        List.filter_map
+          (fun id ->
+            let found = ref None in
+            Array.iteri
+              (fun i full -> if full = id then found := Some i)
+              p.indices;
+            !found)
+          ids
+      else ids
   in
-  let sorted, signature_s =
-    timed (fun () -> S.create ~spec:p.compiled.spec ~system:p.compiled.system)
-  in
+  let sorted, signature_s = timed (fun () -> sorted_context p) in
+  save_json result "sorted-contract.json" (sorted_contract sorted);
   let so, sorted_s =
     timed (fun () ->
         S.find sorted ~guide_digest:(Success_archive.digest arch)
@@ -702,15 +763,27 @@ let construct out result budget mode =
                 ("subject", jt o.subject);
                 ( "pattern",
                   match o.pattern with None -> `Null | Some t -> jt t );
+                ( "confluence_rule",
+                  if p.config.confluence then
+                    Option.fold ~none:`Null ~some:int o.rule
+                  else `Null );
                 ( "analysis_rule",
-                  match o.rule with None -> `Null | Some i -> int i );
+                  match o.rule with
+                  | None -> `Null
+                  | Some i when not p.config.confluence -> int i
+                  | Some i when i < Array.length p.indices -> int p.indices.(i)
+                  | Some _ -> `Null );
                 ( "source_call_ids",
                   `List
                     (List.map int
                        (match o.rule with
                        | None -> []
-                       | Some i ->
-                           Derivation_guide.calls_for_rule guide `Sorted i)) );
+                       | Some i when not p.config.confluence ->
+                           Derivation_guide.calls_for_rule guide `Sorted i
+                       | Some i when i < Array.length p.indices ->
+                           Derivation_guide.calls_for_rule guide `Sorted
+                             p.indices.(i)
+                       | Some _ -> [])) );
                 ( "condition",
                   match o.condition with None -> `Null | Some i -> int i );
               ])
@@ -774,7 +847,7 @@ let verify_proof p arch target proof_text =
       && T.steps engine term = []);
     term)
   else
-    let ctx = S.create ~spec:p.compiled.spec ~system:p.compiled.system in
+    let ctx = sorted_context p in
     S.check ctx
       ~guide_digest:(Success_archive.digest arch)
       ~start:p.start
@@ -942,13 +1015,29 @@ let () =
     match Array.to_list Sys.argv with
     | [ _; "toy"; out ] ->
         export out
-          { kind = "toy"; p4 = ""; include_dir = ""; specs = []; rel = "Pair" }
+          {
+            kind = "toy";
+            p4 = "";
+            include_dir = "";
+            specs = [];
+            rel = "Pair";
+            confluence = false;
+          }
     | _
-      :: (("export" | "export-buffered") as command)
+      :: (("export" | "export-buffered" | "export-confluence") as command)
       :: out :: p4 :: include_dir
       :: (_ :: _ as specs) ->
-        export ~stream:(command = "export") out
-          { kind = "p4"; p4; include_dir; specs; rel = "Program_ok" }
+        export
+          ~stream:(command <> "export-buffered")
+          out
+          {
+            kind = "p4";
+            p4;
+            include_dir;
+            specs;
+            rel = "Program_ok";
+            confluence = command = "export-confluence";
+          }
     | [ _; "construct"; out; result; budget; guided ] ->
         construct out result (float_of_string budget) guided
     | [ _; "replay-raw"; out; result ] -> replay "raw" out result
@@ -958,9 +1047,10 @@ let () =
         local out result (float_of_string budget) guided obligation
     | _ ->
         failwith
-          "usage: toy OUT | export OUT P4 INCLUDE SPEC... | construct OUT \
-           RESULT SECONDS on|off | replay-raw|replay-sorted|compare OUT RESULT \
-           | local OUT RESULT SECONDS on|off OLD_OBLIGATIONS"
+          "usage: toy OUT | export|export-confluence OUT P4 INCLUDE SPEC... | \
+           construct OUT RESULT SECONDS on|off | \
+           replay-raw|replay-sorted|compare OUT RESULT | local OUT RESULT \
+           SECONDS on|off OLD_OBLIGATIONS"
   with exn ->
     Printf.eprintf "ERROR: %s\n%!" (Printexc.to_string exn);
     exit 1

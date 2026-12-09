@@ -1,0 +1,181 @@
+--- a/paper/sections/pipeline.tex
++++ b/paper/sections/pipeline.tex
+@@ -39,9 +39,10 @@
+   \centering
+   \resizebox{\linewidth}{!}{\input{figures/translation-row-b}}
+   \caption{AL translation and analysis preparation; numbers refer to equations.}
+-  \Description{Specialization, CTRS construction, normalization, fallback
+-    reflection, slicing, and sort recovery precede confluence checking;
+-    unraveling and sort erasure prepare termination checking.}
++  \Description{Specialization, CTRS construction, normalization, and fallback reflection
++    yield a common CTRS. Guard completion and sort recovery prepare its
++    confluence slices; guard rebinding, unraveling, and sort erasure separately
++    prepare termination checking.}
+   \label{fig:translation-stages}
+ \end{figure}
+ 
+@@ -207,24 +208,31 @@
+ 
+ The remaining stages of Figure~\ref{fig:translation-stages} adapt the
+ translated CTRS for confluence and termination checking.
+-Normalization and fallback reflection precede unraveling and sort erasure:
++Normalization and fallback reflection produce a common analysis CTRS.
++Confluence preparation and termination export then take separate paths:
+ \begin{equation}
+ \label{eq:analysis-systems}
+-\underbrace{(\Sigma,\mathcal R)}_{\text{translated CTRS}}
+-\;\longmapsto\;
+-\underbrace{(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})}
+-  _{\text{analysis CTRS}}
+-\;\longmapsto\;
+-\underbrace{(\Sigma_{\mathrm u},\mathcal R_{\mathrm u})}
+-  _{\text{unsorted TRS}}.
+-\end{equation}
++\begin{aligned}
++(\Sigma,\mathcal R)
++ &\longmapsto (\Sigma_{\mathrm a},\mathcal R_{\mathrm a}), \\
++(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})
++ &\xrightarrow{\text{complete guards}}
++   (\Sigma_{\mathrm c},\mathcal R_{\mathrm c}), \\
++(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})
++ &\xrightarrow{\text{rebind, unravel, erase sorts}}
++   (\Sigma_{\mathrm u},\mathcal R_{\mathrm u}).
++\end{aligned}
++\end{equation}
++The confluence completion is not an input to termination export.
+ 
+ Normalization exposes constructor constraints in rule heads and
+ substitutes computed bindings while guarding their evaluation.
+ Folding $c=\mathsf{assign}(x,e)$ changes $\mathsf{check}(\Gamma,c)$ to
+ Equation~\ref{eq:assignment-ctrs}'s head, preserving its signature.
+ For computed bindings, inlining gives $\mathsf{lookup}(\Gamma,x)=\mathsf{some}(\mathsf{type}(\Gamma,e))$,
+-with a guard requiring reduction beyond a defined function head.
++with a guard $\mathsf{isStuckHead}(\mathsf{type}(\Gamma,e))=\mathsf{false}$.
++The common analysis CTRS contains these guards without defining equations;
++confluence preparation supplies their constructor cases below.
+ The following explicit-binding examples are not verbatim normalized output.
+ 
+ Fallback clauses require explicit applicability conditions because
+@@ -266,6 +274,49 @@
+ Reflection covers supported relation and iteration premises; unsupported
+ cases are reported and retain fallback annotations. Confluence checking
+ retains sorts and subsorts.
++
++Confluence preparation adds one equation for each value constructor $C$
++declared in the full analysis signature:
++\begin{equation}
++\label{eq:constructor-head-guard}
++\mathsf{isStuckHead}(C(x_1,\ldots,x_n))\to\mathsf{false}.
++\end{equation}
++The variables retain $C$'s argument sorts. Symbols with defining rules and
++unrecognized ruleless symbols do not supply constructor cases.
++The equations are added before slicing; the base CRC query and the sorted
++witness checker use the same completed slice and sorted declarations,
++recovered from the full system. Normalization retries retain this completion,
++including when inlining introduces a new guard, but check a separately
++transformed rule set; the execution case studies below use the base slice.
++
++Equation~\ref{eq:constructor-head-guard} witnesses a constructor head,
++not a constructor normal form. For example,
++$\mathsf{isStuckHead}(\mathsf{some}(\mathsf{loop}))\to\mathsf{false}$
++even if $\mathsf{loop}\to\mathsf{loop}$.
++We add neither defined-head equations returning $\mathsf{true}$ nor an
++\texttt{otherwise} equation: if $f\to C$, a defined-head equation could
++produce $\mathsf{true}$ before the argument reduces, whereas the constructor
++path produces $\mathsf{false}$.
++Unresolved guards remain unresolved obligations, not proofs of source
++rejection. The completion changes neither the common analysis rules nor
++the native execution or termination-export paths.
++
++Execution case studies use interpreter records only to order candidate
++rules. Independent certificate replay checks sorted rule applications and
++both forward paths of each join condition. A successful endpoint must be
++ground, well-sorted, and composed entirely of value constructors; its decoded
++value is then compared with the interpreter result.
++Such a witness proves reachability, not uniqueness or complete agreement.
++A different value, a failed candidate, and exhaustive rejection are distinct
++outcomes; the present witness construction does not prove whole-input
++\texttt{Unmatched}.
++
++CRC's \texttt{YES} is recorded separately from a confluence proof with all
++side conditions established. A local-confluence result still requires
++termination and the applicable order-sorted conditions for the completed
++system; a normalized result also requires a justified transfer to that
++system. The termination-export gap discussed below is not discharged by
++adding Equation~\ref{eq:constructor-head-guard}.
+ 
+ Each analysis retains a selected symbol and its transitive dependencies.
+ Slices follow conditions and right-hand sides, retaining every dependency's
+--- a/paper/figures/translation-row-b.tex
++++ b/paper/figures/translation-row-b.tex
+@@ -1,4 +1,4 @@
+-% Translation stages: every main artifact is on one left-to-right row.
++% Translation stages: confluence completion and termination branch from the common CTRS.
+ % Uses the same input, folded-document, phase, and typography styles as Fig. 1.
+ % Standalone previews may override algref to reference the manuscript externally.
+ \providecommand{\algref}[1]{\ref{#1}}
+@@ -10,10 +10,10 @@
+   row doc/.style={doc,minimum height=1.5cm,inner sep=5pt}]
+   \begin{scope}[on background layer]
+     \draw[phase] (1.95,-2.4) rectangle (11.5,2.65);
+-    \draw[phase] (11.75,-2.4) rectangle (28.85,2.65);
++    \draw[phase] (11.75,-3.15) rectangle (28.85,3.1);
+   \end{scope}
+   \node[hcap] at (2.2,2.48) {\S\,\algref{sec:translation}\quad AL TO CTRS};
+-  \node[hcap] at (12.0,2.48) {\S\,\algref{sec:automated-analysis}\quad PREPARATION FOR ANALYSIS};
++  \node[hcap] at (12.0,2.93) {\S\,\algref{sec:automated-analysis}\quad PREPARATION FOR ANALYSIS};
+ 
+   \node[input,text width=1.45cm,minimum height=1.5cm] (al)
+     at (.95,0) {AL\sub{specification}};
+@@ -22,17 +22,17 @@
+   \node[row doc,text width=1.65cm] (ctrs)
+     at (10.3,0) {CTRS};
+   \node[row doc,text width=1.9cm] (normal)
+-    at (16.1,0) {Normalized CTRS};
++    at (16.1,0) {Common analysis\\CTRS};
+   \node[row doc,text width=2.0cm] (slice)
+-    at (21.9,0) {Order-sorted\\CTRS slice\sub{\textcolor{hProof}{Confluence}}};
++    at (27.0,1.1) {Completed sorted\\CTRS slice\sub{\textcolor{hProof}{Confluence}}};
+   \node[row doc,text width=2.0cm] (trs)
+-    at (27.3,0) {Unsorted TRS\sub{\textcolor{hProof}{Termination}}};
++    at (27.0,-1.55) {Unsorted TRS\sub{\textcolor{hProof}{Termination}}};
+ 
+   \draw[flow] (al) -- (first);
+   \draw[flow] (first) -- (ctrs);
+   \draw[flow] (ctrs) -- (normal);
+-  \draw[flow] (normal) -- (slice);
+-  \draw[flow] (slice) -- (trs);
++  \draw[flow] (normal.east) -- (18.2,0) -- (18.2,1.1) -- (slice.west);
++  \draw[flow] (18.2,0) -- (18.2,-1.55) -- (trs.west);
+ 
+   \node[row action,anchor=south,text width=3.3cm] at (2.95,.9)
+     {\textbf{Specialize arguments}\\
+@@ -60,17 +60,19 @@
+   \node[row ref,anchor=north,text width=4.0cm] at (13.2,-.95)
+     {(\algref{eq:lookup-guards})};
+ 
+-  \node[row action,anchor=south,text width=4.1cm] at (19.0,.9)
+-    {\textbf{Slice and recover sorts}\\
+-      all rules of reachable symbols};
++  \node[row action,anchor=south,text width=6.6cm] at (21.9,1.35)
++    {\textbf{Complete guards; slice; recover sorts}\\
++      $\mathsf{isStuckHead}(C(\vec x))\to\mathsf{false}$};
++  \node[row ref,anchor=north,text width=6.3cm] at (21.9,.85)
++    {(\algref{eq:constructor-head-guard}); same rules and sorts for witness replay};
+ 
+-  \node[row action,anchor=south,text width=4.8cm] at (24.6,.9)
+-    {\textbf{Unravel and erase sorts}\\
++  \node[row action,anchor=south,text width=6.6cm] at (21.9,-1.3)
++    {\textbf{Slice; rebind guards; unravel; erase sorts}\\
+       conditions $\to$ auxiliary rule chains};
+-  \node[row action,anchor=north,text width=4.6cm] (unravel-notes) at (24.6,-.95)
+-    {rebind eligible guards\\
+-      carry lhs variables + prior bindings};
+-  \node[row ref,anchor=north,text width=4.6cm]
++  \node[row action,anchor=north,text width=6.3cm] (unravel-notes) at (21.9,-1.85)
++    {carry lhs variables + prior bindings\\
++      confluence completion is not used};
++  \node[row ref,anchor=north,text width=6.3cm]
+     at ([yshift=-.10cm]unravel-notes.south)
+     {(\algref{eq:assignment-unraveled}),
+       (\algref{eq:lookup-unraveled})};

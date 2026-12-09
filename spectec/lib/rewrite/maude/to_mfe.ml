@@ -299,17 +299,25 @@ let prepare_signature ?sig_rules ~full_maude (orig : spec) (sys : R.t) =
   let inj_pairs = MS.dedup inj_subsorts in
   { orig; sg; used; ops; op_sigs; inj_pairs; sorts; typed_rules }
 
-let analysis_signature (orig : spec) (sys : R.t) =
-  let p = prepare_signature ~full_maude:true orig sys in
+let signature_parts ~prune_signature p =
+  if prune_signature then
+    prune_signature_view ~sg:p.sg ~used:p.used ~typed_rules:p.typed_rules
+      ~inj_pairs:p.inj_pairs ~sorts:p.sorts
+  else (p.op_sigs, p.inj_pairs, p.sorts)
+
+let analysis_signature ?sig_rules ?(prune_signature = false) (orig : spec)
+    (sys : R.t) =
+  let p = prepare_signature ?sig_rules ~full_maude:true orig sys in
+  let op_sigs, inj_pairs, sorts = signature_parts ~prune_signature p in
   let ctor = MS.ctor_attr Structural p.orig ~defined:(R.defined_heads sys) in
   {
-    sorts = p.sorts;
+    sorts;
     subsorts =
-      p.inj_pairs
+      inj_pairs
       @ List.filter_map
           (fun s -> if s = MS.val_sort then None else Some (s, MS.val_sort))
-          p.sorts;
-    operators = List.map (fun (s, sg) -> (s, sg, ctor s <> "")) p.op_sigs;
+          sorts;
+    operators = List.map (fun (s, sg) -> (s, sg, ctor s <> "")) op_sigs;
     variables =
       List.map
         (fun (_, vs) ->
@@ -324,17 +332,10 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
     invalid_arg "To_mfe.module_of_system: prune_signature requires full_maude";
   let p = prepare_signature ?sig_rules ~full_maude orig sys in
   let orig = p.orig in
-  let sg = p.sg in
   let used = p.used in
   let ops = p.ops in
-  let op_sigs = p.op_sigs in
-  let inj_pairs = p.inj_pairs in
-  let sorts = p.sorts in
   let typed_rules = p.typed_rules in
-  let op_sigs, inj_pairs, sorts =
-    if not prune_signature then (op_sigs, inj_pairs, sorts)
-    else prune_signature_view ~sg ~used ~typed_rules ~inj_pairs ~sorts
-  in
+  let op_sigs, inj_pairs, sorts = signature_parts ~prune_signature p in
   (* Execution mode only: the symbols that reduce away, and (for those with a
      known arity from [used]) their [{!To_maude.stuck_head_sym}] equations --
      see the [op_sigs] comment above. *)

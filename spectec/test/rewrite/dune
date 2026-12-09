@@ -122,3 +122,20 @@
  (deps
   ../interp/relation/iteration.spectec
   ../interp/relation/success_derivation.spectec))
+
+(test
+ (name test_confluence_surface)
+ (modules test_confluence_surface)
+ (libraries spectec.rewrite))
+
+(executable
+ (name confluence_snapshot)
+ (modules confluence_snapshot)
+ (libraries spectec.rewrite spectec.rewrite_cli yojson unix))
+
+(rule
+ (alias runtest)
+ (deps test_measure_confluence.py measure_confluence.py)
+ (action
+  (setenv PYTHONDONTWRITEBYTECODE 1
+   (run python3 %{dep:test_measure_confluence.py}))))

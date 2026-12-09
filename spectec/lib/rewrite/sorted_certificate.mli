@@ -58,6 +58,10 @@ type t
     specialized compiler spec. Signature recovery uses all rules. *)
 val create : spec:Lang.Al.spec -> system:R.t -> t
 
+(** A slice with precisely the pruned CRC declarations, recovered from the
+    complete system's [sig_rules]. No rules are added by this constructor. *)
+val create_slice : spec:Lang.Al.spec -> sig_rules:R.rule list -> system:R.t -> t
+
 val signature : t -> signature
 val rules_digest : t -> string
 val signature_digest : t -> string

@@ -1,0 +1,77 @@
+% Translation stages: every main artifact is on one left-to-right row.
+% Uses the same input, folded-document, phase, and typography styles as Fig. 1.
+% Standalone previews may override algref to reference the manuscript externally.
+\providecommand{\algref}[1]{\ref{#1}}
+\begin{tikzpicture}[h,
+  row action/.style={note,font=\sffamily\fontsize{8}{10}\selectfont,
+    align=center,inner sep=1pt,execute at begin node={\hyphenpenalty=10000}},
+  row ref/.style={note,font=\sffamily\fontsize{7.5}{9}\selectfont,
+    text=hInk!70,inner sep=1pt},
+  row doc/.style={doc,minimum height=1.5cm,inner sep=5pt}]
+  \begin{scope}[on background layer]
+    \draw[phase] (1.95,-2.4) rectangle (11.5,2.65);
+    \draw[phase] (11.75,-2.4) rectangle (28.85,2.65);
+  \end{scope}
+  \node[hcap] at (2.2,2.48) {\S\,\algref{sec:translation}\quad AL TO CTRS};
+  \node[hcap] at (12.0,2.48) {\S\,\algref{sec:automated-analysis}\quad PREPARATION FOR ANALYSIS};
+
+  \node[input,text width=1.45cm,minimum height=1.5cm] (al)
+    at (.95,0) {AL\sub{specification}};
+  \node[row doc,text width=2.3cm] (first)
+    at (5.0,0) {First-order AL};
+  \node[row doc,text width=1.65cm] (ctrs)
+    at (10.3,0) {CTRS};
+  \node[row doc,text width=1.9cm] (normal)
+    at (16.1,0) {Normalized CTRS};
+  \node[row doc,text width=2.0cm] (slice)
+    at (21.9,0) {Order-sorted\\CTRS slice\sub{\textcolor{hProof}{Confluence}}};
+  \node[row doc,text width=2.0cm] (trs)
+    at (27.3,0) {Unsorted TRS\sub{\textcolor{hProof}{Termination}}};
+
+  \draw[flow] (al) -- (first);
+  \draw[flow] (first) -- (ctrs);
+  \draw[flow] (ctrs) -- (normal);
+  \draw[flow] (normal) -- (slice);
+  \draw[flow] (slice) -- (trs);
+
+  \node[row action,anchor=south,text width=3.3cm] at (2.95,.9)
+    {\textbf{Specialize arguments}\\
+      $f\langle T\rangle(g,x)\mapsto f_{g,T}(x)$};
+  \node[row ref,anchor=north,text width=3.1cm] at (2.95,-.95)
+    {(\algref{eq:lookup-specialization})};
+
+  \node[row action,anchor=south,text width=4.6cm] at (7.65,.9)
+    {\textbf{Generate terms and rules}\\
+      constructors + structural scalar rules\\
+      $F(\mathit{in})\to\mathit{out}\mid s_1=p_1,\ldots$};
+  \node[row action,anchor=north,text width=4.6cm] (compile-notes) at (7.65,-.95)
+    {evaluate $s_i$; bind/check $p_i$\\
+      iterations $\to$ recursion\\
+      thread fresh-name state};
+  \node[row ref,anchor=north,text width=4.6cm]
+    at ([yshift=-.10cm]compile-notes.south)
+    {(\algref{eq:constructor-translation}),
+      (\algref{eq:lookup-ctrs}), (\algref{eq:assignment-ctrs})};
+
+  \node[row action,anchor=south,text width=4.6cm] at (13.2,.9)
+    {\textbf{Normalize and reflect}\\
+      eligible patterns $\to$ heads\\
+      supported fallbacks $\to$ guards};
+  \node[row ref,anchor=north,text width=4.0cm] at (13.2,-.95)
+    {(\algref{eq:lookup-guards})};
+
+  \node[row action,anchor=south,text width=4.1cm] at (19.0,.9)
+    {\textbf{Slice and recover sorts}\\
+      all rules of reachable symbols};
+
+  \node[row action,anchor=south,text width=4.8cm] at (24.6,.9)
+    {\textbf{Unravel and erase sorts}\\
+      conditions $\to$ auxiliary rule chains};
+  \node[row action,anchor=north,text width=4.6cm] (unravel-notes) at (24.6,-.95)
+    {rebind eligible guards\\
+      carry lhs variables + prior bindings};
+  \node[row ref,anchor=north,text width=4.6cm]
+    at ([yshift=-.10cm]unravel-notes.south)
+    {(\algref{eq:assignment-unraveled}),
+      (\algref{eq:lookup-unraveled})};
+\end{tikzpicture}
