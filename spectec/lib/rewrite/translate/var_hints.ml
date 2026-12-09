@@ -147,6 +147,6 @@ let of_spec (spec : spec) : (string, (string * typ') list) Hashtbl.t =
               [] rules
           in
           Hashtbl.replace tbl (rel_sym id) (resolve_var_types vts)
-      | TypD _ | BuiltinDecD _ -> ())
+      | ExternTypD _ | TypD _ | ExternRelD _ | BuiltinDecD _ -> ())
     spec;
   tbl

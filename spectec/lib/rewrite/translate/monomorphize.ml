@@ -201,7 +201,7 @@ let rw_def (c : ctx) (d : def) : def =
         DecD { r with clauses = List.map (rw_clause c) clauses }
     | RelD ({ rules; _ } as r) ->
         RelD { r with rules = List.map (rw_rule c) rules }
-    | (TypD _ | BuiltinDecD _) as it -> it
+    | (ExternTypD _ | TypD _ | ExternRelD _ | BuiltinDecD _) as it -> it
   in
   { d with it }
 
@@ -244,7 +244,7 @@ let exps_of_def (d : def) : exp list =
           Mixfix.args r.it.concl
           @ List.concat_map Exp_map.exps_of_prem r.it.prems)
         rules
-  | TypD _ | BuiltinDecD _ -> []
+  | ExternTypD _ | TypD _ | ExternRelD _ | BuiltinDecD _ -> []
 
 (* The substitution a call site's type arguments make. [None] when the arity
    disagrees, which leaves the [dec] polymorphic instead of specializing it

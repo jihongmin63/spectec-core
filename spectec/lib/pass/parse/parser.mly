@@ -65,7 +65,7 @@ let exit_scope () = vars := List.hd !scopes; scopes := List.tl !scopes
 %token HOLE_MULTI HOLE_NIL
 %token EQ NEQ UP BAR
 %token LATEX BOOL NAT INT TEXT
-%token SYNTAX RELATION RULE VAR BUILTIN DEC DEF
+%token SYNTAX EXTERN RELATION RULEGROUP RULE VAR BUILTIN DEC DEF
 %token IF OTHERWISE DEBUG HINT_LPAREN EPS
 %token<bool> BOOLLIT
 %token<Bigint.t> NATLIT HEXLIT
@@ -161,6 +161,8 @@ relid : id { $1 @@@ $sloc }
 ruleid : ruleid_ { $1 }
 ruleid_ :
   | id { $1 }
+  | TEXT { "text" }
+  | EXTERN { "extern" }
   | BUILTIN { "builtin" }
   | NATLIT { Bigint.to_string $1 }
   | BOOLLIT { Bool.string_of_bool $1 }
@@ -663,9 +665,24 @@ hint :
 
 (* Definitions *)
 
+rule :
+  | rule_ { $1 @@@ $sloc }
+rule_ :
+  | RULE relid ruleids COLON exp prem_list
+    { let id = if $3 = "" then "" else String.sub $3 1 (String.length $3 - 1) in
+      ($2, id @@@ $loc($3), $5, $6) }
+
+rules :
+  | (* empty *) { [] }
+  | NL2 rules { $2 }
+  | NL3 rules { $2 }
+  | rule rules { $1 :: $2 }
+
 def :
   | def_ NL2* { $1 @@@ $loc($1) }
 def_ :
+  | EXTERN SYNTAX varid hint*
+    { ExternSynD ($3, $4) }
   | SYNTAX comma_list(synid)
     {
       match $2 with
@@ -678,11 +695,18 @@ def_ :
     { TypD ($2, $4, $8, $6) }
   | VAR varid_bind COLON plaintyp hint*
     { VarD ($2, $4, $5) }
+  | EXTERN RELATION relid COLON nottyp hint*
+    { ExternRelD ($3, $5, $6) }
   | RELATION relid COLON nottyp hint*
     { RelD ($2, $4, $5) }
+  | RULEGROUP relid ruleids LBRACE rules RBRACE
+    { let id = if $3 = "" then "" else String.sub $3 1 (String.length $3 - 1) in
+      RuleGroupD ($2, id @@@ $loc($3), $5) }
   | RULE relid ruleids COLON exp prem_list
     { let id = if $3 = "" then "" else String.sub $3 1 (String.length $3 - 1) in
-      RuleD ($2, id @@@ $loc($3), $5, $6) }
+      let region = over_region [ (at $loc($1)); (at $loc($6)) ] in
+      let rule = ($2, id @@@ $loc($3), $5, $6) $ region in
+      RuleGroupD ($2, id @@@ $loc($3), [ rule ]) }
   | BUILTIN DEC DOLLAR defid COLON plaintyp hint*
     { BuiltinDecD ($4, [], [], $6, $7) }
   | BUILTIN DEC DOLLAR defid_lparen enter_scope comma_list(param) RPAREN COLON plaintyp hint* exit_scope

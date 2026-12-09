@@ -1347,6 +1347,7 @@ and invoke_func (ctx : Ctx.t) (id : id) (targs : targ list) (args : arg list) :
 
 let load_def (l : Ctx.global_loader) (def : def) : unit =
   match def.it with
+  | ExternTypD _ | ExternRelD _ -> ()
   | TypD { synid = id; tparams; deftyp } ->
       let typdef = (tparams, deftyp) in
       Ctx.load_typdef l id typdef

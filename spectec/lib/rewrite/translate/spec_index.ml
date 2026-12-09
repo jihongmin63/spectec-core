@@ -92,7 +92,7 @@ let build (orig : spec) : t =
           in
           if List.length exps = List.length params then
             Hashtbl.replace idx.funcsigs (T.func_sym defid) (exps, typ)
-      | RelD { relid; reltyp; _ } ->
+      | RelD { relid; reltyp; _ } | ExternRelD { relid; reltyp } ->
           let typs = Mixfix.args (Mode.notation reltyp.it) in
           let idxs = List.init (List.length typs) Fun.id in
           let ins, outs = Mode.partition reltyp.it idxs in
@@ -100,7 +100,7 @@ let build (orig : spec) : t =
             (List.map (List.nth typs) ins);
           Hashtbl.replace idx.rel_outs (T.rel_sym relid)
             (List.map (List.nth typs) outs)
-      | BuiltinDecD _ -> ())
+      | ExternTypD _ | BuiltinDecD _ -> ())
     orig;
   idx
 

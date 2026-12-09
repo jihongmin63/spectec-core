@@ -38,7 +38,6 @@ let add_free (dctx : t) (id : Id.t) =
 (* Finders *)
 
 let find_reltyp (dctx : t) (id : Id.t) =
-  let reltyp, _ = REnv.find id dctx.renv in
-  reltyp
+  REnv.find id dctx.renv |> Rel.signature
 
 let find_typdef (dctx : t) (tid : TId.t) = TDEnv.find tid dctx.tdenv

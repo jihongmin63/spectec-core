@@ -341,9 +341,13 @@ let rec string_of_def def =
   ";; " ^ string_of_region def.at ^ "\n"
   ^
   match def.it with
+  | ExternTypD { synid } -> "extern syntax " ^ string_of_typid synid
   | TypD { synid; tparams; deftyp } ->
       "syntax " ^ string_of_typid synid ^ string_of_tparams tparams ^ " = "
       ^ string_of_deftyp deftyp
+  | ExternRelD { relid; reltyp } ->
+      "extern relation " ^ string_of_relid relid ^ ": "
+      ^ string_of_reltyp reltyp
   | RelD { relid; reltyp; rules } ->
       "relation " ^ string_of_relid relid ^ ": " ^ string_of_reltyp reltyp
       ^ string_of_rules rules

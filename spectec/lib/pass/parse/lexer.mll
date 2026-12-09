@@ -228,8 +228,10 @@ and token = parse
   | "nat" { NAT }
   | "int" { INT }
   | "text" { TEXT }
+  | "extern" { EXTERN }
   | "syntax" { SYNTAX }
   | "relation" { RELATION }
+  | "rulegroup" { RULEGROUP }
   | "rule" { RULE }
   | "var" { VAR }
   | "builtin" { BUILTIN }

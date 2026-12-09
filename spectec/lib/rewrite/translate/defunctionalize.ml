@@ -62,7 +62,9 @@ let names_of_spec (spec : spec) : StrSet.t =
       match d.it with
       | DecD { defid = id; _ }
       | RelD { relid = id; _ }
+      | ExternRelD { relid = id; _ }
       | TypD { synid = id; _ }
+      | ExternTypD { synid = id }
       | BuiltinDecD { defid = id; _ } ->
           StrSet.add id.it acc)
     StrSet.empty spec
@@ -167,7 +169,7 @@ module Discover = struct
                 (Mixfix.args concl)
               @ List.concat_map (specializations_in_prem StrMap.empty) prems)
             rules
-      | TypD _ | BuiltinDecD _ -> []
+      | ExternTypD _ | TypD _ | ExternRelD _ | BuiltinDecD _ -> []
     in
     (specializations_induced_by_inst, specializations_in_def)
 
@@ -359,7 +361,7 @@ module Apply = struct
                 it = RelD { relid; reltyp; rules = List.map rewrite_rule rules };
               };
             ]
-        | TypD _ | BuiltinDecD _ -> [ d ])
+        | ExternTypD _ | TypD _ | ExternRelD _ | BuiltinDecD _ -> [ d ])
       spec
 end
 

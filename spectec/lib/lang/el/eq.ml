@@ -183,10 +183,17 @@ and eq_hint (a : hint) (b : hint) : bool =
 
 and eq_hints (a : hint list) (b : hint list) : bool = List.equal eq_hint a b
 
+and eq_rule (a : rule) (b : rule) : bool =
+  let ria, rua, ea, psa = a.it in
+  let rib, rub, eb, psb = b.it in
+  eq_id ria rib && eq_id rua rub && eq_exp ea eb && eq_prems psa psb
+
 (* Definitions *)
 
 let eq_def (a : def) (b : def) : bool =
   match (a.it, b.it) with
+  | ExternSynD (ia, ha), ExternSynD (ib, hb) ->
+      eq_id ia ib && eq_hints ha hb
   | SynD sa, SynD sb ->
       List.equal
         (fun (ia, tpa) (ib, tpb) -> eq_id ia ib && eq_tparams tpa tpb)
@@ -195,10 +202,12 @@ let eq_def (a : def) (b : def) : bool =
       eq_id ia ib && eq_tparams tpa tpb && eq_deftyp dta dtb && eq_hints ha hb
   | VarD (ia, pa, ha), VarD (ib, pb, hb) ->
       eq_id ia ib && eq_plaintyp pa pb && eq_hints ha hb
+  | ExternRelD (ia, na, ha), ExternRelD (ib, nb, hb) ->
+      eq_id ia ib && eq_nottyp na nb && eq_hints ha hb
   | RelD (ia, na, ha), RelD (ib, nb, hb) ->
       eq_id ia ib && eq_nottyp na nb && eq_hints ha hb
-  | RuleD (ria, rua, ea, psa), RuleD (rib, rub, eb, psb) ->
-      eq_id ria rib && eq_id rua rub && eq_exp ea eb && eq_prems psa psb
+  | RuleGroupD (ria, gia, rsa), RuleGroupD (rib, gib, rsb) ->
+      eq_id ria rib && eq_id gia gib && List.equal eq_rule rsa rsb
   | BuiltinDecD (ia, tpa, psa, pa, ha), BuiltinDecD (ib, tpb, psb, pb, hb) ->
       eq_id ia ib && eq_tparams tpa tpb && eq_params psa psb
       && eq_plaintyp pa pb && eq_hints ha hb

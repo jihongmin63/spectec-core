@@ -209,8 +209,12 @@ and if_role =
 
 type def = def' phrase
 and def' =
+  (* `extern` `syntax` id *)
+  | ExternTypD of { synid : id }
   (* `syntax` id `<` list(tparam, `,`) `>` `=` deftyp *)
   | TypD of { synid : id; tparams : tparam list; deftyp : deftyp }
+  (* `extern` `relation` id `:` reltyp *)
+  | ExternRelD of { relid : id; reltyp : reltyp }
   (* `relation` id `:` reltyp rule* *)
   | RelD of { relid : id; reltyp : reltyp; rules : rule list }
   (* `dec` id `<` list(tparam, `,`) `>` list(param, `,`) `:` typ clause* *)

@@ -2,11 +2,13 @@ open Lang
 
 type t =
   | Param
+  | Extern
   | Defining of Il.tparam list
   | Defined of Il.tparam list * Il.deftyp
 
 let to_string = function
   | Param -> "Param"
+  | Extern -> "Extern"
   | Defining tparams -> "Defining" ^ Il.Print.string_of_tparams tparams
   | Defined (tparams, deftyp) ->
       "Defined"
@@ -15,6 +17,6 @@ let to_string = function
       ^ Il.Print.string_of_deftyp deftyp
 
 let get_tparams = function
-  | Param -> []
+  | Param | Extern -> []
   | Defining tparams -> tparams
   | Defined (tparams, _) -> tparams

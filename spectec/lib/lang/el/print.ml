@@ -234,10 +234,16 @@ and string_of_prem prem =
 and string_of_prems prems =
   String.concat "" (List.map (fun prem -> "\n -- " ^ string_of_prem prem) prems)
 
+and string_of_rule rule =
+  let relid, ruleid, exp, prems = rule.it in
+  "rule " ^ string_of_relid relid ^ string_of_ruleid ruleid ^ ":\n  "
+  ^ string_of_exp exp ^ string_of_prems prems
+
 (* Definitions *)
 
 let string_of_def def =
   match def.it with
+  | ExternSynD (typid, _hints) -> "extern syntax " ^ string_of_typid typid
   | SynD syns ->
       "syntax "
       ^ String.concat ", "
@@ -250,11 +256,15 @@ let string_of_def def =
       ^ string_of_deftyp deftyp
   | VarD (varid, plaintyp, _hints) ->
       "var " ^ string_of_varid varid ^ " : " ^ string_of_plaintyp plaintyp
+  | ExternRelD (relid, nottyp, _hints) ->
+      "extern relation " ^ string_of_relid relid ^ ": "
+      ^ string_of_nottyp nottyp
   | RelD (relid, nottyp, _hints) ->
       "relation " ^ string_of_relid relid ^ ": " ^ string_of_nottyp nottyp
-  | RuleD (relid, ruleid, exp, prems) ->
-      "rule " ^ string_of_relid relid ^ string_of_ruleid ruleid ^ ":\n  "
-      ^ string_of_exp exp ^ string_of_prems prems
+  | RuleGroupD (relid, groupid, rules) ->
+      "rulegroup " ^ string_of_relid relid ^ string_of_ruleid groupid ^ " {\n  "
+      ^ String.concat "\n  " (List.map string_of_rule rules)
+      ^ "\n}"
   | BuiltinDecD (defid, tparams, params, plaintyp, _hints) ->
       "builtin dec " ^ string_of_defid defid ^ string_of_tparams tparams
       ^ string_of_params params ^ " : "

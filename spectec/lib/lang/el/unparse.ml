@@ -328,11 +328,20 @@ and to_doc_hints_block hints =
     (fun hint -> P.hardline ^^ P.string "  " ^^ to_doc_hint hint)
     hints
 
+and to_doc_rule (rule : rule) =
+  let relid, ruleid, exp, prems = rule.it in
+  P.string "rule " ^^ to_doc_relid relid ^^ to_doc_ruleid ruleid
+  ^^ P.string ":" ^^ P.hardline ^^ P.string "  "
+  ^^ P.align (to_doc_exp exp)
+  ^^ to_doc_prems prems
+
 (* [VariantTD] is always multi-line; every other definition shape uses
    [head_body] (signature, body) so it fits inline or wraps with the
    separator leading the body. *)
 let to_doc_def (def : def) =
   match def.it with
+  | ExternSynD (typid, hints) ->
+      P.string "extern syntax " ^^ to_doc_typid typid ^^ to_doc_hints hints
   | SynD syns ->
       P.string "syntax "
       ^^ comma_list
@@ -358,16 +367,23 @@ let to_doc_def (def : def) =
       head_body
         ~head:(P.string "var " ^^ to_doc_varid varid ^^ P.string " :")
         ~body:(to_doc_plaintyp plaintyp ^^ to_doc_hints hints)
+  | ExternRelD (relid, nottyp, hints) ->
+      head_body
+        ~head:(P.string "extern relation " ^^ to_doc_relid relid ^^ P.string ":")
+        ~body:(to_doc_nottyp nottyp)
+      ^^ to_doc_hints_block hints
   | RelD (relid, nottyp, hints) ->
       head_body
         ~head:(P.string "relation " ^^ to_doc_relid relid ^^ P.string ":")
         ~body:(to_doc_nottyp nottyp)
       ^^ to_doc_hints_block hints
-  | RuleD (relid, ruleid, exp, prems) ->
-      P.string "rule " ^^ to_doc_relid relid ^^ to_doc_ruleid ruleid
-      ^^ P.string ":" ^^ P.hardline ^^ P.string "  "
-      ^^ P.align (to_doc_exp exp)
-      ^^ to_doc_prems prems
+  | RuleGroupD (relid, groupid, rules) ->
+      P.string "rulegroup " ^^ to_doc_relid relid ^^ to_doc_ruleid groupid
+      ^^ P.string " {"
+      ^^ P.concat_map
+           (fun rule -> P.hardline ^^ P.nest 2 (to_doc_rule rule))
+           rules
+      ^^ P.hardline ^^ P.string "}"
   | BuiltinDecD (defid, tparams, params, plaintyp, hints) ->
       head_body
         ~head:

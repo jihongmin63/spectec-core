@@ -1033,7 +1033,8 @@ and elab_exp_normal (ctx : Ctx.t) (typ_il_expect : Il.typ) (exp : exp) :
           | VarT { synid = tid; targs = targs_il } -> (
               let td = Ctx.find_typdef ctx tid in
               match td with
-              | Param | Defining _ -> elab_exp_plain ctx typ_il_expect exp
+              | Param | Extern | Defining _ ->
+                  elab_exp_plain ctx typ_il_expect exp
               | Defined (tparams, deftyp_il) -> (
                   let theta = List.combine tparams targs_il |> TIdMap.of_list in
                   match deftyp_il.it with
@@ -1677,13 +1678,17 @@ let rec elab_def (ctx : Ctx.t) (def : def) : Ctx.t * Il.def option =
   let wrap_none ctx = (ctx, None) in
   let at = def.at in
   match def.it with
+  | ExternSynD (id, _hints) ->
+      elab_extern_syn_def ctx at id |> wrap_some
   | SynD syns -> elab_syn_def ctx syns |> wrap_none
   | TypD (id, tparams, deftyp, _hints) ->
       elab_typ_def ctx id tparams deftyp |> wrap_some
   | VarD (id, plaintyp, _hints) -> elab_var_def ctx id plaintyp |> wrap_none
+  | ExternRelD (id, nottyp, hints) ->
+      elab_extern_rel_def ctx at id nottyp hints |> wrap_some
   | RelD (id, nottyp, hints) -> elab_rel_def ctx at id nottyp hints |> wrap_some
-  | RuleD (id_rel, id_rule, exp, prems) ->
-      elab_rule_def ctx at id_rel id_rule exp prems |> wrap_none
+  | RuleGroupD (id_rel, id_group, rules) ->
+      elab_rulegroup_def ctx at id_rel id_group rules |> wrap_none
   | BuiltinDecD (id, tparams, params, plaintyp, hints) ->
       elab_builtin_dec_def ctx at id tparams params plaintyp hints |> wrap_some
   | DecD (id, tparams, params, plaintyp, _hints) ->
@@ -1693,6 +1698,13 @@ let rec elab_def (ctx : Ctx.t) (def : def) : Ctx.t * Il.def option =
   | SepD -> ctx |> wrap_none
 
 (* Elaboration of type declarations *)
+
+and elab_extern_syn_def (ctx : Ctx.t) (at : region) (id : id) : Ctx.t * Il.def =
+  check (valid_tid id) id.at "invalid type identifier" ~code:Syn_invalid_id;
+  let ctx = Ctx.add_typdef ctx id Typdef.Extern in
+  let typ_il = Il.VarT { synid = id; targs = [] } $ id.at in
+  let ctx = Ctx.add_metavar ctx id typ_il in
+  (ctx, Il.ExternTypD { synid = id } $ at)
 
 and elab_syn_def (ctx : Ctx.t) (syns : (id * tparam list) list) : Ctx.t =
   List.fold_left
@@ -1813,20 +1825,61 @@ and elab_rel_def (ctx : Ctx.t) (at : region) (id : id) (nottyp : nottyp)
   let nottyp_il = elab_nottyp ctx (NotationT nottyp) in
   let dirs = fetch_rel_input_dirs at nottyp_il hints in
   let reltyp_il = Il.Mode.of_dirs nottyp_il.it dirs $ nottyp_il.at in
-  let ctx = Ctx.add_rel ctx id reltyp_il in
+  let ctx = Ctx.add_defined_rel ctx id reltyp_il in
   let def_il = Il.RelD { relid = id; reltyp = reltyp_il; rules = [] } $ at in
   (ctx, def_il)
+
+and elab_extern_rel_def (ctx : Ctx.t) (at : region) (id : id)
+    (nottyp : nottyp) (hints : hint list) : Ctx.t * Il.def =
+  let nottyp_il = elab_nottyp ctx (NotationT nottyp) in
+  let dirs = fetch_rel_input_dirs at nottyp_il hints in
+  let reltyp_il = Il.Mode.of_dirs nottyp_il.it dirs $ nottyp_il.at in
+  let ctx = Ctx.add_extern_rel ctx id reltyp_il in
+  let def_il = Il.ExternRelD { relid = id; reltyp = reltyp_il } $ at in
+  (ctx, def_il)
+
+and elab_rulegroup_def (ctx : Ctx.t) (at : region) (id_rel : id)
+    (_id_group : id) (rules : rule list) : Ctx.t =
+  ignore (Ctx.require_defined_rel ctx id_rel);
+  List.iter
+    (fun rule ->
+      let id_rel_rule, _, _, _ = rule.it in
+      check
+        (id_rel_rule.it = id_rel.it)
+        id_rel_rule.at
+        (Format.asprintf "rule relation %s does not match group relation %s"
+           id_rel_rule.it id_rel.it))
+    rules;
+  let otherwise_count =
+    rules
+    |> List.concat_map (fun rule ->
+           let _, _, _, prems = rule.it in
+           prems)
+    |> List.fold_left
+         (fun count prem -> match prem.it with ElsePr -> count + 1 | _ -> count)
+         0
+  in
+  check (otherwise_count <= 1) at
+    "cannot use multiple otherwise rules in a rule group";
+  check
+    (otherwise_count = 0 || List.length rules = 1)
+    at "cannot have other rules alongside an otherwise rule";
+  List.fold_left
+    (fun ctx rule ->
+      let id_rel_rule, id_rule, exp, prems = rule.it in
+      elab_rule_def ctx rule.at id_rel_rule id_rule exp prems)
+    ctx rules
 
 (* Elaboration of rules *)
 
 and elab_rule_def (ctx : Ctx.t) (at : region) (id_rel : id) (id_rule : id)
     (exp : exp) (prems : prem list) : Ctx.t =
-  let reltyp_il = Ctx.find_rel ctx id_rel in
+  let reltyp_il = Ctx.require_defined_rel ctx id_rel in
   let nottyp_il = Il.Mode.notation reltyp_il.it $ reltyp_il.at in
   let ctx_local = { ctx with frees = IdSet.empty } in
   let ctx_local =
-    let def = RuleD (id_rel, id_rule, exp, prems) $ at in
-    El.Free.free_id_def def |> Ctx.add_frees ctx_local
+    let rule = (id_rel, id_rule, exp, prems) $ at in
+    El.Free.free_id_rule rule |> Ctx.add_frees ctx_local
   in
   let+ ctx_local, notexp_il = elab_exp_not ctx_local nottyp_il exp in
   let mixop, exps_il = Il.Mixfix.split notexp_il in
@@ -2081,11 +2134,14 @@ let validate_hints_deftyp (deftyp : deftyp) : unit =
 
 let validate_hints_def (def : def) : unit =
   match def.it with
+  | ExternSynD _ -> ()
   | SynD _ -> ()
   | TypD (_, _, deftyp, _) -> validate_hints_deftyp deftyp
   | VarD (_, _, hints) -> List.iter (validate_hint Hints.Registry.Var) hints
+  | ExternRelD (_, _, hints) ->
+      List.iter (validate_hint Hints.Registry.Rel) hints
   | RelD (_, _, hints) -> List.iter (validate_hint Hints.Registry.Rel) hints
-  | RuleD _ -> ()
+  | RuleGroupD _ -> ()
   | BuiltinDecD (_, _, _, _, hints) ->
       List.iter (validate_hint Hints.Registry.Func) hints
   | DecD (_, _, _, _, hints) ->

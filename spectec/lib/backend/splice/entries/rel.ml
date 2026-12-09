@@ -9,7 +9,7 @@ let source_extract (spec_el : El.spec) : (string * string) list =
   spec_el
   |> List.filter_map (fun (def : El.def) ->
          match def.it with
-         | RuleD (relid, _, _, _) -> Some (relid.it, def)
+         | RuleGroupD (relid, _, _) -> Some (relid.it, def)
          | _ -> None)
   |> Group.in_order
   |> List.map (fun (key, defs) ->

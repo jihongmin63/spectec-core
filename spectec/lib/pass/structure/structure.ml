@@ -108,6 +108,8 @@ let struct_clause_path ((prems, exp_output) : prem list * exp) :
 let rec struct_def (rtenv : RTEnv.t) (tdenv : TDEnv.t) (def : def) : Sl.def =
   let at = def.at in
   match def.it with
+  | ExternTypD _ | ExternRelD _ ->
+      invalid_arg "external declarations cannot be structured for execution"
   | TypD { synid = id; tparams; deftyp } -> Sl.TypD (id, tparams, deftyp) $ at
   | RelD { relid = id; reltyp; rules } ->
       struct_rel_def rtenv tdenv at id reltyp rules

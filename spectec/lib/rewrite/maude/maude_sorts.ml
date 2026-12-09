@@ -444,7 +444,8 @@ let recover ?(rules : R.rule list = []) (scalars : scalar_theory) (orig : spec)
              lhs that pins no domain of its own), so the seed is the resolved
              underlying sort. *)
           add (T.subty_sym tid.it) ([ sort_of_typname tenv tid.it ], "BoolV")
-      | RelD { relid = id; reltyp; _ } ->
+      | RelD { relid = id; reltyp; _ }
+      | ExternRelD { relid = id; reltyp } ->
           let arg_typs = Mixfix.args (Mode.notation reltyp.it) in
           let ins, outs = Mode.partition reltyp.it arg_typs in
           let argsorts = List.map (fun t -> sort_of t.it) ins in
@@ -467,7 +468,7 @@ let recover ?(rules : R.rule list = []) (scalars : scalar_theory) (orig : spec)
               params
           in
           add (T.func_sym id) (argsorts, sort_of ret.it)
-      | BuiltinDecD _ -> ())
+      | ExternTypD _ | BuiltinDecD _ -> ())
     orig;
   (* [NumV] ({!num_sort}) is inhabited only through [sub_nat], so declare its
      edges only when the spec reaches that operator -- an unused edge would

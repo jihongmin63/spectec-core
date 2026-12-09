@@ -135,7 +135,7 @@ let bound_metavar (ctx : t) (tid : TId.t) : bool =
 (* Finders for rules *)
 
 let find_rel_opt (ctx : t) (rid : RId.t) : Il.reltyp option =
-  REnv.find_opt rid ctx.renv |> Option.map (fun (reltyp, _) -> reltyp)
+  REnv.find_opt rid ctx.renv |> Option.map Rel.signature
 
 let find_rel (ctx : t) (rid : RId.t) : Il.reltyp =
   match find_rel_opt ctx rid with
@@ -146,7 +146,9 @@ let bound_rel (ctx : t) (rid : RId.t) : bool =
   find_rel_opt ctx rid |> Option.is_some
 
 let find_rules_opt (ctx : t) (rid : RId.t) : Il.rule list option =
-  REnv.find_opt rid ctx.renv |> Option.map (fun (_, rules) -> rules)
+  match REnv.find_opt rid ctx.renv with
+  | Some (Rel.Defined (_, rules)) -> Some rules
+  | Some (Rel.Extern _) | None -> None
 
 let find_rules (ctx : t) (rid : RId.t) : Il.rule list =
   match find_rules_opt ctx rid with
@@ -233,22 +235,33 @@ let add_tparams (ctx : t) (tparams : tparam list) : t =
 
 (* Adders for rules *)
 
-let add_rel (ctx : t) (rid : RId.t) (reltyp : Il.reltyp) : t =
+let add_rel (ctx : t) (rid : RId.t) (rel : Rel.t) : t =
   match rel_prior_at ctx rid with
   | Some prior_at ->
       error_dup rid.at "relation" rid.it ~code:Ctx_relation_redefined
         ~related:[ (prior_at, "originally defined here") ]
   | None ->
-      let rel = (reltyp, []) in
       let renv = REnv.add rid rel ctx.renv in
       { ctx with renv }
 
+let add_extern_rel (ctx : t) (rid : RId.t) (reltyp : Il.reltyp) : t =
+  add_rel ctx rid (Rel.Extern reltyp)
+
+let add_defined_rel (ctx : t) (rid : RId.t) (reltyp : Il.reltyp) : t =
+  add_rel ctx rid (Rel.Defined (reltyp, []))
+
+let require_defined_rel (ctx : t) (rid : RId.t) : Il.reltyp =
+  match REnv.find_opt rid ctx.renv with
+  | Some (Rel.Defined (reltyp, _)) -> reltyp
+  | Some (Rel.Extern _) ->
+      error rid.at
+        (Format.asprintf "cannot add rule to external relation %s" rid.it)
+  | None -> error_undef rid.at "relation" rid.it ~code:Ctx_relation_undefined
+
 let add_rule (ctx : t) (rid : RId.t) (rule : Il.rule) : t =
-  if not (bound_rel ctx rid) then
-    (* unreachable: elab_rule_def calls find_rel on the same rid first. *)
-    assert false;
-  let reltyp, rules = REnv.find rid ctx.renv in
-  let rel = (reltyp, rules @ [ rule ]) in
+  let reltyp = require_defined_rel ctx rid in
+  let rules = Option.get (find_rules_opt ctx rid) in
+  let rel = Rel.Defined (reltyp, rules @ [ rule ]) in
   let renv = REnv.add rid rel ctx.renv in
   { ctx with renv }
 

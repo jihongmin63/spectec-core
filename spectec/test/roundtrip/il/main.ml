@@ -14,11 +14,13 @@ let recover (prems : Il.prem list) : El.prem list =
       match Source.prov prem with Some (Il.Source el) -> Some el | _ -> None)
 
 let authored_rule_premises (spec : El.spec) relid : El.prem list list =
-  List.filter_map spec ~f:(fun def ->
+  List.concat_map spec ~f:(fun def ->
       match Source.it def with
-      | El.RuleD (id, _, _, prems) when String.equal (Source.it id) relid ->
-          Some prems
-      | _ -> None)
+      | El.RuleGroupD (id, _, rules) when String.equal (Source.it id) relid ->
+          List.map rules ~f:(fun rule ->
+              let _, _, _, prems = Source.it rule in
+              prems)
+      | _ -> [])
 
 let authored_clause_premises (spec : El.spec) defid : El.prem list list =
   List.filter_map spec ~f:(fun def ->

@@ -476,7 +476,8 @@ let relation_output_typs (orig : spec) (rel : string) : typ' list =
   @@ List.find_map
        (fun def ->
          match def.it with
-         | RelD { relid; reltyp; _ } when relid.it = rel ->
+         | RelD { relid; reltyp; _ } | ExternRelD { relid; reltyp }
+           when relid.it = rel ->
              let arg_typs = Mixfix.args (Mode.notation reltyp.it) in
              let _, outs = Mode.partition reltyp.it arg_typs in
              Some (List.map (fun t -> t.it) outs)
