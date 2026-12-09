@@ -1,0 +1,48 @@
+[
+  {
+    "declaration_id": "B018",
+    "original_symbol": "$compat_table_exact_optional_key",
+    "roots": [
+      "$compat_table_exact_optional_key"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 7,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 15,
+      "end_line": 15,
+      "text": "def $compat_table_exact_optional_key(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "dispatch와 생성 guard 대조 및 실제 허용된 유한 분기 증인 전에는 비합류로 분류하지 않는다."
+  },
+  {
+    "declaration_id": "B019",
+    "original_symbol": "$compat_table_lpm_ternary_range_key",
+    "roots": [
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 6,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 24,
+      "end_line": 24,
+      "text": "def $compat_table_lpm_ternary_range_key(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "dispatch와 생성 guard 대조 및 실제 허용된 유한 분기 증인 전에는 비합류로 분류하지 않는다."
+  }
+]

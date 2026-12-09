@@ -1,0 +1,5 @@
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/bin/main.ml:621:   with [--relations-as-rules] to explore non-deterministic rule rewriting). *)
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/bin/main.ml:662:        " apply rules along one path (rewrite); deterministic semantics \
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/bin/main.ml:668:         input-moded ones (pair with --search to explore non-determinism)"
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/bin/main.ml:1497:               Rewrite.Scc.check ~timeout ?ceta_bin ?mfe271_dir ~sig_rules
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml:1120:    check_warn (rules <> []) id.at "relation has no rules";

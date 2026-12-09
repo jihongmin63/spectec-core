@@ -1,0 +1,264 @@
+{
+  "validated_at_kst": "2026-12-08T19:30:13.992794+09:00",
+  "status": "PASS",
+  "independent_implementation": "independent_trs.py; no candidate replay imports",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "main_manifest_sha256": "ebf43d0e4207a5212ac51cb1bfd087f40f4becb52d87e16d27331fa7373136d7",
+  "trs_sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+  "rules_checked": 6202,
+  "ground_steps_checked": 5380,
+  "source_paths_pinned_to_main_manifest": [
+    "specs/p4/7-instantiation/7.03-inst-relation.spectec",
+    "specs/p4/7-instantiation/7.04-inst-expression.spectec",
+    "specs/p4/7-instantiation/7.02-inst-context.spectec",
+    "specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+    "specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "specs/p4/2-static-runtime/2.0-domain.spectec",
+    "specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "specs/p4/3-operations/3-operations.spectec",
+    "specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "targets/p4/builtins/numerics.ml",
+    "lib/common/attempt.ml",
+    "lib/interp/eval_il/interp.ml",
+    "lib/rewrite/translate/gensym.ml",
+    "replay_witness/main.ml"
+  ],
+  "same_ground_start": true,
+  "independently_reconstructed_source_encoding_matches": true,
+  "initial_root_matches_source_lines": [
+    5653,
+    5658
+  ],
+  "branches": [
+    {
+      "branch": "range",
+      "steps_checked": 3254,
+      "all_steps_ground_and_chained": true,
+      "all_rule_numbers_lines_positions_substitutions_verified": true,
+      "final_normal_form": true,
+      "final_positions": 57,
+      "normal_form_rule_match_attempts": 353514,
+      "decoded_width": 3,
+      "decoded_value": 5,
+      "store_unchanged": true,
+      "gensym_state_unchanged": true,
+      "three_source_literal_inputs_exact": true,
+      "helper_arguments_exact": true,
+      "initial_source_line": 5653,
+      "unique_rules_used": 130,
+      "core_events": [
+        {
+          "step_zero_based": 0,
+          "rule": 5651,
+          "source_line": 5653,
+          "position": [],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 1,
+          "rule": 5519,
+          "source_line": 5521,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 5,
+          "rule": 5652,
+          "source_line": 5654,
+          "position": [],
+          "redex_head": "u_1993"
+        },
+        {
+          "step_zero_based": 6,
+          "rule": 5518,
+          "source_line": 5520,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 7,
+          "rule": 5653,
+          "source_line": 5655,
+          "position": [],
+          "redex_head": "u_1994"
+        },
+        {
+          "step_zero_based": 8,
+          "rule": 5518,
+          "source_line": 5520,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 9,
+          "rule": 5654,
+          "source_line": 5656,
+          "position": [],
+          "redex_head": "u_1995"
+        },
+        {
+          "step_zero_based": 36,
+          "rule": 5655,
+          "source_line": 5657,
+          "position": [],
+          "redex_head": "u_1996"
+        },
+        {
+          "step_zero_based": 37,
+          "rule": 4313,
+          "source_line": 4315,
+          "position": [
+            0,
+            1
+          ],
+          "redex_head": "d_bitacc_range_op"
+        }
+      ]
+    },
+    {
+      "branch": "offset",
+      "steps_checked": 2126,
+      "all_steps_ground_and_chained": true,
+      "all_rule_numbers_lines_positions_substitutions_verified": true,
+      "final_normal_form": true,
+      "final_positions": 54,
+      "normal_form_rule_match_attempts": 334908,
+      "decoded_width": 1,
+      "decoded_value": 1,
+      "store_unchanged": true,
+      "gensym_state_unchanged": true,
+      "three_source_literal_inputs_exact": true,
+      "helper_arguments_exact": true,
+      "initial_source_line": 5658,
+      "unique_rules_used": 129,
+      "core_events": [
+        {
+          "step_zero_based": 0,
+          "rule": 5656,
+          "source_line": 5658,
+          "position": [],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 1,
+          "rule": 5519,
+          "source_line": 5521,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 5,
+          "rule": 5657,
+          "source_line": 5659,
+          "position": [],
+          "redex_head": "u_1997"
+        },
+        {
+          "step_zero_based": 6,
+          "rule": 5518,
+          "source_line": 5520,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 7,
+          "rule": 5658,
+          "source_line": 5660,
+          "position": [],
+          "redex_head": "u_1998"
+        },
+        {
+          "step_zero_based": 8,
+          "rule": 5518,
+          "source_line": 5520,
+          "position": [
+            0
+          ],
+          "redex_head": "Expr_inst"
+        },
+        {
+          "step_zero_based": 9,
+          "rule": 5659,
+          "source_line": 5661,
+          "position": [],
+          "redex_head": "u_1999"
+        },
+        {
+          "step_zero_based": 36,
+          "rule": 5660,
+          "source_line": 5662,
+          "position": [],
+          "redex_head": "u_2000"
+        },
+        {
+          "step_zero_based": 37,
+          "rule": 4780,
+          "source_line": 4782,
+          "position": [
+            0,
+            1
+          ],
+          "redex_head": "d_bitacc_offset_op"
+        }
+      ]
+    }
+  ],
+  "distinct_ground_normal_forms": true,
+  "source_arithmetic": {
+    "range": {
+      "base": 171,
+      "high": 3,
+      "low": 1,
+      "width": 3,
+      "value": 5
+    },
+    "offset": {
+      "base": 171,
+      "low": 3,
+      "width": 1,
+      "high": 3,
+      "value": 1
+    }
+  },
+  "native_record_checks": [
+    {
+      "name": "first-match-v3",
+      "recorded_probe_hash_matches": true,
+      "recorded_success_and_expected_output": true,
+      "rerun_in_independent_review": false
+    },
+    {
+      "name": "shared-premises",
+      "recorded_probe_hash_matches": true,
+      "recorded_success_and_expected_output": true,
+      "rerun_in_independent_review": false
+    }
+  ],
+  "referenced_input_hashes_unchanged": 28,
+  "solver_runs": 0,
+  "builds": 0,
+  "source_interpreter_runs_in_this_review": 0,
+  "elapsed_seconds": 1.2463757377117872,
+  "claim_limits": [
+    "The frozen unordered TRS has a verified non-joinable ground peak.",
+    "The two declarative Expr_inst relation rules admit the same typed meta-value through the same three literal premises and different helper results.",
+    "The native first-success interpreter is not shown to execute nondeterministically.",
+    "The constructed CTK-annotated IR is not accompanied by an end-to-end P4 typechecker reachability witness.",
+    "No global termination claim, function-clause semantics extrapolation, or after-fix execution claim is made."
+  ]
+}

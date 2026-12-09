@@ -1,0 +1,1517 @@
+[AO-001] $ite
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [18-19]
+  18 dec $ite<X>(bool, X, X) : X
+  19   hint(prose_in %1 "if" %0 "otherwise" %2)
+clause 0 [20]
+  20 def $ite<X>(true, X_t, X_f) = X_t
+clause 1 [21]
+  21 def $ite<X>(false, X_t, X_f) = X_f
+
+[AO-002] $concat_text
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [57-58]
+  57 dec $concat_text(text*) : text
+  58   hint(prose_in "the concatenation of" %0)
+clause 0 [59]
+  59 def $concat_text(eps) = ""
+clause 1 [60]
+  60 def $concat_text(t_h :: t_t*) = t_h ++ $concat_text(t_t*)
+
+[AO-003] $join_text
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [62-63]
+  62 dec $join_text(text*, text) : text
+  63   hint(prose_in "the result of joining" %0 "with separator" %1)
+clause 0 [64]
+  64 def $join_text(eps, t_sep) = ""
+clause 1 [65]
+  65 def $join_text([ t_h ], t_sep) = t_h
+clause 2 [66-67]
+  66 def $join_text(t_h1 :: t_h2 :: t_t*, t_sep)
+  67   = t_h1 ++ t_sep ++ $join_text(t_h2 :: t_t*, t_sep)
+
+[AO-004] $replace_text
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [69-70]
+  69 dec $replace_text(text, text, text) : text
+  70   hint(prose_in "the text" %0 "with all occurrences of" %1 "replaced by" %2)
+clause 0 [72-73]
+  72 def $replace_text(t, t_old, t_new)
+  73   = $replace_text'(0, |t|, t, t_old, t_new)
+
+[AO-005] $replace_text'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [71]
+  71 dec $replace_text'(nat, nat, text, text, text) : text
+clause 0 [74]
+  74 def $replace_text'(n_len, n_len, t, t_old, t_new) = t
+clause 1 [75-78]
+  75 def $replace_text'(n, n_len, t, t_old, t_new)
+  76   = $replace_text'($(n + 1), n_len, t_replaced, t_old, t_new)
+  77   -- if $(n < n_len)
+  78   -- if t_replaced = $ite<text>(t[n] = t_old, t[ [n] = t_new ], t)
+
+[AO-006] $replace_text_except
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [80-81]
+  80 dec $replace_text_except(text, text, text) : text
+  81   hint(prose_in "the text" %0 "with all occurrences of" %1 "not replaced by" %2)
+clause 0 [83-84]
+  83 def $replace_text_except(t, t_old, t_new)
+  84   = $replace_text_except'(0, |t|, t, t_old, t_new)
+
+[AO-007] $replace_text_except'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [82]
+  82 dec $replace_text_except'(nat, nat, text, text, text) : text
+clause 0 [85]
+  85 def $replace_text_except'(n_len, n_len, t, t_old, t_new) = t
+clause 1 [86-89]
+  86 def $replace_text_except'(n, n_len, t, t_old, t_new)
+  87   = $replace_text_except'($(n + 1), n_len, t_replaced, t_old, t_new)
+  88   -- if $(n < n_len)
+  89   -- if t_replaced = $ite<text>(t[n] = t_old, t, t[ [n] = t_new ])
+
+[AO-008] $starts_with
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [98-99]
+  98 dec $starts_with(text, text) : bool
+  99   hint(prose_in "the text" %0 "starts with" %1)
+clause 0 [100-102]
+ 100 def $starts_with(t, t_prefix) = true
+ 101   -- if $(|t_prefix| <= |t|)
+ 102   -- if t[0 : |t_prefix|] = t_prefix
+clause 1 [103-104]
+ 103 def $starts_with(t, t_prefix) = false
+ 104   -- otherwise
+
+[AO-009] $ends_with
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [106-107]
+ 106 dec $ends_with(text, text) : bool
+ 107   hint(prose_in "the text" %0 "ends with" %1)
+clause 0 [108-111]
+ 108 def $ends_with(t, t_suffix) = true
+ 109   -- if $(|t_suffix| <= |t|)
+ 110   -- if n_start = $(|t| - |t_suffix|)
+ 111   -- if t[n_start : |t_suffix|] = t_suffix
+clause 1 [112-113]
+ 112 def $ends_with(t, t_suffix) = false
+ 113   -- otherwise
+
+[AO-010] $strip_prefix_rec
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [115-116]
+ 115 dec $strip_prefix_rec(text, text) : text
+ 116   hint(prose_in "the text" %0 "with the prefix" %1 "removed many times as possible")
+clause 0 [117-120]
+ 117 def $strip_prefix_rec(t, t_prefix)
+ 118   = $strip_prefix_rec(t_stripped, t_prefix)
+ 119   -- if $starts_with(t, t_prefix)
+ 120   -- if t_stripped = $strip_prefix(t, t_prefix)
+clause 1 [121-122]
+ 121 def $strip_prefix_rec(t, t_prefix) = t
+ 122   -- if ~$starts_with(t, t_prefix)
+
+[AO-011] $strip_suffix_rec
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [124-125]
+ 124 dec $strip_suffix_rec(text, text) : text
+ 125   hint(prose_in "the text" %0 "with the suffix" %1 "removed many times as possible")
+clause 0 [126-129]
+ 126 def $strip_suffix_rec(t, t_suffix)
+ 127   = $strip_suffix_rec(t_stripped, t_suffix)
+ 128   -- if $ends_with(t, t_suffix)
+ 129   -- if t_stripped = $strip_suffix(t, t_suffix)
+clause 1 [130-131]
+ 130 def $strip_suffix_rec(t, t_suffix) = t
+ 131   -- if ~$ends_with(t, t_suffix)
+
+[AO-012] $contains
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [133-134]
+ 133 dec $contains(text, text) : bool
+ 134   hint(prose_in "the text" %0 "contains" %1)
+clause 0 [136]
+ 136 def $contains(t, t_c) = $contains'(0, |t|, t, t_c)
+
+[AO-013] $contains'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [135]
+ 135 dec $contains'(nat, nat, text, text) : bool
+clause 0 [137]
+ 137 def $contains'(n_len, n_len, t, t_c) = false
+clause 1 [138-140]
+ 138 def $contains'(n, n_len, t, t_c) = true
+ 139   -- if $(n < n_len)
+ 140   -- if t[n] = t_c
+clause 2 [141-144]
+ 141 def $contains'(n, n_len, t, t_c)
+ 142   = $contains'($(n + 1), n_len, t, t_c)
+ 143   -- if $(n < n_len)
+ 144   -- if t[n] =/= t_c
+
+[AO-014] $is_some_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [150]
+ 150 dec $is_some_<X>(X?) : bool
+clause 0 [151]
+ 151 def $is_some_<X>(eps) = false
+clause 1 [152]
+ 152 def $is_some_<X>(X) = true
+
+[AO-015] $opt_as_seq_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [154]
+ 154 dec $opt_as_seq_<X>(X?) : X*
+clause 0 [155]
+ 155 def $opt_as_seq_<X>(eps) = eps
+clause 1 [156]
+ 156 def $opt_as_seq_<X>(X) = [ X ]
+
+[AO-016] $exists_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [162-164]
+ 162 dec $exists_(bool*) : bool
+ 163   hint(prose_true "some of" %0 "is true")
+ 164   hint(prose_false "none of" %0 "is true")
+clause 0 [165]
+ 165 def $exists_(eps) = false
+clause 1 [166]
+ 166 def $exists_(b_h :: b_t*) = b_h \/ $exists_(b_t*)
+
+[AO-017] $forall_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [168-170]
+ 168 dec $forall_(bool*) : bool
+ 169   hint(prose_true "all" %0 "are true")
+ 170   hint(prose_false "not all" %0 "are true")
+clause 0 [171]
+ 171 def $forall_(eps) = true
+clause 1 [172]
+ 172 def $forall_(b_h :: b_t*) = b_h /\ $forall_(b_t*)
+
+[AO-018] $init_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [174-175]
+ 174 dec $init_(nat) : nat*
+ 175   hint(prose_in "the list of the first" %0 "natural numbers")
+clause 0 [176]
+ 176 def $init_(0) = eps
+clause 1 [177-179]
+ 177 def $init_(n) = n' :: $init_(n')
+ 178   -- if n =/= 0
+ 179   -- if n' = $(n - 1)
+
+[AO-019] $repeat_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [181-182]
+ 181 dec $repeat_<X>(X, nat) : X*
+ 182   hint(prose_in "a list of" %1 "copies of" %0)
+clause 0 [183]
+ 183 def $repeat_<X>(X, 0) = eps
+clause 1 [184-186]
+ 184 def $repeat_<X>(X, n) = X ++ $repeat_<X>(X, n')
+ 185   -- if n =/= 0
+ 186   -- if n' = $(n - 1)
+
+[AO-020] $filter_
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [195-196]
+ 195 dec $filter_<X>(X*, bool*) : X*
+ 196   hint(prose_in %0 "filtered by" %1)
+clause 0 [197]
+ 197 def $filter_<X>(eps, eps) = eps
+clause 1 [198-200]
+ 198 def $filter_<X>(X_h :: X_t*, b_h :: b_t*)
+ 199   = X_h :: $filter_<X>(X_t*, b_t*)
+ 200   -- if b_h
+clause 2 [201-203]
+ 201 def $filter_<X>(X_h :: X_t*, b_h :: b_t*)
+ 202   = $filter_<X>(X_t*, b_t*)
+ 203   -- if ~b_h
+
+[AO-021] $empty_set
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [220]
+ 220 dec $empty_set<K> : set<K>
+clause 0 [221]
+ 221 def $empty_set<K> = `{ eps `}
+
+[AO-022] $in_set
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [223-224]
+ 223 dec $in_set<K>(K, set<K>) : bool
+ 224   hint(prose_true %0 "is an element of the set" %1)
+clause 0 [225]
+ 225 def $in_set<K>(K, `{ K_e* `}) = K <- K_e*
+
+[AO-023] $empty_map
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [255-256]
+ 255 dec $empty_map<K, V> : map<K, V>
+ 256   hint(prose_in "an empty map")
+clause 0 [257]
+ 257 def $empty_map<K, V> = `{ eps `}
+
+[AO-024] $dom_map
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [259-260]
+ 259 dec $dom_map<K, V>(map<K, V>) : set<K>
+ 260   hint(prose_in "the domain of the map" %0)
+clause 0 [261]
+ 261 def $dom_map<K, V>(`{ (K ':' V)* `}) = `{ K* `}
+
+[AO-025] $codom_map
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [263-264]
+ 263 dec $codom_map<K, V>(map<K, V>) : set<V>
+ 264   hint(prose_in "the codomain of the map" %0)
+clause 0 [265]
+ 265 def $codom_map<K, V>(`{ (K ':' V)* `}) = `{ V* `}
+
+[AO-026] $extend_map
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec
+sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+declaration [282]
+ 282 dec $extend_map<K, V>(map<K, V>, map<K, V>) : map<K, V>
+clause 0 [283-286]
+ 283 def $extend_map<K, V>(`{ (K_a ':' V_a)* `}, `{ (K_b ':' V_b)* `})
+ 284   = `{ (K_c ':' V_c)* `}
+ 285   -- if `{ (K_c ':' V_c)* `}
+ 286       = $adds_map<K, V>(`{ (K_a ':' V_a)* `}, K_b*, V_b*)
+
+[AO-027] $modulo
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec
+sha256: 9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d
+declaration [1-2]
+   1 dec $modulo(nat, nat) : nat?
+   2   hint(prose_in %0 "mod" %1)
+clause 0 [4-5]
+   4 def $modulo(n_a, n_b) = $(n_a \ n_b)
+   5   -- if n_b =/= 0
+clause 1 [6-7]
+   6 def $modulo(n_a, n_b) = eps
+   7   -- if n_b = 0
+
+[AO-028] $modulo_42
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec
+sha256: 9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d
+declaration [9-10]
+   9 dec $modulo_42(nat) : nat
+  10   hint(prose_in %0 "mod forty-two")
+clause 0 [12-13]
+  12 def $modulo_42(n) = n_result
+  13   -- if n_result = $modulo(n, 42)
+
+[AO-029] $un_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [33-35]
+  33 dec $un_op(unop, value) : value
+  34   hint(prose_in %0 %1)
+  35   hint(testgen_ignore)
+clause 0 [47]
+  47 def $un_op('~', value) = $un_bnot(value)
+clause 1 [57]
+  57 def $un_op('!', value) = $un_lnot(value)
+clause 2 [69]
+  69 def $un_op('+', value) = $un_plus(value)
+clause 3 [83]
+  83 def $un_op('-', value) = $un_minus(value)
+
+[AO-030] $un_bnot
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [39-41]
+  39 dec $un_bnot(value) : value
+  40   hint(prose_in '~' %0)
+  41   hint(testgen_ignore)
+clause 0 [43-45]
+  43 def $un_bnot(w W i) = w W i''
+  44   -- if i' = $bneg(i)
+  45   -- if i'' = $ite<int>($(i' >= 0), i', $($pow2(w) + i'))
+
+[AO-031] $un_lnot
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [51-53]
+  51 dec $un_lnot(value) : value
+  52   hint(prose_in '!' %0)
+  53   hint(testgen_ignore)
+clause 0 [55]
+  55 def $un_lnot(_B b) = _B (~b)
+
+[AO-032] $un_plus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [61-63]
+  61 dec $un_plus(value) : value
+  62   hint(prose_in '+' %0)
+  63   hint(testgen_ignore)
+clause 0 [65]
+  65 def $un_plus(D i) = D i
+clause 1 [66]
+  66 def $un_plus(w W i) = w W i
+clause 2 [67]
+  67 def $un_plus(w S i) = w S i
+
+[AO-033] $un_minus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [73-75]
+  73 dec $un_minus(value) : value
+  74   hint(prose_in '-' %0)
+  75   hint(testgen_ignore)
+clause 0 [77]
+  77 def $un_minus(D i) = D $(-i)
+clause 1 [78-79]
+  78 def $un_minus(w W i) = w W i'
+  79   -- if i' = $($pow2(w) - i)
+clause 2 [80-81]
+  80 def $un_minus(w S i) = w S i'
+  81   -- if i' = $int_to_bitstr(w, $bitstr_to_int(w, $(-i)))
+
+[AO-034] $bin_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [89-91]
+  89 dec $bin_op(binop, value, value) : value
+  90   hint(prose_in %1 %0 %2)
+  91   hint(testgen_ignore)
+clause 0 [109]
+ 109 def $bin_op('+', value_l, value_r) = $bin_plus(value_l, value_r)
+clause 1 [140]
+ 140 def $bin_op('|+|', value_l, value_r) = $bin_satplus(value_l, value_r)
+clause 2 [158]
+ 158 def $bin_op('-', value_l, value_r) = $bin_minus(value_l, value_r)
+clause 3 [188]
+ 188 def $bin_op('|-|', value_l, value_r) = $bin_satminus(value_l, value_r)
+clause 4 [206]
+ 206 def $bin_op('*', value_l, value_r) = $bin_mul(value_l, value_r)
+clause 5 [216]
+ 216 def $bin_op('/', value_l, value_r) = $bin_div(value_l, value_r)
+clause 6 [226]
+ 226 def $bin_op('%', value_l, value_r) = $bin_mod(value_l, value_r)
+clause 7 [257]
+ 257 def $bin_op('<<', value_l, value_r) = $bin_shl(value_l, value_r)
+clause 8 [314]
+ 314 def $bin_op('>>', value_l, value_r) = $bin_shr(value_l, value_r)
+clause 9 [329]
+ 329 def $bin_op('<=', value_l, value_r) = _B $bin_le(value_l, value_r)
+clause 10 [344]
+ 344 def $bin_op('>=', value_l, value_r) = _B $bin_ge(value_l, value_r)
+clause 11 [359]
+ 359 def $bin_op('<', value_l, value_r) = _B $bin_lt(value_l, value_r)
+clause 12 [374]
+ 374 def $bin_op('>', value_l, value_r) = _B $bin_gt(value_l, value_r)
+clause 13 [444]
+ 444 def $bin_op('==', value_l, value_r) = _B $bin_eq(value_l, value_r)
+clause 14 [455]
+ 455 def $bin_op('!=', value_l, value_r) = _B $bin_ne(value_l, value_r)
+clause 15 [470]
+ 470 def $bin_op('&', value_l, value_r) = $bin_band(value_l, value_r)
+clause 16 [485]
+ 485 def $bin_op('^', value_l, value_r) = $bin_bxor(value_l, value_r)
+clause 17 [500]
+ 500 def $bin_op('|', value_l, value_r) = $bin_bor(value_l, value_r)
+clause 18 [532]
+ 532 def $bin_op('++', value_l, value_r) = $bin_concat(value_l, value_r)
+
+[AO-035] $bin_plus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [95-97]
+  95 dec $bin_plus(value, value) : value
+  96   hint(prose_in %0 '+' %1)
+  97   hint(testgen_ignore)
+clause 0 [99]
+  99 def $bin_plus(D i_l, D i_r) = D $(i_l + i_r)
+clause 1 [100-103]
+ 100 def $bin_plus(w W i_l, w W i_r) = w W i'
+ 101   -- if i_l' = $bitstr_to_int(w, i_l)
+ 102   -- if i_r' = $bitstr_to_int(w, i_r)
+ 103   -- if i' = $int_to_bitstr(w, $(i_l' + i_r'))
+clause 2 [104-107]
+ 104 def $bin_plus(w S i_l, w S i_r) = w S i'
+ 105   -- if i_l' = $bitstr_to_int(w, i_l)
+ 106   -- if i_r' = $bitstr_to_int(w, i_r)
+ 107   -- if i' = $int_to_bitstr(w, $(i_l' + i_r'))
+
+[AO-036] $bin_satplus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [113-115]
+ 113 dec $bin_satplus(value, value) : value
+ 114   hint(prose_in %0 '|+|' %1)
+ 115   hint(testgen_ignore)
+clause 0 [117-120]
+ 117 def $bin_satplus(w W i_l, w W i_r) = w W i'
+ 118   -- if i = $(i_l + i_r)
+ 119   -- if i_max = $pow2(w)
+ 120   -- if i' = $ite<int>($(i < i_max), i, $(i_max - 1))
+clause 1 [121-129]
+ 121 def $bin_satplus(w S i_l, w S i_r) = w S i'''
+ 122   -- if i_l' = $bitstr_to_int(w, i_l)
+ 123   -- if i_r' = $bitstr_to_int(w, i_r)
+ 124   -- if i' = $(i_l' + i_r')
+ 125   -- if $(i' > 0)
+ 126   -- if w' = $(w - 1)
+ 127   -- if i_max = $pow2(w')
+ 128   -- if i'' = $ite<int>($(i' < i_max), i', $(i_max - 1))
+ 129   -- if i''' = $int_to_bitstr(w, i'')
+clause 2 [130-138]
+ 130 def $bin_satplus(w S i_l, w S i_r) = w S i'''
+ 131   -- if i_l' = $bitstr_to_int(w, i_l)
+ 132   -- if i_r' = $bitstr_to_int(w, i_r)
+ 133   -- if i' = $(i_l' + i_r')
+ 134   -- if $(i' <= 0)
+ 135   -- if w' = $(w - 1)
+ 136   -- if i_min = -$pow2(w')
+ 137   -- if i'' = $ite<int>($(i' >= i_min), i', i_min)
+ 138   -- if i''' = $int_to_bitstr(w, i'')
+
+[AO-037] $bin_minus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [144-146]
+ 144 dec $bin_minus(value, value) : value
+ 145   hint(prose_in %0 '-' %1)
+ 146   hint(testgen_ignore)
+clause 0 [148]
+ 148 def $bin_minus(D i_l, D i_r) = D $(i_l - i_r)
+clause 1 [149-152]
+ 149 def $bin_minus(w W i_l, w W i_r) = w W i'
+ 150   -- if i_l' = $bitstr_to_int(w, i_l)
+ 151   -- if i_r' = $bitstr_to_int(w, i_r)
+ 152   -- if i' = $int_to_bitstr(w, $(i_l' - i_r'))
+clause 2 [153-156]
+ 153 def $bin_minus(w S i_l, w S i_r) = w S i'
+ 154   -- if i_l' = $bitstr_to_int(w, i_l)
+ 155   -- if i_r' = $bitstr_to_int(w, i_r)
+ 156   -- if i' = $int_to_bitstr(w, $(i_l' - i_r'))
+
+[AO-038] $bin_satminus
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [162-164]
+ 162 dec $bin_satminus(value, value) : value
+ 163   hint(prose_in %0 '|-|' %1)
+ 164   hint(testgen_ignore)
+clause 0 [166-168]
+ 166 def $bin_satminus(w W i_l, w W i_r) = w W i'
+ 167   -- if i = $(i_l - i_r)
+ 168   -- if i' = $ite<int>($(i >= 0), i, 0)
+clause 1 [169-177]
+ 169 def $bin_satminus(w S i_l, w S i_r) = w S i'''
+ 170   -- if i_l' = $bitstr_to_int(w, i_l)
+ 171   -- if i_r' = $bitstr_to_int(w, i_r)
+ 172   -- if i' = $(i_l' - i_r')
+ 173   -- if $(i' > 0)
+ 174   -- if w' = $(w - 1)
+ 175   -- if i_max = $pow2(w')
+ 176   -- if i'' = $ite<int>($(i' < i_max), i', $(i_max - 1))
+ 177   -- if i''' = $int_to_bitstr(w, i'')
+clause 2 [178-186]
+ 178 def $bin_satminus(w S i_l, w S i_r) = w S i'''
+ 179   -- if i_l' = $bitstr_to_int(w, i_l)
+ 180   -- if i_r' = $bitstr_to_int(w, i_r)
+ 181   -- if i' = $(i_l' - i_r')
+ 182   -- if $(i' <= 0)
+ 183   -- if w' = $(w - 1)
+ 184   -- if i_min = -$pow2(w')
+ 185   -- if i'' = $ite<int>($(i' >= i_min), i', i_min)
+ 186   -- if i''' = $int_to_bitstr(w, i'')
+
+[AO-039] $bin_mul
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [192-194]
+ 192 dec $bin_mul(value, value) : value
+ 193   hint(prose_in %0 '*' %1)
+ 194   hint(testgen_ignore)
+clause 0 [196]
+ 196 def $bin_mul(D i_l, D i_r) = D $(i_l * i_r)
+clause 1 [197-200]
+ 197 def $bin_mul(w W i_l, w W i_r) = w W i'
+ 198   -- if i_l' = $bitstr_to_int(w, i_l)
+ 199   -- if i_r' = $bitstr_to_int(w, i_r)
+ 200   -- if i' = $int_to_bitstr(w, $(i_l' * i_r'))
+clause 2 [201-204]
+ 201 def $bin_mul(w S i_l, w S i_r) = w S i'
+ 202   -- if i_l' = $bitstr_to_int(w, i_l)
+ 203   -- if i_r' = $bitstr_to_int(w, i_r)
+ 204   -- if i' = $int_to_bitstr(w, $(i_l' * i_r'))
+
+[AO-040] $bin_div
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [210-212]
+ 210 dec $bin_div(value, value) : value
+ 211   hint(prose_in %0 '/' %1)
+ 212   hint(testgen_ignore)
+clause 0 [214]
+ 214 def $bin_div(D i_l, D i_r) = D $(i_l / i_r)
+
+[AO-041] $bin_mod
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [220-222]
+ 220 dec $bin_mod(value, value) : value
+ 221   hint(prose_in %0 '%' %1)
+ 222   hint(testgen_ignore)
+clause 0 [224]
+ 224 def $bin_mod(D i_l, D i_r) = D $(i_l \ i_r)
+
+[AO-042] $bin_shl
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [230-232]
+ 230 dec $bin_shl(value, value) : value
+ 231   hint(prose_in %0 '<<' %1)
+ 232   hint(testgen_ignore)
+clause 0 [234]
+ 234 def $bin_shl(D i_l, D i_r) = D $shl(i_l, i_r)
+clause 1 [235]
+ 235 def $bin_shl(D i_l, w_r W i_r) = D $shl(i_l, i_r)
+clause 2 [236-237]
+ 236 def $bin_shl(D i_l, w_r S i_r) = D $shl(i_l, i_r')
+ 237   -- if i_r' = $bitstr_to_int(w_r, i_r)
+clause 3 [239-240]
+ 239 def $bin_shl(w_l W i_l, D i_r)
+ 240   = $bin_shl(w_l W i_l, w_l W $bitstr_to_int(w_l, i_r))
+clause 4 [241-242]
+ 241 def $bin_shl(w_l W i_l, w_r W i_r) = w_l W i'
+ 242   -- if i' = $int_to_bitstr(w_l, $shl(i_l, i_r))
+clause 5 [243-245]
+ 243 def $bin_shl(w_l W i_l, w_r S i_r) = w_l W i'
+ 244   -- if i_r' = $bitstr_to_int(w_r, i_r)
+ 245   -- if i' = $int_to_bitstr(w_l, $shl(i_l, i_r'))
+clause 6 [247-248]
+ 247 def $bin_shl(w_l S i_l, D i_r)
+ 248   = $bin_shl(w_l S i_l, w_l S $bitstr_to_int(w_l, i_r))
+clause 7 [249-251]
+ 249 def $bin_shl(w_l S i_l, w_r W i_r) = w_l S i'
+ 250   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 251   -- if i' = $int_to_bitstr(w_l, $shl(i_l', i_r))
+clause 8 [252-255]
+ 252 def $bin_shl(w_l S i_l, w_r S i_r) = w_l S i'
+ 253   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 254   -- if i_r' = $bitstr_to_int(w_r, i_r)
+ 255   -- if i' = $int_to_bitstr(w_l, $shl(i_l', i_r'))
+
+[AO-043] $bin_shr
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [261-263]
+ 261 dec $bin_shr(value, value) : value
+ 262   hint(prose_in %0 '>>' %1)
+ 263   hint(testgen_ignore)
+clause 0 [265]
+ 265 def $bin_shr(D i_l, D i_r) = D $shr(i_l, i_r)
+clause 1 [266]
+ 266 def $bin_shr(D i_l, w_r W i_r) = D $shr(i_l, i_r)
+clause 2 [267-268]
+ 267 def $bin_shr(D i_l, w_r S i_r) = D $shr(i_l, i_r')
+ 268   -- if i_r' = $bitstr_to_int(w_r, i_r)
+clause 3 [270-271]
+ 270 def $bin_shr(w_l W i_l, D i_r)
+ 271   = $bin_shr(w_l W i_l, w_l W $bitstr_to_int(w_l, i_r))
+clause 4 [272-273]
+ 272 def $bin_shr(w_l W i_l, w_r W i_r) = w_l W i'
+ 273   -- if i' = $int_to_bitstr(w_l, $shr(i_l, i_r))
+clause 5 [274-276]
+ 274 def $bin_shr(w_l W i_l, w_r S i_r) = w_l W i'
+ 275   -- if i_r' = $bitstr_to_int(w_r, i_r)
+ 276   -- if i' = $int_to_bitstr(w_l, $shr(i_l, i_r'))
+clause 6 [278-283]
+ 278 def $bin_shr(w_l S i_l, D i_r) = w_l S i''
+ 279   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 280   -- if $(i_l' < 0)
+ 281   -- if w_l' = $(w_l - 1)
+ 282   -- if i' = $shr_arith(i_l, i_r, $pow2(w_l'))
+ 283   -- if i'' = $int_to_bitstr(w_l, i')
+clause 7 [284-288]
+ 284 def $bin_shr(w_l S i_l, D i_r) = w_l S i''
+ 285   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 286   -- if $(i_l' >= 0)
+ 287   -- if i' = $shr(i_l, i_r)
+ 288   -- if i'' = $int_to_bitstr(w_l, i')
+clause 8 [289-294]
+ 289 def $bin_shr(w_l S i_l, w_r W i_r) = w_l S i''
+ 290   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 291   -- if $(i_l' < 0)
+ 292   -- if w_l' = $(w_l - 1)
+ 293   -- if i' = $shr_arith(i_l, i_r, $pow2(w_l'))
+ 294   -- if i'' = $int_to_bitstr(w_l, i')
+clause 9 [295-299]
+ 295 def $bin_shr(w_l S i_l, w_r W i_r) = w_l S i''
+ 296   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 297   -- if $(i_l' >= 0)
+ 298   -- if i' = $shr(i_l, i_r)
+ 299   -- if i'' = $int_to_bitstr(w_l, i')
+clause 10 [300-306]
+ 300 def $bin_shr(w_l S i_l, w_r S i_r) = w_l S i''
+ 301   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 302   -- if i_r' = $bitstr_to_int(w_r, i_r)
+ 303   -- if $(i_l' < 0)
+ 304   -- if w_l' = $(w_l - 1)
+ 305   -- if i' = $shr_arith(i_l, i_r, $pow2(w_l'))
+ 306   -- if i'' = $int_to_bitstr(w_l, i')
+clause 11 [307-312]
+ 307 def $bin_shr(w_l S i_l, w_r S i_r) = w_l S i''
+ 308   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 309   -- if i_r' = $bitstr_to_int(w_r, i_r)
+ 310   -- if $(i_l' >= 0)
+ 311   -- if i' = $shr(i_l, i_r)
+ 312   -- if i'' = $int_to_bitstr(w_l, i')
+
+[AO-044] $bin_le
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [318-321]
+ 318 dec $bin_le(value, value) : bool
+ 319   hint(prose_true %0 '<=' %1)
+ 320   hint(prose_false "not" %0 '<=' %1)
+ 321   hint(testgen_ignore)
+clause 0 [323]
+ 323 def $bin_le(D i_l, D i_r) = $(i_l <= i_r)
+clause 1 [324]
+ 324 def $bin_le(w W i_l, w W i_r) = $(i_l <= i_r)
+clause 2 [325-327]
+ 325 def $bin_le(w S i_l, w S i_r) = $(i_l' <= i_r')
+ 326   -- if i_l' = $bitstr_to_int(w, i_l)
+ 327   -- if i_r' = $bitstr_to_int(w, i_r)
+
+[AO-045] $bin_ge
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [333-336]
+ 333 dec $bin_ge(value, value) : bool
+ 334   hint(prose_true %0 '>=' %1)
+ 335   hint(prose_false "not" %0 '>=' %1)
+ 336   hint(testgen_ignore)
+clause 0 [338]
+ 338 def $bin_ge(D i_l, D i_r) = $(i_l >= i_r)
+clause 1 [339]
+ 339 def $bin_ge(w W i_l, w W i_r) = $(i_l >= i_r)
+clause 2 [340-342]
+ 340 def $bin_ge(w S i_l, w S i_r) = $(i_l' >= i_r')
+ 341   -- if i_l' = $bitstr_to_int(w, i_l)
+ 342   -- if i_r' = $bitstr_to_int(w, i_r)
+
+[AO-046] $bin_lt
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [348-351]
+ 348 dec $bin_lt(value, value) : bool
+ 349   hint(prose_true %0 '<' %1)
+ 350   hint(prose_false "not" %0 '<' %1)
+ 351   hint(testgen_ignore)
+clause 0 [353]
+ 353 def $bin_lt(D i_l, D i_r) = $(i_l < i_r)
+clause 1 [354]
+ 354 def $bin_lt(w W i_l, w W i_r) = $(i_l < i_r)
+clause 2 [355-357]
+ 355 def $bin_lt(w S i_l, w S i_r) = $(i_l' < i_r')
+ 356   -- if i_l' = $bitstr_to_int(w, i_l)
+ 357   -- if i_r' = $bitstr_to_int(w, i_r)
+
+[AO-047] $bin_gt
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [363-366]
+ 363 dec $bin_gt(value, value) : bool
+ 364   hint(prose_true %0 '>' %1)
+ 365   hint(prose_false "not" %0 '>' %1)
+ 366   hint(testgen_ignore)
+clause 0 [368]
+ 368 def $bin_gt(D i_l, D i_r) = $(i_l > i_r)
+clause 1 [369]
+ 369 def $bin_gt(w W i_l, w W i_r) = $(i_l > i_r)
+clause 2 [370-372]
+ 370 def $bin_gt(w S i_l, w S i_r) = $(i_l' > i_r')
+ 371   -- if i_l' = $bitstr_to_int(w, i_l)
+ 372   -- if i_r' = $bitstr_to_int(w, i_r)
+
+[AO-048] $bin_eq
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [378-381]
+ 378 dec $bin_eq(value, value) : bool
+ 379   hint(prose_true %0 '==' %1)
+ 380   hint(prose_false "not" %0 '==' %1)
+ 381   hint(testgen_ignore)
+clause 0 [383]
+ 383 def $bin_eq(_B b_a, _B b_b) = (b_a = b_b)
+clause 1 [384]
+ 384 def $bin_eq(ERROR '.' id_a, ERROR '.' id_b) = (id_a = id_b)
+clause 2 [385]
+ 385 def $bin_eq(MATCH_KIND '.' id_a, MATCH_KIND '.' id_b) = (id_a = id_b)
+clause 3 [386-387]
+ 386 def $bin_eq(stringValue_a, stringValue_b)
+ 387   = (stringValue_a = stringValue_b)
+clause 4 [389]
+ 389 def $bin_eq(D i_a, D i_b) = (i_a = i_b)
+clause 5 [390-391]
+ 390 def $bin_eq(w_a W i_a, w_b W i_b)
+ 391   = (w_a = w_b) /\ (i_a = i_b)
+clause 6 [392-393]
+ 392 def $bin_eq(w_a S i_a, w_b S i_b)
+ 393   = (w_a = w_b) /\ (i_a = i_b)
+clause 7 [394-395]
+ 394 def $bin_eq(w_max_a '.' _ V i_a, w_max_b '.' _ V i_b)
+ 395   = (w_max_a = w_max_b) /\ (i_a = i_b)
+clause 8 [397-399]
+ 397 def $bin_eq(LIST `[ value_a* `], LIST `[ value_b* `])
+ 398   = |value_a*| = |value_b*|
+ 399     /\ $forall_($bin_eq(value_a, value_b)*)
+clause 9 [400-402]
+ 400 def $bin_eq(TUPLE `( value_a* `), TUPLE `( value_b* `))
+ 401   = |value_a*| = |value_b*|
+ 402     /\ $forall_($bin_eq(value_a, value_b)*)
+clause 10 [403-408]
+ 403 def $bin_eq(
+ 404     HEADER_STACK `[ value_a* `( _ ';' n_size_a `) `],
+ 405     HEADER_STACK `[ value_b* `( _ ';' n_size_b `) `])
+ 406   = |value_a*| = |value_b*|
+ 407     /\ $forall_($bin_eq(value_a, value_b)*)
+ 408     /\ (n_size_a = n_size_b)
+clause 11 [409-417]
+ 409 def $bin_eq(
+ 410     STRUCT typeId_a `{ fieldValue_a* `},
+ 411     STRUCT typeId_b `{ fieldValue_b* `})
+ 412   = (typeId_a = typeId_b)
+ 413     /\ |fieldValue_a*| = |fieldValue_b*|
+ 414     /\ $forall_($bin_eq(value_field_a, value_field_b)*)
+ 415     /\ $forall_((nameIR_field_a = nameIR_field_b)*)
+ 416   -- if (value_field_a nameIR_field_a ';' = fieldValue_a)*
+ 417   -- if (value_field_b nameIR_field_b ';' = fieldValue_b)*
+clause 12 [418-426]
+ 418 def $bin_eq(
+ 419     HEADER typeId_a `{ _ ';' fieldValue_a* `},
+ 420     HEADER typeId_b `{ _ ';' fieldValue_b* `})
+ 421   = (typeId_a = typeId_b)
+ 422     /\ |fieldValue_a*| = |fieldValue_b*|
+ 423     /\ $forall_($bin_eq(value_field_a, value_field_b)*)
+ 424     /\ $forall_((nameIR_field_a = nameIR_field_b)*)
+ 425   -- if (value_field_a nameIR_field_a ';' = fieldValue_a)*
+ 426   -- if (value_field_b nameIR_field_b ';' = fieldValue_b)*
+clause 13 [427-435]
+ 427 def $bin_eq(
+ 428     HEADER_UNION typeId_a `{ fieldValue_a* `},
+ 429     HEADER_UNION typeId_b `{ fieldValue_b* `})
+ 430   = (typeId_a = typeId_b)
+ 431     /\ |fieldValue_a*| = |fieldValue_b*|
+ 432     /\ $forall_($bin_eq(value_field_a, value_field_b)*)
+ 433     /\ $forall_((nameIR_field_a = nameIR_field_b)*)
+ 434   -- if (value_field_a nameIR_field_a ';' = fieldValue_a)*
+ 435   -- if (value_field_b nameIR_field_b ';' = fieldValue_b)*
+clause 14 [436-437]
+ 436 def $bin_eq(typeId_a '.' nameIR_field_a, typeId_b '.' nameIR_field_b)
+ 437   = (typeId_a = typeId_b) /\ (nameIR_field_a = nameIR_field_b)
+clause 15 [438-441]
+ 438 def $bin_eq(
+ 439     typeId_a '.' _ '.' value_field_a,
+ 440     typeId_b '.' _ '.' value_field_b)
+ 441   = (typeId_a = typeId_b) /\ $bin_eq(value_field_a, value_field_b)
+clause 16 [442]
+ 442 def $bin_eq('{#}', '{#}') = true
+
+[AO-049] $bin_ne
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [448-451]
+ 448 dec $bin_ne(value, value) : bool
+ 449   hint(prose_true %0 '!=' %1)
+ 450   hint(prose_false "not" %0 '!=' %1)
+ 451   hint(testgen_ignore)
+clause 0 [453]
+ 453 def $bin_ne(value_l, value_r) = ~$bin_eq(value_l, value_r)
+
+[AO-050] $bin_band
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [459-461]
+ 459 dec $bin_band(value, value) : value
+ 460   hint(prose_in %0 '&' %1)
+ 461   hint(testgen_ignore)
+clause 0 [463-464]
+ 463 def $bin_band(w W i_l, w W i_r) = w W i'
+ 464   -- if i' = $int_to_bitstr(w, $band(i_l, i_r))
+clause 1 [465-468]
+ 465 def $bin_band(w S i_l, w S i_r) = w S i'
+ 466   -- if i_l' = $bitstr_to_int(w, i_l)
+ 467   -- if i_r' = $bitstr_to_int(w, i_r)
+ 468   -- if i' = $int_to_bitstr(w, $band(i_l', i_r'))
+
+[AO-051] $bin_bxor
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [474-476]
+ 474 dec $bin_bxor(value, value) : value
+ 475   hint(prose_in %0 '^' %1)
+ 476   hint(testgen_ignore)
+clause 0 [478-479]
+ 478 def $bin_bxor(w W i_l, w W i_r) = w W i'
+ 479   -- if i' = $int_to_bitstr(w, $bxor(i_l, i_r))
+clause 1 [480-483]
+ 480 def $bin_bxor(w S i_l, w S i_r) = w S i'
+ 481   -- if i_l' = $bitstr_to_int(w, i_l)
+ 482   -- if i_r' = $bitstr_to_int(w, i_r)
+ 483   -- if i' = $int_to_bitstr(w, $bxor(i_l', i_r'))
+
+[AO-052] $bin_bor
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [489-491]
+ 489 dec $bin_bor(value, value) : value
+ 490   hint(prose_in %0 '|' %1)
+ 491   hint(testgen_ignore)
+clause 0 [493-494]
+ 493 def $bin_bor(w W i_l, w W i_r) = w W i'
+ 494   -- if i' = $int_to_bitstr(w, $bor(i_l, i_r))
+clause 1 [495-498]
+ 495 def $bin_bor(w S i_l, w S i_r) = w S i'
+ 496   -- if i_l' = $bitstr_to_int(w, i_l)
+ 497   -- if i_r' = $bitstr_to_int(w, i_r)
+ 498   -- if i' = $int_to_bitstr(w, $bor(i_l', i_r'))
+
+[AO-053] $bin_concat
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [504-506]
+ 504 dec $bin_concat(value, value) : value
+ 505   hint(prose_in %0 '++' %1)
+ 506   hint(testgen_ignore)
+clause 0 [508]
+ 508 def $bin_concat('"' t_l '"', '"' t_r '"') = '"' (t_l ++ t_r) '"'
+clause 1 [509-513]
+ 509 def $bin_concat(w_l W i_l, w_r W i_r) = w W i''
+ 510   -- if i_l' = $shl(i_l, w_r)
+ 511   -- if i_l'' = $(i_l' + i_r)
+ 512   -- if w = $(w_l + w_r)
+ 513   -- if i'' = $int_to_bitstr(w, i_l'')
+clause 2 [514-518]
+ 514 def $bin_concat(w_l W i_l, w_r S i_r) = w W i''
+ 515   -- if i_l' = $shl(i_l, w_r)
+ 516   -- if i_l'' = $(i_l' + i_r)
+ 517   -- if w = $(w_l + w_r)
+ 518   -- if i'' = $int_to_bitstr(w, i_l'')
+clause 3 [519-524]
+ 519 def $bin_concat(w_l S i_l, w_r W i_r) = w S i'''
+ 520   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 521   -- if i_l'' = $shl(i_l', w_r)
+ 522   -- if i_l''' = $(i_l'' + i_r)
+ 523   -- if w = $(w_l + w_r)
+ 524   -- if i''' = $int_to_bitstr(w, i_l''')
+clause 4 [525-530]
+ 525 def $bin_concat(w_l S i_l, w_r S i_r) = w S i'''
+ 526   -- if i_l' = $bitstr_to_int(w_l, i_l)
+ 527   -- if i_l'' = $shl(i_l', w_r)
+ 528   -- if i_l''' = $(i_l'' + i_r)
+ 529   -- if w = $(w_l + w_r)
+ 530   -- if i''' = $int_to_bitstr(w, i_l''')
+
+[AO-054] $cast_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [538-540]
+ 538 dec $cast_op(typeIR, value) : value
+ 539   hint(prose_in %1 "casted to type" %0)
+ 540   hint(testgen_ignore)
+clause 0 [581-582]
+ 581 def $cast_op(typeIR, boolValue) = $cast_bool(typeIR_unroll, boolValue)
+ 582   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 1 [627-628]
+ 627 def $cast_op(typeIR, integerValue) = $cast_int(typeIR_unroll, integerValue)
+ 628   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 2 [639-640]
+ 639 def $cast_op(typeIR, errorValue) = $cast_error(typeIR_unroll, errorValue)
+ 640   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 3 [651-652]
+ 651 def $cast_op(typeIR, listValue) = $cast_list(typeIR_unroll, listValue)
+ 652   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 4 [665-667]
+ 665 def $cast_op(typeIR, headerStackValue)
+ 666   = $cast_header_stack(typeIR_unroll, headerStackValue)
+ 667   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 5 [680-681]
+ 680 def $cast_op(typeIR, structValue) = $cast_struct(typeIR_unroll, structValue)
+ 681   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 6 [694-695]
+ 694 def $cast_op(typeIR, headerValue) = $cast_header(typeIR_unroll, headerValue)
+ 695   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 7 [709-710]
+ 709 def $cast_op(typeIR, enumValue) = $cast_enum(typeIR_unroll, enumValue)
+ 710   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 8 [737-738]
+ 737 def $cast_op(typeIR, sequenceValue) = $cast_sequence(typeIR_unroll, sequenceValue)
+ 738   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 9 [762-763]
+ 762 def $cast_op(typeIR, recordValue) = $cast_record(typeIR_unroll, recordValue)
+ 763   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 10 [773-774]
+ 773 def $cast_op(typeIR, DEFAULT) = $cast_default(typeIR_unroll, DEFAULT)
+ 774   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 11 [785-786]
+ 785 def $cast_op(typeIR, invalidHeaderValue) = $cast_invalid_header(typeIR_unroll)
+ 786   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+clause 12 [807-808]
+ 807 def $cast_op(typeIR, setValue) = $cast_set(typeIR_unroll, setValue)
+ 808   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+
+[AO-055] $default
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [542-543]
+ 542 dec $default(typeIR) : value
+ 543   hint(prose_in "the default value for type" %0)
+clause 0 [815]
+ 815 def $default(BOOL) = _B false
+clause 1 [816]
+ 816 def $default(ERROR) = ERROR '.' "NoError"
+clause 2 [817-818]
+ 817 def $default(STRING) = '"' text_empty '"'
+ 818   -- if text_empty = ""
+clause 3 [820]
+ 820 def $default(INT) = D 0
+clause 4 [821]
+ 821 def $default(BIT `< w `>) = w W 0
+clause 5 [822]
+ 822 def $default(INT `< w `>) = w S 0
+clause 6 [823]
+ 823 def $default(VARBIT `< w `>) = w '.' 0 V 0
+clause 7 [825]
+ 825 def $default(TYPEDEF _ typeIR) = $default(typeIR)
+clause 8 [827]
+ 827 def $default(TYPE _ typeIR) = $default(typeIR)
+clause 9 [829]
+ 829 def $default(TUPLE `< typeIR* `>) = TUPLE `( $default(typeIR)* `)
+clause 10 [831-832]
+ 831 def $default(typeIR `[ n_s `]) = HEADER_STACK `[ value* `( 0 ';' n_s `) `]
+ 832   -- if value* = $repeat_<value>($default(typeIR), n_s)
+clause 11 [834-835]
+ 834 def $default(STRUCT typeId `< _ `> `{ (_ typeIR_f id_f ';')* `})
+ 835   = STRUCT typeId `{ ($default(typeIR_f) id_f ';')* `}
+clause 12 [837-838]
+ 837 def $default(HEADER typeId `< _ `> `{ (_ typeIR_f id_f ';')* `})
+ 838   = HEADER typeId `{ false ';' ($default(typeIR_f) id_f ';')* `}
+clause 13 [840-841]
+ 840 def $default(HEADER_UNION typeId `< _ `> `{ (_ typeIR_f id_f ';')* `})
+ 841   = HEADER_UNION typeId `{ ($default(typeIR_f) id_f ';')* `}
+clause 14 [843]
+ 843 def $default(ENUM typeId `{ id_f_h :: _ `}) = typeId '.' id_f_h
+clause 15 [845-848]
+ 845 def $default(ENUM typeId `< typeIR `> `{ (nameIR_field '=' value_field ';')* `})
+ 846   = typeId '.' id_zero '.' value_zero
+ 847   -- if value_zero = $cast_int(typeIR, D 0)
+ 848   -- if id_zero = $assoc_<value, id>(value_zero, (value_field, nameIR_field)*)
+clause 16 [850-854]
+ 850 def $default(ENUM typeId `< typeIR `> `{ (nameIR_field '=' value_field ';')* `})
+ 851   = typeId '.' id_zero '.' value_zero
+ 852   -- if value_zero = $cast_int(typeIR, D 0)
+ 853   -- if eps = $assoc_<value, id>(value_zero, (value_field, nameIR_field)*)
+ 854   -- if id_zero = "__UNSPECIFIED"
+
+[AO-056] $cast_to_enum
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [547-548]
+ 547 dec $cast_to_enum(enumTypeIR, value) : value
+ 548   hint(prose_in %1 "casted to enum type" %0)
+clause 0 [566-567]
+ 566 def $cast_to_enum(ENUM typeId `< typeIR `> `{ valueFieldIR* `}, value)
+ 567   = $cast_to_enum'(typeId, typeIR, valueFieldIR*, value)
+
+[AO-057] $cast_to_enum'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [549]
+ 549 dec $cast_to_enum'(typeId, typeIR, valueFieldIR*, value) : value
+clause 0 [551-554]
+ 551 def $cast_to_enum'(typeId, typeIR, eps, value_target)
+ 552   = typeId '.' id_unnamed '.' value_idx
+ 553   -- if value_idx = $cast_op(typeIR, value_target)
+ 554   -- if id_unnamed = "__UNSPECIFIED"
+clause 1 [556-559]
+ 556 def $cast_to_enum'(typeId, typeIR, valueFieldIR_h :: valueFieldIR_t*, value_target)
+ 557   = typeId '.' nameIR '.' value
+ 558   -- if nameIR '=' value ';' = valueFieldIR_h
+ 559   -- if $bin_eq(value, value_target)
+clause 2 [561-564]
+ 561 def $cast_to_enum'(typeId, typeIR, valueFieldIR_h :: valueFieldIR_t*, value_target)
+ 562   = $cast_to_enum'(typeId, typeIR, valueFieldIR_t*, value_target)
+ 563   -- if nameIR '=' value ';' = valueFieldIR_h
+ 564   -- if ~$bin_eq(value, value_target)
+
+[AO-058] $cast_bool
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [571-573]
+ 571 dec $cast_bool(typeIR, boolValue) : value
+ 572   hint(prose_in %1 "casted to type" %0)
+ 573   hint(testgen_ignore)
+clause 0 [575]
+ 575 def $cast_bool(BOOL, _B b) = _B b
+clause 1 [576]
+ 576 def $cast_bool(BIT `< w `>, _B true) = w W 1
+clause 2 [577]
+ 577 def $cast_bool(BIT `< w `>, _B false) = w W 0
+clause 3 [578]
+ 578 def $cast_bool(TYPE _ typeIR, boolValue) = $cast_bool(typeIR, boolValue)
+clause 4 [579]
+ 579 def $cast_bool(SET `< typeIR `>, boolValue) = SET `{ $cast_bool(typeIR, boolValue) `}
+
+[AO-059] $cast_int
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [586-588]
+ 586 dec $cast_int(typeIR, integerValue) : value
+ 587   hint(prose_in %1 "casted to type" %0)
+ 588   hint(testgen_ignore)
+clause 0 [590]
+ 590 def $cast_int(BOOL, D i) = _B (i =/= 0)
+clause 1 [591]
+ 591 def $cast_int(BOOL, w W i) = _B (i =/= 0)
+clause 2 [593]
+ 593 def $cast_int(INT, D i) = D i
+clause 3 [594]
+ 594 def $cast_int(INT, _ W i) = D i
+clause 4 [595]
+ 595 def $cast_int(INT, w S i) = D $bitstr_to_int(w, i)
+clause 5 [597-598]
+ 597 def $cast_int(BIT `< w_to `>, D i) = w_to W i_cast
+ 598   -- if i_cast = $int_to_bitstr(w_to, i)
+clause 6 [599-600]
+ 599 def $cast_int(BIT `< w_to `>, _ W i) = w_to W i_cast
+ 600   -- if i_cast = $int_to_bitstr(w_to, i)
+clause 7 [601-603]
+ 601 def $cast_int(BIT `< w_to `>, w_from S i) = w_to W i_cast
+ 602   -- if i_from = $bitstr_to_int(w_from, i)
+ 603   -- if i_cast = $int_to_bitstr(w_to, i_from)
+clause 8 [605-606]
+ 605 def $cast_int(INT `< w_to `>, D i) = w_to S i_cast
+ 606   -- if i_cast = $int_to_bitstr(w_to, i)
+clause 9 [607-608]
+ 607 def $cast_int(INT `< w_to `>, _ W i) = w_to S i_cast
+ 608   -- if i_cast = $int_to_bitstr(w_to, i)
+clause 10 [609-611]
+ 609 def $cast_int(INT `< w_to `>, w_from S i) = w_to S i_cast
+ 610   -- if i_from = $bitstr_to_int(w_from, i)
+ 611   -- if i_cast = $int_to_bitstr(w_to, i_from)
+clause 11 [613-614]
+ 613 def $cast_int(VARBIT `< w_max `>, w_max '.' w V i)
+ 614   = w_max '.' w V i
+clause 12 [616]
+ 616 def $cast_int(TYPE _ typeIR, D i) = $cast_op(typeIR, D i)
+clause 13 [617]
+ 617 def $cast_int(TYPE _ typeIR, w W i) = $cast_op(typeIR, w W i)
+clause 14 [618]
+ 618 def $cast_int(TYPE _ typeIR, w S i) = $cast_op(typeIR, w S i)
+clause 15 [620]
+ 620 def $cast_int(enumTypeIR, w W i) = $cast_to_enum(enumTypeIR, w W i)
+clause 16 [621]
+ 621 def $cast_int(enumTypeIR, w S i) = $cast_to_enum(enumTypeIR, w S i)
+clause 17 [623]
+ 623 def $cast_int(SET `< typeIR `>, D i) = SET `{ $cast_op(typeIR, D i) `}
+clause 18 [624]
+ 624 def $cast_int(SET `< typeIR `>, w W i) = SET `{ $cast_op(typeIR, w W i) `}
+clause 19 [625]
+ 625 def $cast_int(SET `< typeIR `>, w S i) = SET `{ $cast_op(typeIR, w S i) `}
+
+[AO-060] $cast_error
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [632-634]
+ 632 dec $cast_error(typeIR, errorValue) : value
+ 633   hint(prose_in %1 "casted to type" %0)
+ 634   hint(testgen_ignore)
+clause 0 [636]
+ 636 def $cast_error(ERROR, ERROR '.' nameIR) = ERROR '.' nameIR
+clause 1 [637]
+ 637 def $cast_error(SET `< typeIR `>, errorValue) = SET `{ $cast_op(typeIR, errorValue) `}
+
+[AO-061] $cast_list
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [644-646]
+ 644 dec $cast_list(typeIR, listValue) : value
+ 645   hint(prose_in %1 "casted to type" %0)
+ 646   hint(testgen_ignore)
+clause 0 [648-649]
+ 648 def $cast_list(LIST `< typeIR `>, LIST `[ value* `])
+ 649   = LIST `[ $cast_op(typeIR, value)* `]
+
+[AO-062] $cast_header_stack
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [656-658]
+ 656 dec $cast_header_stack(typeIR, headerStackValue) : value
+ 657   hint(prose_in %1 "casted to type" %0)
+ 658   hint(testgen_ignore)
+clause 0 [660-663]
+ 660 def $cast_header_stack(
+ 661     typeIR `[ n_size `],
+ 662     HEADER_STACK `[ value* `( n_idx ';' n_size`) `])
+ 663   = HEADER_STACK `[ value* `( n_idx ';' n_size `)`]
+
+[AO-063] $cast_struct
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [671-673]
+ 671 dec $cast_struct(typeIR, structValue) : value
+ 672   hint(prose_in %1 "casted to type" %0)
+ 673   hint(testgen_ignore)
+clause 0 [675-678]
+ 675 def $cast_struct(
+ 676     STRUCT typeId `< _ `> `{ _ `},
+ 677     STRUCT typeId `{ (value_field nameIR_field ';')* `})
+ 678   = STRUCT typeId `{ (value_field nameIR_field ';')* `}
+
+[AO-064] $cast_header
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [685-687]
+ 685 dec $cast_header(typeIR, headerValue) : value
+ 686   hint(prose_in %1 "casted to type" %0)
+ 687   hint(testgen_ignore)
+clause 0 [689-692]
+ 689 def $cast_header(
+ 690     HEADER typeId `< _ `> `{ _ `},
+ 691     HEADER typeId `{ b ';' (value_field nameIR_field ';')* `})
+ 692   = HEADER typeId `{ b ';' (value_field nameIR_field ';')* `}
+
+[AO-065] $cast_enum
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [699-701]
+ 699 dec $cast_enum(typeIR, enumValue) : value
+ 700   hint(prose_in %1 "casted to type" %0)
+ 701   hint(testgen_ignore)
+clause 0 [703]
+ 703 def $cast_enum(ENUM typeId `{ _ `}, typeId '.' nameIR) = typeId '.' nameIR
+clause 1 [704]
+ 704 def $cast_enum(ENUM typeId `< _ `> `{ _ `}, typeId '.' nameIR '.' value) = typeId '.' nameIR '.' value
+clause 2 [705]
+ 705 def $cast_enum(SET `< typeIR `>, enumValue) = SET `{ $cast_op(typeIR, enumValue) `}
+clause 3 [706-707]
+ 706 def $cast_enum(typeIR, _ '.' _ '.' value) = $cast_op(typeIR, value)
+ 707   -- if ~(typeIR <: serializableEnumTypeIR) /\ ~(typeIR <: setTypeIR)
+
+[AO-066] $cast_sequence
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [714-716]
+ 714 dec $cast_sequence(typeIR, sequenceValue) : value
+ 715   hint(prose_in %1 "casted to type" %0)
+ 716   hint(testgen_ignore)
+clause 0 [718-719]
+ 718 def $cast_sequence(LIST `< typeIR `>, SEQ `( value* `))
+ 719   = LIST `[ $cast_op(typeIR, value)* `]
+clause 1 [720-721]
+ 720 def $cast_sequence(TUPLE `< typeIR* `>, SEQ `( value* `))
+ 721   = TUPLE `( $cast_op(typeIR, value)* `)
+clause 2 [722-725]
+ 722 def $cast_sequence(typeIR `[ n_size `], SEQ `( value* `))
+ 723   = HEADER_STACK `[ value_cast* `( n_idx ';' n_size `) `]
+ 724   -- if (value_cast = $cast_op(typeIR, value))*
+ 725   -- if n_idx = |value*|
+clause 3 [726-730]
+ 726 def $cast_sequence(
+ 727     STRUCT typeId `< _ `> `{ (_ typeIR_field nameIR_field ';')* `},
+ 728     SEQ `( value* `))
+ 729   = STRUCT typeId `{ (value_cast nameIR_field ';')* `}
+ 730   -- if (value_cast = $cast_op(typeIR_field, value))*
+clause 4 [731-735]
+ 731 def $cast_sequence(
+ 732     HEADER typeId `< _ `> `{ (_ typeIR_field nameIR_field ';')* `},
+ 733     SEQ `( value* `))
+ 734   = HEADER typeId `{ true ';' (value_cast nameIR_field ';')* `}
+ 735   -- if (value_cast = $cast_op(typeIR_field, value))*
+
+[AO-067] $cast_record
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [742-744]
+ 742 dec $cast_record(typeIR, recordValue) : value
+ 743   hint(prose_in %1 "casted to type" %0)
+ 744   hint(testgen_ignore)
+clause 0 [746-752]
+ 746 def $cast_record(
+ 747     STRUCT typeId `< _ `> `{ (_ typeIR_t_field id_t_field ';')* `},
+ 748     RECORD `{ (value_field nameIR_field ';')* `})
+ 749   = STRUCT typeId `{ (value_field_cast nameIR_field ';')* `}
+ 750   -- if (value_field'
+ 751       = $find_map<id, value>(`{ (nameIR_field ':' value_field)* `}, id_t_field))*
+ 752   -- if (value_field_cast = $cast_op(typeIR_t_field, value_field'))*
+clause 1 [754-760]
+ 754 def $cast_record(
+ 755     HEADER typeId `< _ `> `{ (_ typeIR_t_field id_t_field ';')* `},
+ 756     RECORD `{ (value_field nameIR_field ';')* `})
+ 757   = HEADER typeId `{ true ';' (value_field_cast nameIR_field ';')* `}
+ 758   -- if (value_field'
+ 759       = $find_map<id, value>(`{ (nameIR_field ':' value_field)* `}, id_t_field))*
+ 760   -- if (value_field_cast = $cast_op(typeIR_t_field, value_field'))*
+
+[AO-068] $cast_default
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [767-769]
+ 767 dec $cast_default(typeIR, defaultValue) : value
+ 768   hint(prose_in %1 "casted to type" %0)
+ 769   hint(testgen_ignore)
+clause 0 [771]
+ 771 def $cast_default(typeIR, defaultValue) = $default(typeIR)
+
+[AO-069] $cast_invalid_header
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [778-780]
+ 778 dec $cast_invalid_header(typeIR) : value
+ 779   hint(prose_in '{#}' "casted to type" %0)
+ 780   hint(testgen_ignore)
+clause 0 [782]
+ 782 def $cast_invalid_header(headerTypeIR) = $default(headerTypeIR)
+clause 1 [783]
+ 783 def $cast_invalid_header(headerUnionTypeIR) = $default(headerUnionTypeIR)
+
+[AO-070] $cast_set
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [790-792]
+ 790 dec $cast_set(typeIR, setValue) : value
+ 791   hint(prose_in %1 "casted to type" %0)
+ 792   hint(testgen_ignore)
+clause 0 [794-795]
+ 794 def $cast_set(SET `< typeIR `>, SET `{ value `})
+ 795   = SET `{ $cast_op(typeIR, value) `}
+clause 1 [797-800]
+ 797 def $cast_set(SET `< typeIR `>, SET `{ value_b '&&&' value_m `})
+ 798   = SET `{ value_b_cast '&&&' value_m_cast `}
+ 799   -- if value_b_cast = $cast_op(typeIR, value_b)
+ 800   -- if value_m_cast = $cast_op(typeIR, value_m)
+clause 2 [802-805]
+ 802 def $cast_set(SET `< typeIR `>, SET `{ value_l '..' value_u `})
+ 803   = SET `{ value_l_cast '..' value_u_cast `}
+ 804   -- if value_l_cast = $cast_op(typeIR, value_l)
+ 805   -- if value_u_cast = $cast_op(typeIR, value_u)
+
+[AO-071] $bitacc_range_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [860-862]
+ 860 dec $bitacc_range_op(value, value, value) : value
+ 861   hint(testgen_ignore)
+ 862   hint(prose_in %0 `[ %1 ':' %2 `])
+clause 0 [864-869]
+ 864 def $bitacc_range_op(integerValue_b, integerValue_h, integerValue_l) = w W i
+ 865   -- if i_b = $int_of_integerValue(integerValue_b)
+ 866   -- if i_h = $int_of_integerValue(integerValue_h)
+ 867   -- if i_l = $int_of_integerValue(integerValue_l)
+ 868   -- if w = $(i_h + 1 - i_l)
+ 869   -- if i = $bitacc(i_b, i_h, i_l)
+
+[AO-072] $bitacc_offset_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [875-877]
+ 875 dec $bitacc_offset_op(value, value, value) : value
+ 876   hint(testgen_ignore)
+ 877   hint(prose_in %0 `[ %1 '+': %2 `])
+clause 0 [879-884]
+ 879 def $bitacc_offset_op(integerValue_b, integerValue_l, integerValue_w) = w W i
+ 880   -- if i_b = $int_of_integerValue(integerValue_b)
+ 881   -- if i_l = $int_of_integerValue(integerValue_l)
+ 882   -- if w = $nat_of_integerValue(integerValue_w)
+ 883   -- if i_h = $(i_l + w - 1)
+ 884   -- if i = $bitacc(i_b, i_h, i_l)
+
+[AO-073] $bitacc_range_replace_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [890-892]
+ 890 dec $bitacc_range_replace_op(value, value, value, value) : value
+ 891   hint(testgen_ignore)
+ 892   hint(prose_in %0 `[ %1 ':' %2 `] "replaced with" %3)
+clause 0 [894-899]
+ 894 def $bitacc_range_replace_op(integerValue_b, integerValue_h, integerValue_l, integerValue_r) = w W i
+ 895   -- if w W i_b = integerValue_b
+ 896   -- if i_h = $int_of_integerValue(integerValue_h)
+ 897   -- if i_l = $int_of_integerValue(integerValue_l)
+ 898   -- if _ W i_r = integerValue_r
+ 899   -- if i = $bitacc_replace(i_b, i_h, i_l, i_r)
+
+[AO-074] $bitacc_offset_replace_op
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [905-907]
+ 905 dec $bitacc_offset_replace_op(value, value, value, value) : value
+ 906   hint(testgen_ignore)
+ 907   hint(prose_in %0 `[ %1 '+': %2 `] "replaced with" %3)
+clause 0 [909-915]
+ 909 def $bitacc_offset_replace_op(integerValue_b, integerValue_l, integerValue_w, integerValue_r) = w W i
+ 910   -- if w W i_b = integerValue_b
+ 911   -- if i_l = $int_of_integerValue(integerValue_l)
+ 912   -- if n_w = $nat_of_integerValue(integerValue_w)
+ 913   -- if i_h = $(i_l + n_w - 1)
+ 914   -- if _ W i_r = integerValue_r
+ 915   -- if i = $bitacc_replace(i_b, i_h, i_l, i_r)
+
+[AO-075] $sizeof
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [921-922]
+ 921 dec $sizeof(typeIR, id) : value
+ 922   hint(testgen_ignore)
+clause 0 [965]
+ 965 def $sizeof(typeIR, "minSizeInBits") = $sizeof_minSizeInBits(typeIR)
+clause 1 [972]
+ 972 def $sizeof(typeIR, "minSizeInBytes") = $sizeof_minSizeInBytes(typeIR)
+clause 2 [999]
+ 999 def $sizeof(typeIR, "maxSizeInBits") = $sizeof_maxSizeInBits(typeIR)
+clause 3 [1006]
+1006 def $sizeof(typeIR, "maxSizeInBytes") = $sizeof_maxSizeInBytes(typeIR)
+
+[AO-076] $sizeof_minSizeInBits
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [924-925]
+ 924 dec $sizeof_minSizeInBits(typeIR) : value
+ 925   hint(testgen_ignore)
+clause 0 [942]
+ 942 def $sizeof_minSizeInBits(typeIR) = D $sizeof_minSizeInBits'(typeIR)
+
+[AO-077] $sizeof_minSizeInBits'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [926-927]
+ 926 dec $sizeof_minSizeInBits'(typeIR) : nat
+ 927   hint(testgen_ignore)
+clause 0 [944]
+ 944 def $sizeof_minSizeInBits'(BOOL) = 1
+clause 1 [945]
+ 945 def $sizeof_minSizeInBits'(INT `< w `>) = w
+clause 2 [946]
+ 946 def $sizeof_minSizeInBits'(BIT `< w `>) = w
+clause 3 [947]
+ 947 def $sizeof_minSizeInBits'(VARBIT `< _ `>) = 0
+clause 4 [948-949]
+ 948 def $sizeof_minSizeInBits'(TYPEDEF _ typeIR)
+ 949   = $sizeof_minSizeInBits'(typeIR)
+clause 5 [950-951]
+ 950 def $sizeof_minSizeInBits'(TYPE _ typeIR)
+ 951   = $sizeof_minSizeInBits'(typeIR)
+clause 6 [952-953]
+ 952 def $sizeof_minSizeInBits'(ENUM _ `< typeIR `> `{ _ `})
+ 953   = $sizeof_minSizeInBits'(typeIR)
+clause 7 [954-955]
+ 954 def $sizeof_minSizeInBits'(TUPLE `< typeIR* `>)
+ 955   = $sum_nat($sizeof_minSizeInBits'(typeIR)*)
+clause 8 [956-957]
+ 956 def $sizeof_minSizeInBits'(typeIR `[ n_size `])
+ 957   = $($sizeof_minSizeInBits'(typeIR) * n_size)
+clause 9 [958-959]
+ 958 def $sizeof_minSizeInBits'(STRUCT _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 959   = $sum_nat($sizeof_minSizeInBits'(typeIR)*)
+clause 10 [960-961]
+ 960 def $sizeof_minSizeInBits'(HEADER _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 961   = $sum_nat($sizeof_minSizeInBits'(typeIR)*)
+clause 11 [962-963]
+ 962 def $sizeof_minSizeInBits'(HEADER_UNION _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 963   = $min_nat($sizeof_minSizeInBits'(typeIR)*)
+
+[AO-078] $sizeof_minSizeInBytes
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [929-930]
+ 929 dec $sizeof_minSizeInBytes(typeIR) : value
+ 930   hint(testgen_ignore)
+clause 0 [969-970]
+ 969 def $sizeof_minSizeInBytes(typeIR) = D $(n_size / 8)
+ 970   -- if n_size = $sizeof_minSizeInBits'(typeIR)
+
+[AO-079] $sizeof_maxSizeInBits
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [932-933]
+ 932 dec $sizeof_maxSizeInBits(typeIR) : value
+ 933   hint(testgen_ignore)
+clause 0 [976]
+ 976 def $sizeof_maxSizeInBits(typeIR) = D $sizeof_maxSizeInBits'(typeIR)
+
+[AO-080] $sizeof_maxSizeInBits'
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [934-935]
+ 934 dec $sizeof_maxSizeInBits'(typeIR) : nat
+ 935   hint(testgen_ignore)
+clause 0 [978]
+ 978 def $sizeof_maxSizeInBits'(BOOL) = 1
+clause 1 [979]
+ 979 def $sizeof_maxSizeInBits'(INT `< w `>) = w
+clause 2 [980]
+ 980 def $sizeof_maxSizeInBits'(BIT `< w `>) = w
+clause 3 [981]
+ 981 def $sizeof_maxSizeInBits'(VARBIT `< w `>) = w
+clause 4 [982-983]
+ 982 def $sizeof_maxSizeInBits'(TYPEDEF _ typeIR)
+ 983   = $sizeof_maxSizeInBits'(typeIR)
+clause 5 [984-985]
+ 984 def $sizeof_maxSizeInBits'(TYPE _ typeIR)
+ 985   = $sizeof_maxSizeInBits'(typeIR)
+clause 6 [986-987]
+ 986 def $sizeof_maxSizeInBits'(ENUM _ `< typeIR `> `{ _ `})
+ 987   = $sizeof_maxSizeInBits'(typeIR)
+clause 7 [988-989]
+ 988 def $sizeof_maxSizeInBits'(TUPLE `< typeIR* `>)
+ 989   = $sum_nat($sizeof_maxSizeInBits'(typeIR)*)
+clause 8 [990-991]
+ 990 def $sizeof_maxSizeInBits'(typeIR `[ n_size `])
+ 991   = $($sizeof_maxSizeInBits'(typeIR) * n_size)
+clause 9 [992-993]
+ 992 def $sizeof_maxSizeInBits'(STRUCT _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 993   = $sum_nat($sizeof_maxSizeInBits'(typeIR)*)
+clause 10 [994-995]
+ 994 def $sizeof_maxSizeInBits'(HEADER _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 995   = $sum_nat($sizeof_maxSizeInBits'(typeIR)*)
+clause 11 [996-997]
+ 996 def $sizeof_maxSizeInBits'(HEADER_UNION _ `< _ `> `{ (_ typeIR _ ';')* `})
+ 997   = $max_nat($sizeof_maxSizeInBits'(typeIR)*)
+
+[AO-081] $sizeof_maxSizeInBytes
+source: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+declaration [937-938]
+ 937 dec $sizeof_maxSizeInBytes(typeIR) : value
+ 938   hint(testgen_ignore)
+clause 0 [1003-1004]
+1003 def $sizeof_maxSizeInBytes(typeIR) = D $(n_size / 8)
+1004   -- if n_size = $sizeof_maxSizeInBits'(typeIR)
+

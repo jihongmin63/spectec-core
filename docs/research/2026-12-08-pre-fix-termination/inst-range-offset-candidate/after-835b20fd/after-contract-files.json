@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/interp.mli",
+      "sha256": "a36f86630f74aa8e08086360dc9efb62def2ebe0fbb516de119f9a18e8ad6f17",
+      "line_ranges": [
+        [
+          12,
+          31
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/eval_il/attempt.ml",
+      "sha256": "a2aee023371e925bd8026c0a738356722d83395e91a2f1eda38e8874fe4fd43d",
+      "line_ranges": [
+        [
+          1,
+          45
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "5a729ffaa67ed76577675451dc4f2177e7e68310777a09819aee645a89d6829e",
+      "line_ranges": [
+        [
+          151,
+          231
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "d7c2b7d54e7f754587b444ff471742219a1a2eb47cffe114b4d5a41282fa4bbf",
+      "line_ranges": [
+        [
+          260,
+          275
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/replay_after/main.ml",
+      "sha256": "0904a0345fe9db7b74e7d3e39970826d8e1b67bf7a71f95a050a9b6714eecd48",
+      "line_ranges": [
+        [
+          1,
+          30
+        ]
+      ]
+    }
+  ]
+}

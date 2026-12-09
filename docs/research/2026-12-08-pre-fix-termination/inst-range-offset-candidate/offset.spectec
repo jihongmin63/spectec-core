@@ -1,0 +1,5 @@
+relation ReplayProbe:
+  nat |- value
+  hint(input %0)
+rule ReplayProbe:
+  n |- $bitacc_offset_op(8 W 171, D 3, D 1)

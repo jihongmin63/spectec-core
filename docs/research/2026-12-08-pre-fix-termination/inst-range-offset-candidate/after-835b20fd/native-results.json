@@ -1,0 +1,93 @@
+{
+  "manifest_sha256": "17c595ba19aef1456e5e90b08ced8dec2c2d66f78351d10475f46595a4a1c88c",
+  "runs": [
+    {
+      "name": "range-default",
+      "argv": [
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/_build/default/spectec/replay_after/main.exe",
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4",
+        "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range.spectec",
+        "default"
+      ],
+      "started_kst": "2026-12-08T19:23:37.610521+09:00",
+      "elapsed_seconds": 0.15602244716137648,
+      "exit_code": 0,
+      "status": "completed",
+      "cpu_affinity": [
+        14,
+        15,
+        30,
+        31
+      ],
+      "check_determinism": false,
+      "stdout_sha256": "d7e60bb36f444839b23a02cb7cdd6d3ee504c4816e83e57e39f1722a827ac8ca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "range-det",
+      "argv": [
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/_build/default/spectec/replay_after/main.exe",
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4",
+        "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range.spectec",
+        "det"
+      ],
+      "started_kst": "2026-12-08T19:23:37.783923+09:00",
+      "elapsed_seconds": 0.15457690972834826,
+      "exit_code": 0,
+      "status": "completed",
+      "cpu_affinity": [
+        14,
+        15,
+        30,
+        31
+      ],
+      "check_determinism": true,
+      "stdout_sha256": "e470219d30b734c8c0759e1a8e8e609be2c978b6e6b59787fe3236a389a54adf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "offset-default",
+      "argv": [
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/_build/default/spectec/replay_after/main.exe",
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4",
+        "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset.spectec",
+        "default"
+      ],
+      "started_kst": "2026-12-08T19:23:37.952345+09:00",
+      "elapsed_seconds": 0.15447534900158644,
+      "exit_code": 0,
+      "status": "completed",
+      "cpu_affinity": [
+        14,
+        15,
+        30,
+        31
+      ],
+      "check_determinism": false,
+      "stdout_sha256": "0d630eff2c493b9eaa9eabb6fc65a280078ae297bc4f9feded2cd4e3bba2d765",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "offset-det",
+      "argv": [
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/_build/default/spectec/replay_after/main.exe",
+        "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4",
+        "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset.spectec",
+        "det"
+      ],
+      "started_kst": "2026-12-08T19:23:38.120642+09:00",
+      "elapsed_seconds": 0.15484220068901777,
+      "exit_code": 0,
+      "status": "completed",
+      "cpu_affinity": [
+        14,
+        15,
+        30,
+        31
+      ],
+      "check_determinism": true,
+      "stdout_sha256": "7aee1276bfc8c36ac9540412259bcf6925d9e67b4ff4d126c895e6e67edcfd58",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

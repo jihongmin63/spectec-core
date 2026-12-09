@@ -1,0 +1,160 @@
+{
+  "frozen_at_kst": "2026-12-08T19:26:13.021755+09:00",
+  "files": [
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/README.txt",
+      "sha256": "4124be20b0945bc8594bedbfd694a76114daf4f97438011a163d7665e1b837e1",
+      "bytes": 5275
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/after-contract-evidence.txt",
+      "sha256": "0731437400653ded45dcc76cb461e07f662a01dbde18f3d69e43bdea155226a4",
+      "bytes": 8804
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/after-contract-files.json",
+      "sha256": "63c2b4a469474e2b36d87910d44239df782c06ac44f78eaeb512078295f8aabc",
+      "bytes": 1563
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/after-manifest.json",
+      "sha256": "17c595ba19aef1456e5e90b08ced8dec2c2d66f78351d10475f46595a4a1c88c",
+      "bytes": 29830
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build-contract.json",
+      "sha256": "9a45c946b9cc153c098fe3d8f4cc29def93118853a6d5e41ef5e2455a4107796",
+      "bytes": 1736
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build-memory.jsonl",
+      "sha256": "3dc8d07783c376146595903a4220220d03e180ae9b6c1b79a92324f966d62172",
+      "bytes": 227
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build-result.json",
+      "sha256": "dd8b5ba6bf5dff01fa72a11eb275165646cc8029d5f343f79d20f2d821e8ea8e",
+      "bytes": 937
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build-time.txt",
+      "sha256": "6c5433705278c81b6c47b7c6264f692486f95aa264ff18272d6c07394e259297",
+      "bytes": 900
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build.stderr",
+      "sha256": "81d92fb9df6797cda09e32ef3de15a3921af6480b3786b6805b6a4930a80ac3f",
+      "bytes": 58
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/attempt1-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build-contract.json",
+      "sha256": "5feacc73e34f00212a6c13d7aad6671003cbc05d492f0b6c4959ed9f0e6d95dd",
+      "bytes": 2022
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build-memory.jsonl",
+      "sha256": "cddc9c31b97c40e95964454ed6030ee25ccc26cdc64d5a3a4c7af8780f81f950",
+      "bytes": 14158
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build-result.json",
+      "sha256": "831542105400898cbbbcfc769f55ea0d06f7b28827c1a200c9557a17ba4a164e",
+      "bytes": 1032
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build-time.txt",
+      "sha256": "1cb045084045af192a948978aece077897e5a6a9517da3e7ac030bd4593b811a",
+      "bytes": 937
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build.stderr",
+      "sha256": "9a277901e93d321869a845b0f21573dc3a7051bd2911a364676e77efdb671d22",
+      "bytes": 1342
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/monitor_build.py",
+      "sha256": "6a4b2bd834b5028169a911f285a787d316319124c392c4f3449682ae81f03433",
+      "bytes": 2316
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/native-results.json",
+      "sha256": "ae8b797d9da9ede35daad3110c1f1209140ae728676da2a3e0d05b0f977bed17",
+      "bytes": 3870
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset-default.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset-default.stdout",
+      "sha256": "0d630eff2c493b9eaa9eabb6fc65a280078ae297bc4f9feded2cd4e3bba2d765",
+      "bytes": 102
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset-det.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset-det.stdout",
+      "sha256": "7aee1276bfc8c36ac9540412259bcf6925d9e67b4ff4d126c895e6e67edcfd58",
+      "bytes": 101
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset.spectec",
+      "sha256": "442b426da83c02934a80fa91a5b25181887bac182b027d196d03c7169d8980ad",
+      "bytes": 977
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/original-source-before.json",
+      "sha256": "b287768e4969b82d1a50aa5a07a2c86a8e6521ee5de43e5b1c26972247c25e82",
+      "bytes": 1084493
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range-default.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range-default.stdout",
+      "sha256": "d7e60bb36f444839b23a02cb7cdd6d3ee504c4816e83e57e39f1722a827ac8ca",
+      "bytes": 102
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range-det.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range-det.stdout",
+      "sha256": "e470219d30b734c8c0759e1a8e8e609be2c978b6e6b59787fe3236a389a54adf",
+      "bytes": 101
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range.spectec",
+      "sha256": "b7f9b149046b5845f83b3726f3d7edd1938a11583e95ade375fc782f48ee784e",
+      "bytes": 976
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/verification.json",
+      "sha256": "9a256a79b3195816e055e61fdde6ea04752f5f9de840fd80f81192bf41bd94c0",
+      "bytes": 266897
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/verify_after.py",
+      "sha256": "9a9339c14283a4fd0c1663abd09cf6ede2307e6ed21b5d6d35a25e48b6a25277",
+      "bytes": 4103
+    }
+  ]
+}

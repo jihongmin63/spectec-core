@@ -1,0 +1,275 @@
+{
+  "at_kst": "2026-12-08T19:19:13.939606+09:00",
+  "files": [
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/README.txt",
+      "sha256": "3b8b43b1790966ea26f257af84f126946456ca9149c38838856be8526bdf4590",
+      "bytes": 6272
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/actual-fix.patch",
+      "sha256": "2d88a812ae4326fee5a6cd0735c87bc332ad19f0ce4bdb4a7ba64e035f86959e",
+      "bytes": 4400
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/candidate-7.04-inst-expression.spectec.txt",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "bytes": 12804
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/det-support-scan.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/det-support-scan.stdout",
+      "sha256": "e34b6451968db290dc500075f12e2428b8767925a76a5347326abfd6fc3cb7eb",
+      "bytes": 778
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/det-support.json",
+      "sha256": "c5964eaa7b28de204e3d904a4b27588d2c13cb78c94587ee4fc77f92559716e7",
+      "bytes": 1033
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/empty-context-store.spectec",
+      "sha256": "2071de79fe47108943a9bf96c6528faa3dcae053a41319367b1b1c341e727e13",
+      "bytes": 123
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/empty-context-store.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/empty-context-store.stdout",
+      "sha256": "795cb2eaf08fee39b18724d7ac80862fd8d3c59099234882bed6fa5018462191",
+      "bytes": 333
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.command.json",
+      "sha256": "9d8d937a3e5859026ae4be0250e9f17de457ed2d78154e8d10975c280154b422",
+      "bytes": 621
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.spectec",
+      "sha256": "13fb48967690c15ac24bcf3d4bc240cce084903428dec5aa837bba562965d553",
+      "bytes": 476
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.stderr",
+      "sha256": "4e99faac4a25cce3eb81dfb09d7df949e420e492dd9065ebcd7892a5a3b872e2",
+      "bytes": 18581
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.command.json",
+      "sha256": "fb23ac61bd68b111626408cd51974ecb939059a72720dc337257039576e6e004",
+      "bytes": 621
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.spectec",
+      "sha256": "b7f9b149046b5845f83b3726f3d7edd1938a11583e95ade375fc782f48ee784e",
+      "bytes": 976
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.stdout",
+      "sha256": "c913c343a662d8ac7b560fc7e2f419b1b27755bdd2c04eaa63d6301b52200f42",
+      "bytes": 78
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match.spectec",
+      "sha256": "4c4fa17ae5473e4db4ef67b616477c143c737c31a1ae65d172b00c3c0b59a897",
+      "bytes": 335
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match.stderr",
+      "sha256": "2af8357fc13581b01bd68501917b651b35b4c1d69dc775d73cf01c5ce98772f6",
+      "bytes": 18826
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-after-7.04-inst-expression.spectec.txt",
+      "sha256": "d7c2b7d54e7f754587b444ff471742219a1a2eb47cffe114b4d5a41282fa4bbf",
+      "bytes": 13458
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-commit.txt",
+      "sha256": "4a124d51664440460d314e2c5ad9c24dc2cb484c1542185aa4eedfdbaf4b97f3",
+      "bytes": 1161
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-parent-7.04-inst-expression.spectec.txt",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "bytes": 12804
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-provenance.json",
+      "sha256": "043bf63bc762e738dc6427024d938f3a46b00302b0d2930697301d14ee31be9e",
+      "bytes": 2044
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/ground-encoding-evidence.txt",
+      "sha256": "ffa8c6c713d5efabdbbd98d9c9120af8818bc1a1f8436cedeb1d519ef7b6a8c6",
+      "bytes": 2351
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/ground-input.json",
+      "sha256": "7beaa00ab80a1fa89f936f0f1ad90a2ca463f20a12245cd5300c4fb064fd9d15",
+      "bytes": 4251
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/native-results.json",
+      "sha256": "3459b813757e2c858337d8bffa4b2cd129eeb889f8d1310e9458347703b3ba1f",
+      "bytes": 2936
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset-trs-replay.json",
+      "sha256": "50b50e479dec6720bf085163779fb79e42af139e0b91334c295cf1d5eef5a639",
+      "bytes": 3552671
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset.spectec",
+      "sha256": "44e9b22f1640ec9d4d23086304ea323e5cc939a2c6628cf3aeaff622e3adae5d",
+      "bytes": 116
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset.stdout",
+      "sha256": "c0b87839b82cdc31414785fde01cdd9d365d214cd4a2d90407bd9fdf733a41bf",
+      "bytes": 64
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/p4-spectec-arxiv-2608.00639v1.html",
+      "sha256": "82b3d19cab4fd18a0c3a5b67b8fd078186696ebdcbe9a200948a6adc92feac02",
+      "bytes": 1117168
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/p4-spectec-paper-text.txt",
+      "sha256": "ae0d1f1b8b5e2bd3ec3ff9d410f8a9937b59b8559de2f6e4116c781666ec2985",
+      "bytes": 135359
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/paper-determinism-section.html",
+      "sha256": "97974c23fb897cc70043a32081143405f0d5506860ae4873635215b861dbadb5",
+      "bytes": 3584
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/paper-execution-section.html",
+      "sha256": "32f5363b819f84ec4bf295964fc25097c5cd3822f0a47639bda59a5b1d21f037",
+      "bytes": 3421
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/paper-fetch.json",
+      "sha256": "4c67c551462eacf466cc76d46f0f33d1c7b73ef068b0c30eb4277630922da872",
+      "bytes": 953
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/paper-short-quote.txt",
+      "sha256": "81b7ab6a1e5f091e496e387452bce1fbc822a8b8e59e4b26821ebbfc335a78bf",
+      "bytes": 242
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/protected-after.json",
+      "sha256": "fc98eb69e3215fc7af2027553fc36340b4f069ddbed17ab70134414348db21bf",
+      "bytes": 21725
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/protected-before.json",
+      "sha256": "1fd036419cb2ee9f86ccb554bd235df331a056328f4bdce75b59c8eac4d62c26",
+      "bytes": 20850
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range-trs-replay.json",
+      "sha256": "c9f3fc1d71fc1440845af9afc5f118b7fe0708bb29e92f11f77df1dd42076fef",
+      "bytes": 5382024
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range.spectec",
+      "sha256": "f8da4b16c2e6a43474471e95a4ec27232bd3a1f3fc3b3ee9e408dc205d59a171",
+      "bytes": 115
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range.stdout",
+      "sha256": "664965bd45dcd4bdd8d5f1a041e3f6aa2291c4e1897ca6c8343dfb21387b56b6",
+      "bytes": 64
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/replay_candidate.py",
+      "sha256": "ffbc9544f3bcdfc5086b2ab55b69971ef465342b359d9f7bc72fc76b88621c5e",
+      "bytes": 6228
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/semantics-assessment.txt",
+      "sha256": "e23b74a053d1812ffe8913c40f816f05235dd3afa6c265ed17a635d7d4fb1d97",
+      "bytes": 2650
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.command.json",
+      "sha256": "afccf8bdc071024ac6cee17aef8489333588c5ae3dffee4cc6bca0a4e564e71b",
+      "bytes": 623
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.spectec",
+      "sha256": "07e09086457bfc1d1c7e623f2b0fd061dbc2dc7d9e5a769abae36e1183ba4fdc",
+      "bytes": 1379
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.stdout",
+      "sha256": "62430929dcec0a96366c7e39cbcd01f6217a4ad8321f9d112df1490b7b639238",
+      "bytes": 493
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/source-contract-evidence.txt",
+      "sha256": "40639d25a5bbd70a1748ed721ad8c77b9fe18fb60d1544a8bca6fc1e5aecbc0b",
+      "bytes": 17183
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/source-contract-files.json",
+      "sha256": "c5527f7c06943be14cd63bc20109513b689825d2df34638bc893103e42a334a8",
+      "bytes": 3951
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/trs-summary.json",
+      "sha256": "63484a7f8837c9a87b558a7847b41e97f27aec48cc59711442101d676bb40808",
+      "bytes": 1773
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/verification.json",
+      "sha256": "95957e9d81531a10f2647871830f11dec3a22edeb8700249858de3ba19e62a3c",
+      "bytes": 430378
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/verify_evidence.py",
+      "sha256": "66520b433ad25eb153843b3b58c2da85c6dc635cc3a1aeeb3d2b62112a678e0e",
+      "bytes": 5621
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+symbol	kind	ctrs_rules	trs_rules	known_trs_cycles	aprove	natt	nattpp	muterm	nti	mint
+$strip_prefix_rec	function	53	59	strip_prefix_rec	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+Program_ok	relation	13320	20399	bitstr_to_int	TIMEOUT	TIMEOUT	MAYBE	TIMEOUT	MAYBE	TIMEOUT

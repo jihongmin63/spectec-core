@@ -1,0 +1,23 @@
+FULL_SPEC_ELAB_OK files=79; calling ReplayProbe(0)
+RESULT {
+  path [];
+  global {
+    constructor { [] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+RESULT { [] }

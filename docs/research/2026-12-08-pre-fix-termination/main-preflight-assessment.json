@@ -1,0 +1,47 @@
+{
+  "assessed_at_kst": "2026-12-08T19:00:57.398222+09:00",
+  "ready_for_main": true,
+  "pilot_manifest_sha256": "4dbd19a6ca132af6bc92d57086c398020dc2e4c981a5f3dfb9e941980fd3c32d",
+  "pilot_results_sha256": "6bb4697cd90176f2bd3f03254a5e28d6057053009221430feb0db494e86b0dff",
+  "pilot_audit_sha256": "b8b56c2ca7ca3909052c481bf25c7ce09907a9fe14c8c8d6f2437b90c220c121",
+  "definitions": 3,
+  "jobs": 18,
+  "attempts": 18,
+  "infra_interruptions": 0,
+  "resource_guard_interruptions": 0,
+  "supervisor_stderr_bytes": 0,
+  "peak_sampled_rss_bytes_by_tool": {
+    "aprove": 26883551232,
+    "mint": 444710912,
+    "natt": 2754957312,
+    "nti": 1114804224,
+    "muterm": 1242402816,
+    "nattpp": 18301673472
+  },
+  "disk_free_bytes": 1562428030976,
+  "plan": {
+    "definitions": 650,
+    "jobs": 3900,
+    "solver_budget_seconds": 1800,
+    "outer_wall_limit_seconds": 2400,
+    "shared_slots": 6,
+    "max_concurrent_aprove": 1,
+    "pilot_rows_reused": 0
+  },
+  "evidence": [
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/pilot-revised-v2-audit/summary.json",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/progress.json",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/results.tsv"
+  ],
+  "qualifications": [
+    "18 final rows and 18 attempts independently audited; all header classifications and hashed inputs/logs match.",
+    "No ERROR, INFRA_ERROR, RESOURCE_LIMIT, HARNESS_TIMEOUT, NO, or known-cycle-with-YES row in the pilot.",
+    "AProVE strip_prefix_rec returns global MAYBE after 651.335 seconds; stderr includes missing optional yices, internal NullPointerException/UnsupportedOperationException, and multiple Java heap OutOfMemoryError processor failures. These are retained tool-internal failures, not an external infrastructure kill. No dependency or JVM-heap option is changed between pilot and main.",
+    "NTI Program_ok returns global MAYBE after its 100000-arc dependency-graph safety cap; this is recorded tool behavior, not an input parse failure.",
+    "Sampled RSS can miss brief peaks; concurrent external processes share the host and cgroup. System watchdog and separate 30-second read-only observer remain required.",
+    "Known ground cycles were independently replayed. MAYBE and TIMEOUT are not nontermination evidence.",
+    "Pilot roots were selected for compatibility and resource extremes; their runtime mean is not a representative ETA estimator.",
+    "650/1020 of the old 249-hour duration is approximately 6.61 days as a size-only baseline. Difficulty and serial AProVE work may change this; provisional planning range remains one to two weeks, excluding restoration/manual investigation.",
+    "Original first-discovery revision remains unknown; this is a retrospective full-source replay."
+  ]
+}

@@ -1,0 +1,2219 @@
+{
+  "roots": 108,
+  "original_declarations": 81,
+  "source_clauses_unique_by_original": 277,
+  "root_clause_coverage_including_specializations": 316,
+  "source_files": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "repository_path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "sha256": "547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54",
+      "line_count": 286
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec",
+      "repository_path": "spectec/specs/p4/0-aux/0.1-example.spectec",
+      "sha256": "9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d",
+      "line_count": 13
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "repository_path": "spectec/specs/p4/3-operations/3-operations.spectec",
+      "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+      "line_count": 1006
+    }
+  ],
+  "root_kinds": {
+    "function": 108
+  },
+  "mapping_classes": {
+    "preparation_renamed": 35,
+    "direct": 67,
+    "sanitized": 6
+  },
+  "empty_roots_in_scope": [],
+  "direct_self_call_original_symbols": [
+    "$concat_text",
+    "$join_text",
+    "$replace_text'",
+    "$replace_text_except'",
+    "$strip_prefix_rec",
+    "$strip_suffix_rec",
+    "$contains'",
+    "$exists_",
+    "$forall_",
+    "$init_",
+    "$repeat_",
+    "$filter_",
+    "$bin_shl",
+    "$bin_shr",
+    "$bin_eq",
+    "$default",
+    "$cast_to_enum'",
+    "$cast_bool",
+    "$sizeof_minSizeInBits'",
+    "$sizeof_maxSizeInBits'"
+  ],
+  "new_confirmed_termination_defects": 0,
+  "new_confirmed_confluence_defects": 0,
+  "not_claimed": [
+    "all-650-root review",
+    "final noYES+MAYBE review",
+    "complete termination proof",
+    "confluence proof",
+    "new finite witness"
+  ],
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "solver_runs": 0,
+  "translator_runs": 0,
+  "interpreter_runs": 0,
+  "input_results_read": "No pilot/full solver verdicts read for this review; known witness summary already known.",
+  "checks_passed": 535,
+  "checks": [
+    {
+      "name": "$ite:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$ite:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$ite:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$ite:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$ite:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$concat_text:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$concat_text:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$concat_text:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$concat_text:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$concat_text:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$join_text:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$join_text:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$join_text:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$join_text:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$join_text:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$join_text:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$replace_text:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$replace_text:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$replace_text:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$replace_text':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$replace_text':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$replace_text':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$replace_text_except':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$starts_with:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$starts_with:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$starts_with:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$starts_with:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$starts_with:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$ends_with:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$ends_with:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$ends_with:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$ends_with:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$ends_with:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$strip_prefix_rec:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$strip_prefix_rec:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$strip_prefix_rec:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$strip_prefix_rec:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$strip_prefix_rec:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$strip_suffix_rec:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$strip_suffix_rec:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$strip_suffix_rec:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$strip_suffix_rec:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$strip_suffix_rec:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$contains:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$contains:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$contains:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$contains:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$contains':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$contains':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$contains':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$contains':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$contains':clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$contains':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$is_some_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$is_some_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$is_some_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$is_some_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$is_some_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$opt_as_seq_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$opt_as_seq_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$opt_as_seq_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$opt_as_seq_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$opt_as_seq_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$exists_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$exists_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$exists_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$exists_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$exists_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$forall_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$forall_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$forall_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$forall_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$forall_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$init_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$init_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$init_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$init_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$init_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$repeat_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$repeat_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$repeat_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$repeat_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$repeat_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$filter_:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$filter_:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$filter_:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$filter_:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$filter_:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$filter_:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$empty_set:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$empty_set:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$empty_set:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$empty_set:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$in_set:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$in_set:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$in_set:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$in_set:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$empty_map:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$empty_map:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$empty_map:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$empty_map:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$dom_map:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$dom_map:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$dom_map:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$dom_map:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$codom_map:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$codom_map:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$codom_map:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$codom_map:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$extend_map:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$extend_map:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$extend_map:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$extend_map:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$modulo:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$modulo:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$modulo:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$modulo:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$modulo:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$modulo_42:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$modulo_42:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$modulo_42:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$modulo_42:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$un_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$un_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$un_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_op:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_op:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_op:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$un_bnot:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$un_bnot:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$un_bnot:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_bnot:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$un_lnot:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$un_lnot:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$un_lnot:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_lnot:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_plus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$un_minus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:12:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:13:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:14:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:15:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:16:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:17:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:clause:18:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_plus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satplus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_minus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_satminus:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_mul:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_div:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_div:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_div:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_div:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_mod:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_mod:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_mod:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_mod:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shl:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_shr:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_le:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_ge:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_lt:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_gt:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:12:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:13:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:14:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:15:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:clause:16:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_eq:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_ne:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_ne:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_ne:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_ne:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_band:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_band:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_band:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_band:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_band:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_bxor:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_bxor:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_bxor:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_bxor:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_bxor:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_bor:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_bor:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_bor:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_bor:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_bor:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bin_concat:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:clause:12:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$default:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$default:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:12:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:13:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:14:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:15:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:clause:16:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$default:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_to_enum':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_bool:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:12:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:13:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:14:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:15:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:16:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:17:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:18:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:clause:19:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_int:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_error:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_error:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_error:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_error:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_error:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_list:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_list:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_list:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_list:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_header_stack:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_header_stack:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_header_stack:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_header_stack:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_struct:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_struct:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_struct:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_struct:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_header:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_header:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_header:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_header:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_enum:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_sequence:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_record:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_record:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_record:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_record:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_record:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_default:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_default:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_default:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_default:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_invalid_header:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_invalid_header:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_invalid_header:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_invalid_header:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_invalid_header:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$cast_set:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_replace_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_replace_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_replace_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_range_replace_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_replace_op:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_replace_op:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_replace_op:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$bitacc_offset_replace_op:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBits':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBytes:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBytes:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBytes:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_minSizeInBytes:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:1:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:2:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:3:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:4:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:5:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:6:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:7:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:8:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:9:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:10:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':clause:11:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBits':all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBytes:source_hash",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBytes:all_specializations_share_declaration_and_clauses",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBytes:clause:0:starts_at_original_def",
+      "passed": true
+    },
+    {
+      "name": "$sizeof_maxSizeInBytes:all_source_clauses_attached",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-map/source-map.json",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/claim-evidence-review/ledger.txt",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.1-value.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/bin/main.exe",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_export/export_main.exe",
+      "passed": true
+    },
+    {
+      "name": "protected input unchanged: /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "passed": true
+    },
+    {
+      "name": "scope roots exactly covered once",
+      "passed": true
+    },
+    {
+      "name": "all 81 manual records joined",
+      "passed": true
+    },
+    {
+      "name": "all notes contain all five observation fields",
+      "passed": true
+    },
+    {
+      "name": "CPU affinity restricted to requested monitor cores",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,1370 @@
+surface / dynamic-runtime / instantiation 사전 수동 source review
+역사 commit: 8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586
+모든 note는 사람이 전체 선언·절을 읽어 작성했다. 정량 결과는 coverage bookkeeping이다.
+solver verdict를 읽어 선정한 최종 noYES+MAYBE 감사가 아니다. 완전한 종료성/합류성 증명도 아니다.
+같은 rule label이 반복될 수 있어 root + 실제 파일/좌표 + source_clause_index로 식별한다.
+
+[SI-001] $flatten_nameList (function)
+original: $flatten_nameList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:91-92
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:93-93 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:94-95
+named functions: $flatten_nameList
+relation premises: (none)
+진행·호출: 오른쪽 name 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-002] $flatten_typeParameterList (function)
+original: $flatten_typeParameterList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:187-188
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:189-189 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:190-191
+named functions: $flatten_typeParameterList
+relation premises: (none)
+진행·호출: 오른쪽 typeParameter 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-003] $flatten_typeParameterListOpt (function)
+original: $flatten_typeParameterListOpt
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:197-198
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:199-199 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:200-201
+named functions: $flatten_typeParameterList
+relation premises: (none)
+진행·호출: _EMPTY는 eps; <typeParameterList>는 내부 flatten_typeParameterList에 위임한다. 자기 재귀 없음.
+중첩·경계: 두 optional 문법 형태를 구분한다. 비어 있지 않은 내부 목록의 종료성은 해당 flattener의 부분트리 감소에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-004] $flatten_parameterList (function)
+original: $flatten_parameterList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:220-221
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:222-222 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:223-223 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:224-225
+named functions: $flatten_parameterList
+relation premises: (none)
+진행·호출: 오른쪽 parameter 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-005] $flatten_constructorParameterListOpt (function)
+original: $flatten_constructorParameterListOpt
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:239-241
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:242-242 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:243-244
+named functions: $flatten_parameterList
+relation premises: (none)
+진행·호출: _EMPTY는 eps; 괄호 parameterList는 flatten_parameterList에 위임한다. 자기 재귀 없음.
+중첩·경계: 빈 optional과 괄호 형태 구분. 내부 empty parameterList도 helper가 처리한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-006] $flatten_namedExpressionList (function)
+original: $flatten_namedExpressionList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:256-257
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:258-258 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:259-260
+named functions: $flatten_namedExpressionList
+relation premises: (none)
+진행·호출: 오른쪽 namedExpression 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-007] $flatten_expressionList (function)
+original: $flatten_expressionList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:425-426
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:427-427 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:428-428 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:429-430
+named functions: $flatten_expressionList
+relation premises: (none)
+진행·호출: 오른쪽 expression 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-008] $expressionNonBrace_as_expression (function)
+original: $expressionNonBrace_as_expression
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:480-481
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:482-482 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:483-483 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:484-484 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:485-489 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:490-494 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:495-495 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:496-496 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:497-498 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:499-502 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:503-506 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:507-511 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:512-516 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:517-521 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:522-524 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:525-529 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:530-531
+named functions: $expressionNonBrace_as_expression
+relation premises: (none)
+진행·호출: 16개 절을 읽었다. literal/reference/unary/cast/error/constructor/parenthesized 형태는 보존하고 binary의 left, ternary의 condition, member/index/slice/call의 base 부분트리에 재귀한다.
+중첩·경계: 재귀 인수는 strict expressionNonBrace 부분트리이다. prefixedTypeName member와 expression-base member, constructor call과 expression call의 구분은 타입별 문법에 의존하므로 인쇄 형태만으로 전체 비중첩을 증명하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-009] $flatten_simpleKeysetExpressionList (function)
+original: $flatten_simpleKeysetExpressionList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:548-550
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:551-552 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:553-556
+named functions: $flatten_simpleKeysetExpressionList
+relation premises: (none)
+진행·호출: 오른쪽 simpleKeysetExpression 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-010] $flatten_realTypeArgumentList (function)
+original: $flatten_realTypeArgumentList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:582-583
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:584-584 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:585-586
+named functions: $flatten_realTypeArgumentList
+relation premises: (none)
+진행·호출: 오른쪽 realTypeArgument 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-011] $flatten_typeArgumentList (function)
+original: $flatten_typeArgumentList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:597-598
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:599-599 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:600-600 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:601-602
+named functions: $flatten_typeArgumentList
+relation premises: (none)
+진행·호출: 오른쪽 typeArgument 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-012] $flatten_argumentList (function)
+original: $flatten_argumentList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:622-623
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:624-624 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:625-625 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:626-627
+named functions: $flatten_argumentList
+relation premises: (none)
+진행·호출: 오른쪽 argument 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-013] $lvalue_as_expression (function)
+original: $lvalue_as_expression
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:641-642
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:643-643 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:644-646 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:647-649 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:650-652 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:653-655 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:656-657
+named functions: $lvalue_as_expression
+relation premises: (none)
+진행·호출: reference base 또는 member/index/range/offset/괄호 lvalue의 strict base에 재귀해 같은 외부 syntax를 재구성한다.
+중첩·경계: 각 문법 constructor별 절이다. index/범위 식은 평가하지 않으므로 숫자 경계가 재귀 감소에 관여하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-014] $expression_as_lvalue (function)
+original: $expression_as_lvalue
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:659-660
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:661-661 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:662-663 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:664-666 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:667-669 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:670-672 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:673-674
+named functions: $expression_as_lvalue
+relation premises: (none)
+진행·호출: reference와 member/index/range/offset/괄호 expression의 strict base에 재귀하고 present lvalue를 match한다.
+중첩·경계: 선언 반환형은 option이지만 비-lvalue expression에 대한 eps fallback 절은 없다. 부분 정의와 비종료를 구분한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: optional 선언을 total conversion으로 해석하지 않는다. 충분 완전성/기능 계약은 별도이다.
+
+[SI-015] $assignop_as_binop (function)
+original: $assignop_as_binop
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:697-698
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:699-699 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:700-700 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:701-701 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:702-702 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:703-703 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:704-704 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:705-705 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:706-706 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:707-707 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:708-708 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:709-709 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:710-710 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:711-712
+named functions: (none)
+relation premises: (none)
+진행·호출: 12개 compound assignment token을 binop로 대응하고 otherwise에서 eps를 반환한다. 재귀 없음.
+중첩·경계: 각 literal token은 구분된다. generic fallback은 otherwise이므로 앞 절과 무조건적인 competing success라고 읽지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-016] $flatten_forUpdateStatementList (function)
+original: $flatten_forUpdateStatementList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:779-780
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:781-781 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:782-783 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:784-787
+named functions: $flatten_forUpdateStatementList
+relation premises: (none)
+진행·호출: 오른쪽 forUpdateStatement 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-017] $flatten_forInitStatementList (function)
+original: $flatten_forInitStatementList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:801-801
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:802-802 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:803-803 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:804-807
+named functions: $flatten_forInitStatementList
+relation premises: (none)
+진행·호출: 오른쪽 forInitStatement 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-018] $flatten_switchCaseList (function)
+original: $flatten_switchCaseList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:837-838
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:839-839 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:840-841
+named functions: $flatten_switchCaseList
+relation premises: (none)
+진행·호출: 오른쪽 switchCase 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-019] $flatten_blockElementStatementList (function)
+original: $flatten_blockElementStatementList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:900-902
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:903-903 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:904-907
+named functions: $flatten_blockElementStatementList
+relation premises: (none)
+진행·호출: 오른쪽 blockElementStatement 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-020] $flatten_objectDeclarationList (function)
+original: $flatten_objectDeclarationList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:947-949
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:950-950 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:951-954
+named functions: $flatten_objectDeclarationList
+relation premises: (none)
+진행·호출: 오른쪽 objectDeclaration 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-021] $flatten_typeFieldList (function)
+original: $flatten_typeFieldList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:990-991
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:992-992 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:993-994
+named functions: $flatten_typeFieldList
+relation premises: (none)
+진행·호출: 오른쪽 typeField 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-022] $is_externConstructorPrototype (function)
+original: $is_externConstructorPrototype
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1041-1043
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1045-1047 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1048-1051
+named functions: (none)
+relation premises: (none)
+진행·호출: constructor subtype이면 true, otherwise이면 false. 자기 재귀 없음.
+중첩·경계: typed subtype pattern과 otherwise 분기. 임의 공통 print형만으로 중첩이라 판단하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-023] $is_externMethodPrototype (function)
+original: $is_externMethodPrototype
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1053-1055
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1057-1060
+named functions: $is_externConstructorPrototype
+relation premises: (none)
+진행·호출: is_externConstructorPrototype의 결과를 부정하는 한 절이다.
+중첩·경계: constructor/method 판별 builtin이 아니라 앞의 원문 helper에 의존한다. 자기 재귀 없음.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-024] $flatten_externConstructorOrMethodPrototypeList (function)
+original: $flatten_externConstructorOrMethodPrototypeList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1067-1070
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1071-1071 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1072-1077
+named functions: $flatten_externConstructorOrMethodPrototypeList
+relation premises: (none)
+진행·호출: 오른쪽 externConstructorOrMethodPrototype 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-025] $flatten_selectCaseList (function)
+original: $flatten_selectCaseList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1101-1102
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1103-1103 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1104-1105
+named functions: $flatten_selectCaseList
+relation premises: (none)
+진행·호출: 오른쪽 selectCase 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-026] $flatten_parserStatementList (function)
+original: $flatten_parserStatementList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1166-1167
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1168-1168 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1169-1170
+named functions: $flatten_parserStatementList
+relation premises: (none)
+진행·호출: 오른쪽 parserStatement 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-027] $name_of_parserState (function)
+original: $name_of_parserState
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1179-1180
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1181-1181
+named functions: (none)
+relation premises: (none)
+진행·호출: STATE record에서 name field를 한 번 projection한다.
+중첩·경계: 한 절; statement/transition body를 따라가지 않는다. parser transition graph의 cycle과 무관하다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-028] $flatten_parserStateList (function)
+original: $flatten_parserStateList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1183-1184
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1185-1185 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1186-1187
+named functions: $flatten_parserStateList
+relation premises: (none)
+진행·호출: 오른쪽 parserState 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-029] $flatten_parserLocalDeclarationList (function)
+original: $flatten_parserLocalDeclarationList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1199-1201
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1202-1202 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1203-1206
+named functions: $flatten_parserLocalDeclarationList
+relation premises: (none)
+진행·호출: 오른쪽 parserLocalDeclaration 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-030] $flatten_constOpt (function)
+original: $flatten_constOpt
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1227-1228
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1229-1229 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1230-1230
+named functions: (none)
+relation premises: (none)
+진행·호출: _EMPTY->eps, const->present const 두 비재귀 절이다.
+중첩·경계: 없음/있음 문법이 구분된다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-031] $flatten_tableKeyList (function)
+original: $flatten_tableKeyList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1242-1243
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1244-1244 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1245-1246
+named functions: $flatten_tableKeyList
+relation premises: (none)
+진행·호출: 오른쪽 tableKey 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-032] $flatten_tableActionList (function)
+original: $flatten_tableActionList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1262-1263
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1264-1264 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1265-1266
+named functions: $flatten_tableActionList
+relation premises: (none)
+진행·호출: 오른쪽 tableAction 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-033] $flatten_tableEntryList (function)
+original: $flatten_tableEntryList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1284-1285
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1286-1286 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1287-1288
+named functions: $flatten_tableEntryList
+relation premises: (none)
+진행·호출: 오른쪽 tableEntry 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-034] $flatten_tablePropertyList (function)
+original: $flatten_tablePropertyList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1304-1305
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1306-1306 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1307-1308
+named functions: $flatten_tablePropertyList
+relation premises: (none)
+진행·호출: 오른쪽 tableProperty 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-035] $flatten_controlLocalDeclarationList (function)
+original: $flatten_controlLocalDeclarationList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1337-1339
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1340-1340 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1341-1344
+named functions: $flatten_controlLocalDeclarationList
+relation premises: (none)
+진행·호출: 오른쪽 controlLocalDeclaration 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-036] $flatten_annotationList (function)
+original: $flatten_annotationList
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1435-1436
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1437-1437 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1438-1438 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1439-1440
+named functions: $flatten_annotationList
+relation premises: (none)
+진행·호출: 오른쪽 annotation 하나를 떼고 왼쪽 parse-list 부분트리에 자기 재귀한 뒤 singleton을 붙인다. 진행 척도는 반환 리스트가 아니라 입력 parse-tree의 노드 수이다.
+중첩·경계: empty/singleton base와 확장 list constructor가 구분된다. 유한 parse tree에서 감소하며 원소 내부를 평가하지 않는다. 빈 입력 지원은 명시된 base에 한정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-037] $flatten_p4program (function)
+original: $flatten_p4program
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1451-1452
+all clauses: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1453-1453 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1454-1455 | spectec/specs/p4/1-p4-surface/1-syntax.spectec:1456-1457
+named functions: $flatten_p4program
+relation premises: (none)
+진행·호출: _EMPTY base, declaration 또는 semicolon 하나를 제거한 p4program 부분트리에 재귀한다.
+중첩·경계: 1454–1457에서 declaration과 semicolon 확장 형태가 다르다. semicolon 제거도 노드 수가 감소하며 새 source 실행을 하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-038] $callableId_IR (function)
+original: $callableId_IR
+declaration: spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5-6
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:8-10
+named functions: $id_of_parameterIR
+relation premises: (none)
+진행·호출: 유한 parameterIR*의 각 원소에 id_of_parameterIR를 적용하여 nameIR(id*)를 만든다. 직접 재귀 없음.
+중첩·경계: 빈 parameter list도 유한 iteration이다. id 추출 helper의 적용성에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-039] $parameterListIR_of_callableDef (function)
+original: $parameterListIR_of_callableDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:5-6
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:15-16 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:40-41 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:80-81
+named functions: $parameterListIR_of_actionDef, $parameterListIR_of_functionDef, $parameterListIR_of_methodDef
+relation premises: (none)
+진행·호출: action/function/method의 세 subtype에 맞는 helper로 dispatch한다. helper 단계 후 projection하며 원래 dispatcher로 돌아오지 않는다.
+중첩·경계: 각 callable category를 typed pattern으로 구분한다. callable body를 평가하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-040] $parameterListIR_of_actionDef (function)
+original: $parameterListIR_of_actionDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:10-10
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:11-13
+named functions: (none)
+relation premises: (none)
+진행·호출: ACTION constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 ACTION pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-041] $parameterListIR_of_functionDef (function)
+original: $parameterListIR_of_functionDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:20-21
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:35-36 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:37-38
+named functions: $parameterListIR_of_definedFunctionDef, $parameterListIR_of_externFunctionDef
+relation premises: (none)
+진행·호출: defined/extern function 두 subtype helper로 dispatch한다.
+중첩·경계: FUNCTION/EXTERN_FUNCTION projection으로 끝나는 유한 dispatch 단계이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-042] $parameterListIR_of_definedFunctionDef (function)
+original: $parameterListIR_of_definedFunctionDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:23-24
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:25-27
+named functions: (none)
+relation premises: (none)
+진행·호출: FUNCTION constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 FUNCTION pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-043] $parameterListIR_of_externFunctionDef (function)
+original: $parameterListIR_of_externFunctionDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:29-30
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:31-33
+named functions: (none)
+relation premises: (none)
+진행·호출: EXTERN_FUNCTION constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 EXTERN_FUNCTION pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-044] $parameterListIR_of_methodDef (function)
+original: $parameterListIR_of_methodDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:45-46
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:71-72 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:73-74 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:75-76 | spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:77-78
+named functions: $parameterListIR_of_controlApplyMethodDef, $parameterListIR_of_externMethodDef, $parameterListIR_of_parserApplyMethodDef, $parameterListIR_of_tableApplyMethodDef
+relation premises: (none)
+진행·호출: extern/parser-apply/control-apply/table-apply 네 subtype helper로 dispatch한다.
+중첩·경계: 각 method category별 절이다. downstream helper의 미지원 variant는 부분 정의 가능성이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-045] $parameterListIR_of_externMethodDef (function)
+original: $parameterListIR_of_externMethodDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:48-49
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:50-52
+named functions: (none)
+relation premises: (none)
+진행·호출: EXTERN_METHOD constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 EXTERN_METHOD pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-046] $parameterListIR_of_parserApplyMethodDef (function)
+original: $parameterListIR_of_parserApplyMethodDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:54-55
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:56-58
+named functions: (none)
+relation premises: (none)
+진행·호출: PARSER_APPLY constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 PARSER_APPLY pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-047] $parameterListIR_of_controlApplyMethodDef (function)
+original: $parameterListIR_of_controlApplyMethodDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:60-61
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:62-64
+named functions: (none)
+relation premises: (none)
+진행·호출: CONTROL_APPLY constructor의 parameterListIR를 직접 반환하는 단일 절이다. body/type argument를 따라 재귀하지 않는다.
+중첩·경계: 빈 parameter list도 projection된다. 선언된 subtype 안에서 이 CONTROL_APPLY pattern 이외 variant의 coverage까지 주장하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-048] $parameterListIR_of_tableApplyMethodDef (function)
+original: $parameterListIR_of_tableApplyMethodDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:66-67
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:68-69
+named functions: (none)
+relation premises: (none)
+진행·호출: TABLE_APPLY에서 eps를 반환하는 단일 절; 재귀 없음.
+중첩·경계: table properties를 평가하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-049] $parameterListIR_of_constructorDef (function)
+original: $parameterListIR_of_constructorDef
+declaration: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:5-6
+all clauses: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:8-10 | spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:12-14 | spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:16-18 | spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:20-22
+named functions: (none)
+relation premises: (none)
+진행·호출: EXTERN/PARSER/CONTROL/PACKAGE 네 constructor에서 constructor parameter list를 projection한다.
+중첩·경계: 네 constructor가 구분된다. parser/control apply parameters와 constructor parameters를 구분해 뒤 목록을 반환한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-050] $init_objectState (function)
+original: $init_objectState
+declaration: spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15-16
+all clauses: (none; declaration only)
+named functions: (none)
+relation premises: (none)
+진행·호출: 선언만 있고 source_clause가 0개이다. 원문 recursive behavior를 관찰할 절이 없다.
+중첩·경계: 고정 source-map에서 empty=true. target hook의 미정의와 비종료를 혼동하지 않는다. Constructor_call extern 분기가 이 함수를 요구한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 이 79-file 입력의 target-specific 정의 부재를 새 종료성 결함으로 세지 않는다.
+
+[SI-051] $empty_frame (function)
+original: $empty_frame
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:8-8
+all clauses: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:9-9
+named functions: $empty_map
+relation premises: (none)
+진행·호출: empty_map<id,value>에 위임하여 빈 map을 만든다. 자기 재귀 없음.
+중첩·경계: 단일 절이며 빈 collection이 정상 결과이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-052] $empty_stateEnv (function)
+original: $empty_stateEnv
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:14-14
+all clauses: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:15-15
+named functions: $empty_map
+relation premises: (none)
+진행·호출: empty_map<id,parserStateIR>에 위임하여 빈 map을 만든다. 자기 재귀 없음.
+중첩·경계: 단일 절이며 빈 collection이 정상 결과이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-053] $empty_callableDefEnv (function)
+original: $empty_callableDefEnv
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:20-20
+all clauses: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:21-21
+named functions: $empty_map
+relation premises: (none)
+진행·호출: empty_map<callableId,callableDef>에 위임하여 빈 map을 만든다. 자기 재귀 없음.
+중첩·경계: 단일 절이며 빈 collection이 정상 결과이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-054] $empty_constructorDefEnv (function)
+original: $empty_constructorDefEnv
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:26-26
+all clauses: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:27-27
+named functions: $empty_map
+relation premises: (none)
+진행·호출: empty_map<callableId,constructorDef>에 위임하여 빈 map을 만든다. 자기 재귀 없음.
+중첩·경계: 단일 절이며 빈 collection이 정상 결과이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-055] $empty_store (function)
+original: $empty_store
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:11-12
+all clauses: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:13-14
+named functions: $empty_map
+relation premises: (none)
+진행·호출: empty_map<objectId,object>에 위임하여 빈 map을 만든다. 자기 재귀 없음.
+중첩·경계: 단일 절이며 빈 collection이 정상 결과이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-056] $add_store (function)
+original: $add_store
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:20-21
+all clauses: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:22-24
+named functions: $add_map
+relation premises: (none)
+진행·호출: add_map<objectId,object>로 한 번 갱신한다.
+중첩·경계: 단일 절. duplicate objectId 정책은 map builtin의 기능 의미이며 새 종료성 근거가 아니다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-057] $find_store (function)
+original: $find_store
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:30-31
+all clauses: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:32-33
+named functions: $find_map
+relation premises: (none)
+진행·호출: find_map의 present object 결과를 match한다.
+중첩·경계: 단일 절. 없는 key에 대한 explicit fallback은 없어서 부분 정의일 수 있다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-058] $empty_instContext (function)
+original: $empty_instContext
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:43-44
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:46-64
+named functions: $empty_callableDefEnv, $empty_constructorDefEnv, $empty_frame, $empty_stateEnv, $empty_theta, $empty_typeDefEnv
+relation premises: (none)
+진행·호출: 빈 constructor/type/callable/frame/theta/state 환경을 조합하고 LOCAL.FRAMES를 singleton empty frame으로 초기화한다.
+중첩·경계: 단일 절. 초기 PATH는 빈 목록. 각 empty helper에 의존하며 자기 재귀 없음.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-059] $enter_i (function)
+original: $enter_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:70-71
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:73-73
+named functions: $empty_frame
+relation premises: (none)
+진행·호출: LOCAL.FRAMES 앞에 empty frame 하나를 붙인다. 자기 재귀 없음.
+중첩·경계: 단일 절. 자체 호출 반복은 없다. enter로 크기가 커진다는 사실만으로 비종료가 되지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-060] $exit_i (function)
+original: $exit_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:75-76
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:78-79
+named functions: (none)
+relation premises: (none)
+진행·호출: LOCAL.FRAMES의 head를 pattern으로 제거한다. 자기 재귀 없음.
+중첩·경계: 빈 frame stack은 match되지 않는다. pop의 부분성은 비종료와 구분한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-061] $enter_path_i (function)
+original: $enter_path_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:85-86
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:88-88
+named functions: (none)
+relation premises: (none)
+진행·호출: PATH에 id를 append한다. 자기 재귀 없음.
+중첩·경계: 단일 절. constructor 재귀 전체의 진행 척도로 PATH 증가를 사용할 수는 없다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-062] $inherit_i (function)
+original: $inherit_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:94-95
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:97-104 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:105-107 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:108-108
+named functions: $empty_callableDefEnv, $empty_frame, $empty_stateEnv, $empty_theta
+relation premises: (none)
+진행·호출: GLOBAL은 BLOCK/LOCAL 재초기화, BLOCK은 LOCAL 재초기화, LOCAL은 identity이다.
+중첩·경계: 세 cursor constructor가 구분된다. reset helper에 의존하지만 자기 재귀 없음.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-063] $add_var_i (function)
+original: $add_var_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:116-117
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:121-123 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:124-126 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:127-130
+named functions: $add_map, $dom_map, $in_set
+relation premises: (none)
+진행·호출: GLOBAL/BLOCK map 또는 LOCAL head frame에 absent id를 추가한다.
+중첩·경계: cursor별 세 절; 중복 id guard와 empty local frame stack은 실패 경계이다. add_map/dom_map/in_set 종료성에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-064] $add_vars_i (function)
+original: $add_vars_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:118-119
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:132-132 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:133-135
+named functions: $add_var_i, $add_vars_i
+relation premises: (none)
+진행·호출: 두 id/value 리스트의 head를 add_var_i한 뒤 양쪽 tail에 재귀한다.
+중첩·경계: eps/eps와 cons/cons 구분. 서로 다른 길이에는 절이 없고 id 중복은 하위 guard에서 실패할 수 있다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-065] $add_typeDef_i (function)
+original: $add_typeDef_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:139-140
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:142-145
+named functions: $add_map
+relation premises: (none)
+진행·호출: GLOBAL.TYPE에 add_map으로 type definition을 한 번 넣는다.
+중첩·경계: GLOBAL 한 절; BLOCK/LOCAL은 지원하지 않는다. overwriting 정책은 별도 기능 전제이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-066] $add_parserState_i (function)
+original: $add_parserState_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:149-150
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:152-158
+named functions: $add_map, $dom_map, $in_set
+relation premises: (none)
+진행·호출: BLOCK.STATE에 nameIR가 없는지 확인한 뒤 add_map한다.
+중첩·경계: 한 절. 중복 state name은 guard에서 제외된다. transition graph를 실행하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-067] $add_type_i (function)
+original: $add_type_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:162-162
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:165-166 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:167-168
+named functions: $add_map
+relation premises: (none)
+진행·호출: BLOCK.TYPE 또는 LOCAL.TYPE에 한 번 add_map한다.
+중첩·경계: BLOCK/LOCAL이 구분되며 GLOBAL 절은 없다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-068] $add_types_i (function)
+original: $add_types_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:163-163
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:170-170 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:171-173
+named functions: $add_type_i, $add_types_i
+relation premises: (none)
+진행·호출: typeId/typeIR 두 리스트에서 각각 head를 추가하고 tail에 재귀한다.
+중첩·경계: 두 리스트가 동시에 eps/cons인 경우만 있다. GLOBAL 입력은 add_type_i에서 막힐 수 있다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-069] $add_callableDef_overload_i (function)
+original: $add_callableDef_overload_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:177-179
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181-185 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:186-190
+named functions: $add_map, $dom_map, $in_set
+relation premises: (none)
+진행·호출: GLOBAL/BLOCK callable map의 완전한 callableId 부재를 검사하고 삽입한다.
+중첩·경계: cursor별 두 절. LOCAL 절 없음. 같은 이름의 다른 parameter-id signature와 동일 key를 구별한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-070] $add_callableDef_non_overload_i (function)
+original: $add_callableDef_non_overload_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:192-194
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:196-202 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:203-209
+named functions: $add_map, $dom_map, $in_set
+relation premises: (none)
+진행·호출: GLOBAL/BLOCK에서 callableId의 이름을 key 목록과 비교해 absent name만 삽입한다.
+중첩·경계: 두 cursor 구분; LOCAL 없음. 이름 projection/finite membership에 의존하고 자기 재귀 없음.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-071] $find_callableDef_non_overload_i (function)
+original: $find_callableDef_non_overload_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:213-215
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:217-219 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:220-222 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:223-224 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:225-228 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:229-232 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:233-234
+named functions: $find_callableDef_non_overload_i, $find_non_overloaded
+relation premises: (none)
+진행·호출: LOCAL->_NAME BLOCK->_NAME GLOBAL->dot GLOBAL로만 재호출한다. cursor 순위와 prefix-normalization 단계를 함께 세면 감소한다.
+중첩·경계: dot는 present/eps lookup으로 분기; BLOCK도 present/eps가 구분된다. find_non_overloaded의 결과가 하나라는 조건에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-072] $add_constructorDef_i (function)
+original: $add_constructorDef_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:238-239
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:243-247
+named functions: $add_map
+relation premises: (none)
+진행·호출: GLOBAL.CONSTRUCTOR를 add_map으로 갱신한다.
+중첩·경계: 한 절. key collision 정책은 별도 기능 계약이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-073] $add_constructorDefs_i (function)
+original: $add_constructorDefs_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:240-241
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:249-249 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:250-255
+named functions: $add_constructorDef_i, $add_constructorDefs_i
+relation premises: (none)
+진행·호출: callableId/constructorDef 두 리스트의 head 삽입 후 tail 재귀한다.
+중첩·경계: eps/eps와 cons/cons만 지원하며 길이 mismatch는 부분 정의이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-074] $find_var_i (function)
+original: $find_var_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:263-264
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:266-267 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:268-269 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:270-271 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:272-274 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:275-276 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:277-279
+named functions: $find_map, $find_maps, $find_var_i
+relation premises: (none)
+진행·호출: LOCAL find_maps 실패 시 BLOCK, BLOCK find_map 실패 시 GLOBAL로 이동한다. cursor 순위가 감소한다.
+중첩·경계: present value와 eps guard가 분기를 나눈다. dot-prefixed 이름은 바로 GLOBAL; GLOBAL miss의 fallback 값은 없다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-075] $find_typeDef_i (function)
+original: $find_typeDef_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:283-284
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:286-287 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:288-289
+named functions: $find_map
+relation premises: (none)
+진행·호출: _NAME/dot 두 이름 표기를 모두 GLOBAL.TYPE find_map으로 보낸다.
+중첩·경계: 서로 다른 prefix constructor이며 cursor는 무시한다. option 결과를 그대로 반환한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-076] $find_constructorDef_i (function)
+original: $find_constructorDef_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:293-295
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:297-302 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:303-308
+named functions: $callTargetKey, $find_overloaded, $parameterListIR_of_constructorDef
+relation premises: (none)
+진행·호출: _NAME/dot 모두 callTargetKey를 만든 뒤 find_overloaded에 parameterListIR_of_constructorDef를 함수 인수로 전달한다.
+중첩·경계: prefix 두 형태 구분. 직접 재귀는 없지만 overload search/parameter alignment의 전체 종료성은 이번 범위 밖이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-077] $subst_type_i (function)
+original: $subst_type_i
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:314-315
+all clauses: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:317-317 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:318-320 | spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:321-325
+named functions: $extend_map, $subst_typeIR
+relation premises: (none)
+진행·호출: GLOBAL identity; BLOCK은 subst_typeIR, LOCAL은 block/local theta를 extend_map한 뒤 subst_typeIR이다.
+중첩·경계: cursor별 절 구분. 자기 재귀 없음. type substitution 내부의 진행은 외부 helper 근거가 필요하다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-078] Expr_inst (relation)
+original: Expr_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:5-10
+all clauses: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:17-20 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:22-23 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:25-26 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:32-34 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:38-39 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:44-46 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:53-58 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:60-63 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:65-69 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:71-74 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:76-80 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:88-93 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:95-100 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:106-109 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:117-118 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:126-129 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:131-134 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:143-146 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:148-151 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:160-163 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:172-176 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:178-183 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:189-194 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:196-201 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:203-208 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:210-215 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:223-231 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:233-241 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:250-255 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:257-262 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:270-284 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:297-302 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:304-311 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:313-321 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:326-333 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:338-340
+named functions: $add_store, $assoc_, $bin_op, $bitacc_offset_op, $bitacc_range_op, $cast_op, $find_typeDef_i, $find_var_i, $is_monomorphic_typeDefIR, $ite, $nat_of_integerValue, $sizeof, $typeIR_of_typeDefIR, $typeParameterListIR_of_typeDefIR, $type_of_typedExpressionIR, $un_op, $unroll_typeIR
+relation premises: Constructor_call, Constructor_inst, Expr_inst, Exprs_inst
+진행·호출: 36개 실제 규칙을 읽었다. unary/binary/ternary/access/괄호는 하위 expression에 재귀하며 Exprs_inst는 원소열을 처리한다. constructor 표현식은 환경에서 얻은 constructor를 실행하므로 단순 AST 감소 증명을 넘는다.
+중첩·경계: short-circuit/ternary는 boolean 결과로 분기한다. member/index는 결과 constructor와 bound guard를 본다. range와 offset(7.04:250–262)은 둘 다 ':' head인 구체 overlap 후보이며 별도 후보 기록을 따른다.
+기존 메커니즘 연결: 7.04:53–58의 bin_op 경로는 기존 width-zero arithmetic에 연결된다. 이번 range/offset concrete 후보는 W/D literal만 사용해 그 decoder 문제를 피한다. source overlap은 별도 미확정이다.
+별도 기능 메모: overlap 후보는 아직 새 합류성 결함으로 확정하지 않았다.
+
+[SI-079] Exprs_inst (relation)
+original: Exprs_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:12-17
+all clauses: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:349-350 | spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:352-356
+named functions: (none)
+relation premises: Expr_inst, Exprs_inst
+진행·호출: head Expr_inst 후 tail Exprs_inst로 유한 리스트가 줄어든다. store는 순서대로 전달한다.
+중첩·경계: eps/cons 구분. head evaluator의 비종료는 리스트 길이 감소만으로 제거되지 않는다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-080] Argument_inst (relation)
+original: Argument_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:23-28
+all clauses: spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:9-11 | spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:15-17
+named functions: (none)
+relation premises: Expr_inst
+진행·호출: positional 또는 name=value argument에서 내부 typed expression을 Expr_inst에 한 번 전달한다.
+중첩·경계: 두 argument 형태 구분. placeholder/미지원 argument는 별도 적용성 경계이다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-081] DirectApplicationStmt_inst (relation)
+original: DirectApplicationStmt_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:34-40
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:26-56
+named functions: $add_store, $concat_text, $enter_path_i, $flatten_prefixedNameIR, $fresh_typeId
+relation premises: Constructor_call, Constructor_inst
+진행·호출: constructor lookup/call 후 fresh_typeId, concat_text로 이름을 만들고 store에 객체를 넣어 constant+call로 desugar한다. 직접 자기 재귀 없음.
+중첩·경계: 한 절. constructor 본문 재진입/인자 정렬 및 fresh 생성에 의존한다. 새로 만든 block을 이 절이 다시 instantiate하지는 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: fresh 이름 생성의 효과를 원문 수준 순수 함수 증명으로 간주하지 않는다.
+
+[SI-082] Stmt_inst (relation)
+original: Stmt_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:42-48
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:9-10 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:14-15 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:19-20 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:58-65 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:69-70 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:74-75 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:80-88 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:97-102 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:104-114 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:124-133 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:143-151 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:153-161 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:166-167 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:171-172 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:225-230
+named functions: $enter_i, $exit_i
+relation premises: Block_inst, DirectApplicationStmt_inst, Stmt_inst, SwitchCases_inst
+진행·호출: 15개 규칙을 읽었다. IF 양 branch, FOR body, block elements, switch cases의 syntax 부분트리를 instantiate한다. FOR 조건에 따라 body를 반복 실행하는 규칙은 아니다.
+중첩·경계: statement 형태별 분기; IF/ELSE와 FOR 세 문법을 구분한다. direct application은 Constructor_call에 의존한다. return/block은 LOCAL 한정이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 조건/assignment/call을 runtime 실행하는 단계가 아니다. context/store 처리의 기능 계약과 종료성을 구분한다.
+
+[SI-083] BlockElementStmt_inst (relation)
+original: BlockElementStmt_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:50-57
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:245-249 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:251-253 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:255-259
+named functions: (none)
+relation premises: ConstDecl_inst, Stmt_inst
+진행·호출: constant는 ConstDecl_inst, variable은 identity, statement는 LOCAL Stmt_inst에 위임한다.
+중첩·경계: 세 declaration/statement 종류를 구분한다. 동일 subtree dispatch만으로 상호 재귀 전체의 감소를 증명하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-084] BlockElementStmtList_inst (relation)
+original: BlockElementStmtList_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:59-66
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:267-268 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:270-279
+named functions: (none)
+relation premises: BlockElementStmtList_inst, BlockElementStmt_inst
+진행·호출: head을 instantiate한 뒤 tail에 재귀한다. IC/STO가 커져도 입력 element count는 줄어든다.
+중첩·경계: eps/cons 구분. 하위 Stmt_inst/constructor 호출은 별도 의존성이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-085] Block_inst (relation)
+original: Block_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:68-75
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:288-293
+named functions: (none)
+relation premises: BlockElementStmtList_inst
+진행·호출: block wrapper를 벗겨 내부 BlockElementStmtList_inst를 처리하고 wrapper를 재구성한다.
+중첩·경계: 한 절. Stmt_inst와 상호 호출하지만 돌아오는 statement는 더 작은 block element에서 유래한다는 syntax 진행 관찰이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-086] ExternMethod_inst (relation)
+original: ExternMethod_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:81-83
+all clauses: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:9-20 | spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:24-35
+named functions: $add_callableDef_overload_i, $callableId_IR
+relation premises: (none)
+진행·호출: abstract/non-abstract prototype을 callableId와 EXTERN_METHOD 정의로 바꾸어 BLOCK에 삽입한다. 본문 실행/자기 재귀 없음.
+중첩·경계: ABSTRACT token으로 두 절 구분. 중복 signature는 add_callableDef_overload_i guard에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-087] ExternMethods_inst (relation)
+original: ExternMethods_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:85-89
+all clauses: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:44-45 | spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:47-50
+named functions: (none)
+relation premises: ExternMethod_inst, ExternMethods_inst
+진행·호출: ExternMethod_inst(head) 뒤 tail 재귀한다.
+중첩·경계: eps/cons 구분. 동일 signature 중복은 실패 경계이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-088] ParserStmt_inst (relation)
+original: ParserStmt_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:95-102
+all clauses: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:9-13 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:17-19 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:23-28 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:32-37 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:41-46 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:52-59 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:63-71 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:80-85 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:87-98
+named functions: (none)
+relation premises: ConstDecl_inst, DirectApplicationStmt_inst, ParserStmt_inst, ParserStmts_inst, Stmt_inst
+진행·호출: constant/variable/일반 statement dispatch, direct application desugar, parser block/IF 하위 statement에 재귀한다.
+중첩·경계: 9개 규칙의 constructor 분기. parser IF는 branch syntax를 instantiate하며 조건에 따른 runtime loop가 아니다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: parserBlock에 enter/exit frame이 없는 사실은 scope 기능 계약이며 새 property 결함으로 세지 않는다.
+
+[SI-089] ParserStmts_inst (relation)
+original: ParserStmts_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:104-111
+all clauses: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:108-109 | spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:111-117
+named functions: (none)
+relation premises: ParserStmt_inst, ParserStmts_inst
+진행·호출: ParserStmt_inst(head) 뒤 tail 재귀하며 context/store를 전달한다.
+중첩·경계: eps/cons 구분. 내부 constructor call 종료성은 별도이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-090] ParserState_inst (relation)
+original: ParserState_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:113-120
+all clauses: spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:9-22
+named functions: $add_parserState_i
+relation premises: ParserStmts_inst
+진행·호출: state 내부 statement list를 instantiate하고 add_parserState_i로 저장한다. transitionStatementIR는 그대로 보존한다.
+중첩·경계: 단일 절. state 이름 중복은 add_parserState_i에서 거부될 수 있다. transition cycle을 따라 재귀하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-091] ParserStates_inst (relation)
+original: ParserStates_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:122-129
+all clauses: spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:31-32 | spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:34-40
+named functions: (none)
+relation premises: ParserState_inst, ParserStates_inst
+진행·호출: state 하나를 처리하고 state list tail에 재귀한다.
+중첩·경계: eps/cons 구분. parser runtime state-transition graph의 cycle과 이 순회를 혼동하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-092] ParserLocalDecl_inst (relation)
+original: ParserLocalDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:131-138
+all clauses: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:9-13 | spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:17-22 | spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:26-28 | spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:34-53
+named functions: $add_store, $nat_of_integerValue, $subst_type_i
+relation premises: ConstDecl_inst, Expr_inst, InstDecl_inst
+진행·호출: constant/instance/variable을 dispatch; VALUE_SET은 size Expr_inst, nat 변환, type substitution, store insert를 한다.
+중첩·경계: 4개 declaration 형태 구분. size의 음수/width-zero conversion과 constructor 호출은 하위 연산 경계이다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 7.09.3:44의 typeIR_subst가 결과 typeIR_set(51)에 쓰이지 않는다. 기능 검토 후보, 오류 확정 아님.
+
+[SI-093] ParserLocalDecls_inst (relation)
+original: ParserLocalDecls_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:140-147
+all clauses: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:62-63 | spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:65-74
+named functions: (none)
+relation premises: ParserLocalDecl_inst, ParserLocalDecls_inst
+진행·호출: local declaration head 처리 후 tail 재귀한다.
+중첩·경계: eps/cons 구분; head가 constructor를 다시 부르는 경로는 별도 확인 대상이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-094] TableAction_inst (relation)
+original: TableAction_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:153-158
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:8-25 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:27-48 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:50-71
+named functions: $find_callableDef_non_overload_i, $ite, $join_text, $name_annotation, $starts_with, $strip_prefix
+relation premises: (none)
+진행·호출: action lookup 후 annotation present+dot, present+non-dot, absent에 따라 control-plane name을 만든다. 자기 재귀 없음.
+중첩·경계: optional present/eps 및 starts_with/부정으로 세 절 구분. strip_prefix의 pattern은 고정 '.'로 비어 있지 않다.
+기존 메커니즘 연결: strip_prefix(nameIR_anno,".")는 비재귀 builtin이고 고정 nonempty pattern이다. strip_prefix_rec 빈 패턴 메커니즘의 증인이 아니다.
+별도 기능 메모: strip_prefix_rec 호출이 아니며 기존 빈 패턴 메커니즘을 여기서 주장하지 않는다.
+
+[SI-095] TableActions_inst (relation)
+original: TableActions_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:160-166
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:81-82 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:84-90
+named functions: (none)
+relation premises: TableAction_inst, TableActions_inst
+진행·호출: head TableAction_inst 후 tail 재귀; 입력 action count가 감소한다.
+중첩·경계: eps/cons 구분. 현재 TableAction_inst 세 절은 store를 그대로 반환한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 7.10.1:86 결론은 STO_1, tail 결과는 STO_2이다. 현재 child가 store-preserving이라 관찰 차이가 생기는지는 미확인; 별도 기능 메모.
+
+[SI-096] TableProperty_inst (relation)
+original: TableProperty_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:168-174
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:101-102 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:106-111 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:115-116 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:120-121 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:127-134 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:136-140
+named functions: $enter_path_i
+relation premises: Expr_inst, TableActions_inst
+진행·호출: keys/default/entries/custom-const는 보존; actions는 목록 순회, custom expression은 Expr_inst 후 CUSTOM_CONST로 바꾼다.
+중첩·경계: 6개 property 형태 구분. CUSTOM과 CUSTOM_CONST token을 구분한다. 자기 재귀 없음.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-097] TableProperties_inst (relation)
+original: TableProperties_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:176-182
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:150-151 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:153-159
+named functions: (none)
+relation premises: TableProperties_inst, TableProperty_inst
+진행·호출: head property 처리 후 tail 재귀, STO_0->STO_1->STO_2를 전달한다.
+중첩·경계: eps/cons 구분. custom expression이나 constructor의 종료성은 별도 의존성이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-098] ControlLocalDecl_inst (relation)
+original: ControlLocalDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:184-191
+all clauses: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:9-13 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:17-22 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:26-28 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:32-36 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:43-69 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:71-99
+named functions: $add_store, $add_var_i, $enter_i, $inherit_i, $init_table, $name_annotation, $name_annotation_default
+relation premises: ActionDecl_inst, ConstDecl_inst, InstDecl_inst, TableProperties_inst
+진행·호출: constant/instance/variable/action dispatch; table은 properties instantiate, init_table, annotation/store binding을 처리한다.
+중첩·경계: table 두 규칙은 name annotation eps/present로 구분한다. 이 guard 전 호출들의 종료성을 따로 전제해야 한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: annotation 존재 시 store에 두 key를 추가하는 동작의 적합성은 기능 범위이다.
+
+[SI-099] ControlLocalDecls_inst (relation)
+original: ControlLocalDecls_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:193-200
+all clauses: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:109-110 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:112-120 | spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:122-131
+named functions: (none)
+relation premises: ControlLocalDecl_inst, ControlLocalDecls_inst
+진행·호출: head optional 결과를 버리거나 붙인 뒤 tail에 재귀한다.
+중첩·경계: eps/cons 및 head 결과 none/some으로 분기한다. 옵션 분리가 유일함은 하위 relation의 결정성에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-100] ConstDecl_inst (relation)
+original: ConstDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:206-211
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:11-14
+named functions: $add_var_i
+relation premises: (none)
+진행·호출: _VALUE value가 이미 있는 constant를 add_var_i로 넣는다. Expr_inst를 다시 호출하지 않는다.
+중첩·경계: 한 절; 아직 expression인 initializer에는 적용되지 않는다. cursor/duplicate id 경계는 add_var_i에 있다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-101] InstDecl_inst (relation)
+original: InstDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:213-219
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:100-139 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:141-166
+named functions: $add_store, $add_var_i, $enter_path_i, $flatten_objectInitializerOptIR, $inherit_i, $merge_externMethodDefEnvs, $merge_frames, $name_annotation_default
+relation premises: Constructor_call, Constructor_inst, ObjectDecls_inst
+진행·호출: Constructor_inst/Constructor_call 후 extern이면 object initializer list를 instantiate하고 frame/method map을 병합한다. non-extern은 store/ref binding한다.
+중첩·경계: externObject pattern과 그 부정으로 두 규칙을 나눈다. constructor를 환경에서 다시 얻으므로 전체 recursion의 strict input-subterm 감소는 미확립이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: extern과 non-extern의 annotation/path 사용 차이는 별도 기능 계약이다.
+
+[SI-102] FuncDecl_inst (relation)
+original: FuncDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:221-226
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:180-193
+named functions: $add_callableDef_overload_i, $callableId_IR
+relation premises: (none)
+진행·호출: callableId를 만들고 FUNCTION body를 평가하지 않은 채 overloaded 환경에 저장한다.
+중첩·경계: 단일 절. parameter list iteration과 duplicate signature check에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 함수 body의 runtime recursion을 이 declaration-loading 규칙의 직접 recursion으로 세지 않는다.
+
+[SI-103] ActionDecl_inst (relation)
+original: ActionDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:228-233
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:204-210
+named functions: $add_callableDef_non_overload_i, $callableId_IR
+relation premises: (none)
+진행·호출: callableId를 만들고 ACTION body를 그대로 non-overloaded callable 환경에 저장한다.
+중첩·경계: 단일 절. 이름 충돌/지원 cursor는 insertion helper가 결정한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-104] Decl_inst (relation)
+original: Decl_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:235-241
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:16-20 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:169-174 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:195-198 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:212-215 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:220-225 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:230-234 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:242-253 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:298-319 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:321-347 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:357-370 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:379-393 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:406-415 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:419-432 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:439-448 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:455-464 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:471-480 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:492-497 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:499-516 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:518-536 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:541-546 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:554-563 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:571-580 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:588-602
+named functions: $add_callableDef_overload_i, $add_constructorDef_i, $add_constructorDefs_i, $add_typeDef_i, $add_vars_i, $callableId_IR, $callableId_of_externConstructorPrototypeIR, $callableId_of_externMethodPrototypeIR, $concat_text, $constructor_of_externConstructorPrototypeIR, $diff_set, $dom_map, $empty_store, $find_typeDef_i, $is_monomorphic_typeDefIR, $specialize_typeDefIR, $typeIR_of_parameterIR, $typeIR_of_typeDefIR, $typeParameterListIR_of_typeDefIR, $type_of_externMethodPrototypeIR
+relation premises: ActionDecl_inst, ConstDecl_inst, Decl_inst, FuncDecl_inst, InstDecl_inst
+진행·호출: 23개 실제 규칙을 읽었다. 대부분 환경 등록/유한 field iteration이며 derived TYPEDEF만 strict derived declaration에 자기 재귀한다. instance는 InstDecl_inst에 의존한다.
+중첩·경계: declaration constructor로 분기; extern constructor 목록 eps/!=eps, derived typedef mono/부정으로 구분한다. 새 type-id diff가 singleton이어야 하는 경계가 있다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: prose output 번호 등 문서 적합성은 property 결함으로 세지 않는다.
+
+[SI-105] Decls_inst (relation)
+original: Decls_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:243-249
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:609-610 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:612-616
+named functions: (none)
+relation premises: Decl_inst, Decls_inst
+진행·호출: head Decl_inst 후 declaration tail에 재귀한다.
+중첩·경계: eps/cons 구분. 환경이 커지는 것과 입력 목록 감소를 구분하며 nested instantiation까지 단독 증명하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-106] Program_inst (relation)
+original: Program_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:251-256
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:623-630
+named functions: $empty_instContext, $empty_store
+relation premises: Decls_inst, Program_ok
+진행·호출: Program_ok로 typecheck한 다음 empty context/store에서 Decls_inst를 호출한다.
+중첩·경계: 한 절. Program_ok는 이 범위 밖의 큰 dependency이며 원 P4 전체 종료성을 여기서 주장하지 않는다.
+기존 메커니즘 연결: Program_ok와 instantiation의 넓은 의존성에 기존 decoder가 포함될 수 있으나 이 scope review가 전체 root의 비종료 도달성을 증명하지 않는다.
+별도 기능 메모: 없음.
+
+[SI-107] Copy_in_argument_inst (relation)
+original: Copy_in_argument_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:263-267
+all clauses: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:9-17
+named functions: $add_var_i, $enter_path_i
+relation premises: Argument_inst
+진행·호출: caller path를 parameter id로 확장하고 Argument_inst한 값을 callee add_var_i한다.
+중첩·경계: 한 절. caller argument expression의 constructor 재진입 가능성은 별도이다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-108] Copy_in_inst (relation)
+original: Copy_in_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:269-276
+all clauses: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:20-23 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:25-36
+named functions: (none)
+relation premises: Copy_in_argument_inst, Copy_in_inst
+진행·호출: argument/id 두 리스트의 head copy-in 뒤 두 tail에 재귀한다.
+중첩·경계: eps/eps와 cons/cons 구분. 리스트 길이 mismatch 또는 duplicate callee id는 실패 경계이다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-109] Copy_in_argument_inst_default (relation)
+original: Copy_in_argument_inst_default
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:278-282
+all clauses: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:40-49 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:51-56
+named functions: $add_var_i, $enter_path_i
+relation premises: Expr_inst
+진행·호출: expression initializer는 Expr_inst 후 add_var_i; _VALUE initializer는 바로 삽입한다.
+중첩·경계: 두 initializer constructor가 구분된다. initializer가 없는 parameter에는 절이 없다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-110] Copy_in_inst_default (relation)
+original: Copy_in_inst_default
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:284-291
+all clauses: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:60-63 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:65-76
+named functions: (none)
+relation premises: Copy_in_argument_inst_default, Copy_in_inst_default
+진행·호출: parameter head default copy-in 뒤 tail 재귀한다.
+중첩·경계: eps/cons 구분. default expression evaluation의 종료성을 따로 전제한다.
+기존 메커니즘 연결: Expr_inst의 연산/cast 또는 signed nat conversion을 통해 기존 width-zero decoder에 간접 의존할 수 있다. 개별 root의 새 source-feasibility witness나 독립 defect 수는 아니다.
+별도 기능 메모: 없음.
+
+[SI-111] Constructor_inst (relation)
+original: Constructor_inst
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:298-307
+all clauses: spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:6-13 | spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:15-23 | spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:25-35
+named functions: $find_constructorDef_i, $find_typeDef_i, $resolve_type_alias
+relation premises: (none)
+진행·호출: type lookup none, non-typedef present, typedef alias의 세 경로로 constructor를 찾는다. alias는 resolve_type_alias를 부르고 relation 자기 재귀는 없다.
+중첩·경계: none/present 및 typedef subtype 부정/positive pattern 분리. alias 분기는 explicit type arguments가 eps여야 한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: alias 해석 및 overload 선택의 총성은 별도 helper 검토가 필요하다.
+
+[SI-112] Constructor_call (relation)
+original: Constructor_call
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:309-318
+all clauses: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:90-134 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:143-187 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:196-243 | spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:249-281
+named functions: $align_parameterListIR, $find_map, $id_of_parameterIR, $inherit_i, $init_objectState
+relation premises: Block_inst, ControlLocalDecls_inst, Copy_in_inst, Copy_in_inst_default, ExternMethods_inst, ParserLocalDecls_inst, ParserStates_inst
+진행·호출: 4개 constructor subtype별로 type binding/align/copy-in을 수행한다. parser/control은 local decls와 state/body를 instantiate한다. 환경 lookup을 통한 재진입에서는 constructor AST가 감소한다고 단정할 수 없다.
+중첩·경계: EXTERN/PARSER/CONTROL/PACKAGE로 분기. type/argument count, defaults/optionals, duplicate IDs가 경계이다. EXTERN은 clause 없는 init_objectState를 요구한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: extern/parser/control의 default copy-in은 STO_0를 받고 package는 STO_1을 받는다(115/169/222 vs274). store 보존 적합성은 기능 후보이며 새 property 결함 아님.
+
+[SI-113] SwitchCase_inst (relation)
+original: SwitchCase_inst
+declaration: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:179-185
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:191-195 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:197-199
+named functions: (none)
+relation premises: Stmt_inst
+진행·호출: block이 있으면 Stmt_inst로 하위 block을 처리하고 없으면 label만 보존한다.
+중첩·경계: block present/absent 구분. label을 평가하거나 switch를 반복 실행하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-114] SwitchCases_inst (relation)
+original: SwitchCases_inst
+declaration: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:204-210
+all clauses: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:213-214 | spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:216-222
+named functions: (none)
+relation premises: SwitchCase_inst, SwitchCases_inst
+진행·호출: head case 처리 뒤 tail 재귀한다.
+중첩·경계: eps/cons 구분. Stmt_inst의 nested constructor 의존성은 별도이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-115] $merge_frames (function)
+original: $merge_frames
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:29-30
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:32-33
+named functions: $adds_map
+relation premises: (none)
+진행·호출: 두 번째 map의 finite key/value 목록을 adds_map에 전달한다. 자기 재귀 없음.
+중첩·경계: 한 절; duplicate keys/overwrite 정책은 map builtin에 의존한다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-116] $merge_externMethodDefEnvs (function)
+original: $merge_externMethodDefEnvs
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:37-40
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:42-43 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:44-58
+named functions: $merge_externMethodDefEnvs, $update_map
+relation premises: (none)
+진행·호출: 두 번째 환경의 FUNCTION head를 EXTERN_METHOD로 변환·update하고 tail map에 자기 재귀한다.
+중첩·경계: empty/cons 구분. cons의 callableDef가 FUNCTION이 아니면 match가 실패한다. update할 key 존재 여부도 builtin 계약이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 모든 callableDef subtype을 처리하는 total merge라고 주장하지 않는다.
+
+[SI-117] ObjectDecl_inst (relation)
+original: ObjectDecl_inst
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:60-64
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:67-70 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:72-77
+named functions: (none)
+relation premises: FuncDecl_inst, InstDecl_inst
+진행·호출: function은 BLOCK FuncDecl_inst, instance는 GLOBAL InstDecl_inst에 위임한다.
+중첩·경계: 두 object-declaration 형태 구분. 자기 재귀 없음; instance의 constructor dependency는 그대로 남는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: instance에서 GLOBAL을 쓰는 scope 정책은 별도 기능 의미이다.
+
+[SI-118] ObjectDecls_inst (relation)
+original: ObjectDecls_inst
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:80-84
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:87-88 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:90-96
+named functions: (none)
+relation premises: ObjectDecl_inst, ObjectDecls_inst
+진행·호출: head ObjectDecl_inst 후 list tail에 재귀한다.
+중첩·경계: eps/cons 구분. extern initializer 안의 nested instance가 환경 constructor를 다시 호출할 수 있어 전체 SCC 감소는 미확립이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-119] $callableId_of_externMethodPrototypeIR (function)
+original: $callableId_of_externMethodPrototypeIR
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:257-260
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:262-264 | spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:265-267
+named functions: $callableId_IR
+relation premises: (none)
+진행·호출: 일반/ABSTRACT prototype에서 name과 parameters를 추출해 callableId_IR 호출한다.
+중첩·경계: ABSTRACT 유무 두 constructor 구분. 자기 재귀 없음.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-120] $callableId_of_externConstructorPrototypeIR (function)
+original: $callableId_of_externConstructorPrototypeIR
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:269-272
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:274-276
+named functions: $callableId_IR
+relation premises: (none)
+진행·호출: constructor prototype에서 name/parameters를 추출해 callableId_IR 호출한다.
+중첩·경계: 한 절. inferred type parameter 목록은 id 생성에 쓰지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-121] $constructor_of_externConstructorPrototypeIR (function)
+original: $constructor_of_externConstructorPrototypeIR
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:278-284
+all clauses: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:286-295
+named functions: (none)
+relation premises: (none)
+진행·호출: explicit와 inferred type parameter 목록을 concatenate하고 EXTERN constructor를 만든다.
+중첩·경계: 단일 절. method/prototype body를 instantiate하거나 재귀 호출하지 않는다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+
+[SI-122] $init_table (function)
+original: $init_table
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:166-166
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:193-212
+named functions: $filter_, $init_tableEntries, $init_tableKeys
+relation premises: (none)
+진행·호출: init_tableKeys/Entries와 finite filter_로 actions/default/custom properties를 분리해 record를 만든다.
+중첩·경계: actions/default는 각각 singleton이어야 한다. 중복/누락 시 pattern failure 가능; filter mask는 동일 입력 목록에서 생성되어 길이가 같다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 부분성은 비종료 결함과 구분한다.
+
+[SI-123] $init_tableKeys (function)
+original: $init_tableKeys
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:167-167
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:170-174 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:175-179
+named functions: $filter_
+relation premises: (none)
+진행·호출: filter_ 결과가 singleton이면 그 key property, eps이면 empty KEY를 반환한다.
+중첩·경계: singleton/eps guard 분리; 두 개 이상 key property에는 절이 없다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 중복 key property 처리 계약은 별도이다.
+
+[SI-124] $init_tableEntries (function)
+original: $init_tableEntries
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:168-168
+all clauses: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:181-185 | spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:186-191
+named functions: $filter_
+relation premises: (none)
+진행·호출: filter_ 결과 singleton이면 그대로, eps이면 empty ENTRIES를 만든다.
+중첩·경계: singleton/eps 분리; 여러 entries property는 부분 정의이다.
+기존 메커니즘 연결: 직접 strip_rec/bitstr_to_int 호출은 없다. 간접 호출 전체의 종료성은 여기서 증명하지 않았다.
+별도 기능 메모: 없음.
+

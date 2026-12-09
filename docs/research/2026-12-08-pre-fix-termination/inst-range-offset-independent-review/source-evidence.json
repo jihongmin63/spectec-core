@@ -1,0 +1,1661 @@
+{
+  "main_manifest_sha256": "ebf43d0e4207a5212ac51cb1bfd087f40f4becb52d87e16d27331fa7373136d7",
+  "files": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec",
+      "sha256": "29e17ea33e3779317b2844666c8d8e37ff27ea6f664659e64b6261f3df6e4399",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 5,
+          "last_line": 10,
+          "lines": [
+            {
+              "number": 5,
+              "text": "relation Expr_inst:"
+            },
+            {
+              "number": 6,
+              "text": "  cursor instContext store |- typedExpressionIR : store value"
+            },
+            {
+              "number": 7,
+              "text": "  hint(input %0 %1 %2 %3)"
+            },
+            {
+              "number": 8,
+              "text": "  hint(prose_in \"compile-time evaluation of\" %3#"
+            },
+            {
+              "number": 9,
+              "text": "                \", under context\" %1 \"and store\" %2 \"at\" %0)"
+            },
+            {
+              "number": 10,
+              "text": "  hint(prose_out \"store\" %4 \"and\" %5)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 22,
+          "last_line": 23,
+          "lines": [
+            {
+              "number": 22,
+              "text": "rule Expr_inst/integerLiteral:"
+            },
+            {
+              "number": 23,
+              "text": "  p IC STO |- integerLiteral '#' _ : STO integerLiteral"
+            }
+          ]
+        },
+        {
+          "first_line": 245,
+          "last_line": 262,
+          "lines": [
+            {
+              "number": 245,
+              "text": ";;;;; syntax sliceAccessExpressionIR ="
+            },
+            {
+              "number": 246,
+              "text": ";;;;;; typedExpressionIR `[ typedExpressionIR ':' typedExpressionIR ]"
+            },
+            {
+              "number": 247,
+              "text": ";;;;;; typedExpressionIR `[ typedExpressionIR '+': typedExpressionIR ]"
+            },
+            {
+              "number": 248,
+              "text": ""
+            },
+            {
+              "number": 249,
+              "text": ""
+            },
+            {
+              "number": 250,
+              "text": "rule Expr_inst/range:"
+            },
+            {
+              "number": 251,
+              "text": "  p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' _"
+            },
+            {
+              "number": 252,
+              "text": "              : STO_3 $bitacc_range_op(value_base, value_hi, value_lo)"
+            },
+            {
+              "number": 253,
+              "text": "  -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base"
+            },
+            {
+              "number": 254,
+              "text": "  -- Expr_inst: p IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi"
+            },
+            {
+              "number": 255,
+              "text": "  -- Expr_inst: p IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo"
+            },
+            {
+              "number": 256,
+              "text": ""
+            },
+            {
+              "number": 257,
+              "text": "rule Expr_inst/offset:"
+            },
+            {
+              "number": 258,
+              "text": "  p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_l ':' typedExpressionIR_w `]) '#' _"
+            },
+            {
+              "number": 259,
+              "text": "              : STO_3 $bitacc_offset_op(value_base, value_l, value_w)"
+            },
+            {
+              "number": 260,
+              "text": "  -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base"
+            },
+            {
+              "number": 261,
+              "text": "  -- Expr_inst: p IC STO_1 |- typedExpressionIR_l : STO_2 value_l"
+            },
+            {
+              "number": 262,
+              "text": "  -- Expr_inst: p IC STO_2 |- typedExpressionIR_w : STO_3 value_w"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+      "sha256": "199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 7,
+          "last_line": 35,
+          "lines": [
+            {
+              "number": 7,
+              "text": "syntax globalInstLayer ="
+            },
+            {
+              "number": 8,
+              "text": "  { CONSTRUCTOR constructorDefEnv,"
+            },
+            {
+              "number": 9,
+              "text": "    TYPE typeDefEnv,"
+            },
+            {
+              "number": 10,
+              "text": "    CALLABLE callableDefEnv,"
+            },
+            {
+              "number": 11,
+              "text": "    FRAME frame }"
+            },
+            {
+              "number": 12,
+              "text": ""
+            },
+            {
+              "number": 13,
+              "text": ";; Block Layer"
+            },
+            {
+              "number": 14,
+              "text": ""
+            },
+            {
+              "number": 15,
+              "text": "syntax blockInstLayer ="
+            },
+            {
+              "number": 16,
+              "text": "  { TYPE theta,"
+            },
+            {
+              "number": 17,
+              "text": "    CALLABLE callableDefEnv,"
+            },
+            {
+              "number": 18,
+              "text": "    STATE stateEnv,"
+            },
+            {
+              "number": 19,
+              "text": "    FRAME frame }"
+            },
+            {
+              "number": 20,
+              "text": ""
+            },
+            {
+              "number": 21,
+              "text": ";; Local layer"
+            },
+            {
+              "number": 22,
+              "text": ""
+            },
+            {
+              "number": 23,
+              "text": "syntax localInstLayer ="
+            },
+            {
+              "number": 24,
+              "text": "  { TYPE theta,"
+            },
+            {
+              "number": 25,
+              "text": "    FRAMES frame* }"
+            },
+            {
+              "number": 26,
+              "text": ""
+            },
+            {
+              "number": 27,
+              "text": ";;"
+            },
+            {
+              "number": 28,
+              "text": ";; Instantiation context"
+            },
+            {
+              "number": 29,
+              "text": ";;"
+            },
+            {
+              "number": 30,
+              "text": ""
+            },
+            {
+              "number": 31,
+              "text": "syntax instContext ="
+            },
+            {
+              "number": 32,
+              "text": "  { PATH objectId,"
+            },
+            {
+              "number": 33,
+              "text": "    GLOBAL globalInstLayer,"
+            },
+            {
+              "number": 34,
+              "text": "    BLOCK blockInstLayer,"
+            },
+            {
+              "number": 35,
+              "text": "    LOCAL localInstLayer }"
+            }
+          ]
+        },
+        {
+          "first_line": 43,
+          "last_line": 64,
+          "lines": [
+            {
+              "number": 43,
+              "text": "dec $empty_instContext : instContext"
+            },
+            {
+              "number": 44,
+              "text": "  hint(prose_in \"an empty instantiation context\")"
+            },
+            {
+              "number": 45,
+              "text": ""
+            },
+            {
+              "number": 46,
+              "text": "def $empty_instContext = IC"
+            },
+            {
+              "number": 47,
+              "text": "  -- if globalInstLayer"
+            },
+            {
+              "number": 48,
+              "text": "      = { CONSTRUCTOR $empty_constructorDefEnv,"
+            },
+            {
+              "number": 49,
+              "text": "          TYPE $empty_typeDefEnv,"
+            },
+            {
+              "number": 50,
+              "text": "          CALLABLE $empty_callableDefEnv,"
+            },
+            {
+              "number": 51,
+              "text": "          FRAME $empty_frame }"
+            },
+            {
+              "number": 52,
+              "text": "  -- if blockInstLayer"
+            },
+            {
+              "number": 53,
+              "text": "      = { TYPE $empty_theta,"
+            },
+            {
+              "number": 54,
+              "text": "          CALLABLE $empty_callableDefEnv,"
+            },
+            {
+              "number": 55,
+              "text": "          STATE $empty_stateEnv,"
+            },
+            {
+              "number": 56,
+              "text": "          FRAME $empty_frame }"
+            },
+            {
+              "number": 57,
+              "text": "  -- if localInstLayer"
+            },
+            {
+              "number": 58,
+              "text": "      = { TYPE $empty_theta,"
+            },
+            {
+              "number": 59,
+              "text": "          FRAMES ([ $empty_frame ]) }"
+            },
+            {
+              "number": 60,
+              "text": "  -- if IC"
+            },
+            {
+              "number": 61,
+              "text": "      = { PATH ([]),"
+            },
+            {
+              "number": 62,
+              "text": "          GLOBAL globalInstLayer,"
+            },
+            {
+              "number": 63,
+              "text": "          BLOCK blockInstLayer,"
+            },
+            {
+              "number": 64,
+              "text": "          LOCAL localInstLayer }"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+      "sha256": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 7,
+          "last_line": 14,
+          "lines": [
+            {
+              "number": 7,
+              "text": "syntax store = map<objectId, object>"
+            },
+            {
+              "number": 8,
+              "text": ""
+            },
+            {
+              "number": 9,
+              "text": "var STO : store"
+            },
+            {
+              "number": 10,
+              "text": ""
+            },
+            {
+              "number": 11,
+              "text": "dec $empty_store : store"
+            },
+            {
+              "number": 12,
+              "text": "  hint(prose_in \"an empty store\")"
+            },
+            {
+              "number": 13,
+              "text": "def $empty_store = store"
+            },
+            {
+              "number": 14,
+              "text": "  -- if store = $empty_map<objectId, object>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 136,
+          "last_line": 145,
+          "lines": [
+            {
+              "number": 136,
+              "text": "syntax sliceAccessExpressionIR ="
+            },
+            {
+              "number": 137,
+              "text": "  | typedExpressionIR `[ typedExpressionIR ':' typedExpressionIR `]"
+            },
+            {
+              "number": 138,
+              "text": "  | typedExpressionIR `[ typedExpressionIR '+': typedExpressionIR `]"
+            },
+            {
+              "number": 139,
+              "text": ""
+            },
+            {
+              "number": 140,
+              "text": "syntax accessExpressionIR ="
+            },
+            {
+              "number": 141,
+              "text": "  | errorAccessExpressionIR"
+            },
+            {
+              "number": 142,
+              "text": "  | memberAccessExpressionIR"
+            },
+            {
+              "number": 143,
+              "text": "  | indexAccessExpressionIR"
+            },
+            {
+              "number": 144,
+              "text": "  | sliceAccessExpressionIR"
+            },
+            {
+              "number": 145,
+              "text": ""
+            }
+          ]
+        },
+        {
+          "first_line": 176,
+          "last_line": 197,
+          "lines": [
+            {
+              "number": 176,
+              "text": "syntax expressionIR ="
+            },
+            {
+              "number": 177,
+              "text": "  | literalExpressionIR"
+            },
+            {
+              "number": 178,
+              "text": "  | referenceExpressionIR"
+            },
+            {
+              "number": 179,
+              "text": "  | defaultExpressionIR"
+            },
+            {
+              "number": 180,
+              "text": "  | unaryExpressionIR"
+            },
+            {
+              "number": 181,
+              "text": "  | binaryExpressionIR"
+            },
+            {
+              "number": 182,
+              "text": "  | ternaryExpressionIR"
+            },
+            {
+              "number": 183,
+              "text": "  | castExpressionIR"
+            },
+            {
+              "number": 184,
+              "text": "  | dataExpressionIR"
+            },
+            {
+              "number": 185,
+              "text": "  | accessExpressionIR"
+            },
+            {
+              "number": 186,
+              "text": "  | callExpressionIR"
+            },
+            {
+              "number": 187,
+              "text": "  | parenthesizedExpressionIR"
+            },
+            {
+              "number": 188,
+              "text": ""
+            },
+            {
+              "number": 189,
+              "text": "syntax expressionNoteIR = `( typeIR ctk `)"
+            },
+            {
+              "number": 190,
+              "text": "  hint(prose \"a pair of type\" %0 \"and compile-time known-ness\" %1)"
+            },
+            {
+              "number": 191,
+              "text": "  hint(prose_fields \"type\" \"compile-time known-ness\")"
+            },
+            {
+              "number": 192,
+              "text": ""
+            },
+            {
+              "number": 193,
+              "text": "syntax typedExpressionIR ="
+            },
+            {
+              "number": 194,
+              "text": "  expressionIR '#' expressionNoteIR"
+            },
+            {
+              "number": 195,
+              "text": "  hint(print %0)"
+            },
+            {
+              "number": 196,
+              "text": "  hint(prose %0 \"annotated with\" %1)"
+            },
+            {
+              "number": 197,
+              "text": "  hint(prose_fields \"expression\" \"note\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 7,
+          "lines": [
+            {
+              "number": 1,
+              "text": ";;"
+            },
+            {
+              "number": 2,
+              "text": ";; Cursor for scoping"
+            },
+            {
+              "number": 3,
+              "text": ";;"
+            },
+            {
+              "number": 4,
+              "text": ""
+            },
+            {
+              "number": 5,
+              "text": "syntax cursor = GLOBAL | BLOCK | LOCAL"
+            },
+            {
+              "number": 6,
+              "text": ""
+            },
+            {
+              "number": 7,
+              "text": "var p : cursor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+      "sha256": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 1,
+          "last_line": 7,
+          "lines": [
+            {
+              "number": 1,
+              "text": ";;"
+            },
+            {
+              "number": 2,
+              "text": ";; Compile-time known-ness"
+            },
+            {
+              "number": 3,
+              "text": ";;"
+            },
+            {
+              "number": 4,
+              "text": ""
+            },
+            {
+              "number": 5,
+              "text": "syntax ctk = LCTK | CTK | DYN"
+            },
+            {
+              "number": 6,
+              "text": ""
+            },
+            {
+              "number": 7,
+              "text": "dec $join_ctk(ctk, ctk) : ctk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 860,
+          "last_line": 884,
+          "lines": [
+            {
+              "number": 860,
+              "text": "dec $bitacc_range_op(value, value, value) : value"
+            },
+            {
+              "number": 861,
+              "text": "  hint(testgen_ignore)"
+            },
+            {
+              "number": 862,
+              "text": "  hint(prose_in %0 `[ %1 ':' %2 `])"
+            },
+            {
+              "number": 863,
+              "text": ""
+            },
+            {
+              "number": 864,
+              "text": "def $bitacc_range_op(integerValue_b, integerValue_h, integerValue_l) = w W i"
+            },
+            {
+              "number": 865,
+              "text": "  -- if i_b = $int_of_integerValue(integerValue_b)"
+            },
+            {
+              "number": 866,
+              "text": "  -- if i_h = $int_of_integerValue(integerValue_h)"
+            },
+            {
+              "number": 867,
+              "text": "  -- if i_l = $int_of_integerValue(integerValue_l)"
+            },
+            {
+              "number": 868,
+              "text": "  -- if w = $(i_h + 1 - i_l)"
+            },
+            {
+              "number": 869,
+              "text": "  -- if i = $bitacc(i_b, i_h, i_l)"
+            },
+            {
+              "number": 870,
+              "text": ""
+            },
+            {
+              "number": 871,
+              "text": ";;"
+            },
+            {
+              "number": 872,
+              "text": ";; Bitstring access by offset and width"
+            },
+            {
+              "number": 873,
+              "text": ";;"
+            },
+            {
+              "number": 874,
+              "text": ""
+            },
+            {
+              "number": 875,
+              "text": "dec $bitacc_offset_op(value, value, value) : value"
+            },
+            {
+              "number": 876,
+              "text": "  hint(testgen_ignore)"
+            },
+            {
+              "number": 877,
+              "text": "  hint(prose_in %0 `[ %1 '+': %2 `])"
+            },
+            {
+              "number": 878,
+              "text": ""
+            },
+            {
+              "number": 879,
+              "text": "def $bitacc_offset_op(integerValue_b, integerValue_l, integerValue_w) = w W i"
+            },
+            {
+              "number": 880,
+              "text": "  -- if i_b = $int_of_integerValue(integerValue_b)"
+            },
+            {
+              "number": 881,
+              "text": "  -- if i_l = $int_of_integerValue(integerValue_l)"
+            },
+            {
+              "number": 882,
+              "text": "  -- if w = $nat_of_integerValue(integerValue_w)"
+            },
+            {
+              "number": 883,
+              "text": "  -- if i_h = $(i_l + w - 1)"
+            },
+            {
+              "number": 884,
+              "text": "  -- if i = $bitacc(i_b, i_h, i_l)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "sha256": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 32,
+          "last_line": 46,
+          "lines": [
+            {
+              "number": 32,
+              "text": "dec $int_of_integerValue(integerValue) : int"
+            },
+            {
+              "number": 33,
+              "text": "  hint(prose_in \"the integer representation of \" %0)"
+            },
+            {
+              "number": 34,
+              "text": ""
+            },
+            {
+              "number": 35,
+              "text": "def $int_of_integerValue(D i) = i"
+            },
+            {
+              "number": 36,
+              "text": "def $int_of_integerValue(w S i) = $bitstr_to_int(w, i)"
+            },
+            {
+              "number": 37,
+              "text": "def $int_of_integerValue(w W i) = i"
+            },
+            {
+              "number": 38,
+              "text": "def $int_of_integerValue(_ '.' _ V i) = i"
+            },
+            {
+              "number": 39,
+              "text": ""
+            },
+            {
+              "number": 40,
+              "text": "dec $nat_of_integerValue(integerValue) : nat?"
+            },
+            {
+              "number": 41,
+              "text": "  hint(prose_in \"the natural number representation of \" %0)"
+            },
+            {
+              "number": 42,
+              "text": ""
+            },
+            {
+              "number": 43,
+              "text": "def $nat_of_integerValue(integerValue) = n"
+            },
+            {
+              "number": 44,
+              "text": "  -- if n = $int_of_integerValue(integerValue)"
+            },
+            {
+              "number": 45,
+              "text": "def $nat_of_integerValue(integerValue) = eps"
+            },
+            {
+              "number": 46,
+              "text": "  -- otherwise"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml",
+      "sha256": "41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 98,
+          "last_line": 116,
+          "lines": [
+            {
+              "number": 98,
+              "text": "(* dec $bitacc(int, int, int) : int *)"
+            },
+            {
+              "number": 99,
+              "text": ""
+            },
+            {
+              "number": 100,
+              "text": "let bitacc ~at (n : Bigint.t) (m : Bigint.t) (l : Bigint.t) : Value.t result ="
+            },
+            {
+              "number": 101,
+              "text": "  try"
+            },
+            {
+              "number": 102,
+              "text": "    if Bigint.(l < zero) then"
+            },
+            {
+              "number": 103,
+              "text": "      Error (Error.runtime at \"bitacc: slice x[y:z] must have z >= 0\")"
+            },
+            {
+              "number": 104,
+              "text": "    else if Bigint.(m < l) then"
+            },
+            {
+              "number": 105,
+              "text": "      Error (Error.runtime at \"bitacc: slice x[y:z] must have y >= z\")"
+            },
+            {
+              "number": 106,
+              "text": "    else"
+            },
+            {
+              "number": 107,
+              "text": "      let slice_width = Bigint.(m + one - l) in"
+            },
+            {
+              "number": 108,
+              "text": "      let l_int = Bigint.to_int_exn l in"
+            },
+            {
+              "number": 109,
+              "text": "      let shifted = Bigint.(n asr l_int) in"
+            },
+            {
+              "number": 110,
+              "text": "      let mask = Bigint.(pow2' slice_width - one) in"
+            },
+            {
+              "number": 111,
+              "text": "      let result = Bigint.bit_and shifted mask in"
+            },
+            {
+              "number": 112,
+              "text": "      Ok (Value.int result)"
+            },
+            {
+              "number": 113,
+              "text": "  with"
+            },
+            {
+              "number": 114,
+              "text": "  | Failure msg ->"
+            },
+            {
+              "number": 115,
+              "text": "      (* Catches 'to_int_exn' *)"
+            },
+            {
+              "number": 116,
+              "text": "      Error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/common/attempt.ml",
+      "sha256": "390ce868913ee805f2df634fe6deb9712ce1d5c98e204a9f48ef7c597ac299b5",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 35,
+          "last_line": 46,
+          "lines": [
+            {
+              "number": 35,
+              "text": "(* Combinators *)"
+            },
+            {
+              "number": 36,
+              "text": ""
+            },
+            {
+              "number": 37,
+              "text": "(* Try alternatives in order, collecting all failtraces *)"
+            },
+            {
+              "number": 38,
+              "text": "let rec choice = function"
+            },
+            {
+              "number": 39,
+              "text": "  | [] -> fail_silent"
+            },
+            {
+              "number": 40,
+              "text": "  | f :: fs -> ("
+            },
+            {
+              "number": 41,
+              "text": "      match f () with"
+            },
+            {
+              "number": 42,
+              "text": "      | Ok a -> Ok a"
+            },
+            {
+              "number": 43,
+              "text": "      | Error failtraces_h -> ("
+            },
+            {
+              "number": 44,
+              "text": "          match choice fs with"
+            },
+            {
+              "number": 45,
+              "text": "          | Ok a -> Ok a"
+            },
+            {
+              "number": 46,
+              "text": "          | Error failtraces_t -> Error (failtraces_h @ failtraces_t)))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 1105,
+          "last_line": 1163,
+          "lines": [
+            {
+              "number": 1105,
+              "text": "  (* Rule matching *)"
+            },
+            {
+              "number": 1106,
+              "text": "  let match_rule ctx reltyp rule values_input ="
+            },
+            {
+              "number": 1107,
+              "text": "    let { concl; prems; _ } = rule.it in"
+            },
+            {
+              "number": 1108,
+              "text": "    let exps_input, exps_output ="
+            },
+            {
+              "number": 1109,
+              "text": "      Mode.partition reltyp.it (Mixfix.args concl)"
+            },
+            {
+              "number": 1110,
+              "text": "    in"
+            },
+            {
+              "number": 1111,
+              "text": "    check"
+            },
+            {
+              "number": 1112,
+              "text": "      (List.length exps_input = List.length values_input)"
+            },
+            {
+              "number": 1113,
+              "text": "      rule.at \"arity mismatch in rule\";"
+            },
+            {
+              "number": 1114,
+              "text": "    let ctx = assign_exps ctx exps_input values_input in"
+            },
+            {
+              "number": 1115,
+              "text": "    (ctx, prems, exps_output)"
+            },
+            {
+              "number": 1116,
+              "text": "  in"
+            },
+            {
+              "number": 1117,
+              "text": "  let reltyp, rules = Ctx.find_rel ctx id in"
+            },
+            {
+              "number": 1118,
+              "text": "  (* Main invocation logic *)"
+            },
+            {
+              "number": 1119,
+              "text": "  let invoke_rel' () ="
+            },
+            {
+              "number": 1120,
+              "text": "    check_warn (rules <> []) id.at \"relation has no rules\";"
+            },
+            {
+              "number": 1121,
+              "text": "    (* Apply the first matching rule *)"
+            },
+            {
+              "number": 1122,
+              "text": "    let attempt_rules () ="
+            },
+            {
+              "number": 1123,
+              "text": "      let attempt_rules' ="
+            },
+            {
+              "number": 1124,
+              "text": "        List.map"
+            },
+            {
+              "number": 1125,
+              "text": "          (fun rule ->"
+            },
+            {
+              "number": 1126,
+              "text": "            let { ruleid = id_rule; _ } = rule.it in"
+            },
+            {
+              "number": 1127,
+              "text": "            let attempt_rule' (ctx_local : Ctx.t) (prems : prem list)"
+            },
+            {
+              "number": 1128,
+              "text": "                (exps_output : exp list) : (Ctx.t * value list) attempt ="
+            },
+            {
+              "number": 1129,
+              "text": "              let* ctx_local = eval_prems ctx_local prems in"
+            },
+            {
+              "number": 1130,
+              "text": "              let _, values_output = eval_exps ctx_local exps_output in"
+            },
+            {
+              "number": 1131,
+              "text": "              Ok (ctx, values_output)"
+            },
+            {
+              "number": 1132,
+              "text": "            in"
+            },
+            {
+              "number": 1133,
+              "text": "            let attempt_rule () : (Ctx.t * value list) attempt ="
+            },
+            {
+              "number": 1134,
+              "text": "              Instrumentation.Dispatcher.emit"
+            },
+            {
+              "number": 1135,
+              "text": "                (Events.Rule_enter"
+            },
+            {
+              "number": 1136,
+              "text": "                   { id = id.it; rule_id = id_rule.it; at = id.at });"
+            },
+            {
+              "number": 1137,
+              "text": "              (* Create a subtrace for the rule *)"
+            },
+            {
+              "number": 1138,
+              "text": "              let ctx_local = Ctx.localize ctx in"
+            },
+            {
+              "number": 1139,
+              "text": "              (* Try to match the rule *)"
+            },
+            {
+              "number": 1140,
+              "text": "              let ctx_local, prems, exps_output ="
+            },
+            {
+              "number": 1141,
+              "text": "                match_rule ctx_local reltyp rule values_input"
+            },
+            {
+              "number": 1142,
+              "text": "              in"
+            },
+            {
+              "number": 1143,
+              "text": "              (* Try evaluating the rule *)"
+            },
+            {
+              "number": 1144,
+              "text": "              let result ="
+            },
+            {
+              "number": 1145,
+              "text": "                attempt_rule' ctx_local prems exps_output"
+            },
+            {
+              "number": 1146,
+              "text": "                |> nest id.at"
+            },
+            {
+              "number": 1147,
+              "text": "                     (F.asprintf \"application of rule %s/%s failed\" id.it"
+            },
+            {
+              "number": 1148,
+              "text": "                        id_rule.it)"
+            },
+            {
+              "number": 1149,
+              "text": "              in"
+            },
+            {
+              "number": 1150,
+              "text": "              Instrumentation.Dispatcher.emit"
+            },
+            {
+              "number": 1151,
+              "text": "                (Events.Rule_exit"
+            },
+            {
+              "number": 1152,
+              "text": "                   {"
+            },
+            {
+              "number": 1153,
+              "text": "                     id = id.it;"
+            },
+            {
+              "number": 1154,
+              "text": "                     rule_id = id_rule.it;"
+            },
+            {
+              "number": 1155,
+              "text": "                     at = id.at;"
+            },
+            {
+              "number": 1156,
+              "text": "                     success = Result.is_ok result;"
+            },
+            {
+              "number": 1157,
+              "text": "                   });"
+            },
+            {
+              "number": 1158,
+              "text": "              result"
+            },
+            {
+              "number": 1159,
+              "text": "            in"
+            },
+            {
+              "number": 1160,
+              "text": "            attempt_rule)"
+            },
+            {
+              "number": 1161,
+              "text": "          rules"
+            },
+            {
+              "number": 1162,
+              "text": "      in"
+            },
+            {
+              "number": 1163,
+              "text": "      choice attempt_rules'"
+            }
+          ]
+        },
+        {
+          "first_line": 1219,
+          "last_line": 1287,
+          "lines": [
+            {
+              "number": 1219,
+              "text": "  let invoke_func_def tparams clauses ="
+            },
+            {
+              "number": 1220,
+              "text": "    (* Evaluate type arguments *)"
+            },
+            {
+              "number": 1221,
+              "text": "    let targs ="
+            },
+            {
+              "number": 1222,
+              "text": "      match targs with"
+            },
+            {
+              "number": 1223,
+              "text": "      | [] -> []"
+            },
+            {
+              "number": 1224,
+              "text": "      | targs ->"
+            },
+            {
+              "number": 1225,
+              "text": "          let theta ="
+            },
+            {
+              "number": 1226,
+              "text": "            Ctx.TDEnv.fold"
+            },
+            {
+              "number": 1227,
+              "text": "              (fun tid typdef theta ->"
+            },
+            {
+              "number": 1228,
+              "text": "                let tparams, deftyp = typdef in"
+            },
+            {
+              "number": 1229,
+              "text": "                match (tparams, deftyp.it) with"
+            },
+            {
+              "number": 1230,
+              "text": "                | [], PlainT typ -> TIdMap.add tid typ theta"
+            },
+            {
+              "number": 1231,
+              "text": "                | _ -> theta)"
+            },
+            {
+              "number": 1232,
+              "text": "              ctx.local.tdenv TIdMap.empty"
+            },
+            {
+              "number": 1233,
+              "text": "          in"
+            },
+            {
+              "number": 1234,
+              "text": "          List.map (Typ.subst_typ theta) targs"
+            },
+            {
+              "number": 1235,
+              "text": "    in"
+            },
+            {
+              "number": 1236,
+              "text": "    (* Apply the first matching clause *)"
+            },
+            {
+              "number": 1237,
+              "text": "    let attempt_clauses () ="
+            },
+            {
+              "number": 1238,
+              "text": "      let attempt_clauses' ="
+            },
+            {
+              "number": 1239,
+              "text": "        List.mapi"
+            },
+            {
+              "number": 1240,
+              "text": "          (fun idx_clause clause ->"
+            },
+            {
+              "number": 1241,
+              "text": "            let attempt_clause' (ctx_local : Ctx.t) (prems : prem list)"
+            },
+            {
+              "number": 1242,
+              "text": "                (exp_output : exp) : (Ctx.t * value) attempt ="
+            },
+            {
+              "number": 1243,
+              "text": "              let* ctx_local = eval_prems ctx_local prems in"
+            },
+            {
+              "number": 1244,
+              "text": "              let _, value_output = eval_exp ctx_local exp_output in"
+            },
+            {
+              "number": 1245,
+              "text": "              Ok (ctx, value_output)"
+            },
+            {
+              "number": 1246,
+              "text": "            in"
+            },
+            {
+              "number": 1247,
+              "text": "            let attempt_clause () : (Ctx.t * value) attempt ="
+            },
+            {
+              "number": 1248,
+              "text": "              Instrumentation.Dispatcher.emit"
+            },
+            {
+              "number": 1249,
+              "text": "                (Events.Clause_enter"
+            },
+            {
+              "number": 1250,
+              "text": "                   { id = id.it; clause_idx = idx_clause; at = id.at });"
+            },
+            {
+              "number": 1251,
+              "text": "              (* Create a subtrace for the clause *)"
+            },
+            {
+              "number": 1252,
+              "text": "              let ctx_local = Ctx.localize ctx in"
+            },
+            {
+              "number": 1253,
+              "text": "              (* Add type arguments to the context *)"
+            },
+            {
+              "number": 1254,
+              "text": "              check"
+            },
+            {
+              "number": 1255,
+              "text": "                (List.length targs = List.length tparams)"
+            },
+            {
+              "number": 1256,
+              "text": "                id.at \"arity mismatch in type arguments\";"
+            },
+            {
+              "number": 1257,
+              "text": "              let typdef_bindings ="
+            },
+            {
+              "number": 1258,
+              "text": "                List.map2"
+            },
+            {
+              "number": 1259,
+              "text": "                  (fun tparam targ -> (tparam, ([], PlainT targ $ targ.at)))"
+            },
+            {
+              "number": 1260,
+              "text": "                  tparams targs"
+            },
+            {
+              "number": 1261,
+              "text": "              in"
+            },
+            {
+              "number": 1262,
+              "text": "              let ctx_local = Ctx.add_typdefs ctx_local typdef_bindings in"
+            },
+            {
+              "number": 1263,
+              "text": "              (* Try to match the clause *)"
+            },
+            {
+              "number": 1264,
+              "text": "              let ctx_local, args_input, prems, exp_output ="
+            },
+            {
+              "number": 1265,
+              "text": "                match_clause ctx ctx_local clause values_input"
+            },
+            {
+              "number": 1266,
+              "text": "              in"
+            },
+            {
+              "number": 1267,
+              "text": "              (* Try evaluating the clause *)"
+            },
+            {
+              "number": 1268,
+              "text": "              let result ="
+            },
+            {
+              "number": 1269,
+              "text": "                attempt_clause' ctx_local prems exp_output"
+            },
+            {
+              "number": 1270,
+              "text": "                |> nest id.at"
+            },
+            {
+              "number": 1271,
+              "text": "                     (F.asprintf \"application of clause %s%s failed\" id.it"
+            },
+            {
+              "number": 1272,
+              "text": "                        (Print.string_of_args args_input))"
+            },
+            {
+              "number": 1273,
+              "text": "              in"
+            },
+            {
+              "number": 1274,
+              "text": "              Instrumentation.Dispatcher.emit"
+            },
+            {
+              "number": 1275,
+              "text": "                (Events.Clause_exit"
+            },
+            {
+              "number": 1276,
+              "text": "                   {"
+            },
+            {
+              "number": 1277,
+              "text": "                     id = id.it;"
+            },
+            {
+              "number": 1278,
+              "text": "                     clause_idx = idx_clause;"
+            },
+            {
+              "number": 1279,
+              "text": "                     at = id.at;"
+            },
+            {
+              "number": 1280,
+              "text": "                     success = Result.is_ok result;"
+            },
+            {
+              "number": 1281,
+              "text": "                   });"
+            },
+            {
+              "number": 1282,
+              "text": "              result"
+            },
+            {
+              "number": 1283,
+              "text": "            in"
+            },
+            {
+              "number": 1284,
+              "text": "            attempt_clause)"
+            },
+            {
+              "number": 1285,
+              "text": "          clauses"
+            },
+            {
+              "number": 1286,
+              "text": "      in"
+            },
+            {
+              "number": 1287,
+              "text": "      choice attempt_clauses'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/gensym.ml",
+      "sha256": "b09384f7c63259f93149505a4cc1b06c4a9e75829853bbc7ff343114ac711fc8",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 68,
+          "last_line": 71,
+          "lines": [
+            {
+              "number": 68,
+              "text": "(* The start-of-run state. Issued names extend it by primes, so the first"
+            },
+            {
+              "number": 69,
+              "text": "   issued name is FRESH' -- already impossible as a source identifier. *)"
+            },
+            {
+              "number": 70,
+              "text": "let seed_text = \"FRESH\""
+            },
+            {
+              "number": 71,
+              "text": "let issued ~scalars (st : R.term) : R.term = T.cat_t st (T.text_t ~scalars \"'\")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml",
+      "sha256": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5",
+      "main_manifest_pin_verified": true,
+      "excerpts": [
+        {
+          "first_line": 22,
+          "last_line": 26,
+          "lines": [
+            {
+              "number": 22,
+              "text": "module Target : Interp.Target.S = struct"
+            },
+            {
+              "number": 23,
+              "text": "  include P4.Target"
+            },
+            {
+              "number": 24,
+              "text": "  let builtins = List.map (fun (name,impl) ->"
+            },
+            {
+              "number": 25,
+              "text": "    if name = \"bitstr_to_int\" then (name,List.assoc name Observed_numerics.builtins)"
+            },
+            {
+              "number": 26,
+              "text": "    else (name,impl)) P4.Target.builtins"
+            }
+          ]
+        },
+        {
+          "first_line": 28,
+          "last_line": 49,
+          "lines": [
+            {
+              "number": 28,
+              "text": "let () ="
+            },
+            {
+              "number": 29,
+              "text": "  let spec_dir = Sys.argv.(1) and probe = Sys.argv.(2) in"
+            },
+            {
+              "number": 30,
+              "text": "  let files = Spectec.collect_spec_files spec_dir @ [probe] in"
+            },
+            {
+              "number": 31,
+              "text": "  let result, diagnostics = Spectec.with_diagnostics (fun () ->"
+            },
+            {
+              "number": 32,
+              "text": "    Result.bind (Spectec.parse_spec_files files) Spectec.elaborate) in"
+            },
+            {
+              "number": 33,
+              "text": "  match result with"
+            },
+            {
+              "number": 34,
+              "text": "  | Error _ ->"
+            },
+            {
+              "number": 35,
+              "text": "    prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain diagnostics); exit 1"
+            },
+            {
+              "number": 36,
+              "text": "  | Ok spec ->"
+            },
+            {
+              "number": 37,
+              "text": "    Printf.printf \"FULL_SPEC_ELAB_OK files=%d; calling ReplayProbe(0)\\n%!\" (List.length files - 1);"
+            },
+            {
+              "number": 38,
+              "text": "    let config : Instrumentation.Handler.Config.t = {"
+            },
+            {
+              "number": 39,
+              "text": "      name=\"bounded-witness\"; mode=`IL; handler=(module Observer); output=Instrumentation.Output.stdout"
+            },
+            {
+              "number": 40,
+              "text": "    } in"
+            },
+            {
+              "number": 41,
+              "text": "    try"
+            },
+            {
+              "number": 42,
+              "text": "      Instrumentation.with_instrumentation [config] (Instrumentation.Static.IlSpec spec) (fun () ->"
+            },
+            {
+              "number": 43,
+              "text": "      match Interp.eval_il (module Target) spec \"ReplayProbe\" [V.nat Bigint.zero] probe with"
+            },
+            {
+              "number": 44,
+              "text": "      | Ok (_,values) -> List.iter (fun v -> Printf.printf \"RESULT %s\\n%!\" (V.to_string v)) values"
+            },
+            {
+              "number": 45,
+              "text": "      | Error e ->"
+            },
+            {
+              "number": 46,
+              "text": "        prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain (Spectec.Diagnostic.Bag.singleton (Interp.error_to_diagnostic e))); exit 2)"
+            },
+            {
+              "number": 47,
+              "text": "    with"
+            },
+            {
+              "number": 48,
+              "text": "    | Repeated_strip_state -> print_endline \"REPEATED_STRIP_STATE: bounded observation stopped\"; exit 10"
+            },
+            {
+              "number": 49,
+              "text": "    | Observed_numerics.Repeated_numeric_state -> print_endline \"REPEATED_NUMERIC_STATE: bounded observation stopped\"; exit 10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

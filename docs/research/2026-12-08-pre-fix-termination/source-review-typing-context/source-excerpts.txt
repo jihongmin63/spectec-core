@@ -1,0 +1,1652 @@
+
+T001 $join_flow | roots=$join_flow
+declaration | spectec/specs/p4/5-typing/5.00-flow.spectec
+9: dec $join_flow(flow, flow) : flow
+10:   hint(prose_in "the merged control flow of" %0 "and" %1)
+clause 0  | spectec/specs/p4/5-typing/5.00-flow.spectec
+11: def $join_flow(RET, RET) = RET
+clause 1  | spectec/specs/p4/5-typing/5.00-flow.spectec
+12: def $join_flow(f_a, f_b) = CONT
+13:   -- otherwise
+
+T002 $empty_typeFrame | roots=$empty_typeFrame
+declaration | spectec/specs/p4/5-typing/5.01-static-env.spectec
+12: dec $empty_typeFrame : typeFrame
+clause 0  | spectec/specs/p4/5-typing/5.01-static-env.spectec
+13: def $empty_typeFrame = $empty_map<id, varTypeIR>
+
+T003 $empty_typeDefEnv | roots=$empty_typeDefEnv
+declaration | spectec/specs/p4/5-typing/5.01-static-env.spectec
+19: dec $empty_typeDefEnv : typeDefEnv
+clause 0  | spectec/specs/p4/5-typing/5.01-static-env.spectec
+20: def $empty_typeDefEnv = $empty_map<typeId, typeDefIR>
+
+T004 $empty_callableTypeDefEnv | roots=$empty_callableTypeDefEnv
+declaration | spectec/specs/p4/5-typing/5.01-static-env.spectec
+26: dec $empty_callableTypeDefEnv : callableTypeDefEnv
+clause 0  | spectec/specs/p4/5-typing/5.01-static-env.spectec
+27: def $empty_callableTypeDefEnv = $empty_map<callableId, callableTypeDefIR>
+
+T005 $empty_constructorTypeDefEnv | roots=$empty_constructorTypeDefEnv
+declaration | spectec/specs/p4/5-typing/5.01-static-env.spectec
+33: dec $empty_constructorTypeDefEnv : constructorTypeDefEnv
+clause 0  | spectec/specs/p4/5-typing/5.01-static-env.spectec
+34: def $empty_constructorTypeDefEnv = $empty_map<constructorId, constructorTypeDefIR>
+
+T006 $empty_typingContext | roots=$empty_typingContext
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+78: dec $empty_typingContext : typingContext
+79:   hint(prose_in "an empty typing context")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+81: def $empty_typingContext = TC
+82:   -- if globalTypingLayer
+83:       = { CONSTRUCTOR $empty_constructorTypeDefEnv,
+84:           TYPE $empty_typeDefEnv,
+85:           CALLABLE $empty_callableTypeDefEnv,
+86:           FRAME $empty_typeFrame }
+87:   -- if blockTypingLayer
+88:       = { KIND _EMPTY,
+89:           TYPE $empty_typeDefEnv,
+90:           CALLABLE $empty_callableTypeDefEnv,
+91:           FRAME $empty_typeFrame }
+92:   -- if localTypingLayer
+93:       = { KIND _EMPTY,
+94:           TYPE $empty_typeDefEnv,
+95:           FRAMES ([ $empty_typeFrame ]) }
+96:   -- if TC
+97:       = { GLOBAL globalTypingLayer,
+98:           BLOCK blockTypingLayer,
+99:           LOCAL localTypingLayer }
+
+T007 $bound | roots=$bound
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+105: dec $bound(cursor, typingContext) : bound
+106:   hint(prose_in "bound type variables from the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+108: def $bound(GLOBAL, TC) = `{ eps `}
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+109: def $bound(BLOCK, TC) = $dom_map<typeId, typeDefIR>(TC.BLOCK.TYPE)
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+110: def $bound(LOCAL, TC) = $union_set<typeId>(B_block, B_local)
+111:   -- if B_block = $bound(BLOCK, TC)
+112:   -- if B_local = $dom_map<typeId, typeDefIR>(TC.LOCAL.TYPE)
+
+T008 $enter_t | roots=$enter_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+118: dec $enter_t(typingContext) : typingContext
+119:   hint(prose_in %0 "with a new local frame")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+121: def $enter_t(TC)
+122:   = TC[ .LOCAL.FRAMES = $empty_typeFrame :: TC.LOCAL.FRAMES ]
+
+T009 $exit_t | roots=$exit_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+124: dec $exit_t(typingContext) : typingContext
+125:   hint(prose_in %0 "with the innermost frame removed")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+127: def $exit_t(TC) = TC [ .LOCAL.FRAMES = typeFrame_t* ]
+128:   -- if typeFrame_h :: typeFrame_t* = TC.LOCAL.FRAMES
+
+T010 $add_var_t | roots=$add_var_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+136: dec $add_var_t(cursor, typingContext, id, varTypeIR) : typingContext
+137:   hint(prose_in %1 "where" %2 "to" %3 "is added to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+141: def $add_var_t(GLOBAL, TC, id, varTypeIR) = TC'
+142:   -- if typeFrame = TC.GLOBAL.FRAME
+143:   -- if ~$in_set<id>(id, $dom_map<id, varTypeIR>(typeFrame))
+144:   -- if _ typeIR _ _ = varTypeIR
+145:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+146:   -- if (id = "main") => (typeIR_unroll <: packageObjectTypeIR)
+147:   -- if typeFrame_update
+148:       = $add_map<nameIR, varTypeIR>(typeFrame, id, varTypeIR)
+149:   -- if TC' = TC [ .GLOBAL.FRAME = typeFrame_update ]
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+150: def $add_var_t(BLOCK, TC, id, varTypeIR) = TC'
+151:   -- if typeFrame = TC.BLOCK.FRAME
+152:   -- if ~$in_set<id>(id, $dom_map<id, varTypeIR>(typeFrame))
+153:   -- if id =/= "main"
+154:   -- if typeFrame_update
+155:     = $add_map<nameIR, varTypeIR>(TC.BLOCK.FRAME, id, varTypeIR)
+156:   -- if TC' = TC [ .BLOCK.FRAME = typeFrame_update ]
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+157: def $add_var_t(LOCAL, TC, id, varTypeIR) = TC'
+158:   -- if typeFrame_h :: typeFrame_t* = TC.LOCAL.FRAMES
+159:   -- if ~$in_set<id>(id, $dom_map<id, varTypeIR>(typeFrame_h))
+160:   -- if id =/= "main"
+161:   -- if typeFrame_h_update
+162:       = $add_map<id, varTypeIR>(typeFrame_h, id, varTypeIR)
+163:   -- if typeFrame* = typeFrame_h_update :: typeFrame_t*
+164:   -- if TC' = TC [ .LOCAL.FRAMES = typeFrame* ]
+
+T011 $add_vars_t | roots=$add_vars_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+138: dec $add_vars_t(cursor, typingContext, id*, varTypeIR*) : typingContext
+139:   hint(prose_in %1 "where each of" %2 "to each of" %3 "are added to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+166: def $add_vars_t(p, TC, eps, eps) = TC
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+167: def $add_vars_t(p, TC, id_h :: id_t*, varTypeIR_h :: varTypeIR_t*) = TC''
+168:   -- if TC' = $add_var_t(p, TC, id_h, varTypeIR_h)
+169:   -- if TC'' = $add_vars_t(p, TC', id_t*, varTypeIR_t*)
+
+T012 $add_parameter_t | roots=$add_parameter_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+173: dec $add_parameter_t(cursor, typingContext, parameterIR) : typingContext
+174:   hint(prose_in %2 "added to the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+176: def $add_parameter_t(cursor, TC, _ _EMPTY typeIR id _) = TC'
+177:   -- if varTypeIR = _EMPTY typeIR CTK eps
+178:   -- if TC' = $add_var_t(cursor, TC, id, varTypeIR)
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+179: def $add_parameter_t(cursor, TC, _ direction typeIR id _) = TC'
+180:   -- if direction =/= _EMPTY
+181:   -- if varTypeIR = direction typeIR DYN eps
+182:   -- if TC' = $add_var_t(cursor, TC, id, varTypeIR)
+
+T013 $add_constructorParameter_t | roots=$add_constructorParameter_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+186: dec $add_constructorParameter_t(typingContext, parameterIR) : typingContext
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+190: def $add_constructorParameter_t(TC, _ direction typeIR id _) = TC'
+191:   -- if varTypeIR = direction typeIR CTK eps
+192:   -- if TC' = $add_var_t(BLOCK, TC, id, varTypeIR)
+
+T014 $add_constructorParameters_t | roots=$add_constructorParameters_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+187: dec $add_constructorParameters_t(typingContext, parameterIR*) : typingContext
+188:   hint(prose_in %1 "added to" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+194: def $add_constructorParameters_t(TC, eps) = TC
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+195: def $add_constructorParameters_t(TC, parameterIR_h :: parameterIR_t*) = TC''
+196:   -- if TC' = $add_constructorParameter_t(TC, parameterIR_h)
+197:   -- if TC'' = $add_constructorParameters_t(TC', parameterIR_t*)
+
+T015 $add_typeDef_t | roots=$add_typeDef_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+201: dec $add_typeDef_t(cursor, typingContext, typeId, typeDefIR) : typingContext
+202:   hint(prose_in %1 "where" %2 "to" %3 "is added to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+206: def $add_typeDef_t(GLOBAL, TC, typeId, typeDefIR) = TC'
+207:   -- if typeDefEnv = TC.GLOBAL.TYPE
+208:   -- if ~$in_set<typeId>(typeId, $dom_map<typeId, typeDefIR>(typeDefEnv))
+209:   -- if typeDefEnv_update
+210:       = $add_map<typeId, typeDefIR>(typeDefEnv, typeId, typeDefIR)
+211:   -- if TC' = TC [ .GLOBAL.TYPE = typeDefEnv_update ]
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+212: def $add_typeDef_t(BLOCK, TC, typeId, typeDefIR) = TC'
+213:   -- if typeDefEnv = TC.BLOCK.TYPE
+214:   -- if ~$in_set<typeId>(typeId, $dom_map<typeId, typeDefIR>(typeDefEnv))
+215:   -- if typeDefEnv_update
+216:       = $add_map<typeId, typeDefIR>(typeDefEnv, typeId, typeDefIR)
+217:   -- if TC' = TC [ .BLOCK.TYPE = typeDefEnv_update ]
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+218: def $add_typeDef_t(LOCAL, TC, typeId, typeDefIR) = TC'
+219:   -- if typeDefEnv = TC.LOCAL.TYPE
+220:   -- if ~$in_set<typeId>(typeId, $dom_map<typeId, typeDefIR>(typeDefEnv))
+221:   -- if typeDefEnv_update
+222:       = $add_map<typeId, typeDefIR>(typeDefEnv, typeId, typeDefIR)
+223:   -- if TC' = TC [ .LOCAL.TYPE = typeDefEnv_update ]
+
+T016 $add_typeDefs_t | roots=$add_typeDefs_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+203: dec $add_typeDefs_t(cursor, typingContext, typeId*, typeDefIR*) : typingContext
+204:   hint(prose_in %1 "where each of" %2 "to each of" %3 "are added to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+225: def $add_typeDefs_t(p, TC, eps, eps) = TC
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+226: def $add_typeDefs_t(p, TC, typeId_h :: typeId_t*, typeDefIR_h :: typeDefIR_t*) = TC''
+227:   -- if TC' = $add_typeDef_t(p, TC, typeId_h, typeDefIR_h)
+228:   -- if TC'' = $add_typeDefs_t(p, TC', typeId_t*, typeDefIR_t*)
+
+T017 $add_typeParameters_t | roots=$add_typeParameters_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+232: dec $add_typeParameters_t(cursor, typingContext, typeId*) : typingContext
+233:   hint(prose_in "type parameters" %2 "added to the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+235: def $add_typeParameters_t(p, TC, typeId*)
+236:   = $add_typeDefs_t(p, TC, typeId*, (_NAME typeId)*)
+
+T018 $add_callableDef_overload_t | roots=$add_callableDef_overload_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+240: dec $add_callableDef_overload_t(cursor, typingContext, callableId, callableTypeDefIR)
+241:   : typingContext
+242:   hint(prose_in %1 "where" %2 "to" %3 "is added as an overloaded callable to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+244: def $add_callableDef_overload_t(GLOBAL, TC, callableId, callableTypeDefIR) = TC'
+245:   -- if callableTypeDefEnv = TC.GLOBAL.CALLABLE
+246:   -- if ~$in_set<callableId>(
+247:           callableId, $dom_map<callableId, callableTypeDefIR>(callableTypeDefEnv))
+248:   -- if callableTypeDefEnv_update
+249:         = $add_map<callableId, callableTypeDefIR>(
+250:             callableTypeDefEnv, callableId, callableTypeDefIR)
+251:   -- if TC' = TC [ .GLOBAL.CALLABLE = callableTypeDefEnv_update ]
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+252: def $add_callableDef_overload_t(BLOCK, TC, callableId, callableTypeDefIR) = TC'
+253:   -- if callableTypeDefEnv = TC.BLOCK.CALLABLE
+254:   -- if ~$in_set<callableId>(
+255:           callableId, $dom_map<callableId, callableTypeDefIR>(callableTypeDefEnv))
+256:   -- if callableTypeDefEnv_update
+257:         = $add_map<callableId, callableTypeDefIR>(
+258:             callableTypeDefEnv, callableId, callableTypeDefIR)
+259:   -- if TC' = TC [ .BLOCK.CALLABLE = callableTypeDefEnv_update ]
+
+T019 $add_callableDef_non_overload_t | roots=$add_callableDef_non_overload_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+261: dec $add_callableDef_non_overload_t(cursor, typingContext, callableId, callableTypeDefIR)
+262:   : typingContext
+263:   hint(prose_in %1 "where" %2 "to" %3 "is added as a non-overloaded callable to the" %0 "layer")
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+265: def $add_callableDef_non_overload_t(GLOBAL, TC, callableId, callableTypeDefIR) = TC'
+266:   -- if callableTypeDefEnv = TC.GLOBAL.CALLABLE
+267:   -- if nameIR `( _ `) = callableId
+268:   -- if `{ (nameIR_k `( _ `))* `}
+269:       = $dom_map<callableId, callableTypeDefIR>(callableTypeDefEnv)
+270:   -- if ~$in_set<nameIR>(nameIR, `{ nameIR_k* `})
+271:   -- if callableTypeDefEnv_update
+272:         = $add_map<callableId, callableTypeDefIR>(
+273:             callableTypeDefEnv, callableId, callableTypeDefIR)
+274:   -- if TC' = TC [ .GLOBAL.CALLABLE = callableTypeDefEnv_update ]
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+275: def $add_callableDef_non_overload_t(BLOCK, TC, callableId, callableTypeDefIR) = TC'
+276:   -- if callableTypeDefEnv = TC.BLOCK.CALLABLE
+277:   -- if nameIR `( _ `) = callableId
+278:   -- if `{ (nameIR_k `( _ `))* `}
+279:       = $dom_map<callableId, callableTypeDefIR>(callableTypeDefEnv)
+280:   -- if ~$in_set<nameIR>(nameIR, `{ nameIR_k* `})
+281:   -- if callableTypeDefEnv_update
+282:         = $add_map<callableId, callableTypeDefIR>(
+283:             callableTypeDefEnv, callableId, callableTypeDefIR)
+284:   -- if TC' = TC [ .BLOCK.CALLABLE = callableTypeDefEnv_update ]
+
+T020 $add_constructorDef_t | roots=$add_constructorDef_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+288: dec $add_constructorDef_t(typingContext, callableId, constructorTypeDefIR)
+289:   : typingContext
+290:   hint(prose_in "where" %1 "to" %2 "is added to" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+298: def $add_constructorDef_t(TC, callableId, constructorTypeDefIR) = TC'
+299:   -- if constructorTypeDefEnv = TC.GLOBAL.CONSTRUCTOR
+300:   -- if ~$in_set<callableId>(
+301:           callableId, $dom_map<callableId, constructorTypeDefIR>(constructorTypeDefEnv))
+302:   -- if constructorTypeDefEnv_update
+303:         = $add_map<callableId, constructorTypeDefIR>(
+304:             constructorTypeDefEnv, callableId, constructorTypeDefIR)
+305:   -- if TC' = TC [ .GLOBAL.CONSTRUCTOR = constructorTypeDefEnv_update ]
+
+T021 $add_constructorDef_non_overload_t | roots=$add_constructorDef_non_overload_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+291: dec $add_constructorDef_non_overload_t(typingContext, callableId, constructorTypeDefIR)
+292:   : typingContext
+293:   hint(prose_in "where" %1 "to" %2 "is added to" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+307: def $add_constructorDef_non_overload_t(TC, callableId, constructorTypeDefIR) = TC'
+308:   -- if constructorTypeDefEnv = TC.GLOBAL.CONSTRUCTOR
+309:   -- if nameIR `( _ `) = callableId
+310:   -- if `{ (nameIR_k `( _ `))* `}
+311:       = $dom_map<callableId, constructorTypeDefIR>(constructorTypeDefEnv)
+312:   -- if ~$in_set<nameIR>(nameIR, `{ nameIR_k* `})
+313:   -- if constructorTypeDefEnv_update
+314:         = $add_map<callableId, constructorTypeDefIR>(
+315:             constructorTypeDefEnv, callableId, constructorTypeDefIR)
+316:   -- if TC' = TC [ .GLOBAL.CONSTRUCTOR = constructorTypeDefEnv_update ]
+
+T022 $add_constructorDefs_t | roots=$add_constructorDefs_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+294: dec $add_constructorDefs_t(typingContext, callableId*, constructorTypeDefIR*)
+295:   : typingContext
+296:   hint(prose_in "where each of" %1 "to each of" %2 "are added to" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+318: def $add_constructorDefs_t(TC, eps, eps) = TC
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+319: def $add_constructorDefs_t(
+320:     TC, callableId_h :: callableId_t*,
+321:     constructorTypeDefIR_h :: constructorTypeDefIR_t*)
+322:   = TC''
+323:   -- if TC' = $add_constructorDef_t(TC, callableId_h, constructorTypeDefIR_h)
+324:   -- if TC'' = $add_constructorDefs_t(TC', callableId_t*, constructorTypeDefIR_t*)
+
+T023 $find_var_t | roots=$find_var_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+332: dec $find_var_t(prefixedNameIR, cursor, typingContext) : varTypeIR?
+333:   hint(prose_in "the type of variable" %0 "from the" %1 "layer of" %2)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+335: def $find_var_t('.' id, p, TC)
+336:   = $find_map<id, varTypeIR>(typeFrame, id)
+337:   -- if typeFrame = TC.GLOBAL.FRAME
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+338: def $find_var_t(_NAME id, GLOBAL, TC)
+339:   = $find_map<id, varTypeIR>(typeFrame, id)
+340:   -- if typeFrame = TC.GLOBAL.FRAME
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+341: def $find_var_t(_NAME id, BLOCK, TC) = varTypeIR
+342:   -- if typeFrame = TC.BLOCK.FRAME
+343:   -- if varTypeIR = $find_map<id, varTypeIR>(typeFrame, id)
+clause 3  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+344: def $find_var_t(_NAME id, BLOCK, TC) = $find_var_t(_NAME id, GLOBAL, TC)
+345:   -- if typeFrame = TC.BLOCK.FRAME
+346:   -- if eps = $find_map<id, varTypeIR>(typeFrame, id)
+clause 4  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+347: def $find_var_t(_NAME id, LOCAL, TC) = varTypeIR
+348:   -- if typeFrame* = TC.LOCAL.FRAMES
+349:   -- if varTypeIR = $find_maps<id, varTypeIR>(typeFrame*, id)
+clause 5  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+350: def $find_var_t(_NAME id, LOCAL, TC) = $find_var_t(_NAME id, BLOCK, TC)
+351:   -- if typeFrame* = TC.LOCAL.FRAMES
+352:   -- if eps = $find_maps<id, varTypeIR>(typeFrame*, id)
+
+T024 $find_var_value_t | roots=$find_var_value_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+356: dec $find_var_value_t(prefixedNameIR, cursor, typingContext) : value
+357:   hint(prose_in "the value of variable" %0 "from the" %1 "layer of" %2)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+359: def $find_var_value_t(prefixedNameIR, p, TC) = value
+360:   -- if _ _ _ value = $find_var_t(prefixedNameIR, p, TC)
+
+T025 $find_typeDef_t | roots=$find_typeDef_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+364: dec $find_typeDef_t(cursor, typingContext, prefixedNameIR) : typeDefIR?
+365:   hint(prose_in "the type definition of" %2 "from the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+367: def $find_typeDef_t(p, TC, '.' typeId)
+368:   = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)
+369:   -- if typeDefEnv = TC.GLOBAL.TYPE
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+370: def $find_typeDef_t(GLOBAL, TC, _NAME typeId)
+371:   = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)
+372:   -- if typeDefEnv = TC.GLOBAL.TYPE
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+373: def $find_typeDef_t(BLOCK, TC, _NAME typeId)
+374:   = typeDefIR
+375:   -- if typeDefEnv = TC.BLOCK.TYPE
+376:   -- if typeDefIR = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)
+clause 3  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+377: def $find_typeDef_t(BLOCK, TC, _NAME typeId)
+378:   = $find_typeDef_t(GLOBAL, TC, _NAME typeId)
+379:   -- if typeDefEnv = TC.BLOCK.TYPE
+380:   -- if eps = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)
+clause 4  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+381: def $find_typeDef_t(LOCAL, TC, _NAME typeId)
+382:   = typeDefIR
+383:   -- if typeDefEnv* = TC.LOCAL.TYPE
+384:   -- if typeDefIR = $find_maps<typeId, typeDefIR>(typeDefEnv*, typeId)
+clause 5  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+385: def $find_typeDef_t(LOCAL, TC, _NAME typeId)
+386:   = $find_typeDef_t(BLOCK, TC, _NAME typeId)
+387:   -- if typeDefEnv* = TC.LOCAL.TYPE
+388:   -- if eps = $find_maps<typeId, typeDefIR>(typeDefEnv*, typeId)
+
+T026 $find_callableDef_overloaded_t | roots=$find_callableDef_overloaded_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+392: dec $find_callableDef_overloaded_t(cursor, typingContext, prefixedNameIR, argumentIR*)
+393:   : callResolution<callableTypeDefIR>?
+394:   hint(prose_in "the overloaded callable definition of" %2#"("%3")" "from the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+396: def $find_callableDef_overloaded_t(GLOBAL, TC, '.' nameIR, argumentIR*)
+397:   = $find_overloaded<callableTypeDefIR>(
+398:       callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)
+399:   -- if callableTypeDefEnv = TC.GLOBAL.CALLABLE
+400:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+401: def $find_callableDef_overloaded_t(GLOBAL, TC, _NAME nameIR, argumentIR*)
+402:   = $find_overloaded<callableTypeDefIR>(
+403:       callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)
+404:   -- if callableTypeDefEnv = TC.GLOBAL.CALLABLE
+405:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+406: def $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)
+407:   = callableId ':' callableTypeDefIR '#' id_default* '#' id_optional*
+408:   -- if callableTypeDefEnv = TC.BLOCK.CALLABLE
+409:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+410:   -- if callableId ':' callableTypeDefIR '#' id_default* '#' id_optional*
+411:       = $find_overloaded<callableTypeDefIR>(
+412:           callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)
+clause 3  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+413: def $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)
+414:   = $find_callableDef_overloaded_t(GLOBAL, TC, _NAME nameIR, argumentIR*)
+415:   -- if callableTypeDefEnv = TC.BLOCK.CALLABLE
+416:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+417:   -- if eps
+418:       = $find_overloaded<callableTypeDefIR>(
+419:           callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)
+clause 4  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+420: def $find_callableDef_overloaded_t(LOCAL, TC, _NAME nameIR, argumentIR*)
+421:   = $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)
+
+T027 $find_callableDef_non_overloaded_t | roots=$find_callableDef_non_overloaded_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+423: dec $find_callableDef_non_overloaded_t(cursor, typingContext, prefixedNameIR)
+424:   : (callableId, callableTypeDefIR)?
+425:   hint(prose_in "the non-overloaded callable definition of" %2 "from the" %0 "layer of" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+427: def $find_callableDef_non_overloaded_t(p, TC, '.' nameIR)
+428:   = $find_non_overloaded<callableTypeDefIR>(TC.GLOBAL.CALLABLE, nameIR)
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+429: def $find_callableDef_non_overloaded_t(GLOBAL, TC, _NAME nameIR)
+430:   = $find_non_overloaded<callableTypeDefIR>(TC.GLOBAL.CALLABLE, nameIR)
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+431: def $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)
+432:   = (callableId, callableTypeDefIR)
+433:   -- if (callableId, callableTypeDefIR)
+434:       = $find_non_overloaded<callableTypeDefIR>(TC.BLOCK.CALLABLE, nameIR)
+clause 3  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+435: def $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)
+436:   = $find_callableDef_non_overloaded_t(GLOBAL, TC, _NAME nameIR)
+437:   -- if eps
+438:       = $find_non_overloaded<callableTypeDefIR>(TC.BLOCK.CALLABLE, nameIR)
+clause 4  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+439: def $find_callableDef_non_overloaded_t(LOCAL, TC, _NAME nameIR)
+440:   = $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)
+
+T028 $find_constructorDef_overloaded_t | roots=$find_constructorDef_overloaded_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+444: dec $find_constructorDef_overloaded_t(typingContext, prefixedNameIR, argumentIR*)
+445:   : callResolution<constructorTypeDefIR>?
+446:   hint(prose_in "the overloaded constructor definition of" %1 `( %2 `) "in" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+448: def $find_constructorDef_overloaded_t(TC, '.' nameIR, argumentIR*)
+449:   = $find_overloaded<constructorTypeDefIR>(
+450:       TC.GLOBAL.CONSTRUCTOR,
+451:       callTargetKey,
+452:       def $parameterListIR_of_constructorTypeDefIR)
+453:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+454: def $find_constructorDef_overloaded_t(TC, _NAME nameIR, argumentIR*)
+455:   = $find_overloaded<constructorTypeDefIR>(
+456:       TC.GLOBAL.CONSTRUCTOR,
+457:       callTargetKey,
+458:       def $parameterListIR_of_constructorTypeDefIR)
+459:   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+
+T029 $find_local_return_type_t | roots=$find_local_return_type_t
+declaration | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+463: dec $find_local_return_type_t(typingContext) : typeIR?
+464:   hint(prose_in "the expected return type in" %0)
+clause 0  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+466: def $find_local_return_type_t(TC) = typeIR_ret
+467:   -- if FUNCTION ':' typeIR_ret = TC.LOCAL.KIND
+clause 1  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+468: def $find_local_return_type_t(TC) = typeIR_ret
+469:   -- if EXTERN_FUNCTION ':' typeIR_ret = TC.LOCAL.KIND
+clause 2  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+470: def $find_local_return_type_t(TC) = VOID
+471:   -- if ACTION = TC.LOCAL.KIND
+clause 3  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+472: def $find_local_return_type_t(TC) = typeIR_ret
+473:   -- if EXTERN_METHOD ':' typeIR_ret = TC.LOCAL.KIND
+clause 4  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+474: def $find_local_return_type_t(TC) = typeIR_ret
+475:   -- if EXTERN_METHOD ABSTRACT ':' typeIR_ret
+476:       = TC.LOCAL.KIND
+clause 5  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+477: def $find_local_return_type_t(TC) = VOID
+478:   -- if CONTROL_APPLY_METHOD = TC.LOCAL.KIND
+clause 6  | spectec/specs/p4/5-typing/5.02.1-typing-context.spectec
+479: def $find_local_return_type_t(TC) = eps
+480:   -- otherwise
+
+T030 $empty_tableContext | roots=$empty_tableContext
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+50: dec $empty_tableContext: tableContext
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+51: def $empty_tableContext
+52:     = { KEYS eps,
+53:         ACTIONS eps,
+54:         PRIORITIES matchPriority,
+55:         ENTRIES matchEntries,
+56:         MODE NONE }
+57:   -- if matchPriority
+58:       = { DELTA 1,
+59:           LARGEST_WINS true }
+60:   -- if matchEntries
+61:       = { SIZE 0,
+62:           CONST true }
+
+T031 $add_key_tbl | roots=$add_key_tbl
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+70: dec $add_key_tbl(tableContext, id, typeIR) : tableContext
+71:   hint(prose_in %0 "with match key" %1 "of type" %2 "added")
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+73: def $add_key_tbl(TBLC, id, typeIR)
+74:   = TBLC[ .KEYS = TBLC.KEYS ++ [ matchKey ] ]
+75:   -- if matchKey = typeIR ':' id
+
+T032 $add_action_tbl | roots=$add_action_tbl
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+79: dec $add_action_tbl(tableContext, prefixedNameIR, parameterIR*, argumentListIR)
+80:   : tableContext
+81:   hint(prose_in %0 "with match action" %1 `( %2 `) "applied using" %3 "added")
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+83: def $add_action_tbl(TBLC, prefixedNameIR, parameterIR*, argumentListIR)
+84:   = TBLC[ .ACTIONS = TBLC.ACTIONS ++ [ matchAction ] ]
+85:   -- if matchAction = prefixedNameIR `( parameterIR* '@' argumentListIR `)
+
+T033 $is_lpm_key | roots=$is_lpm_key
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+92: dec $is_lpm_key(tableKeyIR) : bool
+93:   hint(prose_true "match kind of table key" %0 "is lpm")
+94:   hint(prose_false "match kind of table key" %0 "is not lpm")
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+97: def $is_lpm_key(_ '#' _ ':' nameIR _ ';') = $is_lpm_key'(nameIR)
+
+T034 $is_lpm_key' | roots=$is_lpm_key_prime
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+95: dec $is_lpm_key'(nameIR) : bool
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+99: def $is_lpm_key'("lpm") = true
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+100: def $is_lpm_key'(nameIR) = false
+101:   -- otherwise
+
+T035 $requires_priority | roots=$requires_priority
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+105: dec $requires_priority(tableKeyIR) : bool
+106:   hint(prose_true "match kind of table key" %0 "requires a priority")
+107:   hint(prose_false "match kind of table key" %0 "does not require a priority")
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+110: def $requires_priority(_ '#' _ ':' nameIR _ ';') = $requires_priority'(nameIR)
+
+T036 $requires_priority' | roots=$requires_priority_prime
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+108: dec $requires_priority'(nameIR) : bool
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+112: def $requires_priority'("range") = true
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+113: def $requires_priority'("ternary") = true
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+114: def $requires_priority'("optional") = true
+clause 3  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+115: def $requires_priority'(nameIR) = false
+116:   -- otherwise
+
+T037 $update_mode_tbl | roots=$update_mode_tbl
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+124: dec $update_mode_tbl(tableContext, tableKeyIR*) : tableContext
+125:   hint(prose_in %0 "with match mode updated based on keys" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+127: def $update_mode_tbl(TBLC, tableKeyIR*)
+128:   = TBLC[ .MODE = PRI ]
+129:   -- (if b_pri = $requires_priority(tableKeyIR))*
+130:   -- if $exists_(b_pri*)
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+132: def $update_mode_tbl(TBLC, tableKeyIR*)
+133:   = TBLC[ .MODE = LPM n ]
+134:   -- (if b_pri = $requires_priority(tableKeyIR))*
+135:   -- if ~$exists_(b_pri*)
+136:   -- (if b_lpm = $is_lpm_key(tableKeyIR))*
+137:   -- if tableKeyIR_lpm = $filter_<tableKeyIR>(tableKeyIR*, b_lpm*)
+138:   -- if typedExpressionIR '#' _ ':' "lpm" _ ';' = tableKeyIR_lpm
+139:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+140:   -- if integerTypeIR = $unroll_aliasType(typeIR)
+141:   -- if n = $width_of_integerTypeIR(integerTypeIR)
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+143: def $update_mode_tbl(TBLC, tableKeyIR*)
+144:   = TBLC[ .MODE = NONE ]
+145:   -- (if b_pri = $requires_priority(tableKeyIR))*
+146:   -- if ~$exists_(b_pri*)
+147:   -- (if b_lpm = $is_lpm_key(tableKeyIR))*
+148:   -- if ~$exists_(b_lpm*)
+
+T038 $find_action | roots=$find_action
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+156: dec $find_action(tableContext, prefixedNameIR) : (parameterIR*, argumentListIR)?
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+159: def $find_action(TBLC, prefixedNameIR) = $find_action'(TBLC.ACTIONS, prefixedNameIR)
+
+T039 $find_action' | roots=$find_action_prime
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+157: dec $find_action'(matchAction*, prefixedNameIR) : (parameterIR*, argumentListIR)?
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+161: def $find_action'(eps, prefixedNameIR) = eps
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+163: def $find_action'(matchAction_h :: matchAction_t*, prefixedNameIR)
+164:   = (parameterIR*, argumentListIR)
+165:   -- if prefixedNameIR `( parameterIR* '@' argumentListIR `) = matchAction_h
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+167: def $find_action'(matchAction_h :: matchAction_t*, prefixedNameIR)
+168:   = $find_action'(matchAction_t*, prefixedNameIR)
+169:   -- if prefixedNameIR_h `(  _ '@' _ `) = matchAction_h
+170:   -- if prefixedNameIR_h =/= prefixedNameIR
+
+T040 $set_priorities_of_tableEntryListIR | roots=$set_priorities_of_tableEntryListIR
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+176: dec $set_priorities_of_tableEntryListIR(
+177:     tableContext,
+178:     tableEntryState*,
+179:     tableEntryListIR)
+180:   : tableEntryListIR
+181:   hint(prose_in %2 "with priorities set based on table context" %0 "and entry states" %1)
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+189: def $set_priorities_of_tableEntryListIR(TBLC, TBLS*, tableEntryIR*)
+190:   = tableEntryIR*
+191:   ---- ;; check match mode
+192:   -- if TBLC.MODE = NONE
+193:   ---- ;; priority should not be explicitly provided
+194:   -- (if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR))*
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+196: def $set_priorities_of_tableEntryListIR(TBLC, TBLS*, tableEntryIR*)
+197:   = tableEntryIR_updated*
+198:   ---- ;; check match mode
+199:   -- if TBLC.MODE = LPM n
+200:   -- (if LPM n_prefix = TBLS)*
+201:   ---- ;; priority should not be explicitly provided
+202:   -- (if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR))*
+203:   -- (if tableEntryIR_updated
+204:       = $set_priority_of_tableEntryIR(tableEntryIR, n_prefix))*
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+206: def $set_priorities_of_tableEntryListIR(TBLC, TBLS*, eps) = eps
+207:   ---- ;; check match mode
+208:   -- if TBLC.MODE = PRI
+clause 3  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+210: def $set_priorities_of_tableEntryListIR(
+211:     TBLC, TBLS*, tableEntryIR_h :: tableEntryIR_t*
+212:   )
+213:   = tableEntryIR_h_updated :: tableEntryIR_t_updated*
+214:   ---- ;; check match mode
+215:   -- if TBLC.MODE = PRI
+216:   ---- ;; if no priority is explicitly provided
+217:   -- if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)
+218:   -- (if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_t))*
+219:   ---- ;; if largest wins
+220:   -- if b_lw = TBLC.PRIORITIES.LARGEST_WINS
+221:   ---- ;; infer and initialize the priority
+222:   -- if n_size = TBLC.ENTRIES.SIZE
+223:   -- if n_delta = TBLC.PRIORITIES.DELTA
+224:   -- if n = $ite<int>(b_lw, $((n_size - 1) * n_delta + 1), 1)
+225:   -- if tableEntryIR_h_updated
+226:       = $set_priority_of_tableEntryIR(tableEntryIR_h, n)
+227:   -- if tableEntryIR_t_updated*
+228:       = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)
+clause 4  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+230: def $set_priorities_of_tableEntryListIR(
+231:     TBLC, TBLS*, tableEntryIR_h :: tableEntryIR_t*
+232:   ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*
+233:   ---- ;; check match mode
+234:   -- if TBLC.MODE = PRI
+235:   -- if ~TBLC.ENTRIES.CONST
+236:   ---- ;; if at least one priority is explicitly provided
+237:   -- if PRIORITY '=' integerLiteral ':'
+238:       = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)
+239:   ---- ;; evaluate and initialize the priority
+240:   -- if n = $nat_of_integerValue(integerLiteral)
+241:   -- if tableEntryIR_h_updated
+242:       = $set_priority_of_tableEntryIR(tableEntryIR_h, n)
+243:   -- if tableEntryIR_t_updated*
+244:       = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)
+
+T041 $set_priorities_of_tableEntryListIR' | roots=$set_priorities_of_tableEntryListIR_prime
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+182: dec $set_priorities_of_tableEntryListIR'(
+183:     tableContext,
+184:     nat,
+185:     tableEntryIR*)
+186:   : tableEntryIR*
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+246: def $set_priorities_of_tableEntryListIR'(TBLC, n_last, eps) = eps
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+248: def $set_priorities_of_tableEntryListIR'(
+249:     TBLC, n_last, tableEntryIR_h :: tableEntryIR_t*
+250:   ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*
+251:   ---- ;; if no priority is explicitly provided
+252:   -- if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)
+253:   ---- ;; if largest wins
+254:   -- if b_lw = TBLC.PRIORITIES.LARGEST_WINS
+255:   ---- ;; infer the priority
+256:   -- if n_delta = TBLC.PRIORITIES.DELTA
+257:   -- if n = $ite<int>(b_lw, $(n_last - n_delta), $(n_last + n_delta))
+258:   -- if tableEntryIR_h_updated
+259:       = $set_priority_of_tableEntryIR(tableEntryIR_h, n)
+260:   -- if tableEntryIR_t_updated*
+261:       = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+263: def $set_priorities_of_tableEntryListIR'(
+264:     TBLC, n_last, tableEntryIR_h :: tableEntryIR_t*
+265:   ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*
+266:   ---- ;; if the priority is explicitly provided
+267:   -- if PRIORITY '=' integerLiteral ':'
+268:       = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)
+269:   ---- ;; set the priority
+270:   -- if n = $nat_of_integerValue(integerLiteral)
+271:   -- if tableEntryIR_h_updated
+272:       = $set_priority_of_tableEntryIR(tableEntryIR_h, n)
+273:   -- if tableEntryIR_t_updated*
+274:       = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)
+
+T042 $set_priority_of_tableEntryIR | roots=$set_priority_of_tableEntryIR
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+187: dec $set_priority_of_tableEntryIR(tableEntryIR, nat) : tableEntryIR
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+276: def $set_priority_of_tableEntryIR(tableEntryIR, n) = tableEntryIR_updated
+277:   -- if constOptIR _ keysetExpressionIR
+278:       ':' tableActionReferenceIR annotationList ';'
+279:       = tableEntryIR
+280:   -- if tableEntryPriorityIR = PRIORITY '=' (D n) ':'
+281:   -- if tableEntryIR_updated
+282:       = constOptIR tableEntryPriorityIR keysetExpressionIR
+283:       ':' tableActionReferenceIR annotationList ';'
+
+T043 $join_tableEntryState | roots=$join_tableEntryState
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+289: dec $join_tableEntryState(tableEntryState, tableEntryState) : tableEntryState
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+291: def $join_tableEntryState(NON_LPM, LPM n) = LPM n
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+292: def $join_tableEntryState(LPM n, NON_LPM) = LPM n
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+293: def $join_tableEntryState(NON_LPM, NON_LPM) = NON_LPM
+
+T044 $tableEntry_lpm_prefix | roots=$tableEntry_lpm_prefix
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+295: dec $tableEntry_lpm_prefix(value) : nat
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+298: def $tableEntry_lpm_prefix(value) = $tableEntry_lpm_prefix'(value, 0)
+
+T045 $tableEntry_lpm_prefix' | roots=$tableEntry_lpm_prefix_prime
+declaration | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+296: dec $tableEntry_lpm_prefix'(value, nat) : nat
+clause 0  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+299: def $tableEntry_lpm_prefix'(0 W _, n_prefix) = n_prefix
+clause 1  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+300: def $tableEntry_lpm_prefix'(w W n, n_prefix)
+301:   = $tableEntry_lpm_prefix'(value', $(n_prefix + 1))
+302:   -- if $(w > 0)
+303:   -- if w' = $(w - 1)
+304:   -- if $(n \ 2 =/= 0)
+305:   -- if n' = $((n - 1) / 2)
+306:   -- if value' = w' W n'
+clause 2  | spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec
+307: def $tableEntry_lpm_prefix'(w W n, 0)
+308:   = $tableEntry_lpm_prefix'(value', 0)
+309:   -- if $(w > 0)
+310:   -- if w' = $(w - 1)
+311:   -- if $(n \ 2 = 0)
+312:   -- if value' = w' W $(n / 2)
+
+T046 Type_wf | roots=Type_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+5: relation Type_wf:
+6:   bound |- typeIR
+7:   hint(input %0 %1)
+8:   hint(prose_true %1 "is a well-formed type, with bound type variables" %0)
+9:   hint(prose_false %1 "is not a well-formed type, with bound type variables" %0)
+clause 0 baseTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+65: rule Type_wf/baseTypeIR:
+66:   B |- baseTypeIR
+clause 1 nameTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+70: rule Type_wf/nameTypeIR:
+71:   B |- _NAME typeId
+72:   -- if $in_set<typeId>(typeId, B)
+clause 2 typedefTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+94: rule Type_wf/typedefTypeIR:
+95:   B |- TYPEDEF _ typeIR
+96:   -- if $nestable_typedef(typeIR)
+97:   -- Type_wf: B |- typeIR
+clause 3 newTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+111: rule Type_wf/newTypeIR:
+112:   B |- TYPE _ typeIR
+113:   -- if $nestable_new(typeIR)
+114:   -- Type_wf: B |- typeIR
+clause 4 listTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+133: rule Type_wf/listTypeIR:
+134:   B |- LIST `< typeIR `>
+135:   -- if $nestable_list(typeIR)
+136:   -- Type_wf: B |- typeIR
+clause 5 tupleTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+158: rule Type_wf/tupleTypeIR:
+159:   B |- TUPLE `< typeIR* `>
+160:   -- if $nestable_tuple(typeIR)*
+161:   -- (Type_wf: B |- typeIR)*
+clause 6 headerStackTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+173: rule Type_wf/headerStackTypeIR:
+174:   B |- typeIR `[ _ `]
+175:   -- if $nestable_headerStack(typeIR)
+176:   -- Type_wf: B |- typeIR
+clause 7 structTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+184: rule Type_wf/structTypeIR:
+185:   B |- STRUCT _ `< _ `> `{ (_ typeIR_field nameIR_field ';')* `}
+186:   -- if $distinct_<nameIR>(nameIR_field*)
+187:   -- if $nestable_struct(typeIR_field)*
+188:   -- (Type_wf: B |- typeIR_field)*
+clause 8 headerTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+218: rule Type_wf/headerTypeIR:
+219:   B |- HEADER _ `< _ `> `{ (_ typeIR_field nameIR_field ';')* `}
+220:   -- if $distinct_<nameIR>(nameIR_field*)
+221:   -- if $nestable_header(typeIR_field)*
+222:   -- (Type_wf: B |- typeIR_field)*
+clause 9 headerUnionTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+234: rule Type_wf/headerUnionTypeIR:
+235:   B |- HEADER_UNION _ `< _ `> `{ (_ typeIR_field nameIR_field ';')* `}
+236:   -- if $distinct_<nameIR>(nameIR_field*)
+237:   -- if $nestable_headerUnion(typeIR_field)*
+238:   -- (Type_wf: B |- typeIR_field)*
+clause 10 non-serializable | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+262: rule Type_wf/non-serializable:
+263:   B |- ENUM _ `{ nameIR_field* `}
+264:   -- if $distinct_<nameIR>(nameIR_field*)
+clause 11 serializable | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+266: rule Type_wf/serializable:
+267:   B |- ENUM _ `< typeIR `> `{ (nameIR_field '=' _ ';')* `}
+268:   -- if $distinct_<nameIR>(nameIR_field*)
+269:   -- if $nestable_enum_serializable(typeIR)
+270:   -- Type_wf: B |- typeIR
+clause 12 externObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+275: rule Type_wf/externObjectTypeIR:
+276:   B |- EXTERN _ `< _ `> (`{ (_ ':' externMethodTypeDefIR)* `})
+277:   -- (CallableTypeDef_wf: B |- externMethodTypeDefIR)*
+clause 13 parserObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+279: rule Type_wf/parserObjectTypeIR:
+280:   B |- PARSER _ `< _ `> `( parameterIR* `)
+281:   -- (ParameterType_wf: B |- parameterIR)*
+clause 14 controlObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+283: rule Type_wf/controlObjectTypeIR:
+284:   B |- CONTROL _ `< _ `> `( parameterIR* `)
+285:   -- (ParameterType_wf: B |- parameterIR)*
+clause 15 packageObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+287: rule Type_wf/packageObjectTypeIR:
+288:   B |- PACKAGE _ `< _ `> `{ typeIR* `}
+289:   -- (Type_wf: B |- typeIR)*
+clause 16 tableObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+291: rule Type_wf/tableObjectTypeIR:
+292:   B |- TABLE _ `{ tableMetadataStructTypeIR `}
+293:   -- Type_wf: B |- tableMetadataStructTypeIR
+clause 17 defaultTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+297: rule Type_wf/defaultTypeIR:
+298:   B |- DEFAULT
+clause 18 invalidHeaderTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+300: rule Type_wf/invalidHeaderTypeIR:
+301:   B |- HEADER_INVALID
+clause 19 non-default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+304: rule Type_wf/non-default:
+305:   B |- SEQ `< typeIR* `>
+306:   -- (Type_wf: B |- typeIR)*
+clause 20 default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+308: rule Type_wf/default:
+309:   B |- SEQ `< typeIR* ',' '...' `>
+310:   -- (Type_wf: B |- typeIR)*
+clause 21 non-default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+314: rule Type_wf/non-default:
+315:   B |- RECORD `{ (_ typeIR_field nameIR_field ';')* `}
+316:   -- if $distinct_<nameIR>(nameIR_field*)
+317:   -- (Type_wf: B |- typeIR_field)*
+clause 22 default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+319: rule Type_wf/default:
+320:   B |- RECORD `{ (_ typeIR_field nameIR_field ';')* ',' '...' `}
+321:   -- if $distinct_<nameIR>(nameIR_field*)
+322:   -- (Type_wf: B |- typeIR_field)*
+clause 23 setTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+368: rule Type_wf/setTypeIR:
+369:   B |- SET `< typeIR `>
+370:   -- if $nestable_set(typeIR)
+371:   -- Type_wf: B |- typeIR
+clause 24 enum | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+374: rule Type_wf/enum:
+375:   B |- TABLE_ENUM _ `{ nameIR* `}
+376:   -- if $distinct_<nameIR>(nameIR*)
+clause 25 struct | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+378: rule Type_wf/struct:
+379:   B |- TABLE_STRUCT _ `{ HIT _ ';'
+380:                              MISS _ ';'
+381:                              ACTION_RUN tableMetadataEnumTypeIR ';' `}
+382:   -- Type_wf: B |- tableMetadataEnumTypeIR
+
+T047 TypeDef_wf | roots=TypeDef_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+11: relation TypeDef_wf:
+12:   bound |- typeDefIR
+13:   hint(input %0 %1)
+14:   hint(prose_true %1 "is a well-formed type definition, with bound type variables" %0)
+15:   hint(prose_false %1 "is not a well-formed type definition, with bound type variables" %0)
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+389: rule TypeDef_wf:
+390:   B |- typeDefIR
+391:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+392:       = $typeParameterListIR_of_typeDefIR(typeDefIR)
+393:   -- if typeParameterIR*
+394:       = typeParameterIR_expl* ++ typeParameterIR_impl*
+395:   -- if $distinct_<typeId>(typeParameterIR*)
+396:   -- if typeIR_base = $typeIR_of_typeDefIR(typeDefIR)
+397:   -- if B_inner
+398:       = $union_set<typeId>(B, `{ typeParameterIR* `})
+399:   -- Type_wf: B_inner |- typeIR_base
+
+T048 ParameterType_wf | roots=ParameterType_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+17: relation ParameterType_wf:
+18:   bound |- parameterIR
+19:   hint(input %0 %1)
+20:   hint(prose_true %1 "is a well-formed parameter, with bound type variables" %0)
+21:   hint(prose_false %1 "is not a well-formed parameter, with bound type variables" %0)
+clause 0 non-default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+406: rule ParameterType_wf/non-default:
+407:   B |- _ direction typeIR _ eps
+408:   -- Type_wf: B |- typeIR
+409:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+410:   -- if ~(typeIR_unroll <: synthesizedTypeIR)
+411:   -- if ((typeIR_unroll = INT)
+412:         \/ (typeIR_unroll <: stringTypeIR)
+413:         \/ (typeIR_unroll <: objectTypeIR))
+414:         => direction = _EMPTY
+clause 1 default | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+416: rule ParameterType_wf/default:
+417:   B |- annotationList direction typeIR _ parameterInitializerIR
+418:   -- Type_wf: B |- typeIR
+419:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+420:   -- if ~(typeIR_unroll <: synthesizedTypeIR)
+421:   -- if ((typeIR_unroll = INT)
+422:         \/ (typeIR_unroll <: stringTypeIR)
+423:         \/ (typeIR_unroll <: objectTypeIR))
+424:         => direction = _EMPTY
+425:   -- if direction = IN \/ direction = _EMPTY
+426:   -- if ~$optional_annotation_of_parameterIR'(annotationList)
+
+T049 ReturnType_wf | roots=ReturnType_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+23: relation ReturnType_wf:
+24:   bound |- typeIR
+25:   hint(input %0 %1)
+26:   hint(prose_true %1 "is a well-formed return type, with bound type variables" %0)
+27:   hint(prose_false %1 "is not a well-formed return type, with bound type variables" %0)
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+433: rule ReturnType_wf:
+434:   B |- typeIR_ret
+435:   -- Type_wf: B |- typeIR_ret
+436:   -- if typeIR_unroll = $unroll_typeIR(typeIR_ret)
+437:   -- if ~(typeIR_unroll = INT)
+438:         /\ ~(typeIR_unroll <: synthesizedTypeIR)
+439:         /\ ~(typeIR_unroll <: objectTypeIR)
+
+T050 CallableType_wf | roots=CallableType_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+29: relation CallableType_wf:
+30:   bound |- callableTypeIR
+31:   hint(input %0 %1)
+32:   hint(prose_true %1 "is a well-formed callable type, with bound type variables" %0)
+33:   hint(prose_false %1 "is not a well-formed callable type, with bound type variables" %0)
+clause 0 actionTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+473: rule CallableType_wf/actionTypeIR:
+474:   B |- _ ACTION _ `( parameterIR* `)
+475:   -- (ParameterType_wf: B |- parameterIR)*
+476:   -- if (~$is_optional_parameterIR(parameterIR))*
+477:   -- if (direction = $direction_of_parameterIR(parameterIR))*
+478:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+479:   -- if $directionless_trailing(direction*)
+480:   -- if $nestable_action(typeIR)*
+clause 1 definedFunctionTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+493: rule CallableType_wf/definedFunctionTypeIR:
+494:   B |- FUNCTION _ `( parameterIR* `) ':' typeIR_ret
+495:   -- (ParameterType_wf: B |- parameterIR)*
+496:   -- if (~$is_optional_parameterIR(parameterIR))*
+497:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+498:   -- if $nestable_definedFunction(typeIR)*
+499:   -- ReturnType_wf: B |- typeIR_ret
+clause 2 externFunctionTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+512: rule CallableType_wf/externFunctionTypeIR:
+513:   B |- EXTERN_FUNCTION _ `( parameterIR* `) ':' typeIR_ret
+514:   -- (ParameterType_wf: B |- parameterIR)*
+515:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+516:   -- if $nestable_externFunction(typeIR)*
+517:   -- ReturnType_wf: B |- typeIR_ret
+clause 3 builtinMethodTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+521: rule CallableType_wf/builtinMethodTypeIR:
+522:   B |- BUILTIN_METHOD _ `( parameterIR* `) ':' typeIR_ret
+523:   -- (ParameterType_wf: B |- parameterIR)*
+524:   -- if (~$is_optional_parameterIR(parameterIR))*
+525:   -- ReturnType_wf: B |- typeIR_ret
+clause 4 non-abstract | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+539: rule CallableType_wf/non-abstract:
+540:   B |- EXTERN_METHOD _ `( parameterIR* `) ':' typeIR_ret
+541:   -- (ParameterType_wf: B |- parameterIR)*
+542:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+543:   -- if $nestable_externMethod(typeIR)*
+544:   -- ReturnType_wf: B |- typeIR_ret
+clause 5 abstract | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+546: rule CallableType_wf/abstract:
+547:   B |- EXTERN_METHOD ABSTRACT _ `( parameterIR* `) ':' typeIR_ret
+548:   -- (ParameterType_wf: B |- parameterIR)*
+549:   -- if (~$is_optional_parameterIR(parameterIR))*
+550:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+551:   -- if $nestable_externMethod(typeIR)*
+552:   -- ReturnType_wf: B |- typeIR_ret
+clause 6 parserApplyMethodTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+566: rule CallableType_wf/parserApplyMethodTypeIR:
+567:   B |- PARSER_APPLY `( parameterIR* `)
+568:   -- (ParameterType_wf: B |- parameterIR)*
+569:   -- if (~$is_optional_parameterIR(parameterIR))*
+570:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+571:   -- if $nestable_parserApplyMethod(typeIR)*
+clause 7 controlApplyMethodTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+583: rule CallableType_wf/controlApplyMethodTypeIR:
+584:   B |- CONTROL_APPLY `( parameterIR* `)
+585:   -- (ParameterType_wf: B |- parameterIR)*
+586:   -- if (~$is_optional_parameterIR(parameterIR))*
+587:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+588:   -- if $nestable_controlApplyMethod(typeIR)*
+clause 8 tableApplyMethodTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+590: rule CallableType_wf/tableApplyMethodTypeIR:
+591:   B |- TABLE_APPLY ':' tableMetadataStructTypeIR
+
+T051 CallableTypeDef_wf | roots=CallableTypeDef_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+35: relation CallableTypeDef_wf:
+36:   bound |- callableTypeDefIR
+37:   hint(input %0 %1)
+38:   hint(prose_true %1 "is a well-formed callable type definition, with bound type variables" %0)
+39:   hint(prose_false %1 "is not a well-formed callable type definition, with bound type variables" %0)
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+597: rule CallableTypeDef_wf:
+598:   B |- callableTypeDefIR
+599:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+600:       = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR)
+601:   -- if typeParameterIR*
+602:       = typeParameterIR_expl* ++ typeParameterIR_impl*
+603:   -- if $distinct_<typeId>(typeParameterIR*)
+604:   -- if callableTypeIR_base
+605:       = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR)
+606:   -- if B_inner
+607:       = $union_set<typeId>(B, `{ typeParameterIR* `})
+608:   -- CallableType_wf: B_inner |- callableTypeIR_base
+
+T052 ConstructorParameterType_wf | roots=ConstructorParameterType_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+41: relation ConstructorParameterType_wf:
+42:   bound |- parameterIR
+43:   hint(input %0 %1)
+44:   hint(prose_true %1 "is a well-formed constructor parameter, with bound type variables" %0)
+45:   hint(prose_false %1 "is not a well-formed constructor parameter, with bound type variables" %0)
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+614: rule ConstructorParameterType_wf:
+615:   B |- constructorParameterIR
+616:   -- if _ _EMPTY _ _ _ = constructorParameterIR
+617:   -- ParameterType_wf: B |- constructorParameterIR
+
+T053 ConstructorType_wf | roots=ConstructorType_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+47: relation ConstructorType_wf:
+48:   bound |- constructorTypeIR
+49:   hint(input %0 %1)
+50:   hint(prose_true %1 "is a well-formed constructor type, with bound type variables" %0)
+51:   hint(prose_false %1 "is not a well-formed constructor type, with bound type variables" %0)
+clause 0 externObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+634: rule ConstructorType_wf/externObjectTypeIR:
+635:   B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object
+636:   -- (ConstructorParameterType_wf: B |- parameterIR)*
+637:   -- Type_wf: B |- typeIR_object
+638:   -- if externObjectTypeIR = $unroll_typeIR(typeIR_object)
+639:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+640:   -- if $nestable_constructor_extern(typeIR)*
+clause 1 parserObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+652: rule ConstructorType_wf/parserObjectTypeIR:
+653:   B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object
+654:   -- (ConstructorParameterType_wf: B |- parameterIR)*
+655:   -- if (~$is_optional_parameterIR(parameterIR))*
+656:   -- Type_wf: B |- typeIR_object
+657:   -- if parserObjectTypeIR = $unroll_typeIR(typeIR_object)
+658:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+659:   -- if $nestable_constructor_parser(typeIR)*
+clause 2 controlObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+670: rule ConstructorType_wf/controlObjectTypeIR:
+671:   B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object
+672:   -- (ConstructorParameterType_wf: B |- parameterIR)*
+673:   -- if (~$is_optional_parameterIR(parameterIR))*
+674:   -- Type_wf: B |- typeIR_object
+675:   -- if controlObjectTypeIR = $unroll_typeIR(typeIR_object)
+676:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+677:   -- if $nestable_constructor_control(typeIR)*
+clause 3 tableObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+679: rule ConstructorType_wf/tableObjectTypeIR:
+680:   B |- CONSTRUCTOR `( eps `) ':' typeIR_object
+681:   -- Type_wf: B |- typeIR_object
+682:   -- if tableObjectTypeIR = $unroll_typeIR(typeIR_object)
+clause 4 packageObjectTypeIR | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+691: rule ConstructorType_wf/packageObjectTypeIR:
+692:   B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object
+693:   -- (ConstructorParameterType_wf: B |- parameterIR)*
+694:   -- Type_wf: B |- typeIR_object
+695:   -- if packageObjectTypeIR = $unroll_typeIR(typeIR_object)
+696:   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+697:   -- if $nestable_constructor_package(typeIR)*
+
+T054 ConstructorTypeDef_wf | roots=ConstructorTypeDef_wf
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+53: relation ConstructorTypeDef_wf:
+54:   bound |- constructorTypeDefIR
+55:   hint(input %0 %1)
+56:   hint(prose_true %1 "is a well-formed constructor type definition, with bound type variables" %0)
+57:   hint(prose_false %1 "is not a well-formed constructor type definition, with bound type variables" %0)
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+714: rule ConstructorTypeDef_wf:
+715:   B |- constructorTypeDefIR
+716:   -- if CONSTRUCTOR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+717:           `( parameterIR* `) ':' typeIR_object
+718:       = constructorTypeDefIR
+719:   -- if $definable_constructor(typeIR_object)
+720:   -- if typeParameterIR*
+721:       = typeParameterIR_expl* ++ typeParameterIR_impl*
+722:   -- if $distinct_<typeId>(typeParameterIR*)
+723:   -- if B_inner
+724:       = $union_set<typeId>(B, `{ typeParameterIR* `})
+725:   -- ConstructorType_wf:
+726:       B_inner |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object
+
+T055 $nestable_typedef | roots=$nestable_typedef
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+76: dec $nestable_typedef(typeIR) : bool
+77:   hint(prose_true %0 "can be used in a typedef")
+78:   hint(prose_false %0 "cannot be used in a typedef")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+80: def $nestable_typedef(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+81: def $nestable_typedef(ERROR) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+82: def $nestable_typedef(STRING) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+83: def $nestable_typedef(integerTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+84: def $nestable_typedef(nameTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+85: def $nestable_typedef(TYPEDEF _ typeIR) = $nestable_typedef(typeIR)
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+86: def $nestable_typedef(newTypeIR) = true
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+87: def $nestable_typedef(dataTypeIR) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+88: def $nestable_typedef(externObjectTypeIR) = true
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+89: def $nestable_typedef(parserObjectTypeIR) = true
+clause 10  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+90: def $nestable_typedef(controlObjectTypeIR) = true
+clause 11  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+91: def $nestable_typedef(packageObjectTypeIR) = true
+clause 12  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+92: def $nestable_typedef(_) = false
+
+T056 $nestable_new | roots=$nestable_new
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+99: dec $nestable_new(typeIR) : bool
+100:   hint(prose_true %0 "can be used in a new type")
+101:   hint(prose_false %0 "cannot be used in a new type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+103: def $nestable_new(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+104: def $nestable_new(BIT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+105: def $nestable_new(INT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+106: def $nestable_new(nameTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+107: def $nestable_new(TYPEDEF _ typeIR) = $nestable_new(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+108: def $nestable_new(newTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+109: def $nestable_new(_) = false
+
+T057 $nestable_list | roots=$nestable_list
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+118: dec $nestable_list(typeIR) : bool
+119:   hint(prose_true %0 "can be nested in a list type")
+120:   hint(prose_false %0 "cannot be nested in a list type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+122: def $nestable_list(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+123: def $nestable_list(ERROR) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+124: def $nestable_list(MATCH_KIND) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+125: def $nestable_list(STRING) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+126: def $nestable_list(integerTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+127: def $nestable_list(nameTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+128: def $nestable_list(TYPEDEF _ typeIR) = $nestable_list(typeIR)
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+129: def $nestable_list(newTypeIR) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+130: def $nestable_list(dataTypeIR) = true
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+131: def $nestable_list(_) = false
+
+T058 $nestable_tuple | roots=$nestable_tuple
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+138: dec $nestable_tuple(typeIR) : bool
+139:   hint(prose_true %0 "can be nested in a tuple type")
+140:   hint(prose_false %0 "cannot be nested in a tuple type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+142: def $nestable_tuple(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+143: def $nestable_tuple(ERROR) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+144: def $nestable_tuple(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+145: def $nestable_tuple(INT `< _ `>) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+146: def $nestable_tuple(VARBIT `< _ `>) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+147: def $nestable_tuple(nameTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+148: def $nestable_tuple(TYPEDEF _ typeIR) = $nestable_tuple(typeIR)
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+149: def $nestable_tuple(newTypeIR) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+150: def $nestable_tuple(tupleTypeIR) = true
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+151: def $nestable_tuple(headerStackTypeIR) = true
+clause 10  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+152: def $nestable_tuple(structTypeIR) = true
+clause 11  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+153: def $nestable_tuple(headerTypeIR) = true
+clause 12  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+154: def $nestable_tuple(headerUnionTypeIR) = true
+clause 13  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+155: def $nestable_tuple(enumTypeIR) = true
+clause 14  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+156: def $nestable_tuple(_) = false
+
+T059 $nestable_headerStack | roots=$nestable_headerStack
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+163: dec $nestable_headerStack(typeIR) : bool
+164:   hint(prose_true %0 "can be nested in a header stack type")
+165:   hint(prose_false %0 "cannot be nested in a header stack type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+167: def $nestable_headerStack(nameTypeIR) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+168: def $nestable_headerStack(TYPEDEF _ typeIR) = $nestable_headerStack(typeIR)
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+169: def $nestable_headerStack(headerTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+170: def $nestable_headerStack(headerUnionTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+171: def $nestable_headerStack(_) = false
+
+T060 $nestable_struct | roots=$nestable_struct
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+178: dec $nestable_struct(typeIR) : bool
+179:   hint(prose_true %0 "can be nested in a struct type")
+180:   hint(prose_false %0 "cannot be nested in a struct type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+182: def $nestable_struct(typeIR) = $nestable_tuple(typeIR)
+
+T061 $nestable_header | roots=$nestable_header
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+190: dec $nestable_header(typeIR) : bool
+191:   hint(prose_true %0 "can be used in a header type")
+192:   hint(prose_false %0 "cannot be used in a header type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+197: def $nestable_header(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+198: def $nestable_header(INT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+199: def $nestable_header(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+200: def $nestable_header(VARBIT `< _ `>) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+201: def $nestable_header(nameTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+202: def $nestable_header(TYPEDEF _ typeIR) = $nestable_header(typeIR)
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+203: def $nestable_header(newTypeIR) = true
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+204: def $nestable_header(ENUM _ `< _ `> `{ _ `}) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+205: def $nestable_header(STRUCT _ `< _ `> `{ (_ typeIR_field _ ';')* `}) = $forall_($nestable_struct_in_header(typeIR_field)*)
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+206: def $nestable_header(_) = false
+
+T062 $nestable_struct_in_header | roots=$nestable_struct_in_header
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+193: dec $nestable_struct_in_header(typeIR) : bool
+194:   hint(prose_true %0 "can be used in a struct nested in a header type")
+195:   hint(prose_false %0 "cannot be used in a struct nested in a header type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+208: def $nestable_struct_in_header(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+209: def $nestable_struct_in_header(INT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+210: def $nestable_struct_in_header(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+211: def $nestable_struct_in_header(nameTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+212: def $nestable_struct_in_header(TYPEDEF _ typeIR) = $nestable_struct_in_header(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+213: def $nestable_struct_in_header(newTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+214: def $nestable_struct_in_header(ENUM _ `< _ `> `{ _ `}) = true
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+215: def $nestable_struct_in_header(STRUCT _ `< _ `> `{ (_ typeIR_field _ ';')* `}) = $forall_($nestable_struct_in_header(typeIR_field)*)
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+216: def $nestable_struct_in_header(_) = false
+
+T063 $nestable_headerUnion | roots=$nestable_headerUnion
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+224: dec $nestable_headerUnion(typeIR) : bool
+225:   hint(prose_true %0 "can be used in a header union type")
+226:   hint(prose_false %0 "cannot be used in a header union type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+228: def $nestable_headerUnion(nameTypeIR) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+229: def $nestable_headerUnion(TYPEDEF _ typeIR) = $nestable_headerUnion(typeIR)
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+230: def $nestable_headerUnion(newTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+231: def $nestable_headerUnion(headerTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+232: def $nestable_headerUnion(_) = false
+
+T064 $nestable_enum_serializable | roots=$nestable_enum_serializable
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+240: dec $nestable_enum_serializable(typeIR) : bool
+241:   hint(prose_true %0 "can be used in a serializable enum type")
+242:   hint(prose_false %0 "cannot be used in a serializable enum type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+247: def $nestable_enum_serializable(INT `< _ `>) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+248: def $nestable_enum_serializable(BIT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+249: def $nestable_enum_serializable(nameTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+250: def $nestable_enum_serializable(TYPEDEF _ typeIR) = $nestable_enum_serializable(typeIR)
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+251: def $nestable_enum_serializable(TYPE _ typeIR) = $nestable_new_in_enum_serializable(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+252: def $nestable_enum_serializable(_) = false
+
+T065 $nestable_new_in_enum_serializable | roots=$nestable_new_in_enum_serializable
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+243: dec $nestable_new_in_enum_serializable(typeIR) : bool
+244:   hint(prose_true %0 "can be used in a new type nested in a serializable enum type")
+245:   hint(prose_false %0 "cannot be used in a new type nested in a serializable enum type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+254: def $nestable_new_in_enum_serializable(INT `< _ `>) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+255: def $nestable_new_in_enum_serializable(BIT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+256: def $nestable_new_in_enum_serializable(nameTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+257: def $nestable_new_in_enum_serializable(TYPEDEF _ typeIR) = $nestable_new_in_enum_serializable(typeIR)
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+258: def $nestable_new_in_enum_serializable(newTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+259: def $nestable_new_in_enum_serializable(_) = false
+
+T066 $nestable_set | roots=$nestable_set
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+325: dec $nestable_set(typeIR) : bool
+326:   hint(prose_true %0 "can be used in a set type")
+327:   hint(prose_false %0 "cannot be used in a set type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+335: def $nestable_set(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+336: def $nestable_set(ERROR) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+337: def $nestable_set(INT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+338: def $nestable_set(BIT `< _ `>) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+339: def $nestable_set(nameTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+340: def $nestable_set(TYPEDEF _ typeIR) = $nestable_set(typeIR)
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+341: def $nestable_set(newTypeIR) = true
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+342: def $nestable_set(TUPLE `< typeIR* `>) = $forall_($nestable_tuple_in_set(typeIR)*)
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+343: def $nestable_set(enumTypeIR) = true
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+344: def $nestable_set(SEQ `< typeIR* `>) = $forall_($nestable_sequence_in_set(typeIR)*)
+clause 10  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+345: def $nestable_set(_) = false
+
+T067 $nestable_tuple_in_set | roots=$nestable_tuple_in_set
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+328: dec $nestable_tuple_in_set(typeIR) : bool
+329:   hint(prose_true %0 "can be used in a tuple nested in a set type")
+330:   hint(prose_false %0 "cannot be used in a tuple nested in a set type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+347: def $nestable_tuple_in_set(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+348: def $nestable_tuple_in_set(INT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+349: def $nestable_tuple_in_set(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+350: def $nestable_tuple_in_set(nameTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+351: def $nestable_tuple_in_set(TYPEDEF _ typeIR) = $nestable_tuple_in_set(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+352: def $nestable_tuple_in_set(newTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+353: def $nestable_tuple_in_set(TUPLE `< typeIR* `>) = $forall_($nestable_tuple_in_set(typeIR)*)
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+354: def $nestable_tuple_in_set(enumTypeIR) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+355: def $nestable_tuple_in_set(_) = false
+
+T068 $nestable_sequence_in_set | roots=$nestable_sequence_in_set
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+331: dec $nestable_sequence_in_set(typeIR) : bool
+332:   hint(prose_true %0 "can be used in a sequence nested in a set type")
+333:   hint(prose_false %0 "cannot be used in a sequence nested in a set type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+357: def $nestable_sequence_in_set(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+358: def $nestable_sequence_in_set(INT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+359: def $nestable_sequence_in_set(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+360: def $nestable_sequence_in_set(nameTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+361: def $nestable_sequence_in_set(TYPEDEF _ typeIR) = $nestable_sequence_in_set(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+362: def $nestable_sequence_in_set(newTypeIR) = true
+clause 6  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+363: def $nestable_sequence_in_set(TUPLE `< typeIR* `>) = $forall_($nestable_sequence_in_set(typeIR)*)
+clause 7  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+364: def $nestable_sequence_in_set(enumTypeIR) = true
+clause 8  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+365: def $nestable_sequence_in_set(SEQ `< typeIR* `>) = $forall_($nestable_sequence_in_set(typeIR)*)
+clause 9  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+366: def $nestable_sequence_in_set(_) = false
+
+T069 $directionless_trailing | roots=$directionless_trailing
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+447: dec $directionless_trailing(direction*) : bool
+448:   hint(prose_true "directionless parameters in" %0 "only appear at the end")
+449:   hint(prose_false "directionless parameters in" %0 "do not only appear at the end")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+452: def $directionless_trailing(direction*)
+453:   = $directionless_trailing'(true, $rev_<direction>(direction*))
+
+T070 $directionless_trailing' | roots=$directionless_trailing_prime
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+450: dec $directionless_trailing'(bool, direction*) : bool
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+455: def $directionless_trailing'(_, eps) = true
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+456: def $directionless_trailing'(true, _EMPTY :: direction_t*)
+457:   = $directionless_trailing'(true, direction_t*)
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+458: def $directionless_trailing'(false, _EMPTY :: direction_t*) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+459: def $directionless_trailing'(_, direction_h :: direction_t*)
+460:   = $directionless_trailing'(false, direction_t*)
+461:   -- if direction_h =/= _EMPTY
+
+T071 $nestable_action | roots=$nestable_action
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+463: dec $nestable_action(typeIR) : bool
+464:   hint(prose_true %0 "can be used in an action type")
+465:   hint(prose_false %0 "cannot be used in an action type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+467: def $nestable_action(INT) = false
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+468: def $nestable_action(TYPEDEF _ typeIR) = $nestable_action(typeIR)
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+469: def $nestable_action(objectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+470: def $nestable_action(synthesizedTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+471: def $nestable_action(_) = true
+
+T072 $nestable_definedFunction | roots=$nestable_definedFunction
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+484: dec $nestable_definedFunction(typeIR) : bool
+485:   hint(prose_true %0 "can be used in a defined function type")
+486:   hint(prose_false %0 "cannot be used in a defined function type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+488: def $nestable_definedFunction(TYPEDEF _ typeIR) = $nestable_definedFunction(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+489: def $nestable_definedFunction(objectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+490: def $nestable_definedFunction(synthesizedTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+491: def $nestable_definedFunction(_) = true
+
+T073 $nestable_externFunction | roots=$nestable_externFunction
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+501: dec $nestable_externFunction(typeIR) : bool
+502:   hint(prose_true %0 "can be used in an extern function type")
+503:   hint(prose_false %0 "cannot be used in an extern function type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+505: def $nestable_externFunction(TYPEDEF _ typeIR) = $nestable_externFunction(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+506: def $nestable_externFunction(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+507: def $nestable_externFunction(controlObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+508: def $nestable_externFunction(packageObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+509: def $nestable_externFunction(tableObjectTypeIR) = false
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+510: def $nestable_externFunction(_) = true
+
+T074 $nestable_externMethod | roots=$nestable_externMethod
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+527: dec $nestable_externMethod(typeIR) : bool
+528:   hint(prose_true %0 "can be used in an extern method type")
+529:   hint(prose_false %0 "cannot be used in an extern method type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+531: def $nestable_externMethod(TYPEDEF _ typeIR) = $nestable_externMethod(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+532: def $nestable_externMethod(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+533: def $nestable_externMethod(controlObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+534: def $nestable_externMethod(packageObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+535: def $nestable_externMethod(tableObjectTypeIR) = false
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+536: def $nestable_externMethod(_) = true
+
+T075 $nestable_parserApplyMethod | roots=$nestable_parserApplyMethod
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+555: dec $nestable_parserApplyMethod(typeIR) : bool
+556:   hint(prose_true %0 "can be used in a parser apply method type")
+557:   hint(prose_false %0 "cannot be used in a parser apply method type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+559: def $nestable_parserApplyMethod(TYPEDEF _ typeIR) = $nestable_parserApplyMethod(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+560: def $nestable_parserApplyMethod(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+561: def $nestable_parserApplyMethod(controlObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+562: def $nestable_parserApplyMethod(packageObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+563: def $nestable_parserApplyMethod(tableObjectTypeIR) = false
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+564: def $nestable_parserApplyMethod(_) = true
+
+T076 $nestable_controlApplyMethod | roots=$nestable_controlApplyMethod
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+573: dec $nestable_controlApplyMethod(typeIR) : bool
+574:   hint(prose_true %0 "can be used in a control apply method type")
+575:   hint(prose_false %0 "cannot be used in a control apply method type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+577: def $nestable_controlApplyMethod(TYPEDEF _ typeIR) = $nestable_controlApplyMethod(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+578: def $nestable_controlApplyMethod(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+579: def $nestable_controlApplyMethod(packageObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+580: def $nestable_controlApplyMethod(tableObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+581: def $nestable_controlApplyMethod(_) = true
+
+T077 $nestable_constructor_extern | roots=$nestable_constructor_extern
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+623: dec $nestable_constructor_extern(typeIR) : bool
+624:   hint(prose_true %0 "can be used in an extern constructor type")
+625:   hint(prose_false %0 "cannot be used in an extern constructor type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+627: def $nestable_constructor_extern(TYPEDEF _ typeIR) = $nestable_constructor_extern(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+628: def $nestable_constructor_extern(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+629: def $nestable_constructor_extern(controlObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+630: def $nestable_constructor_extern(packageObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+631: def $nestable_constructor_extern(tableObjectTypeIR) = false
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+632: def $nestable_constructor_extern(_) = true
+
+T078 $nestable_constructor_parser | roots=$nestable_constructor_parser
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+642: dec $nestable_constructor_parser(typeIR) : bool
+643:   hint(prose_true %0 "can be used in a parser constructor type")
+644:   hint(prose_false %0 "cannot be used in a parser constructor type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+646: def $nestable_constructor_parser(TYPEDEF _ typeIR) = $nestable_constructor_parser(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+647: def $nestable_constructor_parser(controlObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+648: def $nestable_constructor_parser(packageObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+649: def $nestable_constructor_parser(tableObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+650: def $nestable_constructor_parser(_) = true
+
+T079 $nestable_constructor_control | roots=$nestable_constructor_control
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+661: dec $nestable_constructor_control(typeIR) : bool
+662:   hint(prose_true %0 "can be used in a control constructor type")
+663:   hint(prose_false %0 "cannot be used in a control constructor type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+664: def $nestable_constructor_control(TYPEDEF _ typeIR) = $nestable_constructor_control(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+665: def $nestable_constructor_control(parserObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+666: def $nestable_constructor_control(packageObjectTypeIR) = false
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+667: def $nestable_constructor_control(tableObjectTypeIR) = false
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+668: def $nestable_constructor_control(_) = true
+
+T080 $nestable_constructor_package | roots=$nestable_constructor_package
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+684: dec $nestable_constructor_package(typeIR) : bool
+685:   hint(prose_true %0 "can be used in a package constructor type")
+686:   hint(prose_false %0 "cannot be used in a package constructor type")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+687: def $nestable_constructor_package(TYPEDEF _ typeIR) = $nestable_constructor_package(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+688: def $nestable_constructor_package(tableObjectTypeIR) = false
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+689: def $nestable_constructor_package(_) = true
+
+T081 $definable_constructor | roots=$definable_constructor
+declaration | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+703: dec $definable_constructor(typeIR) : bool
+704:   hint(prose_true %0 "can be constructed")
+705:   hint(prose_false %0 "cannot be constructed")
+clause 0  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+707: def $definable_constructor(TYPEDEF _ typeIR) = $definable_constructor(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+708: def $definable_constructor(externObjectTypeIR) = true
+clause 2  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+709: def $definable_constructor(parserObjectTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+710: def $definable_constructor(controlObjectTypeIR) = true
+clause 4  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+711: def $definable_constructor(packageObjectTypeIR) = true
+clause 5  | spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec
+712: def $definable_constructor(_) = false

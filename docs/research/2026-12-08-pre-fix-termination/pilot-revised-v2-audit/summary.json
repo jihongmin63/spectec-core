@@ -1,0 +1,53 @@
+{
+  "audited_at_kst": "2026-12-08T18:59:08.283422+09:00",
+  "run": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2",
+  "manifest_sha256": "4dbd19a6ca132af6bc92d57086c398020dc2e4c981a5f3dfb9e941980fd3c32d",
+  "results_sha256": "6bb4697cd90176f2bd3f03254a5e28d6057053009221430feb0db494e86b0dff",
+  "definitions": 3,
+  "final_rows": 18,
+  "attempts": 18,
+  "verified_file_hashes": 8690,
+  "per_tool": {
+    "aprove": {
+      "YES": 1,
+      "MAYBE": 1,
+      "TIMEOUT": 1
+    },
+    "natt": {
+      "YES": 1,
+      "MAYBE": 1,
+      "TIMEOUT": 1
+    },
+    "nattpp": {
+      "YES": 1,
+      "MAYBE": 2
+    },
+    "muterm": {
+      "YES": 1,
+      "TIMEOUT": 2
+    },
+    "nti": {
+      "YES": 1,
+      "MAYBE": 2
+    },
+    "mint": {
+      "YES": 1,
+      "MAYBE": 1,
+      "TIMEOUT": 1
+    }
+  },
+  "selections": {
+    "no_yes_with_maybe": 2,
+    "any_no": 0,
+    "known_cycle_with_yes": 0
+  },
+  "unmatched_cycle_inputs": [],
+  "auditor_sha256": "4931fab582540c5835631f28cb0f816dc9fef5712dd70497902f4bc1de23cd65",
+  "limitations": [
+    "Source review of selected populations remains separate.",
+    "Known cycles are whole-TRS witnesses, not reachability proofs from every entry root.",
+    "Header tokens are reparsed; observation times are checked recorded values, not reconstructed from logs.",
+    "Interrupted logs lacking measurement-time hashes have audit-time inventory hashes only.",
+    "Pilot results must never be copied into the main matrix."
+  ]
+}

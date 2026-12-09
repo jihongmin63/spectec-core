@@ -1,0 +1,144 @@
+{
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "at_kst": "2026-12-08T19:05:22.343111+09:00",
+  "status": "read-only supporting excerpts; not a runtime witness",
+  "files": [
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+      "sha256": "348cae70f6bfc0c95b2315db743c1fce1152d05a17a87b850b19a0f940f67c0c",
+      "bytes": 36166,
+      "line_ranges": [
+        [
+          21,
+          24
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9",
+      "bytes": 21600,
+      "line_ranges": [
+        [
+          100,
+          110
+        ],
+        [
+          127,
+          148
+        ],
+        [
+          176,
+          195
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "bytes": 12804,
+      "line_ranges": [
+        [
+          17,
+          26
+        ],
+        [
+          250,
+          262
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "sha256": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d",
+      "bytes": 7702,
+      "line_ranges": [
+        [
+          31,
+          46
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+      "bytes": 32478,
+      "line_ranges": [
+        [
+          859,
+          884
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml",
+      "sha256": "41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973",
+      "bytes": 4219,
+      "line_ranges": [
+        [
+          100,
+          112
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/builtin.ml",
+      "sha256": "ae7db513731c04a7a4c4b256aed73e92e20dd90e49a6cbae49a884b9c00f7a55",
+      "bytes": 36179,
+      "line_ranges": [
+        [
+          671,
+          691
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/to_ctrs.ml",
+      "sha256": "ee0097f64e9b851640ef1955e8e3a7a1ce951e3f84a81f197a53d744c2391222",
+      "bytes": 90986,
+      "line_ranges": [
+        [
+          1858,
+          1862
+        ],
+        [
+          1883,
+          1910
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/reflect.ml",
+      "sha256": "9908f0beac3c5bc8035b6b60b47d7b545393c4da08b1a323ad2dc56be930ba0c",
+      "bytes": 91553,
+      "line_ranges": [
+        [
+          1976,
+          1985
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26",
+      "bytes": 50419,
+      "line_ranges": [
+        [
+          1101,
+          1163
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+      "sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+      "bytes": 1097810,
+      "line_ranges": [
+        [
+          5653,
+          5662
+        ]
+      ]
+    }
+  ]
+}

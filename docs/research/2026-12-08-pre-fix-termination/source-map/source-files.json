@@ -1,0 +1,634 @@
+[
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+    "repository_path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54",
+    "git_blob_sha1": "091b26015ed63805afd3d74c9765d0ac918bd9c3",
+    "bytes": 8268
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec",
+    "repository_path": "spectec/specs/p4/0-aux/0.1-example.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d",
+    "git_blob_sha1": "0f03ad4aad43b0ca41661d111afa0574d7eda4fc",
+    "bytes": 285
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+    "repository_path": "spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "348cae70f6bfc0c95b2315db743c1fce1152d05a17a87b850b19a0f940f67c0c",
+    "git_blob_sha1": "3a0405201448deb2b8c1fc428e2fc6b96e156f54",
+    "bytes": 36166
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5",
+    "git_blob_sha1": "925d771981d395738fdcb69dba90d63531dc47e9",
+    "bytes": 2456
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.1-value.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.1-value.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1c36cf3d238bcbb5f717c2291d625a18de456fa1186cf8b48598e0f3248d874f",
+    "git_blob_sha1": "3c25e2d9d253bda2cf68d129d7bfff3b4ce70612",
+    "bytes": 2041
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d",
+    "git_blob_sha1": "1109de06ebcb111c84d2c59b47759b3cef501dbc",
+    "bytes": 7702
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.1-type.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.1-type.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "52f6b6ebdac511597282043d0364f69c50e7d93fb5ffcb18addad00a1445b250",
+    "git_blob_sha1": "99564c7f4f036d3c9ea0a94c37b75acac96bf7d8",
+    "bytes": 3669
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.2-type-def.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.2-type-def.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "be40b899bd53428a4c233793f462f7d14de71c68af99f7ee5ecaf3e56578f102",
+    "git_blob_sha1": "850f9db289c69c2136aa6943ac60f8dd02e4288c",
+    "bytes": 1497
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "ca231bc93d9a8b2e1c1416f8152744177944f49f20ee2101c827aba827fc822b",
+    "git_blob_sha1": "f1b3f5bca520e9a1c5d7c7255819a437c791ee19",
+    "bytes": 3458
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "ca7e404051ea611acf7d11e9fc8058b2582f41a47f7f114051bba7358f752038",
+    "git_blob_sha1": "288b8dd20426e69ea22397acb75c8f6322e33503",
+    "bytes": 5379
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.1-type-callable.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.1-type-callable.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "fbbb4ca7f72b05ec9c0211d833be4828016bcc0a49e74df63a38969abc757096",
+    "git_blob_sha1": "2b9ee22674a462fe3d9aa21f08151893300905c7",
+    "bytes": 1560
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "02ff48d9229558d1227483c52afb556d0f698ee4fefef855aaa44dfc1b306387",
+    "git_blob_sha1": "0b50688606b10af5800cdd9970646b265a2d5ef4",
+    "bytes": 2264
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.3-type-callable-def.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.3-type-callable-def.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "74c129ce6d386a02ab0bba71aae078146608d8454700cc053040571e71044c19",
+    "git_blob_sha1": "f4b3719f9da894d7f7440666b2c292c633f2aece",
+    "bytes": 1242
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "c0a626571c63a1145a98263dd02c6ae9cca5d018f9d5699715fac15ff0cca4af",
+    "git_blob_sha1": "77bd6fa2469ac196dd253949128c9b7b5aa308c2",
+    "bytes": 5694
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.1-type-constructor.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.4.1-type-constructor.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "e97c31b016eb4f0241b00e4840cb6727d00902a8f21bbce7117c8a18be650649",
+    "git_blob_sha1": "b5392e7daba197613bb07c4b02ff8a739f099a7f",
+    "bytes": 197
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.2-type-constructor-def.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.4.2-type-constructor-def.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "31d85c97ae55b9855079f1d0162090662fb28d5900369019e6d66918ff446b15",
+    "git_blob_sha1": "f7462f2033c3daf2f3fb562385a18687b73b33d8",
+    "bytes": 174
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "b859a19c172209af02b2286fe0e9148c1ee7f84d2b9eee52c4c9b23791cb6568",
+    "git_blob_sha1": "45f751321d728da89e4f98a34364bc5b0dfb7562",
+    "bytes": 320
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "b9b7fa0195b7780bdf0b06eeaece9ddf05f1c7a4f7d51eaeed7f65334f0b0166",
+    "git_blob_sha1": "52ad2183051ceed6d7bec19ecdb819f025b5f6f3",
+    "bytes": 6120
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "a1fc37cd532140ae4b4cdb654ca3fb3b53150fac406afe7b6ea4f7a69e059a26",
+    "git_blob_sha1": "f00056bfae441a8fe3118b90261b628ac3729494",
+    "bytes": 16307
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1edb6626d7deea78ec7901a50b6189b81d41377a52512498723f372b4b10a6b5",
+    "git_blob_sha1": "3058a9e45e44117f212dff113a80dc1a0c8cdbec",
+    "bytes": 4913
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "0edcea6cce6e273593c9afef8361e1214db4a356e973f8102c1f97748aaa4bb1",
+    "git_blob_sha1": "7c2d69ee269652d6c35bc1e4308fc42e97321f72",
+    "bytes": 7011
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358",
+    "git_blob_sha1": "dd77cc9df49b465dd128a48baa3522319d7cfc12",
+    "bytes": 620
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+    "repository_path": "spectec/specs/p4/3-operations/3-operations.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+    "git_blob_sha1": "10ee915ea557c142ed21c79a97d7de6e9fee8f10",
+    "bytes": 32478
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9",
+    "git_blob_sha1": "a3ae311cc1678897243ad45b9ad2071970ddc1c0",
+    "bytes": 21600
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "04dd048b21aa7b880dd2ea088283b3b41e3e7038388383048964e3433b819d1b",
+    "git_blob_sha1": "fd9c94f24abce51878658562c57e4c69b546129a",
+    "bytes": 4447
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1242412fea046828d2797281b68ee1a14f93491022342c59a205cbc8baaf3158",
+    "git_blob_sha1": "23b89f7bc61117a853b488d93ba21f04e76deb92",
+    "bytes": 12178
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "55126089202339b23e0d312e1f00c8285d8d8e59379c10ab820dca20bd32eeff",
+    "git_blob_sha1": "d97329dffb32f3bc17fbe24ecd91feec2db35db9",
+    "bytes": 6046
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "61fd48ed0a0021cb2cf64e62e7e21d0a3a65abe4b79f975b227f50c94e137724",
+    "git_blob_sha1": "2176ad6576312f8ab467f7a7d3252a3a23aa95f6",
+    "bytes": 4087
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.00-flow.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.00-flow.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "5ac866e157e5375d13436ee1428252893cb3ff6b2facb0c15585c8d2bc12cd11",
+    "git_blob_sha1": "d711391748b00526aa702e9c06294e1454300e7e",
+    "bytes": 250
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.01-static-env.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.01-static-env.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "9af196c901a1d278912fb138ae4b2aae67477f10310dcf1c79db38602518c915",
+    "git_blob_sha1": "945db369342841e542e026b5c18dc24cd643b5b3",
+    "bytes": 1044
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "c5fa667084581970a8f41baec77c69c6bfbfac886d4e8ef8d534c78ea693de94",
+    "git_blob_sha1": "79d15fea2ca6a7d4cf591e67206ba7da3316544d",
+    "bytes": 18543
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "587da81383cb0fb0e75e217acac5cf820a515018d872c4883fce7c0c4cdac99a",
+    "git_blob_sha1": "73ce8cf267c548c6f99331f5edfffd1fd253ae17",
+    "bytes": 9706
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+    "git_blob_sha1": "06ce3bfd6bafada5c8d16216012c0b47d6634315",
+    "bytes": 27205
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "git_blob_sha1": "7692d994468fdb13e255b54939fff23f47ed707b",
+    "bytes": 21540
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.1-typing-type.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.05.1-typing-type.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "262b052fd4ebc192bace5f9046fa41f243c7277c442e74bcd7f3e11f6de30eed",
+    "git_blob_sha1": "040c108406e3485e137fd15d359996ab966cca1c",
+    "bytes": 4446
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.2-typing-casting.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.05.2-typing-casting.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "344d0ef83570b75c8c99197d3cba3669a5ddf1d313b091e3cfd692a6a1b5936f",
+    "git_blob_sha1": "4fbe38e628e9adf203dfb64c628d39fd115bf7bd",
+    "bytes": 18803
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.3-typing-type-argument.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.05.3-typing-type-argument.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "df2f632727ec749ded63f3b87e8d195ae6eb7ccc005e380f8654884be41f7fa9",
+    "git_blob_sha1": "317d4bfa8b49e52b444ccfeaf13791ee3c9388a5",
+    "bytes": 1367
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.4-typing-type-parameter.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.05.4-typing-type-parameter.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "c1d0196ca820a712fa8ed10504741b930705e2240eaf8ce00884b1134cb240a9",
+    "git_blob_sha1": "9c50172a819a2e3e4a81fb6b322ffec4e21ca7c0",
+    "bytes": 320
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.1-typing-expression.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.06.1-typing-expression.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "564b069a5d72c9a54fc578bfc7727b5061f43f8b948e9835f7a8af6f531dcd28",
+    "git_blob_sha1": "fb4784b194db962e1ed47e70757ec575d77bf50d",
+    "bytes": 61227
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.2-typing-expression-eval.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.06.2-typing-expression-eval.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "9cf8d078825854002dfe7ebf1d49d4eb219ff1457aeaf7d11a54e7a831e44019",
+    "git_blob_sha1": "ccbc07a5997c80fdd216dc1ef8e635cb6d87beab",
+    "bytes": 13504
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.07-typing-argument.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.07-typing-argument.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "45a32e130458b315e83cd5300b232c948fc60981e04014e6d429170ebaa00438",
+    "git_blob_sha1": "9e59053038b81ff017e1dc6e78a6982f513f8242",
+    "bytes": 799
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.08-typing-lvalue.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.08-typing-lvalue.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "09c0d8f1312cd2c5f9fe3f0c302623eb73a010932b0d60c76f37ce4e81a49f41",
+    "git_blob_sha1": "2a01b8765ba51e656e28fe0f567c4e45d218c98b",
+    "bytes": 8983
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.09-typing-parameter.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.09-typing-parameter.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "b58a8a90f1f3d6690a0e71b7ccfab1b67d306bcb7325f23a9bc968fb278f5ce9",
+    "git_blob_sha1": "6daad183264f1aca90960a6ae1c0bb05e07b4636",
+    "bytes": 4420
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.10-typing-statement.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.10-typing-statement.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "7cfe007e6009bfea612bdfbad7658663c5af190839e09306679f7ae7becd5934",
+    "git_blob_sha1": "fe48485c3e2703f84e3e47e7b19ab1cc241f1658",
+    "bytes": 32789
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.11-typing-declaration.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.11-typing-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "381f0712a7311f8d6b56edae87b1f97c74aff2b8b9cb4a3c11e915ca3295c4e7",
+    "git_blob_sha1": "9af06908124bf5e51e318765de5a83e81dd1a57e",
+    "bytes": 46455
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb",
+    "git_blob_sha1": "6d0031ead0bad2b87295390a14927e5e2f64ead7",
+    "bytes": 4168
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731",
+    "git_blob_sha1": "11bdd8b53be84bf56e7fcf697f3e53e7794f1fe7",
+    "bytes": 16699
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206",
+    "git_blob_sha1": "a53e59510c57f80da1d8554bea7780fbb140b992",
+    "bytes": 1716
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a",
+    "git_blob_sha1": "39698170d32b796dbdc924bad005e9fa53cd266b",
+    "bytes": 2978
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "git_blob_sha1": "a5d3e2e25fbd80e179efa456958214e7853c78c1",
+    "bytes": 39862
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+    "git_blob_sha1": "f5a548e95058245b47a3908dcd254d5222f8573d",
+    "bytes": 3053
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.1-typing-call-convention.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.15.1-typing-call-convention.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "2892a6627f9ed5f2a975d994ef3f8f67004431201ccaf4cf4092d494e4b86ece",
+    "git_blob_sha1": "cb47268b7d4174bfc5217fe620e21cd4b47a8d80",
+    "bytes": 5169
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "274feed450fa81746c07ba33b71fcc8bb6ee1ef569491e57942771ea2b860097",
+    "git_blob_sha1": "2d4d94a15785ead934c804bfefa87d41dd33bde2",
+    "bytes": 9365
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.3-typing-constructor-call.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.15.3-typing-constructor-call.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1981c86dece307f99258aa887ce66d7479e63885851a28fcba43b37a53a0885f",
+    "git_blob_sha1": "8c44eb22123fca8ee5cc5927019ef1972aad0969",
+    "bytes": 8943
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.4-typing-callable-call.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.15.4-typing-callable-call.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "68f6b0bc835de52ab7744f03d71f33078ee6a10463c9782743ed4d356f550e05",
+    "git_blob_sha1": "9dc3ff467dbedc6347fc29acd5838c2c276a1107",
+    "bytes": 22818
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "74a8018640c027279f4390ff926399dd19acb43e11e4994d2b0b31c6fc32af40",
+    "git_blob_sha1": "daed3245c03f64cc9d1a84a9be889069b5a7e894",
+    "bytes": 252
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.1-storage-reference.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.1-storage-reference.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "a2753d828858cf1dc010543338e65bc8c3879b30c11c2e58deeeef67be758400",
+    "git_blob_sha1": "12b3fb04ec20ae7d4ef840816ae8b44a1f0cbc01",
+    "bytes": 258
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.1-callable-def.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.2.1-callable-def.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "bc6e8814e2b50c29ebd0cf702f6bcd7ea201c107b77e9d59309a968a8ff3967c",
+    "git_blob_sha1": "05903effa1a9fc88d0c62a45fae142b83028acd1",
+    "bytes": 1281
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "2cbb2856a35d93e152ff76a9baaef4f2da39194be513484a157f5db2cd6e418b",
+    "git_blob_sha1": "208216a9c73d54f18824922b7361c357369702a0",
+    "bytes": 2637
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.3-callable-callee.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.2.3-callable-callee.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "f7dedab89471886f98b318f12f54adfb8612642098b46eb2f6d042eba2c39e39",
+    "git_blob_sha1": "e563974b195303c831679019b892adfa72eaff62",
+    "bytes": 1500
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.3.1-constructor-def.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.3.1-constructor-def.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1bccfe9b7ce37aa52b8779acd913bf4292119d3732f495325227fab0b7ec5c88",
+    "git_blob_sha1": "12afe2fb48c09c4de933b95795edc9e734659082",
+    "bytes": 852
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "6fd8e83b7f567e554debed2517cd5d2b0847d8117d4644a8565d31eec5253d00",
+    "git_blob_sha1": "e3efbe29b9b257e687f98ab296f22280ca64b163",
+    "bytes": 680
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec",
+    "repository_path": "spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "5b460a24c8deb7cefc56126d6880b5cea3b02dd94f9d2c3395bcd9dee453e330",
+    "git_blob_sha1": "bcbfdabeda9eac0268653565522f5a262c4539bf",
+    "bytes": 2300
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "e919d77bcbec88e7fbd186a7b97c96a7f92710d56cdf4bc5733a067ed63a3901",
+    "git_blob_sha1": "c87b57d8968bafbcabccb6dbba3a879c7166808a",
+    "bytes": 811
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822",
+    "git_blob_sha1": "e82325552859bfad4b928e99f66b6153cd809d00",
+    "bytes": 683
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a",
+    "git_blob_sha1": "47e917bd455eefbd324e30d969033eff7c4a68d1",
+    "bytes": 11622
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "29e17ea33e3779317b2844666c8d8e37ff27ea6f664659e64b6261f3df6e4399",
+    "git_blob_sha1": "29c236e599a255d70a9bb35b88d0006aeeacd717",
+    "bytes": 10546
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+    "git_blob_sha1": "2bd2ddf07c261fd7f172c7895db71c65f99e5a85",
+    "bytes": 12804
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "081546be5c62652925cb8d46c86a31a4871c7f84f2824bae9ebe2fc02832894e",
+    "git_blob_sha1": "b3c65ac62dd6a72aae1b38aac3a49c8ea7bc608b",
+    "bytes": 569
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "7dc473139f7b1b3c4bf374e0786ec0f2897ef776645cf197da17981b03cb03d5",
+    "git_blob_sha1": "6a1f6a327f856520c45091cfd44120bb22e7079c",
+    "bytes": 9801
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "269f2de244a1b51cec86d4a78a266e35ddc4a19b94b2a5054620802802c01837",
+    "git_blob_sha1": "7950fd23d030873e921b62929c18678c7f7370de",
+    "bytes": 25038
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "5c07789c5c2e492f80f596e2e2cfcb259ee264d5d9f4b6bded8ffac84cecac48",
+    "git_blob_sha1": "1ce6f5ad61b3d9829498b418f6e329220bec5ae8",
+    "bytes": 1672
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1e00517a17246136a8d3a9d260eadf478635d6dc00251c418ee02edb7fe4ce69",
+    "git_blob_sha1": "ead5b5258dce788783f43a4737488866e210b776",
+    "bytes": 3828
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "6102cba4cb235b6cc836f5ff05bb96bd125bfc86f38954d55fcbba2492bb9aca",
+    "git_blob_sha1": "1c0b892bf53d31955b4a9f5ad172bffc4e3b7f4c",
+    "bytes": 1189
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "4ced2b9945b63528b7b49513d7c4f868638ef1d5f45d5cdb356604b9d937ca1f",
+    "git_blob_sha1": "d8556a1a9a76b883813fafb7a5b77b60b832aa1b",
+    "bytes": 2453
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "3bb331b533a8bc9e634d940ab7a39b239cc25e663e517d58d8227430fc4a8e73",
+    "git_blob_sha1": "ad75ba7375da67ecdc2f694c4c70e8891e828efe",
+    "bytes": 7538
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "1ca36f19ff280f7cea75107b0400163adec420d1c87b949a44385f6b1720f281",
+    "git_blob_sha1": "6e1c7eb3517fe78770398125d3d2034d7747cb33",
+    "bytes": 4903
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "3e8a779b199b41ed6aa50b8b8775c33dc7ca17f1597d4866349152d8364e2bbe",
+    "git_blob_sha1": "7112a0275a2aa53a1d86df132c040edb6a453268",
+    "bytes": 1568
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec",
+    "repository_path": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec",
+    "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "sha256": "04592fd4f27f062135cf4ea64d7f0756656ae0ff3411b9686604a222f1f8c73b",
+    "git_blob_sha1": "b45aebfa685fa389992662cd4f0ab028ff4e17ae",
+    "bytes": 11158
+  }
+]

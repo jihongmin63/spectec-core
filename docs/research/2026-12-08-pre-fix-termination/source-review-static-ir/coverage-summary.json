@@ -1,0 +1,296 @@
+{
+  "reviewed_at_kst": "2026-12-08T18:56:13.945078+09:00",
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "manual_notes_sha256": "7bffbd317e674783d21ecae063c190dbd6de0078754e31c80be9ccf5bb9ed684",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "roots": 145,
+  "declarations": 116,
+  "source_clauses": 524,
+  "source_files": 17,
+  "unique_source_lines": 1901,
+  "root_kind_counts": {
+    "function": 141,
+    "relation": 4
+  },
+  "roots_by_directory": {
+    "2-static-runtime": 81,
+    "4-p4-ir": 64
+  },
+  "grouped_specializations": [
+    {
+      "declaration": "$match_overloaded_named",
+      "roots": [
+        "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+        "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+        "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+        "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+        "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+        "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+      ]
+    },
+    {
+      "declaration": "$match_overloaded_unnamed",
+      "roots": [
+        "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+        "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+        "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+        "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+        "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+        "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+      ]
+    },
+    {
+      "declaration": "$find_overloadeds_named",
+      "roots": [
+        "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+        "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+        "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+        "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+        "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+        "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+      ]
+    },
+    {
+      "declaration": "$find_overloadeds_unnamed",
+      "roots": [
+        "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+        "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+        "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+        "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+        "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+        "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+      ]
+    },
+    {
+      "declaration": "$find_overloaded",
+      "roots": [
+        "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+        "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+        "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+        "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+        "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+        "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+      ]
+    },
+    {
+      "declaration": "$find_non_overloaded",
+      "roots": [
+        "$find_non_overloaded_callableDef",
+        "$find_non_overloaded_callableTypeDefIR",
+        "$find_non_overloaded_externMethodTypeDefIR"
+      ]
+    },
+    {
+      "declaration": "$find_non_overloadeds",
+      "roots": [
+        "$find_non_overloadeds_callableDef",
+        "$find_non_overloadeds_callableTypeDefIR",
+        "$find_non_overloadeds_externMethodTypeDefIR"
+      ]
+    }
+  ],
+  "source_integrity": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "sha256": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+      "sha256": "ca231bc93d9a8b2e1c1416f8152744177944f49f20ee2101c827aba827fc822b"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "sha256": "ca7e404051ea611acf7d11e9fc8058b2582f41a47f7f114051bba7358f752038"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+      "sha256": "02ff48d9229558d1227483c52afb556d0f698ee4fefef855aaa44dfc1b306387"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+      "sha256": "c0a626571c63a1145a98263dd02c6ae9cca5d018f9d5699715fac15ff0cca4af"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+      "sha256": "b859a19c172209af02b2286fe0e9148c1ee7f84d2b9eee52c4c9b23791cb6568"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+      "sha256": "b9b7fa0195b7780bdf0b06eeaece9ddf05f1c7a4f7d51eaeed7f65334f0b0166"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+      "sha256": "a1fc37cd532140ae4b4cdb654ca3fb3b53150fac406afe7b6ea4f7a69e059a26"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+      "sha256": "1edb6626d7deea78ec7901a50b6189b81d41377a52512498723f372b4b10a6b5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+      "sha256": "0edcea6cce6e273593c9afef8361e1214db4a356e973f8102c1f97748aaa4bb1"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+      "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+      "sha256": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+      "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+      "sha256": "04dd048b21aa7b880dd2ea088283b3b41e3e7038388383048964e3433b819d1b"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+      "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+      "sha256": "1242412fea046828d2797281b68ee1a14f93491022342c59a205cbc8baaf3158"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+      "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+      "sha256": "55126089202339b23e0d312e1f00c8285d8d8e59379c10ab820dca20bd32eeff"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+      "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+      "sha256": "61fd48ed0a0021cb2cf64e62e7e21d0a3a65abe4b79f975b227f50c94e137724"
+    }
+  ],
+  "syntactic_recursive_sccs": [
+    [
+      "$align_parameterListIR_given"
+    ],
+    [
+      "$callableId'"
+    ],
+    [
+      "$find_name_annotation_opt"
+    ],
+    [
+      "$find_non_overloadeds"
+    ],
+    [
+      "$find_overloadeds_named"
+    ],
+    [
+      "$find_overloadeds_unnamed"
+    ],
+    [
+      "$free_callableTypeDefIR",
+      "$free_callableTypeIR",
+      "$free_parameterIR",
+      "$free_typeIR"
+    ],
+    [
+      "$fresh_typeIds"
+    ],
+    [
+      "$invalidate_headerUnion",
+      "$invalidate_value"
+    ],
+    [
+      "$is_assignable_typeIR"
+    ],
+    [
+      "$is_defaultable_typeIR"
+    ],
+    [
+      "$is_equalable_typeIR"
+    ],
+    [
+      "$joins_ctk"
+    ],
+    [
+      "$partition_parameterListIR"
+    ],
+    [
+      "$subexpressions_of_argumentIR",
+      "$subexpressions_of_argumentListIR",
+      "$subexpressions_of_expressionIR",
+      "$subexpressions_of_typedExpressionIR",
+      "$subexpressions_of_typedExpressionListIR"
+    ],
+    [
+      "$subst_callableTypeDefIR",
+      "$subst_callableTypeDefIR'",
+      "$subst_callableTypeIR'",
+      "$subst_parameterIR",
+      "$subst_parameterIR'",
+      "$subst_typeIR",
+      "$subst_typeIR'"
+    ],
+    [
+      "$typedExpressionIR_as_typedLvalueIR"
+    ],
+    [
+      "$typedLvalueIR_as_typedExpressionIR"
+    ],
+    [
+      "$unroll_aliasType"
+    ],
+    [
+      "$unroll_typeIR"
+    ],
+    [
+      "$update_fieldValue"
+    ],
+    [
+      "$update_headerUnion"
+    ],
+    [
+      "$write_bits_from_value"
+    ],
+    [
+      "$write_value_field_from_bits'",
+      "$write_value_fields_from_bits'",
+      "$write_value_from_bits'",
+      "$write_values_from_bits'"
+    ],
+    [
+      "ParameterType_alpha",
+      "Type_alpha"
+    ]
+  ],
+  "completion": {
+    "source_declarations_and_all_clauses_read": true,
+    "root_coverage_complete": true,
+    "finite_witnesses_newly_constructed": 0,
+    "newly_proved_nontermination_or_nonconfluence": 0,
+    "solver_verdicts_consulted_for_this_review": false,
+    "final_no_yes_with_maybe_diagnosis_complete": false
+  },
+  "limitations": [
+    "This is a verdict-blind source review of exactly the two requested directories.",
+    "Progress measures are manual local arguments for finite well-typed source structures, not a formal termination certificate for unsorted exported TRSs.",
+    "Syntactic overlaps are observations only. No new nontermination or nonconfluence is claimed without a finite validated witness.",
+    "Scope-external helpers and higher-order getter bodies outside these directories remain separate obligations.",
+    "The graph is a syntactic index restricted to reviewed declarations; it is not a complete instantiated semantic call graph.",
+    "The eventual noYES+MAYBE population must be joined with this coverage and diagnosed after the measurement."
+  ]
+}

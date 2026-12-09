@@ -1,0 +1,44 @@
+{
+  "at_kst": "2026-12-08T19:11:46.413985+09:00",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "branches": [
+    {
+      "branch": "range",
+      "input": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+      "input_sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+      "utility_sha256": "1a61d0a81a8857018d58831272d3f4cde70c6236005c1674e0e54fd973a4af81",
+      "unchanged_rules_loaded": 6202,
+      "expected_reached": true,
+      "final_is_normal_form_all_positions_all_rules": true,
+      "independent_replay_passed": true,
+      "steps": 3254,
+      "elapsed_seconds": 0.2577235302887857,
+      "initial_source_line": 5653,
+      "scope": "Unordered frozen ground TRS only. No source nonconfluence claim; native interpreter chooses first successful source rule."
+    },
+    {
+      "branch": "offset",
+      "input": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+      "input_sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+      "utility_sha256": "1a61d0a81a8857018d58831272d3f4cde70c6236005c1674e0e54fd973a4af81",
+      "unchanged_rules_loaded": 6202,
+      "expected_reached": true,
+      "final_is_normal_form_all_positions_all_rules": true,
+      "independent_replay_passed": true,
+      "steps": 2126,
+      "elapsed_seconds": 0.16205674828961492,
+      "initial_source_line": 5658,
+      "scope": "Unordered frozen ground TRS only. No source nonconfluence claim; native interpreter chooses first successful source rule."
+    }
+  ],
+  "same_ground_start": true,
+  "distinct_normal_forms": true,
+  "rules_changed": false,
+  "builtin_shortcuts": false,
+  "solver_runs": 0
+}

@@ -1,0 +1,96 @@
+{
+  "status": "static consistency only; neither native execution nor ground TRS replay",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "checks_passed": 21,
+  "checks": [
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/builtin.ml",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/to_ctrs.ml",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/reflect.ml",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml",
+      "passed": true
+    },
+    {
+      "check": "support SHA sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+      "passed": true
+    },
+    {
+      "check": "candidate TRS SHA",
+      "passed": true
+    },
+    {
+      "check": "original TRS branch heads alpha equivalent",
+      "passed": true
+    },
+    {
+      "check": "range original terminal helper",
+      "passed": true
+    },
+    {
+      "check": "offset original terminal helper",
+      "passed": true
+    },
+    {
+      "check": "manual range calculation",
+      "passed": true
+    },
+    {
+      "check": "manual offset calculation",
+      "passed": true
+    },
+    {
+      "check": "positive range bounds",
+      "passed": true
+    },
+    {
+      "check": "positive offset bounds",
+      "passed": true
+    },
+    {
+      "check": "different manual result constructors",
+      "passed": true
+    },
+    {
+      "check": "no ground fork claim",
+      "passed": true
+    }
+  ]
+}

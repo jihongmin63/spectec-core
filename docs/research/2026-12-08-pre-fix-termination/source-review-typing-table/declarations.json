@@ -1,0 +1,2914 @@
+[
+  {
+    "id": "B001",
+    "original_symbol": "TableKey_ok",
+    "roots": [
+      "TableKey_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 316,
+      "end_line": 320,
+      "text": "relation TableKey_ok:\n  typingContext tableContext |- tableKey : tableContext tableKeyIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 90,
+        "end_line": 112,
+        "text": "rule TableKey_ok:\n  TC TBLC_0 |- expression ':' name_matchkind annotationList ';'\n             : TBLC_1 tableKeyIR\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check that the expression can be embedded in a set\n  -- Type_wf: $bound(LOCAL, TC) |- SET `< typeIR `>\n  ---- ;; create key name\n  -- if nameIR_default = $strip_all_whitespace($name_expression(expression))\n  -- if nameIR_key = $name_annotation_default(annotationList, nameIR_default)\n  ---- ;; check match kind\n  -- if nameIR_matchkind = $name(name_matchkind)\n  -- if MATCH_KIND '.' nameIR_matchkind\n      = $find_var_value_t(_NAME nameIR_matchkind, LOCAL, TC)\n  ---- ;; check compatibility with the match kind\n  -- if $compat_table_key(nameIR_matchkind, typeIR)\n  ---- ;; update table context\n  -- if TBLC_1\n      = $add_key_tbl(TBLC_0, nameIR_matchkind, typeIR)\n  ---- ;; create IR\n  -- if tableKeyIR\n      = typedExpressionIR '#' nameIR_key ':' nameIR_matchkind annotationList ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_key_tbl",
+          "$bound",
+          "$compat_table_key",
+          "$find_var_value_t",
+          "$name",
+          "$name_annotation_default",
+          "$name_expression",
+          "$strip_all_whitespace",
+          "$type_of_typedExpressionIR",
+          "Expr_ok",
+          "Type_wf"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$add_key_tbl",
+      "$bound",
+      "$compat_table_key",
+      "$find_var_value_t",
+      "$name",
+      "$name_annotation_default",
+      "$name_expression",
+      "$strip_all_whitespace",
+      "$type_of_typedExpressionIR",
+      "Expr_ok",
+      "Type_wf"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "Expr_ok, Type_wf(SET type), bound, name_expression→strip_all_whitespace, name_annotation_default, lookup, compat 및 add_key_tbl 호출. 직접 자기호출 없음.",
+      "progress_measure": "원래 key expression에 대한 유한 단계 조합이나 외부 Expr_ok/문자열 helper 전체 종료성을 여기서 증명하지 않음.",
+      "boundary_cases": "주어진 name annotation 유무, 빈 default 이름, match kind lookup 실패.",
+      "overlap_observation": "단일 relation rule. 하위 compat fallback과 외부 문자열 경로는 별도 후보.",
+      "followup": "L99–100의 strip_all_whitespace/name_annotation_default 전이를 후속 범위와 연결한다. 외부 helper의 비종료를 이 검토에서 새로 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B002",
+    "original_symbol": "TableKeys_ok",
+    "roots": [
+      "TableKeys_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 322,
+      "end_line": 326,
+      "text": "relation TableKeys_ok:\n  typingContext tableContext |- tableKey* : tableContext tableKeyListIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "nil",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 121,
+        "end_line": 122,
+        "text": "rule TableKeys_ok/nil:\n  TC TBLC |- eps : TBLC eps",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "cons",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 124,
+        "end_line": 128,
+        "text": "rule TableKeys_ok/cons:\n  TC TBLC_0 |- (tableKey_h :: tableKey_t*)\n             : TBLC_2 (tableKeyIR_h :: tableKeyIR_t*)\n  -- TableKey_ok: TC TBLC_0 |- tableKey_h : TBLC_1 tableKeyIR_h\n  -- TableKeys_ok: TC TBLC_1 |- tableKey_t* : TBLC_2 tableKeyIR_t*",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableKey_ok",
+          "TableKeys_ok"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "TableKey_ok",
+      "TableKeys_ok"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "head에 TableKey_ok, tail로 TableKeys_ok 자기호출.",
+      "progress_measure": "원래 tableKey 목록 길이 1 감소. TBLC 증가와 구분.",
+      "boundary_cases": "eps 기저; head 처리 실패는 tail 재귀 여부와 별개.",
+      "overlap_observation": "nil/cons 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B003",
+    "original_symbol": "Call_action_partial_ok",
+    "roots": [
+      "Call_action_partial_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 328,
+      "end_line": 334,
+      "text": "relation Call_action_partial_ok:\n  typingContext |- parameterIR* '@' argumentListIR\n                 : parameterIR* ',' parameterIR* '@' argumentListIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing partial action call on\" %1 \"with\" %2#\", under context\" %0)\n  hint(prose_out \"parameters\" %3 \"for data-plane,\" %4 \"for control-plane,\"\n                 \"and casted\" %5)"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 166,
+        "end_line": 182,
+        "text": "rule Call_action_partial_ok:\n  TC |- parameterIR* '@' argumentIR*\n      : parameterIR_data* ',' parameterIR_control*\n        '@' argumentIR_cast*\n  ---- ;; split parameters into data- and control-planes\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR*)\n  ---- ;; check arity\n  -- if $(|parameterIR_data*| = |argumentIR*|)\n  ---- ;; table apply expressions are not allowed as action arguments\n  -- if typedExpressionIR_sub*\n      = $subexpressions_of_argumentListIR(argumentIR*)\n  -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)\n  ---- ;; check calling convention on dataplane parameters\n  -- Call_convention_ok:\n      LOCAL TC ACTION |- parameterIR_data* '@' argumentIR*\n                       : argumentIR_cast*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$forall_",
+          "$is_table_application",
+          "$split_dataplane_parameters",
+          "$subexpressions_of_argumentListIR",
+          "Call_convention_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$forall_",
+      "$is_table_application",
+      "$split_dataplane_parameters",
+      "$subexpressions_of_argumentListIR",
+      "Call_convention_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "split, 인자 개수 검사, subexpressions_of_argumentListIR, forall not-table-application, 외부 Call_convention_ok 호출.",
+      "progress_measure": "유한 원래 param/argument/subexpression 목록; Call_convention_ok의 전체 종료성은 범위 밖.",
+      "boundary_cases": "data-plane params와 arguments 길이 동일; 빈 data params/args; table application 포함 여부.",
+      "overlap_observation": "단일 rule; 함수 내부 반복 재귀 없음.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B004",
+    "original_symbol": "TableAction_ok",
+    "roots": [
+      "TableAction_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 336,
+      "end_line": 340,
+      "text": "relation TableAction_ok:\n  typingContext tableContext |- tableAction : tableContext tableActionIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "prefixedNonTypeName",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 191,
+        "end_line": 210,
+        "text": "rule TableAction_ok/prefixedNonTypeName:\n  TC TBLC_0 |- annotationList prefixedNonTypeName ';'\n             : TBLC_1 tableActionIR\n  ---- ;; check that the action exists\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (_, annotationList_action ACTION _ `( parameterIR* `))\n      = $find_callableDef_non_overloaded_t(LOCAL, TC, prefixedNameIR)\n  -- if annotation_name? = $find_name_annotation_opt(annotationList_action)\n  -- if annotationList_update = $add_annotationList(annotationList, annotation_name?)\n  ---- ;; check that the action reference is a valid data-plane call\n  -- Call_action_partial_ok:\n        TC |- parameterIR* '@' eps\n            : parameterIR_data* ',' parameterIR_control* '@' eps\n  ---- ;; update the table context with the action\n  -- if TBLC_1\n      = $add_action_tbl(TBLC_0, prefixedNameIR, parameterIR*, eps)\n  ---- ;; create IR\n  -- if tableActionIR\n      = annotationList_update (prefixedNameIR eps `( eps `))\n          '#' `( parameterIR_data* ',' parameterIR_control* `) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_action_tbl",
+          "$add_annotationList",
+          "$find_callableDef_non_overloaded_t",
+          "$find_name_annotation_opt",
+          "$prefixedNonTypeName",
+          "Call_action_partial_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "prefixedNonTypeName-argumentList",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 214,
+        "end_line": 236,
+        "text": "rule TableAction_ok/prefixedNonTypeName-argumentList:\n  TC TBLC_0 |- annotationList (prefixedNonTypeName `( argumentList `)) ';'\n             : TBLC_1 tableActionIR\n  ---- ;; check that the action exists\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (_, annotationList_action ACTION _ `( parameterIR* `))\n      = $find_callableDef_non_overloaded_t(LOCAL, TC, prefixedNameIR)\n  -- if annotation_name? = $find_name_annotation_opt(annotationList_action)\n  -- if annotationList_update = $add_annotationList(annotationList, annotation_name?)\n  ---- ;; check arguments\n  -- ArgumentList_ok:\n      LOCAL TC |- argumentList : argumentIR*\n  ---- ;; check that the action reference is a valid data-plane call\n  -- Call_action_partial_ok:\n      TC |- parameterIR* '@' argumentIR*\n          : parameterIR_data* ',' parameterIR_control* '@' argumentIR_cast*\n  ---- ;; update the table context with the action\n  -- if TBLC_1\n      = $add_action_tbl(TBLC_0, prefixedNameIR, parameterIR*, argumentIR_cast*)\n  ---- ;; create IR\n  -- if tableActionIR\n      = annotationList_update (prefixedNameIR eps `( argumentIR_cast* `))\n          '#' `( parameterIR_data* ',' parameterIR_control* `) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_action_tbl",
+          "$add_annotationList",
+          "$find_callableDef_non_overloaded_t",
+          "$find_name_annotation_opt",
+          "$prefixedNonTypeName",
+          "ArgumentList_ok",
+          "Call_action_partial_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$add_action_tbl",
+      "$add_annotationList",
+      "$find_callableDef_non_overloaded_t",
+      "$find_name_annotation_opt",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_partial_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "bare name 또는 argumentList 형태. callable lookup/annotation을 처리하고 Call_action_partial_ok, add_action_tbl.",
+      "progress_measure": "직접재귀 없음; argument AST와 finite parameter helpers에 위임.",
+      "boundary_cases": "bare name은 data-plane call eps/eps 성공 조건; named args/annotation lookup 경계.",
+      "overlap_observation": "bare ref와 call syntax category로 분리; external lookup의 부분성은 남음.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B005",
+    "original_symbol": "TableActions_ok",
+    "roots": [
+      "TableActions_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 342,
+      "end_line": 346,
+      "text": "relation TableActions_ok:\n  typingContext tableContext |- tableAction* : tableContext tableActionListIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "nil",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 246,
+        "end_line": 247,
+        "text": "rule TableActions_ok/nil:\n  TC TBLC |- eps : TBLC eps",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "cons",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 249,
+        "end_line": 253,
+        "text": "rule TableActions_ok/cons:\n  TC TBLC_0 |- (tableAction_h :: tableAction_t*)\n             : TBLC_2 (tableActionIR_h :: tableActionIR_t*)\n  -- TableAction_ok: TC TBLC_0 |- tableAction_h : TBLC_1 tableActionIR_h\n  -- TableActions_ok: TC TBLC_1 |- tableAction_t* : TBLC_2 tableActionIR_t*",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableAction_ok",
+          "TableActions_ok"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "TableAction_ok",
+      "TableActions_ok"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "head TableAction_ok 후 tail 자기호출.",
+      "progress_measure": "원래 tableAction 목록 길이 1 감소.",
+      "boundary_cases": "eps 기저; TBLC.ACTIONS 출력은 증가할 수 있음.",
+      "overlap_observation": "nil/cons 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B006",
+    "original_symbol": "Call_action_default_ok",
+    "roots": [
+      "Call_action_default_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 348,
+      "end_line": 354,
+      "text": "relation Call_action_default_ok:\n  typingContext |- parameterIR* '@' argumentListIR\n                 : parameterIR* ',' parameterIR* '@' argumentListIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing action call on\" %1 \"with\" %2#\", under context\" %0)\n  hint(prose_out \"parameters\" %3 \"for data-plane,\" %4 \"for control-plane,\"#\n                 \"and casted\" %5)"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 262,
+        "end_line": 276,
+        "text": "rule Call_action_default_ok:\n  TC |- parameterIR* '@' argumentIR*\n      : parameterIR_data* ',' parameterIR_control*\n        '@' argumentIR_cast*\n  ---- ;; split parameters into data- and control-planes\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR*)\n  ---- ;; table apply expressions are not allowed as action arguments\n  -- if typedExpressionIR_sub*\n      = $subexpressions_of_argumentListIR(argumentIR*)\n  -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)\n  ---- ;; check calling convention\n  -- Call_convention_ok:\n      LOCAL TC ACTION |- parameterIR* '@' argumentIR*\n                       : argumentIR_cast*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$forall_",
+          "$is_table_application",
+          "$split_dataplane_parameters",
+          "$subexpressions_of_argumentListIR",
+          "Call_convention_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$forall_",
+      "$is_table_application",
+      "$split_dataplane_parameters",
+      "$subexpressions_of_argumentListIR",
+      "Call_convention_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "split 후 모든 parameters에 외부 Call_convention_ok. subexpressions를 검사하여 table applications 배제.",
+      "progress_measure": "직접재귀 없음; original finite params/args traversal 및 외부 calling phase.",
+      "boundary_cases": "빈 arguments, directionless/control-plane params; arity 정책은 Call_convention_ok에 위임.",
+      "overlap_observation": "단일 rule.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B007",
+    "original_symbol": "TableDefaultAction_ok",
+    "roots": [
+      "TableDefaultAction_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 356,
+      "end_line": 360,
+      "text": "relation TableDefaultAction_ok:\n  typingContext tableContext |- initializer : tableActionReferenceIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out %3)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "prefixedNonTypeName",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 282,
+        "end_line": 287,
+        "text": "rule TableDefaultAction_ok/prefixedNonTypeName:\n  TC TBLC |- '=' prefixedNonTypeName\n           : prefixedNameIR eps `( eps `)\n  ---- ;; find matching action\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (eps, eps) = $find_action(TBLC, prefixedNameIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$find_action",
+          "$prefixedNonTypeName"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "prefixedNonTypeName-argumentList",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 289,
+        "end_line": 310,
+        "text": "rule TableDefaultAction_ok/prefixedNonTypeName-argumentList:\n  TC TBLC |- '=' (prefixedNonTypeName `( argumentList `))\n           : prefixedNameIR eps `( argumentIR_cast* `)\n  ---- ;; find matching action\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (parameterIR_action*, argumentIR_action*)\n      = $find_action(TBLC, prefixedNameIR)\n  ---- ;; check arguments\n  -- ArgumentList_ok:\n      LOCAL TC |- argumentList : argumentIR*\n  ---- ;; check calling convention\n  -- Call_action_default_ok:\n      TC |- parameterIR_action* '@' argumentIR*\n          : parameterIR_action_data* ',' parameterIR_action_control*\n            '@' argumentIR_cast*\n  ---- ;; arguments must be syntatcially equivalent to\n  ---- ;; dataplane arguments specified in the actions list property\n  -- if argumentIR_action_data*\n      = argumentIR_action*[0 : |parameterIR_action_data*|]\n  -- if argumentIR_cast_data*\n      = argumentIR_cast*[0 : |parameterIR_action_data*|]\n  -- if (argumentIR_action_data = argumentIR_cast_data)*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$find_action",
+          "$prefixedNonTypeName",
+          "ArgumentList_ok",
+          "Call_action_default_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$find_action",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_default_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "bare ref는 find_action의 eps/eps를 요구. call ref는 ArgumentList_ok와 Call_action_default_ok 후 data-plane 인자 prefix를 구문 비교.",
+      "progress_measure": "직접재귀 없음; 유한 인자 목록/슬라이스 비교.",
+      "boundary_cases": "등록 action 없음, 빈 args, prefix 길이와 syntactic equality.",
+      "overlap_observation": "bare/call syntax 분리; 외부 finder 결과 shape를 따름.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B008",
+    "original_symbol": "TableEntry_keyset_ok",
+    "roots": [
+      "TableEntry_keyset_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 362,
+      "end_line": 366,
+      "text": "relation TableEntry_keyset_ok:\n  typingContext tableContext |- keysetExpression : tableEntryState keysetExpressionIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table entry state\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 14,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "expression",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 544,
+        "end_line": 552,
+        "text": "rule TableEntry_keyset_ok/expression:\n  TC TBLC |- expression\n           : TBLS simpleKeysetExpressionIR\n  ---- ;; check arity\n  -- if $(|TBLC.KEYS| = 1)\n  ---- ;; check that the expression matches the key type\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' expression\n                       : TBLS simpleKeysetExpressionIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "simple",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 558,
+        "end_line": 566,
+        "text": "rule TableEntry_keyset_ok/simple:\n  TC TBLC |- expression_l '&&&' expression_r\n           : TBLS simpleKeysetExpressionIR\n  ---- ;; check arity\n  -- if $(|TBLC.KEYS| = 1)\n  ---- ;; check that the expression matches the key type\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '&&&' expression_r)\n                       : TBLS simpleKeysetExpressionIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "tuple",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 568,
+        "end_line": 576,
+        "text": "rule TableEntry_keyset_ok/tuple:\n  TC TBLC |- `( expression_l '&&&' expression_r `)\n           : TBLS (`( simpleKeysetExpressionIR `))\n  ---- ;; check arity\n  -- if $(|TBLC.KEYS| = 1)\n  ---- ;; check that the expression matches the key type\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '&&&' expression_r)\n                       : TBLS simpleKeysetExpressionIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "simple",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 583,
+        "end_line": 591,
+        "text": "rule TableEntry_keyset_ok/simple:\n  TC TBLC |- expression_l '..' expression_r\n           : TBLS simpleKeysetExpressionIR\n  ---- ;; check arity\n  -- if $(|TBLC.KEYS| = 1)\n  ---- ;; check that the expression matches the key type\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '..' expression_r)\n                       : TBLS simpleKeysetExpressionIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 4,
+        "rule_label": "tuple",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 593,
+        "end_line": 601,
+        "text": "rule TableEntry_keyset_ok/tuple:\n  TC TBLC |- `( expression_l '..' expression_r `)\n           : TBLS (`( simpleKeysetExpressionIR `))\n  ---- ;; check arity\n  -- if $(|TBLC.KEYS| = 1)\n  ---- ;; check that the expression matches the key type\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '..' expression_r)\n                       : TBLS simpleKeysetExpressionIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 5,
+        "rule_label": "simple-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 608,
+        "end_line": 611,
+        "text": "rule TableEntry_keyset_ok/simple-noprilpm:\n  TC TBLC |- DEFAULT : TBLS DEFAULT\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM n",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 6,
+        "rule_label": "simple-non-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 613,
+        "end_line": 616,
+        "text": "rule TableEntry_keyset_ok/simple-non-noprilpm:\n  TC TBLC |- DEFAULT : TBLS DEFAULT\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 7,
+        "rule_label": "tuple-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 618,
+        "end_line": 621,
+        "text": "rule TableEntry_keyset_ok/tuple-noprilpm:\n  TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM n",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 8,
+        "rule_label": "tuple-non-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 623,
+        "end_line": 626,
+        "text": "rule TableEntry_keyset_ok/tuple-non-noprilpm:\n  TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 9,
+        "rule_label": "simple-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 633,
+        "end_line": 636,
+        "text": "rule TableEntry_keyset_ok/simple-noprilpm:\n  TC TBLC |- '_' : TBLS '_'\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM 0",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 10,
+        "rule_label": "simple-non-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 638,
+        "end_line": 641,
+        "text": "rule TableEntry_keyset_ok/simple-non-noprilpm:\n  TC TBLC |- '_' : TBLS '_'\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 11,
+        "rule_label": "tuple-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 643,
+        "end_line": 646,
+        "text": "rule TableEntry_keyset_ok/tuple-noprilpm:\n  TC TBLC |- `( '_' `) : TBLS (`( '_' `))\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM 0",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 12,
+        "rule_label": "tuple-non-noprilpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 648,
+        "end_line": 651,
+        "text": "rule TableEntry_keyset_ok/tuple-non-noprilpm:\n  TC TBLC |- `( '_' `) : TBLS (`( '_' `))\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 13,
+        "rule_label": "list",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 656,
+        "end_line": 668,
+        "text": "rule TableEntry_keyset_ok/list:\n  TC TBLC |- `( simpleKeysetExpression_h ',' simpleKeysetExpressionList_t `)\n           : TBLS (`( simpleKeysetExpressionIR* `))\n  ---- ;; check arity\n  -- if simpleKeysetExpression_t*\n      = $flatten_simpleKeysetExpressionList(simpleKeysetExpressionList_t)\n  -- if simpleKeysetExpression*\n      = simpleKeysetExpression_h :: simpleKeysetExpression_t*\n  -- if |TBLC.KEYS| = |simpleKeysetExpression*|\n  ---- ;; check keysets pairwise\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' simpleKeysetExpression*\n                       : TBLS simpleKeysetExpressionIR*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_simpleKeysetExpressionList",
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$flatten_simpleKeysetExpressionList",
+      "TableEntry_keysets_simple_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "14개 rule 모두 읽음. scalar/mask/range와 paren 형태는 arity1 후 simple list relation; DEFAULT/_는 mode 기저; tuple은 flatten하여 pairwise helper.",
+      "progress_measure": "직접 자기호출 없음. 유한 keyset payload→list helper 단계, 이후 pairwise tail 감소.",
+      "boundary_cases": "scalar arity1, tuple matching lengths, DEFAULT/_의 LPM/NONE/PRI 분리.",
+      "overlap_observation": "같은 simple/tuple/noprilpm label이 다른 syntax에서 반복된다. label로 dedup하지 않음. generic expression과 특정 syntax가 실제 겹치는지는 AST/guard 확인 전 미검증.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B009",
+    "original_symbol": "TableEntry_action_ok",
+    "roots": [
+      "TableEntry_action_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 368,
+      "end_line": 372,
+      "text": "relation TableEntry_action_ok:\n  typingContext tableContext |- tableActionReference : tableActionReferenceIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out %3)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "prefixedNonTypeName",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 680,
+        "end_line": 684,
+        "text": "rule TableEntry_action_ok/prefixedNonTypeName:\n  TC TBLC |- prefixedNonTypeName : prefixedNameIR eps `( eps `)\n  ---- ;; find matching action\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (eps, eps) = $find_action(TBLC, prefixedNameIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$find_action",
+          "$prefixedNonTypeName"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "prefixedNonTypeName-argumentList",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 686,
+        "end_line": 707,
+        "text": "rule TableEntry_action_ok/prefixedNonTypeName-argumentList:\n  TC TBLC |- (prefixedNonTypeName `( argumentList `))\n           : prefixedNameIR eps `( argumentIR_cast* `)\n  ---- ;; find matching action\n  -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)\n  -- if (parameterIR_action*, argumentIR_action*)\n      = $find_action(TBLC, prefixedNameIR)\n  ---- ;; check arguments\n  -- ArgumentList_ok:\n      LOCAL TC |- argumentList : argumentIR*\n  ---- ;; check calling convention\n  -- Call_action_default_ok:\n      TC |- parameterIR_action* '@' argumentIR*\n          : parameterIR_action_data* ',' parameterIR_action_control*\n            '@' argumentIR_cast*\n  ---- ;; arguments must be syntatcially equivalent to\n  ---- ;; dataplane arguments specified in the actions list property\n  -- if argumentIR_action_data*\n      = argumentIR_action*[0 : |parameterIR_action_data*|]\n  -- if argumentIR_cast_data*\n      = argumentIR_cast*[0 : |parameterIR_action_data*|]\n  -- if (argumentIR_action_data = argumentIR_cast_data)*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$find_action",
+          "$prefixedNonTypeName",
+          "ArgumentList_ok",
+          "Call_action_default_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$find_action",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_default_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "bare ref는 find_action eps/eps, call ref는 ArgumentList_ok와 default calling convention 후 dataplane prefix 구문 비교.",
+      "progress_measure": "직접재귀 없음; 유한 원래 argument 목록을 처리.",
+      "boundary_cases": "missing action, empty arguments, cast prefix equality 경계.",
+      "overlap_observation": "bare/call category 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B010",
+    "original_symbol": "TableEntry_priority_ok",
+    "roots": [
+      "TableEntry_priority_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 374,
+      "end_line": 378,
+      "text": "relation TableEntry_priority_ok:\n  typingContext |- tableEntryPriority : tableEntryPriorityIR\n  hint(input %0 %1)\n  hint(prose_in \"typing\" %1#\", under context\" %0)\n  hint(prose_out %2)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "number",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 718,
+        "end_line": 720,
+        "text": "rule TableEntry_priority_ok/number:\n  TC |- PRIORITY '=' integerLiteral ':'\n      : PRIORITY '=' integerLiteral ':'",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "expression",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 724,
+        "end_line": 730,
+        "text": "rule TableEntry_priority_ok/expression:\n  TC |- PRIORITY '=' `( expression `) ':'\n      : PRIORITY '=' (D n) ':'\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)\n  -- Expr_eval_lctk: LOCAL TC |- typedExpressionIR ~> integerValue\n  -- if n = $nat_of_integerValue(integerValue)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$nat_of_integerValue",
+          "Expr_eval_lctk",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$ctk_of_typedExpressionIR",
+      "$nat_of_integerValue",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "integerLiteral은 그대로 반환. parenthesized expression은 Expr_ok→LCTK 검사→Expr_eval_lctk→nat 변환.",
+      "progress_measure": "직접재귀 없음. 정적 평가 전체 종료성은 별도 의무.",
+      "boundary_cases": "literal 0/음수 표현, expression 결과가 nat에 맞지 않으면 변환 조건 경계.",
+      "overlap_observation": "literal과 parenthesized expression syntax 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B011",
+    "original_symbol": "TableEntry_ok",
+    "roots": [
+      "TableEntry_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 380,
+      "end_line": 384,
+      "text": "relation TableEntry_ok:\n  typingContext tableContext |- tableEntry : tableEntryState tableEntryIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table entry state\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "priority",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 737,
+        "end_line": 754,
+        "text": "rule TableEntry_ok/priority:\n  TC TBLC |- constOpt tableEntryPriority\n                keysetExpression ':' tableActionReference annotationList ';'\n           : TBLS tableEntryIR\n  ---- ;; check entry key\n  -- TableEntry_keyset_ok:\n      TC TBLC |- keysetExpression : TBLS keysetExpressionIR\n  ---- ;; check entry action\n  -- TableEntry_action_ok:\n      TC TBLC |- tableActionReference : tableActionReferenceIR\n  ---- ;; check entry priority\n  -- TableEntry_priority_ok:\n      TC |- tableEntryPriority : tableEntryPriorityIR\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tableEntryIR\n      = constOptIR tableEntryPriorityIR\n          keysetExpressionIR ':' tableActionReferenceIR annotationList ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "TableEntry_action_ok",
+          "TableEntry_keyset_ok",
+          "TableEntry_priority_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "non-priority",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 756,
+        "end_line": 772,
+        "text": "rule TableEntry_ok/non-priority:\n  TC TBLC |- constOpt\n                keysetExpression ':' tableActionReference annotationList ';'\n           : TBLS tableEntryIR\n  ---- ;; check entry key\n  -- TableEntry_keyset_ok:\n      TC TBLC |- keysetExpression : TBLS keysetExpressionIR\n  ---- ;; check entry action\n  -- TableEntry_action_ok:\n      TC TBLC |- tableActionReference : tableActionReferenceIR\n  ---- ;; check entry priority\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tableEntryPriorityOptIR = eps\n  -- if tableEntryIR\n      = constOptIR tableEntryPriorityOptIR\n          keysetExpressionIR ':' tableActionReferenceIR annotationList ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "TableEntry_action_ok",
+          "TableEntry_keyset_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$flatten_constOpt",
+      "TableEntry_action_ok",
+      "TableEntry_keyset_ok",
+      "TableEntry_priority_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "priority 존재/부재 두 rule에서 keyset/action을 검사하고 필요하면 priority relation을 호출.",
+      "progress_measure": "원래 entry의 유한 component 검사; 자기재귀 없음.",
+      "boundary_cases": "priority optional shape 및 constOpt flatten.",
+      "overlap_observation": "priority가 있는 syntax와 없는 syntax 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B012",
+    "original_symbol": "TableProperty_ok",
+    "roots": [
+      "TableProperty_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 386,
+      "end_line": 390,
+      "text": "relation TableProperty_ok:\n  typingContext tableContext |- tableProperty : tableContext tablePropertyIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 8,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "key",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 783,
+        "end_line": 789,
+        "text": "rule TableProperty_ok/key:\n  TC TBLC_0 |- KEY '=' `{ tableKeyList `}\n             : TBLC_2 (KEY '=' `{ tableKeyIR* `})\n  -- if tableKey* = $flatten_tableKeyList(tableKeyList)\n  -- TableKeys_ok:\n      TC TBLC_0 |- tableKey* : TBLC_1 tableKeyIR*\n  -- if TBLC_2 = $update_mode_tbl(TBLC_1, tableKeyIR*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_tableKeyList",
+          "$update_mode_tbl",
+          "TableKeys_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "actions",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 793,
+        "end_line": 798,
+        "text": "rule TableProperty_ok/actions:\n  TC TBLC_0 |- ACTIONS '=' `{ tableActionList `}\n             : TBLC_1 (ACTIONS '=' `{ tableActionIR* `})\n  -- if tableAction* = $flatten_tableActionList(tableActionList)\n  -- TableActions_ok:\n      TC TBLC_0 |- tableAction* : TBLC_1 tableActionIR*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_tableActionList",
+          "TableActions_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "entries",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 802,
+        "end_line": 817,
+        "text": "rule TableProperty_ok/entries:\n  TC TBLC_0 |- annotationList constOpt ENTRIES '=' `{ tableEntryList `}\n             : TBLC_2 (annotationList constOptIR ENTRIES '=' `{ tableEntryIR_pri* `})\n  ---- ;; if the table key is empty, then the table entries must be empty\n  -- if tableEntry* = $flatten_tableEntryList(tableEntryList)\n  -- if $(|TBLC_0.KEYS| = 0) => $(|tableEntry*| = 0)\n  ---- ;; set size of table entries\n  -- if TBLC_1 = TBLC_0[ .ENTRIES.SIZE = |tableEntry*| ]\n  ---- ;; set whether the table entries is constant\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if TBLC_2 = TBLC_1[ .ENTRIES.CONST = (constOptIR = CONST) ]\n  ---- ;; check table entries\n  -- (TableEntry_ok: TC TBLC_2 |- tableEntry : TBLS tableEntryIR)*\n  ---- ;; set priorities of table entries\n  -- if tableEntryIR_pri*\n      = $set_priorities_of_tableEntryListIR(TBLC_2, TBLS*, tableEntryIR*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "$flatten_tableEntryList",
+          "$set_priorities_of_tableEntryListIR",
+          "TableEntry_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "default-action",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 821,
+        "end_line": 832,
+        "text": "rule TableProperty_ok/default-action:\n  TC TBLC |- annotationList constOpt tableCustomName initializer ';'\n           : TBLC tablePropertyIR\n  ---- ;; check that the custom property is for default action\n  -- if \"default_action\" = $tableCustomName(tableCustomName)\n  ---- ;; check the initializer\n  -- TableDefaultAction_ok:\n      TC TBLC |- initializer : tableActionReferenceIR\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR DEFAULT_ACTION '=' tableActionReferenceIR ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "$tableCustomName",
+          "TableDefaultAction_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 4,
+        "rule_label": "largest-priority-wins",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 835,
+        "end_line": 854,
+        "text": "rule TableProperty_ok/largest-priority-wins:\n  TC TBLC_0 |- annotationList constOpt tableCustomName ('=' expression) ';'\n            : TBLC_1 tablePropertyIR\n  ---- ;; check that the custom property is for largest_priority_wins\n  -- if \"largest_priority_wins\" = $tableCustomName(tableCustomName)\n  ---- ;; check initializer\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)\n  -- if BOOL = $unroll_typeIR(typeIR)\n  -- Expr_eval_lctk:\n      LOCAL TC |- typedExpressionIR ~> _B b_lw\n  ---- ;; update table context\n  -- if TBLC_1\n      = TBLC_0 [ .PRIORITIES.LARGEST_WINS = b_lw ]\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM_CONST\n          \"largest_priority_wins\" ('=' _VALUE (_B b_lw)) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$flatten_constOpt",
+          "$tableCustomName",
+          "$type_of_typedExpressionIR",
+          "$unroll_typeIR",
+          "Expr_eval_lctk",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 5,
+        "rule_label": "priority-delta",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 856,
+        "end_line": 878,
+        "text": "rule TableProperty_ok/priority-delta:\n  TC TBLC_0 |- annotationList constOpt tableCustomName ('=' expression) ';'\n             : TBLC_1 tablePropertyIR\n  ---- ;; check that the custom property is for priority_delta\n  -- if \"priority_delta\" = $tableCustomName(tableCustomName)\n  ---- ;; check initializer\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)\n  -- if (typeIR_unroll <: integerTypeIR)\n        /\\ ~(typeIR_unroll <: varBitTypeIR)\n  -- Expr_eval_lctk:\n      LOCAL TC |- typedExpressionIR ~> integerValue\n  -- if n_delta = $nat_of_integerValue(integerValue)\n  -- if $(n_delta > 0)\n  ---- ;; update table context\n  -- if TBLC_1 = TBLC_0 [ .PRIORITIES.DELTA = n_delta ]\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM_CONST\n          \"priority_delta\" ('=' _VALUE (D n_delta)) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$flatten_constOpt",
+          "$nat_of_integerValue",
+          "$tableCustomName",
+          "$type_of_typedExpressionIR",
+          "$unroll_typeIR",
+          "Expr_eval_lctk",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 6,
+        "rule_label": "size",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 882,
+        "end_line": 897,
+        "text": "rule TableProperty_ok/size:\n  TC TBLC |- annotationList constOpt tableCustomName ('=' expression) ';'\n           : TBLC tablePropertyIR\n  ---- ;; check that the custom property is for size\n  -- if \"size\" = $tableCustomName(tableCustomName)\n  ---- ;; check initializer\n  -- Expr_ok:\n      LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)\n  -- if (typeIR_unroll <: integerTypeIR)\n        /\\ ~(typeIR_unroll <: varBitTypeIR)\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM \"size\" ('=' typedExpressionIR) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "$tableCustomName",
+          "$type_of_typedExpressionIR",
+          "$unroll_typeIR",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 7,
+        "rule_label": "others",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 899,
+        "end_line": 914,
+        "text": "rule TableProperty_ok/others:\n  TC TBLC |- annotationList constOpt tableCustomName ('=' expression) ';'\n           : TBLC tablePropertyIR\n  ---- ;; check that the custom property is not one of the predefined ones\n  -- if nameIR = $tableCustomName(tableCustomName)\n  -- if nameIR =/= \"default_action\"\n        /\\ nameIR =/= \"size\"\n        /\\ nameIR =/= \"largest_priority_wins\"\n        /\\ nameIR =/= \"priority_delta\"\n  ---- ;; check initializer\n  -- Expr_ok:\n      LOCAL TC |- expression : typedExpressionIR\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM nameIR ('=' typedExpressionIR) ';'",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_constOpt",
+          "$tableCustomName",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$ctk_of_typedExpressionIR",
+      "$flatten_constOpt",
+      "$flatten_tableActionList",
+      "$flatten_tableEntryList",
+      "$flatten_tableKeyList",
+      "$nat_of_integerValue",
+      "$set_priorities_of_tableEntryListIR",
+      "$tableCustomName",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "$update_mode_tbl",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "TableActions_ok",
+      "TableDefaultAction_ok",
+      "TableEntry_ok",
+      "TableKeys_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "8개 rule. KEY/ACTIONS는 flatten/list 관계, ENTRIES는 iteration+priority helper; custom name별 Expr_ok/eval 또는 default action.",
+      "progress_measure": "직접재귀 없음; 원래 property payload의 finite lists/expressions를 처리.",
+      "boundary_cases": "키0이면 entry0 요구; entry SIZE/CONST를 실제 목록에서 설정. priority_delta는 n_delta>0 확인. 임의 low-level helper 입력의 DELTA0 경계와 도달가능성을 구분.",
+      "overlap_observation": "KEY/ACTIONS/ENTRIES constructor 분리. 네 predefined custom name과 others의 네 부정 guard가 명시적으로 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B013",
+    "original_symbol": "TableProperties_ok",
+    "roots": [
+      "TableProperties_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 392,
+      "end_line": 396,
+      "text": "relation TableProperties_ok:\n  typingContext tableContext |- tableProperty* : tableContext tablePropertyListIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"table context\" %3 \"and\" %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "nil",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 924,
+        "end_line": 925,
+        "text": "rule TableProperties_ok/nil:\n  TC TBLC |- eps : TBLC eps",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "cons",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 927,
+        "end_line": 933,
+        "text": "rule TableProperties_ok/cons:\n  TC TBLC_0 |- (tableProperty_h :: tableProperty_t*)\n             : TBLC_2 (tablePropertyIR_h :: tablePropertyIR_t*)\n  -- TableProperty_ok:\n      TC TBLC_0 |- tableProperty_h : TBLC_1 tablePropertyIR_h\n  -- TableProperties_ok:\n      TC TBLC_1 |- tableProperty_t* : TBLC_2 tablePropertyIR_t*",
+        "source_read": true,
+        "syntactic_calls": [
+          "TableProperties_ok",
+          "TableProperty_ok"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "TableProperties_ok",
+      "TableProperty_ok"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "head TableProperty_ok 후 갱신한 TBLC와 tail로 자기호출.",
+      "progress_measure": "원래 tableProperty 목록 길이 1 감소.",
+      "boundary_cases": "eps 기저. property 순서와 context 내용은 기능 문제로 확대하지 않음.",
+      "overlap_observation": "nil/cons 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B014",
+    "original_symbol": "Table_ok",
+    "roots": [
+      "Table_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 398,
+      "end_line": 402,
+      "text": "relation Table_ok:\n  typingContext |- tableProperty* : tableContext tablePropertyListIR\n  hint(input %0 %1)\n  hint(prose_in \"typing\" %1#\", under context\" %0)\n  hint(prose_out \"context\" %2 \"and\" %3)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "zero-default-action",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 1000,
+        "end_line": 1019,
+        "text": "rule Table_ok/zero-default-action:\n  TC |- tableProperty*\n      : TBLC_2 (tablePropertyIR_updated* ++ [ tablePropertyIR_default_action ])\n  ---- ;; check that the table has at most one key property\n  -- if $(|$filter_<tableProperty>(\n            tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)\n  ---- ;; check that the table has exactly one action property\n  -- if |$filter_<tableProperty>(\n            tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1\n  ---- ;; check that the table no default action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 0\n  ---- ;; check table properties\n  -- if TBLC_0 = $empty_tableContext\n  -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*\n  ---- ;; insert NoAction as default_action\n  -- if tablePropertyIR_default_action\n      = _EMPTY eps DEFAULT_ACTION '=' ((_NAME \"NoAction\") eps `( eps `)) ';'\n  -- if (TBLC_2, tablePropertyIR_updated*)\n      = $insert_NoAction_tablePropertyIR(TBLC_1, tablePropertyIR*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$empty_tableContext",
+          "$filter_",
+          "$insert_NoAction_tablePropertyIR",
+          "$is_tableActionsProperty",
+          "$is_tableDefaultActionProperty",
+          "$is_tableKeysProperty",
+          "TableProperties_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "one-default-action",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 1021,
+        "end_line": 1034,
+        "text": "rule Table_ok/one-default-action:\n  TC |- tableProperty* : TBLC_1 tablePropertyIR*\n  ---- ;; check that the table has at most one key property\n  -- if $(|$filter_<tableProperty>(\n            tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)\n  ---- ;; check that the table has exactly one action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1\n  ---- ;; check that the table has one default action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 1\n  ---- ;; check table properties\n  -- if TBLC_0 = $empty_tableContext\n  -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$empty_tableContext",
+          "$filter_",
+          "$is_tableActionsProperty",
+          "$is_tableDefaultActionProperty",
+          "$is_tableKeysProperty",
+          "TableProperties_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$empty_tableContext",
+      "$filter_",
+      "$insert_NoAction_tablePropertyIR",
+      "$is_tableActionsProperty",
+      "$is_tableDefaultActionProperty",
+      "$is_tableKeysProperty",
+      "TableProperties_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "key≤1,action=1,defaultAction count0/1 검사 후 TableProperties_ok. default0인 경우 NoAction helper와 default property를 결과에 추가.",
+      "progress_measure": "원래 property 목록의 finite filtering와 tail traversal. 생성된 default property를 Table_ok에 다시 넣지 않음.",
+      "boundary_cases": "빈 properties는 action=1 조건 실패; default≥2는 두 rule 모두 실패.",
+      "overlap_observation": "default count0/1 조건이 분리; filters의 결정성은 helper 의무.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B015",
+    "original_symbol": "TableType_ok",
+    "roots": [
+      "TableType_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 404,
+      "end_line": 408,
+      "text": "relation TableType_ok:\n  typingContext tableContext |- name : typingContext typeIR\n  hint(input %0 %1 %2)\n  hint(prose_in \"typing\" %2#\", under context\" %0 \"and table context\" %1)\n  hint(prose_out \"context\" %3 \"and type of table\" %4)"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 1037,
+        "end_line": 1060,
+        "text": "rule TableType_ok:\n  TC_0 TBLC |- name : TC_1 typeIR_table\n  -- if nameIR = $name(name)\n  ---- ;; create table enum type\n  -- if typeId_enum = \"action_list(\" ++ nameIR ++ \")\"\n  -- if (prefixedNameIR_action `(  _ '@'  _ `))* = TBLC.ACTIONS\n  -- if (nameIR_enum_field = $flatten_prefixedNameIR(prefixedNameIR_action))*\n  -- if tableMetadataEnumTypeIR = TABLE_ENUM typeId_enum `{ nameIR_enum_field* `}\n  ---- ;; add enum fields to context\n  -- if (value_enum_field = TABLE_ENUM typeId_enum '.' nameIR_enum_field)*\n  -- if (varTypeIR_enum_field\n        = _EMPTY tableMetadataEnumTypeIR LCTK value_enum_field)*\n  -- if TC_1\n      = $add_vars_t(\n          BLOCK, TC_0,\n          (typeId_enum ++ \".\" ++ nameIR_enum_field)*,\n          varTypeIR_enum_field*)\n  ---- ;; create table struct type\n  -- if typeId_struct = \"apply_result(\" ++ nameIR ++ \")\"\n  -- if tableMetadataStructTypeIR\n      = TABLE_STRUCT typeId_struct\n          `{ HIT BOOL ';' MISS BOOL ';' ACTION_RUN tableMetadataEnumTypeIR ';' `}\n  ---- ;; create table type\n  -- if typeIR_table = TABLE nameIR `{ tableMetadataStructTypeIR `}",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_vars_t",
+          "$flatten_prefixedNameIR",
+          "$name"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$add_vars_t",
+      "$flatten_prefixedNameIR",
+      "$name"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "TBLC.ACTIONS를 enum fields와 varTypeIR 목록으로 mapping 후 add_vars_t; enum/struct/table 타입 재구성.",
+      "progress_measure": "자기재귀 없음. finite action 목록과 add_vars_t tail 감소.",
+      "boundary_cases": "빈 actions와 중복 flattened action names; adder의 domain 조건은 partial 경계.",
+      "overlap_observation": "단일 rule.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B016",
+    "original_symbol": "ControlLocalDecl_ok",
+    "roots": [
+      "ControlLocalDecl_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 410,
+      "end_line": 415,
+      "text": "relation ControlLocalDecl_ok:\n  typingContext |- controlLocalDeclaration\n                 : typingContext controlLocalDeclarationIR\n  hint(input %0 %1)\n  hint(prose_in \"typing\" %1#\", under context\" %0)\n  hint(prose_out \"context\" %2 \"and\" %3)"
+    },
+    "source_clause_count": 5,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "constantDeclaration",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 9,
+        "end_line": 13,
+        "text": "rule ControlLocalDecl_ok/constantDeclaration:\n  TC_0 |- constantDeclaration : TC_1 constantDeclarationIR\n  -- ConstDecl_ok:\n      BLOCK TC_0 |- constantDeclaration\n                  : TC_1 constantDeclarationIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "ConstDecl_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "instantiation",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 17,
+        "end_line": 21,
+        "text": "rule ControlLocalDecl_ok/instantiation:\n  TC_0 |- instantiation : TC_1 instantiationIR\n  -- InstDecl_ok:\n      BLOCK TC_0 |- instantiation\n                  : TC_1 instantiationIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "InstDecl_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "variableDeclaration",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 25,
+        "end_line": 29,
+        "text": "rule ControlLocalDecl_ok/variableDeclaration:\n  TC_0 |- variableDeclaration\n        : TC_1 variableDeclarationIR\n  -- VarDecl_ok: BLOCK TC_0 |- variableDeclaration\n                               : TC_1 variableDeclarationIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "VarDecl_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "actionDeclaration",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 33,
+        "end_line": 37,
+        "text": "rule ControlLocalDecl_ok/actionDeclaration:\n  TC_0 |- actionDeclaration : TC_1 actionDeclarationIR\n  -- ActionDecl_ok:\n      BLOCK TC_0 |- actionDeclaration\n                  : TC_1 actionDeclarationIR",
+        "source_read": true,
+        "syntactic_calls": [
+          "ActionDecl_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 4,
+        "rule_label": "tableDeclaration",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 43,
+        "end_line": 58,
+        "text": "rule ControlLocalDecl_ok/tableDeclaration:\n  TC_0 |- annotationList TABLE name `{ tablePropertyList `}\n       : TC_3 tableDeclarationIR\n  ---- ;; set local context\n  -- if TC_1 = TC_0 [ .LOCAL.KIND = TABLE_APPLY_METHOD ]\n  ---- ;; check table properties\n  -- if tableProperty* = $flatten_tablePropertyList(tablePropertyList)\n  -- Table_ok: TC_1 |- tableProperty* : TBLC tablePropertyIR*\n  ---- ;; update the context with synthesized table\n  -- if nameIR = $name(name)\n  -- TableType_ok: TC_1 TBLC |- name : TC_2 typeIR_table\n  -- if varTypeIR = _EMPTY typeIR_table DYN eps\n  -- if TC_3 = $add_var_t(BLOCK, TC_2, nameIR, varTypeIR)\n  ---- ;; create IR\n  -- if tableDeclarationIR\n      = annotationList TABLE typeIR_table nameIR `{ tablePropertyIR* `}",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_var_t",
+          "$flatten_tablePropertyList",
+          "$name",
+          "TableType_ok",
+          "Table_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$add_var_t",
+      "$flatten_tablePropertyList",
+      "$name",
+      "ActionDecl_ok",
+      "ConstDecl_ok",
+      "InstDecl_ok",
+      "TableType_ok",
+      "Table_ok",
+      "VarDecl_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "5개 rule. const/instantiation/var/action은 각 외부 관계에 같은 원문 선언 위임. table은 context kind 설정 후 Table_ok,TableType_ok,add_var_t.",
+      "progress_measure": "직접 자기재귀 없음; table은 원래 property payload로 진행. 외부 declaration typing에 걸친 전체 SCC는 이 범위만으로 닫히지 않음.",
+      "boundary_cases": "빈 table properties, duplicate block variable name, LOCAL.KIND 갱신. 상태 복원 등 기능 문제로 확장하지 않음.",
+      "overlap_observation": "다섯 declaration syntax category로 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B017",
+    "original_symbol": "ControlLocalDeclList_ok",
+    "roots": [
+      "ControlLocalDeclList_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+    "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+      "start_line": 417,
+      "end_line": 422,
+      "text": "relation ControlLocalDeclList_ok:\n  typingContext |- controlLocalDeclarationList\n                 : typingContext controlLocalDeclarationIR*\n  hint(input %0 %1)\n  hint(prose_in \"typing\" %1#\", under context\" %0)\n  hint(prose_out \"context\" %2 \"and\" %3)"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 86,
+        "end_line": 93,
+        "text": "rule ControlLocalDeclList_ok:\n  TC_0 |- controlLocalDeclarationList\n        : TC_1 controlLocalDeclarationIR*\n  -- if controlLocalDeclaration*\n      = $flatten_controlLocalDeclarationList(controlLocalDeclarationList)\n  -- ControlLocalDecls_ok:\n      TC_0 |- controlLocalDeclaration*\n            : TC_1 controlLocalDeclarationIR*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_controlLocalDeclarationList",
+          "ControlLocalDecls_ok"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$flatten_controlLocalDeclarationList",
+      "ControlLocalDecls_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "외부 flatten_controlLocalDeclarationList로 목록을 만든 뒤 ControlLocalDecls_ok.",
+      "progress_measure": "syntax-list wrapper→유한 flat list 단계, 이후 tail 감소.",
+      "boundary_cases": "빈 grammar list; flattener의 종료성은 별도 의무.",
+      "overlap_observation": "단일 rule.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B018",
+    "original_symbol": "$compat_table_exact_optional_key",
+    "roots": [
+      "$compat_table_exact_optional_key"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 7,
+      "end_line": 7,
+      "text": "dec $compat_table_exact_optional_key(typeIR) : bool"
+    },
+    "source_clause_count": 8,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 8,
+        "end_line": 8,
+        "text": "def $compat_table_exact_optional_key(BOOL) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 9,
+        "end_line": 9,
+        "text": "def $compat_table_exact_optional_key(ERROR) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 10,
+        "end_line": 10,
+        "text": "def $compat_table_exact_optional_key(integerTypeIR) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 11,
+        "end_line": 11,
+        "text": "def $compat_table_exact_optional_key(TYPEDEF _ typeIR) = $compat_table_exact_optional_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_exact_optional_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 4,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 12,
+        "end_line": 12,
+        "text": "def $compat_table_exact_optional_key(TYPE _ typeIR) = $compat_table_exact_optional_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_exact_optional_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 5,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 13,
+        "end_line": 13,
+        "text": "def $compat_table_exact_optional_key(ENUM _ `{ _ `}) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 6,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 14,
+        "end_line": 14,
+        "text": "def $compat_table_exact_optional_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_exact_optional_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_exact_optional_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 7,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 15,
+        "end_line": 15,
+        "text": "def $compat_table_exact_optional_key(_) = false",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$compat_table_exact_optional_key"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "BOOL/ERROR/integer 및 non-serializable enum은 true. TYPEDEF/TYPE와 serializable enum의 안쪽 타입으로 자기호출.",
+      "progress_measure": "원래 type AST의 strict child 또는 wrapper 제거.",
+      "boundary_cases": "유한 alias/new/enum chain, 정수 폭 0, 대상 밖 타입.",
+      "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+      "followup": "dispatch와 생성 guard 대조 및 실제 허용된 유한 분기 증인 전에는 비합류로 분류하지 않는다."
+    }
+  },
+  {
+    "id": "B019",
+    "original_symbol": "$compat_table_lpm_ternary_range_key",
+    "roots": [
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 17,
+      "end_line": 17,
+      "text": "dec $compat_table_lpm_ternary_range_key(typeIR) : bool"
+    },
+    "source_clause_count": 7,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 18,
+        "end_line": 18,
+        "text": "def $compat_table_lpm_ternary_range_key(INT) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 19,
+        "end_line": 19,
+        "text": "def $compat_table_lpm_ternary_range_key(INT `< _ `>) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 20,
+        "end_line": 20,
+        "text": "def $compat_table_lpm_ternary_range_key(BIT `< _ `>) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 21,
+        "end_line": 21,
+        "text": "def $compat_table_lpm_ternary_range_key(TYPEDEF _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_lpm_ternary_range_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 4,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 22,
+        "end_line": 22,
+        "text": "def $compat_table_lpm_ternary_range_key(TYPE _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_lpm_ternary_range_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 5,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 23,
+        "end_line": 23,
+        "text": "def $compat_table_lpm_ternary_range_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_lpm_ternary_range_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_lpm_ternary_range_key"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 6,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 24,
+        "end_line": 24,
+        "text": "def $compat_table_lpm_ternary_range_key(_) = false",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "INT/INT<w>/BIT<w> true; TYPEDEF/TYPE/serializable enum 내부 타입으로 자기호출.",
+      "progress_measure": "원래 type AST의 strict child 또는 wrapper 제거.",
+      "boundary_cases": "폭 0 및 integer subtype; BOOL/다른 enum은 fallback 경계.",
+      "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+      "followup": "dispatch와 생성 guard 대조 및 실제 허용된 유한 분기 증인 전에는 비합류로 분류하지 않는다."
+    }
+  },
+  {
+    "id": "B020",
+    "original_symbol": "$compat_table_key",
+    "roots": [
+      "$compat_table_key"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 26,
+      "end_line": 28,
+      "text": "dec $compat_table_key(nameIR, typeIR) : bool\n  hint(prose_true %1 \"can be used with match kind\" %0)\n  hint(prose_false %1 \"cannot be used with match kind\" %0)"
+    },
+    "source_clause_count": 3,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 30,
+        "end_line": 32,
+        "text": "def $compat_table_key(nameIR, typeIR) = true\n  -- if nameIR = \"exact\" \\/ nameIR = \"optional\" \\/ nameIR = \"selector\"\n  -- if $compat_table_exact_optional_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_exact_optional_key"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 33,
+        "end_line": 35,
+        "text": "def $compat_table_key(nameIR, typeIR) = true\n  -- if nameIR = \"lpm\" \\/ nameIR = \"ternary\" \\/ nameIR = \"range\"\n  -- if $compat_table_lpm_ternary_range_key(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$compat_table_lpm_ternary_range_key"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 36,
+        "end_line": 37,
+        "text": "def $compat_table_key(nameIR, typeIR) = false\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$compat_table_exact_optional_key",
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "exact/optional/selector 그룹 또는 lpm/ternary/range 그룹의 두 helper에 위임.",
+      "progress_measure": "직접재귀 없음; 두 helper의 원래 타입 감소에 의존.",
+      "boundary_cases": "알 수 없는 match kind 또는 부적합 타입은 otherwise false.",
+      "overlap_observation": "이름 literal 두 집합은 분리되고 fallback에는 otherwise가 있다. 하위 helper 후보는 별도.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B021",
+    "original_symbol": "$name_expression",
+    "roots": [
+      "$name_expression"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 46,
+      "end_line": 46,
+      "text": "dec $name_expression(expression) : nameIR"
+    },
+    "source_clause_count": 17,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 49,
+        "end_line": 49,
+        "text": "def $name_expression(TRUE) = \"true\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 50,
+        "end_line": 50,
+        "text": "def $name_expression(FALSE) = \"false\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 51,
+        "end_line": 51,
+        "text": "def $name_expression(D i) = $int_to_text(i)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$int_to_text"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 52,
+        "end_line": 52,
+        "text": "def $name_expression(n W i) = $int_to_text(n) ++ \"w\" ++ $int_to_text(i)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$int_to_text"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 4,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 53,
+        "end_line": 53,
+        "text": "def $name_expression(n S i) = $int_to_text(n) ++ \"s\" ++ $int_to_text(i)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$int_to_text"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 5,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 54,
+        "end_line": 54,
+        "text": "def $name_expression('\"' text '\"') = \"\\\"\" ++ text ++ \"\\\"\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 6,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 57,
+        "end_line": 57,
+        "text": "def $name_expression(THIS) = \"this\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 7,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 58,
+        "end_line": 58,
+        "text": "def $name_expression(nonTypeName) = $name(nonTypeName)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 8,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 59,
+        "end_line": 59,
+        "text": "def $name_expression(_ID '.' nonTypeName) = \".\" ++ $name(nonTypeName)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 9,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 62,
+        "end_line": 62,
+        "text": "def $name_expression(ERROR '.' member) = \"error.\" ++ $name(member)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 10,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 63,
+        "end_line": 65,
+        "text": "def $name_expression(prefixedTypeName '.' member)\n  = $flatten_prefixedNameIR($prefixedTypeName(prefixedTypeName))\n    ++ \".\" ++ $name(member)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$flatten_prefixedNameIR",
+          "$name",
+          "$prefixedTypeName"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 11,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 66,
+        "end_line": 67,
+        "text": "def $name_expression(expression '.' member)\n  = $name_expression(expression) ++ \".\" ++ $name(member)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name",
+          "$name_expression"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 12,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 68,
+        "end_line": 70,
+        "text": "def $name_expression(expression_base `[ expression_index `])\n  = $name_expression(expression_base)\n    ++ \"[\" ++ $name_expression(expression_index) ++ \"]\"",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name_expression"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 13,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 71,
+        "end_line": 74,
+        "text": "def $name_expression(expression_base `[ expression_hi ':' expression_lo `])\n  = $name_expression(expression_base) ++ \"[\"\n    ++ $name_expression(expression_hi) ++ \":\"\n    ++ $name_expression(expression_lo) ++ \"]\"",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name_expression"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 14,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 75,
+        "end_line": 78,
+        "text": "def $name_expression(expression_base `[ expression_l '+': expression_w `])\n  = $name_expression(expression_base) ++ \"[\"\n    ++ $name_expression(expression_l) ++ \"+:\"\n    ++ $name_expression(expression_w) ++ \"]\"",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name_expression"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 15,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 81,
+        "end_line": 81,
+        "text": "def $name_expression(`( expression `)) = \"(\" ++ $name_expression(expression) ++ \")\"",
+        "source_read": true,
+        "syntactic_calls": [
+          "$name_expression"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 16,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 87,
+        "end_line": 88,
+        "text": "def $name_expression(_) = \"\"\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$flatten_prefixedNameIR",
+      "$int_to_text",
+      "$name",
+      "$name_expression",
+      "$prefixedTypeName"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "17개 clause 모두 읽음. member/index/slice/paren에서 원래 expression 자식으로 재귀; literal/name은 int_to_text/name/prefixed helper.",
+      "progress_measure": "원래 expression AST의 strict children. 만들어진 문자열은 재귀 입력으로 사용하지 않음.",
+      "boundary_cases": "빈 문자열, 큰 숫자, unary/binary/call 등은 otherwise 빈 문자열. 이름 충돌 여부는 일반 기능 문제로 확장하지 않음.",
+      "overlap_observation": "fallback otherwise 명시. expression·prefixedTypeName 등의 표면이 비슷해도 AST category와 생성 guard 확인 없이 겹침을 확정하지 않음.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B022",
+    "original_symbol": "$split_dataplane_parameters",
+    "roots": [
+      "$split_dataplane_parameters"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 139,
+      "end_line": 141,
+      "text": "dec $split_dataplane_parameters(parameterIR*)\n  : (parameterIR*, parameterIR*)\n  hint(prose_in %0 \"split into data-plane and control-plane parameters\")"
+    },
+    "source_clause_count": 3,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 143,
+        "end_line": 143,
+        "text": "def $split_dataplane_parameters(eps) = (eps, eps)",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 144,
+        "end_line": 148,
+        "text": "def $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)\n  = (parameterIR_data*, parameterIR_h :: parameterIR_control*)\n  -- if _ _EMPTY _ _ _ = parameterIR_h\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR_t*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$split_dataplane_parameters"
+        ],
+        "direct_self_call": true
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 149,
+        "end_line": 154,
+        "text": "def $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)\n  = (parameterIR_h :: parameterIR_data*, parameterIR_control*)\n  -- if _ direction _ _ _ = parameterIR_h\n  -- if direction =/= _EMPTY\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR_t*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$split_dataplane_parameters"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "$split_dataplane_parameters"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "direction=_EMPTY이면 control list에, 아니면 data list에 head를 담고 tail로 자기호출.",
+      "progress_measure": "원래 parameter 목록 길이 1 감소.",
+      "boundary_cases": "eps→(eps,eps); 모든 방향 없음/모두 방향 있음/섞인 목록.",
+      "overlap_observation": "direction=_EMPTY와 ≠_EMPTY를 명시적으로 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B023",
+    "original_symbol": "$is_table_application",
+    "roots": [
+      "$is_table_application"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 158,
+      "end_line": 160,
+      "text": "dec $is_table_application(typedExpressionIR) : bool\n  hint(prose_true %0 \"is a table application expression\")\n  hint(prose_false %0 \"is not a table application expression\")"
+    },
+    "source_clause_count": 1,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 161,
+        "end_line": 164,
+        "text": "def $is_table_application(typedExpressionIR)\n  = (typeIR_unroll <: tableMetadataStructTypeIR)\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$type_of_typedExpressionIR",
+          "$unroll_typeIR"
+        ],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "typedExpression의 type 추출 후 unroll_typeIR 결과가 tableMetadataStructTypeIR인지 검사.",
+      "progress_measure": "자기재귀 없음; external unroll의 alias 제거 의무.",
+      "boundary_cases": "alias를 거친 metadata type; expression 자체 실행은 하지 않음.",
+      "overlap_observation": "단일 clause.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B024",
+    "original_symbol": "TableEntry_keyset_simple_ok",
+    "roots": [
+      "TableEntry_keyset_simple_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 325,
+      "end_line": 328,
+      "text": "relation TableEntry_keyset_simple_ok:\n  typingContext tableContext |- matchKey '@' simpleKeysetExpression\n                              : tableEntryState simpleKeysetExpressionIR\n  hint(input %0 %1 %2 %3)"
+    },
+    "source_clause_count": 10,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 347,
+        "end_line": 361,
+        "text": "rule TableEntry_keyset_simple_ok/lpm:\n  TC TBLC |- (typeIR_key ':' \"lpm\") '@' expression\n           : (LPM n) typedExpressionIR_set\n  ---- ;; check match mode\n  -- if TBLC.MODE = LPM n\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$type_of_typedExpressionIR",
+          "Cast_impl",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "non-lpm-singleton-seq",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 363,
+        "end_line": 380,
+        "text": "rule TableEntry_keyset_simple_ok/non-lpm-singleton-seq:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression\n           : NON_LPM typedExpressionIR_set\n  ---- ;; check match mode\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; if a singleton sequence\n  -- if $is_singleton_list_expression(expression)\n  -- if `{ expression_elem _EMPTY `} = expression\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression_elem : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$is_singleton_list_expression",
+          "$type_of_typedExpressionIR",
+          "Cast_impl",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "non-lpm-non-singleton-seq",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 382,
+        "end_line": 398,
+        "text": "rule TableEntry_keyset_simple_ok/non-lpm-non-singleton-seq:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression\n           : NON_LPM typedExpressionIR_set\n  ---- ;; check match mode\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; if not a singleton sequence\n  -- if ~$is_singleton_list_expression(expression)\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$ctk_of_typedExpressionIR",
+          "$is_singleton_list_expression",
+          "$type_of_typedExpressionIR",
+          "Cast_impl",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 404,
+        "end_line": 432,
+        "text": "rule TableEntry_keyset_simple_ok/lpm:\n  TC TBLC |- (typeIR_key ':' \"lpm\") '@' (expression_l '&&&' expression_r)\n           : (LPM n_prefix) (typedExpressionIR_l_reduced '&&&' typedExpressionIR_r_reduced)\n  ---- ;; check match mode\n  -- if TBLC.MODE = LPM n\n  ---- ;; check both sides\n  -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l\n  -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r\n  ---- ;; check that the types are compatible\n  ---- ;; while inserting implicit casts if necessary\n  -- if typedExpressionIR_l_cast\n      = $cast_unary(typedExpressionIR_l, typeIR_key)\n  -- if typedExpressionIR_r_cast\n      = $cast_unary(typedExpressionIR_r, typeIR_key)\n  -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)\n        = $reduce_serenum_binary(\n            typedExpressionIR_l_cast,\n            typedExpressionIR_r_cast,\n            def $compat_mask\n          )\n  ---- ;; fetch the type\n  -- if ctk_r_reduced\n      = $ctk_of_typedExpressionIR(typedExpressionIR_r_reduced)\n  ---- ;; statically evaluate the right hand side to get its width\n  -- if ctk_r_reduced = LCTK\n  -- Expr_eval_lctk: LOCAL TC |- typedExpressionIR_r_reduced ~> integerValue_r\n  -- if n_r = $nat_of_integerValue(integerValue_r)\n  ---- ;; compute the table entry state\n  -- if n_prefix = $tableEntry_lpm_prefix(n W $int_to_bitstr(n, n_r))",
+        "source_read": true,
+        "syntactic_calls": [
+          "$cast_unary",
+          "$compat_mask",
+          "$ctk_of_typedExpressionIR",
+          "$int_to_bitstr",
+          "$nat_of_integerValue",
+          "$reduce_serenum_binary",
+          "$tableEntry_lpm_prefix",
+          "Expr_eval_lctk",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 4,
+        "rule_label": "ternary",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 434,
+        "end_line": 450,
+        "text": "rule TableEntry_keyset_simple_ok/ternary:\n  TC TBLC |- (typeIR_key ':' \"ternary\") '@' (expression_l '&&&' expression_r)\n           : NON_LPM (typedExpressionIR_l_reduced '&&&' typedExpressionIR_r_reduced)\n  ---- ;; check both sides\n  -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l\n  -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r\n  ---- ;; check that the types are compatible\n  ---- ;; while inserting implicit casts if necessary\n  -- if typedExpressionIR_l_cast\n      = $cast_unary(typedExpressionIR_l, typeIR_key)\n  -- if typedExpressionIR_r_cast\n      = $cast_unary(typedExpressionIR_r, typeIR_key)\n  -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)\n        = $reduce_serenum_binary(\n            typedExpressionIR_l_cast,\n            typedExpressionIR_r_cast,\n            def $compat_mask)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$cast_unary",
+          "$compat_mask",
+          "$reduce_serenum_binary",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 5,
+        "rule_label": "range",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 455,
+        "end_line": 471,
+        "text": "rule TableEntry_keyset_simple_ok/range:\n  TC TBLC |- (typeIR_key ':' \"range\") '@' (expression_l '..' expression_r)\n           : NON_LPM (typedExpressionIR_l_reduced '..' typedExpressionIR_r_reduced)\n  ---- ;; check both sides\n  -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l\n  -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r\n  ---- ;; check that the types are compatible\n  ---- ;; while inserting implicit casts if necessary\n  -- if typedExpressionIR_l_cast\n      = $cast_unary(typedExpressionIR_l, typeIR_key)\n  -- if typedExpressionIR_r_cast\n      = $cast_unary(typedExpressionIR_r, typeIR_key)\n  -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)\n        = $reduce_serenum_binary(\n            typedExpressionIR_l_cast,\n            typedExpressionIR_r_cast,\n            def $compat_range)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$cast_unary",
+          "$compat_range",
+          "$reduce_serenum_binary",
+          "Expr_ok"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 6,
+        "rule_label": "lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 476,
+        "end_line": 480,
+        "text": "rule TableEntry_keyset_simple_ok/lpm:\n  TC TBLC |- (typeIR_key ':' \"lpm\") '@' DEFAULT\n           : (LPM n) DEFAULT\n  ---- ;; check match mode\n  -- if TBLC.MODE = LPM n",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 7,
+        "rule_label": "non-lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 482,
+        "end_line": 487,
+        "text": "rule TableEntry_keyset_simple_ok/non-lpm:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' DEFAULT\n           : NON_LPM DEFAULT\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; cannot use default for exact match\n  -- if nameIR_matchkind =/= \"exact\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 8,
+        "rule_label": "lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 493,
+        "end_line": 497,
+        "text": "rule TableEntry_keyset_simple_ok/lpm:\n  TC TBLC |- (typeIR_key ':' \"lpm\") '@' '_'\n           : (LPM 0) '_'\n  ---- ;; check match mode\n  -- if TBLC.MODE = LPM _",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 9,
+        "rule_label": "non-lpm",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 499,
+        "end_line": 504,
+        "text": "rule TableEntry_keyset_simple_ok/non-lpm:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' '_'\n           : NON_LPM '_'\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; cannot use don't care for exact match\n  -- if nameIR_matchkind =/= \"exact\"",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$cast_unary",
+      "$compat_mask",
+      "$compat_range",
+      "$ctk_of_typedExpressionIR",
+      "$int_to_bitstr",
+      "$is_singleton_list_expression",
+      "$nat_of_integerValue",
+      "$reduce_serenum_binary",
+      "$tableEntry_lpm_prefix",
+      "$type_of_typedExpressionIR",
+      "Cast_impl",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "10개 rule. lpm/일반 expression, singleton-list 분리, mask/range의 양쪽 Expr_ok와 cast/reduce, lpm mask의 Expr_eval_lctk와 prefix helper; DEFAULT/_ 기저.",
+      "progress_measure": "자기재귀 없음. singleton이면 원래 child, mask/range이면 양쪽 원래 children. Expr_ok/eval/cast/reduce 전체 진행은 외부 의무.",
+      "boundary_cases": "lpm mode와 width, singleton vs not, exact에서 DEFAULT/_ 배제, prefix helper의 유효 mask 경계.",
+      "overlap_observation": "lpm/name≠lpm와 singleton boolean은 명시 분리. 일반 expression과 mask/range/special syntax의 분리는 원문 AST category/생성 guard 확인을 전제로 하며 전체 비겹침 증명은 아님.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B025",
+    "original_symbol": "$is_singleton_list_expression",
+    "roots": [
+      "$is_singleton_list_expression"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 337,
+      "end_line": 339,
+      "text": "dec $is_singleton_list_expression(expression) : bool\n  hint(prose_true %0 \"is a singleton list expression\")\n  hint(prose_false %0 \"is not a singleton list expression\")"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 341,
+        "end_line": 342,
+        "text": "def $is_singleton_list_expression(expression) = true\n  -- if expression = `{ expression_elem _EMPTY `}",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 343,
+        "end_line": 344,
+        "text": "def $is_singleton_list_expression(expression) = false\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "list expression이 정확히 한 element와 _EMPTY tail인지 검사; otherwise false.",
+      "progress_measure": "자기재귀 없음.",
+      "boundary_cases": "빈 list, singleton, 여러 원소; type elaboration과는 별개 syntax test.",
+      "overlap_observation": "otherwise 명시.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B026",
+    "original_symbol": "TableEntry_keysets_simple_ok",
+    "roots": [
+      "TableEntry_keysets_simple_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 513,
+      "end_line": 517,
+      "text": "relation TableEntry_keysets_simple_ok:\n  typingContext tableContext tableEntryState\n  |- matchKey* '@' simpleKeysetExpression*\n   : tableEntryState simpleKeysetExpressionIR*\n  hint(input %0 %1 %2 %3 %4)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "nil",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 520,
+        "end_line": 521,
+        "text": "rule TableEntry_keysets_simple_ok/nil:\n  TC TBLC TBLS |- eps '@' eps : TBLS eps",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "cons",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 523,
+        "end_line": 533,
+        "text": "rule TableEntry_keysets_simple_ok/cons:\n  TC TBLC TBLS_0 |- (matchKey_h :: matchKey_t*)\n                    '@' (simpleKeysetExpression_h :: simpleKeysetExpression_t*)\n                  : TBLS_3 (simpleKeysetExpressionIR_h :: simpleKeysetExpressionIR_t*)\n  -- TableEntry_keyset_simple_ok:\n      TC TBLC |- matchKey_h '@' simpleKeysetExpression_h\n               : TBLS_1 simpleKeysetExpressionIR_h\n  -- if TBLS_2 = $join_tableEntryState(TBLS_0, TBLS_1)\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC TBLS_2 |- matchKey_t* '@' simpleKeysetExpression_t*\n                      : TBLS_3 simpleKeysetExpressionIR_t*",
+        "source_read": true,
+        "syntactic_calls": [
+          "$join_tableEntryState",
+          "TableEntry_keyset_simple_ok",
+          "TableEntry_keysets_simple_ok"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "$join_tableEntryState",
+      "TableEntry_keyset_simple_ok",
+      "TableEntry_keysets_simple_ok"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "두 목록의 head를 simple relation으로 처리하고 join_tableEntryState 뒤 두 tail로 자기호출.",
+      "progress_measure": "matchKey/simpleKeysetExpression 길이 합이 2 감소.",
+      "boundary_cases": "eps/eps 기저; 길이 불일치에 성공 clause 없음. 두 LPM state의 join은 외부 partial 경계.",
+      "overlap_observation": "nil/cons 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B027",
+    "original_symbol": "$is_tableKeysProperty",
+    "roots": [
+      "$is_tableKeysProperty"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 942,
+      "end_line": 942,
+      "text": "dec $is_tableKeysProperty(tableProperty) : bool"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 943,
+        "end_line": 943,
+        "text": "def $is_tableKeysProperty(KEY '=' `{ _ `}) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 944,
+        "end_line": 945,
+        "text": "def $is_tableKeysProperty(_) = false\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "KEY property이면 true, otherwise false.",
+      "progress_measure": "자기재귀 없음.",
+      "boundary_cases": "빈 payload 또는 다른 property constructor; default action 이름 helper는 외부.",
+      "overlap_observation": "otherwise 명시.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B028",
+    "original_symbol": "$is_tableActionsProperty",
+    "roots": [
+      "$is_tableActionsProperty"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 947,
+      "end_line": 947,
+      "text": "dec $is_tableActionsProperty(tableProperty) : bool"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 948,
+        "end_line": 948,
+        "text": "def $is_tableActionsProperty(ACTIONS '=' `{ _ `}) = true",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 949,
+        "end_line": 950,
+        "text": "def $is_tableActionsProperty(_) = false\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "ACTIONS property이면 true, otherwise false.",
+      "progress_measure": "자기재귀 없음.",
+      "boundary_cases": "빈 payload 또는 다른 property constructor; default action 이름 helper는 외부.",
+      "overlap_observation": "otherwise 명시.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B029",
+    "original_symbol": "$is_tableDefaultActionProperty",
+    "roots": [
+      "$is_tableDefaultActionProperty"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 952,
+      "end_line": 952,
+      "text": "dec $is_tableDefaultActionProperty(tableProperty) : bool"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 953,
+        "end_line": 954,
+        "text": "def $is_tableDefaultActionProperty(_ _ tableCustomName _ ';') = true\n  -- if \"default_action\" = $tableCustomName(tableCustomName)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$tableCustomName"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 955,
+        "end_line": 956,
+        "text": "def $is_tableDefaultActionProperty(_) = false\n  -- otherwise",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      }
+    ],
+    "syntactic_calls": [
+      "$tableCustomName"
+    ],
+    "direct_self_recursion": false,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "custom property의 tableCustomName이 default_action이면 true, otherwise false.",
+      "progress_measure": "자기재귀 없음.",
+      "boundary_cases": "빈 payload 또는 다른 property constructor; default action 이름 helper는 외부.",
+      "overlap_observation": "otherwise 명시.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B030",
+    "original_symbol": "$insert_NoAction_tablePropertyIR",
+    "roots": [
+      "$insert_NoAction_tablePropertyIR"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+      "start_line": 958,
+      "end_line": 961,
+      "text": "dec $insert_NoAction_tablePropertyIR(\n    tableContext,\n    tablePropertyIR*)\n  : (tableContext, tablePropertyIR*)"
+    },
+    "source_clause_count": 4,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 963,
+        "end_line": 963,
+        "text": "def $insert_NoAction_tablePropertyIR(TBLC, eps) = (TBLC, eps)",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 964,
+        "end_line": 979,
+        "text": "def $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_1, tablePropertyIR_h_updated :: tablePropertyIR_t*)\n  ---- ;; check that NoAction is not already present in actions\n  -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h\n  -- if (tableActionReferenceIR\n      = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*\n  -- if tableActionReferenceIR_NoAction = ('.' \"NoAction\") eps `( eps `)\n  -- if ~(tableActionReferenceIR_NoAction <- tableActionReferenceIR*)\n  ---- ;; insert NoAction to table context and table properties\n  -- if TBLC_1 = $add_action_tbl(TBLC_0, '.' \"NoAction\", eps, eps)\n  -- if tableActionIR_NoAction\n      = _EMPTY tableActionReferenceIR_NoAction '#' `( eps ',' eps `) ';'\n  -- if tablePropertyIR_h_updated\n      = ACTIONS '=' `{ tableActionIR* ++ [ tableActionIR_NoAction ] `}",
+        "source_read": true,
+        "syntactic_calls": [
+          "$add_action_tbl",
+          "$tableActionReferenceIR_of_tableActionIR"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 2,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 980,
+        "end_line": 989,
+        "text": "def $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_0, tablePropertyIR_h :: tablePropertyIR_t*)\n  ---- ;; check that NoAction is already present in actions\n  -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h\n  -- if (tableActionReferenceIR\n      = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*\n  -- if tableActionReferenceIR_NoAction = ('.' \"NoAction\") eps `( eps `)\n  -- if (tableActionReferenceIR_NoAction <- tableActionReferenceIR*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$tableActionReferenceIR_of_tableActionIR"
+        ],
+        "direct_self_call": false
+      },
+      {
+        "index": 3,
+        "rule_label": "",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "source_file_sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7",
+        "start_line": 990,
+        "end_line": 997,
+        "text": "def $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_1, tablePropertyIR_h :: tablePropertyIR_t_updated*)\n  -- if ~(tablePropertyIR_h <: tableActionsPropertyIR)\n  -- if (TBLC_1, tablePropertyIR_t_updated*)\n      = $insert_NoAction_tablePropertyIR(\n          TBLC_0, tablePropertyIR_t*)",
+        "source_read": true,
+        "syntactic_calls": [
+          "$insert_NoAction_tablePropertyIR"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "$add_action_tbl",
+      "$insert_NoAction_tablePropertyIR",
+      "$tableActionReferenceIR_of_tableActionIR"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "ACTIONS head면 NoAction 존재/비존재를 검사하여 한 번 반환. ACTIONS가 아닌 head에서는 tail로 자기호출.",
+      "progress_measure": "재귀가 있는 유일한 clause는 원래 property 목록 길이 1 감소. 삽입한 action을 재귀 입력으로 돌리지 않음.",
+      "boundary_cases": "eps는 그대로; 이미 NoAction 존재; no ACTIONS이면 끝까지 검색 후 그대로. Table_ok 호출자는 ACTIONS 정확히1 조건.",
+      "overlap_observation": "ACTIONS/non-ACTIONS subtype 조건과 membership/not-membership 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  },
+  {
+    "id": "B031",
+    "original_symbol": "ControlLocalDecls_ok",
+    "roots": [
+      "ControlLocalDecls_ok"
+    ],
+    "root_count": 1,
+    "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+    "declaration": {
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+      "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+      "start_line": 66,
+      "end_line": 71,
+      "text": "relation ControlLocalDecls_ok:\n  typingContext |- controlLocalDeclaration*\n                 : typingContext controlLocalDeclarationIR*\n  hint(input %0 %1)\n  hint(prose_in \"typing\" %1#\", under context\" %0)\n  hint(prose_out \"the updated context\" %2 \"and the typed control local declarations\" %3)"
+    },
+    "source_clause_count": 2,
+    "clauses": [
+      {
+        "index": 0,
+        "rule_label": "nil",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 74,
+        "end_line": 75,
+        "text": "rule ControlLocalDecls_ok/nil:\n  TC |- eps : TC eps",
+        "source_read": true,
+        "syntactic_calls": [],
+        "direct_self_call": false
+      },
+      {
+        "index": 1,
+        "rule_label": "cons",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "source_file_sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3",
+        "start_line": 77,
+        "end_line": 83,
+        "text": "rule ControlLocalDecls_ok/cons:\n  TC_0 |- controlLocalDeclaration_h :: controlLocalDeclaration_t*\n        : TC_2 (controlLocalDeclarationIR_h :: controlLocalDeclarationIR_t*)\n  -- ControlLocalDecl_ok: TC_0 |- controlLocalDeclaration_h\n                                : TC_1 controlLocalDeclarationIR_h\n  -- ControlLocalDecls_ok: TC_1 |- controlLocalDeclaration_t*\n                                 : TC_2 controlLocalDeclarationIR_t*",
+        "source_read": true,
+        "syntactic_calls": [
+          "ControlLocalDecl_ok",
+          "ControlLocalDecls_ok"
+        ],
+        "direct_self_call": true
+      }
+    ],
+    "syntactic_calls": [
+      "ControlLocalDecl_ok",
+      "ControlLocalDecls_ok"
+    ],
+    "direct_self_recursion": true,
+    "review_status": "all_declaration_and_clause_regions_read",
+    "manual_observation": {
+      "calls_and_recursion": "head ControlLocalDecl_ok 후 갱신 TC와 tail 자기호출.",
+      "progress_measure": "원래 declaration 목록 길이1 감소.",
+      "boundary_cases": "eps 기저; TC 증가와 입력 tail 감소를 구분.",
+      "overlap_observation": "nil/cons 분리.",
+      "followup": "범위 밖 helper/관계 및 생성 TRS의 종료성·guard는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+    }
+  }
+]

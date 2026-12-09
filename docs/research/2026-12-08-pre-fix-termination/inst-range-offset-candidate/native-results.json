@@ -1,0 +1,82 @@
+[
+  {
+    "name": "range",
+    "argv": [
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+      "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range.spectec"
+    ],
+    "started_kst": "2026-12-08T19:08:59.987227+09:00",
+    "elapsed_seconds": 0.15191400703042746,
+    "exit_code": 0,
+    "status": "completed",
+    "timeout_seconds": 20,
+    "cpu_affinity": [
+      14,
+      15,
+      30,
+      31
+    ],
+    "probe_sha256": "f8da4b16c2e6a43474471e95a4ec27232bd3a1f3fc3b3ee9e408dc205d59a171"
+  },
+  {
+    "name": "offset",
+    "argv": [
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+      "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset.spectec"
+    ],
+    "started_kst": "2026-12-08T19:09:00.139290+09:00",
+    "elapsed_seconds": 0.1523033487610519,
+    "exit_code": 0,
+    "status": "completed",
+    "timeout_seconds": 20,
+    "cpu_affinity": [
+      14,
+      15,
+      30,
+      31
+    ],
+    "probe_sha256": "44e9b22f1640ec9d4d23086304ea323e5cc939a2c6628cf3aeaff622e3adae5d"
+  },
+  {
+    "name": "empty-context-store",
+    "argv": [
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+      "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/empty-context-store.spectec"
+    ],
+    "started_kst": "2026-12-08T19:09:00.291729+09:00",
+    "elapsed_seconds": 0.15348805394023657,
+    "exit_code": 0,
+    "status": "completed",
+    "timeout_seconds": 20,
+    "cpu_affinity": [
+      14,
+      15,
+      30,
+      31
+    ],
+    "probe_sha256": "2071de79fe47108943a9bf96c6528faa3dcae053a41319367b1b1c341e727e13"
+  },
+  {
+    "name": "first-match",
+    "argv": [
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+      "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match.spectec"
+    ],
+    "started_kst": "2026-12-08T19:09:00.445330+09:00",
+    "elapsed_seconds": 0.15538258384913206,
+    "exit_code": 1,
+    "status": "completed",
+    "timeout_seconds": 20,
+    "cpu_affinity": [
+      14,
+      15,
+      30,
+      31
+    ],
+    "probe_sha256": "4c4fa17ae5473e4db4ef67b616477c143c737c31a1ae65d172b00c3c0b59a897"
+  }
+]

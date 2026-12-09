@@ -1,0 +1,95 @@
+test_deep_rewrite_preserves_siblings (__main__.IndependentTrsTests.test_deep_rewrite_preserves_siblings) ... FAIL
+test_invalid_positions_rejected (__main__.IndependentTrsTests.test_invalid_positions_rejected) ... FAIL
+test_normal_form_check_sees_nested_and_later_rules (__main__.IndependentTrsTests.test_normal_form_check_sees_nested_and_later_rules) ... FAIL
+test_parser_preserves_order_and_arity (__main__.IndependentTrsTests.test_parser_preserves_order_and_arity) ... FAIL
+test_parser_rejects_partial_or_malformed_terms (__main__.IndependentTrsTests.test_parser_rejects_partial_or_malformed_terms) ... FAIL
+test_repeated_variable_requires_equal_subterms (__main__.IndependentTrsTests.test_repeated_variable_requires_equal_subterms) ... FAIL
+test_step_rejects_forged_record_or_broken_chain (__main__.IndependentTrsTests.test_step_rejects_forged_record_or_broken_chain) ... FAIL
+test_step_rejects_non_ground_terms (__main__.IndependentTrsTests.test_step_rejects_non_ground_terms) ... FAIL
+test_unbound_rhs_variable_rejected (__main__.IndependentTrsTests.test_unbound_rhs_variable_rejected) ... FAIL
+
+======================================================================
+FAIL: test_deep_rewrite_preserves_siblings (__main__.IndependentTrsTests.test_deep_rewrite_preserves_siblings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_invalid_positions_rejected (__main__.IndependentTrsTests.test_invalid_positions_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_normal_form_check_sees_nested_and_later_rules (__main__.IndependentTrsTests.test_normal_form_check_sees_nested_and_later_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_parser_preserves_order_and_arity (__main__.IndependentTrsTests.test_parser_preserves_order_and_arity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_parser_rejects_partial_or_malformed_terms (__main__.IndependentTrsTests.test_parser_rejects_partial_or_malformed_terms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_repeated_variable_requires_equal_subterms (__main__.IndependentTrsTests.test_repeated_variable_requires_equal_subterms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_step_rejects_forged_record_or_broken_chain (__main__.IndependentTrsTests.test_step_rejects_forged_record_or_broken_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_step_rejects_non_ground_terms (__main__.IndependentTrsTests.test_step_rejects_non_ground_terms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+======================================================================
+FAIL: test_unbound_rhs_variable_rejected (__main__.IndependentTrsTests.test_unbound_rhs_variable_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-independent-review/test_independent_trs.py", line 9, in setUp
+    self.assertIsNotNone(m, "Independent TRS checker not implemented yet")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Independent TRS checker not implemented yet
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=9)

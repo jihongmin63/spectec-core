@@ -1,0 +1,2816 @@
+{
+  "reviewed_at_kst": "2026-12-08T19:08:03.768666+09:00",
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "scope": "Verdict-blind partial source review; all clauses read. No global property proof or final selected-population audit.",
+  "rows": [
+    {
+      "root": "ExternMethod_ok",
+      "kind": "relation",
+      "original_symbol": "ExternMethod_ok",
+      "prepared_symbol": "ExternMethod_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 244,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 249,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 244,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 244,
+        "end_column_zero_based": 24,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 244,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 249,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 244,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 249,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 2,
+      "prepared_il_clause_count": 2,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "non-abstract",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 11,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 39,
+            "end_column_zero_based": 88,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 11,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 11,
+            "end_column_zero_based": 20,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "abstract",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 41,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 69,
+            "end_column_zero_based": 88,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 41,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 41,
+            "end_column_zero_based": 20,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ExternConstructor_ok",
+      "kind": "relation",
+      "original_symbol": "ExternConstructor_ok",
+      "prepared_symbol": "ExternConstructor_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 251,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 256,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 251,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 251,
+        "end_column_zero_based": 29,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 251,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 256,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 251,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 256,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 80,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 104,
+            "end_column_zero_based": 86,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "start_line": 80,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "end_line": 80,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+            "source_file_sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserSelect_ok",
+      "kind": "relation",
+      "original_symbol": "ParserSelect_ok",
+      "prepared_symbol": "ParserSelect_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 262,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 266,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 262,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 262,
+        "end_column_zero_based": 24,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 262,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 266,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 262,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 266,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 271,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 287,
+            "end_column_zero_based": 71,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 271,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 271,
+            "end_column_zero_based": 20,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserTransition_ok",
+      "kind": "relation",
+      "original_symbol": "ParserTransition_ok",
+      "prepared_symbol": "ParserTransition_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 268,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 272,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 268,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 268,
+        "end_column_zero_based": 28,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 268,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 272,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 268,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 272,
+        "end_column_zero_based": 49,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 3,
+      "prepared_il_clause_count": 3,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "empty",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 296,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 300,
+            "end_column_zero_based": 6,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 296,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 296,
+            "end_column_zero_based": 24,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "name",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 302,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 309,
+            "end_column_zero_based": 55,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 302,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 302,
+            "end_column_zero_based": 24,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "select",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 311,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 317,
+            "end_column_zero_based": 46,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 311,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 311,
+            "end_column_zero_based": 24,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserStmt_ok",
+      "kind": "relation",
+      "original_symbol": "ParserStmt_ok",
+      "prepared_symbol": "ParserStmt_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 274,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 278,
+        "end_column_zero_based": 62,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 274,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 274,
+        "end_column_zero_based": 22,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 274,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 278,
+        "end_column_zero_based": 62,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 274,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 278,
+        "end_column_zero_based": 62,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 9,
+      "prepared_il_clause_count": 9,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "constantDeclaration",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 328,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 332,
+            "end_column_zero_based": 59,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 328,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 328,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "variableDeclaration",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 336,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 341,
+            "end_column_zero_based": 46,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 336,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 336,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "emptyStatement",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 345,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 349,
+            "end_column_zero_based": 62,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 345,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 345,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        },
+        {
+          "source_clause_index": 3,
+          "rule_label": "assignmentStatement",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 353,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 357,
+            "end_column_zero_based": 71,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 353,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 353,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            3
+          ],
+          "original_il_clause_indices": [
+            3
+          ]
+        },
+        {
+          "source_clause_index": 4,
+          "rule_label": "callStatement",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 361,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 365,
+            "end_column_zero_based": 65,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 361,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 361,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            4
+          ],
+          "original_il_clause_indices": [
+            4
+          ]
+        },
+        {
+          "source_clause_index": 5,
+          "rule_label": "directApplicationStatement",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 369,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 373,
+            "end_column_zero_based": 78,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 369,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 369,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            5
+          ],
+          "original_il_clause_indices": [
+            5
+          ]
+        },
+        {
+          "source_clause_index": 6,
+          "rule_label": "parserBlockStatement",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 378,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 387,
+            "end_column_zero_based": 72,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 378,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 378,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            6
+          ],
+          "original_il_clause_indices": [
+            6
+          ]
+        },
+        {
+          "source_clause_index": 7,
+          "rule_label": "non-else",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 396,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 407,
+            "end_column_zero_based": 56,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 396,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 396,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            7
+          ],
+          "original_il_clause_indices": [
+            7
+          ]
+        },
+        {
+          "source_clause_index": 8,
+          "rule_label": "else",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 409,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 424,
+            "end_column_zero_based": 56,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 409,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 409,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            8
+          ],
+          "original_il_clause_indices": [
+            8
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserStmtList_ok",
+      "kind": "relation",
+      "original_symbol": "ParserStmtList_ok",
+      "prepared_symbol": "ParserStmtList_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 280,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 284,
+        "end_column_zero_based": 63,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 280,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 280,
+        "end_column_zero_based": 26,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 280,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 284,
+        "end_column_zero_based": 63,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 280,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 284,
+        "end_column_zero_based": 63,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 452,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 457,
+            "end_column_zero_based": 71,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 452,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 452,
+            "end_column_zero_based": 22,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserState_ok",
+      "kind": "relation",
+      "original_symbol": "ParserState_ok",
+      "prepared_symbol": "ParserState_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 286,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 290,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 286,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 286,
+        "end_column_zero_based": 23,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 286,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 290,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 286,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 290,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "start_line": 8,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "end_line": 28,
+            "end_column_zero_based": 82,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "source_file_sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "start_line": 8,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "end_line": 8,
+            "end_column_zero_based": 19,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "source_file_sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserStateList_ok",
+      "kind": "relation",
+      "original_symbol": "ParserStateList_ok",
+      "prepared_symbol": "ParserStateList_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 292,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 296,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 292,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 292,
+        "end_column_zero_based": 27,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 292,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 296,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 292,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 296,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "start_line": 36,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "end_line": 50,
+            "end_column_zero_based": 76,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "source_file_sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "start_line": 36,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "end_line": 36,
+            "end_column_zero_based": 23,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+            "source_file_sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserLocalDecl_ok",
+      "kind": "relation",
+      "original_symbol": "ParserLocalDecl_ok",
+      "prepared_symbol": "ParserLocalDecl_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 298,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 303,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 298,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 298,
+        "end_column_zero_based": 27,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 298,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 303,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 298,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 303,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 4,
+      "prepared_il_clause_count": 4,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "constantDeclaration",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 9,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 13,
+            "end_column_zero_based": 59,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 9,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 9,
+            "end_column_zero_based": 23,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "instantiation",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 17,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 21,
+            "end_column_zero_based": 52,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 17,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 17,
+            "end_column_zero_based": 23,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "variableDeclaration",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 25,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 29,
+            "end_column_zero_based": 59,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 25,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 25,
+            "end_column_zero_based": 23,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        },
+        {
+          "source_clause_index": 3,
+          "rule_label": "valueSetDeclaration",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 35,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 52,
+            "end_column_zero_based": 80,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 35,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 35,
+            "end_column_zero_based": 23,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            3
+          ],
+          "original_il_clause_indices": [
+            3
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserLocalDeclList_ok",
+      "kind": "relation",
+      "original_symbol": "ParserLocalDeclList_ok",
+      "prepared_symbol": "ParserLocalDeclList_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 305,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 310,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 305,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 305,
+        "end_column_zero_based": 31,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 305,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 310,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "start_line": 305,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "end_line": 310,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+        "source_file_sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 80,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 86,
+            "end_column_zero_based": 64,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 80,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 80,
+            "end_column_zero_based": 27,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "SelectCase_keyset_simple_ok",
+      "kind": "relation",
+      "original_symbol": "SelectCase_keyset_simple_ok",
+      "prepared_symbol": "SelectCase_keyset_simple_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 9,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 13,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 9,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 9,
+        "end_column_zero_based": 36,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 9,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 13,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 9,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 13,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "source_clause_count": 7,
+      "prepared_il_clause_count": 7,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "set-alpha",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 18,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 25,
+            "end_column_zero_based": 42,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 18,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 18,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "set-subtype",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 27,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 39,
+            "end_column_zero_based": 71,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 27,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 27,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "non-set",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 41,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 54,
+            "end_column_zero_based": 71,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 41,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 41,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        },
+        {
+          "source_clause_index": 3,
+          "rule_label": "mask",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 67,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 89,
+            "end_column_zero_based": 60,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 67,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 67,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            3
+          ],
+          "original_il_clause_indices": [
+            3
+          ]
+        },
+        {
+          "source_clause_index": 4,
+          "rule_label": "range",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 93,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 117,
+            "end_column_zero_based": 60,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 93,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 93,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            4
+          ],
+          "original_il_clause_indices": [
+            4
+          ]
+        },
+        {
+          "source_clause_index": 5,
+          "rule_label": "default",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 121,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 122,
+            "end_column_zero_based": 36,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 121,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 121,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            5
+          ],
+          "original_il_clause_indices": [
+            5
+          ]
+        },
+        {
+          "source_clause_index": 6,
+          "rule_label": "dontcare",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 126,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 127,
+            "end_column_zero_based": 28,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 126,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 126,
+            "end_column_zero_based": 32,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            6
+          ],
+          "original_il_clause_indices": [
+            6
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "$compat_mask",
+      "kind": "function",
+      "original_symbol": "$compat_mask",
+      "prepared_symbol": "$compat_mask",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 59,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 59,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 59,
+        "start_column_zero_based": 5,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 59,
+        "end_column_zero_based": 17,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 59,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 59,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 59,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 59,
+        "end_column_zero_based": 39,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "source_clause_count": 6,
+      "prepared_il_clause_count": 6,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 60,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 60,
+            "end_column_zero_based": 33,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 60,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 60,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 61,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 61,
+            "end_column_zero_based": 61,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 61,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 61,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 62,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 62,
+            "end_column_zero_based": 61,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 62,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 62,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        },
+        {
+          "source_clause_index": 3,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 63,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 63,
+            "end_column_zero_based": 81,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 63,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 63,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            3
+          ],
+          "original_il_clause_indices": [
+            3
+          ]
+        },
+        {
+          "source_clause_index": 4,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 64,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 64,
+            "end_column_zero_based": 81,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 64,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 64,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            4
+          ],
+          "original_il_clause_indices": [
+            4
+          ]
+        },
+        {
+          "source_clause_index": 5,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 65,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 65,
+            "end_column_zero_based": 30,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 65,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 65,
+            "end_column_zero_based": 17,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            5
+          ],
+          "original_il_clause_indices": [
+            5
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "SelectCase_keyset_ok",
+      "kind": "relation",
+      "original_symbol": "SelectCase_keyset_ok",
+      "prepared_symbol": "SelectCase_keyset_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 131,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 135,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 131,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 131,
+        "end_column_zero_based": 29,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 131,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 135,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 131,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 135,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "source_clause_count": 16,
+      "prepared_il_clause_count": 16,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "expression",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 147,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 150,
+            "end_column_zero_based": 60,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 147,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 147,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "expression-list",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 152,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 157,
+            "end_column_zero_based": 66,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 152,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 152,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        },
+        {
+          "source_clause_index": 2,
+          "rule_label": "mask",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 159,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 162,
+            "end_column_zero_based": 81,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 159,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 159,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            2
+          ],
+          "original_il_clause_indices": [
+            2
+          ]
+        },
+        {
+          "source_clause_index": 3,
+          "rule_label": "range",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 164,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 167,
+            "end_column_zero_based": 80,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 164,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 164,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            3
+          ],
+          "original_il_clause_indices": [
+            3
+          ]
+        },
+        {
+          "source_clause_index": 4,
+          "rule_label": "default-zero-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 169,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 170,
+            "end_column_zero_based": 29,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 169,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 169,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            4
+          ],
+          "original_il_clause_indices": [
+            4
+          ]
+        },
+        {
+          "source_clause_index": 5,
+          "rule_label": "default-one-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 172,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 175,
+            "end_column_zero_based": 57,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 172,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 172,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            5
+          ],
+          "original_il_clause_indices": [
+            5
+          ]
+        },
+        {
+          "source_clause_index": 6,
+          "rule_label": "default-many-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 177,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 181,
+            "end_column_zero_based": 70,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 177,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 177,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            6
+          ],
+          "original_il_clause_indices": [
+            6
+          ]
+        },
+        {
+          "source_clause_index": 7,
+          "rule_label": "dontcare-one-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 183,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 186,
+            "end_column_zero_based": 53,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 183,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 183,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            7
+          ],
+          "original_il_clause_indices": [
+            7
+          ]
+        },
+        {
+          "source_clause_index": 8,
+          "rule_label": "dontcare-many-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 188,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 192,
+            "end_column_zero_based": 66,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 188,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 188,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            8
+          ],
+          "original_il_clause_indices": [
+            8
+          ]
+        },
+        {
+          "source_clause_index": 9,
+          "rule_label": "mask",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 205,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 208,
+            "end_column_zero_based": 81,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 205,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 205,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            9
+          ],
+          "original_il_clause_indices": [
+            9
+          ]
+        },
+        {
+          "source_clause_index": 10,
+          "rule_label": "range",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 210,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 213,
+            "end_column_zero_based": 80,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 210,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 210,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            10
+          ],
+          "original_il_clause_indices": [
+            10
+          ]
+        },
+        {
+          "source_clause_index": 11,
+          "rule_label": "default-one-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 215,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 218,
+            "end_column_zero_based": 57,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 215,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 215,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            11
+          ],
+          "original_il_clause_indices": [
+            11
+          ]
+        },
+        {
+          "source_clause_index": 12,
+          "rule_label": "default-many-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 220,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 224,
+            "end_column_zero_based": 70,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 220,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 220,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            12
+          ],
+          "original_il_clause_indices": [
+            12
+          ]
+        },
+        {
+          "source_clause_index": 13,
+          "rule_label": "dontcare-one-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 226,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 229,
+            "end_column_zero_based": 53,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 226,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 226,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            13
+          ],
+          "original_il_clause_indices": [
+            13
+          ]
+        },
+        {
+          "source_clause_index": 14,
+          "rule_label": "dontcare-many-to-one",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 231,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 235,
+            "end_column_zero_based": 66,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 231,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 231,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            14
+          ],
+          "original_il_clause_indices": [
+            14
+          ]
+        },
+        {
+          "source_clause_index": 15,
+          "rule_label": "list",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 237,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 248,
+            "end_column_zero_based": 74,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 237,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 237,
+            "end_column_zero_based": 25,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            15
+          ],
+          "original_il_clause_indices": [
+            15
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "SelectCase_ok",
+      "kind": "relation",
+      "original_symbol": "SelectCase_ok",
+      "prepared_symbol": "SelectCase_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 253,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 257,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 253,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 253,
+        "end_column_zero_based": 22,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 253,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 257,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 253,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 257,
+        "end_column_zero_based": 20,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "source_clause_count": 1,
+      "prepared_il_clause_count": 1,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 259,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 267,
+            "end_column_zero_based": 31,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 259,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 259,
+            "end_column_zero_based": 18,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserStmts_ok",
+      "kind": "relation",
+      "original_symbol": "ParserStmts_ok",
+      "prepared_symbol": "ParserStmts_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 433,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 437,
+        "end_column_zero_based": 79,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 433,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 433,
+        "end_column_zero_based": 23,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 433,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 437,
+        "end_column_zero_based": 79,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "start_line": 433,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "end_line": 437,
+        "end_column_zero_based": 79,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+        "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+      },
+      "source_clause_count": 2,
+      "prepared_il_clause_count": 2,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "nil",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 440,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 441,
+            "end_column_zero_based": 20,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 440,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 440,
+            "end_column_zero_based": 19,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "cons",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 443,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 449,
+            "end_column_zero_based": 54,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "start_line": 443,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "end_line": 443,
+            "end_column_zero_based": 19,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+            "source_file_sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    },
+    {
+      "root": "ParserLocalDecls_ok",
+      "kind": "relation",
+      "original_symbol": "ParserLocalDecls_ok",
+      "prepared_symbol": "ParserLocalDecls_ok",
+      "mapping_class": "direct",
+      "empty": false,
+      "source_declaration": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "start_line": 60,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "end_line": 65,
+        "end_column_zero_based": 87,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+      },
+      "original_identifier": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "start_line": 60,
+        "start_column_zero_based": 9,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "end_line": 60,
+        "end_column_zero_based": 28,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+      },
+      "original_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "start_line": 60,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "end_line": 65,
+        "end_column_zero_based": 87,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+      },
+      "prepared_il_definition": {
+        "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "start_line": 60,
+        "start_column_zero_based": 0,
+        "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "end_line": 65,
+        "end_column_zero_based": 87,
+        "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+      },
+      "source_clause_count": 2,
+      "prepared_il_clause_count": 2,
+      "source_clauses": [
+        {
+          "source_clause_index": 0,
+          "rule_label": "nil",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 68,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 69,
+            "end_column_zero_based": 20,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 68,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 68,
+            "end_column_zero_based": 24,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            0
+          ],
+          "original_il_clause_indices": [
+            0
+          ]
+        },
+        {
+          "source_clause_index": 1,
+          "rule_label": "cons",
+          "location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 71,
+            "start_column_zero_based": 0,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 77,
+            "end_column_zero_based": 66,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "identifier_location": {
+            "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "start_line": 71,
+            "start_column_zero_based": 5,
+            "end_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "end_line": 71,
+            "end_column_zero_based": 24,
+            "repository_path": "spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+            "source_file_sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+          },
+          "prepared_il_clause_indices": [
+            1
+          ],
+          "original_il_clause_indices": [
+            1
+          ]
+        }
+      ],
+      "mapping_evidence": "Prepared IL identifier region equals exactly one pre-preparation IL identifier region and one parsed EL declaration identifier region",
+      "source_map_initial_investigation_status": "source_location_input_only_not_manually_diagnosed",
+      "pre_review_status": "all_listed_source_clauses_read; local observations only; no new confirmed property defect"
+    }
+  ],
+  "observations": [
+    {
+      "status": "observed_local_descent",
+      "roots": [
+        "ParserStmts_ok",
+        "ParserLocalDecls_ok",
+        "ParserStmt_ok"
+      ],
+      "evidence": [
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 378,
+          "text": "rule ParserStmt_ok/parserBlockStatement:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 396,
+          "text": "rule ParserStmt_ok/non-else:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 409,
+          "text": "rule ParserStmt_ok/else:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 443,
+          "text": "rule ParserStmts_ok/cons:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+          "line": 71,
+          "text": "rule ParserLocalDecls_ok/cons:"
+        }
+      ],
+      "detail": "List calls pass tail and conditional/block calls pass nested syntax; wrappers dispatch to ordinary Stmt_ok/Decl helpers, not parser-state execution."
+    },
+    {
+      "status": "observed_no_state_traversal",
+      "roots": [
+        "ParserState_ok",
+        "ParserStateList_ok",
+        "ParserTransition_ok"
+      ],
+      "evidence": [
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 296,
+          "text": "rule ParserTransition_ok/empty:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 302,
+          "text": "rule ParserTransition_ok/name:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 311,
+          "text": "rule ParserTransition_ok/select:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+          "line": 8,
+          "text": "rule ParserState_ok:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+          "line": 36,
+          "text": "rule ParserStateList_ok:"
+        }
+      ],
+      "detail": "Transitions validate membership in finite supplied state names; they do not recursively evaluate target states. A cyclic parser transition graph is not a local typing recursion witness."
+    },
+    {
+      "status": "observed_branch_discrimination",
+      "roots": [
+        "SelectCase_keyset_simple_ok",
+        "SelectCase_keyset_ok",
+        "ExternMethod_ok"
+      ],
+      "evidence": [
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+          "line": 11,
+          "text": "rule ExternMethod_ok/non-abstract:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+          "line": 41,
+          "text": "rule ExternMethod_ok/abstract:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 18,
+          "text": "rule SelectCase_keyset_simple_ok/set-alpha:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 27,
+          "text": "rule SelectCase_keyset_simple_ok/set-subtype:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 41,
+          "text": "rule SelectCase_keyset_simple_ok/non-set:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 169,
+          "text": "rule SelectCase_keyset_ok/default-zero-to-one:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 172,
+          "text": "rule SelectCase_keyset_ok/default-one-to-one:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 177,
+          "text": "rule SelectCase_keyset_ok/default-many-to-one:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 215,
+          "text": "rule SelectCase_keyset_ok/default-one-to-one:"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 220,
+          "text": "rule SelectCase_keyset_ok/default-many-to-one:"
+        }
+      ],
+      "detail": "Set alpha/subtype alternatives use positive versus negative Type_alpha; non-set guard excludes set shapes. Scalar/singleton versus many-key alternatives separate length one and >1; empty DEFAULT separate. Extern methods distinguish ABSTRACT syntax."
+    },
+    {
+      "status": "unverified_overlap_semantics",
+      "roots": [
+        "$compat_mask"
+      ],
+      "evidence": [
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 60,
+          "text": "def $compat_mask(INT, INT) = true"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 61,
+          "text": "def $compat_mask(INT `< w_l `>, INT `< w_r `>) = $(w_l = w_r)"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 62,
+          "text": "def $compat_mask(BIT `< w_l `>, BIT `< w_r `>) = $(w_l = w_r)"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 63,
+          "text": "def $compat_mask(TYPEDEF _ typeIR_l, typeIR_r) = $compat_mask(typeIR_l, typeIR_r)"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 64,
+          "text": "def $compat_mask(typeIR_l, TYPEDEF _ typeIR_r) = $compat_mask(typeIR_l, typeIR_r)"
+        },
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 65,
+          "text": "def $compat_mask(_, _) = false"
+        }
+      ],
+      "detail": "Specific constructors and typedef unwrapping coexist with a wildcard false fallback without explicit otherwise. Source clause priority and translation semantics require care; no source fork is asserted."
+    },
+    {
+      "status": "functional_observation_excluded",
+      "roots": [
+        "ParserStmt_ok"
+      ],
+      "evidence": [
+        {
+          "file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+          "line": 378,
+          "text": "rule ParserStmt_ok/parserBlockStatement:"
+        }
+      ],
+      "detail": "Block rule computes exited context TC_3 but concludes entered TC_1. This is a functional-output concern without a termination/confluence witness, excluded from defect counts."
+    }
+  ]
+}

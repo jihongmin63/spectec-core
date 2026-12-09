@@ -1,0 +1,3592 @@
+{
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "roots": 124,
+  "original_declarations": 124,
+  "source_clauses": 358,
+  "root_kinds": {
+    "function": 85,
+    "relation": 39
+  },
+  "by_declaration_directory": {
+    "1-p4-surface": 37,
+    "6-dynamic-runtime": 13,
+    "7-instantiation": 74
+  },
+  "declaration_and_clause_source_files": 21,
+  "roots_with_clause_outside_declaration_file": 35,
+  "clauses_outside_declaration_file": 153,
+  "empty_roots": [
+    "$init_objectState"
+  ],
+  "protected_hashes_unchanged": 27,
+  "new_confirmed_termination_defects": 0,
+  "new_confirmed_confluence_defects": 0,
+  "unconfirmed_property_candidates": [
+    "Expr_inst range/offset same-colon-head; manual concrete result calculation and preserved TRS branches, no ground fork replay"
+  ],
+  "solver_runs": 0,
+  "interpreter_runs": 0,
+  "translator_runs": 0,
+  "build_runs": 0,
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "checks_passed": 888,
+  "checks": [
+    {
+      "check": "frozen map hash",
+      "passed": true
+    },
+    {
+      "check": "scope records exactly equal source map filtered records",
+      "passed": true
+    },
+    {
+      "check": "exact root keys, no missing or surplus manual note",
+      "passed": true
+    },
+    {
+      "check": "124 distinct roots",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:91-92",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:93-93",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:94-95",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:187-188",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:189-189",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:190-191",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:197-198",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:199-199",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:200-201",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:220-221",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:222-222",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:223-223",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:224-225",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:239-241",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:242-242",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:243-244",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:256-257",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:258-258",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:259-260",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:425-426",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:427-427",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:428-428",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:429-430",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:480-481",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:482-482",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:483-483",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:484-484",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:485-489",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:490-494",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:495-495",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:496-496",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:497-498",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:499-502",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:503-506",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:507-511",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:512-516",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:517-521",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:522-524",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:525-529",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:530-531",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:548-550",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:551-552",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:553-556",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:582-583",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:584-584",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:585-586",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:597-598",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:599-599",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:600-600",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:601-602",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:622-623",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:624-624",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:625-625",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:626-627",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:641-642",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:643-643",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:644-646",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:647-649",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:650-652",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:653-655",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:656-657",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:659-660",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:661-661",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:662-663",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:664-666",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:667-669",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:670-672",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:673-674",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:697-698",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:699-699",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:700-700",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:701-701",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:702-702",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:703-703",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:704-704",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:705-705",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:706-706",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:707-707",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:708-708",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:709-709",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:710-710",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:711-712",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:779-780",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:781-781",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:782-783",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:784-787",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:801-801",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:802-802",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:803-803",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:804-807",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:837-838",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:839-839",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:840-841",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:900-902",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:903-903",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:904-907",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:947-949",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:950-950",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:951-954",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:990-991",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:992-992",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:993-994",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1041-1043",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1045-1047",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1048-1051",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1053-1055",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1057-1060",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1067-1070",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1071-1071",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1072-1077",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1101-1102",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1103-1103",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1104-1105",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1166-1167",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1168-1168",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1169-1170",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1179-1180",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1181-1181",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1183-1184",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1185-1185",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1186-1187",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1199-1201",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1202-1202",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1203-1206",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1227-1228",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1229-1229",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1230-1230",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1242-1243",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1244-1244",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1245-1246",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1262-1263",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1264-1264",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1265-1266",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1284-1285",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1286-1286",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1287-1288",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1304-1305",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1306-1306",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1307-1308",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1337-1339",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1340-1340",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1341-1344",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1435-1436",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1437-1437",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1438-1438",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1439-1440",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1451-1452",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1453-1453",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1454-1455",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/1-p4-surface/1-syntax.spectec:1456-1457",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5-6",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:8-10",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:5-6",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:15-16",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:40-41",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:80-81",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:10-10",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:11-13",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:20-21",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:35-36",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:37-38",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:23-24",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:25-27",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:29-30",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:31-33",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:45-46",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:71-72",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:73-74",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:75-76",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:77-78",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:48-49",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:50-52",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:54-55",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:56-58",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:60-61",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:62-64",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:66-67",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:68-69",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:5-6",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:8-10",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:12-14",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:16-18",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:20-22",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15-16",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:8-8",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:9-9",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:14-14",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:15-15",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:20-20",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:21-21",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:26-26",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:27-27",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:11-12",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:13-14",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:20-21",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:22-24",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:30-31",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:32-33",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:43-44",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:46-64",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:70-71",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:73-73",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:75-76",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:78-79",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:85-86",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:88-88",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:94-95",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:97-104",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:105-107",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:108-108",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:116-117",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:121-123",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:124-126",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:127-130",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:118-119",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:132-132",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:133-135",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:139-140",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:142-145",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:149-150",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:152-158",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:162-162",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:165-166",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:167-168",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:163-163",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:170-170",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:171-173",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:177-179",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181-185",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:186-190",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:192-194",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:196-202",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:203-209",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:213-215",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:217-219",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:220-222",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:223-224",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:225-228",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:229-232",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:233-234",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:238-239",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:243-247",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:240-241",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:249-249",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:250-255",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:263-264",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:266-267",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:268-269",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:270-271",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:272-274",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:275-276",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:277-279",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:283-284",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:286-287",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:288-289",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:293-295",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:297-302",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:303-308",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:314-315",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:317-317",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:318-320",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:321-325",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:5-10",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:17-20",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:22-23",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:25-26",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:32-34",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:38-39",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:44-46",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:53-58",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:60-63",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:65-69",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:71-74",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:76-80",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:88-93",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:95-100",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:106-109",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:117-118",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:126-129",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:131-134",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:143-146",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:148-151",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:160-163",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:172-176",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:178-183",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:189-194",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:196-201",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:203-208",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:210-215",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:223-231",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:233-241",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:250-255",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:257-262",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:270-284",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:297-302",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:304-311",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:313-321",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:326-333",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:338-340",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:12-17",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:349-350",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:352-356",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:23-28",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:9-11",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:15-17",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:34-40",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:26-56",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:42-48",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:9-10",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:14-15",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:19-20",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:58-65",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:69-70",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:74-75",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:80-88",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:97-102",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:104-114",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:124-133",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:143-151",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:153-161",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:166-167",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:171-172",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:225-230",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:50-57",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:245-249",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:251-253",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:255-259",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:59-66",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:267-268",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:270-279",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:68-75",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:288-293",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:81-83",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:9-20",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:24-35",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:85-89",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:44-45",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:47-50",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:95-102",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:9-13",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:17-19",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:23-28",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:32-37",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:41-46",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:52-59",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:63-71",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:80-85",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:87-98",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:104-111",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:108-109",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:111-117",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:113-120",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:9-22",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:122-129",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:31-32",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:34-40",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:131-138",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:9-13",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:17-22",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:26-28",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:34-53",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:140-147",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:62-63",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:65-74",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:153-158",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:8-25",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:27-48",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:50-71",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:160-166",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:81-82",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:84-90",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:168-174",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:101-102",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:106-111",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:115-116",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:120-121",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:127-134",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:136-140",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:176-182",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:150-151",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:153-159",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:184-191",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:9-13",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:17-22",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:26-28",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:32-36",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:43-69",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:71-99",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:193-200",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:109-110",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:112-120",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:122-131",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:206-211",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:11-14",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:213-219",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:100-139",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:141-166",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:221-226",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:180-193",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:228-233",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:204-210",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:235-241",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:16-20",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:169-174",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:195-198",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:212-215",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:220-225",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:230-234",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:242-253",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:298-319",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:321-347",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:357-370",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:379-393",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:406-415",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:419-432",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:439-448",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:455-464",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:471-480",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:492-497",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:499-516",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:518-536",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:541-546",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:554-563",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:571-580",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:588-602",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:243-249",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:609-610",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:612-616",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:251-256",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:623-630",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:263-267",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:9-17",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:269-276",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:20-23",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:25-36",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:278-282",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:40-49",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:51-56",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:284-291",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:60-63",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:65-76",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:298-307",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:6-13",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:15-23",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:25-35",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:309-318",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:90-134",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:143-187",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:196-243",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:249-281",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:179-185",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:191-195",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:197-199",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:204-210",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:213-214",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:216-222",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:29-30",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:32-33",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:37-40",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:42-43",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:44-58",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:60-64",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:67-70",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:72-77",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:80-84",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:87-88",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:90-96",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:257-260",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:262-264",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:265-267",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:269-272",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:274-276",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:278-284",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:286-295",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:166-166",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:193-212",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:167-167",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:170-174",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:175-179",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:168-168",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:181-185",
+      "passed": true
+    },
+    {
+      "check": "mapped source hash spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:186-191",
+      "passed": true
+    },
+    {
+      "check": "$flatten_nameList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_nameList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_nameList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterListOpt observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterListOpt clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeParameterListOpt source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parameterList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parameterList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parameterList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constructorParameterListOpt observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constructorParameterListOpt clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constructorParameterListOpt source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_namedExpressionList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_namedExpressionList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_namedExpressionList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_expressionList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_expressionList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_expressionList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$expressionNonBrace_as_expression observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$expressionNonBrace_as_expression clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$expressionNonBrace_as_expression source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_simpleKeysetExpressionList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_simpleKeysetExpressionList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_simpleKeysetExpressionList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_realTypeArgumentList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_realTypeArgumentList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_realTypeArgumentList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeArgumentList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeArgumentList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeArgumentList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_argumentList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_argumentList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_argumentList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$lvalue_as_expression observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$lvalue_as_expression clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$lvalue_as_expression source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$expression_as_lvalue observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$expression_as_lvalue clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$expression_as_lvalue source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$assignop_as_binop observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$assignop_as_binop clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$assignop_as_binop source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forUpdateStatementList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forUpdateStatementList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forUpdateStatementList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forInitStatementList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forInitStatementList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_forInitStatementList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_switchCaseList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_switchCaseList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_switchCaseList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_blockElementStatementList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_blockElementStatementList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_blockElementStatementList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_objectDeclarationList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_objectDeclarationList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_objectDeclarationList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeFieldList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeFieldList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_typeFieldList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$is_externConstructorPrototype observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$is_externConstructorPrototype clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$is_externConstructorPrototype source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$is_externMethodPrototype observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$is_externMethodPrototype clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$is_externMethodPrototype source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_externConstructorOrMethodPrototypeList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_externConstructorOrMethodPrototypeList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_externConstructorOrMethodPrototypeList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_selectCaseList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_selectCaseList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_selectCaseList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStatementList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStatementList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStatementList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$name_of_parserState observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$name_of_parserState clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$name_of_parserState source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStateList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStateList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserStateList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserLocalDeclarationList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserLocalDeclarationList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_parserLocalDeclarationList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constOpt observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constOpt clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_constOpt source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableKeyList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableKeyList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableKeyList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableActionList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableActionList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableActionList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableEntryList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableEntryList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tableEntryList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tablePropertyList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tablePropertyList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_tablePropertyList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_controlLocalDeclarationList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_controlLocalDeclarationList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_controlLocalDeclarationList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_annotationList observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_annotationList clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_annotationList source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$flatten_p4program observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$flatten_p4program clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$flatten_p4program source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$callableId_IR observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$callableId_IR clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$callableId_IR source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_callableDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_callableDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_callableDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_actionDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_actionDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_actionDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_functionDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_functionDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_functionDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_definedFunctionDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_definedFunctionDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_definedFunctionDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externFunctionDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externFunctionDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externFunctionDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_methodDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_methodDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_methodDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externMethodDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externMethodDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_externMethodDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_parserApplyMethodDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_parserApplyMethodDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_parserApplyMethodDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_controlApplyMethodDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_controlApplyMethodDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_controlApplyMethodDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_tableApplyMethodDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_tableApplyMethodDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_tableApplyMethodDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_constructorDef observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_constructorDef clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$parameterListIR_of_constructorDef source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$init_objectState observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$init_objectState clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$init_objectState source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_frame observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_frame clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_frame source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_stateEnv observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_stateEnv clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_stateEnv source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_callableDefEnv observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_callableDefEnv clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_callableDefEnv source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_constructorDefEnv observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_constructorDefEnv clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_constructorDefEnv source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_store observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_store clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_store source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_store observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_store clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_store source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$find_store observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$find_store clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$find_store source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$empty_instContext observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$empty_instContext clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$empty_instContext source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$enter_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$enter_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$enter_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$exit_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$exit_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$exit_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$enter_path_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$enter_path_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$enter_path_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$inherit_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$inherit_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$inherit_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_var_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_var_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_var_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_vars_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_vars_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_vars_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_typeDef_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_typeDef_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_typeDef_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_parserState_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_parserState_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_parserState_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_type_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_type_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_type_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_types_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_types_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_types_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_overload_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_overload_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_overload_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_non_overload_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_non_overload_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_callableDef_non_overload_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$find_callableDef_non_overload_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$find_callableDef_non_overload_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$find_callableDef_non_overload_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDef_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDef_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDef_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDefs_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDefs_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$add_constructorDefs_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$find_var_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$find_var_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$find_var_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$find_typeDef_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$find_typeDef_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$find_typeDef_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$find_constructorDef_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$find_constructorDef_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$find_constructorDef_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$subst_type_i observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$subst_type_i clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$subst_type_i source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Expr_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Expr_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Expr_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Exprs_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Exprs_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Exprs_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Argument_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Argument_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Argument_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "DirectApplicationStmt_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "DirectApplicationStmt_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "DirectApplicationStmt_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Stmt_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Stmt_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Stmt_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmt_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmt_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmt_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmtList_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmtList_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "BlockElementStmtList_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Block_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Block_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Block_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ExternMethod_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ExternMethod_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ExternMethod_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ExternMethods_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ExternMethods_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ExternMethods_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserStmt_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserStmt_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserStmt_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserStmts_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserStmts_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserStmts_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserState_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserState_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserState_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserStates_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserStates_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserStates_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecls_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecls_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ParserLocalDecls_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "TableAction_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "TableAction_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "TableAction_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "TableActions_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "TableActions_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "TableActions_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "TableProperty_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "TableProperty_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "TableProperty_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "TableProperties_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "TableProperties_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "TableProperties_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecls_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecls_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ControlLocalDecls_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ConstDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ConstDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ConstDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "InstDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "InstDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "InstDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "FuncDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "FuncDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "FuncDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ActionDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ActionDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ActionDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Decl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Decl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Decl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Decls_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Decls_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Decls_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Program_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Program_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Program_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst_default observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst_default clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_argument_inst_default source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst_default observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst_default clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Copy_in_inst_default source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Constructor_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Constructor_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Constructor_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "Constructor_call observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "Constructor_call clause count exact",
+      "passed": true
+    },
+    {
+      "check": "Constructor_call source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "SwitchCase_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "SwitchCase_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "SwitchCase_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "SwitchCases_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "SwitchCases_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "SwitchCases_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$merge_frames observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$merge_frames clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$merge_frames source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$merge_externMethodDefEnvs observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$merge_externMethodDefEnvs clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$merge_externMethodDefEnvs source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecl_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecl_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecl_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecls_inst observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecls_inst clause count exact",
+      "passed": true
+    },
+    {
+      "check": "ObjectDecls_inst source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externMethodPrototypeIR observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externMethodPrototypeIR clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externMethodPrototypeIR source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externConstructorPrototypeIR observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externConstructorPrototypeIR clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$callableId_of_externConstructorPrototypeIR source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$constructor_of_externConstructorPrototypeIR observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$constructor_of_externConstructorPrototypeIR clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$constructor_of_externConstructorPrototypeIR source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$init_table observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$init_table clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$init_table source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$init_tableKeys observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$init_tableKeys clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$init_tableKeys source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "$init_tableEntries observations nonempty",
+      "passed": true
+    },
+    {
+      "check": "$init_tableEntries clause count exact",
+      "passed": true
+    },
+    {
+      "check": "$init_tableEntries source-map clauses equal independently found def/rule lines",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/claim-evidence-review/ledger.txt",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-map/source-map.json",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-review-aux-operations/artifact-hashes.json",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/bin/main.exe",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_export/export_main.exe",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec",
+      "passed": true
+    },
+    {
+      "check": "protected unchanged /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec",
+      "passed": true
+    },
+    {
+      "check": "358 clauses covered",
+      "passed": true
+    },
+    {
+      "check": "empty hook recorded",
+      "passed": true
+    },
+    {
+      "check": "requested CPU affinity",
+      "passed": true
+    }
+  ]
+}

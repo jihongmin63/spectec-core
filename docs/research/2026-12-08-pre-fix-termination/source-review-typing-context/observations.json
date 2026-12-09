@@ -1,0 +1,472 @@
+[
+  {
+    "id": "TC01",
+    "title": "context 검색은 cursor 순위로 진행",
+    "roots": [
+      "$bound",
+      "$find_callableDef_non_overloaded_t",
+      "$find_callableDef_overloaded_t",
+      "$find_typeDef_t",
+      "$find_var_t"
+    ],
+    "declaration_ids": [
+      "T007",
+      "T023",
+      "T025",
+      "T026",
+      "T027"
+    ],
+    "observation": "TC 크기는 그대로여도 LOCAL→BLOCK→GLOBAL 순위가 재귀 호출마다 감소한다. bound의 LOCAL도 BLOCK으로만 내려간다.",
+    "evidence": [
+      {
+        "declaration_id": "T007",
+        "original_symbol": "$bound",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 108,
+        "end_line": 112,
+        "text": "def $bound(GLOBAL, TC) = `{ eps `}\ndef $bound(BLOCK, TC) = $dom_map<typeId, typeDefIR>(TC.BLOCK.TYPE)\ndef $bound(LOCAL, TC) = $union_set<typeId>(B_block, B_local)\n  -- if B_block = $bound(BLOCK, TC)\n  -- if B_local = $dom_map<typeId, typeDefIR>(TC.LOCAL.TYPE)"
+      },
+      {
+        "declaration_id": "T023",
+        "original_symbol": "$find_var_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 341,
+        "end_line": 352,
+        "text": "def $find_var_t(_NAME id, BLOCK, TC) = varTypeIR\n  -- if typeFrame = TC.BLOCK.FRAME\n  -- if varTypeIR = $find_map<id, varTypeIR>(typeFrame, id)\ndef $find_var_t(_NAME id, BLOCK, TC) = $find_var_t(_NAME id, GLOBAL, TC)\n  -- if typeFrame = TC.BLOCK.FRAME\n  -- if eps = $find_map<id, varTypeIR>(typeFrame, id)\ndef $find_var_t(_NAME id, LOCAL, TC) = varTypeIR\n  -- if typeFrame* = TC.LOCAL.FRAMES\n  -- if varTypeIR = $find_maps<id, varTypeIR>(typeFrame*, id)\ndef $find_var_t(_NAME id, LOCAL, TC) = $find_var_t(_NAME id, BLOCK, TC)\n  -- if typeFrame* = TC.LOCAL.FRAMES\n  -- if eps = $find_maps<id, varTypeIR>(typeFrame*, id)"
+      },
+      {
+        "declaration_id": "T025",
+        "original_symbol": "$find_typeDef_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 373,
+        "end_line": 388,
+        "text": "def $find_typeDef_t(BLOCK, TC, _NAME typeId)\n  = typeDefIR\n  -- if typeDefEnv = TC.BLOCK.TYPE\n  -- if typeDefIR = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)\ndef $find_typeDef_t(BLOCK, TC, _NAME typeId)\n  = $find_typeDef_t(GLOBAL, TC, _NAME typeId)\n  -- if typeDefEnv = TC.BLOCK.TYPE\n  -- if eps = $find_map<typeId, typeDefIR>(typeDefEnv, typeId)\ndef $find_typeDef_t(LOCAL, TC, _NAME typeId)\n  = typeDefIR\n  -- if typeDefEnv* = TC.LOCAL.TYPE\n  -- if typeDefIR = $find_maps<typeId, typeDefIR>(typeDefEnv*, typeId)\ndef $find_typeDef_t(LOCAL, TC, _NAME typeId)\n  = $find_typeDef_t(BLOCK, TC, _NAME typeId)\n  -- if typeDefEnv* = TC.LOCAL.TYPE\n  -- if eps = $find_maps<typeId, typeDefIR>(typeDefEnv*, typeId)"
+      },
+      {
+        "declaration_id": "T026",
+        "original_symbol": "$find_callableDef_overloaded_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 406,
+        "end_line": 421,
+        "text": "def $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)\n  = callableId ':' callableTypeDefIR '#' id_default* '#' id_optional*\n  -- if callableTypeDefEnv = TC.BLOCK.CALLABLE\n  -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)\n  -- if callableId ':' callableTypeDefIR '#' id_default* '#' id_optional*\n      = $find_overloaded<callableTypeDefIR>(\n          callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)\ndef $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)\n  = $find_callableDef_overloaded_t(GLOBAL, TC, _NAME nameIR, argumentIR*)\n  -- if callableTypeDefEnv = TC.BLOCK.CALLABLE\n  -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)\n  -- if eps\n      = $find_overloaded<callableTypeDefIR>(\n          callableTypeDefEnv, callTargetKey, def $parameterListIR_of_callableTypeDefIR)\ndef $find_callableDef_overloaded_t(LOCAL, TC, _NAME nameIR, argumentIR*)\n  = $find_callableDef_overloaded_t(BLOCK, TC, _NAME nameIR, argumentIR*)"
+      },
+      {
+        "declaration_id": "T027",
+        "original_symbol": "$find_callableDef_non_overloaded_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 431,
+        "end_line": 440,
+        "text": "def $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)\n  = (callableId, callableTypeDefIR)\n  -- if (callableId, callableTypeDefIR)\n      = $find_non_overloaded<callableTypeDefIR>(TC.BLOCK.CALLABLE, nameIR)\ndef $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)\n  = $find_callableDef_non_overloaded_t(GLOBAL, TC, _NAME nameIR)\n  -- if eps\n      = $find_non_overloaded<callableTypeDefIR>(TC.BLOCK.CALLABLE, nameIR)\ndef $find_callableDef_non_overloaded_t(LOCAL, TC, _NAME nameIR)\n  = $find_callableDef_non_overloaded_t(BLOCK, TC, _NAME nameIR)"
+      }
+    ],
+    "remaining_obligation": "map/overload helper의 종료성과 결정성은 별도 의무이다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC02",
+    "title": "환경 증가와 입력 목록 감소를 구분",
+    "roots": [
+      "$add_constructorDefs_t",
+      "$add_constructorParameters_t",
+      "$add_typeDefs_t",
+      "$add_vars_t"
+    ],
+    "declaration_ids": [
+      "T011",
+      "T016",
+      "T014",
+      "T022"
+    ],
+    "observation": "각 batch adder는 입력 head를 처리한 뒤 tail로만 재귀한다. 결과 TC가 커지는 것은 재귀 종료 측도의 증가가 아니다. 두 목록 adder는 eps/eps와 cons/cons만 성공한다.",
+    "evidence": [
+      {
+        "declaration_id": "T011",
+        "original_symbol": "$add_vars_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 166,
+        "end_line": 169,
+        "text": "def $add_vars_t(p, TC, eps, eps) = TC\ndef $add_vars_t(p, TC, id_h :: id_t*, varTypeIR_h :: varTypeIR_t*) = TC''\n  -- if TC' = $add_var_t(p, TC, id_h, varTypeIR_h)\n  -- if TC'' = $add_vars_t(p, TC', id_t*, varTypeIR_t*)"
+      },
+      {
+        "declaration_id": "T016",
+        "original_symbol": "$add_typeDefs_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 225,
+        "end_line": 228,
+        "text": "def $add_typeDefs_t(p, TC, eps, eps) = TC\ndef $add_typeDefs_t(p, TC, typeId_h :: typeId_t*, typeDefIR_h :: typeDefIR_t*) = TC''\n  -- if TC' = $add_typeDef_t(p, TC, typeId_h, typeDefIR_h)\n  -- if TC'' = $add_typeDefs_t(p, TC', typeId_t*, typeDefIR_t*)"
+      },
+      {
+        "declaration_id": "T014",
+        "original_symbol": "$add_constructorParameters_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 194,
+        "end_line": 197,
+        "text": "def $add_constructorParameters_t(TC, eps) = TC\ndef $add_constructorParameters_t(TC, parameterIR_h :: parameterIR_t*) = TC''\n  -- if TC' = $add_constructorParameter_t(TC, parameterIR_h)\n  -- if TC'' = $add_constructorParameters_t(TC', parameterIR_t*)"
+      },
+      {
+        "declaration_id": "T022",
+        "original_symbol": "$add_constructorDefs_t",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+        "start_line": 318,
+        "end_line": 324,
+        "text": "def $add_constructorDefs_t(TC, eps, eps) = TC\ndef $add_constructorDefs_t(\n    TC, callableId_h :: callableId_t*,\n    constructorTypeDefIR_h :: constructorTypeDefIR_t*)\n  = TC''\n  -- if TC' = $add_constructorDef_t(TC, callableId_h, constructorTypeDefIR_h)\n  -- if TC'' = $add_constructorDefs_t(TC', callableId_t*, constructorTypeDefIR_t*)"
+      }
+    ],
+    "remaining_obligation": "입력 길이 불일치와 중복 추가 실패를 비종료로 분류하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC03",
+    "title": "table mode와 priority 처리의 경계",
+    "roots": [
+      "$set_priorities_of_tableEntryListIR",
+      "$set_priorities_of_tableEntryListIR_prime",
+      "$update_mode_tbl"
+    ],
+    "declaration_ids": [
+      "T037",
+      "T040",
+      "T041"
+    ],
+    "observation": "mode 분기는 PRI key 존재 여부와 lpm 여부로 나뉜다. priority의 실제 재귀는 entry tail을 소모하며 n_last 증가나 DELTA=0에서도 이 목록 감소는 유지된다. non-PRI에서 lpm key 여러 개, SIZE=0, 음수→nat 매칭은 부분성 경계다.",
+    "evidence": [
+      {
+        "declaration_id": "T037",
+        "original_symbol": "$update_mode_tbl",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 127,
+        "end_line": 148,
+        "text": "def $update_mode_tbl(TBLC, tableKeyIR*)\n  = TBLC[ .MODE = PRI ]\n  -- (if b_pri = $requires_priority(tableKeyIR))*\n  -- if $exists_(b_pri*)\n\ndef $update_mode_tbl(TBLC, tableKeyIR*)\n  = TBLC[ .MODE = LPM n ]\n  -- (if b_pri = $requires_priority(tableKeyIR))*\n  -- if ~$exists_(b_pri*)\n  -- (if b_lpm = $is_lpm_key(tableKeyIR))*\n  -- if tableKeyIR_lpm = $filter_<tableKeyIR>(tableKeyIR*, b_lpm*)\n  -- if typedExpressionIR '#' _ ':' \"lpm\" _ ';' = tableKeyIR_lpm\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if integerTypeIR = $unroll_aliasType(typeIR)\n  -- if n = $width_of_integerTypeIR(integerTypeIR)\n\ndef $update_mode_tbl(TBLC, tableKeyIR*)\n  = TBLC[ .MODE = NONE ]\n  -- (if b_pri = $requires_priority(tableKeyIR))*\n  -- if ~$exists_(b_pri*)\n  -- (if b_lpm = $is_lpm_key(tableKeyIR))*\n  -- if ~$exists_(b_lpm*)"
+      },
+      {
+        "declaration_id": "T040",
+        "original_symbol": "$set_priorities_of_tableEntryListIR",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 210,
+        "end_line": 244,
+        "text": "def $set_priorities_of_tableEntryListIR(\n    TBLC, TBLS*, tableEntryIR_h :: tableEntryIR_t*\n  )\n  = tableEntryIR_h_updated :: tableEntryIR_t_updated*\n  ---- ;; check match mode\n  -- if TBLC.MODE = PRI\n  ---- ;; if no priority is explicitly provided\n  -- if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)\n  -- (if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_t))*\n  ---- ;; if largest wins\n  -- if b_lw = TBLC.PRIORITIES.LARGEST_WINS\n  ---- ;; infer and initialize the priority\n  -- if n_size = TBLC.ENTRIES.SIZE\n  -- if n_delta = TBLC.PRIORITIES.DELTA\n  -- if n = $ite<int>(b_lw, $((n_size - 1) * n_delta + 1), 1)\n  -- if tableEntryIR_h_updated\n      = $set_priority_of_tableEntryIR(tableEntryIR_h, n)\n  -- if tableEntryIR_t_updated*\n      = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)\n\ndef $set_priorities_of_tableEntryListIR(\n    TBLC, TBLS*, tableEntryIR_h :: tableEntryIR_t*\n  ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*\n  ---- ;; check match mode\n  -- if TBLC.MODE = PRI\n  -- if ~TBLC.ENTRIES.CONST\n  ---- ;; if at least one priority is explicitly provided\n  -- if PRIORITY '=' integerLiteral ':'\n      = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)\n  ---- ;; evaluate and initialize the priority\n  -- if n = $nat_of_integerValue(integerLiteral)\n  -- if tableEntryIR_h_updated\n      = $set_priority_of_tableEntryIR(tableEntryIR_h, n)\n  -- if tableEntryIR_t_updated*\n      = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)"
+      },
+      {
+        "declaration_id": "T041",
+        "original_symbol": "$set_priorities_of_tableEntryListIR'",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 246,
+        "end_line": 274,
+        "text": "def $set_priorities_of_tableEntryListIR'(TBLC, n_last, eps) = eps\n\ndef $set_priorities_of_tableEntryListIR'(\n    TBLC, n_last, tableEntryIR_h :: tableEntryIR_t*\n  ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*\n  ---- ;; if no priority is explicitly provided\n  -- if eps = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)\n  ---- ;; if largest wins\n  -- if b_lw = TBLC.PRIORITIES.LARGEST_WINS\n  ---- ;; infer the priority\n  -- if n_delta = TBLC.PRIORITIES.DELTA\n  -- if n = $ite<int>(b_lw, $(n_last - n_delta), $(n_last + n_delta))\n  -- if tableEntryIR_h_updated\n      = $set_priority_of_tableEntryIR(tableEntryIR_h, n)\n  -- if tableEntryIR_t_updated*\n      = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)\n\ndef $set_priorities_of_tableEntryListIR'(\n    TBLC, n_last, tableEntryIR_h :: tableEntryIR_t*\n  ) = tableEntryIR_h_updated :: tableEntryIR_t_updated*\n  ---- ;; if the priority is explicitly provided\n  -- if PRIORITY '=' integerLiteral ':'\n      = $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR_h)\n  ---- ;; set the priority\n  -- if n = $nat_of_integerValue(integerLiteral)\n  -- if tableEntryIR_h_updated\n      = $set_priority_of_tableEntryIR(tableEntryIR_h, n)\n  -- if tableEntryIR_t_updated*\n      = $set_priorities_of_tableEntryListIR'(TBLC, n, tableEntryIR_t*)"
+      }
+    ],
+    "remaining_obligation": "외부 exists/filter/산술 helper 및 생성 guard를 확인해야 전체 TRS 종료성·결정성을 말할 수 있다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC04",
+    "title": "LPM prefix는 폭 감소, 미정의 조합은 부분성",
+    "roots": [
+      "$join_tableEntryState",
+      "$tableEntry_lpm_prefix_prime"
+    ],
+    "declaration_ids": [
+      "T045",
+      "T043"
+    ],
+    "observation": "w>0인 두 재귀 clause 모두 w−1로 이동한다. prefix는 증가할 수 있다. w=0은 기저다. prefix>0에서 짝수 n 또는 LPM/LPM join에는 성공 clause가 없으며 이를 무한 반복으로 해석하지 않는다.",
+    "evidence": [
+      {
+        "declaration_id": "T045",
+        "original_symbol": "$tableEntry_lpm_prefix'",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 299,
+        "end_line": 312,
+        "text": "def $tableEntry_lpm_prefix'(0 W _, n_prefix) = n_prefix\ndef $tableEntry_lpm_prefix'(w W n, n_prefix)\n  = $tableEntry_lpm_prefix'(value', $(n_prefix + 1))\n  -- if $(w > 0)\n  -- if w' = $(w - 1)\n  -- if $(n \\ 2 =/= 0)\n  -- if n' = $((n - 1) / 2)\n  -- if value' = w' W n'\ndef $tableEntry_lpm_prefix'(w W n, 0)\n  = $tableEntry_lpm_prefix'(value', 0)\n  -- if $(w > 0)\n  -- if w' = $(w - 1)\n  -- if $(n \\ 2 = 0)\n  -- if value' = w' W $(n / 2)"
+      },
+      {
+        "declaration_id": "T043",
+        "original_symbol": "$join_tableEntryState",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 291,
+        "end_line": 293,
+        "text": "def $join_tableEntryState(NON_LPM, LPM n) = LPM n\ndef $join_tableEntryState(LPM n, NON_LPM) = LPM n\ndef $join_tableEntryState(NON_LPM, NON_LPM) = NON_LPM"
+      }
+    ],
+    "remaining_obligation": "산술 검사의 정당성 및 well-typed finite width를 전제로 한 국소 관찰이다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC05",
+    "title": "wellformed 관계의 상호호출과 원래 AST",
+    "roots": [
+      "CallableTypeDef_wf",
+      "CallableType_wf",
+      "ParameterType_wf",
+      "ReturnType_wf",
+      "Type_wf"
+    ],
+    "declaration_ids": [
+      "T046",
+      "T051",
+      "T050",
+      "T048",
+      "T049"
+    ],
+    "observation": "Type_wf→CallableTypeDef_wf→CallableType_wf→Parameter/ReturnType_wf→Type_wf가 상호호출한다. nested method/parameter/return type의 원래 finite payload와 helper 단계를 후보 측도로 삼는다. NAME은 B membership만 검사하며 이름을 따라 환경을 재귀 확장하지 않는다.",
+    "evidence": [
+      {
+        "declaration_id": "T046",
+        "original_symbol": "Type_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 70,
+        "end_line": 72,
+        "text": "rule Type_wf/nameTypeIR:\n  B |- _NAME typeId\n  -- if $in_set<typeId>(typeId, B)"
+      },
+      {
+        "declaration_id": "T046",
+        "original_symbol": "Type_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 275,
+        "end_line": 285,
+        "text": "rule Type_wf/externObjectTypeIR:\n  B |- EXTERN _ `< _ `> (`{ (_ ':' externMethodTypeDefIR)* `})\n  -- (CallableTypeDef_wf: B |- externMethodTypeDefIR)*\n\nrule Type_wf/parserObjectTypeIR:\n  B |- PARSER _ `< _ `> `( parameterIR* `)\n  -- (ParameterType_wf: B |- parameterIR)*\n\nrule Type_wf/controlObjectTypeIR:\n  B |- CONTROL _ `< _ `> `( parameterIR* `)\n  -- (ParameterType_wf: B |- parameterIR)*"
+      },
+      {
+        "declaration_id": "T051",
+        "original_symbol": "CallableTypeDef_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 597,
+        "end_line": 608,
+        "text": "rule CallableTypeDef_wf:\n  B |- callableTypeDefIR\n  -- if (typeParameterIR_expl*, typeParameterIR_impl*)\n      = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR)\n  -- if typeParameterIR*\n      = typeParameterIR_expl* ++ typeParameterIR_impl*\n  -- if $distinct_<typeId>(typeParameterIR*)\n  -- if callableTypeIR_base\n      = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR)\n  -- if B_inner\n      = $union_set<typeId>(B, `{ typeParameterIR* `})\n  -- CallableType_wf: B_inner |- callableTypeIR_base"
+      },
+      {
+        "declaration_id": "T048",
+        "original_symbol": "ParameterType_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 406,
+        "end_line": 426,
+        "text": "rule ParameterType_wf/non-default:\n  B |- _ direction typeIR _ eps\n  -- Type_wf: B |- typeIR\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)\n  -- if ~(typeIR_unroll <: synthesizedTypeIR)\n  -- if ((typeIR_unroll = INT)\n        \\/ (typeIR_unroll <: stringTypeIR)\n        \\/ (typeIR_unroll <: objectTypeIR))\n        => direction = _EMPTY\n\nrule ParameterType_wf/default:\n  B |- annotationList direction typeIR _ parameterInitializerIR\n  -- Type_wf: B |- typeIR\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)\n  -- if ~(typeIR_unroll <: synthesizedTypeIR)\n  -- if ((typeIR_unroll = INT)\n        \\/ (typeIR_unroll <: stringTypeIR)\n        \\/ (typeIR_unroll <: objectTypeIR))\n        => direction = _EMPTY\n  -- if direction = IN \\/ direction = _EMPTY\n  -- if ~$optional_annotation_of_parameterIR'(annotationList)"
+      },
+      {
+        "declaration_id": "T049",
+        "original_symbol": "ReturnType_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 433,
+        "end_line": 439,
+        "text": "rule ReturnType_wf:\n  B |- typeIR_ret\n  -- Type_wf: B |- typeIR_ret\n  -- if typeIR_unroll = $unroll_typeIR(typeIR_ret)\n  -- if ~(typeIR_unroll = INT)\n        /\\ ~(typeIR_unroll <: synthesizedTypeIR)\n        /\\ ~(typeIR_unroll <: objectTypeIR)"
+      }
+    ],
+    "remaining_obligation": "B는 binder에서 커지므로 B 크기를 감소 측도로 주장하지 않는다. 외부 base getter와 unsorted TRS는 별도 검증 대상이다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC06",
+    "title": "24개 nestable/definable helper의 명시적 otherwise 없는 fallback",
+    "roots": [
+      "$definable_constructor",
+      "$nestable_action",
+      "$nestable_constructor_control",
+      "$nestable_constructor_extern",
+      "$nestable_constructor_package",
+      "$nestable_constructor_parser",
+      "$nestable_controlApplyMethod",
+      "$nestable_definedFunction",
+      "$nestable_enum_serializable",
+      "$nestable_externFunction",
+      "$nestable_externMethod",
+      "$nestable_header",
+      "$nestable_headerStack",
+      "$nestable_headerUnion",
+      "$nestable_list",
+      "$nestable_new",
+      "$nestable_new_in_enum_serializable",
+      "$nestable_parserApplyMethod",
+      "$nestable_sequence_in_set",
+      "$nestable_set",
+      "$nestable_struct_in_header",
+      "$nestable_tuple",
+      "$nestable_tuple_in_set",
+      "$nestable_typedef"
+    ],
+    "declaration_ids": [
+      "T055",
+      "T056",
+      "T057",
+      "T058",
+      "T059",
+      "T061",
+      "T062",
+      "T063",
+      "T064",
+      "T065",
+      "T066",
+      "T067",
+      "T068",
+      "T071",
+      "T072",
+      "T073",
+      "T074",
+      "T075",
+      "T076",
+      "T077",
+      "T078",
+      "T079",
+      "T080",
+      "T081"
+    ],
+    "observation": "24개 helper 모두 마지막 (_) clause가 앞선 구체/재귀 패턴과 문법상 겹친다. 각 최종 clause의 정확한 원문과 24개 root는 wildcard-candidates.json에 보존했다. 여기서는 겹침 후보이며 새 비합류 판정이 아니다.",
+    "evidence": [
+      {
+        "declaration_id": "T055",
+        "original_symbol": "$nestable_typedef",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 80,
+        "end_line": 92,
+        "text": "def $nestable_typedef(BOOL) = true\ndef $nestable_typedef(ERROR) = true\ndef $nestable_typedef(STRING) = true\ndef $nestable_typedef(integerTypeIR) = true\ndef $nestable_typedef(nameTypeIR) = true\ndef $nestable_typedef(TYPEDEF _ typeIR) = $nestable_typedef(typeIR)\ndef $nestable_typedef(newTypeIR) = true\ndef $nestable_typedef(dataTypeIR) = true\ndef $nestable_typedef(externObjectTypeIR) = true\ndef $nestable_typedef(parserObjectTypeIR) = true\ndef $nestable_typedef(controlObjectTypeIR) = true\ndef $nestable_typedef(packageObjectTypeIR) = true\ndef $nestable_typedef(_) = false"
+      },
+      {
+        "declaration_id": "T071",
+        "original_symbol": "$nestable_action",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 467,
+        "end_line": 471,
+        "text": "def $nestable_action(INT) = false\ndef $nestable_action(TYPEDEF _ typeIR) = $nestable_action(typeIR)\ndef $nestable_action(objectTypeIR) = false\ndef $nestable_action(synthesizedTypeIR) = false\ndef $nestable_action(_) = true"
+      },
+      {
+        "declaration_id": "T080",
+        "original_symbol": "$nestable_constructor_package",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 687,
+        "end_line": 689,
+        "text": "def $nestable_constructor_package(TYPEDEF _ typeIR) = $nestable_constructor_package(typeIR)\ndef $nestable_constructor_package(tableObjectTypeIR) = false\ndef $nestable_constructor_package(_) = true"
+      },
+      {
+        "declaration_id": "T081",
+        "original_symbol": "$definable_constructor",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 707,
+        "end_line": 712,
+        "text": "def $definable_constructor(TYPEDEF _ typeIR) = $definable_constructor(typeIR)\ndef $definable_constructor(externObjectTypeIR) = true\ndef $definable_constructor(parserObjectTypeIR) = true\ndef $definable_constructor(controlObjectTypeIR) = true\ndef $definable_constructor(packageObjectTypeIR) = true\ndef $definable_constructor(_) = false"
+      }
+    ],
+    "remaining_obligation": "dispatch/번역 guard 대조와 실제 입력에서 허용되는 유한 분기 증인을 얻기 전 결함으로 확정하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC07",
+    "title": "같은 rule label 또는 같은 lhs만으로 중복 판정 금지",
+    "roots": [
+      "ConstructorType_wf",
+      "Type_wf"
+    ],
+    "declaration_ids": [
+      "T046",
+      "T053"
+    ],
+    "observation": "Type_wf의 non-default/default label은 SEQ와 RECORD 규칙에 재사용된다. source clause index·파일·행으로 각각 보존했다. ConstructorType_wf의 같은 CONSTRUCTOR lhs는 unroll 결과의 extern/parser/control/table/package category로 분기한다.",
+    "evidence": [
+      {
+        "declaration_id": "T046",
+        "original_symbol": "Type_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 304,
+        "end_line": 322,
+        "text": "rule Type_wf/non-default:\n  B |- SEQ `< typeIR* `>\n  -- (Type_wf: B |- typeIR)*\n\nrule Type_wf/default:\n  B |- SEQ `< typeIR* ',' '...' `>\n  -- (Type_wf: B |- typeIR)*\n\n\n\nrule Type_wf/non-default:\n  B |- RECORD `{ (_ typeIR_field nameIR_field ';')* `}\n  -- if $distinct_<nameIR>(nameIR_field*)\n  -- (Type_wf: B |- typeIR_field)*\n\nrule Type_wf/default:\n  B |- RECORD `{ (_ typeIR_field nameIR_field ';')* ',' '...' `}\n  -- if $distinct_<nameIR>(nameIR_field*)\n  -- (Type_wf: B |- typeIR_field)*"
+      },
+      {
+        "declaration_id": "T053",
+        "original_symbol": "ConstructorType_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 634,
+        "end_line": 640,
+        "text": "rule ConstructorType_wf/externObjectTypeIR:\n  B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object\n  -- (ConstructorParameterType_wf: B |- parameterIR)*\n  -- Type_wf: B |- typeIR_object\n  -- if externObjectTypeIR = $unroll_typeIR(typeIR_object)\n  -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*\n  -- if $nestable_constructor_extern(typeIR)*"
+      },
+      {
+        "declaration_id": "T053",
+        "original_symbol": "ConstructorType_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 652,
+        "end_line": 659,
+        "text": "rule ConstructorType_wf/parserObjectTypeIR:\n  B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object\n  -- (ConstructorParameterType_wf: B |- parameterIR)*\n  -- if (~$is_optional_parameterIR(parameterIR))*\n  -- Type_wf: B |- typeIR_object\n  -- if parserObjectTypeIR = $unroll_typeIR(typeIR_object)\n  -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*\n  -- if $nestable_constructor_parser(typeIR)*"
+      },
+      {
+        "declaration_id": "T053",
+        "original_symbol": "ConstructorType_wf",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 670,
+        "end_line": 697,
+        "text": "rule ConstructorType_wf/controlObjectTypeIR:\n  B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object\n  -- (ConstructorParameterType_wf: B |- parameterIR)*\n  -- if (~$is_optional_parameterIR(parameterIR))*\n  -- Type_wf: B |- typeIR_object\n  -- if controlObjectTypeIR = $unroll_typeIR(typeIR_object)\n  -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*\n  -- if $nestable_constructor_control(typeIR)*\n\nrule ConstructorType_wf/tableObjectTypeIR:\n  B |- CONSTRUCTOR `( eps `) ':' typeIR_object\n  -- Type_wf: B |- typeIR_object\n  -- if tableObjectTypeIR = $unroll_typeIR(typeIR_object)\n\ndec $nestable_constructor_package(typeIR) : bool\n  hint(prose_true %0 \"can be used in a package constructor type\")\n  hint(prose_false %0 \"cannot be used in a package constructor type\")\ndef $nestable_constructor_package(TYPEDEF _ typeIR) = $nestable_constructor_package(typeIR)\ndef $nestable_constructor_package(tableObjectTypeIR) = false\ndef $nestable_constructor_package(_) = true\n\nrule ConstructorType_wf/packageObjectTypeIR:\n  B |- CONSTRUCTOR `( parameterIR* `) ':' typeIR_object\n  -- (ConstructorParameterType_wf: B |- parameterIR)*\n  -- Type_wf: B |- typeIR_object\n  -- if packageObjectTypeIR = $unroll_typeIR(typeIR_object)\n  -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*\n  -- if $nestable_constructor_package(typeIR)*"
+      }
+    ],
+    "remaining_obligation": "label 중복은 원문 규칙 중복의 증거가 아니다. category guard의 실제 상호 배타성은 외부 unroll 의미를 전제로 한다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TC08",
+    "title": "명시적 분리 guard와 유한 목록 검색",
+    "roots": [
+      "$directionless_trailing_prime",
+      "$find_action_prime",
+      "$join_flow"
+    ],
+    "declaration_ids": [
+      "T070",
+      "T001",
+      "T039"
+    ],
+    "observation": "join_flow는 otherwise가 있다. directionless_trailing prime의 empty/cons, bool, direction≠_EMPTY 조건은 분리되며 tail로 재귀한다. find_action prime은 이름 일치 시 반환하고 불일치 시 tail로 이동한다.",
+    "evidence": [
+      {
+        "declaration_id": "T001",
+        "original_symbol": "$join_flow",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.00-flow.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.00-flow.spectec",
+        "start_line": 11,
+        "end_line": 13,
+        "text": "def $join_flow(RET, RET) = RET\ndef $join_flow(f_a, f_b) = CONT\n  -- otherwise"
+      },
+      {
+        "declaration_id": "T070",
+        "original_symbol": "$directionless_trailing'",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+        "start_line": 455,
+        "end_line": 461,
+        "text": "def $directionless_trailing'(_, eps) = true\ndef $directionless_trailing'(true, _EMPTY :: direction_t*)\n  = $directionless_trailing'(true, direction_t*)\ndef $directionless_trailing'(false, _EMPTY :: direction_t*) = false\ndef $directionless_trailing'(_, direction_h :: direction_t*)\n  = $directionless_trailing'(false, direction_t*)\n  -- if direction_h =/= _EMPTY"
+      },
+      {
+        "declaration_id": "T039",
+        "original_symbol": "$find_action'",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+        "start_line": 161,
+        "end_line": 170,
+        "text": "def $find_action'(eps, prefixedNameIR) = eps\n\ndef $find_action'(matchAction_h :: matchAction_t*, prefixedNameIR)\n  = (parameterIR*, argumentListIR)\n  -- if prefixedNameIR `( parameterIR* '@' argumentListIR `) = matchAction_h\n\ndef $find_action'(matchAction_h :: matchAction_t*, prefixedNameIR)\n  = $find_action'(matchAction_t*, prefixedNameIR)\n  -- if prefixedNameIR_h `(  _ '@' _ `) = matchAction_h\n  -- if prefixedNameIR_h =/= prefixedNameIR"
+      }
+    ],
+    "remaining_obligation": "국소 분기 관찰이며 다른 helper의 합류성을 대신 증명하지 않는다.",
+    "new_defect_claim": false
+  }
+]

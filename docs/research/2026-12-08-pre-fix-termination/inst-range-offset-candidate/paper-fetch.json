@@ -1,0 +1,25 @@
+{
+  "url": "https://arxiv.org/html/2608.00639v1",
+  "fetched_kst": "2026-12-08T19:13:16.213427+09:00",
+  "status": 200,
+  "headers": {
+    "Connection": "close",
+    "Content-Length": "1117168",
+    "etag": "\"CO7jjbeWupYDEAE=\"",
+    "last-modified": "Mon, 24 Aug 2026 21:09:29 GMT",
+    "x-robots-tag": "nofollow",
+    "access-control-allow-origin": "*",
+    "server": "Google Frontend",
+    "content-type": "text/html; charset=utf-8",
+    "link": "<https://arxiv.org/html/2608.00639>; rel='canonical'",
+    "via": "1.1 google, 1.1 varnish, 1.1 varnish, 1.1 varnish",
+    "Accept-Ranges": "bytes",
+    "Age": "86196",
+    "Date": "Tue, 08 Dec 2026 10:13:16 GMT",
+    "X-Served-By": "cache-lga21974-LGA, cache-lga21974-LGA, cache-lga21956-LGA, cache-icn1450023-ICN",
+    "X-Cache": "MISS, HIT, HIT",
+    "X-Timer": "S1796724796.924446,VS0,VE187"
+  },
+  "sha256": "82b3d19cab4fd18a0c3a5b67b8fd078186696ebdcbe9a200948a6adc92feac02",
+  "bytes": 1117168
+}

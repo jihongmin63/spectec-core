@@ -1,0 +1,5 @@
+relation ReplayProbe:
+  nat |- instContext store
+  hint(input %0)
+rule ReplayProbe:
+  n |- $empty_instContext $empty_store

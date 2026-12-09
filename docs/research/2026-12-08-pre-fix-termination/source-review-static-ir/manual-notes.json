@@ -1,0 +1,814 @@
+{
+  "$name": {
+    "calls_and_recursion": "자기호출 없음. ID/TID payload 반환 또는 키워드별 고정 문자열 반환.",
+    "progress_measure": "해당 선언 자체는 한 번의 constructor 분기.",
+    "boundary_cases": "ID/TID의 빈 문자열 payload도 재귀를 만들지 않음. name 10개, tableCustomName 6개 원문 분기를 읽음.",
+    "overlap_observation": "나열된 토큰 constructor별 분기. 포괄 fallback 없음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$tableCustomName": {
+    "calls_and_recursion": "자기호출 없음. ID/TID payload 반환 또는 키워드별 고정 문자열 반환.",
+    "progress_measure": "해당 선언 자체는 한 번의 constructor 분기.",
+    "boundary_cases": "ID/TID의 빈 문자열 payload도 재귀를 만들지 않음. name 10개, tableCustomName 6개 원문 분기를 읽음.",
+    "overlap_observation": "나열된 토큰 constructor별 분기. 포괄 fallback 없음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$fresh_typeIds": {
+    "calls_and_recursion": "자기호출 fresh_typeIds(n-1), 매 단계 fresh_typeId 외부 builtin 호출.",
+    "progress_measure": "입력 nat n; 양수 분기에서 정확히 1 감소. 상태/출력 크기는 측도가 아님.",
+    "boundary_cases": "n=0은 eps, n=/=0 guard 아래 n-1. fresh 상태가 커져도 재귀 호출 횟수와 구분.",
+    "overlap_observation": "0 분기와 n=/=0 분기가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$callableId": {
+    "calls_and_recursion": "name 및 callableId' 호출; 이 wrapper로 돌아오는 경로는 이 파일에 없음.",
+    "progress_measure": "wrapper 한 단계 뒤 parameterList prefix 크기 감소를 사용하는 helper.",
+    "boundary_cases": "빈 parameterList는 helper의 eps 경로.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$callableId'": {
+    "calls_and_recursion": "comma-list의 앞쪽 nonEmptyParameterList로 자기호출하고 마지막 이름을 뒤에 붙임.",
+    "progress_measure": "parameterList AST의 comma 노드 수.",
+    "boundary_cases": "_EMPTY, 단일 parameter, comma 합성의 세 경우. append는 외부 목록 연산.",
+    "overlap_observation": "세 구문 형태 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$constructorId": {
+    "calls_and_recursion": "_EMPTY는 name만, 괄호 parameterList는 callableId로 위임.",
+    "progress_measure": "두 wrapper 분기 자체에 재귀 없음.",
+    "boundary_cases": "빈 옵션과 괄호 안 빈 parameterList를 구분해서 읽음.",
+    "overlap_observation": "_EMPTY/괄호 constructor 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$objectId_ends_with": {
+    "calls_and_recursion": "rev_<id>를 계산한 뒤 head와 이름을 매칭; 자기호출 없음.",
+    "progress_measure": "objectId 유한 목록의 외부 reverse 계산에 의존.",
+    "boundary_cases": "빈 objectId에서는 head 패턴 실패 후 false.",
+    "overlap_observation": "두 동일 LHS 중 두 번째에 otherwise가 명시됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$int_of_integerValue": {
+    "calls_and_recursion": "S 분기는 bitstr_to_int; D/W/V는 payload를 반환.",
+    "progress_measure": "자기재귀 없음; S의 산술 helper 종료성은 범위 밖.",
+    "boundary_cases": "폭 0 및 정수 부호는 S helper의 경계이며 이 함수가 반복하지 않음.",
+    "overlap_observation": "D/S/W/V constructor 네 분기.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$nat_of_integerValue": {
+    "calls_and_recursion": "int_of_integerValue 결과를 nat n에 매칭; 실패 시 eps.",
+    "progress_measure": "한 번의 변환 및 타입/패턴 검사.",
+    "boundary_cases": "0과 양수는 n, 음수 변환 결과는 fallback 대상.",
+    "overlap_observation": "otherwise로 성공/실패 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$update_fieldValue": {
+    "calls_and_recursion": "이름이 다른 경우 fieldValue_t*로 자기호출; 같은 경우 바로 반환.",
+    "progress_measure": "fieldValue 목록 길이 1 감소.",
+    "boundary_cases": "eps, 첫 원소 일치/불일치; 중복 이름이 있으면 첫 일치에서 탐색 종료.",
+    "overlap_observation": "=와=/= guard가 상호 배타적.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$update_headerUnion": {
+    "calls_and_recursion": "두 비어 있지 않은 분기 모두 tail로 자기호출.",
+    "progress_measure": "fieldValue 목록 길이.",
+    "boundary_cases": "eps; 선택 이름과 같은 field는 유지, 다른 field는 HEADER 매칭이 필요. HEADER가 아닌 비선택 field는 적용 실패 가능성이며 비종료 주장이 아님.",
+    "overlap_observation": "동일/불일치 guard 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$isValid_header": {
+    "calls_and_recursion": "HEADER의 validity flag만 추출.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "선언 입력 value이지만 clause는 headerValue 및 HEADER 매칭에 한정됨.",
+    "overlap_observation": "단일 clause; 비-header 입력의 부분성은 일반 기능 결함으로 확대하지 않음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$invalidate_value": {
+    "calls_and_recursion": "header는 invalidate_header, union은 invalidate_headerUnion; union helper가 내부 value로 되돌아옴.",
+    "progress_measure": "유한 value tree에서 HEADER_UNION field의 하위 value로 내려가는 상호호출.",
+    "boundary_cases": "header/union만 지원하는 두 typed pattern; 빈 union field 목록은 빈 반복.",
+    "overlap_observation": "headerValue와 headerUnionValue 형태 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$invalidate_header": {
+    "calls_and_recursion": "HEADER validity를 false로 바꾸고 field를 그대로 보존.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "원래 flag가 false여도 동일한 종료 경로.",
+    "overlap_observation": "단일 HEADER clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$invalidate_headerUnion": {
+    "calls_and_recursion": "각 내부 field value에 invalidate_value를 호출.",
+    "progress_measure": "현재 union보다 작은 하위 value들의 유한 목록.",
+    "boundary_cases": "빈 union fields; 내부 field 타입 조건은 value helper의 적용 가능성과 연결.",
+    "overlap_observation": "단일 clause; 유한 map 반복.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_value_from_bits": {
+    "calls_and_recursion": "write_value_from_bits'의 결과를 (updated,eps)에 매칭.",
+    "progress_measure": "wrapper 한 단계; 실제 감소는 하위 value/field 목록 helper에 있음.",
+    "boundary_cases": "입력 비트가 남으면 결과 매칭 실패. 빈 비트도 크기 0 값에서는 가능.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_value_from_bits'": {
+    "calls_and_recursion": "STRUCT/HEADER는 field-list helper, STACK은 value-list helper, enum wrapper는 내부 value로 자기호출. scalar는 외부 bits/integer 변환 호출.",
+    "progress_measure": "원래 value tree/forest 크기와 helper 단계 순서. 비트 수는 폭 0에서 감소하지 않으므로 단독 측도로 쓰지 않음.",
+    "boundary_cases": "bool은 비트 1개 필요; W/S는 |bits|>=w; V는 n_var=0와>0 분리. 부족한 비트는 guard 실패.",
+    "overlap_observation": "value constructor 및 V의 0/>0 guard 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_values_from_bits'": {
+    "calls_and_recursion": "head value를 value helper로 처리한 뒤 tail 목록으로 자기호출.",
+    "progress_measure": "남은 value forest 크기; head 처리 후 tail 길이 1 감소.",
+    "boundary_cases": "eps는 비트 목록을 그대로 반환. 폭 0 value에서도 목록 tail은 감소.",
+    "overlap_observation": "eps/cons 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_value_fields_from_bits'": {
+    "calls_and_recursion": "head field helper 후 tail field 목록으로 자기호출.",
+    "progress_measure": "남은 field forest 크기/목록 tail.",
+    "boundary_cases": "eps는 비트를 그대로 반환; 입력 비트 길이의 엄격 감소를 요구하지 않음.",
+    "overlap_observation": "eps/cons 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_value_field_from_bits'": {
+    "calls_and_recursion": "field payload를 write_value_from_bits'에 위임.",
+    "progress_measure": "field wrapper에서 그 하위 value로 이동하는 단계.",
+    "boundary_cases": "필드 이름은 그대로; payload helper가 비트 부족을 처리.",
+    "overlap_observation": "단일 field clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$write_bits_from_value": {
+    "calls_and_recursion": "STACK/STRUCT/valid HEADER/UNION 내부 value에 자기호출; enum은 wrapper 제거. concat와 산술 변환 helper 호출.",
+    "progress_measure": "원래 value tree의 하위 항 및 유한 목록.",
+    "boundary_cases": "invalid HEADER는 eps; 빈 aggregate는 빈 concat; 숫자 폭 0은 외부 변환 경계.",
+    "overlap_observation": "valid true/false HEADER 분리는 명시적; 나머지는 constructor별.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$unroll_typeIR": {
+    "calls_and_recursion": "TYPEDEF wrapper를 제거하며 자기호출.",
+    "progress_measure": "연속 TYPEDEF wrapper 수/타입 AST 크기.",
+    "boundary_cases": "wrapper가 없으면 자기값 반환; 빈 구조와 무관.",
+    "overlap_observation": "fallback에 otherwise 명시.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$unroll_aliasType": {
+    "calls_and_recursion": "TYPE 또는 TYPEDEF wrapper를 제거하며 자기호출.",
+    "progress_measure": "연속 alias wrapper 수.",
+    "boundary_cases": "교차 TYPE/TYPEDEF 중첩에서도 매 호출 wrapper 1개 제거.",
+    "overlap_observation": "두 constructor 및 otherwise fallback.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$width_of_integerTypeIR": {
+    "calls_and_recursion": "고정폭 constructor의 nat 폭 추출, INT는 eps.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "폭 0은 값 0으로 반환되며 무한 반복을 만들지 않음.",
+    "overlap_observation": "INT/INT<n>/BIT<n>/VARBIT<n> 형태 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$is_defaultable_typeIR": {
+    "calls_and_recursion": "alias/array/serializable enum 내부 타입, tuple/field 타입들에 자기호출; forall_ 집계.",
+    "progress_measure": "원래 typeIR 하위 항/유한 field 목록.",
+    "boundary_cases": "빈 tuple/field 목록은 외부 forall_의 빈 입력 경계.",
+    "overlap_observation": "마지막 (_) = false(L55)에 otherwise가 없고 BOOL 등 앞선 true 패턴과 문법상 겹침. 원문 dispatch/번역 guard를 별도 확인할 후보.",
+    "followup": "겹침 관찰만 기록. source/CTRS에서 두 경로가 실제 허용되는 유한 증인을 얻기 전 비합류 결함으로 분류하지 않음."
+  },
+  "$is_equalable_typeIR": {
+    "calls_and_recursion": "TYPEDEF 내부 타입에만 자기호출, 나머지 constructor/type 분기.",
+    "progress_measure": "TYPEDEF wrapper 제거.",
+    "boundary_cases": "alias 없는 타입은 유한 분기; table/sequence 등의 typed categories 확인.",
+    "overlap_observation": "마지막 (_) = true(L76)에 otherwise가 없고 앞선 false 패턴 및 TYPEDEF 패턴과 문법상 겹침.",
+    "followup": "dispatch와 생성 guard 확인 후보; 유한 증인 전 비합류 주장 없음."
+  },
+  "$is_assignable_typeIR": {
+    "calls_and_recursion": "TYPEDEF 내부 타입에 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 제거.",
+    "boundary_cases": "VOID/STRING/INT/object/synthesized typed 분기와 나머지.",
+    "overlap_observation": "마지막 (_) = true(L89)에 otherwise 없음. 앞선 false 분기와 문법상 겹침.",
+    "followup": "dispatch와 생성 guard 확인 후보; 유한 증인 전 비합류 주장 없음."
+  },
+  "$typeId_of_typeDefIR": {
+    "calls_and_recursion": "13개 정의 constructor에서 typeId 추출.",
+    "progress_measure": "자기호출 없음.",
+    "boundary_cases": "명시 type parameter 목록의 길이는 반환에 영향 없음.",
+    "overlap_observation": "NAME/alias/aggregate/enum/object constructor별 유한 projection.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typeIR_of_typeDefIR": {
+    "calls_and_recursion": "type parameter를 _NAME으로 map하고 explicit/implicit 목록을 concat; 자기호출 없음.",
+    "progress_measure": "원래 유한 type parameter 목록의 map/concat; 정의 본문으로 재귀 진입하지 않음.",
+    "boundary_cases": "빈 explicit/implicit parameter 목록, serializable/nonserializable enum 양쪽 확인.",
+    "overlap_observation": "typed subtype/constructor별 11개 clause; 소거 뒤 중첩은 별도 분석 대상.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typeParameterListIR_of_typeDefIR": {
+    "calls_and_recursion": "11개 type definition 형태에서 explicit/implicit 두 목록을 추출.",
+    "progress_measure": "자기호출 없음.",
+    "boundary_cases": "NAME/alias/enum/table은 (eps,eps); 구조체는 explicit만, object는 두 목록.",
+    "overlap_observation": "constructor별 projection.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$is_monomorphic_typeDefIR": {
+    "calls_and_recursion": "NAME/alias/enum/table는 true, otherwise false.",
+    "progress_measure": "자기호출 없음.",
+    "boundary_cases": "type parameter가 비었더라도 이 선언은 constructor 분류로 결론; 기능적 적절성은 검토 범위 밖.",
+    "overlap_observation": "fallback에 otherwise 명시.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$is_polymorphic_typeDefIR": {
+    "calls_and_recursion": "is_monomorphic_typeDefIR 결과의 bool 부정.",
+    "progress_measure": "한 단계 delegation; 역호출 없음.",
+    "boundary_cases": "monomorphic true/false 모두 유한 bool 연산.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$id_of_parameterIR": {
+    "calls_and_recursion": "parameterIR의 id/direction/type/annotation 필드를 각각 추출하는 단일 clause.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "annotation/initializer가 비어도 projection 자체는 반복하지 않음.",
+    "overlap_observation": "단일 positional pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$direction_of_parameterIR": {
+    "calls_and_recursion": "parameterIR의 id/direction/type/annotation 필드를 각각 추출하는 단일 clause.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "annotation/initializer가 비어도 projection 자체는 반복하지 않음.",
+    "overlap_observation": "단일 positional pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typeIR_of_parameterIR": {
+    "calls_and_recursion": "parameterIR의 id/direction/type/annotation 필드를 각각 추출하는 단일 clause.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "annotation/initializer가 비어도 projection 자체는 반복하지 않음.",
+    "overlap_observation": "단일 positional pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$annotationList_of_parameterIR": {
+    "calls_and_recursion": "parameterIR의 id/direction/type/annotation 필드를 각각 추출하는 단일 clause.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "annotation/initializer가 비어도 projection 자체는 반복하지 않음.",
+    "overlap_observation": "단일 positional pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$is_default_parameterIR": {
+    "calls_and_recursion": "initializer eps이면 false, otherwise true.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 initializer와 존재하는 initializer의 경계.",
+    "overlap_observation": "otherwise로 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$optional_annotation_of_parameterIR": {
+    "calls_and_recursion": "annotationList projection 후 prime helper 호출.",
+    "progress_measure": "wrapper 후 유한 annotation 순회.",
+    "boundary_cases": "빈 annotationList는 prime의 빈 flatten/exists로 위임.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$optional_annotation_of_parameterIR'": {
+    "calls_and_recursion": "flatten_annotationList 후 각 annotation에 double-prime predicate, exists_ 집계.",
+    "progress_measure": "유한 annotation 목록; 외부 flatten/exists 종료성은 별도 전제.",
+    "boundary_cases": "빈 목록, 여러 optional annotation.",
+    "overlap_observation": "단일 map/exists clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$optional_annotation_of_parameterIR''": {
+    "calls_and_recursion": "bare @name의 name이 optional이면 true, otherwise false.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "괄호/body가 붙은 annotation은 bare 패턴과 구분.",
+    "overlap_observation": "name=optional 조건 및 otherwise.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$is_optional_parameterIR": {
+    "calls_and_recursion": "optional_annotation_of_parameterIR에 한 번 위임.",
+    "progress_measure": "동일 wrapper로 되돌아오는 호출 없음.",
+    "boundary_cases": "빈/비어 있지 않은 annotation은 delegate 조건에 따름.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$callableTypeIR_of_callableTypeDefIR": {
+    "calls_and_recursion": "7개 callable definition 형태에서 type parameters를 제거하거나 이미 IR인 값을 반환.",
+    "progress_measure": "자기재귀 없음; 내부 parameter types를 순회하지 않음.",
+    "boundary_cases": "ACTION/APPLY는 그대로, function/method explicit/implicit 목록은 제거.",
+    "overlap_observation": "nonabstract/ABSTRACT method와 function/external constructor 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typeParameterListIR_of_callableTypeDefIR": {
+    "calls_and_recursion": "7개 callable 형태에서 두 type parameter 목록 추출.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "ACTION/PARSER_APPLY/CONTROL_APPLY는 빈 두 목록.",
+    "overlap_observation": "constructor별 projection.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_callableTypeDefIR": {
+    "calls_and_recursion": "action/function/method subtype별 parameter getter로 위임.",
+    "progress_measure": "getter delegation은 유한 subtype 계층을 내려가며 역호출 없음.",
+    "boundary_cases": "각 subtype의 빈 parameter 목록도 그대로 반환.",
+    "overlap_observation": "3개 typed subtype 분기; sort 제거 후 겹침은 여기서 판정하지 않음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_functionTypeDefIR": {
+    "calls_and_recursion": "defined/external function getter 두 가지로 위임.",
+    "progress_measure": "유한 getter 단계; 역호출 없음.",
+    "boundary_cases": "빈 parameter 목록.",
+    "overlap_observation": "definedFunction/externalFunction typed 분기.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_methodTypeDefIR": {
+    "calls_and_recursion": "extern/parserApply/controlApply/tableApply getter 네 가지로 위임.",
+    "progress_measure": "유한 getter 단계; 역호출 없음.",
+    "boundary_cases": "tableApply는 eps, 나머지는 원래 parameter 목록.",
+    "overlap_observation": "method subtype 네 분기.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_actionTypeDefIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_definedFunctionTypeDefIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_externFunctionTypeDefIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_parserApplyMethodTypeIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_controlApplyMethodTypeIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_constructorTypeDefIR": {
+    "calls_and_recursion": "해당 ACTION/FUNCTION/EXTERN_FUNCTION/APPLY/CONSTRUCTOR 형태의 parameter 목록 추출.",
+    "progress_measure": "각각 단일 clause이며 자기재귀 없음.",
+    "boundary_cases": "parameter 목록 eps도 반환; 이름/type parameters는 재귀 처리하지 않음.",
+    "overlap_observation": "각 선언 단일 constructor pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_externMethodTypeDefIR": {
+    "calls_and_recursion": "nonabstract/ABSTRACT 두 EXTERN_METHOD에서 parameter 목록 추출.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 parameter 목록 및 두 method 형태.",
+    "overlap_observation": "ABSTRACT 표식 유무로 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$parameterListIR_of_tableApplyMethodTypeDefIR": {
+    "calls_and_recursion": "TABLE_APPLY type의 parameter 목록으로 eps 반환.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "항상 빈 목록.",
+    "overlap_observation": "단일 typed pattern.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$free_typeIR": {
+    "calls_and_recursion": "25개 type 형태를 읽음. nested type/field/argument에 자기호출; extern method는 free_callableTypeDefIR, parser/control은 free_parameterIR로 상호호출.",
+    "progress_measure": "원래 유한 type AST의 하위 항; wrapper 변환 뒤 parameter/return type 하위 항으로 내려가는 단계 측도가 필요.",
+    "boundary_cases": "NAME은 singleton, base/enum/table/default 등은 빈 set. 빈 type/field 목록은 unions_set 경계.",
+    "overlap_observation": "constructor/type categories로 나눔; alias/aggregate/object/synthesized 전체 clause를 읽음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$free_typeDefIR": {
+    "calls_and_recursion": "typeIR_of_typeDefIR→free_typeIR 및 typeParameterList getter 후 bound difference.",
+    "progress_measure": "유한 wrapper 변환과 free traversal; 이 선언으로 직접 되돌아오는 source edge 없음.",
+    "boundary_cases": "두 binder 목록 eps일 때 차집합 입력도 빈 목록.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$free_parameterIR": {
+    "calls_and_recursion": "parameter 내부 typeIR에 free_typeIR 호출.",
+    "progress_measure": "parameter wrapper에서 하위 type으로 이동.",
+    "boundary_cases": "타입이 base면 빈 집합.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$free_callableTypeIR": {
+    "calls_and_recursion": "9개 callable 형태의 parameter/return type 자유변수 집계.",
+    "progress_measure": "parameter/return type은 원래 callable의 하위 항; 목록 map은 유한.",
+    "boundary_cases": "ACTION/APPLY는 parameter만, TABLE_APPLY는 빈 집합.",
+    "overlap_observation": "function/method/APPLY constructors 및 ABSTRACT 유무로 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$free_callableTypeDefIR": {
+    "calls_and_recursion": "binder 목록을 얻고 callableTypeIR 변환 뒤 free_callableTypeIR; bound difference.",
+    "progress_measure": "wrapper 제거/단계 감소 후 원래 nested types를 방문하는 free_* 상호 호출.",
+    "boundary_cases": "명시/암시 binder가 모두 없으면 빈 차감; 유한 set helper에 의존.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$empty_theta": {
+    "calls_and_recursion": "empty_map 상수 호출.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "빈 substitution.",
+    "overlap_observation": "단일 무인자 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$capture_avoiding_": {
+    "calls_and_recursion": "$free_typeIR로 theta lookup 결과들의 자유변수 집합을 계산; fresh_typeIds 후 adds_map. 자기호출 없음.",
+    "progress_measure": "원래 binder 목록/finite map range들의 유한 traversal; fresh 생성 개수는 binder 길이.",
+    "boundary_cases": "빈 binder, lookup eps는 option 반복 매칭의 경계; freshness guard 실패는 이 clause 안에서 재시도하지 않음.",
+    "overlap_observation": "단일 clause; fresh 결과 선택의 의미는 외부 상태/builtin 전제.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$capture_avoiding": {
+    "calls_and_recursion": "explicit/implicit binder를 합쳐 자유변수·fresh 목록 계산 후 원래 두 길이로 분할.",
+    "progress_measure": "유한 binder 길이와 finite free-type traversals; 자기호출 없음.",
+    "boundary_cases": "두 목록 길이0, 한쪽만0, fresh not-in-set guard; guard 실패 시 재귀 retry 없음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_typeIR": {
+    "calls_and_recursion": "theta가 비었으면 입력 반환, otherwise corresponding prime helper에 위임.",
+    "progress_measure": "empty/nonempty wrapper 단계; 실제 감소는 prime의 원래 AST 순회.",
+    "boundary_cases": "empty theta는 typed AST 전체를 방문하지 않고 종료.",
+    "overlap_observation": "empty map과 otherwise가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_parameterIR": {
+    "calls_and_recursion": "theta가 비었으면 입력 반환, otherwise corresponding prime helper에 위임.",
+    "progress_measure": "empty/nonempty wrapper 단계; 실제 감소는 prime의 원래 AST 순회.",
+    "boundary_cases": "empty theta는 typed AST 전체를 방문하지 않고 종료.",
+    "overlap_observation": "empty map과 otherwise가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_callableTypeIR": {
+    "calls_and_recursion": "theta가 비었으면 입력 반환, otherwise corresponding prime helper에 위임.",
+    "progress_measure": "empty/nonempty wrapper 단계; 실제 감소는 prime의 원래 AST 순회.",
+    "boundary_cases": "empty theta는 typed AST 전체를 방문하지 않고 종료.",
+    "overlap_observation": "empty map과 otherwise가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_callableTypeDefIR": {
+    "calls_and_recursion": "theta가 비었으면 입력 반환, otherwise corresponding prime helper에 위임.",
+    "progress_measure": "empty/nonempty wrapper 단계; 실제 감소는 prime의 원래 AST 순회.",
+    "boundary_cases": "empty theta는 typed AST 전체를 방문하지 않고 종료.",
+    "overlap_observation": "empty map과 otherwise가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_constructorTypeIR": {
+    "calls_and_recursion": "theta가 비었으면 입력 반환, otherwise corresponding prime helper에 위임.",
+    "progress_measure": "empty/nonempty wrapper 단계; 실제 감소는 prime의 원래 AST 순회.",
+    "boundary_cases": "empty theta는 typed AST 전체를 방문하지 않고 종료.",
+    "overlap_observation": "empty map과 otherwise가 명시적으로 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_typeIR'": {
+    "calls_and_recursion": "26개 type 형태. 원래 nested type/field/argument에 재귀; extern methods는 subst_callableTypeDefIR, parser/control params는 subst_parameterIR'. NAME의 theta lookup 결과는 다시 치환하지 않고 반환.",
+    "progress_measure": "원래 type AST/forest 크기 + helper phase. theta range 크기는 늘 수 있어도 반환된 substitution을 다시 walk하지 않음.",
+    "boundary_cases": "NAME lookup 존재/eps; empty collections; alias와 객체 nested methods. cyclic map X→NAME X도 이 NAME clause 자체에서 재귀 확장하지 않음.",
+    "overlap_observation": "NAME lookup some/eps 분리; 나머지 constructor/type category. scope 밖 map lookup의 결정성은 별도 전제.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_parameterIR'": {
+    "calls_and_recursion": "parameter의 하위 typeIR를 subst_typeIR'에 위임.",
+    "progress_measure": "parameter wrapper에서 원래 내부 type으로 감소.",
+    "boundary_cases": "annotation/direction/initializer는 재귀치환하지 않고 보존.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_callableTypeIR'": {
+    "calls_and_recursion": "9개 callable 형태의 parameter와 return type을 prime helpers로 처리.",
+    "progress_measure": "원래 callable의 하위 parameter/type들; 유한 list map.",
+    "boundary_cases": "TABLE_APPLY identity, 빈 parameters, ABSTRACT 표시 유무.",
+    "overlap_observation": "constructor별 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_callableTypeDefIR'": {
+    "calls_and_recursion": "7개 definition 형태. function/method는 free_callableTypeIR→capture_avoiding→원래 parameter/return type 치환; action/APPLY는 callable prime로 위임.",
+    "progress_measure": "원래 definition의 하위 type으로 내려감; binder freshening은 유한 준비 단계. 같은 definition 전체를 새 theta로 재호출하지 않음.",
+    "boundary_cases": "0개 explicit/implicit binders, capture set; fresh된 binder 이름이 출력에 들어가도 tree 재귀 대상은 원래 body.",
+    "overlap_observation": "constructor와 ABSTRACT 유무로 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subst_constructorTypeIR'": {
+    "calls_and_recursion": "constructor parameter types와 return type에 prime substitution helpers 호출.",
+    "progress_measure": "원래 constructor 하위 항/유한 parameter 목록.",
+    "boundary_cases": "빈 constructor parameters; return type은 여전히 한 번 처리.",
+    "overlap_observation": "단일 CONSTRUCTOR clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$specialize_typeDefIR": {
+    "calls_and_recursion": "typeParameter getter→arity check→theta 구성→typeIR getter→subst_typeIR.",
+    "progress_measure": "자기재귀 없는 유한 준비 단계 뒤 substitution의 구조 측도.",
+    "boundary_cases": "argument 수와 explicit+implicit parameter 수의 정확한 일치 guard;0/0 허용.",
+    "overlap_observation": "단일 clause; arity mismatch는 guard 실패.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$specialize_callableTypeDefIR": {
+    "calls_and_recursion": "두 clause가 fresh_typeIds와 해당 substitution helper를 호출; 자기재귀 없음.",
+    "progress_measure": "finite parameter-count 기반 fresh 생성과 원래 callable/constructor type의 substitution.",
+    "boundary_cases": "explicit 수=argument 수이면 implicit만fresh; explicit>0이고argument0이면전체fresh. explicit=0/argument0은첫분기만.",
+    "overlap_observation": "두 guard는 explicit>0인경우 argument0과argument=explicit이 양립하지 않아 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$specialize_constructorTypeDefIR": {
+    "calls_and_recursion": "두 clause가 fresh_typeIds와 해당 substitution helper를 호출; 자기재귀 없음.",
+    "progress_measure": "finite parameter-count 기반 fresh 생성과 원래 callable/constructor type의 substitution.",
+    "boundary_cases": "explicit 수=argument 수이면 implicit만fresh; explicit>0이고argument0이면전체fresh. explicit=0/argument0은첫분기만.",
+    "overlap_observation": "두 guard는 explicit>0인경우 argument0과argument=explicit이 양립하지 않아 분리됨.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "Type_alpha": {
+    "calls_and_recursion": "26개 relation rules. TYPEDEF 좌/우 제거, nested type들의 Type_alpha; parser/control parameter는 ParameterType_alpha와 상호호출.",
+    "progress_measure": "두 원래 type AST 크기의 합 및 parameter wrapper 단계.",
+    "boundary_cases": "두쪽 TYPEDEF일 때 right rule은 lhs not-typedef guard로 배제. 빈 tuple/record parameter iteration 경계.",
+    "overlap_observation": "left/right guard로 대표 alias 겹침을 명시적으로 제한; 같은 constructor/typeId/field names 조건을 읽음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "ParameterType_alpha": {
+    "calls_and_recursion": "같은 direction의 두 parameter 내부 type에 Type_alpha 호출.",
+    "progress_measure": "두 parameter wrapper에서 하위 type으로 감소.",
+    "boundary_cases": "direction mismatch는 해당 rule 적용불가; annotation/name/initializer는 패턴wildcard.",
+    "overlap_observation": "단일 rule.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "ExternMethodType_alpha": {
+    "calls_and_recursion": "nonabstract/ABSTRACT 두 rule; paired parameters에 ParameterType_alpha, returns에 Type_alpha.",
+    "progress_measure": "원래 method의 parameter/return type 하위 구조.",
+    "boundary_cases": "parameter 배열 길이 일치 반복 전제, 동일 name 및 ABSTRACT 유무.",
+    "overlap_observation": "두 method constructor형태 구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "ExternMethodTypeDef_alpha": {
+    "calls_and_recursion": "binder arity를 비교하고 fresh names를 공유하여 양쪽 substitution 후 ExternMethodType_alpha 호출.",
+    "progress_measure": "유한 fresh/substitution 준비 뒤 원래 type 본문 크기의 structural comparison. 원래 definition 관계를 다시 호출하지 않음.",
+    "boundary_cases": "explicit와implicit 길이를각각비교; 둘다0이면fresh목록eps.",
+    "overlap_observation": "단일 rule; 임의 비종료/비합류 주장은 하지 않음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$join_ctk": {
+    "calls_and_recursion": "LCTK/CTK 조합 네 개와 otherwise DYN.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "DYN 포함 입력은 fallback.",
+    "overlap_observation": "otherwise로 나머지 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$joins_ctk": {
+    "calls_and_recursion": "길이>=3이면 처음2개를 join한1개로 바꿔 자기호출.",
+    "progress_measure": "ctk 목록 길이 1 감소.",
+    "boundary_cases": "길이0/1/2가 명시 base; recursive tail c*=/=eps로길이2제외.",
+    "overlap_observation": "list길이0/1/2/>=3 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$prefixedNonTypeName": {
+    "calls_and_recursion": "unprefixed와absolute-dot 이름을 name helper로 변환.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "dot prefix 유무, name payload empty 여부와 무관한 유한 변환.",
+    "overlap_observation": "두 구문형태 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$prefixedTypeName": {
+    "calls_and_recursion": "unprefixed와absolute-dot 이름을 name helper로 변환.",
+    "progress_measure": "직접재귀 없음.",
+    "boundary_cases": "dot prefix 유무, name payload empty 여부와 무관한 유한 변환.",
+    "overlap_observation": "두 구문형태 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$flatten_prefixedNameIR": {
+    "calls_and_recursion": "_NAME payload 또는 dot+payload 문자열 반환.",
+    "progress_measure": "직접재귀 없음; 문자열concat에 의존.",
+    "boundary_cases": "빈 name payload 및 dot-only 출력.",
+    "overlap_observation": "_NAME/dot constructor 분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$type_of_typedExpressionIR": {
+    "calls_and_recursion": "typed wrapper의 type 또는 ctk 필드를 매칭하여 추출.",
+    "progress_measure": "단일 projection; 자기재귀 없음.",
+    "boundary_cases": "type/ctk 내부 구조를 방문하지 않음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$ctk_of_typedExpressionIR": {
+    "calls_and_recursion": "typed wrapper의 type 또는 ctk 필드를 매칭하여 추출.",
+    "progress_measure": "단일 projection; 자기재귀 없음.",
+    "boundary_cases": "type/ctk 내부 구조를 방문하지 않음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$type_of_typedLvalueIR": {
+    "calls_and_recursion": "typed wrapper의 type 또는 ctk 필드를 매칭하여 추출.",
+    "progress_measure": "단일 projection; 자기재귀 없음.",
+    "boundary_cases": "type/ctk 내부 구조를 방문하지 않음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$flatten_keysetExpressionIR": {
+    "calls_and_recursion": "simple keyset은 singleton, parenthesized keyset list는그목록반환.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "괄호 속 빈 목록과 singleton 경계.",
+    "overlap_observation": "simple형태와괄호목록형태구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typedLvalueIR_as_typedExpressionIR": {
+    "calls_and_recursion": "reference base 또는 member/index/slice/+:-slice의 base lvalue로 자기호출.",
+    "progress_measure": "원래 lvalue의 base spine AST 크기.",
+    "boundary_cases": "index/hi/lo/width expression은재귀대상이아님; reference에서종료.",
+    "overlap_observation": "다섯 constructor 형태; 일반 wildcard fallback 없음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$typedExpressionIR_as_typedLvalueIR": {
+    "calls_and_recursion": "reference base 또는 member/index/slice/+:-slice/parentheses의 내부 expression으로 자기호출.",
+    "progress_measure": "원래 typed expression의 base/parentheses spine 감소.",
+    "boundary_cases": "lvalue로바꿀수없는 expression은clause없음/매칭실패; 실패와무한반복을구별.",
+    "overlap_observation": "여섯 constructor 형태; catchall 없음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$flatten_objectInitializerOptIR": {
+    "calls_and_recursion": "eps 또는 = {declarations}를벗김.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "옵션eps와빈선언목록둘다finite.",
+    "overlap_observation": "두 constructor 형태.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$tableActionReferenceIR_of_tableActionIR": {
+    "calls_and_recursion": "action reference 또는 entry priority option projection.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈priority옵션도그대로반환; action arguments는방문하지않음.",
+    "overlap_observation": "각단일clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$tableEntryPriorityOptIR_of_tableEntryIR": {
+    "calls_and_recursion": "action reference 또는 entry priority option projection.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈priority옵션도그대로반환; action arguments는방문하지않음.",
+    "overlap_observation": "각단일clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$partition_parameterListIR": {
+    "calls_and_recursion": "head를given/default/optional에분류하고tail로자기호출.",
+    "progress_measure": "parameter목록길이1감소.",
+    "boundary_cases": "eps기저; 같은name이default와optional목록양쪽에있을수있는경계.",
+    "overlap_observation": "default membership(L24)와optional membership(L37)에상대목록비소속guard가없어조건이동시에참일수있음. given분기는양쪽비소속.",
+    "followup": "겹침입력의실제호출가능성/생성guard및유한분기증인을별도확인할후보;비합류확정아님."
+  },
+  "$align_parameterListIR": {
+    "calls_and_recursion": "partition 후given map을만들고align_parameterListIR_given에위임.",
+    "progress_measure": "자기재귀없는준비단계+parameter/argument목록길이감소helper.",
+    "boundary_cases": "default/optional분류가겹치면partition선택에의존; given0/arguments0은기저.",
+    "overlap_observation": "단일clause;분류helper의조건부겹침을상속하는관찰.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$align_parameterListIR_given": {
+    "calls_and_recursion": "positional/named argument네분기가parameter와argument tail을동시에소모. named는maplookup.",
+    "progress_measure": "두목록길이합이2감소;map은고정이어도문제없음.",
+    "boundary_cases": "eps/eps기저;한쪽만비면rule없음;named조회실패는매칭실패.",
+    "overlap_observation": "name '=' _ (임의 항)과 name '=' '_' (문자 토큰) 패턴이 문법상 겹칠 여지가 있으나, 두 분기는 같은 map 조회와 동일한 tail 재귀, 같은 RHS 구조를 갖는다. 비합류 주장이 아니다.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$callTargetKey": {
+    "calls_and_recursion": "각argument에callTargetKey'를map하여key구성.",
+    "progress_measure": "유한argument목록;자기호출없음.",
+    "boundary_cases": "빈arguments→빈key목록.",
+    "overlap_observation": "단일mapclause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$callTargetKey'": {
+    "calls_and_recursion": "typed expression와underscore는eps, named형태는id반환.",
+    "progress_measure": "자기재귀없음.",
+    "boundary_cases": "named underscore와named expression모두이름보존.",
+    "overlap_observation": "id '=' _ (임의 항)과 id '=' '_' (문자 토큰) 패턴은 문법상 겹칠 수 있지만, 둘 다 동일한 id를 반환한다.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$match_overloaded_named": {
+    "calls_and_recursion": "getter로parameters를읽고동일arity는set equality,작은arity는omitted/default/optional filtering;otherwise NOMATCH.",
+    "progress_measure": "자기재귀없음;finitegetter/set/filter helpers에의존.",
+    "boundary_cases": "0arguments,parameter수같음/>/작음;default와optional이같은omitted name을포함할수있음.",
+    "overlap_observation": "동일arity/>arity분리;fallback otherwise. default/optional집합교집합을이함수에서금지하지않음.",
+    "followup": "6specialization을모두coverage에기록. 실제getter가범위밖constructorDef인경우getter종료성은별도전제. 중복default/optional은partition과연결할관찰."
+  },
+  "$match_overloaded_unnamed": {
+    "calls_and_recursion": "getter/predicate map,arity조건,partition으로기본/optional생략가능성계산;otherwise NOMATCH.",
+    "progress_measure": "자기재귀없음;유한parameter목록의외부helper계산.",
+    "boundary_cases": "n_arg=0/full/초과,default와optional동시존재를부정하는guard;tail omission 경계.",
+    "overlap_observation": "fullarity와omittedarity분리.두omitted경로는globaldefault/optional동시존재금지guard와tail조건을함께읽어야함.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_overloadeds_named": {
+    "calls_and_recursion": "maphead에match_overloaded를적용하고MATCH/NOMATCH둘다tailmap으로자기호출.",
+    "progress_measure": "mapentry목록길이1감소;후보성공여부와무관.",
+    "boundary_cases": "빈map기저;동일name다수후보도각entry한번소모.",
+    "overlap_observation": "MATCH/NOMATCHconstructor분리;matcher자체결정성은별도전제.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_overloadeds_unnamed": {
+    "calls_and_recursion": "maphead에match_overloaded를적용하고MATCH/NOMATCH둘다tailmap으로자기호출.",
+    "progress_measure": "mapentry목록길이1감소;후보성공여부와무관.",
+    "boundary_cases": "빈map기저;동일name다수후보도각entry한번소모.",
+    "overlap_observation": "MATCH/NOMATCHconstructor분리;matcher자체결정성은별도전제.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_overloaded": {
+    "calls_and_recursion": "named/unnamedcollector결과를eps또는singleton에매칭;자기호출없음.",
+    "progress_measure": "유한mapcollectors의tail감소를상속.",
+    "boundary_cases": "named분기는길이>0와모든옵션some;unnamed분기는모두eps(빈key포함). 혼합이름/무이름과2개이상후보는여기서rule성공없을수있음.",
+    "overlap_observation": "named/unnamed조건및eps/singleton결과패턴으로분리. 부분성과비종료를혼동하지않음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_non_overloaded": {
+    "calls_and_recursion": "find_non_overloadeds결과singleton이면반환,otherwiseeps.",
+    "progress_measure": "collector한번뒤결과패턴검사.",
+    "boundary_cases": "0개및2개이상결과는otherwise;정확히1개만성공.",
+    "overlap_observation": "otherwise명시.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_non_overloadeds": {
+    "calls_and_recursion": "head name동일/불일치양쪽에서tailmap으로자기호출.",
+    "progress_measure": "mapentry목록길이1감소.",
+    "boundary_cases": "빈map;중복name도유한수집.",
+    "overlap_observation": "이름동일매칭과=/=guard분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$name_annotationToken": {
+    "calls_and_recursion": "91개tokenclause:ID/TID/stringpayload,정수형3개는int_to_text,나머지literal문자열.",
+    "progress_measure": "직접재귀없음;정수text변환은범위밖helper.",
+    "boundary_cases": "정수0/음수및폭0은외부int_to_text경계;빈문자열은quote감싸기.",
+    "overlap_observation": "나열된tokenconstructor/punctuation별finite분기;포괄fallback없음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$name_annotation": {
+    "calls_and_recursion": "flatten_annotationList후name_annotation_opt를각항목에map,option을sequence로바꿔concat.",
+    "progress_measure": "유한annotation목록;직접재귀없음.",
+    "boundary_cases": "0/1/여러nameannotations;목록길이는collector에서유한.",
+    "overlap_observation": "단일clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$name_annotation_opt": {
+    "calls_and_recursion": "@name의단일tokenbody를문자열화한뒤strip_suffix→strip_prefix;otherwiseeps.",
+    "progress_measure": "직접재귀없음. 종료성은범위밖strip_prefix/strip_suffix 및token변환에의존.",
+    "boundary_cases": "빈/따옴표문자열,bodytoken개수0/1/>1,annotationname불일치.",
+    "overlap_observation": "성공패턴/조건과otherwise분리.",
+    "followup": "외부striphelpers로이어지는전이의근거L113보존. 이번범위에서그helpers의종료성이나새결함을증명하지않음."
+  },
+  "$name_annotation_default": {
+    "calls_and_recursion": "name_annotation결과single name이면그값,eps이면default.",
+    "progress_measure": "유한collector후패턴검사;자기호출없음.",
+    "boundary_cases": "0/1/>1수집결과:복수name은두clause모두매칭안될수있음.",
+    "overlap_observation": "eps와single결과분리;부분성은비종료아님.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$find_name_annotation_opt": {
+    "calls_and_recursion": "composite목록의마지막annotation을먼저검사;없으면prefix목록에자기호출,있으면반환.",
+    "progress_measure": "annotation-list AST크기/prefix길이;마지막단일annotation도strictsubterm.",
+    "boundary_cases": "_EMPTY,단일@name/@other,composite;other형태는otherwiseeps.",
+    "overlap_observation": "name동일/불일치,eps/some반환조건,otherwisefallback;유한right-to-left탐색.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$add_annotationList": {
+    "calls_and_recursion": "옵션eps는기존목록,존재annotation은빈/비어있지않은목록에append.",
+    "progress_measure": "자기재귀없음;한번구성.",
+    "boundary_cases": "빈목록+eps는첫분기;빈목록+annotation은두번째.",
+    "overlap_observation": "optional존재/eps및목록빈/비빈typedpattern구분.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subexpressions_of_typedExpressionIR": {
+    "calls_and_recursion": "현재typedExpression을출력에한번넣고unwrapped expression helper로위임.",
+    "progress_measure": "wrapper phase 감소 후원래expression의자식순회. 출력에현재항이포함되어도출력을재귀입력으로사용하지않음.",
+    "boundary_cases": "leaf expression은expressionhelper의otherwiseeps.",
+    "overlap_observation": "단일clause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subexpressions_of_expressionIR": {
+    "calls_and_recursion": "15개clause에서unary/binary/ternary/cast/sequence/record/member/index/slice/calls/parentheses자식에typed/list/argumenthelpers호출.",
+    "progress_measure": "원래expression AST의strictchildren와helperphase;상호호출SCC여도생성출력을재방문하지않음.",
+    "boundary_cases": "leaf는otherwiseeps;빈sequence/record/callarguments는빈map/concat.",
+    "overlap_observation": "constructor별과otherwisefallback. +:-slice형태별기능커버리지는이번종료성/겹침검토에서결함으로확대하지않음.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subexpressions_of_typedExpressionListIR": {
+    "calls_and_recursion": "각typedExpression의subexpressions를map후concat.",
+    "progress_measure": "유한원래목록항목별AST순회.",
+    "boundary_cases": "eps목록은빈concat;출력목록이커져도재귀입력아님.",
+    "overlap_observation": "단일mapclause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subexpressions_of_argumentIR": {
+    "calls_and_recursion": "positional/namedtypedExpression은typedhelper,otherwiseeps.",
+    "progress_measure": "argumentwrapper에서하위typedexpression으로이동.",
+    "boundary_cases": "underscore및namedunderscore는otherwise경로.",
+    "overlap_observation": "두typed형태와otherwise분리.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  },
+  "$subexpressions_of_argumentListIR": {
+    "calls_and_recursion": "각argumenthelper결과를map후concat.",
+    "progress_measure": "유한원래argument목록/하위AST.",
+    "boundary_cases": "빈arguments및underscore-only목록.",
+    "overlap_observation": "단일mapclause.",
+    "followup": "유한 증인 없이 새 비종료·비합류를 주장하지 않음."
+  }
+}

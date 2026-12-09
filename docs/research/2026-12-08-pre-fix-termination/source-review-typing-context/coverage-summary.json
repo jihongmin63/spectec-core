@@ -1,0 +1,194 @@
+{
+  "reviewed_at_kst": "2026-12-08T19:09:47.655512+09:00",
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "manual_notes_sha256": "79259ffc069c15dc81f4e5a42b83670c7fc661b540ff6468fd5a726d27190b5e",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "roots": 81,
+  "declarations": 81,
+  "source_clauses": 328,
+  "source_files": 5,
+  "unique_source_lines": 1081,
+  "complete_file_lines_read": 1565,
+  "root_kind_counts": {
+    "function": 72,
+    "relation": 9
+  },
+  "roots_by_file": {
+    "spectec/specs/p4/5-typing/5.00-flow.spectec": 1,
+    "spectec/specs/p4/5-typing/5.01-static-env.spectec": 4,
+    "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec": 24,
+    "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec": 16,
+    "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec": 36
+  },
+  "grouped_specializations": [],
+  "source_integrity": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.00-flow.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.00-flow.spectec",
+      "sha256": "5ac866e157e5375d13436ee1428252893cb3ff6b2facb0c15585c8d2bc12cd11"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.01-static-env.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.01-static-env.spectec",
+      "sha256": "9af196c901a1d278912fb138ae4b2aae67477f10310dcf1c79db38602518c915"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+      "sha256": "c5fa667084581970a8f41baec77c69c6bfbfac886d4e8ef8d534c78ea693de94"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+      "sha256": "587da81383cb0fb0e75e217acac5cf820a515018d872c4883fce7c0c4cdac99a"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb"
+    }
+  ],
+  "syntactic_recursive_sccs": [
+    [
+      "$add_constructorDefs_t"
+    ],
+    [
+      "$add_constructorParameters_t"
+    ],
+    [
+      "$add_typeDefs_t"
+    ],
+    [
+      "$add_vars_t"
+    ],
+    [
+      "$bound"
+    ],
+    [
+      "$definable_constructor"
+    ],
+    [
+      "$directionless_trailing'"
+    ],
+    [
+      "$find_action'"
+    ],
+    [
+      "$find_callableDef_non_overloaded_t"
+    ],
+    [
+      "$find_callableDef_overloaded_t"
+    ],
+    [
+      "$find_typeDef_t"
+    ],
+    [
+      "$find_var_t"
+    ],
+    [
+      "$nestable_action"
+    ],
+    [
+      "$nestable_constructor_control"
+    ],
+    [
+      "$nestable_constructor_extern"
+    ],
+    [
+      "$nestable_constructor_package"
+    ],
+    [
+      "$nestable_constructor_parser"
+    ],
+    [
+      "$nestable_controlApplyMethod"
+    ],
+    [
+      "$nestable_definedFunction"
+    ],
+    [
+      "$nestable_enum_serializable"
+    ],
+    [
+      "$nestable_externFunction"
+    ],
+    [
+      "$nestable_externMethod"
+    ],
+    [
+      "$nestable_header"
+    ],
+    [
+      "$nestable_headerStack"
+    ],
+    [
+      "$nestable_headerUnion"
+    ],
+    [
+      "$nestable_list"
+    ],
+    [
+      "$nestable_new"
+    ],
+    [
+      "$nestable_new_in_enum_serializable"
+    ],
+    [
+      "$nestable_parserApplyMethod"
+    ],
+    [
+      "$nestable_sequence_in_set"
+    ],
+    [
+      "$nestable_set"
+    ],
+    [
+      "$nestable_struct_in_header"
+    ],
+    [
+      "$nestable_tuple"
+    ],
+    [
+      "$nestable_tuple_in_set"
+    ],
+    [
+      "$nestable_typedef"
+    ],
+    [
+      "$set_priorities_of_tableEntryListIR'"
+    ],
+    [
+      "$tableEntry_lpm_prefix'"
+    ],
+    [
+      "CallableTypeDef_wf",
+      "CallableType_wf",
+      "ParameterType_wf",
+      "ReturnType_wf",
+      "Type_wf"
+    ]
+  ],
+  "raw_source_clause_start_coverage_exact": true,
+  "wildcard_overlap_candidate_declarations": 24,
+  "completion": {
+    "source_declarations_and_all_clauses_read": true,
+    "root_coverage_complete": true,
+    "finite_witnesses_newly_constructed": 0,
+    "newly_proved_nontermination_or_nonconfluence": 0,
+    "solver_verdicts_consulted_for_this_review": false,
+    "final_no_yes_with_maybe_diagnosis_complete": false
+  },
+  "limitations": [
+    "Verdict-blind manual source pre-review; not final noYES+MAYBE diagnosis.",
+    "Candidate progress measures concern finite well-typed source structures, not a formal termination certificate for exported unsorted TRSs.",
+    "Syntactic overlaps require dispatch/guard analysis and finite witnesses before any new nonconfluence claim.",
+    "External helper bodies remain separate obligations.",
+    "Syntactic call edges omit elaborated guards and generated helpers and are not a full semantic graph."
+  ]
+}

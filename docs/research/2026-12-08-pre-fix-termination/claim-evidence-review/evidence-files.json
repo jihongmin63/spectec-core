@@ -1,0 +1,372 @@
+[
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/README.txt",
+    "sha256": "c550105c8abd9262daa846f0ee19767de0de601be9ca843838a7e4703685dabd",
+    "bytes": 12908
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/embed_cycles.py",
+    "sha256": "6389be75115f3065d26d2d5cb1d678403e6f39b54fdfa82b301aed53984f972c",
+    "bytes": 4186
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/replay_trs.py",
+    "sha256": "1a61d0a81a8857018d58831272d3f4cde70c6236005c1674e0e54fd973a4af81",
+    "bytes": 4777
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/report-linkage/pr-287-metadata.json",
+    "sha256": "d2517d759b7b13e022de90e6463e3ce81e041a73eacf4b082e80d3acf453c218",
+    "bytes": 18721
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/report-linkage/pr-292-metadata.json",
+    "sha256": "8c01b8ddf880bd39a3b1ac42babb6bb35bdfb29e25d22e4ead19475b30dd2be0",
+    "bytes": 19109
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/report-linkage/pr-293-metadata.json",
+    "sha256": "8386e27b6a1cd9cf537aa9632eacd23220cef5491672fb893a48310437d1e278",
+    "bytes": 17764
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/report-linkage/verification.json",
+    "sha256": "1e9b4922577f7b4a64dae2a8d7b828c3c479d12be8ef856a4199a579dd5500c5",
+    "bytes": 10424
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/run_witnesses.py",
+    "sha256": "7d396b68f9b70c08c91758fb9f31132efee853e0f0fe1116d76f7202ad24570c",
+    "bytes": 2634
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/source-map/source-map.json",
+    "sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+    "bytes": 5982105
+  },
+  {
+    "path": "docs/research/2026-12-08-pre-fix-termination/source-map/verification.json",
+    "sha256": "34414efd1a8d1d9485b63a64b88268f4898d255c8403142cc55ee1aac6e7bccf",
+    "bytes": 1975
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml",
+    "sha256": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5",
+    "bytes": 2523
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/observed_numerics.ml",
+    "sha256": "03d9ba84ef8be84bd01220d5028e9d02e2ad7d79d84ab8e3ba3d6dc8caf2305e",
+    "bytes": 4527
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml",
+    "sha256": "41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973",
+    "bytes": 4219
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/fixed-87ec9d37/spectec/replay_witness/main.ml",
+    "sha256": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5",
+    "bytes": 2523
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/fixed-87ec9d37/spectec/replay_witness/observed_numerics.ml",
+    "sha256": "7ad563e85a0102e6a6a9c3126718d1dc7aedb96ab302460ab3263d6515a23197",
+    "bytes": 4799
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/fixed-87ec9d37/spectec/targets/p4/builtins/numerics.ml",
+    "sha256": "a112847fa5f369f3c02a2c02448dd3fd28cb2ad85561b864047cecfa1d0d1f56",
+    "bytes": 4491
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/inputs.json",
+    "sha256": "1cf2a80a916d58642e15531887db7a0434b793ec12c44cd98e77f40012315be0",
+    "bytes": 1149915
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bit0_add.p4",
+    "sha256": "e4e019a479769957d641bf56927f973f67738888be2fac3c959be35e3a948ae8",
+    "bytes": 44
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bitstr_to_int-after-trs-replay.json",
+    "sha256": "03f232c12ce31c4b5d9d1ed11dedd9cb69dc20bdf38f9dc2df3a4a659ecca3fe",
+    "bytes": 2052
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bitstr_to_int-before-trs-replay.json",
+    "sha256": "d1481a02134468aa8b691e09c7695127aaf12acc2e5534041ffa20fe9b9496af",
+    "bytes": 28599
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit0.stdout",
+    "sha256": "ae4ce42334af0e895ba73a6ceedeb6ef589f3bfd8486f3c60388c78b8aa30c64",
+    "bytes": 140
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit1.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit1.stdout",
+    "sha256": "09396c580cf8b990ddf699c88d0b82e886f7fec5c2ed2dfa6fd7771719e0305a",
+    "bytes": 86
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-bit4.stdout",
+    "sha256": "9cbe2a0afd24ece3860ddc81f320554a928d47d986c1e7d003620a06bbc4cd4d",
+    "bytes": 87
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-prefix-empty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-prefix-empty.stdout",
+    "sha256": "d7316e6213c35b71dae4a53a8dda155a0f1c3f9dbf7c28d49ad36ead99f1f0dc",
+    "bytes": 203
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-prefix-nonempty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-prefix-nonempty.stdout",
+    "sha256": "c6af1111d386dcbafbf12aa26ac8659b3be8fbcb588bb863198fd1aa281d1c0d",
+    "bytes": 215
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-suffix-empty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-suffix-empty.stdout",
+    "sha256": "14e5502d0de1a9fbe31070bdbf34cba250a7f91e51fb349e67898f5c3bd0522d",
+    "bytes": 201
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-suffix-nonempty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/candidate-8b5bb4d5-suffix-nonempty.stdout",
+    "sha256": "f8321e526d668fe67df6e873633a092165378e6b525abd0892348bc9ef8a2646",
+    "bytes": 209
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit0.stdout",
+    "sha256": "561e1f4a961e0ef6b176351379f827120e851dd93821f57d6212f7946290073b",
+    "bytes": 72
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit1.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit1.stdout",
+    "sha256": "09396c580cf8b990ddf699c88d0b82e886f7fec5c2ed2dfa6fd7771719e0305a",
+    "bytes": 86
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-bit4.stdout",
+    "sha256": "9cbe2a0afd24ece3860ddc81f320554a928d47d986c1e7d003620a06bbc4cd4d",
+    "bytes": 87
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-prefix-empty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-prefix-empty.stdout",
+    "sha256": "9b712cb8010423dc95b256c28c1d82776fff03eeb29adad74b0345d104a1f10a",
+    "bytes": 86
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-prefix-nonempty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-prefix-nonempty.stdout",
+    "sha256": "7662a666be5f5ecfe8744e21102a286164153f9c8a5c2f81f0e8c6d22c231551",
+    "bytes": 188
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-suffix-empty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-suffix-empty.stdout",
+    "sha256": "b09dedb8a73bf0f4d4527052df4fcf9fa61003e452ace2b546d3150d9a4e536d",
+    "bytes": 86
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-suffix-nonempty.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/fixed-87ec9d37-suffix-nonempty.stdout",
+    "sha256": "ad3ac28e24c0646a481aacb82c30669394d7cbdc4cc3838627b6d96e9558db01",
+    "bytes": 184
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/bounded-20261208-174724/results.json",
+    "sha256": "67fd77c91ce15d8e1779fc7645ed2b8e11b43e85ee77921a862f12492c50720f",
+    "bytes": 10698
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-bitstr_to_int.trs",
+    "sha256": "0a21537585bd9d4d3fcffd836d8c8fc55c4ece80b2cbfea9f207b0e546fcfa51",
+    "bytes": 8975
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-p4.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-p4.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-p4.trace",
+    "sha256": "07315574bf82d3972260c179443e2787bd3007e3de7bbb00f2f694bddb1bdc0d",
+    "bytes": 31978
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-strip_prefix_rec.trs",
+    "sha256": "d0b7914d0fc545c876ec554026150c290357e4512bdd88b1c6fc7b4b4b49d75e",
+    "bytes": 2666
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/candidate-8b5bb4d5-strip_suffix_rec.trs",
+    "sha256": "1cb95048c3a06a4ef8eee6538894a9d25bc93d677c373c0c08b9c61fb9c3273c",
+    "bytes": 4703
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-bitstr_to_int.trs",
+    "sha256": "c155a4d374a448f8c784d80cbd21552281fecb63a28eed339ee27e2fc54b5367",
+    "bytes": 9278
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-p4.stderr",
+    "sha256": "a07cbe27f63c467096b61ca38ca446c838e8f2aaece81604ad3359d320c198d0",
+    "bytes": 17334
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-p4.stdout",
+    "sha256": "5879a0e9c0154ad6a2428877530e2100ab26f82c17b504892ce7ab6e2274036d",
+    "bytes": 22
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-p4.trace",
+    "sha256": "cf662de4e2d88aa28b334e7e7802e6633487a6b14c920318ba650ca06dc347fb",
+    "bytes": 35245
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-strip_prefix_rec.trs",
+    "sha256": "e7abe2acb3852814ff5c68801b8d1130ec2110d55cc1c6c8fabc5fb6e0fbeb02",
+    "bytes": 2884
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/fixed-87ec9d37-strip_suffix_rec.trs",
+    "sha256": "19c688397e30006be7187273602dda9343ff3ced7072f99adae98b0e18d38f47",
+    "bytes": 4879
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/full-input-cycle-embeddings.json",
+    "sha256": "17ede90e5ea4e52968144bde68cbd87edc418e6065304cf798c55b874ee25793",
+    "bytes": 273708
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/full-p4-replays.json",
+    "sha256": "a831e84c326086470625cc761c6191f544645ab90389ea0ff5fdc7bb79404976",
+    "bytes": 1538
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/bit0.spectec",
+    "sha256": "037be097e763d285b19a6ea91d5de3dfe15f327d86e70c6f9680d5229c89e39e",
+    "bytes": 98
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/bit1.spectec",
+    "sha256": "40de4133ca25296c3b8d8a56af8993677dba15b263d0dd325fd8d9324b8bc49c",
+    "bytes": 98
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/bit4.spectec",
+    "sha256": "69b8a5830e370e0e947af5585fbaf0c04162ddef583400ad088f7b81600b44c2",
+    "bytes": 99
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/prefix-empty.spectec",
+    "sha256": "84130da4eedb45f48f1186d6b329802fc85cfa8c09f1cc0a786f9224ad3e6d1c",
+    "bytes": 105
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/prefix-nonempty.spectec",
+    "sha256": "899df58dab1a2058d2146641ffb68a74969b5eaf7a65289738eacecd668cfab7",
+    "bytes": 106
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/suffix-empty.spectec",
+    "sha256": "8c0ce0c7b566d9c3c84ed86a53bbfa363dc148380ee5b424fd196d944bbebb50",
+    "bytes": 105
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/probes/suffix-nonempty.spectec",
+    "sha256": "000e6b6e423726304f3d95de95d1fdae4330fb79b359cdf82e2edbcd7bfa8afe",
+    "bytes": 106
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_prefix_rec-after-trs-replay.json",
+    "sha256": "0a1159b6e6ada381d192dd8a5e80385a5a0c751865bf2c0142b3a17954e91b12",
+    "bytes": 695
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_prefix_rec-before-trs-replay.json",
+    "sha256": "fb6296f0b11bf584fc454cb44eb743620ba21d4f38b0a26caf3b77e4a4c7173c",
+    "bytes": 10456
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_suffix_rec-after-trs-replay.json",
+    "sha256": "5e9ce143cbe142c24b482720dae628cc91acfa566d331b74356194ec19ceed0c",
+    "bytes": 696
+  },
+  {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_suffix_rec-before-trs-replay.json",
+    "sha256": "ae74ddd0dfadeefec519dac24ff6d0675c6b15a130120ed4fcddf457f6d807cf",
+    "bytes": 24789
+  }
+]

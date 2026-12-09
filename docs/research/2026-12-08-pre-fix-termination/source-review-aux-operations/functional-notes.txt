@@ -1,0 +1,44 @@
+기능·부분성 메모 — 종료성/합류성 결함 집계 제외
+================================================
+
+F1. 이미 보고된 unsigned negation 기능 문제
+3-operations.spectec:78–79는 w W i를 w W (pow2(w)-i)로 바꾼다.
+i=0에서 2^w가 되어 원시 w-bit 범위 밖이라는 PR 287의 별도 기능 문제와 연결된다.
+실제 report/local patch 대응은 ../report-linkage/의 고정 검증을 따른다.
+이는 decoder width-zero 비종료와 별개이며 종료성 결함 수에 포함하지 않는다.
+
+F2. signed-right-shift의 계산한 count 미사용 — 미확정 후보
+3-operations.spectec:300–312는 i_r'=bitstr_to_int(w_r,i_r)를 계산하지만
+305,311에서 shr_arith/shr에 i_r를 전달한다. 앞의 D×S, W×S는 i_r'를 쓴다.
+이것은 원문상 차이이다. 적법 shift 값 범위, 기대 P4 동작, finite result witness를
+확인하지 않았으므로 오류라고 확정하지 않는다. 알려진 decoder 호출 의존성은 따로 기록했다.
+
+F3. text 치환 및 contains 경계 — 기능 요구사항 미확인
+0-aux/0.0-stdlib.spectec:74–89는 처음의 n_len을 유지하며 현재 t[n]을 검사하고
+text로 교체한다. 길이를 줄이거나 늘리는 replacement의 후속 index 적법성은
+따로 확인해야 한다. n은 고정 상한으로 진행하므로 이 메모 자체는 무한 재귀 증거가 아니다.
+137–144의 contains는 t[n]과 t_c를 비교한다. substring/빈 query에 대해 prose에서
+기대하는 의미를 이번에는 판정하지 않았다.
+
+F4. equality에서 무시하는 component — 기능 의도 미확인
+3-operations.spectec:403–408은 stack index를, 418–426은 header validity를,
+438–441은 enum payload의 name을 '_'로 받는다. 실제 원문의 projection 사실이며,
+기대한 equality 의미와 맞지 않는다는 결론이나 합류성 결함을 뜻하지 않는다.
+
+F5. cast_record field 순서 — 미확정 후보
+3-operations.spectec:746–760은 target field id 순서로 find_map을 수행하지만
+결과 constructor는 nameIR_field를 사용한다. target/source field 순서가 다른 경우의
+이름-값 pairing은 실제 type/sequence 정렬 불변식과 결과 witness를 더 확인해야 한다.
+여기서는 새 기능 오류로 확정하지 않는다.
+
+F6. sizeof byte division — primitive 의미 미확인
+3-operations.spectec:969–970,1003–1004는 size/8을 사용한다. 8의 배수가 아닌
+bit size에서 정확 나눗셈/버림/올림/부분성 중 어느 계약인지 여기서 새로 검증하지 않았다.
+즉 이 메모는 잘못된 반올림이나 비종료 증거가 아니다.
+
+F7. 부분 정의와 입력 불변식
+filter의 서로 다른 두 리스트 길이(0-aux:197–203), cast helper의 미지원 target/value,
+empty ordinary enum의 default(operations:843), signed 폭/bit range 경계,
+cast_bool(BIT<0>,true)의 W 1 생성(576) 등은 root별 노트에 남겼다.
+호출자/typechecker가 배제하는 입력일 수 있고, clause 부재는 비종료와 다르다.
+실제 적법 프로그램 증인이나 요구사항 대조 없이 별도 결함으로 세지 않는다.

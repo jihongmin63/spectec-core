@@ -1,0 +1,525 @@
+error: elaboration of expression typedExpressionIR_base = 8 W 171 '#' `(BIT `<8`> CTK`) as type bool failed
+  --> /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.spectec:6:9
+  |
+6 |   -- if typedExpressionIR_base = 8 W 171 '#' `( BIT `< 8 `> CTK `)
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  | source: elab
+  |
+  | trace:
+  | /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.spectec:6:9-6:67:
+  | cannot elaborate expression typedExpressionIR_base = 8 W 171 '#' `(BIT `<8`> CTK`) as type bool
+
+warning[elab/relation-missing-rules]: relation ReplayProbe has no rules defined
+  --> /root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v2.spectec:1:1
+  |
+1 | relation ReplayProbe:
+  | ^^^^^^^^^^^^^^^^^^^^^
+2 |   nat |- store value
+  | ^^^^^^^^^^^^^^^^^^^^
+3 |   hint(input %0)
+  | ^^^^^^^^^^^^^^^^
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.1-type-callable.spectec:21:8
+   |
+21 |   hint(prose_fields "annotations" "direction" "type" "name" "default initializer")
+   |        ^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:35:8
+   |
+35 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:41:8
+   |
+41 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:53:8
+   |
+53 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:63:8
+   |
+63 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:75:8
+   |
+75 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:91:8
+   |
+91 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:97:8
+   |
+97 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:115:8
+    |
+115 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:146:8
+    |
+146 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:164:8
+    |
+164 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:194:8
+    |
+194 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:212:8
+    |
+212 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:222:8
+    |
+222 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:232:8
+    |
+232 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:263:8
+    |
+263 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:321:8
+    |
+321 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:336:8
+    |
+336 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:351:8
+    |
+351 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:366:8
+    |
+366 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:381:8
+    |
+381 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:451:8
+    |
+451 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:461:8
+    |
+461 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:476:8
+    |
+476 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:491:8
+    |
+491 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:506:8
+    |
+506 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:540:8
+    |
+540 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:573:8
+    |
+573 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:588:8
+    |
+588 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:634:8
+    |
+634 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:646:8
+    |
+646 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:658:8
+    |
+658 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:673:8
+    |
+673 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:687:8
+    |
+687 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:701:8
+    |
+701 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:716:8
+    |
+716 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:744:8
+    |
+744 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:769:8
+    |
+769 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:780:8
+    |
+780 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:792:8
+    |
+792 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:861:8
+    |
+861 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:876:8
+    |
+876 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:891:8
+    |
+891 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:906:8
+    |
+906 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:922:8
+    |
+922 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:925:8
+    |
+925 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:927:8
+    |
+927 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:930:8
+    |
+930 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:933:8
+    |
+933 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:935:8
+    |
+935 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec:938:8
+    |
+938 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:191:8
+    |
+191 |   hint(prose_fields "type" "compile-time known-ness")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:197:8
+    |
+197 |   hint(prose_fields "expression" "note")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:278:8
+    |
+278 |   hint(prose_fields "lvalue" "note")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:539:8
+    |
+539 |   hint(prose_fields "annotations" "type" "constructor target"
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:18:8
+   |
+18 |   hint(prose_fields "call target id" "call target" "defaults" "optionals")
+   |        ^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.01-static-env.spectec:8:8
+  |
+8 |   hint(prose_fields "direction" "type" "compile-time known-ness" "default value")
+  |        ^^^^^^^^^^^^
+  |
+  | source: elab
+
+warning[elab/relation-missing-rules]: relation ExternFunctionCall_eval_lctk has no rules defined
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec:6:1
+   |
+ 6 | relation ExternFunctionCall_eval_lctk:
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 7 |   typingContext |- nameIR `( nameIR* `) ~> value
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 8 |   hint(input %0 %1 %2)
+   | ^^^^^^^^^^^^^^^^^^^^^^
+ 9 |   hint(testgen_ignore)
+   | ^^^^^^^^^^^^^^^^^^^^^^
+10 |   hint(prose_in "calling an extern function" %1#"("#%2#")" "under context" %0)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 |   hint(prose_out %3)
+   | ^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec:9:8
+  |
+9 |   hint(testgen_ignore)
+  |        ^^^^^^^^^^^^^^
+  |
+  | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec:16:8
+   |
+16 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec:23:8
+   |
+23 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning[elab/dec-missing-clauses]: dec $init_objectState has no clauses defined
+  --> /root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15:1
+   |
+15 | dec $init_objectState(nameIR, typeIR*, value*) : objectState
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |   hint(prose_in "initialization of" %0#`<%1`>#`(%2`) "in the target")
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

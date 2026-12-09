@@ -1,0 +1,8 @@
+{
+  "at_kst": "2026-12-08T18:38:28.880191+09:00",
+  "original_path": "docs/research/2026-12-08-pre-fix-termination/README.txt",
+  "reviewed_sha256": "c550105c8abd9262daa846f0ee19767de0de601be9ca843838a7e4703685dabd",
+  "preserved_snapshot": "docs/research/2026-12-08-pre-fix-termination/claim-evidence-review/documentary-snapshots/README.txt",
+  "current_sha256": "65cc5cec7219b749abd5b4b3e4779bd8367d4cd7a4ff93e6cdc44c233a311817",
+  "explanation": "The living README adopted the reviewer suggestion about the limited replay strategy after review. The exact reviewed bytes were reconstructed by reversing only this wording edit and verified against the previously recorded SHA-256. Raw witness evidence was not changed."
+}

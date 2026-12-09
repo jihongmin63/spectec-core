@@ -1,0 +1,3086 @@
+[001] $flatten_nameList (function, original $flatten_nameList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:91-92
+  91 dec $flatten_nameList(nameList) : name*
+  92   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:93-93
+  93 def $flatten_nameList(name) = name
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:94-95
+  94 def $flatten_nameList(nameList ',' name) =
+  95   $flatten_nameList(nameList) ++ [ name ]
+
+[002] $flatten_typeParameterList (function, original $flatten_typeParameterList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:187-188
+ 187 dec $flatten_typeParameterList(typeParameterList) : typeParameter*
+ 188   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:189-189
+ 189 def $flatten_typeParameterList(typeParameter) = typeParameter
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:190-191
+ 190 def $flatten_typeParameterList(typeParameterList ',' typeParameter) =
+ 191   $flatten_typeParameterList(typeParameterList) ++ [ typeParameter ]
+
+[003] $flatten_typeParameterListOpt (function, original $flatten_typeParameterListOpt)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:197-198
+ 197 dec $flatten_typeParameterListOpt(typeParameterListOpt) : typeParameter*
+ 198   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:199-199
+ 199 def $flatten_typeParameterListOpt(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:200-201
+ 200 def $flatten_typeParameterListOpt(`< typeParameterList `>)
+ 201   = $flatten_typeParameterList(typeParameterList)
+
+[004] $flatten_parameterList (function, original $flatten_parameterList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:220-221
+ 220 dec $flatten_parameterList(parameterList) : parameter*
+ 221   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:222-222
+ 222 def $flatten_parameterList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:223-223
+ 223 def $flatten_parameterList(parameter) = parameter
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:224-225
+ 224 def $flatten_parameterList(nonEmptyParameterList ',' parameter)
+ 225   = $flatten_parameterList(nonEmptyParameterList) ++ [ parameter ]
+
+[005] $flatten_constructorParameterListOpt (function, original $flatten_constructorParameterListOpt)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:239-241
+ 239 dec $flatten_constructorParameterListOpt(constructorParameterListOpt)
+ 240   : constructorParameter*
+ 241   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:242-242
+ 242 def $flatten_constructorParameterListOpt(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:243-244
+ 243 def $flatten_constructorParameterListOpt(`( parameterList `))
+ 244   = $flatten_parameterList(parameterList)
+
+[006] $flatten_namedExpressionList (function, original $flatten_namedExpressionList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:256-257
+ 256 dec $flatten_namedExpressionList(namedExpressionList) : namedExpression*
+ 257   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:258-258
+ 258 def $flatten_namedExpressionList(namedExpression) = namedExpression
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:259-260
+ 259 def $flatten_namedExpressionList(namedExpressionList ',' namedExpression) =
+ 260   $flatten_namedExpressionList(namedExpressionList) ++ [ namedExpression ]
+
+[007] $flatten_expressionList (function, original $flatten_expressionList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:425-426
+ 425 dec $flatten_expressionList(expressionList) : expression*
+ 426   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:427-427
+ 427 def $flatten_expressionList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:428-428
+ 428 def $flatten_expressionList(expression) = expression
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:429-430
+ 429 def $flatten_expressionList(expressionList ',' expression) =
+ 430   $flatten_expressionList(expressionList) ++ [ expression ]
+
+[008] $expressionNonBrace_as_expression (function, original $expressionNonBrace_as_expression)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:480-481
+ 480 dec $expressionNonBrace_as_expression(expressionNonBrace) : expression
+ 481   hint(prose_in "the expression corresponding to" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:482-482
+ 482 def $expressionNonBrace_as_expression(literalExpression) = literalExpression
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:483-483
+ 483 def $expressionNonBrace_as_expression(referenceExpression) = referenceExpression
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:484-484
+ 484 def $expressionNonBrace_as_expression(unaryExpression) = unaryExpression
+clause 3: spectec/specs/p4/1-p4-surface/1-syntax.spectec:485-489
+ 485 def $expressionNonBrace_as_expression(
+ 486     expressionNonBrace_l binop expression_r)
+ 487   = expression_l binop expression_r
+ 488   -- if expression_l
+ 489       = $expressionNonBrace_as_expression(expressionNonBrace_l)
+clause 4: spectec/specs/p4/1-p4-surface/1-syntax.spectec:490-494
+ 490 def $expressionNonBrace_as_expression(
+ 491     expressionNonBrace_cond '?' expression_true ':' expression_false)
+ 492   = expression_cond '?' expression_true ':' expression_false
+ 493   -- if expression_cond
+ 494       = $expressionNonBrace_as_expression(expressionNonBrace_cond)
+clause 5: spectec/specs/p4/1-p4-surface/1-syntax.spectec:495-495
+ 495 def $expressionNonBrace_as_expression(castExpression) = castExpression
+clause 6: spectec/specs/p4/1-p4-surface/1-syntax.spectec:496-496
+ 496 def $expressionNonBrace_as_expression(errorAccessExpression) = errorAccessExpression
+clause 7: spectec/specs/p4/1-p4-surface/1-syntax.spectec:497-498
+ 497 def $expressionNonBrace_as_expression(prefixedTypeName '.' member)
+ 498   = prefixedTypeName '.' member
+clause 8: spectec/specs/p4/1-p4-surface/1-syntax.spectec:499-502
+ 499 def $expressionNonBrace_as_expression(expressionNonBrace_base '.' member)
+ 500   = expression_base '.' member
+ 501   -- if expression_base
+ 502       = $expressionNonBrace_as_expression(expressionNonBrace_base)
+clause 9: spectec/specs/p4/1-p4-surface/1-syntax.spectec:503-506
+ 503 def $expressionNonBrace_as_expression(
+ 504     expressionNonBrace_base `[ expression_index `])
+ 505   = expression_base `[ expression_index `]
+ 506   -- if expression_base = $expressionNonBrace_as_expression(expressionNonBrace_base)
+clause 10: spectec/specs/p4/1-p4-surface/1-syntax.spectec:507-511
+ 507 def $expressionNonBrace_as_expression(
+ 508     expressionNonBrace_base `[ expression_hi ':' expression_lo `])
+ 509   = expression_base `[ expression_hi ':' expression_lo `]
+ 510   -- if expression_base
+ 511       = $expressionNonBrace_as_expression(expressionNonBrace_base)
+clause 11: spectec/specs/p4/1-p4-surface/1-syntax.spectec:512-516
+ 512 def $expressionNonBrace_as_expression(
+ 513     expressionNonBrace_base `[ expression_l '+': expression_w `])
+ 514   = expression_base `[ expression_l '+': expression_w `]
+ 515   -- if expression_base
+ 516       = $expressionNonBrace_as_expression(expressionNonBrace_base)
+clause 12: spectec/specs/p4/1-p4-surface/1-syntax.spectec:517-521
+ 517 def $expressionNonBrace_as_expression(
+ 518     expressionNonBrace `( argumentList `))
+ 519   = expression `( argumentList `)
+ 520   -- if expression
+ 521       = $expressionNonBrace_as_expression(expressionNonBrace)
+clause 13: spectec/specs/p4/1-p4-surface/1-syntax.spectec:522-524
+ 522 def $expressionNonBrace_as_expression(
+ 523     constructorTarget `( argumentList `))
+ 524   = constructorTarget `( argumentList `)
+clause 14: spectec/specs/p4/1-p4-surface/1-syntax.spectec:525-529
+ 525 def $expressionNonBrace_as_expression(
+ 526     expressionNonBrace `< realTypeArgumentList `> `( argumentList `))
+ 527   = expression `< realTypeArgumentList `> `( argumentList `)
+ 528   -- if expression
+ 529       = $expressionNonBrace_as_expression(expressionNonBrace)
+clause 15: spectec/specs/p4/1-p4-surface/1-syntax.spectec:530-531
+ 530 def $expressionNonBrace_as_expression(parenthesizedExpression)
+ 531   = parenthesizedExpression
+
+[009] $flatten_simpleKeysetExpressionList (function, original $flatten_simpleKeysetExpressionList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:548-550
+ 548 dec $flatten_simpleKeysetExpressionList(simpleKeysetExpressionList)
+ 549   : simpleKeysetExpression*
+ 550   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:551-552
+ 551 def $flatten_simpleKeysetExpressionList(simpleKeysetExpression)
+ 552   = simpleKeysetExpression
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:553-556
+ 553 def $flatten_simpleKeysetExpressionList(
+ 554     simpleKeysetExpressionList ',' simpleKeysetExpression)
+ 555   = $flatten_simpleKeysetExpressionList(simpleKeysetExpressionList)
+ 556     ++ [ simpleKeysetExpression ]
+
+[010] $flatten_realTypeArgumentList (function, original $flatten_realTypeArgumentList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:582-583
+ 582 dec $flatten_realTypeArgumentList(realTypeArgumentList) : realTypeArgument*
+ 583   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:584-584
+ 584 def $flatten_realTypeArgumentList(realTypeArgument) = realTypeArgument
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:585-586
+ 585 def $flatten_realTypeArgumentList(realTypeArgumentList ',' realTypeArgument)
+ 586   = $flatten_realTypeArgumentList(realTypeArgumentList) ++ [ realTypeArgument ]
+
+[011] $flatten_typeArgumentList (function, original $flatten_typeArgumentList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:597-598
+ 597 dec $flatten_typeArgumentList(typeArgumentList) : typeArgument*
+ 598   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:599-599
+ 599 def $flatten_typeArgumentList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:600-600
+ 600 def $flatten_typeArgumentList(typeArgument) = typeArgument
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:601-602
+ 601 def $flatten_typeArgumentList(typeArgumentList ',' typeArgument)
+ 602   = $flatten_typeArgumentList(typeArgumentList) ++ [ typeArgument ]
+
+[012] $flatten_argumentList (function, original $flatten_argumentList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:622-623
+ 622 dec $flatten_argumentList(argumentList) : argument*
+ 623   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:624-624
+ 624 def $flatten_argumentList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:625-625
+ 625 def $flatten_argumentList(argument) = argument
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:626-627
+ 626 def $flatten_argumentList(argumentListNonEmpty ',' argument)
+ 627   = $flatten_argumentList(argumentListNonEmpty) ++ [ argument ]
+
+[013] $lvalue_as_expression (function, original $lvalue_as_expression)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:641-642
+ 641 dec $lvalue_as_expression(lvalue) : expression
+ 642   hint(prose_in "the expression corresponding to" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:643-643
+ 643 def $lvalue_as_expression(referenceExpression) = referenceExpression
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:644-646
+ 644 def $lvalue_as_expression(lvalue_base '.' member)
+ 645   = expression_base '.' member
+ 646   -- if expression_base = $lvalue_as_expression(lvalue_base)
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:647-649
+ 647 def $lvalue_as_expression(lvalue_base `[ expression_index `])
+ 648   = expression_base `[ expression_index `]
+ 649   -- if expression_base = $lvalue_as_expression(lvalue_base)
+clause 3: spectec/specs/p4/1-p4-surface/1-syntax.spectec:650-652
+ 650 def $lvalue_as_expression(lvalue_base `[ expression_hi ':' expression_lo `])
+ 651   = expression_base `[ expression_hi ':' expression_lo `]
+ 652   -- if expression_base = $lvalue_as_expression(lvalue_base)
+clause 4: spectec/specs/p4/1-p4-surface/1-syntax.spectec:653-655
+ 653 def $lvalue_as_expression(lvalue_base `[ expression_hi '+': expression_lo `])
+ 654   = expression_base `[ expression_hi '+': expression_lo `]
+ 655   -- if expression_base = $lvalue_as_expression(lvalue_base)
+clause 5: spectec/specs/p4/1-p4-surface/1-syntax.spectec:656-657
+ 656 def $lvalue_as_expression(`( lvalue `)) = `( expression `)
+ 657   -- if expression = $lvalue_as_expression(lvalue)
+
+[014] $expression_as_lvalue (function, original $expression_as_lvalue)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:659-660
+ 659 dec $expression_as_lvalue(expression) : lvalue?
+ 660   hint(prose_in "the l-value corresponding to" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:661-661
+ 661 def $expression_as_lvalue(referenceExpression) = referenceExpression
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:662-663
+ 662 def $expression_as_lvalue(expression '.' member) = lvalue '.' member
+ 663   -- if lvalue = $expression_as_lvalue(expression)
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:664-666
+ 664 def $expression_as_lvalue(expression_base `[ expression_index `])
+ 665   = lvalue_base `[ expression_index `]
+ 666   -- if lvalue_base = $expression_as_lvalue(expression_base)
+clause 3: spectec/specs/p4/1-p4-surface/1-syntax.spectec:667-669
+ 667 def $expression_as_lvalue(expression_base `[ expression_hi ':' expression_lo `])
+ 668   = lvalue_base `[ expression_hi ':' expression_lo `]
+ 669   -- if lvalue_base = $expression_as_lvalue(expression_base)
+clause 4: spectec/specs/p4/1-p4-surface/1-syntax.spectec:670-672
+ 670 def $expression_as_lvalue(expression_base `[ expression_hi '+': expression_lo `])
+ 671   = lvalue_base `[ expression_hi '+': expression_lo `]
+ 672   -- if lvalue_base = $expression_as_lvalue(expression_base)
+clause 5: spectec/specs/p4/1-p4-surface/1-syntax.spectec:673-674
+ 673 def $expression_as_lvalue(`( expression `)) = `( lvalue `)
+ 674   -- if lvalue = $expression_as_lvalue(expression)
+
+[015] $assignop_as_binop (function, original $assignop_as_binop)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:697-698
+ 697 dec $assignop_as_binop(assignop) : binop?
+ 698   hint(prose_in "the binary operator corresponding to" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:699-699
+ 699 def $assignop_as_binop('+=') = '+'
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:700-700
+ 700 def $assignop_as_binop('-=') = '-'
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:701-701
+ 701 def $assignop_as_binop('|+|=') = '|+|'
+clause 3: spectec/specs/p4/1-p4-surface/1-syntax.spectec:702-702
+ 702 def $assignop_as_binop('|-|=') = '|-|'
+clause 4: spectec/specs/p4/1-p4-surface/1-syntax.spectec:703-703
+ 703 def $assignop_as_binop('*=') = '*'
+clause 5: spectec/specs/p4/1-p4-surface/1-syntax.spectec:704-704
+ 704 def $assignop_as_binop('/=') = '/'
+clause 6: spectec/specs/p4/1-p4-surface/1-syntax.spectec:705-705
+ 705 def $assignop_as_binop('%=') = '%'
+clause 7: spectec/specs/p4/1-p4-surface/1-syntax.spectec:706-706
+ 706 def $assignop_as_binop('<<=') = '<<'
+clause 8: spectec/specs/p4/1-p4-surface/1-syntax.spectec:707-707
+ 707 def $assignop_as_binop('>>=') = '>>'
+clause 9: spectec/specs/p4/1-p4-surface/1-syntax.spectec:708-708
+ 708 def $assignop_as_binop('&=') = '&'
+clause 10: spectec/specs/p4/1-p4-surface/1-syntax.spectec:709-709
+ 709 def $assignop_as_binop('^=') = '^'
+clause 11: spectec/specs/p4/1-p4-surface/1-syntax.spectec:710-710
+ 710 def $assignop_as_binop('|=') = '|'
+clause 12: spectec/specs/p4/1-p4-surface/1-syntax.spectec:711-712
+ 711 def $assignop_as_binop(assignop) = eps
+ 712   -- otherwise
+
+[016] $flatten_forUpdateStatementList (function, original $flatten_forUpdateStatementList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:779-780
+ 779 dec $flatten_forUpdateStatementList(forUpdateStatementList)
+ 780   : forUpdateStatement*
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:781-781
+ 781 def $flatten_forUpdateStatementList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:782-783
+ 782 def $flatten_forUpdateStatementList(forUpdateStatement)
+ 783   = forUpdateStatement
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:784-787
+ 784 def $flatten_forUpdateStatementList(
+ 785     forUpdateStatementListNonEmpty ',' forUpdateStatement)
+ 786   = $flatten_forUpdateStatementList(forUpdateStatementListNonEmpty)
+ 787     ++ [ forUpdateStatement ]
+
+[017] $flatten_forInitStatementList (function, original $flatten_forInitStatementList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:801-801
+ 801 dec $flatten_forInitStatementList(forInitStatementList) : forInitStatement*
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:802-802
+ 802 def $flatten_forInitStatementList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:803-803
+ 803 def $flatten_forInitStatementList(forInitStatement) = forInitStatement
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:804-807
+ 804 def $flatten_forInitStatementList(
+ 805     forInitStatementListNonEmpty ',' forInitStatement)
+ 806   = $flatten_forInitStatementList(forInitStatementListNonEmpty)
+ 807     ++ [ forInitStatement ]
+
+[018] $flatten_switchCaseList (function, original $flatten_switchCaseList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:837-838
+ 837 dec $flatten_switchCaseList(switchCaseList) : switchCase*
+ 838   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:839-839
+ 839 def $flatten_switchCaseList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:840-841
+ 840 def $flatten_switchCaseList(switchCaseList switchCase)
+ 841   = $flatten_switchCaseList(switchCaseList) ++ [ switchCase ]
+
+[019] $flatten_blockElementStatementList (function, original $flatten_blockElementStatementList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:900-902
+ 900 dec $flatten_blockElementStatementList(blockElementStatementList)
+ 901   : blockElementStatement*
+ 902   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:903-903
+ 903 def $flatten_blockElementStatementList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:904-907
+ 904 def $flatten_blockElementStatementList(
+ 905     blockElementStatementList blockElementStatement)
+ 906   = $flatten_blockElementStatementList(blockElementStatementList)
+ 907     ++ [ blockElementStatement ]
+
+[020] $flatten_objectDeclarationList (function, original $flatten_objectDeclarationList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:947-949
+ 947 dec $flatten_objectDeclarationList(objectDeclarationList)
+ 948   : objectDeclaration*
+ 949   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:950-950
+ 950 def $flatten_objectDeclarationList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:951-954
+ 951 def $flatten_objectDeclarationList(
+ 952     objectDeclarationList objectDeclaration)
+ 953   = $flatten_objectDeclarationList(objectDeclarationList)
+ 954     ++ [ objectDeclaration ]
+
+[021] $flatten_typeFieldList (function, original $flatten_typeFieldList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:990-991
+ 990 dec $flatten_typeFieldList(typeFieldList) : typeField*
+ 991   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:992-992
+ 992 def $flatten_typeFieldList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:993-994
+ 993 def $flatten_typeFieldList(typeFieldList typeField)
+ 994   = $flatten_typeFieldList(typeFieldList) ++ [ typeField ]
+
+[022] $is_externConstructorPrototype (function, original $is_externConstructorPrototype)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1041-1043
+1041 dec $is_externConstructorPrototype(
+1042     externConstructorOrMethodPrototype)
+1043   : bool
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1045-1047
+1045 def $is_externConstructorPrototype(
+1046     externConstructorPrototype)
+1047   = true
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1048-1051
+1048 def $is_externConstructorPrototype(
+1049     externConstructorOrMethodPrototype)
+1050   = false
+1051   -- otherwise
+
+[023] $is_externMethodPrototype (function, original $is_externMethodPrototype)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1053-1055
+1053 dec $is_externMethodPrototype(
+1054     externConstructorOrMethodPrototype)
+1055   : bool
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1057-1060
+1057 def $is_externMethodPrototype(
+1058     externConstructorOrMethodPrototype)
+1059   = ~$is_externConstructorPrototype(
+1060       externConstructorOrMethodPrototype)
+
+[024] $flatten_externConstructorOrMethodPrototypeList (function, original $flatten_externConstructorOrMethodPrototypeList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1067-1070
+1067 dec $flatten_externConstructorOrMethodPrototypeList(
+1068     externConstructorOrMethodPrototypeList)
+1069   : externConstructorOrMethodPrototype*
+1070   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1071-1071
+1071 def $flatten_externConstructorOrMethodPrototypeList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1072-1077
+1072 def $flatten_externConstructorOrMethodPrototypeList(
+1073     externConstructorOrMethodPrototypeList
+1074     externConstructorOrMethodPrototype)
+1075   = $flatten_externConstructorOrMethodPrototypeList(
+1076       externConstructorOrMethodPrototypeList)
+1077     ++ [ externConstructorOrMethodPrototype ]
+
+[025] $flatten_selectCaseList (function, original $flatten_selectCaseList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1101-1102
+1101 dec $flatten_selectCaseList(selectCaseList) : selectCase*
+1102   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1103-1103
+1103 def $flatten_selectCaseList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1104-1105
+1104 def $flatten_selectCaseList(selectCaseList selectCase)
+1105   = $flatten_selectCaseList(selectCaseList) ++ [ selectCase ]
+
+[026] $flatten_parserStatementList (function, original $flatten_parserStatementList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1166-1167
+1166 dec $flatten_parserStatementList(parserStatementList) : parserStatement*
+1167   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1168-1168
+1168 def $flatten_parserStatementList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1169-1170
+1169 def $flatten_parserStatementList(parserStatementList parserStatement)
+1170   = $flatten_parserStatementList(parserStatementList) ++ [ parserStatement ]
+
+[027] $name_of_parserState (function, original $name_of_parserState)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1179-1180
+1179 dec $name_of_parserState(parserState) : name
+1180   hint(prose_in "the name of" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1181-1181
+1181 def $name_of_parserState(_ STATE name `{ _ _ `}) = name
+
+[028] $flatten_parserStateList (function, original $flatten_parserStateList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1183-1184
+1183 dec $flatten_parserStateList(parserStateList) : parserState*
+1184   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1185-1185
+1185 def $flatten_parserStateList(parserState) = parserState
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1186-1187
+1186 def $flatten_parserStateList(parserStateList parserState)
+1187   = $flatten_parserStateList(parserStateList) ++ [ parserState ]
+
+[029] $flatten_parserLocalDeclarationList (function, original $flatten_parserLocalDeclarationList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1199-1201
+1199 dec $flatten_parserLocalDeclarationList(parserLocalDeclarationList)
+1200   : parserLocalDeclaration*
+1201   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1202-1202
+1202 def $flatten_parserLocalDeclarationList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1203-1206
+1203 def $flatten_parserLocalDeclarationList(
+1204     parserLocalDeclarationList parserLocalDeclaration)
+1205   = $flatten_parserLocalDeclarationList(parserLocalDeclarationList)
+1206     ++ [ parserLocalDeclaration ]
+
+[030] $flatten_constOpt (function, original $flatten_constOpt)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1227-1228
+1227 dec $flatten_constOpt(constOpt) : const?
+1228   hint(prose_in "the optional const qualifier in" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1229-1229
+1229 def $flatten_constOpt(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1230-1230
+1230 def $flatten_constOpt(const) = const
+
+[031] $flatten_tableKeyList (function, original $flatten_tableKeyList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1242-1243
+1242 dec $flatten_tableKeyList(tableKeyList) : tableKey*
+1243   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1244-1244
+1244 def $flatten_tableKeyList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1245-1246
+1245 def $flatten_tableKeyList(tableKeyList tableKey)
+1246   = $flatten_tableKeyList(tableKeyList) ++ [ tableKey ]
+
+[032] $flatten_tableActionList (function, original $flatten_tableActionList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1262-1263
+1262 dec $flatten_tableActionList(tableActionList) : tableAction*
+1263   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1264-1264
+1264 def $flatten_tableActionList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1265-1266
+1265 def $flatten_tableActionList(tableActionList tableAction) =
+1266   $flatten_tableActionList(tableActionList) ++ [ tableAction ]
+
+[033] $flatten_tableEntryList (function, original $flatten_tableEntryList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1284-1285
+1284 dec $flatten_tableEntryList(tableEntryList) : tableEntry*
+1285   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1286-1286
+1286 def $flatten_tableEntryList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1287-1288
+1287 def $flatten_tableEntryList(tableEntryList tableEntry)
+1288   = $flatten_tableEntryList(tableEntryList) ++ [ tableEntry ]
+
+[034] $flatten_tablePropertyList (function, original $flatten_tablePropertyList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1304-1305
+1304 dec $flatten_tablePropertyList(tablePropertyList) : tableProperty*
+1305   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1306-1306
+1306 def $flatten_tablePropertyList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1307-1308
+1307 def $flatten_tablePropertyList(tablePropertyList tableProperty) =
+1308   $flatten_tablePropertyList(tablePropertyList) ++ [ tableProperty ]
+
+[035] $flatten_controlLocalDeclarationList (function, original $flatten_controlLocalDeclarationList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1337-1339
+1337 dec $flatten_controlLocalDeclarationList(controlLocalDeclarationList)
+1338   : controlLocalDeclaration*
+1339   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1340-1340
+1340 def $flatten_controlLocalDeclarationList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1341-1344
+1341 def $flatten_controlLocalDeclarationList(
+1342     controlLocalDeclarationList controlLocalDeclaration)
+1343   = $flatten_controlLocalDeclarationList(controlLocalDeclarationList)
+1344     ++ [ controlLocalDeclaration ]
+
+[036] $flatten_annotationList (function, original $flatten_annotationList)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1435-1436
+1435 dec $flatten_annotationList(annotationList) : annotation*
+1436   hint(prose_in %0 "flattened")
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1437-1437
+1437 def $flatten_annotationList(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1438-1438
+1438 def $flatten_annotationList(annotation) = annotation
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1439-1440
+1439 def $flatten_annotationList(annotationListNonEmpty annotation)
+1440   = $flatten_annotationList(annotationListNonEmpty) ++ [ annotation ]
+
+[037] $flatten_p4program (function, original $flatten_p4program)
+declaration: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1451-1452
+1451 dec $flatten_p4program(p4program) : declaration*
+1452   hint(prose_in "the list of declarations in" %0)
+clause 0: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1453-1453
+1453 def $flatten_p4program(_EMPTY) = eps
+clause 1: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1454-1455
+1454 def $flatten_p4program(p4program declaration)
+1455   = $flatten_p4program(p4program) ++ [ declaration ]
+clause 2: spectec/specs/p4/1-p4-surface/1-syntax.spectec:1456-1457
+1456 def $flatten_p4program(p4program ';')
+1457   = $flatten_p4program(p4program)
+
+[038] $callableId_IR (function, original $callableId_IR)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5-6
+   5 dec $callableId_IR(nameIR, parameterListIR) : callableId
+   6   hint(prose_in "the callable identifier for" %0 `( %1 `))
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:8-10
+   8 def $callableId_IR(nameIR, parameterIR*)
+   9   = nameIR `( id* `)
+  10   -- if (id = $id_of_parameterIR(parameterIR))*
+
+[039] $parameterListIR_of_callableDef (function, original $parameterListIR_of_callableDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:5-6
+   5 dec $parameterListIR_of_callableDef(callableDef)
+   6   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:15-16
+  15 def $parameterListIR_of_callableDef(actionDef)
+  16   = $parameterListIR_of_actionDef(actionDef)
+clause 1: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:40-41
+  40 def $parameterListIR_of_callableDef(functionDef)
+  41   = $parameterListIR_of_functionDef(functionDef)
+clause 2: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:80-81
+  80 def $parameterListIR_of_callableDef(methodDef)
+  81   = $parameterListIR_of_methodDef(methodDef)
+
+[040] $parameterListIR_of_actionDef (function, original $parameterListIR_of_actionDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:10-10
+  10 dec $parameterListIR_of_actionDef(actionDef) : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:11-13
+  11 def $parameterListIR_of_actionDef(
+  12     annotationList ACTION _ `( parameterListIR `) _)
+  13   = parameterListIR
+
+[041] $parameterListIR_of_functionDef (function, original $parameterListIR_of_functionDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:20-21
+  20 dec $parameterListIR_of_functionDef(functionDef)
+  21   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:35-36
+  35 def $parameterListIR_of_functionDef(definedFunctionDef)
+  36   = $parameterListIR_of_definedFunctionDef(definedFunctionDef)
+clause 1: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:37-38
+  37 def $parameterListIR_of_functionDef(externFunctionDef)
+  38   = $parameterListIR_of_externFunctionDef(externFunctionDef)
+
+[042] $parameterListIR_of_definedFunctionDef (function, original $parameterListIR_of_definedFunctionDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:23-24
+  23 dec $parameterListIR_of_definedFunctionDef(definedFunctionDef)
+  24   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:25-27
+  25 def $parameterListIR_of_definedFunctionDef(
+  26     FUNCTION _ `< _ `> `( parameterListIR `) _)
+  27   = parameterListIR
+
+[043] $parameterListIR_of_externFunctionDef (function, original $parameterListIR_of_externFunctionDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:29-30
+  29 dec $parameterListIR_of_externFunctionDef(externFunctionDef)
+  30   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:31-33
+  31 def $parameterListIR_of_externFunctionDef(
+  32     EXTERN_FUNCTION _ `< _ `> `( parameterListIR `))
+  33   = parameterListIR
+
+[044] $parameterListIR_of_methodDef (function, original $parameterListIR_of_methodDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:45-46
+  45 dec $parameterListIR_of_methodDef(methodDef)
+  46   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:71-72
+  71 def $parameterListIR_of_methodDef(externMethodDef)
+  72   = $parameterListIR_of_externMethodDef(externMethodDef)
+clause 1: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:73-74
+  73 def $parameterListIR_of_methodDef(parserApplyMethodDef)
+  74   = $parameterListIR_of_parserApplyMethodDef(parserApplyMethodDef)
+clause 2: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:75-76
+  75 def $parameterListIR_of_methodDef(controlApplyMethodDef)
+  76   = $parameterListIR_of_controlApplyMethodDef(controlApplyMethodDef)
+clause 3: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:77-78
+  77 def $parameterListIR_of_methodDef(tableApplyMethodDef)
+  78   = $parameterListIR_of_tableApplyMethodDef(tableApplyMethodDef)
+
+[045] $parameterListIR_of_externMethodDef (function, original $parameterListIR_of_externMethodDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:48-49
+  48 dec $parameterListIR_of_externMethodDef(externMethodDef)
+  49   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:50-52
+  50 def $parameterListIR_of_externMethodDef(
+  51     EXTERN_METHOD _ `< _ `> `( parameterListIR `) _)
+  52   = parameterListIR
+
+[046] $parameterListIR_of_parserApplyMethodDef (function, original $parameterListIR_of_parserApplyMethodDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:54-55
+  54 dec $parameterListIR_of_parserApplyMethodDef(parserApplyMethodDef)
+  55   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:56-58
+  56 def $parameterListIR_of_parserApplyMethodDef(
+  57     PARSER_APPLY `( parameterListIR `) `{ _ ';' _ `})
+  58   = parameterListIR
+
+[047] $parameterListIR_of_controlApplyMethodDef (function, original $parameterListIR_of_controlApplyMethodDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:60-61
+  60 dec $parameterListIR_of_controlApplyMethodDef(controlApplyMethodDef)
+  61   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:62-64
+  62 def $parameterListIR_of_controlApplyMethodDef(
+  63     CONTROL_APPLY `( parameterListIR `) `{ _ ';' _ ';' _ `})
+  64   = parameterListIR
+
+[048] $parameterListIR_of_tableApplyMethodDef (function, original $parameterListIR_of_tableApplyMethodDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:66-67
+  66 dec $parameterListIR_of_tableApplyMethodDef(tableApplyMethodDef)
+  67   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec:68-69
+  68 def $parameterListIR_of_tableApplyMethodDef(TABLE_APPLY `{ _ `})
+  69   = eps
+
+[049] $parameterListIR_of_constructorDef (function, original $parameterListIR_of_constructorDef)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:5-6
+   5 dec $parameterListIR_of_constructorDef(constructorDef)
+   6   : parameterIR*
+clause 0: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:8-10
+   8 def $parameterListIR_of_constructorDef(
+   9     EXTERN _ `< _ `> `( constructorParameterListIR `) `{ _ `})
+  10   = constructorParameterListIR
+clause 1: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:12-14
+  12 def $parameterListIR_of_constructorDef(
+  13     PARSER `< _ `> `( _ `) `( constructorParameterListIR `) `{ _ _ `})
+  14   = constructorParameterListIR
+clause 2: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:16-18
+  16 def $parameterListIR_of_constructorDef(
+  17     CONTROL `< _ `> `( _ `) `( constructorParameterListIR `) `{ _ APPLY _ `})
+  18   = constructorParameterListIR
+clause 3: spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec:20-22
+  20 def $parameterListIR_of_constructorDef(
+  21     PACKAGE `< _ `> `( constructorParameterListIR `))
+  22   = constructorParameterListIR
+
+[050] $init_objectState (function, original $init_objectState)
+declaration: spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15-16
+  15 dec $init_objectState(nameIR, typeIR*, value*) : objectState
+  16   hint(prose_in "initialization of" %0#`<%1`>#`(%2`) "in the target")
+
+[051] $empty_frame (function, original $empty_frame)
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:8-8
+   8 dec $empty_frame : frame
+clause 0: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:9-9
+   9 def $empty_frame = $empty_map<id, value>
+
+[052] $empty_stateEnv (function, original $empty_stateEnv)
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:14-14
+  14 dec $empty_stateEnv() : stateEnv
+clause 0: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:15-15
+  15 def $empty_stateEnv() = $empty_map<id, parserStateIR>
+
+[053] $empty_callableDefEnv (function, original $empty_callableDefEnv)
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:20-20
+  20 dec $empty_callableDefEnv() : callableDefEnv
+clause 0: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:21-21
+  21 def $empty_callableDefEnv() = $empty_map<callableId, callableDef>
+
+[054] $empty_constructorDefEnv (function, original $empty_constructorDefEnv)
+declaration: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:26-26
+  26 dec $empty_constructorDefEnv() : constructorDefEnv
+clause 0: spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec:27-27
+  27 def $empty_constructorDefEnv() = $empty_map<callableId, constructorDef>
+
+[055] $empty_store (function, original $empty_store)
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:11-12
+  11 dec $empty_store : store
+  12   hint(prose_in "an empty store")
+clause 0: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:13-14
+  13 def $empty_store = store
+  14   -- if store = $empty_map<objectId, object>
+
+[056] $add_store (function, original $add_store)
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:20-21
+  20 dec $add_store(store, objectId, object) : store
+  21   hint(prose_in %0 "where" %1 "to" %2 "is added")
+clause 0: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:22-24
+  22 def $add_store(store, objectId, object)
+  23   = store'
+  24   -- if store' = $add_map<objectId, object>(store, objectId, object)
+
+[057] $find_store (function, original $find_store)
+declaration: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:30-31
+  30 dec $find_store(store, objectId) : object
+  31   hint(prose_in "the object" %1 "in" %0)
+clause 0: spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec:32-33
+  32 def $find_store(store, objectId) = object
+  33   -- if object = $find_map<objectId, object>(store, objectId)
+
+[058] $empty_instContext (function, original $empty_instContext)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:43-44
+  43 dec $empty_instContext : instContext
+  44   hint(prose_in "an empty instantiation context")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:46-64
+  46 def $empty_instContext = IC
+  47   -- if globalInstLayer
+  48       = { CONSTRUCTOR $empty_constructorDefEnv,
+  49           TYPE $empty_typeDefEnv,
+  50           CALLABLE $empty_callableDefEnv,
+  51           FRAME $empty_frame }
+  52   -- if blockInstLayer
+  53       = { TYPE $empty_theta,
+  54           CALLABLE $empty_callableDefEnv,
+  55           STATE $empty_stateEnv,
+  56           FRAME $empty_frame }
+  57   -- if localInstLayer
+  58       = { TYPE $empty_theta,
+  59           FRAMES ([ $empty_frame ]) }
+  60   -- if IC
+  61       = { PATH ([]),
+  62           GLOBAL globalInstLayer,
+  63           BLOCK blockInstLayer,
+  64           LOCAL localInstLayer }
+
+[059] $enter_i (function, original $enter_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:70-71
+  70 dec $enter_i(instContext) : instContext
+  71   hint(prose_in %0 "with a new local frame")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:73-73
+  73 def $enter_i(IC) = IC[ .LOCAL.FRAMES = $empty_frame :: IC.LOCAL.FRAMES ]
+
+[060] $exit_i (function, original $exit_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:75-76
+  75 dec $exit_i(instContext) : instContext
+  76   hint(prose_in %0 "with the innermost frame removed")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:78-79
+  78 def $exit_i(IC) = IC[ .LOCAL.FRAMES = frame_t* ]
+  79   -- if IC.LOCAL.FRAMES = frame_h :: frame_t*
+
+[061] $enter_path_i (function, original $enter_path_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:85-86
+  85 dec $enter_path_i(instContext, id) : instContext
+  86   hint(prose_in %0 "with" %1 "added to the path")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:88-88
+  88 def $enter_path_i(IC, id) = IC[ .PATH = IC.PATH ++ id ]
+
+[062] $inherit_i (function, original $inherit_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:94-95
+  94 dec $inherit_i(cursor, instContext) : instContext
+  95   hint(prose_in "an instantiation context same as" %1 "up to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:97-104
+  97 def $inherit_i(GLOBAL, IC)
+  98   = IC[ .BLOCK = blockInstLayer ][ .LOCAL = localInstLayer ]
+  99   -- if blockInstLayer = { TYPE $empty_theta,
+ 100                            CALLABLE $empty_callableDefEnv,
+ 101                            STATE $empty_stateEnv,
+ 102                            FRAME $empty_frame }
+ 103   -- if localInstLayer = { TYPE $empty_theta,
+ 104                            FRAMES ([ $empty_frame ]) }
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:105-107
+ 105 def $inherit_i(BLOCK, IC) = IC[ .LOCAL = localInstLayer ]
+ 106   -- if localInstLayer = { TYPE $empty_theta,
+ 107                            FRAMES ([ $empty_frame ]) }
+clause 2: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:108-108
+ 108 def $inherit_i(LOCAL, IC) = IC
+
+[063] $add_var_i (function, original $add_var_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:116-117
+ 116 dec $add_var_i(cursor, instContext, id, value): instContext
+ 117   hint(prose_in %1 "where" %2 "to" %3 "is added to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:121-123
+ 121 def $add_var_i(GLOBAL, IC, id, value) = IC[ .GLOBAL.FRAME = frame ]
+ 122   -- if ~$in_set<id>(id, $dom_map<id, value>(IC.GLOBAL.FRAME))
+ 123   -- if frame = $add_map<id, value>(IC.GLOBAL.FRAME, id, value)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:124-126
+ 124 def $add_var_i(BLOCK, IC, id, value) = IC[ .BLOCK.FRAME = frame ]
+ 125   -- if ~$in_set<id>(id, $dom_map<id, value>(IC.BLOCK.FRAME))
+ 126   -- if frame = $add_map<id, value>(IC.BLOCK.FRAME, id, value)
+clause 2: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:127-130
+ 127 def $add_var_i(LOCAL, IC, id, value) = IC[ .LOCAL.FRAMES = frame_h' :: frame_t* ]
+ 128   -- if IC.LOCAL.FRAMES = frame_h :: frame_t*
+ 129   -- if ~$in_set<id>(id, $dom_map<id, value>(frame_h))
+ 130   -- if frame_h' = $add_map<id, value>(frame_h, id, value)
+
+[064] $add_vars_i (function, original $add_vars_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:118-119
+ 118 dec $add_vars_i(cursor, instContext, id*, value*): instContext
+ 119   hint(prose_in %1 "where each of" %2 "to each of" %3 "are added to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:132-132
+ 132 def $add_vars_i(p, IC, eps, eps) = IC
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:133-135
+ 133 def $add_vars_i(p, IC, id_h :: id_t*, value_h :: value_t*) = IC''
+ 134   -- if IC' = $add_var_i(p, IC, id_h, value_h)
+ 135   -- if IC'' = $add_vars_i(p, IC', id_t*, value_t*)
+
+[065] $add_typeDef_i (function, original $add_typeDef_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:139-140
+ 139 dec $add_typeDef_i(cursor, instContext, typeId, typeDefIR) : instContext
+ 140   hint(prose_in %1 "where" %2 "to" %3 "is added to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:142-145
+ 142 def $add_typeDef_i(GLOBAL, IC, typeId, typeDefIR)
+ 143   = IC[ .GLOBAL.TYPE = typeDefEnv ]
+ 144   -- if typeDefEnv
+ 145       = $add_map<typeId, typeDefIR>(IC.GLOBAL.TYPE, typeId, typeDefIR)
+
+[066] $add_parserState_i (function, original $add_parserState_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:149-150
+ 149 dec $add_parserState_i(instContext, nameIR, parserStateIR) : instContext
+ 150   hint(prose_in %0 "where" %1 "to" %2 "is added")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:152-158
+ 152 def $add_parserState_i(IC, nameIR, parserStateIR)
+ 153   = IC[ .BLOCK.STATE = stateEnv ]
+ 154   -- if ~$in_set<nameIR>(
+ 155           nameIR,
+ 156           $dom_map<nameIR, parserStateIR>(IC.BLOCK.STATE))
+ 157   -- if stateEnv
+ 158       = $add_map<nameIR, parserStateIR>(IC.BLOCK.STATE, nameIR, parserStateIR)
+
+[067] $add_type_i (function, original $add_type_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:162-162
+ 162 dec $add_type_i(cursor, instContext, typeId, typeIR) : instContext
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:165-166
+ 165 def $add_type_i(BLOCK, IC, typeId, typeIR) = IC[ .BLOCK.TYPE = theta ]
+ 166   -- if theta = $add_map<typeId, typeIR>(IC.BLOCK.TYPE, typeId, typeIR)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:167-168
+ 167 def $add_type_i(LOCAL, IC, typeId, typeIR) = IC[ .LOCAL.TYPE = theta ]
+ 168   -- if theta = $add_map<typeId, typeIR>(IC.LOCAL.TYPE, typeId, typeIR)
+
+[068] $add_types_i (function, original $add_types_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:163-163
+ 163 dec $add_types_i(cursor, instContext, typeId*, typeIR*) : instContext
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:170-170
+ 170 def $add_types_i(p, IC, eps, eps) = IC
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:171-173
+ 171 def $add_types_i(p, IC, typeId_h :: typeId_t*, typeIR_h :: typeIR_t*) =
+ 172     $add_types_i(p, IC', typeId_t*, typeIR_t*)
+ 173   -- if IC' = $add_type_i(p, IC, typeId_h, typeIR_h)
+
+[069] $add_callableDef_overload_i (function, original $add_callableDef_overload_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:177-179
+ 177 dec $add_callableDef_overload_i(cursor, instContext, callableId, callableDef)
+ 178   : instContext
+ 179   hint(prose_in %1 "where" %2 "to" %3 "is added as an overloaded callable to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181-185
+ 181 def $add_callableDef_overload_i(GLOBAL, IC, callableId, callableDef)
+ 182   = IC[ .GLOBAL.CALLABLE = callableDefEnv ]
+ 183   -- if ~$in_set<callableId>(callableId, $dom_map<callableId, callableDef>(IC.GLOBAL.CALLABLE))
+ 184   -- if callableDefEnv
+ 185       = $add_map<callableId, callableDef>(IC.GLOBAL.CALLABLE, callableId, callableDef)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:186-190
+ 186 def $add_callableDef_overload_i(BLOCK, IC, callableId, callableDef)
+ 187   = IC[ .BLOCK.CALLABLE = callableDefEnv ]
+ 188   -- if ~$in_set<callableId>(callableId, $dom_map<callableId, callableDef>(IC.BLOCK.CALLABLE))
+ 189   -- if callableDefEnv
+ 190     = $add_map<callableId, callableDef>(IC.BLOCK.CALLABLE, callableId, callableDef)
+
+[070] $add_callableDef_non_overload_i (function, original $add_callableDef_non_overload_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:192-194
+ 192 dec $add_callableDef_non_overload_i(cursor, instContext, callableId, callableDef)
+ 193   : instContext
+ 194   hint(prose_in %1 "where" %2 "to" %3 "is added as a non-overloaded callable to the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:196-202
+ 196 def $add_callableDef_non_overload_i(GLOBAL, IC, callableId, callableDef)
+ 197   = IC[ .GLOBAL.CALLABLE = callableDefEnv ]
+ 198   -- if id `( _ `) = callableId
+ 199   -- if `{ (id_k `( _ `))* `} = $dom_map<callableId, callableDef>(IC.GLOBAL.CALLABLE)
+ 200   -- if ~$in_set<id>(id, `{ id_k* `})
+ 201   -- if callableDefEnv
+ 202       = $add_map<callableId, callableDef>(IC.GLOBAL.CALLABLE, callableId, callableDef)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:203-209
+ 203 def $add_callableDef_non_overload_i(BLOCK, IC, callableId, callableDef)
+ 204   = IC[ .BLOCK.CALLABLE = callableDefEnv ]
+ 205   -- if id `( _ `) = callableId
+ 206   -- if `{ (id_k `( _ `))* `} = $dom_map<callableId, callableDef>(IC.BLOCK.CALLABLE)
+ 207   -- if ~$in_set<id>(id, `{ id_k* `})
+ 208   -- if callableDefEnv
+ 209       = $add_map<callableId, callableDef>(IC.BLOCK.CALLABLE, callableId, callableDef)
+
+[071] $find_callableDef_non_overload_i (function, original $find_callableDef_non_overload_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:213-215
+ 213 dec $find_callableDef_non_overload_i(cursor, instContext, prefixedNameIR)
+ 214   : (cursor, callableId, callableDef)?
+ 215   hint(prose_in "the non-overloaded callable definition of" %2 "from the" %0 "layer of" %1)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:217-219
+ 217 def $find_callableDef_non_overload_i(p, IC, '.' nameIR)
+ 218   = eps
+ 219   -- if eps = $find_non_overloaded<callableDef>(IC.GLOBAL.CALLABLE, nameIR)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:220-222
+ 220 def $find_callableDef_non_overload_i(p, IC, '.' nameIR)
+ 221   = (GLOBAL, callableId, callableDef)
+ 222   -- if (callableId, callableDef) = $find_non_overloaded<callableDef>(IC.GLOBAL.CALLABLE, nameIR)
+clause 2: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:223-224
+ 223 def $find_callableDef_non_overload_i(GLOBAL, IC, _NAME nameIR)
+ 224   = $find_callableDef_non_overload_i(GLOBAL, IC, '.' nameIR)
+clause 3: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:225-228
+ 225 def $find_callableDef_non_overload_i(BLOCK, IC, _NAME nameIR)
+ 226   = (BLOCK, callableId, callableDef)
+ 227   -- if (callableId, callableDef)
+ 228       = $find_non_overloaded<callableDef>(IC.BLOCK.CALLABLE, nameIR)
+clause 4: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:229-232
+ 229 def $find_callableDef_non_overload_i(BLOCK, IC, _NAME nameIR)
+ 230   = $find_callableDef_non_overload_i(GLOBAL, IC, _NAME nameIR)
+ 231   -- if eps
+ 232       = $find_non_overloaded<callableDef>(IC.BLOCK.CALLABLE, nameIR)
+clause 5: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:233-234
+ 233 def $find_callableDef_non_overload_i(LOCAL, IC, _NAME nameIR)
+ 234   = $find_callableDef_non_overload_i(BLOCK, IC, _NAME nameIR)
+
+[072] $add_constructorDef_i (function, original $add_constructorDef_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:238-239
+ 238 dec $add_constructorDef_i(instContext, callableId, constructorDef) : instContext
+ 239   hint(prose_in "where" %1 "to" %2 "is added to" %0)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:243-247
+ 243 def $add_constructorDef_i(IC, callableId, constructorDef)
+ 244   = IC[ .GLOBAL.CONSTRUCTOR = constructorDefEnv ]
+ 245   -- if constructorDefEnv
+ 246       = $add_map<callableId, constructorDef>(
+ 247           IC.GLOBAL.CONSTRUCTOR, callableId, constructorDef)
+
+[073] $add_constructorDefs_i (function, original $add_constructorDefs_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:240-241
+ 240 dec $add_constructorDefs_i(instContext, callableId*, constructorDef*) : instContext
+ 241   hint(prose_in "where each of" %1 "to each of" %2 "are added to" %0)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:249-249
+ 249 def $add_constructorDefs_i(IC, eps, eps) = IC
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:250-255
+ 250 def $add_constructorDefs_i(
+ 251     IC, callableId_h :: callableId_t*,
+ 252     constructorDef_h :: constructorDef_t*)
+ 253   = IC''
+ 254   -- if IC' = $add_constructorDef_i(IC, callableId_h, constructorDef_h)
+ 255   -- if IC'' = $add_constructorDefs_i(IC', callableId_t*, constructorDef_t*)
+
+[074] $find_var_i (function, original $find_var_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:263-264
+ 263 dec $find_var_i(prefixedNameIR, cursor, instContext) : value
+ 264   hint(prose_in "the value of" %0 "from the" %1 "layer of" %2)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:266-267
+ 266 def $find_var_i('.' id, p, IC) = value
+ 267   -- if value = $find_map<id, value>(IC.GLOBAL.FRAME, id)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:268-269
+ 268 def $find_var_i(_NAME id, GLOBAL, IC) = value
+ 269   -- if value = $find_map<id, value>(IC.GLOBAL.FRAME, id)
+clause 2: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:270-271
+ 270 def $find_var_i(_NAME id, BLOCK, IC) = value
+ 271   -- if value = $find_map<id, value>(IC.BLOCK.FRAME, id)
+clause 3: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:272-274
+ 272 def $find_var_i(_NAME id, BLOCK, IC)
+ 273   = $find_var_i(_NAME id, GLOBAL, IC)
+ 274   -- if eps = $find_map<id, value>(IC.BLOCK.FRAME, id)
+clause 4: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:275-276
+ 275 def $find_var_i(_NAME id, LOCAL, IC) = value
+ 276   -- if value = $find_maps<id, value>(IC.LOCAL.FRAMES, id)
+clause 5: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:277-279
+ 277 def $find_var_i(_NAME id, LOCAL, IC)
+ 278   = $find_var_i(_NAME id, BLOCK, IC)
+ 279   -- if eps = $find_maps<id, value>(IC.LOCAL.FRAMES, id)
+
+[075] $find_typeDef_i (function, original $find_typeDef_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:283-284
+ 283 dec $find_typeDef_i(cursor, instContext, prefixedNameIR) : typeDefIR?
+ 284   hint(prose_in "the type definition of" %2 "from the" %0 "layer of" %1)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:286-287
+ 286 def $find_typeDef_i(_, IC, _NAME nameIR)
+ 287   = $find_map<typeId, typeDefIR>(IC.GLOBAL.TYPE, nameIR)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:288-289
+ 288 def $find_typeDef_i(_, IC, '.' nameIR)
+ 289   = $find_map<typeId, typeDefIR>(IC.GLOBAL.TYPE, nameIR)
+
+[076] $find_constructorDef_i (function, original $find_constructorDef_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:293-295
+ 293 dec $find_constructorDef_i(instContext, prefixedNameIR, argumentIR*)
+ 294   : callResolution<constructorDef>?
+ 295   hint(prose_in "the overloaded constructor definition of" %1 `( %2 `) "in" %0)
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:297-302
+ 297 def $find_constructorDef_i(IC, _NAME nameIR, argumentIR*)
+ 298   = $find_overloaded<constructorDef>(
+ 299       IC.GLOBAL.CONSTRUCTOR,
+ 300       callTargetKey,
+ 301       def $parameterListIR_of_constructorDef)
+ 302   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:303-308
+ 303 def $find_constructorDef_i(IC, '.' nameIR, argumentIR*)
+ 304   = $find_overloaded<constructorDef>(
+ 305       IC.GLOBAL.CONSTRUCTOR,
+ 306       callTargetKey,
+ 307       def $parameterListIR_of_constructorDef)
+ 308   -- if callTargetKey = $callTargetKey(nameIR, argumentIR*)
+
+[077] $subst_type_i (function, original $subst_type_i)
+declaration: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:314-315
+ 314 dec $subst_type_i(cursor, instContext, typeIR) : typeIR
+ 315   hint(prose_in %2 "substituted by bound type variables in" %1 "from the" %0 "layer")
+clause 0: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:317-317
+ 317 def $subst_type_i(GLOBAL, IC, typeIR) = typeIR
+clause 1: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:318-320
+ 318 def $subst_type_i(BLOCK, IC, typeIR) = typeIR_subst
+ 319   -- if theta = IC.BLOCK.TYPE
+ 320   -- if typeIR_subst = $subst_typeIR(theta, typeIR)
+clause 2: spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:321-325
+ 321 def $subst_type_i(LOCAL, IC, typeIR) = typeIR_subst
+ 322   -- if theta_block = IC.BLOCK.TYPE
+ 323   -- if theta_local = IC.LOCAL.TYPE
+ 324   -- if theta = $extend_map<typeId, typeIR>(theta_block, theta_local)
+ 325   -- if typeIR_subst = $subst_typeIR(theta, typeIR)
+
+[078] Expr_inst (relation, original Expr_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:5-10
+   5 relation Expr_inst:
+   6   cursor instContext store |- typedExpressionIR : store value
+   7   hint(input %0 %1 %2 %3)
+   8   hint(prose_in "compile-time evaluation of" %3#
+   9                 ", under context" %1 "and store" %2 "at" %0)
+  10   hint(prose_out "store" %4 "and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:17-20
+  17 rule Expr_inst/booleanLiteral:
+  18   p IC STO |- booleanLiteral '#' _ : STO boolValue
+  19   -- if boolValue
+  20       = $ite<boolValue>(booleanLiteral = TRUE, _B true, _B false)
+clause 1: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:22-23
+  22 rule Expr_inst/integerLiteral:
+  23   p IC STO |- integerLiteral '#' _ : STO integerLiteral
+clause 2: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:25-26
+  25 rule Expr_inst/stringLiteral:
+  26   p IC STO |- stringLiteral '#' _ : STO stringLiteral
+clause 3: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:32-34
+  32 rule Expr_inst/referenceExpressionIR:
+  33   p IC STO |- prefixedNameIR '#' _ : STO value
+  34   -- if value = $find_var_i(prefixedNameIR, p, IC)
+clause 4: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:38-39
+  38 rule Expr_inst/defaultExpressionIR:
+  39   p IC STO |- '...' '#' _ : STO DEFAULT
+clause 5: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:44-46
+  44 rule Expr_inst/unaryExpressionIR:
+  45   p IC STO_0 |- (unop typedExpressionIR) '#' _ : STO_1 $un_op(unop, value)
+  46   -- Expr_inst: p IC STO_0 |- typedExpressionIR : STO_1 value
+clause 6: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:53-58
+  53 rule Expr_inst/non-short-circuit:
+  54   p IC STO_0 |- (typedExpressionIR_l binop typedExpressionIR_r) '#' _
+  55             : STO_2 $bin_op(binop, value_l, value_r)
+  56   -- if ~(binop <- [ '&&', '||' ])
+  57   -- Expr_inst: p IC STO_0 |- typedExpressionIR_l : STO_1 value_l
+  58   -- Expr_inst: p IC STO_1 |- typedExpressionIR_r : STO_2 value_r
+clause 7: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:60-63
+  60 rule Expr_inst/land-false:
+  61   p IC STO_0 |- (typedExpressionIR_l '&&' typedExpressionIR_r) '#' _
+  62             : STO_1 (_B false)
+  63   -- Expr_inst: p IC STO_0 |- typedExpressionIR_l : STO_1 (_B false)
+clause 8: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:65-69
+  65 rule Expr_inst/land-true:
+  66   p IC STO_0 |- (typedExpressionIR_l '&&' typedExpressionIR_r) '#' _
+  67             : STO_2 value_r
+  68   -- Expr_inst: p IC STO_0 |- typedExpressionIR_l : STO_1 (_B true)
+  69   -- Expr_inst: p IC STO_1 |- typedExpressionIR_r : STO_2 value_r
+clause 9: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:71-74
+  71 rule Expr_inst/lor-true:
+  72   p IC STO_0 |- (typedExpressionIR_l '||' typedExpressionIR_r) '#' _
+  73             : STO_1 (_B true)
+  74   -- Expr_inst: p IC STO_0 |- typedExpressionIR_l : STO_1 (_B true)
+clause 10: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:76-80
+  76 rule Expr_inst/lor-false:
+  77   p IC STO_0 |- (typedExpressionIR_l '||' typedExpressionIR_r) '#' _
+  78             : STO_2 value_r
+  79   -- Expr_inst: p IC STO_0 |- typedExpressionIR_l : STO_1 (_B false)
+  80   -- Expr_inst: p IC STO_1 |- typedExpressionIR_r : STO_2 value_r
+clause 11: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:88-93
+  88 rule Expr_inst/true:
+  89   p IC STO_0 |- (typedExpressionIR_cond '?' typedExpressionIR_true
+  90                                         ':' typedExpressionIR_false) '#' _
+  91             : STO_2 value_true
+  92   -- Expr_inst: p IC STO_0 |- typedExpressionIR_cond : STO_1 (_B true)
+  93   -- Expr_inst: p IC STO_1 |- typedExpressionIR_true : STO_2 value_true
+clause 12: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:95-100
+  95 rule Expr_inst/false:
+  96   p IC STO_0 |- (typedExpressionIR_cond '?' typedExpressionIR_true
+  97                                         ':' typedExpressionIR_false) '#' _
+  98             : STO_2 value_false
+  99   -- Expr_inst: p IC STO_0 |- typedExpressionIR_cond : STO_1 (_B false)
+ 100   -- Expr_inst: p IC STO_1 |- typedExpressionIR_false : STO_2 value_false
+clause 13: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:106-109
+ 106 rule Expr_inst/castExpressionIR:
+ 107   p IC STO_0 |- (`( typeIR `) typedExpressionIR) '#' _ : STO_1 value_cast
+ 108   -- Expr_inst: p IC STO_0 |- typedExpressionIR : STO_1 value
+ 109   -- if value_cast = $cast_op(typeIR, value)
+clause 14: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:117-118
+ 117 rule Expr_inst/invalidHeaderExpressionIR:
+ 118   p IC STO |- '{#}' '#' _ : STO '{#}'
+clause 15: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:126-129
+ 126 rule Expr_inst/non-default:
+ 127   p IC STO_0 |- (SEQ `{ typedExpressionListIR `}) '#' _
+ 128             : STO_1 (SEQ `( value* `))
+ 129   -- Exprs_inst: p IC STO_0 |- typedExpressionListIR : STO_1 value*
+clause 16: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:131-134
+ 131 rule Expr_inst/default:
+ 132   p IC STO_0 |- (SEQ `{ typedExpressionListIR ',' '...' `}) '#' _
+ 133             : STO_1 (SEQ `( value* ',' '...' `))
+ 134   -- Exprs_inst: p IC STO_0 |- typedExpressionListIR : STO_1 value*
+clause 17: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:143-146
+ 143 rule Expr_inst/non-default:
+ 144   p IC STO_0 |- (RECORD `{ (nameIR '=' typedExpressionIR)* `}) '#' _
+ 145             : STO_1 (RECORD `{ (value nameIR ';')* `})
+ 146   -- Exprs_inst: p IC STO_0 |- typedExpressionIR* : STO_1 value*
+clause 18: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:148-151
+ 148 rule Expr_inst/default:
+ 149   p IC STO_0 |- (RECORD `{ (nameIR '=' typedExpressionIR)* ',' '...' `}) '#' _
+ 150             : STO_1 (RECORD `{ (value nameIR ';')* ',' '...' `})
+ 151   -- Exprs_inst: p IC STO_0 |- typedExpressionIR* : STO_1 value*
+clause 19: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:160-163
+ 160 rule Expr_inst/errorAccessExpressionIR:
+ 161   p IC STO |- (ERROR '.' nameIR) '#' _ : STO value_error
+ 162   -- if nameIR_error = "error." ++ nameIR
+ 163   -- if value_error = $find_var_i(_NAME nameIR_error, p, IC)
+clause 20: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:172-176
+ 172 rule Expr_inst/enum:
+ 173   p IC STO |- ((TYPE prefixedNameIR) '.' nameIR) '#' _
+ 174           : STO (typeId '.' nameIR)
+ 175   -- if ENUM typeId `{ _ `}
+ 176       = $find_typeDef_i(p, IC, prefixedNameIR)
+clause 21: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:178-183
+ 178 rule Expr_inst/serenum:
+ 179   p IC STO |- ((TYPE prefixedNameIR) '.' nameIR) '#' _
+ 180           : STO (typeId '.' nameIR '.' value)
+ 181   -- if ENUM typeId `< _ `> `{ (id_member '=' value_member ';')* `}
+ 182       = $find_typeDef_i(p, IC, prefixedNameIR)
+ 183   -- if value = $assoc_<nameIR, value>(nameIR, (id_member, value_member)*)
+clause 22: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:189-194
+ 189 rule Expr_inst/header-stack-size:
+ 190   p IC STO |- (typedExpressionIR_base '.' nameIR) '#' _
+ 191             : STO (D n_size)
+ 192   -- if typeIR_base = $type_of_typedExpressionIR(typedExpressionIR_base)
+ 193   -- if _ `[ n_size `] = $unroll_typeIR(typeIR_base)
+ 194   -- if nameIR = "size"
+clause 23: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:196-201
+ 196 rule Expr_inst/struct:
+ 197   p IC STO_0 |- (typedExpressionIR_base '.' nameIR) '#' _
+ 198               : STO_1 value
+ 199   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 structValue
+ 200   -- if STRUCT _ `{ (value_field id_field ';')* `} = structValue
+ 201   -- if value = $assoc_<id, value>(nameIR, (id_field, value_field)*)
+clause 24: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:203-208
+ 203 rule Expr_inst/header:
+ 204   p IC STO_0 |- (typedExpressionIR_base '.' nameIR) '#' _
+ 205               : STO_1 value
+ 206   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 headerValue
+ 207   -- if HEADER _ `{ _ ';' (value_field id_field ';')* `} = headerValue
+ 208   -- if value = $assoc_<id, value>(nameIR, (id_field, value_field)*)
+clause 25: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:210-215
+ 210 rule Expr_inst/header-union:
+ 211   p IC STO_0 |- (typedExpressionIR_base '.' nameIR) '#' _
+ 212               : STO_1 value
+ 213   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 headerUnionValue
+ 214   -- if HEADER_UNION _ `{ (value_field id_field ';')* `} = headerUnionValue
+ 215   -- if value = $assoc_<id, value>(nameIR, (id_field, value_field)*)
+clause 26: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:223-231
+ 223 rule Expr_inst/tuple:
+ 224   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_index `]) '#' _
+ 225               : STO_2 value
+ 226   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+ 227   -- Expr_inst: p IC STO_1 |- typedExpressionIR_index : STO_2 integerValue_index
+ 228   -- if TUPLE `( value_e* `) = value_base
+ 229   -- if n_index = $nat_of_integerValue(integerValue_index)
+ 230   -- if $(n_index < |value_e*|)
+ 231   -- if value = value_e*[n_index]
+clause 27: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:233-241
+ 233 rule Expr_inst/indexAccessExpressionIR-stack:
+ 234   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_index `]) '#' _
+ 235               : STO_2 value
+ 236   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+ 237   -- Expr_inst: p IC STO_1 |- typedExpressionIR_index : STO_2 integerValue_index
+ 238   -- if HEADER_STACK `[ value_e* `( _ ';' _ `) `] = value_base
+ 239   -- if n_index = $nat_of_integerValue(integerValue_index)
+ 240   -- if $(n_index < |value_e*|)
+ 241   -- if value = value_e*[n_index]
+clause 28: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:250-255
+ 250 rule Expr_inst/range:
+ 251   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' _
+ 252               : STO_3 $bitacc_range_op(value_base, value_hi, value_lo)
+ 253   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+ 254   -- Expr_inst: p IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi
+ 255   -- Expr_inst: p IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo
+clause 29: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:257-262
+ 257 rule Expr_inst/offset:
+ 258   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_l ':' typedExpressionIR_w `]) '#' _
+ 259               : STO_3 $bitacc_offset_op(value_base, value_l, value_w)
+ 260   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+ 261   -- Expr_inst: p IC STO_1 |- typedExpressionIR_l : STO_2 value_l
+ 262   -- Expr_inst: p IC STO_2 |- typedExpressionIR_w : STO_3 value_w
+clause 30: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:270-284
+ 270 rule Expr_inst/callExpressionIR-constructor:
+ 271   p IC STO_0 |- ((prefixedNameIR `< typeArgumentListIR `>) `( argumentListIR `)) '#' _
+ 272             : STO_2 value_ref
+ 273   ---- ;; find and instantiate constructor
+ 274   -- Constructor_inst:
+ 275       p IC |- prefixedNameIR `< typeArgumentListIR `> `( argumentListIR `)
+ 276             : constructorDef `< typeArgumentListIR_inst `> `( '#' id_default* '#' id_optional* `)
+ 277   -- Constructor_call:
+ 278       p IC STO_0 |- constructorDef `< typeArgumentListIR_inst `>
+ 279                       `( argumentListIR '#' id_default* '#' id_optional* `)
+ 280                   : STO_1 object
+ 281   ---- ;; add object to caller store
+ 282   -- if STO_2 = $add_store(STO_1, IC.PATH, object)
+ 283   ---- ;; create reference value
+ 284   -- if value_ref = REF IC.PATH
+clause 31: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:297-302
+ 297 rule Expr_inst/expression:
+ 298   p IC STO |- ((typedExpressionIR_base '.' nameIR) `< _ `> `( _ `)) '#' _
+ 299             : STO $sizeof(typeIR_base, nameIR)
+ 300   -- if _ '#' `( typeIR_base _ `) = typedExpressionIR_base
+ 301   -- if nameIR <- [ "minSizeInBits", "minSizeInBytes",
+ 302                     "maxSizeInBits", "maxSizeInBytes" ]
+clause 32: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:304-311
+ 304 rule Expr_inst/type-monomorphic:
+ 305   p IC STO |- ((TYPE prefixedNameIR '.' nameIR) `< _ `> `( _ `)) '#' _
+ 306             : STO $sizeof(typeIR_base, nameIR)
+ 307   -- if typeDefIR_base = $find_typeDef_i(p, IC, prefixedNameIR)
+ 308   -- if $is_monomorphic_typeDefIR(typeDefIR_base)
+ 309   -- if typeIR_base = $typeIR_of_typeDefIR(typeDefIR_base)
+ 310   -- if nameIR <- [ "minSizeInBits", "minSizeInBytes",
+ 311                     "maxSizeInBits", "maxSizeInBytes" ]
+clause 33: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:313-321
+ 313 rule Expr_inst/type-polymorphic:
+ 314   p IC STO |- ((TYPE prefixedNameIR '.' nameIR) `< _ `> `( _ `)) '#' _
+ 315             : STO $sizeof(typeIR_base, nameIR)
+ 316   -- if typeDefIR_base = $find_typeDef_i(p, IC, prefixedNameIR)
+ 317   -- if ~$is_monomorphic_typeDefIR(typeDefIR_base)
+ 318   -- if (eps, eps) = $typeParameterListIR_of_typeDefIR(typeDefIR_base)
+ 319   -- if typeIR_base = $typeIR_of_typeDefIR(typeDefIR_base)
+ 320   -- if nameIR <- [ "minSizeInBits", "minSizeInBytes",
+ 321                     "maxSizeInBits", "maxSizeInBytes" ]
+clause 34: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:326-333
+ 326 rule Expr_inst/callExpressionIR-parenthesized:
+ 327   p IC STO_0 |- ((`( callableTargetIR `)) `< typeArgumentListIR `> `( argumentListIR `))
+ 328                 '#' expressionNoteIR
+ 329               : STO_1 value
+ 330     -- Expr_inst:
+ 331         p IC STO_0 |- (callableTargetIR `< typeArgumentListIR `> `( argumentListIR `))
+ 332                       '#' expressionNoteIR
+ 333                     : STO_1 value
+clause 35: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:338-340
+ 338 rule Expr_inst/parenthesizedExpressionIR:
+ 339   p IC STO_0 |- (`( typedExpressionIR `)) '#' _ : STO_1 value
+ 340   -- Expr_inst: p IC STO_0 |- typedExpressionIR : STO_1 value
+
+[079] Exprs_inst (relation, original Exprs_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:12-17
+  12 relation Exprs_inst:
+  13   cursor instContext store |- typedExpressionIR* : store value*
+  14   hint(input %0 %1 %2 %3)
+  15   hint(prose_in "compile-time evaluation of" %3#
+  16                 ", under context" %1 "and store" %2 "at" %0)
+  17   hint(prose_out "store" %4 "and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:349-350
+ 349 rule Exprs_inst/nil:
+ 350   p IC STO |- eps : STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:352-356
+ 352 rule Exprs_inst/cons:
+ 353   p IC STO_0 |- typedExpressionIR_h :: typedExpressionIR_t*
+ 354               : STO_2 (value_h :: value_t*)
+ 355   -- Expr_inst: p IC STO_0 |- typedExpressionIR_h : STO_1 value_h
+ 356   -- Exprs_inst: p IC STO_1 |- typedExpressionIR_t* : STO_2 value_t*
+
+[080] Argument_inst (relation, original Argument_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:23-28
+  23 relation Argument_inst:
+  24   cursor instContext store |- argumentIR : store value
+  25   hint(input %0 %1 %2 %3)
+  26   hint(prose_in "compile-time evaluation of" %3#
+  27                 ", under context" %1 "and store" %2 "at" %0)
+  28   hint(prose_out "store" %4 "and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:9-11
+   9 rule Argument_inst/typedExpressionIR:
+  10   p IC STO_0 |- typedExpressionIR : STO_1 value
+  11   -- Expr_inst: p IC STO_0 |- typedExpressionIR : STO_1 value
+clause 1: spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:15-17
+  15 rule Argument_inst/nameIR-typedExpressionIR:
+  16   p IC STO_0 |- nameIR '=' typedExpressionIR : STO_1 value
+  17   -- Expr_inst: p IC STO_0 |- typedExpressionIR : STO_1 value
+
+[081] DirectApplicationStmt_inst (relation, original DirectApplicationStmt_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:34-40
+  34 relation DirectApplicationStmt_inst:
+  35   cursor instContext store |- directApplicationStatementIR
+  36                             : store constantDeclarationIR callStatementIR
+  37   hint(input %0 %1 %2 %3)
+  38   hint(prose_in "compile-time evaluation of" %3#
+  39                 ", under context" %1 "and store" %2 "at" %0)
+  40   hint(prose_out "store" %4 "and desugared" %5#"," %6)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:26-56
+  26 rule DirectApplicationStmt_inst:
+  27   p IC STO_0 |- constructorTargetIR '.' APPLY `( argumentListIR `) ';'
+  28               : STO_2 constantDeclarationIR callStatementIR
+  29   ---- ;; find and instantiate constructor
+  30   -- if prefixedNameIR `< typeArgumentListIR `>
+  31       = constructorTargetIR
+  32   -- Constructor_inst:
+  33       p IC |- prefixedNameIR `< typeArgumentListIR `> `( eps `)
+  34             : constructorDef `< typeArgumentListIR_inst `> `( '#' id_default* '#' id_optional* `)
+  35   -- if typeId = $flatten_prefixedNameIR(prefixedNameIR)
+  36   -- if IC_callee = $enter_path_i(IC, typeId)
+  37   -- Constructor_call:
+  38       p IC_callee STO_0 |- constructorDef `< typeArgumentListIR_inst `>
+  39                             `( eps '#' id_default* '#' id_optional* `)
+  40                          : STO_1 object
+  41   ---- ;; assign new typeId with random string appended
+  42   -- if typeId_fresh = $fresh_typeId()
+  43   -- if typeIR = _NAME typeId
+  44   -- if nameIR = $concat_text([ typeId, "_", typeId_fresh])
+  45   ---- ;; add object to store
+  46   -- if objectId = IC.PATH ++ typeId
+  47   -- if STO_2 = $add_store(STO_1, objectId, object)
+  48   ---- ;; replace with constant declaration and call statement
+  49   -- if constantDeclarationIR
+  50       = _EMPTY CONST typeIR nameIR ('=' _VALUE (REF objectId)) ';'
+  51   -- if typedExpressionIR_base
+  52       = (_NAME nameIR) '#' `( typeIR CTK `)
+  53   -- if callableTargetIR
+  54       = typedExpressionIR_base '.' "apply"
+  55   -- if callStatementIR
+  56       = callableTargetIR `< typeArgumentListIR_inst `> `( argumentListIR `) ';'
+
+[082] Stmt_inst (relation, original Stmt_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:42-48
+  42 relation Stmt_inst:
+  43   cursor instContext store |- statementIR
+  44                             : instContext store statementIR
+  45   hint(input %0 %1 %2 %3)
+  46   hint(prose_in "compile-time evaluation of" %3#
+  47                 ", under context" %1 "and store" %2 "at" %0)
+  48   hint(prose_out "context" %4#", store" %5#", and" %6)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:9-10
+   9 rule Stmt_inst/emptyStatementIR:
+  10   p IC STO |- emptyStatementIR : IC STO emptyStatementIR
+clause 1: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:14-15
+  14 rule Stmt_inst/assignmentStatementIR:
+  15   p IC STO |- assignmentStatementIR : IC STO assignmentStatementIR
+clause 2: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:19-20
+  19 rule Stmt_inst/callStatementIR:
+  20   p IC STO |- callStatementIR : IC STO callStatementIR
+clause 3: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:58-65
+  58 rule Stmt_inst/directApplicationStatementIR:
+  59   p IC STO_0 |- directApplicationStatementIR
+  60               : IC STO_1 blockStatementIR
+  61   -- DirectApplicationStmt_inst:
+  62       p IC STO_0 |- directApplicationStatementIR
+  63                   : STO_1 constantDeclarationIR callStatementIR
+  64   -- if blockStatementIR
+  65       = _EMPTY `{ [ constantDeclarationIR, callStatementIR ] `}
+clause 4: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:69-70
+  69 rule Stmt_inst/returnStatementIR:
+  70   LOCAL IC STO |- returnStatementIR : IC STO returnStatementIR
+clause 5: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:74-75
+  74 rule Stmt_inst/exitStatementIR:
+  75   p IC STO |- exitStatementIR : IC STO exitStatementIR
+clause 6: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:80-88
+  80 rule Stmt_inst/blockStatementIR:
+  81   LOCAL IC_0 STO_0 |- annotationList `{ blockElementStatementListIR `}
+  82                     : IC_3 STO_1
+  83                         (annotationList `{ blockElementStatementListIR_inst `})
+  84   -- if IC_1 = $enter_i(IC_0)
+  85   -- Block_inst:
+  86       IC_1 STO_0 |- annotationList `{ blockElementStatementListIR `}
+  87                   : IC_2 STO_1 (_ `{ blockElementStatementListIR_inst `})
+  88   -- if IC_3 = $exit_i(IC_2)
+clause 7: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:97-102
+  97 rule Stmt_inst/non-else:
+  98   p IC STO_0 |- IF `( typedExpressionIR_cond `) statementIR_then
+  99               : IC STO_1 (IF `( typedExpressionIR_cond `) statementIR_then_inst)
+ 100   -- Stmt_inst:
+ 101       p IC STO_0 |- statementIR_then
+ 102                   : IC_then STO_1 statementIR_then_inst
+clause 8: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:104-114
+ 104 rule Stmt_inst/else:
+ 105   p IC STO_0 |- IF `( typedExpressionIR_cond `) statementIR_then ELSE statementIR_else
+ 106               : IC STO_2
+ 107                   (IF `( typedExpressionIR_cond `) statementIR_then_inst
+ 108                    ELSE statementIR_else_inst)
+ 109   -- Stmt_inst:
+ 110       p IC STO_0 |- statementIR_then
+ 111                   : IC_then STO_1 statementIR_then_inst
+ 112   -- Stmt_inst:
+ 113       p IC STO_1 |- statementIR_else
+ 114                   : IC_else STO_2 statementIR_else_inst
+clause 9: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:124-133
+ 124 rule Stmt_inst/forStatementIR-three-clause:
+ 125   p IC STO_0 |- annotationList FOR
+ 126                   `( forInitStatementListIR ';'
+ 127                      typedExpressionIR ';'
+ 128                      forUpdateStatementListIR `) statementIR
+ 129               : IC STO_1 forStatementIR
+ 130   -- Stmt_inst: p IC STO_0 |- statementIR : IC_body STO_1 statementIR_body
+ 131   -- if forStatementIR
+ 132       = annotationList FOR `( forInitStatementListIR ';' typedExpressionIR ';'
+ 133           forUpdateStatementListIR `) statementIR_body
+clause 10: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:143-151
+ 143 rule Stmt_inst/no-annotations:
+ 144   p IC STO_0 |- annotationList FOR
+ 145                   `( typeIR nameIR IN forCollectionExpressionIR `)
+ 146                   statementIR
+ 147               : IC STO_1 forStatementIR
+ 148   -- Stmt_inst: p IC STO_0 |- statementIR : IC_body STO_1 statementIR_body
+ 149   -- if forStatementIR
+ 150       = annotationList FOR `( typeIR nameIR IN forCollectionExpressionIR `)
+ 151           statementIR_body
+clause 11: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:153-161
+ 153 rule Stmt_inst/annotations:
+ 154   p IC STO_0 |- annotationList FOR
+ 155                   `( annotationList typeIR nameIR IN forCollectionExpressionIR `)
+ 156                   statementIR
+ 157               : IC STO_1 forStatementIR
+ 158   -- Stmt_inst: p IC STO_0 |- statementIR : IC_body STO_1 statementIR_body
+ 159   -- if forStatementIR
+ 160       = annotationList FOR `( annotationList typeIR nameIR IN forCollectionExpressionIR `)
+ 161           statementIR_body
+clause 12: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:166-167
+ 166 rule Stmt_inst/breakStatementIR:
+ 167   p IC STO |- breakStatementIR : IC STO breakStatementIR
+clause 13: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:171-172
+ 171 rule Stmt_inst/continueStatementIR:
+ 172   p IC STO |- continueStatementIR : IC STO continueStatementIR
+clause 14: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:225-230
+ 225 rule Stmt_inst/switchStatementIR:
+ 226   p IC STO_0 |- SWITCH `( typedExpressionIR `) `{ switchCaseListIR `}
+ 227               : IC STO_1 (SWITCH `( typedExpressionIR `) `{ switchCaseListIR_inst `})
+ 228   ---- ;; instantiate switch cases
+ 229   -- SwitchCases_inst: p IC STO_0 |- switchCaseListIR
+ 230                                    : STO_1 switchCaseListIR_inst
+
+[083] BlockElementStmt_inst (relation, original BlockElementStmt_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:50-57
+  50 relation BlockElementStmt_inst:
+  51   instContext store |- blockElementStatementIR
+  52                       : instContext store blockElementStatementIR
+  53   hint(input %0 %1 %2)
+  54   hint(prose_in "compile-time evaluation of" %2#
+  55                 ", under context" %0#", and store" %1)
+  56   hint(prose_out "context" %3#
+  57                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:245-249
+ 245 rule BlockElementStmt_inst/constantDeclarationIR:
+ 246   IC_0 STO_0 |- constantDeclarationIR
+ 247               : IC_1 STO_0 constantDeclarationIR
+ 248   -- ConstDecl_inst:
+ 249       LOCAL IC_0 |- constantDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:251-253
+ 251 rule BlockElementStmt_inst/variableDeclarationIR:
+ 252   IC STO |- variableDeclarationIR
+ 253           : IC STO variableDeclarationIR
+clause 2: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:255-259
+ 255 rule BlockElementStmt_inst/statementIR:
+ 256   IC_0 STO_0 |- statementIR
+ 257               : IC_1 STO_1 statementIR_inst
+ 258   -- Stmt_inst: LOCAL IC_0 STO_0 |- statementIR
+ 259                                   : IC_1 STO_1 statementIR_inst
+
+[084] BlockElementStmtList_inst (relation, original BlockElementStmtList_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:59-66
+  59 relation BlockElementStmtList_inst:
+  60   instContext store |- blockElementStatementListIR
+  61                      : instContext store blockElementStatementIR*
+  62   hint(input %0 %1 %2)
+  63   hint(prose_in "compile-time evaluation of" %2#
+  64                 ", under context" %0#", and store" %1)
+  65   hint(prose_out "context" %3#
+  66                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:267-268
+ 267 rule BlockElementStmtList_inst/nil:
+ 268   IC STO |- eps : IC STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:270-279
+ 270 rule BlockElementStmtList_inst/cons:
+ 271   IC_0 STO_0 |- blockElementStatementIR_h :: blockElementStatementIR_t*
+ 272             : IC_2 STO_2 (blockElementStatementIR_h_inst
+ 273                           :: blockElementStatementIR_t_inst*)
+ 274   -- BlockElementStmt_inst:
+ 275       IC_0 STO_0 |- blockElementStatementIR_h
+ 276                   : IC_1 STO_1 blockElementStatementIR_h_inst
+ 277   -- BlockElementStmtList_inst:
+ 278       IC_1 STO_1 |- blockElementStatementIR_t*
+ 279                   : IC_2 STO_2 blockElementStatementIR_t_inst*
+
+[085] Block_inst (relation, original Block_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:68-75
+  68 relation Block_inst:
+  69   instContext store |- blockStatementIR
+  70                      : instContext store blockStatementIR
+  71   hint(input %0 %1 %2)
+  72   hint(prose_in "compile-time evaluation of" %2#
+  73                 ", under context" %0#", and store" %1)
+  74   hint(prose_out "context" %3#
+  75                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:288-293
+ 288 rule Block_inst:
+ 289   IC_0 STO_0 |- annotationList `{ blockElementStatementListIR `}
+ 290               : IC_1 STO_1 (annotationList `{ blockElementStatementListIR_inst `})
+ 291   -- BlockElementStmtList_inst:
+ 292       IC_0 STO_0 |- blockElementStatementListIR
+ 293                   : IC_1 STO_1 blockElementStatementListIR_inst
+
+[086] ExternMethod_inst (relation, original ExternMethod_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:81-83
+  81 relation ExternMethod_inst:
+  82   instContext |- externMethodPrototypeIR : instContext
+  83   hint(input %0 %1)
+clause 0: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:9-20
+   9 rule ExternMethod_inst/non-abstract:
+  10   IC_0 |- annotationList (typeIR nameIR
+  11             `< typeParameterListIR ',' typeParameterListIR_inferred `>
+  12             `( parameterListIR `)) ';'
+  13         : IC_1
+  14   ---- ;; bind extern method definition to environment
+  15   -- if callableId = $callableId_IR(nameIR, parameterListIR)
+  16   -- if externMethodDef
+  17       = EXTERN_METHOD nameIR
+  18         `< typeParameterListIR ++ typeParameterListIR_inferred `>
+  19         `( parameterListIR `) eps
+  20   -- if IC_1 = $add_callableDef_overload_i(BLOCK, IC_0, callableId, externMethodDef)
+clause 1: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:24-35
+  24 rule ExternMethod_inst/abstract:
+  25   IC_0 |- annotationList ABSTRACT (typeIR nameIR
+  26             `< typeParameterListIR ',' typeParameterListIR_inferred `>
+  27             `( parameterListIR `)) ';'
+  28         : IC_1
+  29   ---- ;; bind extern abstract method definition to environment
+  30   -- if callableId = $callableId_IR(nameIR, parameterListIR)
+  31   -- if externMethodDef
+  32       = EXTERN_METHOD ABSTRACT nameIR
+  33         `< typeParameterListIR ++ typeParameterListIR_inferred `>
+  34         `( parameterListIR `)
+  35   -- if IC_1 = $add_callableDef_overload_i(BLOCK, IC_0, callableId, externMethodDef)
+
+[087] ExternMethods_inst (relation, original ExternMethods_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:85-89
+  85 relation ExternMethods_inst:
+  86   instContext |- externMethodPrototypeIR* : instContext
+  87   hint(input %0 %1)
+  88   hint(prose_in "compile-time evaluation of" %1#", under context" %0)
+  89   hint(prose_out "context" %2)
+clause 0: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:44-45
+  44 rule ExternMethods_inst/nil:
+  45   IC |- eps : IC
+clause 1: spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:47-50
+  47 rule ExternMethods_inst/cons:
+  48   IC_0 |- externMethodPrototypeIR_h :: externMethodPrototypeIR_t* : IC_2
+  49   -- ExternMethod_inst: IC_0 |- externMethodPrototypeIR_h : IC_1
+  50   -- ExternMethods_inst: IC_1 |- externMethodPrototypeIR_t* : IC_2
+
+[088] ParserStmt_inst (relation, original ParserStmt_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:95-102
+  95 relation ParserStmt_inst:
+  96   instContext store |- parserStatementIR
+  97                      : instContext store parserStatementIR
+  98   hint(input %0 %1 %2)
+  99   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 100                 "and store" %1)
+ 101   hint(prose_out "context" %3
+ 102                  "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:9-13
+   9 rule ParserStmt_inst/constantDeclarationIR:
+  10   IC_0 STO |- constantDeclarationIR
+  11             : IC_1 STO constantDeclarationIR
+  12   -- ConstDecl_inst:
+  13       LOCAL IC_0 |- constantDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:17-19
+  17 rule ParserStmt_inst/variableDeclarationIR:
+  18   IC STO |- variableDeclarationIR
+  19           : IC STO variableDeclarationIR
+clause 2: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:23-28
+  23 rule ParserStmt_inst/emptyStatementIR:
+  24   IC_0 STO_0 |- emptyStatementIR
+  25               : IC_1 STO_1 emptyStatementIR_inst
+  26   -- Stmt_inst:
+  27       LOCAL IC_0 STO_0 |- emptyStatementIR
+  28                         : IC_1 STO_1 emptyStatementIR_inst
+clause 3: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:32-37
+  32 rule ParserStmt_inst/assignmentStatementIR:
+  33   IC_0 STO_0 |- assignmentStatementIR
+  34               : IC_1 STO_1 assignmentStatementIR_inst
+  35   -- Stmt_inst:
+  36       LOCAL IC_0 STO_0 |- assignmentStatementIR
+  37                         : IC_1 STO_1 assignmentStatementIR_inst
+clause 4: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:41-46
+  41 rule ParserStmt_inst/callStatementIR:
+  42   IC_0 STO_0 |- callStatementIR
+  43               : IC_1 STO_1 callStatementIR_inst
+  44   -- Stmt_inst:
+  45       LOCAL IC_0 STO_0 |- callStatementIR
+  46                         : IC_1 STO_1 callStatementIR_inst
+clause 5: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:52-59
+  52 rule ParserStmt_inst/directApplicationStatementIR:
+  53   IC STO_0 |- directApplicationStatementIR
+  54             : IC STO_1 parserBlockStatementIR
+  55   -- DirectApplicationStmt_inst:
+  56       LOCAL IC STO_0 |- directApplicationStatementIR
+  57                       : STO_1 constantDeclarationIR callStatementIR
+  58   -- if parserBlockStatementIR
+  59       = _EMPTY `{ [ constantDeclarationIR, callStatementIR ] `}
+clause 6: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:63-71
+  63 rule ParserStmt_inst/parserBlockStatementIR:
+  64   IC_0 STO_0 |- annotationList `{ parserStatementListIR `}
+  65               : IC_1 STO_1 parserBlockStatementIR_inst
+  66   ---- ;; instantiate inner statements
+  67   -- ParserStmts_inst:
+  68       IC_0 STO_0 |- parserStatementListIR
+  69                   : IC_1 STO_1 parserStatementListIR_inst
+  70   -- if parserBlockStatementIR_inst
+  71       = annotationList `{ parserStatementListIR_inst `}
+clause 7: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:80-85
+  80 rule ParserStmt_inst/non-else:
+  81   IC STO_0 |- IF `( typedExpressionIR_cond `) parserStatementIR_then
+  82             : IC STO_1 (IF `( typedExpressionIR_cond `) parserStatementIR_then_inst)
+  83   -- ParserStmt_inst:
+  84       IC STO_0 |- parserStatementIR_then
+  85                 : IC_then STO_1 parserStatementIR_then_inst
+clause 8: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:87-98
+  87 rule ParserStmt_inst/else:
+  88   IC STO_0 |- IF `( typedExpressionIR_cond `) parserStatementIR_then
+  89               ELSE parserStatementIR_else
+  90             : IC STO_2
+  91                 (IF `( typedExpressionIR_cond `) parserStatementIR_then_inst
+  92                  ELSE parserStatementIR_else_inst)
+  93   -- ParserStmt_inst:
+  94       IC STO_0 |- parserStatementIR_then
+  95                 : IC_then STO_1 parserStatementIR_then_inst
+  96   -- ParserStmt_inst:
+  97       IC STO_1 |- parserStatementIR_else
+  98                 : IC_else STO_2 parserStatementIR_else_inst
+
+[089] ParserStmts_inst (relation, original ParserStmts_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:104-111
+ 104 relation ParserStmts_inst:
+ 105   instContext store |- parserStatementIR*
+ 106                      : instContext store parserStatementIR*
+ 107   hint(input %0 %1 %2)
+ 108   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 109                 "and store" %1)
+ 110   hint(prose_out "context" %3
+ 111                  "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:108-109
+ 108 rule ParserStmts_inst/nil:
+ 109   IC STO |- eps : IC STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:111-117
+ 111 rule ParserStmts_inst/cons:
+ 112   IC_0 STO_0 |- parserStatementIR_h :: parserStatementIR_t*
+ 113               : IC_2 STO_2 (parserStatementIR_h_inst :: parserStatementIR_t_inst*)
+ 114   -- ParserStmt_inst: IC_0 STO_0 |- parserStatementIR_h
+ 115                                   : IC_1 STO_1 parserStatementIR_h_inst
+ 116   -- ParserStmts_inst: IC_1 STO_1 |- parserStatementIR_t*
+ 117                                    : IC_2 STO_2 parserStatementIR_t_inst*
+
+[090] ParserState_inst (relation, original ParserState_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:113-120
+ 113 relation ParserState_inst:
+ 114   instContext store |- parserStateIR
+ 115                      : instContext store
+ 116   hint(input %0 %1 %2)
+ 117   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 118                 "and store" %1)
+ 119   hint(prose_out "context" %3
+ 120                  "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:9-22
+   9 rule ParserState_inst:
+  10   IC_0 STO_0 |- parserStateIR : IC_2 STO_1
+  11   -- if annotationList STATE nameIR
+  12           `{ parserStatementListIR transitionStatementIR `}
+  13       = parserStateIR
+  14   ---- ;; instantiate parser statements
+  15   -- ParserStmts_inst:
+  16       IC_0 STO_0 |- parserStatementListIR
+  17                   : IC_1 STO_1 parserStatementListIR_inst
+  18   ---- ;; bind parser state to state environment
+  19   -- if parserStateIR_inst
+  20       = annotationList STATE nameIR
+  21           `{ parserStatementListIR_inst transitionStatementIR `}
+  22   -- if IC_2 = $add_parserState_i(IC_1, nameIR, parserStateIR_inst)
+
+[091] ParserStates_inst (relation, original ParserStates_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:122-129
+ 122 relation ParserStates_inst:
+ 123   instContext store |- parserStateIR*
+ 124                      : instContext store
+ 125   hint(input %0 %1 %2)
+ 126   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 127                 "and store" %1)
+ 128   hint(prose_out "context" %3
+ 129                  "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:31-32
+  31 rule ParserStates_inst/nil:
+  32   IC STO |- eps : IC STO
+clause 1: spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:34-40
+  34 rule ParserStates_inst/cons:
+  35   IC_0 STO_0 |- parserStateIR_h :: parserStateIR_t*
+  36               : IC_2 STO_2
+  37   -- ParserState_inst: IC_0 STO_0 |- parserStateIR_h
+  38                                    : IC_1 STO_1
+  39   -- ParserStates_inst: IC_1 STO_1 |- parserStateIR_t*
+  40                                     : IC_2 STO_2
+
+[092] ParserLocalDecl_inst (relation, original ParserLocalDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:131-138
+ 131 relation ParserLocalDecl_inst:
+ 132   instContext store |- parserLocalDeclarationIR
+ 133                      : instContext store parserLocalDeclarationIR
+ 134   hint(input %0 %1 %2)
+ 135   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 136                 "and store" %1)
+ 137   hint(prose_out "context" %3#
+ 138                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:9-13
+   9 rule ParserLocalDecl_inst/constantDeclarationIR:
+  10   IC_0 STO |- constantDeclarationIR
+  11             : IC_1 STO constantDeclarationIR
+  12   -- ConstDecl_inst:
+  13       BLOCK IC_0 |- constantDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:17-22
+  17 rule ParserLocalDecl_inst/instantiationIR:
+  18   IC_0 STO_0 |- instantiationIR
+  19               : IC_1 STO_1 constantDeclarationIR_inst
+  20   -- InstDecl_inst:
+  21       BLOCK IC_0 STO_0 |- instantiationIR
+  22                         : IC_1 STO_1 constantDeclarationIR_inst
+clause 2: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:26-28
+  26 rule ParserLocalDecl_inst/variableDeclarationIR:
+  27   IC STO |- variableDeclarationIR
+  28           : IC STO variableDeclarationIR
+clause 3: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:34-53
+  34 rule ParserLocalDecl_inst/valueSetDeclarationIR:
+  35   IC STO_0 |- annotationList VALUE_SET `< typeIR `>
+  36                   `( typedExpressionIR_size `) nameIR ';'
+  37             : IC STO_2 constantDeclarationIR
+  38   ---- ;; evaluate the size of the value set
+  39   -- Expr_inst:
+  40       BLOCK IC STO_0 |- typedExpressionIR_size
+  41                       : STO_1 integerValue_size
+  42   -- if n_size = $nat_of_integerValue(integerValue_size)
+  43   ---- ;; create the value set object
+  44   -- if typeIR_subst = $subst_type_i(BLOCK, IC, typeIR)
+  45   -- if valueSetObject
+  46       = VALUE_SET `{ eps `( n_size `) `}
+  47   ---- ;; add the value set object to the store
+  48   -- if objectId = IC.PATH ++ nameIR
+  49   -- if STO_2 = $add_store(STO_1, objectId, valueSetObject)
+  50   ---- ;; create the constant declaration
+  51   -- if typeIR_set = SET `< typeIR `>
+  52   -- if constantDeclarationIR
+  53       = _EMPTY CONST typeIR_set nameIR ('=' _VALUE (REF objectId)) ';'
+
+[093] ParserLocalDecls_inst (relation, original ParserLocalDecls_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:140-147
+ 140 relation ParserLocalDecls_inst:
+ 141   instContext store |- parserLocalDeclarationIR*
+ 142                      : instContext store parserLocalDeclarationIR*
+ 143   hint(input %0 %1 %2)
+ 144   hint(prose_in "compile-time evaluation of" %2#", under context" %0
+ 145                 "and store" %1)
+ 146   hint(prose_out "context" %3#
+ 147                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:62-63
+  62 rule ParserLocalDecls_inst/nil:
+  63   IC STO |- eps : IC STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:65-74
+  65 rule ParserLocalDecls_inst/cons:
+  66   IC_0 STO_0 |- parserLocalDeclarationIR_h :: parserLocalDeclarationIR_t*
+  67               : IC_2 STO_2 (parserLocalDeclarationIR_h_inst
+  68                             :: parserLocalDeclarationIR_t_inst*)
+  69   -- ParserLocalDecl_inst:
+  70       IC_0 STO_0 |- parserLocalDeclarationIR_h
+  71                   : IC_1 STO_1 parserLocalDeclarationIR_h_inst
+  72   -- ParserLocalDecls_inst:
+  73       IC_1 STO_1 |- parserLocalDeclarationIR_t*
+  74                   : IC_2 STO_2 parserLocalDeclarationIR_t_inst*
+
+[094] TableAction_inst (relation, original TableAction_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:153-158
+ 153 relation TableAction_inst:
+ 154   instContext store |- tableActionIR : store tableActionIR
+ 155   hint(input %0 %1 %2)
+ 156   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 157                 "and store" %1)
+ 158   hint(prose_out "store" %3 "and" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:8-25
+   8 rule TableAction_inst/name-annotation-dot-prefix:
+   9   IC STO |- annotationList tableActionReferenceIR
+  10             '#' `( parameterListIR ',' parameterListIR_control `) ';'
+  11           : STO tableActionIR
+  12   -- if tableActionReferenceIR
+  13       = prefixedNameIR _ `( argumentListIR `)
+  14   -- if (cursor, _, actionDef)
+  15       = $find_callableDef_non_overload_i(LOCAL, IC, prefixedNameIR)
+  16   -- if annotationList_actionDef ACTION nameIR `( _ `) _
+  17       = actionDef
+  18   -- if nameIR_anno = $name_annotation(annotationList_actionDef)
+  19   ---- ;; if name annotation has dot prefix, use a standalone name
+  20   -- if $starts_with(nameIR_anno, ".")
+  21   -- if controlPlaneNameIR = $strip_prefix(nameIR_anno, ".")
+  22   -- if tableActionReferenceIR'
+  23       = prefixedNameIR controlPlaneNameIR `( argumentListIR `)
+  24   -- if tableActionIR = annotationList tableActionReferenceIR'
+  25         '#' `( parameterListIR ',' parameterListIR_control `) ';'
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:27-48
+  27 rule TableAction_inst/name-annotation:
+  28   IC STO |- annotationList tableActionReferenceIR
+  29             '#' `( parameterListIR ',' parameterListIR_control `) ';'
+  30           : STO tableActionIR
+  31   -- if tableActionReferenceIR
+  32       = prefixedNameIR _ `( argumentListIR `)
+  33   -- if (cursor, _, actionDef)
+  34       = $find_callableDef_non_overload_i(LOCAL, IC, prefixedNameIR)
+  35   -- if annotationList_actionDef ACTION nameIR `( _ `) _
+  36       = actionDef
+  37   -- if nameIR_anno = $name_annotation(annotationList_actionDef)
+  38   -- if ~$starts_with(nameIR_anno, ".")
+  39   -- if controlPlaneNameIR
+  40       = $ite<controlPlaneNameIR>(
+  41           cursor = GLOBAL,
+  42           nameIR_anno,
+  43           $join_text(IC.PATH ++ nameIR_anno, ".")
+  44         )
+  45   -- if tableActionReferenceIR'
+  46       = prefixedNameIR controlPlaneNameIR `( argumentListIR `)
+  47   -- if tableActionIR = annotationList tableActionReferenceIR'
+  48         '#' `( parameterListIR ',' parameterListIR_control `) ';'
+clause 2: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:50-71
+  50 rule TableAction_inst/no-name-annotation:
+  51   IC STO |- annotationList tableActionReferenceIR
+  52             '#' `( parameterListIR ',' parameterListIR_control `) ';'
+  53           : STO tableActionIR
+  54   -- if tableActionReferenceIR
+  55       = prefixedNameIR _ `( argumentListIR `)
+  56   -- if (cursor, _, actionDef)
+  57       = $find_callableDef_non_overload_i(LOCAL, IC, prefixedNameIR)
+  58   -- if annotationList_actionDef ACTION nameIR `( _ `) _
+  59       = actionDef
+  60   ---- ;; todo
+  61   -- if eps = $name_annotation(annotationList_actionDef)
+  62   -- if controlPlaneNameIR
+  63       = $ite<controlPlaneNameIR>(
+  64           cursor = GLOBAL,
+  65           nameIR,
+  66           $join_text(IC.PATH ++ nameIR, ".")
+  67         )
+  68   -- if tableActionReferenceIR'
+  69       = prefixedNameIR controlPlaneNameIR `( argumentListIR `)
+  70   -- if tableActionIR = annotationList tableActionReferenceIR'
+  71         '#' `( parameterListIR ',' parameterListIR_control `) ';'
+
+[095] TableActions_inst (relation, original TableActions_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:160-166
+ 160 relation TableActions_inst:
+ 161   instContext store |- tableActionIR*
+ 162                      : store tableActionIR*
+ 163   hint(input %0 %1 %2)
+ 164   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 165                 "and store" %1)
+ 166   hint(prose_out "store" %3 "and" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:81-82
+  81 rule TableActions_inst/nil:
+  82   IC STO |- eps : STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:84-90
+  84 rule TableActions_inst/cons:
+  85   IC STO_0 |- tableActionIR_h :: tableActionIR_t*
+  86             : STO_1 (tableActionIR_h_inst :: tableActionIR_t_inst*)
+  87   -- TableAction_inst:
+  88       IC STO_0 |- tableActionIR_h : STO_1 tableActionIR_h_inst
+  89   -- TableActions_inst:
+  90       IC STO_1 |- tableActionIR_t* : STO_2 tableActionIR_t_inst*
+
+[096] TableProperty_inst (relation, original TableProperty_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:168-174
+ 168 relation TableProperty_inst:
+ 169   instContext store |- tablePropertyIR
+ 170                      : store tablePropertyIR
+ 171   hint(input %0 %1 %2)
+ 172   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 173                 "and store" %1)
+ 174   hint(prose_out "store" %3 "and" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:101-102
+ 101 rule TableProperty_inst/tableKeysPropertyIR:
+ 102   IC STO |- tableKeysPropertyIR : STO tableKeysPropertyIR
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:106-111
+ 106 rule TableProperty_inst/tableActionsPropertyIR:
+ 107   IC STO_0 |- ACTIONS '=' `{ tableActionListIR `}
+ 108           : STO_1 tableActionsPropertyIR
+ 109   -- TableActions_inst:
+ 110       IC STO_0 |- tableActionListIR : STO_1 tableActionListIR_inst
+ 111   -- if tableActionsPropertyIR = ACTIONS '=' `{ tableActionListIR_inst `}
+clause 2: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:115-116
+ 115 rule TableProperty_inst/tableDefaultActionPropertyIR:
+ 116   IC STO |- tableDefaultActionPropertyIR : STO tableDefaultActionPropertyIR
+clause 3: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:120-121
+ 120 rule TableProperty_inst/tableEntriesPropertyIR:
+ 121   IC STO |- tableEntriesPropertyIR : STO tableEntriesPropertyIR
+clause 4: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:127-134
+ 127 rule TableProperty_inst/custom:
+ 128   IC STO_0 |- annotationList constOptIR CUSTOM nameIR ('=' typedExpressionIR) ';'
+ 129             : STO_1 tableCustomPropertyIR_inst
+ 130   ---- ;; instantiate expression and replace custom property with evaluated result
+ 131   -- if IC_inner = $enter_path_i(IC, nameIR)
+ 132   -- Expr_inst: LOCAL IC_inner STO_0 |- typedExpressionIR : STO_1 value
+ 133   -- if tableCustomPropertyIR_inst
+ 134       = annotationList constOptIR CUSTOM_CONST nameIR ('=' _VALUE value) ';'
+clause 5: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:136-140
+ 136 rule TableProperty_inst/custom-const:
+ 137   IC STO |- annotationList constOptIR CUSTOM_CONST nameIR constantInitializerIR ';'
+ 138           : STO tableCustomPropertyIR_inst
+ 139   -- if tableCustomPropertyIR_inst
+ 140       = annotationList constOptIR CUSTOM_CONST nameIR constantInitializerIR ';'
+
+[097] TableProperties_inst (relation, original TableProperties_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:176-182
+ 176 relation TableProperties_inst:
+ 177   instContext store |- tablePropertyIR*
+ 178                      : store tablePropertyIR*
+ 179   hint(input %0 %1 %2)
+ 180   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 181                 "and store" %1)
+ 182   hint(prose_out "store" %3 "and" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:150-151
+ 150 rule TableProperties_inst/nil:
+ 151   IC STO |- eps : STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:153-159
+ 153 rule TableProperties_inst/cons:
+ 154   IC STO_0 |- tablePropertyIR_h :: tablePropertyIR_t*
+ 155             : STO_2 (tablePropertyIR_h_inst :: tablePropertyIR_t_inst*)
+ 156   -- TableProperty_inst:
+ 157       IC STO_0 |- tablePropertyIR_h : STO_1 tablePropertyIR_h_inst
+ 158   -- TableProperties_inst:
+ 159       IC STO_1 |- tablePropertyIR_t* : STO_2 tablePropertyIR_t_inst*
+
+[098] ControlLocalDecl_inst (relation, original ControlLocalDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:184-191
+ 184 relation ControlLocalDecl_inst:
+ 185   instContext store |- controlLocalDeclarationIR
+ 186                      : instContext store controlLocalDeclarationIR?
+ 187   hint(input %0 %1 %2)
+ 188   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 189                 "and store" %1)
+ 190   hint(prose_out "context" %3#
+ 191                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:9-13
+   9 rule ControlLocalDecl_inst/constantDeclarationIR:
+  10   IC_0 STO |- constantDeclarationIR
+  11             : IC_1 STO constantDeclarationIR
+  12   -- ConstDecl_inst:
+  13       BLOCK IC_0 |- constantDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:17-22
+  17 rule ControlLocalDecl_inst/instantiationIR:
+  18   IC_0 STO_0 |- instantiationIR
+  19               : IC_1 STO_1 constantDeclarationIR
+  20   -- InstDecl_inst:
+  21       BLOCK IC_0 STO_0 |- instantiationIR
+  22                         : IC_1 STO_1 constantDeclarationIR
+clause 2: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:26-28
+  26 rule ControlLocalDecl_inst/variableDeclarationIR:
+  27   IC STO |- variableDeclarationIR
+  28           : IC STO variableDeclarationIR
+clause 3: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:32-36
+  32 rule ControlLocalDecl_inst/actionDeclarationIR:
+  33   IC_0 STO |- actionDeclarationIR
+  34             : IC_1 STO eps
+  35   -- ActionDecl_inst:
+  36       BLOCK IC_0 |- actionDeclarationIR : IC_1
+clause 4: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:43-69
+  43 rule ControlLocalDecl_inst/tableDeclarationIR-no-name-annotation:
+  44   IC_0 STO_0 |- annotationList TABLE typeIR nameIR `{ tablePropertyListIR `}
+  45               : IC_1 STO_2 constantDeclarationIR
+  46   ---- ;; initialize callee context
+  47   -- if IC_callee_0 = $inherit_i(BLOCK, IC_0)
+  48   ---- ;; create table frame
+  49   -- if IC_frame = $enter_i(IC_callee_0)
+  50   ---- ;; insantiate table properties
+  51   -- TableProperties_inst:
+  52       IC_frame STO_0 |- tablePropertyListIR
+  53                       : STO_1 tablePropertyListIR_inst
+  54   -- if TBL = $init_table(tablePropertyListIR_inst)
+  55   ---- ;; create table object with table frame
+  56   -- if frame :: _ = IC_frame.LOCAL.FRAMES
+  57   -- if object_table = TABLE nameIR `{ frame TBL `}
+  58   ---- ;; use name annotation if exists
+  59   -- if nameIR_object
+  60       = $name_annotation_default(annotationList, nameIR)
+  61   ---- ;; bind object to store
+  62   -- if objectId = IC_0.PATH ++ nameIR_object
+  63   -- if STO_2 = $add_store(STO_1, objectId, object_table)
+  64   -- if eps = $name_annotation(annotationList)
+  65   ---- ;; add reference to object in value environment
+  66   -- if IC_1 = $add_var_i(BLOCK, IC_0, nameIR, REF objectId)
+  67   ---- ;; replace declaration with constant declaration holding the reference
+  68   -- if constantDeclarationIR
+  69       = _EMPTY CONST typeIR nameIR ('=' _VALUE (REF objectId)) ';'
+clause 5: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:71-99
+  71 rule ControlLocalDecl_inst/tableDeclarationIR-name-annotation:
+  72   IC_0 STO_0 |- annotationList TABLE typeIR nameIR `{ tablePropertyListIR `}
+  73               : IC_1 STO_3 constantDeclarationIR
+  74   ---- ;; initialize callee context
+  75   -- if IC_callee_0 = $inherit_i(BLOCK, IC_0)
+  76   ---- ;; create table frame
+  77   -- if IC_frame = $enter_i(IC_callee_0)
+  78   ---- ;; insantiate table properties
+  79   -- TableProperties_inst:
+  80       IC_frame STO_0 |- tablePropertyListIR
+  81                       : STO_1 tablePropertyListIR_inst
+  82   -- if TBL = $init_table(tablePropertyListIR_inst)
+  83   ---- ;; create table object with table frame
+  84   -- if frame :: _ = IC_frame.LOCAL.FRAMES
+  85   -- if object_table = TABLE nameIR `{ frame TBL `}
+  86   ---- ;; use name annotation if exists
+  87   -- if nameIR_object
+  88       = $name_annotation_default(annotationList, nameIR)
+  89   ---- ;; bind object to store
+  90   -- if objectId = IC_0.PATH ++ nameIR_object
+  91   -- if STO_2 = $add_store(STO_1, objectId, object_table)
+  92   -- if nameIR_annotation = $name_annotation(annotationList)
+  93   -- if objectId_annotation = IC_0.PATH ++ nameIR_annotation
+  94   -- if STO_3 = $add_store(STO_2, objectId_annotation, object_table)
+  95   ---- ;; add reference to object in value environment
+  96   -- if IC_1 = $add_var_i(BLOCK, IC_0, nameIR, REF objectId)
+  97   ---- ;; replace declaration with constant declaration holding the reference
+  98   -- if constantDeclarationIR
+  99       = _EMPTY CONST typeIR nameIR ('=' _VALUE (REF objectId)) ';'
+
+[099] ControlLocalDecls_inst (relation, original ControlLocalDecls_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:193-200
+ 193 relation ControlLocalDecls_inst:
+ 194   instContext store |- controlLocalDeclarationIR*
+ 195                      : instContext store controlLocalDeclarationIR*
+ 196   hint(input %0 %1 %2)
+ 197   hint(prose_in "compile-time evaluation of" %2#", under context" %0#
+ 198                 "and store" %1)
+ 199   hint(prose_out "context" %3#
+ 200                  ", store" %4#", and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:109-110
+ 109 rule ControlLocalDecls_inst/nil:
+ 110   IC STO |- eps : IC STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:112-120
+ 112 rule ControlLocalDecls_inst/cons-none:
+ 113   IC_0 STO_0 |- controlLocalDeclarationIR_h :: controlLocalDeclarationIR_t*
+ 114               : IC_2 STO_2 controlLocalDeclarationIR_t_inst*
+ 115   -- ControlLocalDecl_inst:
+ 116       IC_0 STO_0 |- controlLocalDeclarationIR_h
+ 117                   : IC_1 STO_1 eps
+ 118   -- ControlLocalDecls_inst:
+ 119       IC_1 STO_1 |- controlLocalDeclarationIR_t*
+ 120                   : IC_2 STO_2 controlLocalDeclarationIR_t_inst*
+clause 2: spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:122-131
+ 122 rule ControlLocalDecls_inst/cons-some:
+ 123   IC_0 STO_0 |- controlLocalDeclarationIR_h :: controlLocalDeclarationIR_t*
+ 124               : IC_2 STO_2 (controlLocalDeclarationIR_h_inst
+ 125                             :: controlLocalDeclarationIR_t_inst*)
+ 126   -- ControlLocalDecl_inst:
+ 127       IC_0 STO_0 |- controlLocalDeclarationIR_h
+ 128                   : IC_1 STO_1 controlLocalDeclarationIR_h_inst
+ 129   -- ControlLocalDecls_inst:
+ 130       IC_1 STO_1 |- controlLocalDeclarationIR_t*
+ 131                   : IC_2 STO_2 controlLocalDeclarationIR_t_inst*
+
+[100] ConstDecl_inst (relation, original ConstDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:206-211
+ 206 relation ConstDecl_inst:
+ 207   cursor instContext |- constantDeclarationIR
+ 208                       : instContext
+ 209   hint(input %0 %1 %2)
+ 210   hint(prose_in "loading" %2#", under context" %1 "at" %0)
+ 211   hint(prose_out "context" %3)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:11-14
+  11 rule ConstDecl_inst:
+  12   p IC_0 |- annotationList CONST typeIR nameIR ('=' _VALUE value) ';'
+  13           : IC_1
+  14   -- if IC_1 = $add_var_i(p, IC_0, nameIR, value)
+
+[101] InstDecl_inst (relation, original InstDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:213-219
+ 213 relation InstDecl_inst:
+ 214   cursor instContext store |- instantiationIR
+ 215                             : instContext store constantDeclarationIR
+ 216   hint(input %0 %1 %2 %3)
+ 217   hint(prose_in "loading" %3#", under context" %1 "and store" %2 "at" %0)
+ 218   hint(prose_out "context" %4#", store" %5#","
+ 219                  "and reference to object" %6)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:100-139
+ 100 rule InstDecl_inst/extern:
+ 101   p IC_0 STO_0 |- annotationList typeIR constructorTargetIR
+ 102                     `( argumentListIR `) nameIR objectInitializerOptIR ';'
+ 103                 : IC_1 STO_3 constantDeclarationIR
+ 104   ---- ;; find and instantiate constructor
+ 105   -- if prefixedNameIR `< typeArgumentListIR `>
+ 106       = constructorTargetIR
+ 107   -- Constructor_inst:
+ 108       p IC_0 |- prefixedNameIR `< typeArgumentListIR `> `( argumentListIR `)
+ 109               : constructorDef `< typeArgumentListIR_inst `> `( '#' id_default* '#' id_optional* `)
+ 110   -- if IC_inner = $enter_path_i(IC_0, nameIR)
+ 111   -- Constructor_call:
+ 112       p IC_inner STO_0 |- constructorDef `< typeArgumentListIR_inst `>
+ 113                             `( argumentListIR '#' id_default* '#' id_optional* `)
+ 114                         : STO_1 object
+ 115   ---- ;; if object is an extern
+ 116   -- if EXTERN typeId `< theta `> `{ objectState frame externMethodDefEnv `} = object
+ 117   ---- ;; initialize context for object declarations
+ 118   -- if IC_decl = $inherit_i(GLOBAL, IC_0)
+ 119   -- if objectDeclarationListIR
+ 120       = $flatten_objectInitializerOptIR(objectInitializerOptIR)
+ 121   -- ObjectDecls_inst:
+ 122       IC_decl STO_1 |- objectDeclarationListIR : IC_decl_post STO_2
+ 123   ---- ;; merge value environments
+ 124   -- if frame_merged
+ 125       = $merge_frames(frame, IC_decl_post.BLOCK.FRAME)
+ 126   ---- ;; merge callable environments and transform functions to extern methods
+ 127   -- if externMethodDefEnv_merged
+ 128       = $merge_externMethodDefEnvs(externMethodDefEnv, IC_decl_post.BLOCK.CALLABLE)
+ 129   ---- ;; create new object with merged environments
+ 130   -- if object_merged
+ 131       = EXTERN typeId `< theta `> `{ objectState frame_merged externMethodDefEnv_merged `}
+ 132   ---- ;; add object to store
+ 133   -- if objectId = IC_0.PATH ++ nameIR
+ 134   -- if STO_3 = $add_store(STO_2, objectId, object_merged)
+ 135   ---- ;; add reference to object in value environment
+ 136   -- if IC_1 = $add_var_i(p, IC_0, nameIR, REF objectId)
+ 137   ---- ;; replace declaration with constant declaration holding the reference
+ 138   -- if constantDeclarationIR
+ 139       = _EMPTY CONST typeIR nameIR ('=' _VALUE (REF objectId)) ';'
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:141-166
+ 141 rule InstDecl_inst/non-extern:
+ 142   p IC_0 STO_0 |- annotationList typeIR constructorTargetIR
+ 143                         `( argumentListIR `) nameIR objectInitializerOptIR ';'
+ 144                    : IC_1 STO_2 constantDeclarationIR
+ 145   ---- ;; find and instantiate constructor
+ 146   -- if prefixedNameIR `< typeArgumentListIR `>
+ 147       = constructorTargetIR
+ 148   -- Constructor_inst:
+ 149       p IC_0 |- prefixedNameIR `< typeArgumentListIR `> `( argumentListIR `)
+ 150               : constructorDef `< typeArgumentListIR_inst `> `( '#' id_default* '#' id_optional* `)
+ 151   -- if nameIR' = $name_annotation_default(annotationList, nameIR)
+ 152   -- if IC_inner = $enter_path_i(IC_0, nameIR')
+ 153   -- Constructor_call:
+ 154       p IC_inner STO_0 |- constructorDef `< typeArgumentListIR_inst `>
+ 155                             `( argumentListIR '#' id_default* '#' id_optional* `)
+ 156                         : STO_1 object
+ 157   ---- ;; if object is not an extern
+ 158   -- if ~(object <: externObject)
+ 159   ---- ;; bind object to store
+ 160   -- if objectId = IC_0.PATH ++ nameIR
+ 161   -- if STO_2 = $add_store(STO_1, objectId, object)
+ 162   ---- ;; add reference to object in value environment
+ 163   -- if IC_1 = $add_var_i(p, IC_0, nameIR, REF objectId)
+ 164   ---- ;; replace declaration with constant declaration holding the reference
+ 165   -- if constantDeclarationIR
+ 166       = _EMPTY CONST typeIR nameIR ('=' _VALUE (REF objectId)) ';'
+
+[102] FuncDecl_inst (relation, original FuncDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:221-226
+ 221 relation FuncDecl_inst:
+ 222   cursor instContext |- functionDeclarationIR
+ 223                       : instContext
+ 224   hint(input %0 %1 %2)
+ 225   hint(prose_in "loading" %2#", under context" %1 "at" %0)
+ 226   hint(prose_out "context" %3)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:180-193
+ 180 rule FuncDecl_inst:
+ 181   p IC_0 |- annotationList (typeIR nameIR
+ 182               (`< typeParameterListIR_expl ',' typeParameterListIR_impl `>)
+ 183                `( parameterListIR `))
+ 184                blockStatementIR
+ 185           : IC_1
+ 186   ---- ;; bind function definition to callable environment
+ 187   -- if callableId = $callableId_IR(nameIR, parameterListIR)
+ 188   -- if typeParameterListIR
+ 189       = typeParameterListIR_expl ++ typeParameterListIR_impl
+ 190   -- if definedFunctionDef
+ 191       = FUNCTION nameIR `< typeParameterListIR `>
+ 192           `( parameterListIR `) blockStatementIR
+ 193   -- if IC_1 = $add_callableDef_overload_i(p, IC_0, callableId, definedFunctionDef)
+
+[103] ActionDecl_inst (relation, original ActionDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:228-233
+ 228 relation ActionDecl_inst:
+ 229   cursor instContext |- actionDeclarationIR
+ 230                       : instContext
+ 231   hint(input %0 %1 %2)
+ 232   hint(prose_in "loading" %2#", under context" %1 "at" %0)
+ 233   hint(prose_out "context" %3)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:204-210
+ 204 rule ActionDecl_inst:
+ 205   p IC_0 |- annotationList ACTION nameIR `( parameterListIR `) blockStatementIR
+ 206           : IC_1
+ 207   ---- ;; bind action definition to callable environment
+ 208   -- if callableId = $callableId_IR(nameIR, parameterListIR)
+ 209   -- if actionDef = annotationList ACTION nameIR `( parameterListIR `) blockStatementIR
+ 210   -- if IC_1 = $add_callableDef_non_overload_i(p, IC_0, callableId, actionDef)
+
+[104] Decl_inst (relation, original Decl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:235-241
+ 235 relation Decl_inst:
+ 236   instContext store |- declarationIR
+ 237                      : instContext store
+ 238   hint(input %0 %1 %2)
+ 239   hint(prose_in "loading" %2#", under context"
+ 240                 %0#", and store" %1)
+ 241   hint(prose_out "context" %4 "and store" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:16-20
+  16 rule Decl_inst/constantDeclarationIR:
+  17   IC_0 STO |- constantDeclarationIR
+  18             : IC_1 STO
+  19   -- ConstDecl_inst:
+  20       GLOBAL IC_0 |- constantDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:169-174
+ 169 rule Decl_inst/instantiationIR:
+ 170   IC_0 STO_0 |- instantiationIR
+ 171               : IC_1 STO_1
+ 172   -- InstDecl_inst:
+ 173       GLOBAL IC_0 STO_0 |- instantiationIR
+ 174                          : IC_1 STO_1 _
+clause 2: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:195-198
+ 195 rule Decl_inst/functionDeclarationIR:
+ 196   IC_0 STO |- functionDeclarationIR : IC_1 STO
+ 197   -- FuncDecl_inst:
+ 198       GLOBAL IC_0 |- functionDeclarationIR : IC_1
+clause 3: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:212-215
+ 212 rule Decl_inst/actionDeclarationIR:
+ 213   IC_0 STO |- actionDeclarationIR : IC_1 STO
+ 214   -- ActionDecl_inst:
+ 215       GLOBAL IC_0 |- actionDeclarationIR : IC_1
+clause 4: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:220-225
+ 220 rule Decl_inst/errorDeclarationIR:
+ 221   IC_0 STO |- ERROR `{ nameIR* `} : IC_1 STO
+ 222   ---- ;; bind errors to value environment
+ 223   -- if (nameIR_error = $concat_text([ "error.", nameIR ]))*
+ 224   -- if (value_error = ERROR '.' nameIR)*
+ 225   -- if IC_1 = $add_vars_i(GLOBAL, IC_0, nameIR_error*, value_error*)
+clause 5: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:230-234
+ 230 rule Decl_inst/matchKindDeclarationIR:
+ 231   IC_0 STO |- MATCH_KIND `{ nameIR* `} : IC_1 STO
+ 232   ---- ;; add match kinds to value environment
+ 233   -- if (value_match_kind = MATCH_KIND '.' nameIR)*
+ 234   -- if IC_1 = $add_vars_i(GLOBAL, IC_0, nameIR*, value_match_kind*)
+clause 6: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:242-253
+ 242 rule Decl_inst/externFunctionDeclarationIR:
+ 243   IC_0 STO |- annotationList EXTERN (typeIR nameIR
+ 244                 `< typeParameterListIR_expl ',' typeParameterListIR_impl `>
+ 245                 `( parameterListIR `)) ';'
+ 246              : IC_1 STO
+ 247   ---- ;; bind extern function definition to callable environment
+ 248   -- if callableId = $callableId_IR(nameIR, parameterListIR)
+ 249   -- if typeParameterListIR
+ 250       = typeParameterListIR_expl ++ typeParameterListIR_impl
+ 251   -- if externFunctionDef
+ 252       = EXTERN_FUNCTION nameIR `< typeParameterListIR `> `( parameterListIR `)
+ 253   -- if IC_1 = $add_callableDef_overload_i(GLOBAL, IC_0, callableId, externFunctionDef)
+clause 7: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:298-319
+ 298 rule Decl_inst/non-constructor:
+ 299   IC_0 STO |- annotationList EXTERN nameIR
+ 300                 `< typeParameterListIR ',' `>
+ 301                 `{ eps externMethodPrototypeIR* `}
+ 302             : IC_2 STO
+ 303   ---- ;; bind methods to callable environment
+ 304   -- if (callableId_method
+ 305       = $callableId_of_externMethodPrototypeIR(externMethodPrototypeIR))*
+ 306   -- if (externMethodTypeDefIR
+ 307       = $type_of_externMethodPrototypeIR(externMethodPrototypeIR))*
+ 308   -- if externMethodTypeDefEnv
+ 309       = `{ (callableId_method ':' externMethodTypeDefIR)* `}
+ 310   ---- ;; add extern type definition to environment
+ 311   -- if externObjectTypeDefIR
+ 312       = EXTERN nameIR `< typeParameterListIR ',' eps `> externMethodTypeDefEnv
+ 313   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, externObjectTypeDefIR)
+ 314   ---- ;; if no constructor was provided, add a default constructor
+ 315   -- if callableId_constructor = $callableId_IR(nameIR, eps)
+ 316   -- if constructorDef
+ 317       = EXTERN nameIR `< typeParameterListIR `> `( eps `)
+ 318           `{ externMethodPrototypeIR* `}
+ 319   -- if IC_2 = $add_constructorDef_i(IC_1, callableId_constructor, constructorDef)
+clause 8: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:321-347
+ 321 rule Decl_inst/constructor:
+ 322   IC_0 STO |- annotationList EXTERN nameIR
+ 323                 `< typeParameterListIR ',' `>
+ 324                 `{ externConstructorPrototypeIR* externMethodPrototypeIR* `}
+ 325             : IC_2 STO
+ 326   ---- ;; if constructor was provided
+ 327   -- if externConstructorPrototypeIR* =/= eps
+ 328   ---- ;; bind methods to callable environment
+ 329   -- if (callableId_method
+ 330       = $callableId_of_externMethodPrototypeIR(externMethodPrototypeIR))*
+ 331   -- if (externMethodTypeDefIR
+ 332       = $type_of_externMethodPrototypeIR(externMethodPrototypeIR))*
+ 333   -- if externMethodTypeDefEnv
+ 334       = `{ (callableId_method ':' externMethodTypeDefIR)* `}
+ 335   ---- ;; add extern type definition to environment
+ 336   -- if externObjectTypeDefIR
+ 337       = EXTERN nameIR `< typeParameterListIR ',' eps `> externMethodTypeDefEnv
+ 338   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, externObjectTypeDefIR)
+ 339   ---- ;; bind extern constructors to constructor environment
+ 340   -- if (callableId_constructor
+ 341       = $callableId_of_externConstructorPrototypeIR(externConstructorPrototypeIR))*
+ 342   -- if (constructorDef
+ 343       = $constructor_of_externConstructorPrototypeIR(
+ 344           typeParameterListIR,
+ 345           externMethodPrototypeIR*,
+ 346           externConstructorPrototypeIR))*
+ 347   -- if IC_2 = $add_constructorDefs_i(IC_1, callableId_constructor*, constructorDef*)
+clause 9: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:357-370
+ 357 rule Decl_inst/parserDeclarationIR:
+ 358   IC_0 STO |- annotationList PARSER nameIR
+ 359                 `< typeParameterListIR_expl ',' typeParameterListIR_impl `>
+ 360                 `( parameterListIR `) `( constructorParameterListIR `)
+ 361                 `{ parserLocalDeclarationListIR parserStateListIR `}
+ 362             : IC_1 STO
+ 363   -- if callableId = $callableId_IR(nameIR, constructorParameterListIR)
+ 364   -- if typeParameterListIR
+ 365       = typeParameterListIR_expl ++ typeParameterListIR_impl
+ 366   -- if constructorDef
+ 367       = PARSER `< typeParameterListIR `>
+ 368           `( parameterListIR `) `( constructorParameterListIR `)
+ 369           `{ parserLocalDeclarationListIR parserStateListIR `}
+ 370   -- if IC_1 = $add_constructorDef_i(IC_0, callableId, constructorDef)
+clause 10: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:379-393
+ 379 rule Decl_inst/controlDeclarationIR:
+ 380   IC_0 STO |- annotationList CONTROL nameIR
+ 381                 `< typeParameterListIR_expl ',' typeParameterListIR_impl `>
+ 382                 `( parameterListIR `) `( constructorParameterListIR `)
+ 383                 `{ controlLocalDeclarationListIR APPLY controlBodyIR `}
+ 384             : IC_1 STO
+ 385   ---- ;; bind control to constructor environment
+ 386   -- if callableId = $callableId_IR(nameIR, constructorParameterListIR)
+ 387   -- if typeParameterListIR
+ 388       = typeParameterListIR_expl ++ typeParameterListIR_impl
+ 389   -- if constructorDef
+ 390       = CONTROL `< typeParameterListIR `>
+ 391           `( parameterListIR `) `( constructorParameterListIR `)
+ 392           `{ controlLocalDeclarationListIR APPLY controlBodyIR `}
+ 393   -- if IC_1 = $add_constructorDef_i(IC_0, callableId, constructorDef)
+clause 11: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:406-415
+ 406 rule Decl_inst/enumTypeDeclarationIR-non-serializable:
+ 407   IC_0 STO |- annotationList ENUM nameIR `{ nameIR_field* `}
+ 408             : IC_2 STO
+ 409   ---- ;; bind fields to value environment
+ 410   -- if (nameIR_enum_field = nameIR ++ "." ++ nameIR_field)*
+ 411   -- if (value_enum_field = nameIR '.' nameIR_field)*
+ 412   -- if IC_1 = $add_vars_i(GLOBAL, IC_0, nameIR_enum_field*, value_enum_field*)
+ 413   ---- ;; bind enum type to typedef environment
+ 414   -- if enumTypeDefIR = ENUM nameIR `{ nameIR_field* `}
+ 415   -- if IC_2 = $add_typeDef_i(GLOBAL, IC_1, nameIR, enumTypeDefIR)
+clause 12: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:419-432
+ 419 rule Decl_inst/enumTypeDeclarationIR-serializable:
+ 420   IC_0 STO |- annotationList ENUM typeIR nameIR
+ 421                 `{ (nameIR_field '=' value_field)* `}
+ 422             : IC_2 STO
+ 423   ---- ;; bind fields to value environment
+ 424   -- if (nameIR_serenum_field = nameIR ++ "." ++ nameIR_field)*
+ 425   -- if (value_serenum_field = nameIR '.' nameIR_field '.' value_field)*
+ 426   -- if IC_1
+ 427       = $add_vars_i(GLOBAL, IC_0, nameIR_serenum_field*, value_serenum_field*)
+ 428   ---- ;; bind enum type to typedef environment
+ 429   -- if enumTypeDefIR
+ 430       = ENUM nameIR `< typeIR `> `{ (nameIR_field '=' value_field ';')* `}
+ 431   -- if IC_2
+ 432       = $add_typeDef_i(GLOBAL, IC_1, nameIR, enumTypeDefIR)
+clause 13: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:439-448
+ 439 rule Decl_inst/structTypeDeclarationIR:
+ 440   IC_0 STO |- annotationList STRUCT nameIR
+ 441                 `< typeParameterListIR `> `{ typeFieldIR* `}
+ 442             : IC_1 STO
+ 443   ---- ;; bind struct type to typedef environment
+ 444   -- if (annotationList_field typeIR_field nameIR_field ';' = typeFieldIR)*
+ 445   -- if structTypeDefIR
+ 446       = STRUCT nameIR `< typeParameterListIR `>
+ 447           `{ (annotationList_field typeIR_field nameIR_field ';')* `}
+ 448   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, structTypeDefIR)
+clause 14: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:455-464
+ 455 rule Decl_inst/headerTypeDeclarationIR:
+ 456   IC_0 STO |- annotationList HEADER nameIR
+ 457                 `< typeParameterListIR `> `{ typeFieldIR* `}
+ 458             : IC_1 STO
+ 459   ---- ;; bind header type to typedef environment
+ 460   -- if (annotationList_field typeIR_field nameIR_field ';' = typeFieldIR)*
+ 461   -- if headerTypeDefIR
+ 462       = HEADER nameIR `< typeParameterListIR `>
+ 463           `{ (annotationList_field typeIR_field nameIR_field ';')* `}
+ 464   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, headerTypeDefIR)
+clause 15: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:471-480
+ 471 rule Decl_inst/headerUnionTypeDeclarationIR:
+ 472   IC_0 STO |- annotationList HEADER_UNION nameIR
+ 473                  `< typeParameterListIR `> `{ typeFieldIR* `}
+ 474              : IC_1 STO
+ 475   ---- ;; bind header union type to typedef environment
+ 476   -- if (annotationList_field typeIR_field nameIR_field ';' = typeFieldIR)*
+ 477   -- if headerUnionTypeDefIR
+ 478       = HEADER_UNION nameIR `< typeParameterListIR `>
+ 479           `{ (annotationList_field typeIR_field nameIR_field ';')* `}
+ 480   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, headerUnionTypeDefIR)
+clause 16: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:492-497
+ 492 rule Decl_inst/typeIR:
+ 493   IC_0 STO |- annotationList TYPEDEF typeIR nameIR ';'
+ 494             : IC_1 STO
+ 495   ---- ;; bind type to typedef environment
+ 496   -- if aliasTypeDefIR = TYPEDEF nameIR typeIR
+ 497   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, aliasTypeDefIR)
+clause 17: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:499-516
+ 499 rule Decl_inst/derivedTypeDeclarationIR-monomorphic:
+ 500   IC_0 STO |- annotationList TYPEDEF derivedTypeDeclarationIR nameIR ';'
+ 501             : IC_1 STO
+ 502   ---- ;; instantiate type declaration
+ 503   -- Decl_inst: IC_0 $empty_store |- derivedTypeDeclarationIR
+ 504                                    : IC_local _
+ 505   ---- ;; diff the local and global context to get the declared type id
+ 506   -- if `{ typeId_newtype `}
+ 507       = $diff_set<typeId>(
+ 508           $dom_map<typeId, typeDefIR>(IC_local.GLOBAL.TYPE),
+ 509           $dom_map<typeId, typeDefIR>(IC_0.GLOBAL.TYPE))
+ 510   ---- ;; find the type definition
+ 511   -- if typeDefIR
+ 512       = $find_typeDef_i(GLOBAL, IC_local, '.' typeId_newtype)
+ 513   -- if $is_monomorphic_typeDefIR(typeDefIR)
+ 514   -- if typeIR = $typeIR_of_typeDefIR(typeDefIR)
+ 515   -- if aliasTypeDefIR = TYPEDEF nameIR typeIR
+ 516   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, aliasTypeDefIR)
+clause 18: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:518-536
+ 518 rule Decl_inst/derivedTypeDeclaration-poly:
+ 519   IC_0 STO |- annotationList TYPEDEF derivedTypeDeclarationIR nameIR ';'
+ 520             : IC_1 STO
+ 521   ---- ;; instantiate type declaration
+ 522   -- Decl_inst: IC_0 $empty_store |- derivedTypeDeclarationIR
+ 523                                    : IC_local _
+ 524   ---- ;; diff the local and global context to get the declared type id
+ 525   -- if `{ typeId_newtype `}
+ 526       = $diff_set<typeId>(
+ 527           $dom_map<typeId, typeDefIR>(IC_local.GLOBAL.TYPE),
+ 528           $dom_map<typeId, typeDefIR>(IC_0.GLOBAL.TYPE))
+ 529   ---- ;; find the type definition
+ 530   -- if typeDefIR
+ 531       = $find_typeDef_i(GLOBAL, IC_local, '.' typeId_newtype)
+ 532   -- if ~$is_monomorphic_typeDefIR(typeDefIR)
+ 533   -- if (eps, eps) = $typeParameterListIR_of_typeDefIR(typeDefIR)
+ 534   -- if typeIR = $specialize_typeDefIR(typeDefIR, eps)
+ 535   -- if typedefTypeIR = TYPEDEF nameIR typeIR
+ 536   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, typedefTypeIR)
+clause 19: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:541-546
+ 541 rule Decl_inst/typedefDeclarationIR-newtype:
+ 542   IC_0 STO |- annotationList TYPE typeIR nameIR ';'
+ 543             : IC_1 STO
+ 544   ---- ;; bind newtype to typedef environment
+ 545   -- if aliasTypeDefIR = TYPE nameIR typeIR
+ 546   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, aliasTypeDefIR)
+clause 20: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:554-563
+ 554 rule Decl_inst/parserTypeDeclarationIR:
+ 555   IC_0 STO |- annotationList PARSER nameIR
+ 556                  `< typeParameterListIR ',' typeParameterListIR_inferred `>
+ 557                  `( parameterIR* `) ';'
+ 558            : IC_1 STO
+ 559   ---- ;; bind parser type to typedef environment
+ 560   -- if parserObjectTypeDefIR
+ 561       = PARSER nameIR `< typeParameterListIR ',' typeParameterListIR_inferred `>
+ 562           `( parameterIR* `)
+ 563   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, parserObjectTypeDefIR)
+clause 21: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:571-580
+ 571 rule Decl_inst/controlTypeDeclarationIR:
+ 572   IC_0 STO |- annotationList CONTROL nameIR
+ 573                  `< typeParameterListIR ',' typeParameterListIR_inferred `>
+ 574                  `( parameterIR* `) ';'
+ 575            : IC_1 STO
+ 576   ---- ;; bind control type to typedef environment
+ 577   -- if controlObjectTypeDefIR
+ 578       = CONTROL nameIR `< typeParameterListIR ',' typeParameterListIR_inferred `>
+ 579           `( parameterIR* `)
+ 580   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, controlObjectTypeDefIR)
+clause 22: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:588-602
+ 588 rule Decl_inst/packageTypeDeclarationIR:
+ 589   IC_0 STO |- annotationList PACKAGE nameIR
+ 590                 `< typeParameterListIR ',' typeParameterListIR_inferred `>
+ 591                 `( parameterIR* `) ';'
+ 592            : IC_2 STO
+ 593   ---- ;; bind package type to typedef environment
+ 594   -- if (typeIR = $typeIR_of_parameterIR(parameterIR))*
+ 595   -- if packageObjectTypeDefIR
+ 596       = PACKAGE nameIR `< typeParameterListIR ',' typeParameterListIR_inferred `> `{ typeIR* `}
+ 597   -- if IC_1 = $add_typeDef_i(GLOBAL, IC_0, nameIR, packageObjectTypeDefIR)
+ 598   ---- ;; bind package constructor to constructor environment
+ 599   -- if callableId = $callableId_IR(nameIR, parameterIR*)
+ 600   -- if constructorDef
+ 601       = PACKAGE `< typeParameterListIR ++ typeParameterListIR_inferred `> `( parameterIR* `)
+ 602   -- if IC_2 = $add_constructorDef_i(IC_1, callableId, constructorDef)
+
+[105] Decls_inst (relation, original Decls_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:243-249
+ 243 relation Decls_inst:
+ 244   instContext store |- declarationIR*
+ 245                      : instContext store
+ 246   hint(input %0 %1 %2)
+ 247   hint(prose_in "loading" %2#", under context"
+ 248                 %0#", and store" %1)
+ 249   hint(prose_out "context" %4 "and store" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:609-610
+ 609 rule Decls_inst/nil:
+ 610   IC STO |- eps : IC STO
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:612-616
+ 612 rule Decls_inst/cons:
+ 613   IC_0 STO_0 |- declarationIR_h :: declarationIR_t*
+ 614               : IC_2 STO_2
+ 615   -- Decl_inst: IC_0 STO_0 |- declarationIR_h : IC_1 STO_1
+ 616   -- Decls_inst: IC_1 STO_1 |- declarationIR_t* : IC_2 STO_2
+
+[106] Program_inst (relation, original Program_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:251-256
+ 251 relation Program_inst:
+ 252   |- p4program : globalInstLayer store
+ 253   hint(input %0)
+ 254   hint(prose_in "loading" %0)
+ 255   hint(prose_out "global instantiation layer" %1
+ 256                  "and store" %2)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:623-630
+ 623 rule Program_inst:
+ 624   |- p4program : IC_1.GLOBAL STO_1
+ 625   ---- ;; type check the program
+ 626   -- Program_ok: |- p4program : (declarationIR* ';')
+ 627   ---- ;; instantiate the declarations
+ 628   -- if IC_0 = $empty_instContext
+ 629   -- if STO_0 = $empty_store
+ 630   -- Decls_inst: IC_0 STO_0 |- declarationIR* : IC_1 STO_1
+
+[107] Copy_in_argument_inst (relation, original Copy_in_argument_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:263-267
+ 263 relation Copy_in_argument_inst:
+ 264   store cursor instContext argumentIR
+ 265      '@' cursor instContext id
+ 266   ~> store instContext
+ 267   hint(input %0 %1 %2 %3 %4 %5 %6)
+clause 0: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:9-17
+   9 rule Copy_in_argument_inst:
+  10   STO_0 p_caller IC_caller argumentIR
+  11      '@' p_callee IC_callee_0 id
+  12   ~> STO_1 IC_callee_1
+  13   -- if IC_caller_inner = $enter_path_i(IC_caller, id)
+  14   -- Argument_inst:
+  15       p_caller IC_caller_inner STO_0 |- argumentIR
+  16                                       : STO_1 value
+  17   -- if IC_callee_1 = $add_var_i(p_callee, IC_callee_0, id, value)
+
+[108] Copy_in_inst (relation, original Copy_in_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:269-276
+ 269 relation Copy_in_inst:
+ 270   store cursor instContext argumentIR*
+ 271      '@' cursor instContext id*
+ 272   ~> store instContext
+ 273   hint(input %0 %1 %2 %3 %4 %5 %6)
+ 274   hint(prose_in "copy-in from" %2 "at" %1 "with" %3
+ 275                 "to" %5 "at" %4 "with" %6#", under store" %0)
+ 276   hint(prose_out "store" %7 "and context" %8)
+clause 0: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:20-23
+  20 rule Copy_in_inst/nil:
+  21   STO p_caller IC_caller eps
+  22    '@' p_callee IC_callee eps
+  23   ~> STO IC_callee
+clause 1: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:25-36
+  25 rule Copy_in_inst/cons:
+  26   STO_0 p_caller IC_caller (argumentIR_h :: argumentIR_t*)
+  27      '@' p_callee IC_callee_0 (id_h :: id_t*)
+  28   ~> STO_2 IC_callee_2
+  29   -- Copy_in_argument_inst:
+  30       STO_0 p_caller IC_caller argumentIR_h
+  31          '@' p_callee IC_callee_0 id_h
+  32       ~> STO_1 IC_callee_1
+  33   -- Copy_in_inst:
+  34       STO_1 p_caller IC_caller argumentIR_t*
+  35          '@' p_callee IC_callee_1 id_t*
+  36       ~> STO_2 IC_callee_2
+
+[109] Copy_in_argument_inst_default (relation, original Copy_in_argument_inst_default)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:278-282
+ 278 relation Copy_in_argument_inst_default:
+ 279   store cursor instContext
+ 280      '@' cursor instContext parameterIR
+ 281   ~> store instContext
+ 282   hint(input %0 %1 %2 %3 %4 %5)
+clause 0: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:40-49
+  40 rule Copy_in_argument_inst_default/initializerIR:
+  41   STO_0 p_caller IC_caller
+  42      '@' p_callee IC_callee_0 parameterIR
+  43   ~> STO_1 IC_callee_1
+  44   -- if _ _ _ id ('=' typedExpressionIR) = parameterIR
+  45   -- if IC_caller_inner = $enter_path_i(IC_caller, id)
+  46   -- Expr_inst:
+  47       p_caller IC_caller_inner STO_0 |- typedExpressionIR
+  48                                       : STO_1 value
+  49   -- if IC_callee_1 = $add_var_i(p_callee, IC_callee_0, id, value)
+clause 1: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:51-56
+  51 rule Copy_in_argument_inst_default/constantInitializerIR:
+  52   STO p_caller IC_caller
+  53    '@' p_callee IC_callee_0 parameterIR
+  54   ~> STO IC_callee_1
+  55   -- if _ _ _ id ('=' _VALUE value) = parameterIR
+  56   -- if IC_callee_1 = $add_var_i(p_callee, IC_callee_0, id, value)
+
+[110] Copy_in_inst_default (relation, original Copy_in_inst_default)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:284-291
+ 284 relation Copy_in_inst_default:
+ 285   store cursor instContext
+ 286      '@' cursor instContext parameterIR*
+ 287   ~> store instContext
+ 288   hint(input %0 %1 %2 %3 %4 %5)
+ 289   hint(prose_in "copying defaults" %5 "from" %1 "at" %2
+ 290                 "to" %4 "at" %3#", under store" %0)
+ 291   hint(prose_out "store" %6 "and context" %7)
+clause 0: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:60-63
+  60 rule Copy_in_inst_default/nil:
+  61   STO p_caller IC_caller
+  62    '@' p_callee IC_callee eps
+  63   ~> STO IC_callee
+clause 1: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:65-76
+  65 rule Copy_in_inst_default/cons:
+  66   STO_0 p_caller IC_caller
+  67      '@' p_callee IC_callee_0 (parameterIR_h :: parameterIR_t*)
+  68   ~> STO_2 IC_callee_2
+  69   -- Copy_in_argument_inst_default:
+  70       STO_0 p_caller IC_caller
+  71          '@' p_callee IC_callee_0 parameterIR_h
+  72       ~> STO_1 IC_callee_1
+  73   -- Copy_in_inst_default:
+  74       STO_1 p_caller IC_caller
+  75          '@' p_callee IC_callee_1 parameterIR_t*
+  76       ~> STO_2 IC_callee_2
+
+[111] Constructor_inst (relation, original Constructor_inst)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:298-307
+ 298 relation Constructor_inst:
+ 299   cursor instContext |- prefixedNameIR
+ 300                           `< typeArgumentListIR `>
+ 301                           `( argumentListIR `)
+ 302                       : constructorDef `< typeArgumentListIR `> `( '#' id* '#' id* `)
+ 303   hint(input %0 %1 %2 %3 %4)
+ 304   hint(prose_in "finding constructor for" %2 `< %3 `> `( %4 `)
+ 305                 "under context" %1 "at" %0)
+ 306   hint(prose_out "constructor" %5 `< %6 `>
+ 307                  "with defaults" %7 "and optionals" %8)
+clause 0: spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:6-13
+   6 rule Constructor_inst/non-aliased-none-type:
+   7   p IC |- prefixedNameIR `< typeArgumentIR* `> `( argumentIR* `)
+   8         : constructorDef `< typeArgumentIR* `> `( '#' id_default* '#' id_optional* `)
+   9   ---- ;; if not aliased
+  10   -- if eps = $find_typeDef_i(p, IC, prefixedNameIR)
+  11   ---- ;; find and specialize the constructor type definition
+  12   -- if _ ':' constructorDef '#' id_default* '#' id_optional*
+  13       = $find_constructorDef_i(IC, prefixedNameIR, argumentIR*)
+clause 1: spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:15-23
+  15 rule Constructor_inst/non-aliased-some-type:
+  16   p IC |- prefixedNameIR `< typeArgumentIR* `> `( argumentIR* `)
+  17         : constructorDef `< typeArgumentIR* `> `( '#' id_default* '#' id_optional* `)
+  18   ---- ;; if not aliased
+  19   -- if typeDefIR = $find_typeDef_i(p, IC, prefixedNameIR)
+  20   -- if ~(typeDefIR <: typedefTypeIR)
+  21   ---- ;; find and specialize the constructor type definition
+  22   -- if _ ':' constructorDef '#' id_default* '#' id_optional*
+  23       = $find_constructorDef_i(IC, prefixedNameIR, argumentIR*)
+clause 2: spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec:25-35
+  25 rule Constructor_inst/aliased:
+  26   p IC |- prefixedNameIR `< eps `> `( argumentIR* `)
+  27         : constructorDef `< typeArgumentIR* `> `( '#' id_default* '#' id_optional* `)
+  28   ---- ;; if aliased, resolve the alias
+  29   -- if TYPEDEF nameIR_alias typeIR_alias
+  30       = $find_typeDef_i(p, IC, prefixedNameIR)
+  31   -- if (nameIR, typeArgumentIR*)
+  32       = $resolve_type_alias(typeIR_alias)
+  33   ---- ;; find and specialize the constructor type definition
+  34   -- if _ ':' constructorDef '#' id_default* '#' id_optional*
+  35       = $find_constructorDef_i(IC, _NAME nameIR, argumentIR*)
+
+[112] Constructor_call (relation, original Constructor_call)
+declaration: spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:309-318
+ 309 relation Constructor_call:
+ 310   cursor instContext store |- constructorDef
+ 311                                 `< typeArgumentListIR `>
+ 312                                 `( argumentListIR '#' id* '#' id* `)
+ 313                              : store object
+ 314   hint(input %0 %1 %2 %3 %4 %5 %6 %7)
+ 315   hint(prose_in "instantiating" %3 `< %4 `> `( %5 `)
+ 316                 "with defaults" %6 "and optionals" %7#
+ 317                 ", under context" %1 "and store" %2 "at" %0)
+ 318   hint(prose_out "store" %8 "and instantiated" %9)
+clause 0: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:90-134
+  90 rule Constructor_call/externConstructorDef:
+  91   p IC STO_0 |- externObjectConstructorDef
+  92                   `< typeArgumentIR* `> `( argumentIR* '#' id_default* '#' id_optional* `)
+  93               : STO_2 object_extern
+  94   -- if EXTERN nameIR `< typeParameterIR* `>
+  95                   `( constructorParameterIR* `) `{ externMethodPrototypeIR* `}
+  96       = externObjectConstructorDef
+  97   ---- ;; initialize the callee context
+  98   -- if p_callee = BLOCK
+  99   -- if IC_callee_0 = $inherit_i(GLOBAL, IC)
+ 100   ---- ;; bind type arguments to the callee context
+ 101   -- if theta = `{ (typeParameterIR ':' typeArgumentIR)* `}
+ 102   -- if IC_callee_1 = IC_callee_0[ .BLOCK.TYPE = theta ]
+ 103   ---- ;; align constructor parameters with arguments
+ 104   -- if GIVEN constructorParameterIR_aligned*
+ 105         DEFAULT constructorParameterIR_default*
+ 106       = $align_parameterListIR(
+ 107           constructorParameterIR*, argumentIR*, id_default*, id_optional*)
+ 108   ---- ;; bind non-default arguments to the callee context
+ 109   -- if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*
+ 110   -- Copy_in_inst:
+ 111       STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
+ 112       ~> STO_1 IC_callee_2
+ 113   ---- ;; bind default values to the callee context
+ 114   -- Copy_in_inst_default:
+ 115       STO_0 p IC
+ 116          '@' p_callee IC_callee_2 constructorParameterIR_default*
+ 117       ~> STO_2 IC_callee_3
+ 118   ---- ;; instantiate method prototypes
+ 119   -- ExternMethods_inst:
+ 120       IC_callee_3 |- externMethodPrototypeIR* : IC_callee_4
+ 121   ---- ;; create an extern object with the final callee context
+ 122   -- if `{ (callableId ':' externMethodDef)* `} = IC_callee_4.BLOCK.CALLABLE
+ 123   ---- ;; initialize extern state
+ 124   -- if (id_cparam = $id_of_parameterIR(constructorParameterIR))*
+ 125   -- if (value_cparam = $find_map<id, value>(IC_callee_4.BLOCK.FRAME, id_cparam))*
+ 126   -- if objectState = $init_objectState(nameIR, typeArgumentIR*, value_cparam*)
+ 127   ---- ;; create extern object
+ 128   -- if theta_extern = IC_callee_4.BLOCK.TYPE
+ 129   -- if frame_extern = IC_callee_4.BLOCK.FRAME
+ 130   -- if externMethodDefEnv_extern = `{ (callableId ':' externMethodDef)* `}
+ 131   -- if object_extern
+ 132       = EXTERN nameIR `< theta_extern `>
+ 133                       `{ objectState frame_extern
+ 134                          externMethodDefEnv_extern `}
+clause 1: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:143-187
+ 143 rule Constructor_call/parserConstructorDef:
+ 144   p IC STO_0 |- parserObjectConstructorDef
+ 145                   `< typeArgumentIR* `> `( argumentIR* '#' id_default* '#' id_optional* `)
+ 146               : STO_4 object_parser
+ 147   ---- ;; initialize callee context
+ 148   -- if PARSER `< typeParameterIR* `>
+ 149           `( parameterIR* `)`( constructorParameterIR* `)
+ 150           `{ parserLocalDeclarationIR* parserStateIR* `}
+ 151       = parserObjectConstructorDef
+ 152   -- if p_callee = BLOCK
+ 153   -- if IC_callee_0 = $inherit_i(GLOBAL, IC)
+ 154   ---- ;; bind type arguments to the callee context
+ 155   -- if theta_parser = `{ (typeParameterIR ':' typeArgumentIR)* `}
+ 156   -- if IC_callee_1 = IC_callee_0[ .BLOCK.TYPE = theta_parser ]
+ 157   ---- ;; align constructor parameters with arguments
+ 158   -- if GIVEN constructorParameterIR_aligned*
+ 159         DEFAULT constructorParameterIR_default*
+ 160       = $align_parameterListIR(
+ 161           constructorParameterIR*, argumentIR*, id_default*, id_optional*)
+ 162   ---- ;; bind non-default arguments to callee context
+ 163   -- if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*
+ 164   -- Copy_in_inst:
+ 165       STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
+ 166       ~> STO_1 IC_callee_2
+ 167   ---- ;; bind default values to the callee context
+ 168   -- Copy_in_inst_default:
+ 169       STO_0 p IC
+ 170          '@' p_callee IC_callee_2 constructorParameterIR_default*
+ 171       ~> STO_2 IC_callee_3
+ 172   ---- ;; instantiate local declarations
+ 173   -- ParserLocalDecls_inst:
+ 174       IC_callee_3 STO_2 |- parserLocalDeclarationIR*
+ 175                          : IC_local STO_3 parserLocalDeclarationIR_inst*
+ 176   ---- ;; instantiate parser states
+ 177   -- ParserStates_inst:
+ 178       IC_local STO_3 |- parserStateIR* : IC_state STO_4
+ 179   ---- ;; create parser object with the callee value environment
+ 180   ---- ;; and instantiated state environment
+ 181   -- if frame_parser = IC_callee_3.BLOCK.FRAME
+ 182   -- if stateEnv_parser = IC_state.BLOCK.STATE
+ 183   -- if object_parser
+ 184       = PARSER `< theta_parser `> `( parameterIR* `)
+ 185           `{ frame_parser
+ 186              parserLocalDeclarationIR_inst*
+ 187              stateEnv_parser `}
+clause 2: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:196-243
+ 196 rule Constructor_call/controlConstructorDef:
+ 197   p IC STO_0 |- controlObjectConstructorDef
+ 198                   `< typeArgumentIR* `> `( argumentIR* '#' id_default* '#' id_optional* `)
+ 199               : STO_4 object_control
+ 200   -- if CONTROL `< typeParameterIR* `>
+ 201           `( parameterIR* `) `( constructorParameterIR* `)
+ 202           `{ controlLocalDeclarationIR* APPLY controlBodyIR `}
+ 203       = controlObjectConstructorDef
+ 204   ---- ;; initialize the callee context
+ 205   -- if p_callee = BLOCK
+ 206   -- if IC_callee_0 = $inherit_i(GLOBAL, IC)
+ 207   ---- ;; bind type arguments to the callee context
+ 208   -- if theta_control = `{ (typeParameterIR ':' typeArgumentIR)* `}
+ 209   -- if IC_callee_1 = IC_callee_0[ .BLOCK.TYPE = theta_control ]
+ 210   ---- ;; align constructor parameters with arguments
+ 211   -- if GIVEN constructorParameterIR_aligned*
+ 212         DEFAULT constructorParameterIR_default*
+ 213       = $align_parameterListIR(
+ 214           constructorParameterIR*, argumentIR*, id_default*, id_optional*)
+ 215   ---- ;; bind non-default arguments to the callee context
+ 216   -- if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*
+ 217   -- Copy_in_inst:
+ 218       STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
+ 219       ~> STO_1 IC_callee_2
+ 220   ---- ;; bind default values to the callee context
+ 221   -- Copy_in_inst_default:
+ 222       STO_0 p IC
+ 223          '@' p_callee IC_callee_2 constructorParameterIR_default*
+ 224       ~> STO_2 IC_callee_3
+ 225   ---- ;; instantiate local declarations
+ 226   -- ControlLocalDecls_inst:
+ 227       IC_callee_3 STO_2 |- controlLocalDeclarationIR*
+ 228                          : IC_local_0 STO_3 controlLocalDeclarationIR_inst*
+ 229   ---- ;; instantiate control body
+ 230   -- Block_inst:
+ 231       IC_local_0 STO_3 |- controlBodyIR
+ 232                         : IC_local_1 STO_4 controlBodyIR_inst
+ 233   ---- ;; create control object with callee value environment
+ 234   ---- ;; and local action definition environment
+ 235   -- if frame_control = IC_callee_3.BLOCK.FRAME
+ 236   -- if `{ (callableId ':' actionDef)* `} = IC_local_1.BLOCK.CALLABLE
+ 237   -- if actionDefEnv_control = `{ (callableId ':' actionDef)* `}
+ 238   -- if object_control
+ 239       = CONTROL `< theta_control `> `( parameterIR* `)
+ 240           `{ frame_control
+ 241              controlLocalDeclarationIR_inst*
+ 242              `{ (callableId ':' actionDef)* `}
+ 243              controlBodyIR_inst `}
+clause 3: spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:249-281
+ 249 rule Constructor_call/packageConstructorDef:
+ 250   p IC STO_0 |- packageObjectConstructorDef
+ 251                   `< typeArgumentIR* `> `( argumentIR* '#' id_default* '#' id_optional* `)
+ 252               : STO_2 object_package
+ 253   -- if PACKAGE `< typeParameterIR* `>
+ 254                   `( constructorParameterIR* `)
+ 255       = packageObjectConstructorDef
+ 256   ---- ;; initialize callee context
+ 257   -- if p_callee = BLOCK
+ 258   -- if IC_callee_0 = $inherit_i(GLOBAL, IC)
+ 259   ---- ;; bind type arguments to the callee context
+ 260   -- if IC_callee_1
+ 261       = IC_callee_0[ .BLOCK.TYPE = `{ (typeParameterIR ':' typeArgumentIR)* `} ]
+ 262   ---- ;; align constructor parameters with arguments
+ 263   -- if GIVEN constructorParameterIR_aligned*
+ 264         DEFAULT constructorParameterIR_default*
+ 265       = $align_parameterListIR(
+ 266           constructorParameterIR*, argumentIR*, id_default*, id_optional*)
+ 267   ---- ;; bind non-default arguments to callee context
+ 268   -- if (id_aligned = $id_of_parameterIR(constructorParameterIR_aligned))*
+ 269   -- Copy_in_inst:
+ 270       STO_0 p IC argumentIR* '@' p_callee IC_callee_1 id_aligned*
+ 271       ~> STO_1 IC_callee_2
+ 272   ---- ;; bind default values to callee context
+ 273   -- Copy_in_inst_default:
+ 274       STO_1 p IC
+ 275          '@' p_callee IC_callee_2 constructorParameterIR_default*
+ 276       ~> STO_2 IC_callee_3
+ 277   ---- ;; create package object with final callee context
+ 278   -- if theta_package = IC_callee_3.BLOCK.TYPE
+ 279   -- if frame_package = IC_callee_3.BLOCK.FRAME
+ 280   -- if object_package
+ 281       = PACKAGE `< theta_package `> `{ frame_package `}
+
+[113] SwitchCase_inst (relation, original SwitchCase_inst)
+declaration: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:179-185
+ 179 relation SwitchCase_inst:
+ 180   cursor instContext store |- switchCaseIR
+ 181                             : store switchCaseIR
+ 182   hint(input %0 %1 %2 %3)
+ 183   hint(prose_in "compile-time evaluation of" %3#
+ 184                 ", under context" %1 "and store" %2 "at" %0)
+ 185   hint(prose_out "store" %4 "and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:191-195
+ 191 rule SwitchCase_inst/blockStatementIR:
+ 192   p IC STO_0 |- switchLabelIR ':' blockStatementIR
+ 193               : STO_1 (switchLabelIR ':' blockStatementIR_inst)
+ 194   -- Stmt_inst: p IC STO_0 |- blockStatementIR
+ 195                             : IC_switch STO_1 blockStatementIR_inst
+clause 1: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:197-199
+ 197 rule SwitchCase_inst/non-blockStatementIR:
+ 198   p IC STO |- switchLabelIR ':'
+ 199             : STO (switchLabelIR ':')
+
+[114] SwitchCases_inst (relation, original SwitchCases_inst)
+declaration: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:204-210
+ 204 relation SwitchCases_inst:
+ 205   cursor instContext store |- switchCaseIR*
+ 206                             : store switchCaseIR*
+ 207   hint(input %0 %1 %2 %3)
+ 208   hint(prose_in "compile-time evaluation of" %3#
+ 209                 ", under context" %1 "and store" %2 "at" %0)
+ 210   hint(prose_out "store" %4 "and" %5)
+clause 0: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:213-214
+ 213 rule SwitchCases_inst/nil:
+ 214   p IC STO |- eps : STO eps
+clause 1: spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:216-222
+ 216 rule SwitchCases_inst/cons:
+ 217   p IC STO_0 |- switchCaseIR_h :: switchCaseIR_t*
+ 218               : STO_2 (switchCaseIR_h' :: switchCaseIR_t'*)
+ 219   -- SwitchCase_inst: p IC STO_0 |- switchCaseIR_h
+ 220                                   : STO_1 switchCaseIR_h'
+ 221   -- SwitchCases_inst: p IC STO_1 |- switchCaseIR_t*
+ 222                                    : STO_2 switchCaseIR_t'*
+
+[115] $merge_frames (function, original $merge_frames)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:29-30
+  29 dec $merge_frames(frame, frame) : frame
+  30   hint(prose_in "the merged frame of" %0 "and" %1)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:32-33
+  32 def $merge_frames(frame, `{ (id ':' value)* `})
+  33   = $adds_map<id, value>(frame, id*, value*)
+
+[116] $merge_externMethodDefEnvs (function, original $merge_externMethodDefEnvs)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:37-40
+  37 dec $merge_externMethodDefEnvs(externMethodDefEnv, callableDefEnv)
+  38   : externMethodDefEnv
+  39   hint(prose_in "the merged extern method definition environment of"
+  40                 %0 "and" %1)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:42-43
+  42 def $merge_externMethodDefEnvs(externMethodDefEnv, `{ eps `})
+  43   = externMethodDefEnv
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:44-58
+  44 def $merge_externMethodDefEnvs(
+  45     externMethodDefEnv,
+  46     `{ (callableId_h ':' callableDef_h) :: (callableId_t ':' callableDef_t)* `})
+  47   = $merge_externMethodDefEnvs(
+  48       externMethodDefEnv_post, `{ (callableId_t ':' callableDef_t)* `}
+  49     )
+  50   -- if FUNCTION nameIR `< typeParameterListIR `>
+  51           `( parameterListIR `) blockStatementIR
+  52       = callableDef_h
+  53   -- if externMethodDef_h
+  54       = EXTERN_METHOD nameIR `< typeParameterListIR `>
+  55           `( parameterListIR `) blockStatementIR
+  56   -- if externMethodDefEnv_post
+  57       = $update_map<callableId, externMethodDef>(
+  58           externMethodDefEnv, callableId_h, externMethodDef_h)
+
+[117] ObjectDecl_inst (relation, original ObjectDecl_inst)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:60-64
+  60 relation ObjectDecl_inst:
+  61   instContext store |- objectDeclarationIR : instContext store
+  62   hint(input %0 %1 %2)
+  63   hint(prose_in "loading" %2 "under instantiation context" %0 "and store" %1)
+  64   hint(prose_out "the updated instantiation context" %3 "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:67-70
+  67 rule ObjectDecl_inst/functionDeclarationIR:
+  68   IC_0 STO |- functionDeclarationIR : IC_1 STO
+  69   -- FuncDecl_inst:
+  70       BLOCK IC_0 |- functionDeclarationIR : IC_1
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:72-77
+  72 rule ObjectDecl_inst/instantiationIR:
+  73   IC_0 STO_0 |- instantiationIR
+  74               : IC_1 STO_1
+  75   -- InstDecl_inst:
+  76       GLOBAL IC_0 STO_0 |- instantiationIR
+  77                          : IC_1 STO_1 _
+
+[118] ObjectDecls_inst (relation, original ObjectDecls_inst)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:80-84
+  80 relation ObjectDecls_inst:
+  81   instContext store |- objectDeclarationListIR : instContext store
+  82   hint(input %0 %1 %2)
+  83   hint(prose_in "loading" %2 "under instantiation context" %0 "and store" %1)
+  84   hint(prose_out "the updated instantiation context" %3 "and store" %4)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:87-88
+  87 rule ObjectDecls_inst/nil:
+  88   IC STO |- eps : IC STO
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:90-96
+  90 rule ObjectDecls_inst/cons:
+  91   IC_0 STO_0 |- objectDeclarationIR_h :: objectDeclarationIR_t*
+  92               : IC_2 STO_2
+  93   -- ObjectDecl_inst:
+  94       IC_0 STO_0 |- objectDeclarationIR_h : IC_1 STO_1
+  95   -- ObjectDecls_inst:
+  96       IC_1 STO_1 |- objectDeclarationIR_t* : IC_2 STO_2
+
+[119] $callableId_of_externMethodPrototypeIR (function, original $callableId_of_externMethodPrototypeIR)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:257-260
+ 257 dec $callableId_of_externMethodPrototypeIR(
+ 258     externMethodPrototypeIR)
+ 259   : callableId
+ 260   hint(prose_in "the callable id of " %0)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:262-264
+ 262 def $callableId_of_externMethodPrototypeIR(
+ 263     _ (_ nameIR `< _ ',' _ `> `( parameterListIR `)) ';')
+ 264   = $callableId_IR(nameIR, parameterListIR)
+clause 1: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:265-267
+ 265 def $callableId_of_externMethodPrototypeIR(
+ 266     _ ABSTRACT (_ nameIR `< _ ',' _ `> `( parameterListIR `)) ';')
+ 267   = $callableId_IR(nameIR, parameterListIR)
+
+[120] $callableId_of_externConstructorPrototypeIR (function, original $callableId_of_externConstructorPrototypeIR)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:269-272
+ 269 dec $callableId_of_externConstructorPrototypeIR(
+ 270     externConstructorPrototypeIR)
+ 271   : callableId
+ 272   hint(prose_in "the constructor id of " %0)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:274-276
+ 274 def $callableId_of_externConstructorPrototypeIR(
+ 275     _ nameIR `< ',' _ `> `( parameterIR* `) ';')
+ 276   = $callableId_IR(nameIR, parameterIR*)
+
+[121] $constructor_of_externConstructorPrototypeIR (function, original $constructor_of_externConstructorPrototypeIR)
+declaration: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:278-284
+ 278 dec $constructor_of_externConstructorPrototypeIR(
+ 279     typeParameterListIR,
+ 280     externMethodPrototypeListIR,
+ 281     externConstructorPrototypeIR)
+ 282   : constructorDef
+ 283   hint(prose_in "the constructor definition of " %2
+ 284                 "with type parameters " %0 " and methods " %1)
+clause 0: spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:286-295
+ 286 def $constructor_of_externConstructorPrototypeIR(
+ 287     typeParameterListIR_expl,
+ 288     externMethodPrototypeListIR,
+ 289     _ nameIR `< ',' typeParameterListIR_impl `> `( parameterIR* `) ';')
+ 290   = constructorDef
+ 291   -- if typeParameterListIR
+ 292       = typeParameterListIR_expl ++ typeParameterListIR_impl
+ 293   -- if constructorDef
+ 294       = EXTERN nameIR `< typeParameterListIR `>
+ 295           `( parameterIR* `) `{ externMethodPrototypeListIR `}
+
+[122] $init_table (function, original $init_table)
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:166-166
+ 166 dec $init_table(tablePropertyListIR) : tableObjectProperty
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:193-212
+ 193 def $init_table(tablePropertyIR*) = TBL
+ 194   -- if tableKeysPropertyIR = $init_tableKeys(tablePropertyIR*)
+ 195   -- if [ tableActionsPropertyIR ]
+ 196       = $filter_<tablePropertyIR>(
+ 197           tablePropertyIR*,
+ 198           (tablePropertyIR <: tableActionsPropertyIR)*)
+ 199   -- if [ tableDefaultActionPropertyIR ]
+ 200       = $filter_<tablePropertyIR>(
+ 201           tablePropertyIR*,
+ 202           (tablePropertyIR <: tableDefaultActionPropertyIR)*)
+ 203   -- if tableEntriesPropertyIR = $init_tableEntries(tablePropertyIR*)
+ 204   -- if tableCustomPropertyIR*
+ 205       = $filter_<tablePropertyIR>(
+ 206           tablePropertyIR*,
+ 207           (tablePropertyIR <: tableCustomPropertyIR)*)
+ 208   -- if TBL = { KEYS tableKeysPropertyIR,
+ 209                 ACTIONS tableActionsPropertyIR,
+ 210                 DEFAULT_ACTION tableDefaultActionPropertyIR,
+ 211                 ENTRIES tableEntriesPropertyIR,
+ 212                 CUSTOMS tableCustomPropertyIR* }
+
+[123] $init_tableKeys (function, original $init_tableKeys)
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:167-167
+ 167 dec $init_tableKeys(tablePropertyListIR) : tableKeysPropertyIR
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:170-174
+ 170 def $init_tableKeys(tablePropertyIR*) = tableKeysPropertyIR
+ 171   -- if [ tableKeysPropertyIR ]
+ 172       = $filter_<tablePropertyIR>(
+ 173           tablePropertyIR*,
+ 174           (tablePropertyIR <: tableKeysPropertyIR)*)
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:175-179
+ 175 def $init_tableKeys(tablePropertyIR*) = KEY '=' `{ eps `}
+ 176   -- if eps
+ 177       = $filter_<tablePropertyIR>(
+ 178           tablePropertyIR*,
+ 179           (tablePropertyIR <: tableKeysPropertyIR)*)
+
+[124] $init_tableEntries (function, original $init_tableEntries)
+declaration: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:168-168
+ 168 dec $init_tableEntries(tablePropertyListIR) : tableEntriesPropertyIR
+clause 0: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:181-185
+ 181 def $init_tableEntries(tablePropertyIR*) = tableEntriesPropertyIR
+ 182   -- if [ tableEntriesPropertyIR ]
+ 183       = $filter_<tablePropertyIR>(
+ 184           tablePropertyIR*,
+ 185           (tablePropertyIR <: tableEntriesPropertyIR)*)
+clause 1: spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:186-191
+ 186 def $init_tableEntries(tablePropertyIR*)
+ 187   = _EMPTY eps ENTRIES '=' `{ eps `}
+ 188   -- if eps
+ 189       = $filter_<tablePropertyIR>(
+ 190           tablePropertyIR*,
+ 191           (tablePropertyIR <: tableEntriesPropertyIR)*)
+

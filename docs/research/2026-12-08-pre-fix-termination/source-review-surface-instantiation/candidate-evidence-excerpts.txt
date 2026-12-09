@@ -1,0 +1,305 @@
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec
+SHA256 348cae70f6bfc0c95b2315db743c1fce1152d05a17a87b850b19a0f940f67c0c
+lines 21..24
+21: syntax integerLiteral =
+22:   | D int        hint(print %)
+23:   | nat W int    hint(print %#W#%)
+24:   | nat S int    hint(print %#S#%)
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec
+SHA256 613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9
+lines 100..110
+100: ;;
+101: ;;;; Data (aggregate) expressions
+102: ;;
+103: 
+104: syntax typedExpressionListIR
+105: 
+106: syntax invalidHeaderExpressionIR = invalidHeaderExpression
+107: 
+108: syntax sequenceExpressionIR =
+109:   | SEQ `{ typedExpressionListIR `}
+110:   | SEQ `{ typedExpressionListIR ',' '...' `}
+lines 127..148
+127: syntax errorAccessExpressionIR =
+128:   ERROR '.' nameIR
+129: 
+130: syntax memberAccessExpressionIR =
+131:   memberAccessBaseIR '.' nameIR
+132: 
+133: syntax indexAccessExpressionIR =
+134:   typedExpressionIR `[ typedExpressionIR `]
+135: 
+136: syntax sliceAccessExpressionIR =
+137:   | typedExpressionIR `[ typedExpressionIR ':' typedExpressionIR `]
+138:   | typedExpressionIR `[ typedExpressionIR '+': typedExpressionIR `]
+139: 
+140: syntax accessExpressionIR =
+141:   | errorAccessExpressionIR
+142:   | memberAccessExpressionIR
+143:   | indexAccessExpressionIR
+144:   | sliceAccessExpressionIR
+145: 
+146: ;;
+147: ;;;; Call expressions
+148: ;;
+lines 176..195
+176: syntax expressionIR =
+177:   | literalExpressionIR
+178:   | referenceExpressionIR
+179:   | defaultExpressionIR
+180:   | unaryExpressionIR
+181:   | binaryExpressionIR
+182:   | ternaryExpressionIR
+183:   | castExpressionIR
+184:   | dataExpressionIR
+185:   | accessExpressionIR
+186:   | callExpressionIR
+187:   | parenthesizedExpressionIR
+188: 
+189: syntax expressionNoteIR = `( typeIR ctk `)
+190:   hint(prose "a pair of type" %0 "and compile-time known-ness" %1)
+191:   hint(prose_fields "type" "compile-time known-ness")
+192: 
+193: syntax typedExpressionIR =
+194:   expressionIR '#' expressionNoteIR
+195:   hint(print %0)
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec
+SHA256 61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341
+lines 17..26
+17: rule Expr_inst/booleanLiteral:
+18:   p IC STO |- booleanLiteral '#' _ : STO boolValue
+19:   -- if boolValue
+20:       = $ite<boolValue>(booleanLiteral = TRUE, _B true, _B false)
+21: 
+22: rule Expr_inst/integerLiteral:
+23:   p IC STO |- integerLiteral '#' _ : STO integerLiteral
+24: 
+25: rule Expr_inst/stringLiteral:
+26:   p IC STO |- stringLiteral '#' _ : STO stringLiteral
+lines 250..262
+250: rule Expr_inst/range:
+251:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' _
+252:               : STO_3 $bitacc_range_op(value_base, value_hi, value_lo)
+253:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+254:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi
+255:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo
+256: 
+257: rule Expr_inst/offset:
+258:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_l ':' typedExpressionIR_w `]) '#' _
+259:               : STO_3 $bitacc_offset_op(value_base, value_l, value_w)
+260:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+261:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_l : STO_2 value_l
+262:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_w : STO_3 value_w
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec
+SHA256 6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d
+lines 31..46
+31: 
+32: dec $int_of_integerValue(integerValue) : int
+33:   hint(prose_in "the integer representation of " %0)
+34: 
+35: def $int_of_integerValue(D i) = i
+36: def $int_of_integerValue(w S i) = $bitstr_to_int(w, i)
+37: def $int_of_integerValue(w W i) = i
+38: def $int_of_integerValue(_ '.' _ V i) = i
+39: 
+40: dec $nat_of_integerValue(integerValue) : nat?
+41:   hint(prose_in "the natural number representation of " %0)
+42: 
+43: def $nat_of_integerValue(integerValue) = n
+44:   -- if n = $int_of_integerValue(integerValue)
+45: def $nat_of_integerValue(integerValue) = eps
+46:   -- otherwise
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+SHA256 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+lines 859..884
+859: 
+860: dec $bitacc_range_op(value, value, value) : value
+861:   hint(testgen_ignore)
+862:   hint(prose_in %0 `[ %1 ':' %2 `])
+863: 
+864: def $bitacc_range_op(integerValue_b, integerValue_h, integerValue_l) = w W i
+865:   -- if i_b = $int_of_integerValue(integerValue_b)
+866:   -- if i_h = $int_of_integerValue(integerValue_h)
+867:   -- if i_l = $int_of_integerValue(integerValue_l)
+868:   -- if w = $(i_h + 1 - i_l)
+869:   -- if i = $bitacc(i_b, i_h, i_l)
+870: 
+871: ;;
+872: ;; Bitstring access by offset and width
+873: ;;
+874: 
+875: dec $bitacc_offset_op(value, value, value) : value
+876:   hint(testgen_ignore)
+877:   hint(prose_in %0 `[ %1 '+': %2 `])
+878: 
+879: def $bitacc_offset_op(integerValue_b, integerValue_l, integerValue_w) = w W i
+880:   -- if i_b = $int_of_integerValue(integerValue_b)
+881:   -- if i_l = $int_of_integerValue(integerValue_l)
+882:   -- if w = $nat_of_integerValue(integerValue_w)
+883:   -- if i_h = $(i_l + w - 1)
+884:   -- if i = $bitacc(i_b, i_h, i_l)
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml
+SHA256 41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973
+lines 100..112
+100: let bitacc ~at (n : Bigint.t) (m : Bigint.t) (l : Bigint.t) : Value.t result =
+101:   try
+102:     if Bigint.(l < zero) then
+103:       Error (Error.runtime at "bitacc: slice x[y:z] must have z >= 0")
+104:     else if Bigint.(m < l) then
+105:       Error (Error.runtime at "bitacc: slice x[y:z] must have y >= z")
+106:     else
+107:       let slice_width = Bigint.(m + one - l) in
+108:       let l_int = Bigint.to_int_exn l in
+109:       let shifted = Bigint.(n asr l_int) in
+110:       let mask = Bigint.(pow2' slice_width - one) in
+111:       let result = Bigint.bit_and shifted mask in
+112:       Ok (Value.int result)
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/builtin.ml
+SHA256 ae7db513731c04a7a4c4b256aed73e92e20dd90e49a6cbae49a884b9c00f7a55
+lines 671..691
+671:   | "bitacc", _, _ ->
+672:       (* [n[m:l]] masks the low [(m - l + 1)] bits of [n >> l]; validity
+673:          ([l >= 0], [m >= l]) is a guard, not a computed default -- an
+674:          invalid slice is left stuck, mirroring how [numerics.ml] raises
+675:          instead of returning a value. *)
+676:       let n = T.var_t "n" and m = T.var_t "m" and l = T.var_t "l" in
+677:       let shifted = T.var_t "shifted" and mask = T.var_t "mask" in
+678:       [
+679:         T.rule_cond
+680:           (T.app_t sym [ n; m; l ])
+681:           (T.app_t (builtin "band") [ shifted; mask ])
+682:           [
+683:             (T.leq_int_t (T.int_lit ~scalars 0) l, T.bool_t ~scalars true);
+684:             (T.leq_int_t l m, T.bool_t ~scalars true);
+685:             (T.app_t (builtin "shr") [ n; l ], shifted);
+686:             ( T.sub_int_t
+687:                 (T.pow_int_t (T.int_lit ~scalars 2)
+688:                    (T.add_int_t (T.sub_int_t m l) (T.int_lit ~scalars 1)))
+689:                 (T.int_lit ~scalars 1),
+690:               mask );
+691:           ];
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/to_ctrs.ml
+SHA256 ee0097f64e9b851640ef1955e8e3a7a1ce951e3f84a81f197a53d744c2391222
+lines 1858..1862
+1858: (* A clause/rule carries [-- otherwise] ([ElsePr]) when it should fire only if
+1859:    no earlier sibling did. [conds_of_prem] drops [ElsePr] (it contributes no
+1860:    condition); the flag is preserved here for {!To_maude} to emit as [owise]. *)
+1861: let has_otherwise (prems : prem list) : bool =
+1862:   List.exists (fun p -> match p.it with ElsePr -> true | _ -> false) prems
+lines 1883..1910
+1883: let rule_of_rel_rule ~scalars (orig : spec) (id : id) (inputs : int list)
+1884:     (rl : rule) : R.rule =
+1885:   let { concl = ne; prems; _ } = rl.it in
+1886:   let args = Mixfix.args ne in
+1887:   let in_args, out_args = split_inputs inputs args in
+1888:   let fresh = fresh_binder () in
+1889:   let ctx = empty_ctx () in
+1890:   let in_pairs = List.map (pattern_of_exp ~scalars ~ctx fresh) in_args in
+1891:   let arg_conds = List.concat_map snd in_pairs in
+1892:   let prem_conds = conds_of_prems ~scalars orig ~ctx fresh prems in
+1893:   let rhs =
+1894:     output_term ~scalars (List.map (term_of_exp ~scalars ~ctx) out_args)
+1895:   in
+1896:   {
+1897:     R.lhs = app_t (rel_sym id) (List.map fst in_pairs);
+1898:     rhs;
+1899:     conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds);
+1900:     owise = has_otherwise prems;
+1901:   }
+1902: 
+1903: let rules_of_def ~scalars (orig : spec) (def : def) : R.rule list =
+1904:   match def.it with
+1905:   | DecD { defid = id; clauses; _ } ->
+1906:       List.map (rule_of_clause ~scalars orig id) clauses
+1907:   | RelD { relid = id; reltyp; rules } ->
+1908:       let n = List.length (Mixfix.args (Mode.notation reltyp.it)) in
+1909:       let inputs, _ = Mode.partition reltyp.it (List.init n Fun.id) in
+1910:       List.map (rule_of_rel_rule ~scalars orig id inputs) rules
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/reflect.ml
+SHA256 9908f0beac3c5bc8035b6b60b47d7b545393c4da08b1a323ad2dc56be930ba0c
+lines 1976..1985
+1976:   (* ---- owise phase. ---- *)
+1977:   let rules = Array.of_list base_rules in
+1978:   let reflected = ref 0 and enumerated = ref 0 and kept = ref 0 in
+1979:   let out =
+1980:     List.concat
+1981:       (List.mapi
+1982:          (fun i (r : R.rule) ->
+1983:            if not r.R.owise then [ r ]
+1984:            else
+1985:              match R.defined_head r with
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml
+SHA256 ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26
+lines 1101..1163
+1101: and invoke_rel (ctx : Ctx.t) (id : id) (values_input : value list) :
+1102:     (Ctx.t * value list) attempt =
+1103:   Instrumentation.Dispatcher.emit
+1104:     (Events.Rel_enter { id = id.it; at = id.at; inputs = values_input });
+1105:   (* Rule matching *)
+1106:   let match_rule ctx reltyp rule values_input =
+1107:     let { concl; prems; _ } = rule.it in
+1108:     let exps_input, exps_output =
+1109:       Mode.partition reltyp.it (Mixfix.args concl)
+1110:     in
+1111:     check
+1112:       (List.length exps_input = List.length values_input)
+1113:       rule.at "arity mismatch in rule";
+1114:     let ctx = assign_exps ctx exps_input values_input in
+1115:     (ctx, prems, exps_output)
+1116:   in
+1117:   let reltyp, rules = Ctx.find_rel ctx id in
+1118:   (* Main invocation logic *)
+1119:   let invoke_rel' () =
+1120:     check_warn (rules <> []) id.at "relation has no rules";
+1121:     (* Apply the first matching rule *)
+1122:     let attempt_rules () =
+1123:       let attempt_rules' =
+1124:         List.map
+1125:           (fun rule ->
+1126:             let { ruleid = id_rule; _ } = rule.it in
+1127:             let attempt_rule' (ctx_local : Ctx.t) (prems : prem list)
+1128:                 (exps_output : exp list) : (Ctx.t * value list) attempt =
+1129:               let* ctx_local = eval_prems ctx_local prems in
+1130:               let _, values_output = eval_exps ctx_local exps_output in
+1131:               Ok (ctx, values_output)
+1132:             in
+1133:             let attempt_rule () : (Ctx.t * value list) attempt =
+1134:               Instrumentation.Dispatcher.emit
+1135:                 (Events.Rule_enter
+1136:                    { id = id.it; rule_id = id_rule.it; at = id.at });
+1137:               (* Create a subtrace for the rule *)
+1138:               let ctx_local = Ctx.localize ctx in
+1139:               (* Try to match the rule *)
+1140:               let ctx_local, prems, exps_output =
+1141:                 match_rule ctx_local reltyp rule values_input
+1142:               in
+1143:               (* Try evaluating the rule *)
+1144:               let result =
+1145:                 attempt_rule' ctx_local prems exps_output
+1146:                 |> nest id.at
+1147:                      (F.asprintf "application of rule %s/%s failed" id.it
+1148:                         id_rule.it)
+1149:               in
+1150:               Instrumentation.Dispatcher.emit
+1151:                 (Events.Rule_exit
+1152:                    {
+1153:                      id = id.it;
+1154:                      rule_id = id_rule.it;
+1155:                      at = id.at;
+1156:                      success = Result.is_ok result;
+1157:                    });
+1158:               result
+1159:             in
+1160:             attempt_rule)
+1161:           rules
+1162:       in
+1163:       choice attempt_rules'

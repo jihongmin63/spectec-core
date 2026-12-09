@@ -1,0 +1,3584 @@
+[
+  {
+    "caller": "$fresh_typeIds",
+    "callee": "$fresh_typeId",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 55,
+    "end_line": 57,
+    "declaration_id": "D003",
+    "clause_index": 1
+  },
+  {
+    "caller": "$fresh_typeIds",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 55,
+    "end_line": 57,
+    "declaration_id": "D003",
+    "clause_index": 1
+  },
+  {
+    "caller": "$callableId",
+    "callee": "$callableId'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 76,
+    "end_line": 77,
+    "declaration_id": "D004",
+    "clause_index": 0
+  },
+  {
+    "caller": "$callableId",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 76,
+    "end_line": 77,
+    "declaration_id": "D004",
+    "clause_index": 0
+  },
+  {
+    "caller": "$callableId'",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 83,
+    "end_line": 83,
+    "declaration_id": "D005",
+    "clause_index": 1
+  },
+  {
+    "caller": "$callableId'",
+    "callee": "$callableId'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 84,
+    "end_line": 85,
+    "declaration_id": "D005",
+    "clause_index": 2
+  },
+  {
+    "caller": "$callableId'",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 84,
+    "end_line": 85,
+    "declaration_id": "D005",
+    "clause_index": 2
+  },
+  {
+    "caller": "$constructorId",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 79,
+    "end_line": 79,
+    "declaration_id": "D006",
+    "clause_index": 0
+  },
+  {
+    "caller": "$constructorId",
+    "callee": "$callableId",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 80,
+    "end_line": 80,
+    "declaration_id": "D006",
+    "clause_index": 1
+  },
+  {
+    "caller": "$objectId_ends_with",
+    "callee": "$rev_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+    "start_line": 97,
+    "end_line": 98,
+    "declaration_id": "D007",
+    "clause_index": 0
+  },
+  {
+    "caller": "$int_of_integerValue",
+    "callee": "$bitstr_to_int",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 36,
+    "end_line": 36,
+    "declaration_id": "D008",
+    "clause_index": 1
+  },
+  {
+    "caller": "$nat_of_integerValue",
+    "callee": "$int_of_integerValue",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 43,
+    "end_line": 44,
+    "declaration_id": "D009",
+    "clause_index": 0
+  },
+  {
+    "caller": "$update_fieldValue",
+    "callee": "$update_fieldValue",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 62,
+    "end_line": 67,
+    "declaration_id": "D010",
+    "clause_index": 2
+  },
+  {
+    "caller": "$update_headerUnion",
+    "callee": "$update_headerUnion",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 76,
+    "end_line": 80,
+    "declaration_id": "D011",
+    "clause_index": 1
+  },
+  {
+    "caller": "$update_headerUnion",
+    "callee": "$update_headerUnion",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 81,
+    "end_line": 87,
+    "declaration_id": "D011",
+    "clause_index": 2
+  },
+  {
+    "caller": "$invalidate_value",
+    "callee": "$invalidate_header",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 115,
+    "end_line": 116,
+    "declaration_id": "D013",
+    "clause_index": 0
+  },
+  {
+    "caller": "$invalidate_value",
+    "callee": "$invalidate_headerUnion",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 117,
+    "end_line": 118,
+    "declaration_id": "D013",
+    "clause_index": 1
+  },
+  {
+    "caller": "$invalidate_headerUnion",
+    "callee": "$invalidate_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 111,
+    "end_line": 113,
+    "declaration_id": "D015",
+    "clause_index": 0
+  },
+  {
+    "caller": "$write_value_from_bits",
+    "callee": "$write_value_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 130,
+    "end_line": 132,
+    "declaration_id": "D016",
+    "clause_index": 0
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$bits_to_int_unsigned",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 135,
+    "end_line": 140,
+    "declaration_id": "D017",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$int_to_bitstr",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 135,
+    "end_line": 140,
+    "declaration_id": "D017",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$bits_to_int_signed",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 141,
+    "end_line": 146,
+    "declaration_id": "D017",
+    "clause_index": 2
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$int_to_bitstr",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 141,
+    "end_line": 146,
+    "declaration_id": "D017",
+    "clause_index": 2
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$bits_to_int_signed",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 148,
+    "end_line": 154,
+    "declaration_id": "D017",
+    "clause_index": 4
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$int_to_bitstr",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 148,
+    "end_line": 154,
+    "declaration_id": "D017",
+    "clause_index": 4
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$write_value_fields_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 180,
+    "end_line": 184,
+    "declaration_id": "D017",
+    "clause_index": 5
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$write_value_fields_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 185,
+    "end_line": 189,
+    "declaration_id": "D017",
+    "clause_index": 6
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$write_value_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 191,
+    "end_line": 194,
+    "declaration_id": "D017",
+    "clause_index": 7
+  },
+  {
+    "caller": "$write_value_from_bits'",
+    "callee": "$write_values_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 196,
+    "end_line": 199,
+    "declaration_id": "D017",
+    "clause_index": 8
+  },
+  {
+    "caller": "$write_values_from_bits'",
+    "callee": "$write_value_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 157,
+    "end_line": 163,
+    "declaration_id": "D018",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_values_from_bits'",
+    "callee": "$write_values_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 157,
+    "end_line": 163,
+    "declaration_id": "D018",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_value_fields_from_bits'",
+    "callee": "$write_value_field_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 166,
+    "end_line": 172,
+    "declaration_id": "D019",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_value_fields_from_bits'",
+    "callee": "$write_value_fields_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 166,
+    "end_line": 172,
+    "declaration_id": "D019",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_value_field_from_bits'",
+    "callee": "$write_value_from_bits'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 174,
+    "end_line": 178,
+    "declaration_id": "D020",
+    "clause_index": 0
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$int_to_bits_signed",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 208,
+    "end_line": 209,
+    "declaration_id": "D021",
+    "clause_index": 1
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$int_to_bits_unsigned",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 210,
+    "end_line": 211,
+    "declaration_id": "D021",
+    "clause_index": 2
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$int_to_bits_unsigned",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 212,
+    "end_line": 213,
+    "declaration_id": "D021",
+    "clause_index": 3
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 215,
+    "end_line": 217,
+    "declaration_id": "D021",
+    "clause_index": 4
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$write_bits_from_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 215,
+    "end_line": 217,
+    "declaration_id": "D021",
+    "clause_index": 4
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 219,
+    "end_line": 221,
+    "declaration_id": "D021",
+    "clause_index": 5
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$write_bits_from_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 219,
+    "end_line": 221,
+    "declaration_id": "D021",
+    "clause_index": 5
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 222,
+    "end_line": 224,
+    "declaration_id": "D021",
+    "clause_index": 6
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$write_bits_from_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 222,
+    "end_line": 224,
+    "declaration_id": "D021",
+    "clause_index": 6
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 226,
+    "end_line": 228,
+    "declaration_id": "D021",
+    "clause_index": 8
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$write_bits_from_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 226,
+    "end_line": 228,
+    "declaration_id": "D021",
+    "clause_index": 8
+  },
+  {
+    "caller": "$write_bits_from_value",
+    "callee": "$write_bits_from_value",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+    "start_line": 230,
+    "end_line": 231,
+    "declaration_id": "D021",
+    "clause_index": 9
+  },
+  {
+    "caller": "$unroll_typeIR",
+    "callee": "$unroll_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 7,
+    "end_line": 7,
+    "declaration_id": "D022",
+    "clause_index": 0
+  },
+  {
+    "caller": "$unroll_aliasType",
+    "callee": "$unroll_aliasType",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 17,
+    "end_line": 17,
+    "declaration_id": "D023",
+    "clause_index": 0
+  },
+  {
+    "caller": "$unroll_aliasType",
+    "callee": "$unroll_aliasType",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 18,
+    "end_line": 18,
+    "declaration_id": "D023",
+    "clause_index": 1
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 46,
+    "end_line": 46,
+    "declaration_id": "D025",
+    "clause_index": 4
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 47,
+    "end_line": 47,
+    "declaration_id": "D025",
+    "clause_index": 5
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$forall_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 48,
+    "end_line": 48,
+    "declaration_id": "D025",
+    "clause_index": 6
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 48,
+    "end_line": 48,
+    "declaration_id": "D025",
+    "clause_index": 6
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 49,
+    "end_line": 49,
+    "declaration_id": "D025",
+    "clause_index": 7
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$forall_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 50,
+    "end_line": 50,
+    "declaration_id": "D025",
+    "clause_index": 8
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 50,
+    "end_line": 50,
+    "declaration_id": "D025",
+    "clause_index": 8
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$forall_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 51,
+    "end_line": 51,
+    "declaration_id": "D025",
+    "clause_index": 9
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 51,
+    "end_line": 51,
+    "declaration_id": "D025",
+    "clause_index": 9
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$forall_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 52,
+    "end_line": 52,
+    "declaration_id": "D025",
+    "clause_index": 10
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 52,
+    "end_line": 52,
+    "declaration_id": "D025",
+    "clause_index": 10
+  },
+  {
+    "caller": "$is_defaultable_typeIR",
+    "callee": "$is_defaultable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 54,
+    "end_line": 54,
+    "declaration_id": "D025",
+    "clause_index": 12
+  },
+  {
+    "caller": "$is_equalable_typeIR",
+    "callee": "$is_equalable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 64,
+    "end_line": 64,
+    "declaration_id": "D026",
+    "clause_index": 2
+  },
+  {
+    "caller": "$is_assignable_typeIR",
+    "callee": "$is_assignable_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+    "start_line": 86,
+    "end_line": 86,
+    "declaration_id": "D027",
+    "clause_index": 3
+  },
+  {
+    "caller": "$is_polymorphic_typeDefIR",
+    "callee": "$is_monomorphic_typeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+    "start_line": 159,
+    "end_line": 160,
+    "declaration_id": "D032",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR",
+    "callee": "$annotationList_of_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 42,
+    "end_line": 44,
+    "declaration_id": "D038",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR",
+    "callee": "$optional_annotation_of_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 42,
+    "end_line": 44,
+    "declaration_id": "D038",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR'",
+    "callee": "$exists_",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 45,
+    "end_line": 47,
+    "declaration_id": "D039",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR'",
+    "callee": "$flatten_annotationList",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 45,
+    "end_line": 47,
+    "declaration_id": "D039",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR'",
+    "callee": "$optional_annotation_of_parameterIR''",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 45,
+    "end_line": 47,
+    "declaration_id": "D039",
+    "clause_index": 0
+  },
+  {
+    "caller": "$optional_annotation_of_parameterIR''",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 48,
+    "end_line": 49,
+    "declaration_id": "D040",
+    "clause_index": 0
+  },
+  {
+    "caller": "$is_optional_parameterIR",
+    "callee": "$optional_annotation_of_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+    "start_line": 56,
+    "end_line": 57,
+    "declaration_id": "D041",
+    "clause_index": 0
+  },
+  {
+    "caller": "$parameterListIR_of_callableTypeDefIR",
+    "callee": "$parameterListIR_of_actionTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 98,
+    "end_line": 99,
+    "declaration_id": "D044",
+    "clause_index": 0
+  },
+  {
+    "caller": "$parameterListIR_of_callableTypeDefIR",
+    "callee": "$parameterListIR_of_functionTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 123,
+    "end_line": 124,
+    "declaration_id": "D044",
+    "clause_index": 1
+  },
+  {
+    "caller": "$parameterListIR_of_callableTypeDefIR",
+    "callee": "$parameterListIR_of_methodTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 166,
+    "end_line": 167,
+    "declaration_id": "D044",
+    "clause_index": 2
+  },
+  {
+    "caller": "$parameterListIR_of_functionTypeDefIR",
+    "callee": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 118,
+    "end_line": 119,
+    "declaration_id": "D046",
+    "clause_index": 0
+  },
+  {
+    "caller": "$parameterListIR_of_functionTypeDefIR",
+    "callee": "$parameterListIR_of_externFunctionTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 120,
+    "end_line": 121,
+    "declaration_id": "D046",
+    "clause_index": 1
+  },
+  {
+    "caller": "$parameterListIR_of_methodTypeDefIR",
+    "callee": "$parameterListIR_of_externMethodTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 157,
+    "end_line": 158,
+    "declaration_id": "D049",
+    "clause_index": 0
+  },
+  {
+    "caller": "$parameterListIR_of_methodTypeDefIR",
+    "callee": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 159,
+    "end_line": 160,
+    "declaration_id": "D049",
+    "clause_index": 1
+  },
+  {
+    "caller": "$parameterListIR_of_methodTypeDefIR",
+    "callee": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 161,
+    "end_line": 162,
+    "declaration_id": "D049",
+    "clause_index": 2
+  },
+  {
+    "caller": "$parameterListIR_of_methodTypeDefIR",
+    "callee": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+    "start_line": 163,
+    "end_line": 164,
+    "declaration_id": "D049",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 35,
+    "end_line": 35,
+    "declaration_id": "D055",
+    "clause_index": 2
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 37,
+    "end_line": 37,
+    "declaration_id": "D055",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 41,
+    "end_line": 41,
+    "declaration_id": "D055",
+    "clause_index": 4
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 43,
+    "end_line": 44,
+    "declaration_id": "D055",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 43,
+    "end_line": 44,
+    "declaration_id": "D055",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 46,
+    "end_line": 46,
+    "declaration_id": "D055",
+    "clause_index": 6
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 48,
+    "end_line": 51,
+    "declaration_id": "D055",
+    "clause_index": 7
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 48,
+    "end_line": 51,
+    "declaration_id": "D055",
+    "clause_index": 7
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 48,
+    "end_line": 51,
+    "declaration_id": "D055",
+    "clause_index": 7
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 53,
+    "end_line": 56,
+    "declaration_id": "D055",
+    "clause_index": 8
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 53,
+    "end_line": 56,
+    "declaration_id": "D055",
+    "clause_index": 8
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 53,
+    "end_line": 56,
+    "declaration_id": "D055",
+    "clause_index": 8
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 58,
+    "end_line": 61,
+    "declaration_id": "D055",
+    "clause_index": 9
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 58,
+    "end_line": 61,
+    "declaration_id": "D055",
+    "clause_index": 9
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 58,
+    "end_line": 61,
+    "declaration_id": "D055",
+    "clause_index": 9
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 65,
+    "end_line": 65,
+    "declaration_id": "D055",
+    "clause_index": 11
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 69,
+    "end_line": 72,
+    "declaration_id": "D055",
+    "clause_index": 12
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 69,
+    "end_line": 72,
+    "declaration_id": "D055",
+    "clause_index": 12
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 69,
+    "end_line": 72,
+    "declaration_id": "D055",
+    "clause_index": 12
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 69,
+    "end_line": 72,
+    "declaration_id": "D055",
+    "clause_index": 12
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 74,
+    "end_line": 77,
+    "declaration_id": "D055",
+    "clause_index": 13
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 74,
+    "end_line": 77,
+    "declaration_id": "D055",
+    "clause_index": 13
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 74,
+    "end_line": 77,
+    "declaration_id": "D055",
+    "clause_index": 13
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 74,
+    "end_line": 77,
+    "declaration_id": "D055",
+    "clause_index": 13
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 79,
+    "end_line": 82,
+    "declaration_id": "D055",
+    "clause_index": 14
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 79,
+    "end_line": 82,
+    "declaration_id": "D055",
+    "clause_index": 14
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 79,
+    "end_line": 82,
+    "declaration_id": "D055",
+    "clause_index": 14
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 79,
+    "end_line": 82,
+    "declaration_id": "D055",
+    "clause_index": 14
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 84,
+    "end_line": 87,
+    "declaration_id": "D055",
+    "clause_index": 15
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 84,
+    "end_line": 87,
+    "declaration_id": "D055",
+    "clause_index": 15
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 84,
+    "end_line": 87,
+    "declaration_id": "D055",
+    "clause_index": 15
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 97,
+    "end_line": 98,
+    "declaration_id": "D055",
+    "clause_index": 19
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 97,
+    "end_line": 98,
+    "declaration_id": "D055",
+    "clause_index": 19
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 100,
+    "end_line": 101,
+    "declaration_id": "D055",
+    "clause_index": 20
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 100,
+    "end_line": 101,
+    "declaration_id": "D055",
+    "clause_index": 20
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 103,
+    "end_line": 104,
+    "declaration_id": "D055",
+    "clause_index": 21
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 103,
+    "end_line": 104,
+    "declaration_id": "D055",
+    "clause_index": 21
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 106,
+    "end_line": 107,
+    "declaration_id": "D055",
+    "clause_index": 22
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 106,
+    "end_line": 107,
+    "declaration_id": "D055",
+    "clause_index": 22
+  },
+  {
+    "caller": "$free_typeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 109,
+    "end_line": 110,
+    "declaration_id": "D055",
+    "clause_index": 23
+  },
+  {
+    "caller": "$free_typeDefIR",
+    "callee": "$diff_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 118,
+    "end_line": 124,
+    "declaration_id": "D056",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_typeDefIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 118,
+    "end_line": 124,
+    "declaration_id": "D056",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_typeDefIR",
+    "callee": "$typeIR_of_typeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 118,
+    "end_line": 124,
+    "declaration_id": "D056",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_typeDefIR",
+    "callee": "$typeParameterListIR_of_typeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 118,
+    "end_line": 124,
+    "declaration_id": "D056",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_parameterIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 130,
+    "end_line": 130,
+    "declaration_id": "D057",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 138,
+    "end_line": 141,
+    "declaration_id": "D058",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 138,
+    "end_line": 141,
+    "declaration_id": "D058",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 145,
+    "end_line": 150,
+    "declaration_id": "D058",
+    "clause_index": 1
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 145,
+    "end_line": 150,
+    "declaration_id": "D058",
+    "clause_index": 1
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 145,
+    "end_line": 150,
+    "declaration_id": "D058",
+    "clause_index": 1
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 145,
+    "end_line": 150,
+    "declaration_id": "D058",
+    "clause_index": 1
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 152,
+    "end_line": 157,
+    "declaration_id": "D058",
+    "clause_index": 2
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 152,
+    "end_line": 157,
+    "declaration_id": "D058",
+    "clause_index": 2
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 152,
+    "end_line": 157,
+    "declaration_id": "D058",
+    "clause_index": 2
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 152,
+    "end_line": 157,
+    "declaration_id": "D058",
+    "clause_index": 2
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 161,
+    "end_line": 166,
+    "declaration_id": "D058",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 161,
+    "end_line": 166,
+    "declaration_id": "D058",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 161,
+    "end_line": 166,
+    "declaration_id": "D058",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 161,
+    "end_line": 166,
+    "declaration_id": "D058",
+    "clause_index": 3
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 168,
+    "end_line": 173,
+    "declaration_id": "D058",
+    "clause_index": 4
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 168,
+    "end_line": 173,
+    "declaration_id": "D058",
+    "clause_index": 4
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 168,
+    "end_line": 173,
+    "declaration_id": "D058",
+    "clause_index": 4
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 168,
+    "end_line": 173,
+    "declaration_id": "D058",
+    "clause_index": 4
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 175,
+    "end_line": 180,
+    "declaration_id": "D058",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 175,
+    "end_line": 180,
+    "declaration_id": "D058",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$union_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 175,
+    "end_line": 180,
+    "declaration_id": "D058",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 175,
+    "end_line": 180,
+    "declaration_id": "D058",
+    "clause_index": 5
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 182,
+    "end_line": 185,
+    "declaration_id": "D058",
+    "clause_index": 6
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 182,
+    "end_line": 185,
+    "declaration_id": "D058",
+    "clause_index": 6
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$free_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 187,
+    "end_line": 190,
+    "declaration_id": "D058",
+    "clause_index": 7
+  },
+  {
+    "caller": "$free_callableTypeIR",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 187,
+    "end_line": 190,
+    "declaration_id": "D058",
+    "clause_index": 7
+  },
+  {
+    "caller": "$free_callableTypeDefIR",
+    "callee": "$callableTypeIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 198,
+    "end_line": 205,
+    "declaration_id": "D059",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeDefIR",
+    "callee": "$diff_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 198,
+    "end_line": 205,
+    "declaration_id": "D059",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeDefIR",
+    "callee": "$free_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 198,
+    "end_line": 205,
+    "declaration_id": "D059",
+    "clause_index": 0
+  },
+  {
+    "caller": "$free_callableTypeDefIR",
+    "callee": "$typeParameterListIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+    "start_line": 198,
+    "end_line": 205,
+    "declaration_id": "D059",
+    "clause_index": 0
+  },
+  {
+    "caller": "$empty_theta",
+    "callee": "$empty_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 8,
+    "end_line": 8,
+    "declaration_id": "D060",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$adds_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$diff_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$in_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding_",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 44,
+    "end_line": 59,
+    "declaration_id": "D061",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$adds_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$diff_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$free_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$in_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$capture_avoiding",
+    "callee": "$unions_set",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 61,
+    "end_line": 80,
+    "declaration_id": "D062",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subst_typeIR",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 87,
+    "end_line": 88,
+    "declaration_id": "D063",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 96,
+    "end_line": 97,
+    "declaration_id": "D064",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 98,
+    "end_line": 99,
+    "declaration_id": "D064",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 103,
+    "end_line": 105,
+    "declaration_id": "D064",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 107,
+    "end_line": 109,
+    "declaration_id": "D064",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 113,
+    "end_line": 115,
+    "declaration_id": "D064",
+    "clause_index": 5
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 117,
+    "end_line": 119,
+    "declaration_id": "D064",
+    "clause_index": 6
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 121,
+    "end_line": 123,
+    "declaration_id": "D064",
+    "clause_index": 7
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 125,
+    "end_line": 134,
+    "declaration_id": "D064",
+    "clause_index": 8
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 136,
+    "end_line": 145,
+    "declaration_id": "D064",
+    "clause_index": 9
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 147,
+    "end_line": 156,
+    "declaration_id": "D064",
+    "clause_index": 10
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 161,
+    "end_line": 163,
+    "declaration_id": "D064",
+    "clause_index": 12
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 167,
+    "end_line": 177,
+    "declaration_id": "D064",
+    "clause_index": 13
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 167,
+    "end_line": 177,
+    "declaration_id": "D064",
+    "clause_index": 13
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 179,
+    "end_line": 187,
+    "declaration_id": "D064",
+    "clause_index": 14
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 179,
+    "end_line": 187,
+    "declaration_id": "D064",
+    "clause_index": 14
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 189,
+    "end_line": 197,
+    "declaration_id": "D064",
+    "clause_index": 15
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 189,
+    "end_line": 197,
+    "declaration_id": "D064",
+    "clause_index": 15
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 199,
+    "end_line": 206,
+    "declaration_id": "D064",
+    "clause_index": 16
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 216,
+    "end_line": 218,
+    "declaration_id": "D064",
+    "clause_index": 20
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 220,
+    "end_line": 222,
+    "declaration_id": "D064",
+    "clause_index": 21
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 224,
+    "end_line": 227,
+    "declaration_id": "D064",
+    "clause_index": 22
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 229,
+    "end_line": 232,
+    "declaration_id": "D064",
+    "clause_index": 23
+  },
+  {
+    "caller": "$subst_typeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 234,
+    "end_line": 236,
+    "declaration_id": "D064",
+    "clause_index": 24
+  },
+  {
+    "caller": "$subst_parameterIR",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 245,
+    "end_line": 247,
+    "declaration_id": "D065",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_parameterIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 249,
+    "end_line": 252,
+    "declaration_id": "D066",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subst_callableTypeIR",
+    "callee": "$subst_callableTypeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 259,
+    "end_line": 261,
+    "declaration_id": "D067",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 265,
+    "end_line": 268,
+    "declaration_id": "D068",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 272,
+    "end_line": 276,
+    "declaration_id": "D068",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 272,
+    "end_line": 276,
+    "declaration_id": "D068",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 278,
+    "end_line": 282,
+    "declaration_id": "D068",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 278,
+    "end_line": 282,
+    "declaration_id": "D068",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 286,
+    "end_line": 290,
+    "declaration_id": "D068",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 286,
+    "end_line": 290,
+    "declaration_id": "D068",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 292,
+    "end_line": 296,
+    "declaration_id": "D068",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 292,
+    "end_line": 296,
+    "declaration_id": "D068",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 298,
+    "end_line": 302,
+    "declaration_id": "D068",
+    "clause_index": 5
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 298,
+    "end_line": 302,
+    "declaration_id": "D068",
+    "clause_index": 5
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 304,
+    "end_line": 307,
+    "declaration_id": "D068",
+    "clause_index": 6
+  },
+  {
+    "caller": "$subst_callableTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 309,
+    "end_line": 312,
+    "declaration_id": "D068",
+    "clause_index": 7
+  },
+  {
+    "caller": "$subst_callableTypeDefIR",
+    "callee": "$subst_callableTypeDefIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 323,
+    "end_line": 325,
+    "declaration_id": "D069",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_callableTypeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 329,
+    "end_line": 332,
+    "declaration_id": "D070",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$capture_avoiding",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 336,
+    "end_line": 350,
+    "declaration_id": "D070",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$free_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 336,
+    "end_line": 350,
+    "declaration_id": "D070",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 336,
+    "end_line": 350,
+    "declaration_id": "D070",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 336,
+    "end_line": 350,
+    "declaration_id": "D070",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$capture_avoiding",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 352,
+    "end_line": 365,
+    "declaration_id": "D070",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$free_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 352,
+    "end_line": 365,
+    "declaration_id": "D070",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 352,
+    "end_line": 365,
+    "declaration_id": "D070",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 352,
+    "end_line": 365,
+    "declaration_id": "D070",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$capture_avoiding",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 369,
+    "end_line": 382,
+    "declaration_id": "D070",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$free_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 369,
+    "end_line": 382,
+    "declaration_id": "D070",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 369,
+    "end_line": 382,
+    "declaration_id": "D070",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 369,
+    "end_line": 382,
+    "declaration_id": "D070",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$capture_avoiding",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 384,
+    "end_line": 397,
+    "declaration_id": "D070",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$free_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 384,
+    "end_line": 397,
+    "declaration_id": "D070",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_parameterIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 384,
+    "end_line": 397,
+    "declaration_id": "D070",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 384,
+    "end_line": 397,
+    "declaration_id": "D070",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_callableTypeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 399,
+    "end_line": 402,
+    "declaration_id": "D070",
+    "clause_index": 5
+  },
+  {
+    "caller": "$subst_callableTypeDefIR'",
+    "callee": "$subst_callableTypeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 404,
+    "end_line": 407,
+    "declaration_id": "D070",
+    "clause_index": 6
+  },
+  {
+    "caller": "$subst_constructorTypeIR",
+    "callee": "$subst_constructorTypeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 414,
+    "end_line": 416,
+    "declaration_id": "D071",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subst_constructorTypeIR'",
+    "callee": "$subst_parameterIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 418,
+    "end_line": 424,
+    "declaration_id": "D072",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subst_constructorTypeIR'",
+    "callee": "$subst_typeIR'",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+    "start_line": 418,
+    "end_line": 424,
+    "declaration_id": "D072",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_typeDefIR",
+    "callee": "$subst_typeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 14,
+    "end_line": 26,
+    "declaration_id": "D073",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_typeDefIR",
+    "callee": "$typeIR_of_typeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 14,
+    "end_line": 26,
+    "declaration_id": "D073",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_typeDefIR",
+    "callee": "$typeParameterListIR_of_typeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 14,
+    "end_line": 26,
+    "declaration_id": "D073",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$callableTypeIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 36,
+    "end_line": 55,
+    "declaration_id": "D074",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 36,
+    "end_line": 55,
+    "declaration_id": "D074",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$subst_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 36,
+    "end_line": 55,
+    "declaration_id": "D074",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$typeParameterListIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 36,
+    "end_line": 55,
+    "declaration_id": "D074",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$callableTypeIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 57,
+    "end_line": 73,
+    "declaration_id": "D074",
+    "clause_index": 1
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 57,
+    "end_line": 73,
+    "declaration_id": "D074",
+    "clause_index": 1
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$subst_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 57,
+    "end_line": 73,
+    "declaration_id": "D074",
+    "clause_index": 1
+  },
+  {
+    "caller": "$specialize_callableTypeDefIR",
+    "callee": "$typeParameterListIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 57,
+    "end_line": 73,
+    "declaration_id": "D074",
+    "clause_index": 1
+  },
+  {
+    "caller": "$specialize_constructorTypeDefIR",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 83,
+    "end_line": 103,
+    "declaration_id": "D075",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_constructorTypeDefIR",
+    "callee": "$subst_constructorTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 83,
+    "end_line": 103,
+    "declaration_id": "D075",
+    "clause_index": 0
+  },
+  {
+    "caller": "$specialize_constructorTypeDefIR",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 105,
+    "end_line": 122,
+    "declaration_id": "D075",
+    "clause_index": 1
+  },
+  {
+    "caller": "$specialize_constructorTypeDefIR",
+    "callee": "$subst_constructorTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+    "start_line": 105,
+    "end_line": 122,
+    "declaration_id": "D075",
+    "clause_index": 1
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 46,
+    "end_line": 48,
+    "declaration_id": "D076",
+    "clause_index": 2
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 50,
+    "end_line": 53,
+    "declaration_id": "D076",
+    "clause_index": 3
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 56,
+    "end_line": 58,
+    "declaration_id": "D076",
+    "clause_index": 4
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 62,
+    "end_line": 64,
+    "declaration_id": "D076",
+    "clause_index": 5
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 66,
+    "end_line": 68,
+    "declaration_id": "D076",
+    "clause_index": 6
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 70,
+    "end_line": 72,
+    "declaration_id": "D076",
+    "clause_index": 7
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 74,
+    "end_line": 77,
+    "declaration_id": "D076",
+    "clause_index": 8
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 79,
+    "end_line": 82,
+    "declaration_id": "D076",
+    "clause_index": 9
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 84,
+    "end_line": 87,
+    "declaration_id": "D076",
+    "clause_index": 10
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 93,
+    "end_line": 96,
+    "declaration_id": "D076",
+    "clause_index": 12
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 101,
+    "end_line": 103,
+    "declaration_id": "D076",
+    "clause_index": 13
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "ParameterType_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 105,
+    "end_line": 107,
+    "declaration_id": "D076",
+    "clause_index": 14
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "ParameterType_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 109,
+    "end_line": 111,
+    "declaration_id": "D076",
+    "clause_index": 15
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 113,
+    "end_line": 115,
+    "declaration_id": "D076",
+    "clause_index": 16
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 129,
+    "end_line": 131,
+    "declaration_id": "D076",
+    "clause_index": 20
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 133,
+    "end_line": 135,
+    "declaration_id": "D076",
+    "clause_index": 21
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 139,
+    "end_line": 142,
+    "declaration_id": "D076",
+    "clause_index": 22
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 144,
+    "end_line": 147,
+    "declaration_id": "D076",
+    "clause_index": 23
+  },
+  {
+    "caller": "Type_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 150,
+    "end_line": 152,
+    "declaration_id": "D076",
+    "clause_index": 24
+  },
+  {
+    "caller": "ParameterType_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 161,
+    "end_line": 163,
+    "declaration_id": "D077",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodType_alpha",
+    "callee": "ParameterType_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 170,
+    "end_line": 175,
+    "declaration_id": "D078",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodType_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 170,
+    "end_line": 175,
+    "declaration_id": "D078",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodType_alpha",
+    "callee": "ParameterType_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 177,
+    "end_line": 182,
+    "declaration_id": "D078",
+    "clause_index": 1
+  },
+  {
+    "caller": "ExternMethodType_alpha",
+    "callee": "Type_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 177,
+    "end_line": 182,
+    "declaration_id": "D078",
+    "clause_index": 1
+  },
+  {
+    "caller": "ExternMethodTypeDef_alpha",
+    "callee": "$callableTypeIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 189,
+    "end_line": 218,
+    "declaration_id": "D079",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodTypeDef_alpha",
+    "callee": "$fresh_typeIds",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 189,
+    "end_line": 218,
+    "declaration_id": "D079",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodTypeDef_alpha",
+    "callee": "$subst_callableTypeIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 189,
+    "end_line": 218,
+    "declaration_id": "D079",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodTypeDef_alpha",
+    "callee": "$typeParameterListIR_of_callableTypeDefIR",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 189,
+    "end_line": 218,
+    "declaration_id": "D079",
+    "clause_index": 0
+  },
+  {
+    "caller": "ExternMethodTypeDef_alpha",
+    "callee": "ExternMethodType_alpha",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+    "start_line": 189,
+    "end_line": 218,
+    "declaration_id": "D079",
+    "clause_index": 0
+  },
+  {
+    "caller": "$joins_ctk",
+    "callee": "$join_ctk",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "start_line": 22,
+    "end_line": 22,
+    "declaration_id": "D081",
+    "clause_index": 2
+  },
+  {
+    "caller": "$joins_ctk",
+    "callee": "$join_ctk",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "start_line": 23,
+    "end_line": 25,
+    "declaration_id": "D081",
+    "clause_index": 3
+  },
+  {
+    "caller": "$joins_ctk",
+    "callee": "$joins_ctk",
+    "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+    "start_line": 23,
+    "end_line": 25,
+    "declaration_id": "D081",
+    "clause_index": 3
+  },
+  {
+    "caller": "$prefixedNonTypeName",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 11,
+    "end_line": 11,
+    "declaration_id": "D082",
+    "clause_index": 0
+  },
+  {
+    "caller": "$prefixedNonTypeName",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 12,
+    "end_line": 12,
+    "declaration_id": "D082",
+    "clause_index": 1
+  },
+  {
+    "caller": "$prefixedTypeName",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 16,
+    "end_line": 16,
+    "declaration_id": "D083",
+    "clause_index": 0
+  },
+  {
+    "caller": "$prefixedTypeName",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 17,
+    "end_line": 17,
+    "declaration_id": "D083",
+    "clause_index": 1
+  },
+  {
+    "caller": "$typedLvalueIR_as_typedExpressionIR",
+    "callee": "$typedLvalueIR_as_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 291,
+    "end_line": 295,
+    "declaration_id": "D089",
+    "clause_index": 1
+  },
+  {
+    "caller": "$typedLvalueIR_as_typedExpressionIR",
+    "callee": "$typedLvalueIR_as_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 296,
+    "end_line": 300,
+    "declaration_id": "D089",
+    "clause_index": 2
+  },
+  {
+    "caller": "$typedLvalueIR_as_typedExpressionIR",
+    "callee": "$typedLvalueIR_as_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 301,
+    "end_line": 305,
+    "declaration_id": "D089",
+    "clause_index": 3
+  },
+  {
+    "caller": "$typedLvalueIR_as_typedExpressionIR",
+    "callee": "$typedLvalueIR_as_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 306,
+    "end_line": 310,
+    "declaration_id": "D089",
+    "clause_index": 4
+  },
+  {
+    "caller": "$typedExpressionIR_as_typedLvalueIR",
+    "callee": "$typedExpressionIR_as_typedLvalueIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 318,
+    "end_line": 322,
+    "declaration_id": "D090",
+    "clause_index": 1
+  },
+  {
+    "caller": "$typedExpressionIR_as_typedLvalueIR",
+    "callee": "$typedExpressionIR_as_typedLvalueIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 323,
+    "end_line": 327,
+    "declaration_id": "D090",
+    "clause_index": 2
+  },
+  {
+    "caller": "$typedExpressionIR_as_typedLvalueIR",
+    "callee": "$typedExpressionIR_as_typedLvalueIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 328,
+    "end_line": 332,
+    "declaration_id": "D090",
+    "clause_index": 3
+  },
+  {
+    "caller": "$typedExpressionIR_as_typedLvalueIR",
+    "callee": "$typedExpressionIR_as_typedLvalueIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 333,
+    "end_line": 337,
+    "declaration_id": "D090",
+    "clause_index": 4
+  },
+  {
+    "caller": "$typedExpressionIR_as_typedLvalueIR",
+    "callee": "$typedExpressionIR_as_typedLvalueIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+    "start_line": 338,
+    "end_line": 342,
+    "declaration_id": "D090",
+    "clause_index": 5
+  },
+  {
+    "caller": "$partition_parameterListIR",
+    "callee": "$partition_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 13,
+    "end_line": 24,
+    "declaration_id": "D094",
+    "clause_index": 1
+  },
+  {
+    "caller": "$partition_parameterListIR",
+    "callee": "$partition_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 26,
+    "end_line": 37,
+    "declaration_id": "D094",
+    "clause_index": 2
+  },
+  {
+    "caller": "$partition_parameterListIR",
+    "callee": "$partition_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 39,
+    "end_line": 51,
+    "declaration_id": "D094",
+    "clause_index": 3
+  },
+  {
+    "caller": "$align_parameterListIR",
+    "callee": "$align_parameterListIR_given",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 66,
+    "end_line": 79,
+    "declaration_id": "D095",
+    "clause_index": 0
+  },
+  {
+    "caller": "$align_parameterListIR",
+    "callee": "$id_of_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 66,
+    "end_line": 79,
+    "declaration_id": "D095",
+    "clause_index": 0
+  },
+  {
+    "caller": "$align_parameterListIR",
+    "callee": "$partition_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 66,
+    "end_line": 79,
+    "declaration_id": "D095",
+    "clause_index": 0
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$align_parameterListIR_given",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 84,
+    "end_line": 93,
+    "declaration_id": "D096",
+    "clause_index": 1
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$align_parameterListIR_given",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 95,
+    "end_line": 104,
+    "declaration_id": "D096",
+    "clause_index": 2
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$align_parameterListIR_given",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 106,
+    "end_line": 117,
+    "declaration_id": "D096",
+    "clause_index": 3
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 106,
+    "end_line": 117,
+    "declaration_id": "D096",
+    "clause_index": 3
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$align_parameterListIR_given",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 119,
+    "end_line": 130,
+    "declaration_id": "D096",
+    "clause_index": 4
+  },
+  {
+    "caller": "$align_parameterListIR_given",
+    "callee": "$find_map",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+    "start_line": 119,
+    "end_line": 130,
+    "declaration_id": "D096",
+    "clause_index": 4
+  },
+  {
+    "caller": "$callTargetKey",
+    "callee": "$callTargetKey'",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 24,
+    "end_line": 26,
+    "declaration_id": "D097",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$eq_set",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 47,
+    "end_line": 60,
+    "declaration_id": "D099",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 47,
+    "end_line": 60,
+    "declaration_id": "D099",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$id_of_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 47,
+    "end_line": 60,
+    "declaration_id": "D099",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$ite",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 47,
+    "end_line": 60,
+    "declaration_id": "D099",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$diff_set",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$eq_set",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$filter_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$id_of_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$is_default_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$is_optional_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 65,
+    "end_line": 91,
+    "declaration_id": "D099",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 95,
+    "end_line": 100,
+    "declaration_id": "D099",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$exists_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 118,
+    "end_line": 131,
+    "declaration_id": "D100",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 118,
+    "end_line": 131,
+    "declaration_id": "D100",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_default_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 118,
+    "end_line": 131,
+    "declaration_id": "D100",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_optional_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 118,
+    "end_line": 131,
+    "declaration_id": "D100",
+    "clause_index": 0
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$exists_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$id_of_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_default_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_optional_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$partition_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 136,
+    "end_line": 155,
+    "declaration_id": "D100",
+    "clause_index": 1
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$exists_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$id_of_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_default_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$is_optional_parameterIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$partition_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 160,
+    "end_line": 179,
+    "declaration_id": "D100",
+    "clause_index": 2
+  },
+  {
+    "caller": "$match_overloaded_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 183,
+    "end_line": 188,
+    "declaration_id": "D100",
+    "clause_index": 3
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 201,
+    "end_line": 205,
+    "declaration_id": "D101",
+    "clause_index": 0
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$find_overloadeds_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 207,
+    "end_line": 219,
+    "declaration_id": "D101",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 207,
+    "end_line": 219,
+    "declaration_id": "D101",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$match_overloaded_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 207,
+    "end_line": 219,
+    "declaration_id": "D101",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$find_overloadeds_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 221,
+    "end_line": 234,
+    "declaration_id": "D101",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 221,
+    "end_line": 234,
+    "declaration_id": "D101",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloadeds_named",
+    "callee": "$match_overloaded_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 221,
+    "end_line": 234,
+    "declaration_id": "D101",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 247,
+    "end_line": 251,
+    "declaration_id": "D102",
+    "clause_index": 0
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$find_overloadeds_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 253,
+    "end_line": 265,
+    "declaration_id": "D102",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 253,
+    "end_line": 265,
+    "declaration_id": "D102",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$match_overloaded_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 253,
+    "end_line": 265,
+    "declaration_id": "D102",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$find_overloadeds_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 267,
+    "end_line": 280,
+    "declaration_id": "D102",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 267,
+    "end_line": 280,
+    "declaration_id": "D102",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloadeds_unnamed",
+    "callee": "$match_overloaded_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 267,
+    "end_line": 280,
+    "declaration_id": "D102",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$find_overloadeds_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 295,
+    "end_line": 306,
+    "declaration_id": "D103",
+    "clause_index": 0
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 295,
+    "end_line": 306,
+    "declaration_id": "D103",
+    "clause_index": 0
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$find_overloadeds_named",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 308,
+    "end_line": 319,
+    "declaration_id": "D103",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 308,
+    "end_line": 319,
+    "declaration_id": "D103",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$find_overloadeds_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 323,
+    "end_line": 333,
+    "declaration_id": "D103",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 323,
+    "end_line": 333,
+    "declaration_id": "D103",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$find_overloadeds_unnamed",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 335,
+    "end_line": 345,
+    "declaration_id": "D103",
+    "clause_index": 3
+  },
+  {
+    "caller": "$find_overloaded",
+    "callee": "$get_parameterListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 335,
+    "end_line": 345,
+    "declaration_id": "D103",
+    "clause_index": 3
+  },
+  {
+    "caller": "$find_non_overloaded",
+    "callee": "$find_non_overloadeds",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 356,
+    "end_line": 360,
+    "declaration_id": "D104",
+    "clause_index": 0
+  },
+  {
+    "caller": "$find_non_overloadeds",
+    "callee": "$find_non_overloadeds",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 367,
+    "end_line": 372,
+    "declaration_id": "D105",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_non_overloadeds",
+    "callee": "$find_non_overloadeds",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+    "start_line": 373,
+    "end_line": 379,
+    "declaration_id": "D105",
+    "clause_index": 2
+  },
+  {
+    "caller": "$name_annotationToken",
+    "callee": "$int_to_text",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 16,
+    "end_line": 16,
+    "declaration_id": "D106",
+    "clause_index": 3
+  },
+  {
+    "caller": "$name_annotationToken",
+    "callee": "$int_to_text",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 17,
+    "end_line": 17,
+    "declaration_id": "D106",
+    "clause_index": 4
+  },
+  {
+    "caller": "$name_annotationToken",
+    "callee": "$int_to_text",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 18,
+    "end_line": 18,
+    "declaration_id": "D106",
+    "clause_index": 5
+  },
+  {
+    "caller": "$name_annotation",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 105,
+    "end_line": 110,
+    "declaration_id": "D107",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation",
+    "callee": "$flatten_annotationList",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 105,
+    "end_line": 110,
+    "declaration_id": "D107",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation",
+    "callee": "$name_annotation_opt",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 105,
+    "end_line": 110,
+    "declaration_id": "D107",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation",
+    "callee": "$opt_as_seq_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 105,
+    "end_line": 110,
+    "declaration_id": "D107",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_opt",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 112,
+    "end_line": 116,
+    "declaration_id": "D108",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_opt",
+    "callee": "$name_annotationToken",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 112,
+    "end_line": 116,
+    "declaration_id": "D108",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_opt",
+    "callee": "$strip_prefix",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 112,
+    "end_line": 116,
+    "declaration_id": "D108",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_opt",
+    "callee": "$strip_suffix",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 112,
+    "end_line": 116,
+    "declaration_id": "D108",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_default",
+    "callee": "$name_annotation",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 120,
+    "end_line": 121,
+    "declaration_id": "D109",
+    "clause_index": 0
+  },
+  {
+    "caller": "$name_annotation_default",
+    "callee": "$name_annotation",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 122,
+    "end_line": 123,
+    "declaration_id": "D109",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_name_annotation_opt",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 129,
+    "end_line": 131,
+    "declaration_id": "D110",
+    "clause_index": 1
+  },
+  {
+    "caller": "$find_name_annotation_opt",
+    "callee": "$name",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 132,
+    "end_line": 134,
+    "declaration_id": "D110",
+    "clause_index": 2
+  },
+  {
+    "caller": "$find_name_annotation_opt",
+    "callee": "$find_name_annotation_opt",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 135,
+    "end_line": 137,
+    "declaration_id": "D110",
+    "clause_index": 3
+  },
+  {
+    "caller": "$find_name_annotation_opt",
+    "callee": "$find_name_annotation_opt",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+    "start_line": 138,
+    "end_line": 140,
+    "declaration_id": "D110",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subexpressions_of_typedExpressionIR",
+    "callee": "$subexpressions_of_expressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 29,
+    "end_line": 31,
+    "declaration_id": "D112",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_typedExpressionListIR",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 99,
+    "end_line": 101,
+    "declaration_id": "D113",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_typedExpressionListIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 99,
+    "end_line": 101,
+    "declaration_id": "D113",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 33,
+    "end_line": 34,
+    "declaration_id": "D114",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 36,
+    "end_line": 39,
+    "declaration_id": "D114",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 41,
+    "end_line": 46,
+    "declaration_id": "D114",
+    "clause_index": 2
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 48,
+    "end_line": 50,
+    "declaration_id": "D114",
+    "clause_index": 3
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 52,
+    "end_line": 54,
+    "declaration_id": "D114",
+    "clause_index": 4
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 56,
+    "end_line": 58,
+    "declaration_id": "D114",
+    "clause_index": 5
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 60,
+    "end_line": 62,
+    "declaration_id": "D114",
+    "clause_index": 6
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 64,
+    "end_line": 66,
+    "declaration_id": "D114",
+    "clause_index": 7
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 68,
+    "end_line": 70,
+    "declaration_id": "D114",
+    "clause_index": 8
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 72,
+    "end_line": 75,
+    "declaration_id": "D114",
+    "clause_index": 9
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 77,
+    "end_line": 82,
+    "declaration_id": "D114",
+    "clause_index": 10
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_argumentListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 84,
+    "end_line": 86,
+    "declaration_id": "D114",
+    "clause_index": 11
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_argumentListIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 88,
+    "end_line": 90,
+    "declaration_id": "D114",
+    "clause_index": 12
+  },
+  {
+    "caller": "$subexpressions_of_expressionIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 92,
+    "end_line": 94,
+    "declaration_id": "D114",
+    "clause_index": 13
+  },
+  {
+    "caller": "$subexpressions_of_argumentIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 107,
+    "end_line": 108,
+    "declaration_id": "D115",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_argumentIR",
+    "callee": "$subexpressions_of_typedExpressionIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 110,
+    "end_line": 112,
+    "declaration_id": "D115",
+    "clause_index": 1
+  },
+  {
+    "caller": "$subexpressions_of_argumentListIR",
+    "callee": "$concat_",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 117,
+    "end_line": 119,
+    "declaration_id": "D116",
+    "clause_index": 0
+  },
+  {
+    "caller": "$subexpressions_of_argumentListIR",
+    "callee": "$subexpressions_of_argumentIR",
+    "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+    "start_line": 117,
+    "end_line": 119,
+    "declaration_id": "D116",
+    "clause_index": 0
+  }
+]

@@ -1,0 +1,353 @@
+[
+  {
+    "id": "TB01",
+    "title": "두 compatibility helper의 fallback 겹침 후보",
+    "declaration_ids": [
+      "B018",
+      "B019"
+    ],
+    "roots": [
+      "$compat_table_exact_optional_key",
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    "observation": "두 helper의 TYPEDEF/TYPE/serializable enum 재귀는 원래 안쪽 타입으로 진행한다. 마지막 wildcard에는 명시적 otherwise가 없어 앞선 true/재귀 패턴과 문법상 겹친다.",
+    "evidence": [
+      {
+        "declaration_id": "B018",
+        "original_symbol": "$compat_table_exact_optional_key",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 8,
+        "end_line": 15,
+        "text": "def $compat_table_exact_optional_key(BOOL) = true\ndef $compat_table_exact_optional_key(ERROR) = true\ndef $compat_table_exact_optional_key(integerTypeIR) = true\ndef $compat_table_exact_optional_key(TYPEDEF _ typeIR) = $compat_table_exact_optional_key(typeIR)\ndef $compat_table_exact_optional_key(TYPE _ typeIR) = $compat_table_exact_optional_key(typeIR)\ndef $compat_table_exact_optional_key(ENUM _ `{ _ `}) = true\ndef $compat_table_exact_optional_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_exact_optional_key(typeIR)\ndef $compat_table_exact_optional_key(_) = false"
+      },
+      {
+        "declaration_id": "B019",
+        "original_symbol": "$compat_table_lpm_ternary_range_key",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 18,
+        "end_line": 24,
+        "text": "def $compat_table_lpm_ternary_range_key(INT) = true\ndef $compat_table_lpm_ternary_range_key(INT `< _ `>) = true\ndef $compat_table_lpm_ternary_range_key(BIT `< _ `>) = true\ndef $compat_table_lpm_ternary_range_key(TYPEDEF _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)\ndef $compat_table_lpm_ternary_range_key(TYPE _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)\ndef $compat_table_lpm_ternary_range_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_lpm_ternary_range_key(typeIR)\ndef $compat_table_lpm_ternary_range_key(_) = false"
+      }
+    ],
+    "remaining_obligation": "dispatch/생성 guard와 실제 허용 경로의 유한 증인 전 비합류 확정 없음.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB02",
+    "title": "표현식 이름 재귀와 범위 밖 문자열 처리 구분",
+    "declaration_ids": [
+      "B021",
+      "B001"
+    ],
+    "roots": [
+      "$name_expression",
+      "TableKey_ok"
+    ],
+    "observation": "name_expression은 원래 member/index/slice/paren 자식에 재귀하며 생성 문자열을 입력으로 재방문하지 않는다. TableKey_ok L99–100은 strip_all_whitespace와 name_annotation_default로 이어진다.",
+    "evidence": [
+      {
+        "declaration_id": "B021",
+        "original_symbol": "$name_expression",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 62,
+        "end_line": 88,
+        "text": "def $name_expression(ERROR '.' member) = \"error.\" ++ $name(member)\ndef $name_expression(prefixedTypeName '.' member)\n  = $flatten_prefixedNameIR($prefixedTypeName(prefixedTypeName))\n    ++ \".\" ++ $name(member)\ndef $name_expression(expression '.' member)\n  = $name_expression(expression) ++ \".\" ++ $name(member)\ndef $name_expression(expression_base `[ expression_index `])\n  = $name_expression(expression_base)\n    ++ \"[\" ++ $name_expression(expression_index) ++ \"]\"\ndef $name_expression(expression_base `[ expression_hi ':' expression_lo `])\n  = $name_expression(expression_base) ++ \"[\"\n    ++ $name_expression(expression_hi) ++ \":\"\n    ++ $name_expression(expression_lo) ++ \"]\"\ndef $name_expression(expression_base `[ expression_l '+': expression_w `])\n  = $name_expression(expression_base) ++ \"[\"\n    ++ $name_expression(expression_l) ++ \"+:\"\n    ++ $name_expression(expression_w) ++ \"]\"\n\n;; parenthesized expression\ndef $name_expression(`( expression `)) = \"(\" ++ $name_expression(expression) ++ \")\"\n\n;; fallback for unary, binary, ternary, cast, call, and data expressions:\n;; these forms are not expected to appear as table keys in practice, so\n;; collapsing them to the empty string keeps the helper total without\n;; pretending to faithfully render arbitrary expressions.\ndef $name_expression(_) = \"\"\n  -- otherwise"
+      },
+      {
+        "declaration_id": "B001",
+        "original_symbol": "TableKey_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 90,
+        "end_line": 112,
+        "text": "rule TableKey_ok:\n  TC TBLC_0 |- expression ':' name_matchkind annotationList ';'\n             : TBLC_1 tableKeyIR\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check that the expression can be embedded in a set\n  -- Type_wf: $bound(LOCAL, TC) |- SET `< typeIR `>\n  ---- ;; create key name\n  -- if nameIR_default = $strip_all_whitespace($name_expression(expression))\n  -- if nameIR_key = $name_annotation_default(annotationList, nameIR_default)\n  ---- ;; check match kind\n  -- if nameIR_matchkind = $name(name_matchkind)\n  -- if MATCH_KIND '.' nameIR_matchkind\n      = $find_var_value_t(_NAME nameIR_matchkind, LOCAL, TC)\n  ---- ;; check compatibility with the match kind\n  -- if $compat_table_key(nameIR_matchkind, typeIR)\n  ---- ;; update table context\n  -- if TBLC_1\n      = $add_key_tbl(TBLC_0, nameIR_matchkind, typeIR)\n  ---- ;; create IR\n  -- if tableKeyIR\n      = typedExpressionIR '#' nameIR_key ':' nameIR_matchkind annotationList ';'"
+      }
+    ],
+    "remaining_obligation": "외부 문자열 helper의 종료성은 이번 local AST 측도로 보증하지 않는다. known witness와 연결할 때도 정확한 역사 입력/버전을 별도로 맞춰야 한다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB03",
+    "title": "parameter 분할 감소와 calling convention 의무",
+    "declaration_ids": [
+      "B022",
+      "B003",
+      "B006"
+    ],
+    "roots": [
+      "$split_dataplane_parameters",
+      "Call_action_default_ok",
+      "Call_action_partial_ok"
+    ],
+    "observation": "split은 _EMPTY/비어 있지 않은 방향 guard를 나누고 tail로 진행한다. partial call은 data-plane arity를 검사하며 default call은 전체 parameter에 calling convention을 적용한다.",
+    "evidence": [
+      {
+        "declaration_id": "B022",
+        "original_symbol": "$split_dataplane_parameters",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 143,
+        "end_line": 154,
+        "text": "def $split_dataplane_parameters(eps) = (eps, eps)\ndef $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)\n  = (parameterIR_data*, parameterIR_h :: parameterIR_control*)\n  -- if _ _EMPTY _ _ _ = parameterIR_h\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR_t*)\ndef $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)\n  = (parameterIR_h :: parameterIR_data*, parameterIR_control*)\n  -- if _ direction _ _ _ = parameterIR_h\n  -- if direction =/= _EMPTY\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR_t*)"
+      },
+      {
+        "declaration_id": "B003",
+        "original_symbol": "Call_action_partial_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 166,
+        "end_line": 182,
+        "text": "rule Call_action_partial_ok:\n  TC |- parameterIR* '@' argumentIR*\n      : parameterIR_data* ',' parameterIR_control*\n        '@' argumentIR_cast*\n  ---- ;; split parameters into data- and control-planes\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR*)\n  ---- ;; check arity\n  -- if $(|parameterIR_data*| = |argumentIR*|)\n  ---- ;; table apply expressions are not allowed as action arguments\n  -- if typedExpressionIR_sub*\n      = $subexpressions_of_argumentListIR(argumentIR*)\n  -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)\n  ---- ;; check calling convention on dataplane parameters\n  -- Call_convention_ok:\n      LOCAL TC ACTION |- parameterIR_data* '@' argumentIR*\n                       : argumentIR_cast*"
+      },
+      {
+        "declaration_id": "B006",
+        "original_symbol": "Call_action_default_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 262,
+        "end_line": 276,
+        "text": "rule Call_action_default_ok:\n  TC |- parameterIR* '@' argumentIR*\n      : parameterIR_data* ',' parameterIR_control*\n        '@' argumentIR_cast*\n  ---- ;; split parameters into data- and control-planes\n  -- if (parameterIR_data*, parameterIR_control*)\n      = $split_dataplane_parameters(parameterIR*)\n  ---- ;; table apply expressions are not allowed as action arguments\n  -- if typedExpressionIR_sub*\n      = $subexpressions_of_argumentListIR(argumentIR*)\n  -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)\n  ---- ;; check calling convention\n  -- Call_convention_ok:\n      LOCAL TC ACTION |- parameterIR* '@' argumentIR*\n                       : argumentIR_cast*"
+      }
+    ],
+    "remaining_obligation": "subexpression/Call_convention_ok 전체 종료성은 외부 scope이다. 이 검토는 arity 정책의 기능 검증이 아니다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB04",
+    "title": "목록 반복은 원래 tail을 소모",
+    "declaration_ids": [
+      "B002",
+      "B005",
+      "B013",
+      "B026",
+      "B031"
+    ],
+    "roots": [
+      "ControlLocalDecls_ok",
+      "TableActions_ok",
+      "TableEntry_keysets_simple_ok",
+      "TableKeys_ok",
+      "TableProperties_ok"
+    ],
+    "observation": "head 처리 후 갱신된 context/state를 전달하지만 재귀 입력 목록은 감소한다. keysets는 두 목록의 길이 합이 2 감소하고 eps/eps만 기저이다.",
+    "evidence": [
+      {
+        "declaration_id": "B002",
+        "original_symbol": "TableKeys_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 121,
+        "end_line": 128,
+        "text": "rule TableKeys_ok/nil:\n  TC TBLC |- eps : TBLC eps\n\nrule TableKeys_ok/cons:\n  TC TBLC_0 |- (tableKey_h :: tableKey_t*)\n             : TBLC_2 (tableKeyIR_h :: tableKeyIR_t*)\n  -- TableKey_ok: TC TBLC_0 |- tableKey_h : TBLC_1 tableKeyIR_h\n  -- TableKeys_ok: TC TBLC_1 |- tableKey_t* : TBLC_2 tableKeyIR_t*"
+      },
+      {
+        "declaration_id": "B005",
+        "original_symbol": "TableActions_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 246,
+        "end_line": 253,
+        "text": "rule TableActions_ok/nil:\n  TC TBLC |- eps : TBLC eps\n\nrule TableActions_ok/cons:\n  TC TBLC_0 |- (tableAction_h :: tableAction_t*)\n             : TBLC_2 (tableActionIR_h :: tableActionIR_t*)\n  -- TableAction_ok: TC TBLC_0 |- tableAction_h : TBLC_1 tableActionIR_h\n  -- TableActions_ok: TC TBLC_1 |- tableAction_t* : TBLC_2 tableActionIR_t*"
+      },
+      {
+        "declaration_id": "B013",
+        "original_symbol": "TableProperties_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 924,
+        "end_line": 933,
+        "text": "rule TableProperties_ok/nil:\n  TC TBLC |- eps : TBLC eps\n\nrule TableProperties_ok/cons:\n  TC TBLC_0 |- (tableProperty_h :: tableProperty_t*)\n             : TBLC_2 (tablePropertyIR_h :: tablePropertyIR_t*)\n  -- TableProperty_ok:\n      TC TBLC_0 |- tableProperty_h : TBLC_1 tablePropertyIR_h\n  -- TableProperties_ok:\n      TC TBLC_1 |- tableProperty_t* : TBLC_2 tablePropertyIR_t*"
+      },
+      {
+        "declaration_id": "B026",
+        "original_symbol": "TableEntry_keysets_simple_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 520,
+        "end_line": 533,
+        "text": "rule TableEntry_keysets_simple_ok/nil:\n  TC TBLC TBLS |- eps '@' eps : TBLS eps\n\nrule TableEntry_keysets_simple_ok/cons:\n  TC TBLC TBLS_0 |- (matchKey_h :: matchKey_t*)\n                    '@' (simpleKeysetExpression_h :: simpleKeysetExpression_t*)\n                  : TBLS_3 (simpleKeysetExpressionIR_h :: simpleKeysetExpressionIR_t*)\n  -- TableEntry_keyset_simple_ok:\n      TC TBLC |- matchKey_h '@' simpleKeysetExpression_h\n               : TBLS_1 simpleKeysetExpressionIR_h\n  -- if TBLS_2 = $join_tableEntryState(TBLS_0, TBLS_1)\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC TBLS_2 |- matchKey_t* '@' simpleKeysetExpression_t*\n                      : TBLS_3 simpleKeysetExpressionIR_t*"
+      },
+      {
+        "declaration_id": "B031",
+        "original_symbol": "ControlLocalDecls_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "start_line": 74,
+        "end_line": 83,
+        "text": "rule ControlLocalDecls_ok/nil:\n  TC |- eps : TC eps\n\nrule ControlLocalDecls_ok/cons:\n  TC_0 |- controlLocalDeclaration_h :: controlLocalDeclaration_t*\n        : TC_2 (controlLocalDeclarationIR_h :: controlLocalDeclarationIR_t*)\n  -- ControlLocalDecl_ok: TC_0 |- controlLocalDeclaration_h\n                                : TC_1 controlLocalDeclarationIR_h\n  -- ControlLocalDecls_ok: TC_1 |- controlLocalDeclaration_t*\n                                 : TC_2 controlLocalDeclarationIR_t*"
+      }
+    ],
+    "remaining_obligation": "head의 외부 helper가 종료한다는 의무는 남는다. 길이 불일치와 partial join을 무한 반복으로 분류하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB05",
+    "title": "keyset mode·singleton 분기와 반복된 rule label",
+    "declaration_ids": [
+      "B024",
+      "B008"
+    ],
+    "roots": [
+      "TableEntry_keyset_ok",
+      "TableEntry_keyset_simple_ok"
+    ],
+    "observation": "simple keyset은 lpm/비lpm 및 singleton/not-singleton 조건을 구분한다. DEFAULT/underscore는 LPM와 NONE/PRI mode로 나뉜다. 여러 lpm/simple/tuple label은 별도 clause이며 index·행으로 모두 보존했다.",
+    "evidence": [
+      {
+        "declaration_id": "B024",
+        "original_symbol": "TableEntry_keyset_simple_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 347,
+        "end_line": 398,
+        "text": "rule TableEntry_keyset_simple_ok/lpm:\n  TC TBLC |- (typeIR_key ':' \"lpm\") '@' expression\n           : (LPM n) typedExpressionIR_set\n  ---- ;; check match mode\n  -- if TBLC.MODE = LPM n\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)\n\nrule TableEntry_keyset_simple_ok/non-lpm-singleton-seq:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression\n           : NON_LPM typedExpressionIR_set\n  ---- ;; check match mode\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; if a singleton sequence\n  -- if $is_singleton_list_expression(expression)\n  -- if `{ expression_elem _EMPTY `} = expression\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression_elem : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)\n\nrule TableEntry_keyset_simple_ok/non-lpm-non-singleton-seq:\n  TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression\n           : NON_LPM typedExpressionIR_set\n  ---- ;; check match mode\n  -- if nameIR_matchkind =/= \"lpm\"\n  ---- ;; if not a singleton sequence\n  -- if ~$is_singleton_list_expression(expression)\n  ---- ;; check expression\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)\n  ---- ;; check compatibility with the key type\n  -- Cast_impl: typeIR -> typeIR_key\n  ---- ;; lift the expression to set type\n  -- if typeIR_set = SET `< typeIR_key `>\n  -- if typedExpressionIR_set\n      = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)"
+      },
+      {
+        "declaration_id": "B008",
+        "original_symbol": "TableEntry_keyset_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 608,
+        "end_line": 651,
+        "text": "rule TableEntry_keyset_ok/simple-noprilpm:\n  TC TBLC |- DEFAULT : TBLS DEFAULT\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM n\n\nrule TableEntry_keyset_ok/simple-non-noprilpm:\n  TC TBLC |- DEFAULT : TBLS DEFAULT\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM\n\nrule TableEntry_keyset_ok/tuple-noprilpm:\n  TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM n\n\nrule TableEntry_keyset_ok/tuple-non-noprilpm:\n  TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM\n\n\n;;;;; '_'\n;;;;; `( '_' )\n\n\nrule TableEntry_keyset_ok/simple-noprilpm:\n  TC TBLC |- '_' : TBLS '_'\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM 0\n\nrule TableEntry_keyset_ok/simple-non-noprilpm:\n  TC TBLC |- '_' : TBLS '_'\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM\n\nrule TableEntry_keyset_ok/tuple-noprilpm:\n  TC TBLC |- `( '_' `) : TBLS (`( '_' `))\n  -- if TBLC.MODE = LPM n\n  -- if TBLS = LPM 0\n\nrule TableEntry_keyset_ok/tuple-non-noprilpm:\n  TC TBLC |- `( '_' `) : TBLS (`( '_' `))\n  -- if TBLC.MODE = NONE \\/ TBLC.MODE = PRI\n  -- if TBLS = NON_LPM"
+      },
+      {
+        "declaration_id": "B008",
+        "original_symbol": "TableEntry_keyset_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 656,
+        "end_line": 668,
+        "text": "rule TableEntry_keyset_ok/list:\n  TC TBLC |- `( simpleKeysetExpression_h ',' simpleKeysetExpressionList_t `)\n           : TBLS (`( simpleKeysetExpressionIR* `))\n  ---- ;; check arity\n  -- if simpleKeysetExpression_t*\n      = $flatten_simpleKeysetExpressionList(simpleKeysetExpressionList_t)\n  -- if simpleKeysetExpression*\n      = simpleKeysetExpression_h :: simpleKeysetExpression_t*\n  -- if |TBLC.KEYS| = |simpleKeysetExpression*|\n  ---- ;; check keysets pairwise\n  -- TableEntry_keysets_simple_ok:\n      TC TBLC NON_LPM |- TBLC.KEYS '@' simpleKeysetExpression*\n                       : TBLS simpleKeysetExpressionIR*"
+      }
+    ],
+    "remaining_obligation": "generic expression과 mask/range 등의 실제 비겹침은 AST category와 생성 guard 확인을 전제로 하며 여기서 전체 합류성을 주장하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB06",
+    "title": "NoAction 삽입은 새 결과를 재귀 입력으로 돌리지 않음",
+    "declaration_ids": [
+      "B030",
+      "B014"
+    ],
+    "roots": [
+      "$insert_NoAction_tablePropertyIR",
+      "Table_ok"
+    ],
+    "observation": "ACTIONS를 만나면 존재/비존재 분기 모두 반환한다. ACTIONS가 아닌 head에서만 property tail로 재귀한다. Table_ok는 default count0/1로 나누며 추가한 default property를 다시 검사하도록 자신을 호출하지 않는다.",
+    "evidence": [
+      {
+        "declaration_id": "B030",
+        "original_symbol": "$insert_NoAction_tablePropertyIR",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 963,
+        "end_line": 997,
+        "text": "def $insert_NoAction_tablePropertyIR(TBLC, eps) = (TBLC, eps)\ndef $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_1, tablePropertyIR_h_updated :: tablePropertyIR_t*)\n  ---- ;; check that NoAction is not already present in actions\n  -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h\n  -- if (tableActionReferenceIR\n      = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*\n  -- if tableActionReferenceIR_NoAction = ('.' \"NoAction\") eps `( eps `)\n  -- if ~(tableActionReferenceIR_NoAction <- tableActionReferenceIR*)\n  ---- ;; insert NoAction to table context and table properties\n  -- if TBLC_1 = $add_action_tbl(TBLC_0, '.' \"NoAction\", eps, eps)\n  -- if tableActionIR_NoAction\n      = _EMPTY tableActionReferenceIR_NoAction '#' `( eps ',' eps `) ';'\n  -- if tablePropertyIR_h_updated\n      = ACTIONS '=' `{ tableActionIR* ++ [ tableActionIR_NoAction ] `}\ndef $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_0, tablePropertyIR_h :: tablePropertyIR_t*)\n  ---- ;; check that NoAction is already present in actions\n  -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h\n  -- if (tableActionReferenceIR\n      = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*\n  -- if tableActionReferenceIR_NoAction = ('.' \"NoAction\") eps `( eps `)\n  -- if (tableActionReferenceIR_NoAction <- tableActionReferenceIR*)\ndef $insert_NoAction_tablePropertyIR(\n    TBLC_0,\n    tablePropertyIR_h :: tablePropertyIR_t*)\n  = (TBLC_1, tablePropertyIR_h :: tablePropertyIR_t_updated*)\n  -- if ~(tablePropertyIR_h <: tableActionsPropertyIR)\n  -- if (TBLC_1, tablePropertyIR_t_updated*)\n      = $insert_NoAction_tablePropertyIR(\n          TBLC_0, tablePropertyIR_t*)"
+      },
+      {
+        "declaration_id": "B014",
+        "original_symbol": "Table_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 1000,
+        "end_line": 1034,
+        "text": "rule Table_ok/zero-default-action:\n  TC |- tableProperty*\n      : TBLC_2 (tablePropertyIR_updated* ++ [ tablePropertyIR_default_action ])\n  ---- ;; check that the table has at most one key property\n  -- if $(|$filter_<tableProperty>(\n            tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)\n  ---- ;; check that the table has exactly one action property\n  -- if |$filter_<tableProperty>(\n            tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1\n  ---- ;; check that the table no default action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 0\n  ---- ;; check table properties\n  -- if TBLC_0 = $empty_tableContext\n  -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*\n  ---- ;; insert NoAction as default_action\n  -- if tablePropertyIR_default_action\n      = _EMPTY eps DEFAULT_ACTION '=' ((_NAME \"NoAction\") eps `( eps `)) ';'\n  -- if (TBLC_2, tablePropertyIR_updated*)\n      = $insert_NoAction_tablePropertyIR(TBLC_1, tablePropertyIR*)\n\nrule Table_ok/one-default-action:\n  TC |- tableProperty* : TBLC_1 tablePropertyIR*\n  ---- ;; check that the table has at most one key property\n  -- if $(|$filter_<tableProperty>(\n            tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)\n  ---- ;; check that the table has exactly one action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1\n  ---- ;; check that the table has one default action property\n  -- if |$filter_<tableProperty>(\n          tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 1\n  ---- ;; check table properties\n  -- if TBLC_0 = $empty_tableContext\n  -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*"
+      }
+    ],
+    "remaining_obligation": "filter/member/subtype helper 의미가 별도 전제이다. 출력 크기 증가만으로 재귀 증가를 주장할 수 없다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB07",
+    "title": "low-level 숫자 경계와 이 호출자의 입력 제약 구분",
+    "declaration_ids": [
+      "B012"
+    ],
+    "roots": [
+      "TableProperty_ok"
+    ],
+    "observation": "ENTRIES 처리는 실제 entry 길이를 SIZE에 저장하고 빈 key이면 entry도 비어야 한다. priority_delta custom property는 nat 변환 후 >0을 요구한다. 따라서 임의 low-level context의 SIZE0/DELTA0 경계를 이 호출자의 도달 가능한 결함으로 바로 옮길 수 없다.",
+    "evidence": [
+      {
+        "declaration_id": "B012",
+        "original_symbol": "TableProperty_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 802,
+        "end_line": 817,
+        "text": "rule TableProperty_ok/entries:\n  TC TBLC_0 |- annotationList constOpt ENTRIES '=' `{ tableEntryList `}\n             : TBLC_2 (annotationList constOptIR ENTRIES '=' `{ tableEntryIR_pri* `})\n  ---- ;; if the table key is empty, then the table entries must be empty\n  -- if tableEntry* = $flatten_tableEntryList(tableEntryList)\n  -- if $(|TBLC_0.KEYS| = 0) => $(|tableEntry*| = 0)\n  ---- ;; set size of table entries\n  -- if TBLC_1 = TBLC_0[ .ENTRIES.SIZE = |tableEntry*| ]\n  ---- ;; set whether the table entries is constant\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if TBLC_2 = TBLC_1[ .ENTRIES.CONST = (constOptIR = CONST) ]\n  ---- ;; check table entries\n  -- (TableEntry_ok: TC TBLC_2 |- tableEntry : TBLS tableEntryIR)*\n  ---- ;; set priorities of table entries\n  -- if tableEntryIR_pri*\n      = $set_priorities_of_tableEntryListIR(TBLC_2, TBLS*, tableEntryIR*)"
+      },
+      {
+        "declaration_id": "B012",
+        "original_symbol": "TableProperty_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 856,
+        "end_line": 878,
+        "text": "rule TableProperty_ok/priority-delta:\n  TC TBLC_0 |- annotationList constOpt tableCustomName ('=' expression) ';'\n             : TBLC_1 tablePropertyIR\n  ---- ;; check that the custom property is for priority_delta\n  -- if \"priority_delta\" = $tableCustomName(tableCustomName)\n  ---- ;; check initializer\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)\n  -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)\n  -- if typeIR_unroll = $unroll_typeIR(typeIR)\n  -- if (typeIR_unroll <: integerTypeIR)\n        /\\ ~(typeIR_unroll <: varBitTypeIR)\n  -- Expr_eval_lctk:\n      LOCAL TC |- typedExpressionIR ~> integerValue\n  -- if n_delta = $nat_of_integerValue(integerValue)\n  -- if $(n_delta > 0)\n  ---- ;; update table context\n  -- if TBLC_1 = TBLC_0 [ .PRIORITIES.DELTA = n_delta ]\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM_CONST\n          \"priority_delta\" ('=' _VALUE (D n_delta)) ';'"
+      },
+      {
+        "declaration_id": "B012",
+        "original_symbol": "TableProperty_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 899,
+        "end_line": 914,
+        "text": "rule TableProperty_ok/others:\n  TC TBLC |- annotationList constOpt tableCustomName ('=' expression) ';'\n           : TBLC tablePropertyIR\n  ---- ;; check that the custom property is not one of the predefined ones\n  -- if nameIR = $tableCustomName(tableCustomName)\n  -- if nameIR =/= \"default_action\"\n        /\\ nameIR =/= \"size\"\n        /\\ nameIR =/= \"largest_priority_wins\"\n        /\\ nameIR =/= \"priority_delta\"\n  ---- ;; check initializer\n  -- Expr_ok:\n      LOCAL TC |- expression : typedExpressionIR\n  ---- ;; create IR\n  -- if constOptIR = $flatten_constOpt(constOpt)\n  -- if tablePropertyIR\n      = annotationList constOptIR CUSTOM nameIR ('=' typedExpressionIR) ';'"
+      }
+    ],
+    "remaining_obligation": "context 생성·다른 호출자의 invariant는 별도 확인한다. 일반 기능 결함이나 전체 도달가능성 증명을 주장하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "TB08",
+    "title": "외부 정적 평가·선언 typing 경로를 명시",
+    "declaration_ids": [
+      "B010",
+      "B016",
+      "B015"
+    ],
+    "roots": [
+      "ControlLocalDecl_ok",
+      "TableEntry_priority_ok",
+      "TableType_ok"
+    ],
+    "observation": "priority expression은 Expr_ok와 Expr_eval_lctk를 거친다. control declaration 네 category는 외부 typing 관계에 위임한다. table branch는 유한 properties를 처리하고 TableType_ok가 finite actions를 enum fields와 변수 목록으로 만든다.",
+    "evidence": [
+      {
+        "declaration_id": "B010",
+        "original_symbol": "TableEntry_priority_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 718,
+        "end_line": 730,
+        "text": "rule TableEntry_priority_ok/number:\n  TC |- PRIORITY '=' integerLiteral ':'\n      : PRIORITY '=' integerLiteral ':'\n\n;;;;; PRIORITY '=' `( expression ) ':'\n\nrule TableEntry_priority_ok/expression:\n  TC |- PRIORITY '=' `( expression `) ':'\n      : PRIORITY '=' (D n) ':'\n  -- Expr_ok: LOCAL TC |- expression : typedExpressionIR\n  -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)\n  -- Expr_eval_lctk: LOCAL TC |- typedExpressionIR ~> integerValue\n  -- if n = $nat_of_integerValue(integerValue)"
+      },
+      {
+        "declaration_id": "B016",
+        "original_symbol": "ControlLocalDecl_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+        "start_line": 9,
+        "end_line": 58,
+        "text": "rule ControlLocalDecl_ok/constantDeclaration:\n  TC_0 |- constantDeclaration : TC_1 constantDeclarationIR\n  -- ConstDecl_ok:\n      BLOCK TC_0 |- constantDeclaration\n                  : TC_1 constantDeclarationIR\n\n;;; instantiation\n\nrule ControlLocalDecl_ok/instantiation:\n  TC_0 |- instantiation : TC_1 instantiationIR\n  -- InstDecl_ok:\n      BLOCK TC_0 |- instantiation\n                  : TC_1 instantiationIR\n\n;;; variableDeclaration\n\nrule ControlLocalDecl_ok/variableDeclaration:\n  TC_0 |- variableDeclaration\n        : TC_1 variableDeclarationIR\n  -- VarDecl_ok: BLOCK TC_0 |- variableDeclaration\n                               : TC_1 variableDeclarationIR\n\n;;; actionDeclaration\n\nrule ControlLocalDecl_ok/actionDeclaration:\n  TC_0 |- actionDeclaration : TC_1 actionDeclarationIR\n  -- ActionDecl_ok:\n      BLOCK TC_0 |- actionDeclaration\n                  : TC_1 actionDeclarationIR\n\n;;; tableDeclaration\n;;; syntax tableDeclaration =\n;;;   annotationList TABLE name `{ tablePropertyList }\n\nrule ControlLocalDecl_ok/tableDeclaration:\n  TC_0 |- annotationList TABLE name `{ tablePropertyList `}\n       : TC_3 tableDeclarationIR\n  ---- ;; set local context\n  -- if TC_1 = TC_0 [ .LOCAL.KIND = TABLE_APPLY_METHOD ]\n  ---- ;; check table properties\n  -- if tableProperty* = $flatten_tablePropertyList(tablePropertyList)\n  -- Table_ok: TC_1 |- tableProperty* : TBLC tablePropertyIR*\n  ---- ;; update the context with synthesized table\n  -- if nameIR = $name(name)\n  -- TableType_ok: TC_1 TBLC |- name : TC_2 typeIR_table\n  -- if varTypeIR = _EMPTY typeIR_table DYN eps\n  -- if TC_3 = $add_var_t(BLOCK, TC_2, nameIR, varTypeIR)\n  ---- ;; create IR\n  -- if tableDeclarationIR\n      = annotationList TABLE typeIR_table nameIR `{ tablePropertyIR* `}"
+      },
+      {
+        "declaration_id": "B015",
+        "original_symbol": "TableType_ok",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+        "start_line": 1037,
+        "end_line": 1060,
+        "text": "rule TableType_ok:\n  TC_0 TBLC |- name : TC_1 typeIR_table\n  -- if nameIR = $name(name)\n  ---- ;; create table enum type\n  -- if typeId_enum = \"action_list(\" ++ nameIR ++ \")\"\n  -- if (prefixedNameIR_action `(  _ '@'  _ `))* = TBLC.ACTIONS\n  -- if (nameIR_enum_field = $flatten_prefixedNameIR(prefixedNameIR_action))*\n  -- if tableMetadataEnumTypeIR = TABLE_ENUM typeId_enum `{ nameIR_enum_field* `}\n  ---- ;; add enum fields to context\n  -- if (value_enum_field = TABLE_ENUM typeId_enum '.' nameIR_enum_field)*\n  -- if (varTypeIR_enum_field\n        = _EMPTY tableMetadataEnumTypeIR LCTK value_enum_field)*\n  -- if TC_1\n      = $add_vars_t(\n          BLOCK, TC_0,\n          (typeId_enum ++ \".\" ++ nameIR_enum_field)*,\n          varTypeIR_enum_field*)\n  ---- ;; create table struct type\n  -- if typeId_struct = \"apply_result(\" ++ nameIR ++ \")\"\n  -- if tableMetadataStructTypeIR\n      = TABLE_STRUCT typeId_struct\n          `{ HIT BOOL ';' MISS BOOL ';' ACTION_RUN tableMetadataEnumTypeIR ';' `}\n  ---- ;; create table type\n  -- if typeIR_table = TABLE nameIR `{ tableMetadataStructTypeIR `}"
+      }
+    ],
+    "remaining_obligation": "선택된 root 사이에는 비자명한 상호호출 SCC가 없지만 외부 관계를 포함한 그래프가 없으므로 프로그램 전체에서 상호호출이 없다고 주장하지 않는다.",
+    "new_defect_claim": false
+  }
+]

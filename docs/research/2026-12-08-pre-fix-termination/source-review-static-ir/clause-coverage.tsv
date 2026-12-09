@@ -1,0 +1,525 @@
+declaration_id	original_symbol	index	rule_label	repository_path	start_line	end_line	read	direct_self_call	calls
+D001	$name	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	17	17	True	False	
+D001	$name	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	18	18	True	False	
+D001	$name	2		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	19	19	True	False	
+D001	$name	3		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	20	20	True	False	
+D001	$name	4		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	21	21	True	False	
+D001	$name	5		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	22	22	True	False	
+D001	$name	6		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	23	23	True	False	
+D001	$name	7		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	24	24	True	False	
+D001	$name	8		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	25	25	True	False	
+D001	$name	9		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	26	26	True	False	
+D002	$tableCustomName	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	30	30	True	False	
+D002	$tableCustomName	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	31	31	True	False	
+D002	$tableCustomName	2		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	32	32	True	False	
+D002	$tableCustomName	3		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	33	33	True	False	
+D002	$tableCustomName	4		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	34	34	True	False	
+D002	$tableCustomName	5		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	35	35	True	False	
+D003	$fresh_typeIds	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	54	54	True	False	
+D003	$fresh_typeIds	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	55	57	True	True	$fresh_typeId $fresh_typeIds
+D004	$callableId	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	76	77	True	False	$callableId' $name
+D005	$callableId'	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	82	82	True	False	
+D005	$callableId'	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	83	83	True	False	$name
+D005	$callableId'	2		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	84	85	True	True	$callableId' $name
+D006	$constructorId	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	79	79	True	False	$name
+D006	$constructorId	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	80	80	True	False	$callableId
+D007	$objectId_ends_with	0		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	97	98	True	False	$rev_
+D007	$objectId_ends_with	1		spectec/specs/p4/2-static-runtime/2.0-domain.spectec	99	100	True	False	
+D008	$int_of_integerValue	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	35	35	True	False	
+D008	$int_of_integerValue	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	36	36	True	False	$bitstr_to_int
+D008	$int_of_integerValue	2		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	37	37	True	False	
+D008	$int_of_integerValue	3		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	38	38	True	False	
+D009	$nat_of_integerValue	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	43	44	True	False	$int_of_integerValue
+D009	$nat_of_integerValue	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	45	46	True	False	
+D010	$update_fieldValue	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	54	54	True	False	
+D010	$update_fieldValue	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	56	60	True	False	
+D010	$update_fieldValue	2		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	62	67	True	True	$update_fieldValue
+D011	$update_headerUnion	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	75	75	True	False	
+D011	$update_headerUnion	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	76	80	True	True	$update_headerUnion
+D011	$update_headerUnion	2		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	81	87	True	True	$update_headerUnion
+D012	$isValid_header	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	98	99	True	False	
+D013	$invalidate_value	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	115	116	True	False	$invalidate_header
+D013	$invalidate_value	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	117	118	True	False	$invalidate_headerUnion
+D014	$invalidate_header	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	109	110	True	False	
+D015	$invalidate_headerUnion	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	111	113	True	False	$invalidate_value
+D016	$write_value_from_bits	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	130	132	True	False	$write_value_from_bits'
+D017	$write_value_from_bits'	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	134	134	True	False	
+D017	$write_value_from_bits'	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	135	140	True	False	$bits_to_int_unsigned $int_to_bitstr
+D017	$write_value_from_bits'	2		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	141	146	True	False	$bits_to_int_signed $int_to_bitstr
+D017	$write_value_from_bits'	3		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	147	147	True	False	
+D017	$write_value_from_bits'	4		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	148	154	True	False	$bits_to_int_signed $int_to_bitstr
+D017	$write_value_from_bits'	5		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	180	184	True	False	$write_value_fields_from_bits'
+D017	$write_value_from_bits'	6		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	185	189	True	False	$write_value_fields_from_bits'
+D017	$write_value_from_bits'	7		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	191	194	True	True	$write_value_from_bits'
+D017	$write_value_from_bits'	8		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	196	199	True	False	$write_values_from_bits'
+D018	$write_values_from_bits'	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	156	156	True	False	
+D018	$write_values_from_bits'	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	157	163	True	True	$write_value_from_bits' $write_values_from_bits'
+D019	$write_value_fields_from_bits'	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	165	165	True	False	
+D019	$write_value_fields_from_bits'	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	166	172	True	True	$write_value_field_from_bits' $write_value_fields_from_bits'
+D020	$write_value_field_from_bits'	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	174	178	True	False	$write_value_from_bits'
+D021	$write_bits_from_value	0		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	207	207	True	False	
+D021	$write_bits_from_value	1		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	208	209	True	False	$int_to_bits_signed
+D021	$write_bits_from_value	2		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	210	211	True	False	$int_to_bits_unsigned
+D021	$write_bits_from_value	3		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	212	213	True	False	$int_to_bits_unsigned
+D021	$write_bits_from_value	4		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	215	217	True	True	$concat_ $write_bits_from_value
+D021	$write_bits_from_value	5		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	219	221	True	True	$concat_ $write_bits_from_value
+D021	$write_bits_from_value	6		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	222	224	True	True	$concat_ $write_bits_from_value
+D021	$write_bits_from_value	7		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	225	225	True	False	
+D021	$write_bits_from_value	8		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	226	228	True	True	$concat_ $write_bits_from_value
+D021	$write_bits_from_value	9		spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec	230	231	True	True	$write_bits_from_value
+D022	$unroll_typeIR	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	7	7	True	True	$unroll_typeIR
+D022	$unroll_typeIR	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	8	9	True	False	
+D023	$unroll_aliasType	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	17	17	True	True	$unroll_aliasType
+D023	$unroll_aliasType	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	18	18	True	True	$unroll_aliasType
+D023	$unroll_aliasType	2		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	19	20	True	False	
+D024	$width_of_integerTypeIR	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	28	28	True	False	
+D024	$width_of_integerTypeIR	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	29	29	True	False	
+D024	$width_of_integerTypeIR	2		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	30	30	True	False	
+D024	$width_of_integerTypeIR	3		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	31	31	True	False	
+D025	$is_defaultable_typeIR	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	42	42	True	False	
+D025	$is_defaultable_typeIR	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	43	43	True	False	
+D025	$is_defaultable_typeIR	2		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	44	44	True	False	
+D025	$is_defaultable_typeIR	3		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	45	45	True	False	
+D025	$is_defaultable_typeIR	4		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	46	46	True	True	$is_defaultable_typeIR
+D025	$is_defaultable_typeIR	5		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	47	47	True	True	$is_defaultable_typeIR
+D025	$is_defaultable_typeIR	6		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	48	48	True	True	$forall_ $is_defaultable_typeIR
+D025	$is_defaultable_typeIR	7		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	49	49	True	True	$is_defaultable_typeIR
+D025	$is_defaultable_typeIR	8		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	50	50	True	True	$forall_ $is_defaultable_typeIR
+D025	$is_defaultable_typeIR	9		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	51	51	True	True	$forall_ $is_defaultable_typeIR
+D025	$is_defaultable_typeIR	10		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	52	52	True	True	$forall_ $is_defaultable_typeIR
+D025	$is_defaultable_typeIR	11		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	53	53	True	False	
+D025	$is_defaultable_typeIR	12		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	54	54	True	True	$is_defaultable_typeIR
+D025	$is_defaultable_typeIR	13		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	55	55	True	False	
+D026	$is_equalable_typeIR	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	62	62	True	False	
+D026	$is_equalable_typeIR	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	63	63	True	False	
+D026	$is_equalable_typeIR	2		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	64	64	True	True	$is_equalable_typeIR
+D026	$is_equalable_typeIR	3		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	65	65	True	False	
+D026	$is_equalable_typeIR	4		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	66	66	True	False	
+D026	$is_equalable_typeIR	5		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	67	67	True	False	
+D026	$is_equalable_typeIR	6		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	68	68	True	False	
+D026	$is_equalable_typeIR	7		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	69	69	True	False	
+D026	$is_equalable_typeIR	8		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	70	70	True	False	
+D026	$is_equalable_typeIR	9		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	71	71	True	False	
+D026	$is_equalable_typeIR	10		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	72	72	True	False	
+D026	$is_equalable_typeIR	11		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	73	73	True	False	
+D026	$is_equalable_typeIR	12		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	74	74	True	False	
+D026	$is_equalable_typeIR	13		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	75	75	True	False	
+D026	$is_equalable_typeIR	14		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	76	76	True	False	
+D027	$is_assignable_typeIR	0		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	83	83	True	False	
+D027	$is_assignable_typeIR	1		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	84	84	True	False	
+D027	$is_assignable_typeIR	2		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	85	85	True	False	
+D027	$is_assignable_typeIR	3		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	86	86	True	True	$is_assignable_typeIR
+D027	$is_assignable_typeIR	4		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	87	87	True	False	
+D027	$is_assignable_typeIR	5		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	88	88	True	False	
+D027	$is_assignable_typeIR	6		spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec	89	89	True	False	
+D028	$typeId_of_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	10	10	True	False	
+D028	$typeId_of_typeDefIR	1		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	14	14	True	False	
+D028	$typeId_of_typeDefIR	2		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	15	15	True	False	
+D028	$typeId_of_typeDefIR	3		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	19	19	True	False	
+D028	$typeId_of_typeDefIR	4		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	20	20	True	False	
+D028	$typeId_of_typeDefIR	5		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	21	21	True	False	
+D028	$typeId_of_typeDefIR	6		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	22	22	True	False	
+D028	$typeId_of_typeDefIR	7		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	23	23	True	False	
+D028	$typeId_of_typeDefIR	8		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	27	27	True	False	
+D028	$typeId_of_typeDefIR	9		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	28	28	True	False	
+D028	$typeId_of_typeDefIR	10		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	29	29	True	False	
+D028	$typeId_of_typeDefIR	11		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	30	30	True	False	
+D028	$typeId_of_typeDefIR	12		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	31	31	True	False	
+D029	$typeIR_of_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	42	42	True	False	
+D029	$typeIR_of_typeDefIR	1		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	46	46	True	False	
+D029	$typeIR_of_typeDefIR	2		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	50	52	True	False	
+D029	$typeIR_of_typeDefIR	3		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	54	56	True	False	
+D029	$typeIR_of_typeDefIR	4		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	58	60	True	False	
+D029	$typeIR_of_typeDefIR	5		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	62	62	True	False	
+D029	$typeIR_of_typeDefIR	6		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	66	70	True	False	
+D029	$typeIR_of_typeDefIR	7		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	72	75	True	False	
+D029	$typeIR_of_typeDefIR	8		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	77	80	True	False	
+D029	$typeIR_of_typeDefIR	9		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	82	85	True	False	
+D029	$typeIR_of_typeDefIR	10		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	87	87	True	False	
+D030	$typeParameterListIR_of_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	99	99	True	False	
+D030	$typeParameterListIR_of_typeDefIR	1		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	103	103	True	False	
+D030	$typeParameterListIR_of_typeDefIR	2		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	107	109	True	False	
+D030	$typeParameterListIR_of_typeDefIR	3		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	111	113	True	False	
+D030	$typeParameterListIR_of_typeDefIR	4		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	115	117	True	False	
+D030	$typeParameterListIR_of_typeDefIR	5		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	119	119	True	False	
+D030	$typeParameterListIR_of_typeDefIR	6		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	123	125	True	False	
+D030	$typeParameterListIR_of_typeDefIR	7		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	127	129	True	False	
+D030	$typeParameterListIR_of_typeDefIR	8		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	131	133	True	False	
+D030	$typeParameterListIR_of_typeDefIR	9		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	135	137	True	False	
+D030	$typeParameterListIR_of_typeDefIR	10		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	139	139	True	False	
+D031	$is_monomorphic_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	152	152	True	False	
+D031	$is_monomorphic_typeDefIR	1		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	153	153	True	False	
+D031	$is_monomorphic_typeDefIR	2		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	154	154	True	False	
+D031	$is_monomorphic_typeDefIR	3		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	155	155	True	False	
+D031	$is_monomorphic_typeDefIR	4		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	156	157	True	False	
+D032	$is_polymorphic_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec	159	160	True	False	$is_monomorphic_typeDefIR
+D033	$id_of_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	7	7	True	False	
+D034	$direction_of_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	11	11	True	False	
+D035	$typeIR_of_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	15	15	True	False	
+D036	$is_default_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	20	20	True	False	
+D036	$is_default_parameterIR	1		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	21	22	True	False	
+D037	$annotationList_of_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	30	30	True	False	
+D038	$optional_annotation_of_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	42	44	True	False	$annotationList_of_parameterIR $optional_annotation_of_parameterIR'
+D039	$optional_annotation_of_parameterIR'	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	45	47	True	False	$exists_ $flatten_annotationList $optional_annotation_of_parameterIR''
+D040	$optional_annotation_of_parameterIR''	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	48	49	True	False	$name
+D040	$optional_annotation_of_parameterIR''	1		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	50	51	True	False	
+D041	$is_optional_parameterIR	0		spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec	56	57	True	False	$optional_annotation_of_parameterIR
+D042	$callableTypeIR_of_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	11	12	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	16	18	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	2		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	20	22	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	3		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	26	28	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	4		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	30	32	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	5		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	34	36	True	False	
+D042	$callableTypeIR_of_callableTypeDefIR	6		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	38	40	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	52	53	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	57	59	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	2		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	61	63	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	3		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	67	69	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	4		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	71	73	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	5		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	75	77	True	False	
+D043	$typeParameterListIR_of_callableTypeDefIR	6		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	79	81	True	False	
+D044	$parameterListIR_of_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	98	99	True	False	$parameterListIR_of_actionTypeDefIR
+D044	$parameterListIR_of_callableTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	123	124	True	False	$parameterListIR_of_functionTypeDefIR
+D044	$parameterListIR_of_callableTypeDefIR	2		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	166	167	True	False	$parameterListIR_of_methodTypeDefIR
+D045	$parameterListIR_of_actionTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	95	96	True	False	
+D046	$parameterListIR_of_functionTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	118	119	True	False	$parameterListIR_of_definedFunctionTypeDefIR
+D046	$parameterListIR_of_functionTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	120	121	True	False	$parameterListIR_of_externFunctionTypeDefIR
+D047	$parameterListIR_of_definedFunctionTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	108	110	True	False	
+D048	$parameterListIR_of_externFunctionTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	114	116	True	False	
+D049	$parameterListIR_of_methodTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	157	158	True	False	$parameterListIR_of_externMethodTypeDefIR
+D049	$parameterListIR_of_methodTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	159	160	True	False	$parameterListIR_of_parserApplyMethodTypeIR
+D049	$parameterListIR_of_methodTypeDefIR	2		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	161	162	True	False	$parameterListIR_of_controlApplyMethodTypeIR
+D049	$parameterListIR_of_methodTypeDefIR	3		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	163	164	True	False	$parameterListIR_of_tableApplyMethodTypeDefIR
+D050	$parameterListIR_of_externMethodTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	133	135	True	False	
+D050	$parameterListIR_of_externMethodTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	136	138	True	False	
+D051	$parameterListIR_of_parserApplyMethodTypeIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	142	144	True	False	
+D052	$parameterListIR_of_controlApplyMethodTypeIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	148	150	True	False	
+D053	$parameterListIR_of_tableApplyMethodTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec	154	155	True	False	
+D054	$parameterListIR_of_constructorTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec	9	11	True	False	
+D055	$free_typeIR	0		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	27	27	True	False	
+D055	$free_typeIR	1		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	31	31	True	False	
+D055	$free_typeIR	2		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	35	35	True	True	$free_typeIR
+D055	$free_typeIR	3		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	37	37	True	True	$free_typeIR
+D055	$free_typeIR	4		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	41	41	True	True	$free_typeIR
+D055	$free_typeIR	5		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	43	44	True	True	$free_typeIR $unions_set
+D055	$free_typeIR	6		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	46	46	True	True	$free_typeIR
+D055	$free_typeIR	7		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	48	51	True	True	$free_typeIR $union_set $unions_set
+D055	$free_typeIR	8		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	53	56	True	True	$free_typeIR $union_set $unions_set
+D055	$free_typeIR	9		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	58	61	True	True	$free_typeIR $union_set $unions_set
+D055	$free_typeIR	10		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	63	63	True	False	
+D055	$free_typeIR	11		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	65	65	True	True	$free_typeIR
+D055	$free_typeIR	12		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	69	72	True	True	$free_callableTypeDefIR $free_typeIR $union_set $unions_set
+D055	$free_typeIR	13		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	74	77	True	True	$free_parameterIR $free_typeIR $union_set $unions_set
+D055	$free_typeIR	14		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	79	82	True	True	$free_parameterIR $free_typeIR $union_set $unions_set
+D055	$free_typeIR	15		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	84	87	True	True	$free_typeIR $union_set $unions_set
+D055	$free_typeIR	16		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	89	89	True	False	
+D055	$free_typeIR	17		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	93	93	True	False	
+D055	$free_typeIR	18		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	95	95	True	False	
+D055	$free_typeIR	19		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	97	98	True	True	$free_typeIR $unions_set
+D055	$free_typeIR	20		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	100	101	True	True	$free_typeIR $unions_set
+D055	$free_typeIR	21		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	103	104	True	True	$free_typeIR $unions_set
+D055	$free_typeIR	22		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	106	107	True	True	$free_typeIR $unions_set
+D055	$free_typeIR	23		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	109	110	True	True	$free_typeIR
+D055	$free_typeIR	24		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	112	112	True	False	
+D056	$free_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	118	124	True	False	$diff_set $free_typeIR $typeIR_of_typeDefIR $typeParameterListIR_of_typeDefIR
+D057	$free_parameterIR	0		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	130	130	True	False	$free_typeIR
+D058	$free_callableTypeIR	0		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	138	141	True	False	$free_parameterIR $unions_set
+D058	$free_callableTypeIR	1		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	145	150	True	False	$free_parameterIR $free_typeIR $union_set $unions_set
+D058	$free_callableTypeIR	2		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	152	157	True	False	$free_parameterIR $free_typeIR $union_set $unions_set
+D058	$free_callableTypeIR	3		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	161	166	True	False	$free_parameterIR $free_typeIR $union_set $unions_set
+D058	$free_callableTypeIR	4		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	168	173	True	False	$free_parameterIR $free_typeIR $union_set $unions_set
+D058	$free_callableTypeIR	5		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	175	180	True	False	$free_parameterIR $free_typeIR $union_set $unions_set
+D058	$free_callableTypeIR	6		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	182	185	True	False	$free_parameterIR $unions_set
+D058	$free_callableTypeIR	7		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	187	190	True	False	$free_parameterIR $unions_set
+D058	$free_callableTypeIR	8		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	192	192	True	False	
+D059	$free_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec	198	205	True	False	$callableTypeIR_of_callableTypeDefIR $diff_set $free_callableTypeIR $typeParameterListIR_of_callableTypeDefIR
+D060	$empty_theta	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	8	8	True	False	$empty_map
+D061	$capture_avoiding_	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	44	59	True	False	$adds_map $diff_set $find_map $free_typeIR $fresh_typeIds $in_set $unions_set
+D062	$capture_avoiding	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	61	80	True	False	$adds_map $diff_set $find_map $free_typeIR $fresh_typeIds $in_set $unions_set
+D063	$subst_typeIR	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	86	86	True	False	
+D063	$subst_typeIR	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	87	88	True	False	$subst_typeIR'
+D064	$subst_typeIR'	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	92	92	True	False	
+D064	$subst_typeIR'	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	96	97	True	False	$find_map
+D064	$subst_typeIR'	2		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	98	99	True	False	$find_map
+D064	$subst_typeIR'	3		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	103	105	True	True	$subst_typeIR'
+D064	$subst_typeIR'	4		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	107	109	True	True	$subst_typeIR'
+D064	$subst_typeIR'	5		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	113	115	True	True	$subst_typeIR'
+D064	$subst_typeIR'	6		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	117	119	True	True	$subst_typeIR'
+D064	$subst_typeIR'	7		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	121	123	True	True	$subst_typeIR'
+D064	$subst_typeIR'	8		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	125	134	True	True	$subst_typeIR'
+D064	$subst_typeIR'	9		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	136	145	True	True	$subst_typeIR'
+D064	$subst_typeIR'	10		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	147	156	True	True	$subst_typeIR'
+D064	$subst_typeIR'	11		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	158	159	True	False	
+D064	$subst_typeIR'	12		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	161	163	True	True	$subst_typeIR'
+D064	$subst_typeIR'	13		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	167	177	True	True	$subst_callableTypeDefIR $subst_typeIR'
+D064	$subst_typeIR'	14		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	179	187	True	True	$subst_parameterIR' $subst_typeIR'
+D064	$subst_typeIR'	15		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	189	197	True	True	$subst_parameterIR' $subst_typeIR'
+D064	$subst_typeIR'	16		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	199	206	True	True	$subst_typeIR'
+D064	$subst_typeIR'	17		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	208	208	True	False	
+D064	$subst_typeIR'	18		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	212	212	True	False	
+D064	$subst_typeIR'	19		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	214	214	True	False	
+D064	$subst_typeIR'	20		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	216	218	True	True	$subst_typeIR'
+D064	$subst_typeIR'	21		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	220	222	True	True	$subst_typeIR'
+D064	$subst_typeIR'	22		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	224	227	True	True	$subst_typeIR'
+D064	$subst_typeIR'	23		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	229	232	True	True	$subst_typeIR'
+D064	$subst_typeIR'	24		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	234	236	True	True	$subst_typeIR'
+D064	$subst_typeIR'	25		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	238	238	True	False	
+D065	$subst_parameterIR	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	244	244	True	False	
+D065	$subst_parameterIR	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	245	247	True	False	$subst_parameterIR'
+D066	$subst_parameterIR'	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	249	252	True	False	$subst_typeIR'
+D067	$subst_callableTypeIR	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	258	258	True	False	
+D067	$subst_callableTypeIR	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	259	261	True	False	$subst_callableTypeIR'
+D068	$subst_callableTypeIR'	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	265	268	True	False	$subst_parameterIR'
+D068	$subst_callableTypeIR'	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	272	276	True	False	$subst_parameterIR' $subst_typeIR'
+D068	$subst_callableTypeIR'	2		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	278	282	True	False	$subst_parameterIR' $subst_typeIR'
+D068	$subst_callableTypeIR'	3		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	286	290	True	False	$subst_parameterIR' $subst_typeIR'
+D068	$subst_callableTypeIR'	4		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	292	296	True	False	$subst_parameterIR' $subst_typeIR'
+D068	$subst_callableTypeIR'	5		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	298	302	True	False	$subst_parameterIR' $subst_typeIR'
+D068	$subst_callableTypeIR'	6		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	304	307	True	False	$subst_parameterIR'
+D068	$subst_callableTypeIR'	7		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	309	312	True	False	$subst_parameterIR'
+D068	$subst_callableTypeIR'	8		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	314	315	True	False	
+D069	$subst_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	321	322	True	False	
+D069	$subst_callableTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	323	325	True	False	$subst_callableTypeDefIR'
+D070	$subst_callableTypeDefIR'	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	329	332	True	False	$subst_callableTypeIR'
+D070	$subst_callableTypeDefIR'	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	336	350	True	False	$capture_avoiding $free_callableTypeIR $subst_parameterIR $subst_typeIR
+D070	$subst_callableTypeDefIR'	2		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	352	365	True	False	$capture_avoiding $free_callableTypeIR $subst_parameterIR $subst_typeIR
+D070	$subst_callableTypeDefIR'	3		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	369	382	True	False	$capture_avoiding $free_callableTypeIR $subst_parameterIR $subst_typeIR
+D070	$subst_callableTypeDefIR'	4		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	384	397	True	False	$capture_avoiding $free_callableTypeIR $subst_parameterIR $subst_typeIR
+D070	$subst_callableTypeDefIR'	5		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	399	402	True	False	$subst_callableTypeIR'
+D070	$subst_callableTypeDefIR'	6		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	404	407	True	False	$subst_callableTypeIR'
+D071	$subst_constructorTypeIR	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	413	413	True	False	
+D071	$subst_constructorTypeIR	1		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	414	416	True	False	$subst_constructorTypeIR'
+D072	$subst_constructorTypeIR'	0		spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec	418	424	True	False	$subst_parameterIR' $subst_typeIR'
+D073	$specialize_typeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec	14	26	True	False	$subst_typeIR $typeIR_of_typeDefIR $typeParameterListIR_of_typeDefIR
+D074	$specialize_callableTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec	36	55	True	False	$callableTypeIR_of_callableTypeDefIR $fresh_typeIds $subst_callableTypeIR $typeParameterListIR_of_callableTypeDefIR
+D074	$specialize_callableTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec	57	73	True	False	$callableTypeIR_of_callableTypeDefIR $fresh_typeIds $subst_callableTypeIR $typeParameterListIR_of_callableTypeDefIR
+D075	$specialize_constructorTypeDefIR	0		spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec	83	103	True	False	$fresh_typeIds $subst_constructorTypeIR
+D075	$specialize_constructorTypeDefIR	1		spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec	105	122	True	False	$fresh_typeIds $subst_constructorTypeIR
+D076	Type_alpha	0	baseTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	35	36	True	False	
+D076	Type_alpha	1	nameTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	40	41	True	False	
+D076	Type_alpha	2	left	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	46	48	True	True	Type_alpha
+D076	Type_alpha	3	right	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	50	53	True	True	Type_alpha
+D076	Type_alpha	4	newTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	56	58	True	True	Type_alpha
+D076	Type_alpha	5	listTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	62	64	True	True	Type_alpha
+D076	Type_alpha	6	tupleTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	66	68	True	True	Type_alpha
+D076	Type_alpha	7	headerStackTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	70	72	True	True	Type_alpha
+D076	Type_alpha	8	structTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	74	77	True	True	Type_alpha
+D076	Type_alpha	9	headerTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	79	82	True	True	Type_alpha
+D076	Type_alpha	10	headerUnionTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	84	87	True	True	Type_alpha
+D076	Type_alpha	11	non-serializable	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	90	91	True	False	
+D076	Type_alpha	12	serializable	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	93	96	True	True	Type_alpha
+D076	Type_alpha	13	externObjectTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	101	103	True	True	Type_alpha
+D076	Type_alpha	14	parserObjectTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	105	107	True	False	ParameterType_alpha
+D076	Type_alpha	15	controlObjectTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	109	111	True	False	ParameterType_alpha
+D076	Type_alpha	16	packetObjectTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	113	115	True	True	Type_alpha
+D076	Type_alpha	17	tableObjectTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	117	118	True	False	
+D076	Type_alpha	18	defaultTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	122	123	True	False	
+D076	Type_alpha	19	invalidHeaderTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	125	126	True	False	
+D076	Type_alpha	20	non-default	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	129	131	True	True	Type_alpha
+D076	Type_alpha	21	default	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	133	135	True	True	Type_alpha
+D076	Type_alpha	22	non-default	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	139	142	True	True	Type_alpha
+D076	Type_alpha	23	default	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	144	147	True	True	Type_alpha
+D076	Type_alpha	24	setTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	150	152	True	True	Type_alpha
+D076	Type_alpha	25	tableMetadataTypeIR	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	154	155	True	False	
+D077	ParameterType_alpha	0		spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	161	163	True	False	Type_alpha
+D078	ExternMethodType_alpha	0	non-abstract	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	170	175	True	False	ParameterType_alpha Type_alpha
+D078	ExternMethodType_alpha	1	abstract	spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	177	182	True	False	ParameterType_alpha Type_alpha
+D079	ExternMethodTypeDef_alpha	0		spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec	189	218	True	False	$callableTypeIR_of_callableTypeDefIR $fresh_typeIds $subst_callableTypeIR $typeParameterListIR_of_callableTypeDefIR ExternMethodType_alpha
+D080	$join_ctk	0		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	10	10	True	False	
+D080	$join_ctk	1		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	11	11	True	False	
+D080	$join_ctk	2		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	12	12	True	False	
+D080	$join_ctk	3		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	13	13	True	False	
+D080	$join_ctk	4		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	14	15	True	False	
+D081	$joins_ctk	0		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	20	20	True	False	
+D081	$joins_ctk	1		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	21	21	True	False	
+D081	$joins_ctk	2		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	22	22	True	False	$join_ctk
+D081	$joins_ctk	3		spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec	23	25	True	True	$join_ctk $joins_ctk
+D082	$prefixedNonTypeName	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	11	11	True	False	$name
+D082	$prefixedNonTypeName	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	12	12	True	False	$name
+D083	$prefixedTypeName	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	16	16	True	False	$name
+D083	$prefixedTypeName	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	17	17	True	False	$name
+D084	$flatten_prefixedNameIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	21	21	True	False	
+D084	$flatten_prefixedNameIR	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	22	22	True	False	
+D085	$type_of_typedExpressionIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	207	208	True	False	
+D086	$ctk_of_typedExpressionIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	212	213	True	False	
+D087	$flatten_keysetExpressionIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	238	239	True	False	
+D087	$flatten_keysetExpressionIR	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	240	241	True	False	
+D088	$type_of_typedLvalueIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	282	283	True	False	
+D089	$typedLvalueIR_as_typedExpressionIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	288	290	True	False	
+D089	$typedLvalueIR_as_typedExpressionIR	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	291	295	True	True	$typedLvalueIR_as_typedExpressionIR
+D089	$typedLvalueIR_as_typedExpressionIR	2		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	296	300	True	True	$typedLvalueIR_as_typedExpressionIR
+D089	$typedLvalueIR_as_typedExpressionIR	3		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	301	305	True	True	$typedLvalueIR_as_typedExpressionIR
+D089	$typedLvalueIR_as_typedExpressionIR	4		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	306	310	True	True	$typedLvalueIR_as_typedExpressionIR
+D090	$typedExpressionIR_as_typedLvalueIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	315	317	True	False	
+D090	$typedExpressionIR_as_typedLvalueIR	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	318	322	True	True	$typedExpressionIR_as_typedLvalueIR
+D090	$typedExpressionIR_as_typedLvalueIR	2		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	323	327	True	True	$typedExpressionIR_as_typedLvalueIR
+D090	$typedExpressionIR_as_typedLvalueIR	3		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	328	332	True	True	$typedExpressionIR_as_typedLvalueIR
+D090	$typedExpressionIR_as_typedLvalueIR	4		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	333	337	True	True	$typedExpressionIR_as_typedLvalueIR
+D090	$typedExpressionIR_as_typedLvalueIR	5		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	338	342	True	True	$typedExpressionIR_as_typedLvalueIR
+D091	$flatten_objectInitializerOptIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	552	552	True	False	
+D091	$flatten_objectInitializerOptIR	1		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	553	554	True	False	
+D092	$tableActionReferenceIR_of_tableActionIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	767	769	True	False	
+D093	$tableEntryPriorityOptIR_of_tableEntryIR	0		spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec	788	790	True	False	
+D094	$partition_parameterListIR	0		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	11	11	True	False	
+D094	$partition_parameterListIR	1		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	13	24	True	True	$partition_parameterListIR
+D094	$partition_parameterListIR	2		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	26	37	True	True	$partition_parameterListIR
+D094	$partition_parameterListIR	3		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	39	51	True	True	$partition_parameterListIR
+D095	$align_parameterListIR	0		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	66	79	True	False	$align_parameterListIR_given $id_of_parameterIR $partition_parameterListIR
+D096	$align_parameterListIR_given	0		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	81	82	True	False	
+D096	$align_parameterListIR_given	1		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	84	93	True	True	$align_parameterListIR_given
+D096	$align_parameterListIR_given	2		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	95	104	True	True	$align_parameterListIR_given
+D096	$align_parameterListIR_given	3		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	106	117	True	True	$align_parameterListIR_given $find_map
+D096	$align_parameterListIR_given	4		spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec	119	130	True	True	$align_parameterListIR_given $find_map
+D097	$callTargetKey	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	24	26	True	False	$callTargetKey'
+D098	$callTargetKey'	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	28	28	True	False	
+D098	$callTargetKey'	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	29	29	True	False	
+D098	$callTargetKey'	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	30	30	True	False	
+D098	$callTargetKey'	3		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	31	31	True	False	
+D099	$match_overloaded_named	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	47	60	True	False	$eq_set $get_parameterListIR $id_of_parameterIR $ite
+D099	$match_overloaded_named	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	65	91	True	False	$diff_set $eq_set $filter_ $get_parameterListIR $id_of_parameterIR $is_default_parameterIR $is_optional_parameterIR
+D099	$match_overloaded_named	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	95	100	True	False	$get_parameterListIR
+D100	$match_overloaded_unnamed	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	118	131	True	False	$exists_ $get_parameterListIR $is_default_parameterIR $is_optional_parameterIR
+D100	$match_overloaded_unnamed	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	136	155	True	False	$exists_ $get_parameterListIR $id_of_parameterIR $is_default_parameterIR $is_optional_parameterIR $partition_
+D100	$match_overloaded_unnamed	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	160	179	True	False	$exists_ $get_parameterListIR $id_of_parameterIR $is_default_parameterIR $is_optional_parameterIR $partition_
+D100	$match_overloaded_unnamed	3		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	183	188	True	False	$get_parameterListIR
+D101	$find_overloadeds_named	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	201	205	True	False	$get_parameterListIR
+D101	$find_overloadeds_named	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	207	219	True	True	$find_overloadeds_named $get_parameterListIR $match_overloaded_named
+D101	$find_overloadeds_named	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	221	234	True	True	$find_overloadeds_named $get_parameterListIR $match_overloaded_named
+D102	$find_overloadeds_unnamed	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	247	251	True	False	$get_parameterListIR
+D102	$find_overloadeds_unnamed	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	253	265	True	True	$find_overloadeds_unnamed $get_parameterListIR $match_overloaded_unnamed
+D102	$find_overloadeds_unnamed	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	267	280	True	True	$find_overloadeds_unnamed $get_parameterListIR $match_overloaded_unnamed
+D103	$find_overloaded	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	295	306	True	False	$find_overloadeds_named $get_parameterListIR
+D103	$find_overloaded	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	308	319	True	False	$find_overloadeds_named $get_parameterListIR
+D103	$find_overloaded	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	323	333	True	False	$find_overloadeds_unnamed $get_parameterListIR
+D103	$find_overloaded	3		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	335	345	True	False	$find_overloadeds_unnamed $get_parameterListIR
+D104	$find_non_overloaded	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	356	360	True	False	$find_non_overloadeds
+D104	$find_non_overloaded	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	361	364	True	False	
+D105	$find_non_overloadeds	0		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	366	366	True	False	
+D105	$find_non_overloadeds	1		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	367	372	True	True	$find_non_overloadeds
+D105	$find_non_overloadeds	2		spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec	373	379	True	True	$find_non_overloadeds
+D106	$name_annotationToken	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	13	13	True	False	
+D106	$name_annotationToken	1		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	14	14	True	False	
+D106	$name_annotationToken	2		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	15	15	True	False	
+D106	$name_annotationToken	3		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	16	16	True	False	$int_to_text
+D106	$name_annotationToken	4		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	17	17	True	False	$int_to_text
+D106	$name_annotationToken	5		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	18	18	True	False	$int_to_text
+D106	$name_annotationToken	6		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	19	19	True	False	
+D106	$name_annotationToken	7		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	20	20	True	False	
+D106	$name_annotationToken	8		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	21	21	True	False	
+D106	$name_annotationToken	9		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	22	22	True	False	
+D106	$name_annotationToken	10		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	23	23	True	False	
+D106	$name_annotationToken	11		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	24	24	True	False	
+D106	$name_annotationToken	12		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	25	25	True	False	
+D106	$name_annotationToken	13		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	26	26	True	False	
+D106	$name_annotationToken	14		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	27	27	True	False	
+D106	$name_annotationToken	15		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	28	28	True	False	
+D106	$name_annotationToken	16		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	29	29	True	False	
+D106	$name_annotationToken	17		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	30	30	True	False	
+D106	$name_annotationToken	18		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	31	31	True	False	
+D106	$name_annotationToken	19		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	32	32	True	False	
+D106	$name_annotationToken	20		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	33	33	True	False	
+D106	$name_annotationToken	21		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	34	34	True	False	
+D106	$name_annotationToken	22		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	35	35	True	False	
+D106	$name_annotationToken	23		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	36	36	True	False	
+D106	$name_annotationToken	24		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	37	37	True	False	
+D106	$name_annotationToken	25		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	38	38	True	False	
+D106	$name_annotationToken	26		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	39	39	True	False	
+D106	$name_annotationToken	27		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	40	40	True	False	
+D106	$name_annotationToken	28		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	41	41	True	False	
+D106	$name_annotationToken	29		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	42	42	True	False	
+D106	$name_annotationToken	30		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	43	43	True	False	
+D106	$name_annotationToken	31		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	44	44	True	False	
+D106	$name_annotationToken	32		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	45	45	True	False	
+D106	$name_annotationToken	33		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	46	46	True	False	
+D106	$name_annotationToken	34		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	47	47	True	False	
+D106	$name_annotationToken	35		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	48	48	True	False	
+D106	$name_annotationToken	36		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	49	49	True	False	
+D106	$name_annotationToken	37		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	50	50	True	False	
+D106	$name_annotationToken	38		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	51	51	True	False	
+D106	$name_annotationToken	39		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	52	52	True	False	
+D106	$name_annotationToken	40		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	53	53	True	False	
+D106	$name_annotationToken	41		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	54	54	True	False	
+D106	$name_annotationToken	42		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	55	55	True	False	
+D106	$name_annotationToken	43		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	56	56	True	False	
+D106	$name_annotationToken	44		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	57	57	True	False	
+D106	$name_annotationToken	45		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	58	58	True	False	
+D106	$name_annotationToken	46		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	59	59	True	False	
+D106	$name_annotationToken	47		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	60	60	True	False	
+D106	$name_annotationToken	48		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	61	61	True	False	
+D106	$name_annotationToken	49		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	62	62	True	False	
+D106	$name_annotationToken	50		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	63	63	True	False	
+D106	$name_annotationToken	51		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	64	64	True	False	
+D106	$name_annotationToken	52		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	65	65	True	False	
+D106	$name_annotationToken	53		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	66	66	True	False	
+D106	$name_annotationToken	54		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	67	67	True	False	
+D106	$name_annotationToken	55		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	68	68	True	False	
+D106	$name_annotationToken	56		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	69	69	True	False	
+D106	$name_annotationToken	57		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	70	70	True	False	
+D106	$name_annotationToken	58		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	71	71	True	False	
+D106	$name_annotationToken	59		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	72	72	True	False	
+D106	$name_annotationToken	60		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	73	73	True	False	
+D106	$name_annotationToken	61		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	74	74	True	False	
+D106	$name_annotationToken	62		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	75	75	True	False	
+D106	$name_annotationToken	63		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	76	76	True	False	
+D106	$name_annotationToken	64		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	77	77	True	False	
+D106	$name_annotationToken	65		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	78	78	True	False	
+D106	$name_annotationToken	66		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	79	79	True	False	
+D106	$name_annotationToken	67		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	80	80	True	False	
+D106	$name_annotationToken	68		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	81	81	True	False	
+D106	$name_annotationToken	69		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	82	82	True	False	
+D106	$name_annotationToken	70		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	83	83	True	False	
+D106	$name_annotationToken	71		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	84	84	True	False	
+D106	$name_annotationToken	72		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	85	85	True	False	
+D106	$name_annotationToken	73		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	86	86	True	False	
+D106	$name_annotationToken	74		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	87	87	True	False	
+D106	$name_annotationToken	75		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	88	88	True	False	
+D106	$name_annotationToken	76		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	89	89	True	False	
+D106	$name_annotationToken	77		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	90	90	True	False	
+D106	$name_annotationToken	78		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	91	91	True	False	
+D106	$name_annotationToken	79		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	92	92	True	False	
+D106	$name_annotationToken	80		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	93	93	True	False	
+D106	$name_annotationToken	81		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	94	94	True	False	
+D106	$name_annotationToken	82		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	95	95	True	False	
+D106	$name_annotationToken	83		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	96	96	True	False	
+D106	$name_annotationToken	84		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	97	97	True	False	
+D106	$name_annotationToken	85		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	98	98	True	False	
+D106	$name_annotationToken	86		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	99	99	True	False	
+D106	$name_annotationToken	87		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	100	100	True	False	
+D106	$name_annotationToken	88		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	101	101	True	False	
+D106	$name_annotationToken	89		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	102	102	True	False	
+D106	$name_annotationToken	90		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	103	103	True	False	
+D107	$name_annotation	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	105	110	True	False	$concat_ $flatten_annotationList $name_annotation_opt $opt_as_seq_
+D108	$name_annotation_opt	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	112	116	True	False	$name $name_annotationToken $strip_prefix $strip_suffix
+D108	$name_annotation_opt	1		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	117	118	True	False	
+D109	$name_annotation_default	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	120	121	True	False	$name_annotation
+D109	$name_annotation_default	1		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	122	123	True	False	$name_annotation
+D110	$find_name_annotation_opt	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	128	128	True	False	
+D110	$find_name_annotation_opt	1		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	129	131	True	False	$name
+D110	$find_name_annotation_opt	2		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	132	134	True	False	$name
+D110	$find_name_annotation_opt	3		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	135	137	True	True	$find_name_annotation_opt
+D110	$find_name_annotation_opt	4		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	138	140	True	True	$find_name_annotation_opt
+D110	$find_name_annotation_opt	5		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	141	142	True	False	
+D111	$add_annotationList	0		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	148	148	True	False	
+D111	$add_annotationList	1		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	149	149	True	False	
+D111	$add_annotationList	2		spectec/specs/p4/4-p4-ir/4.3-annotation.spectec	150	151	True	False	
+D112	$subexpressions_of_typedExpressionIR	0		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	29	31	True	False	$subexpressions_of_expressionIR
+D113	$subexpressions_of_typedExpressionListIR	0		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	99	101	True	False	$concat_ $subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	0		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	33	34	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	1		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	36	39	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	2		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	41	46	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	3		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	48	50	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	4		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	52	54	True	False	$subexpressions_of_typedExpressionListIR
+D114	$subexpressions_of_expressionIR	5		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	56	58	True	False	$subexpressions_of_typedExpressionListIR
+D114	$subexpressions_of_expressionIR	6		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	60	62	True	False	$subexpressions_of_typedExpressionListIR
+D114	$subexpressions_of_expressionIR	7		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	64	66	True	False	$subexpressions_of_typedExpressionListIR
+D114	$subexpressions_of_expressionIR	8		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	68	70	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	9		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	72	75	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	10		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	77	82	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	11		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	84	86	True	False	$subexpressions_of_argumentListIR
+D114	$subexpressions_of_expressionIR	12		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	88	90	True	False	$subexpressions_of_argumentListIR
+D114	$subexpressions_of_expressionIR	13		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	92	94	True	False	$subexpressions_of_typedExpressionIR
+D114	$subexpressions_of_expressionIR	14		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	96	97	True	False	
+D115	$subexpressions_of_argumentIR	0		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	107	108	True	False	$subexpressions_of_typedExpressionIR
+D115	$subexpressions_of_argumentIR	1		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	110	112	True	False	$subexpressions_of_typedExpressionIR
+D115	$subexpressions_of_argumentIR	2		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	114	115	True	False	
+D116	$subexpressions_of_argumentListIR	0		spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec	117	119	True	False	$concat_ $subexpressions_of_argumentIR

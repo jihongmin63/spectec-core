@@ -1,0 +1,20 @@
+{
+  "at_kst": "2026-12-08T18:04:00.064184+09:00",
+  "reproductions": [
+    {
+      "tool": "natt",
+      "verdict": "YES",
+      "echo": false
+    },
+    {
+      "tool": "aprove",
+      "verdict": "YES",
+      "echo": false
+    }
+  ],
+  "issues": [
+    "Oversize protocol line lost first-line/proof-echo state",
+    "Worker/adapter reread metadata without per-attempt frozen hash check"
+  ],
+  "action": "Stop moderate pilot, preserve frozen pilot snapshots, fix main driver then rerun pilots in fresh directories"
+}

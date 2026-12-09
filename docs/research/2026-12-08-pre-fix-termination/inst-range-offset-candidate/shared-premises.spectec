@@ -1,0 +1,26 @@
+relation ReplayProbe:
+  nat |- instContext store typedExpressionIR value value value value value
+  hint(input %0)
+rule ReplayProbe:
+  n |- IC STO_3 typedExpressionIR value_base value_hi value_lo
+       $bitacc_range_op(value_base, value_hi, value_lo)
+       $bitacc_offset_op(value_base, value_hi, value_lo)
+  -- if IC = $empty_instContext
+  -- if STO_0 = $empty_store
+  -- if integerLiteral_base = 8 W 171
+  -- if integerLiteral_hi = D 3
+  -- if integerLiteral_lo = D 1
+  -- if typeIR_base = BIT `< 8 `>
+  -- if typeIR_bound = INT
+  -- if typeIR_result = BIT `< 3 `>
+  -- if expressionNoteIR_base = `( typeIR_base CTK `)
+  -- if expressionNoteIR_bound = `( typeIR_bound CTK `)
+  -- if expressionNoteIR_result = `( typeIR_result CTK `)
+  -- if typedExpressionIR_base = integerLiteral_base '#' expressionNoteIR_base
+  -- if typedExpressionIR_hi = integerLiteral_hi '#' expressionNoteIR_bound
+  -- if typedExpressionIR_lo = integerLiteral_lo '#' expressionNoteIR_bound
+  -- if sliceAccessExpressionIR = typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]
+  -- if typedExpressionIR = sliceAccessExpressionIR '#' expressionNoteIR_result
+  -- Expr_inst: GLOBAL IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+  -- Expr_inst: GLOBAL IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi
+  -- Expr_inst: GLOBAL IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo

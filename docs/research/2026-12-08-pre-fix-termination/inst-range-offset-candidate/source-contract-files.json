@@ -1,0 +1,146 @@
+{
+  "files": [
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml",
+      "sha256": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5",
+      "line_ranges": [
+        [
+          25,
+          58
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/interp.mli",
+      "sha256": "23d33e1ab35fdad7ec3cc21df885417b4323357b5ad0a0b6608d0802b2905649",
+      "line_ranges": [
+        [
+          1,
+          24
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/eval_il.mli",
+      "sha256": "6368772da64d240c6f98fbc6569d4c30ae0038c91e39d60f8a96b56ac642e19c",
+      "line_ranges": [
+        [
+          1,
+          25
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/eval_il.ml",
+      "sha256": "90e7f0ec039133a710281a64a096f39ab2c58aabc1c7cd72f7649016d4eea639",
+      "line_ranges": [
+        [
+          1,
+          42
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26",
+      "line_ranges": [
+        [
+          1101,
+          1184
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/common/attempt.ml",
+      "sha256": "390ce868913ee805f2df634fe6deb9712ce1d5c98e204a9f48ef7c597ac299b5",
+      "line_ranges": [
+        [
+          35,
+          46
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/gensym.ml",
+      "sha256": "b09384f7c63259f93149505a4cc1b06c4a9e75829853bbc7ff343114ac711fc8",
+      "line_ranges": [
+        [
+          1,
+          23
+        ],
+        [
+          68,
+          70
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/to_ctrs.ml",
+      "sha256": "ee0097f64e9b851640ef1955e8e3a7a1ce951e3f84a81f197a53d744c2391222",
+      "line_ranges": [
+        [
+          1858,
+          1862
+        ],
+        [
+          1883,
+          1910
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/reflect.ml",
+      "sha256": "9908f0beac3c5bc8035b6b60b47d7b545393c4da08b1a323ad2dc56be930ba0c",
+      "line_ranges": [
+        [
+          1976,
+          1985
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "line_ranges": [
+        [
+          22,
+          23
+        ],
+        [
+          250,
+          262
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+      "sha256": "199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a",
+      "line_ranges": [
+        [
+          43,
+          64
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+      "sha256": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822",
+      "line_ranges": [
+        [
+          7,
+          14
+        ]
+      ]
+    },
+    {
+      "path": "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+      "line_ranges": [
+        [
+          860,
+          884
+        ]
+      ]
+    }
+  ]
+}

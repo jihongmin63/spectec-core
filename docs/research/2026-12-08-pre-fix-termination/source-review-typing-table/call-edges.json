@@ -1,0 +1,1802 @@
+[
+  {
+    "caller": "TableKey_ok",
+    "callee": "$add_key_tbl",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$bound",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$compat_table_key",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$find_var_value_t",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$name",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$name_annotation_default",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$name_expression",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$strip_all_whitespace",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKey_ok",
+    "callee": "Type_wf",
+    "declaration_id": "B001",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 90,
+    "end_line": 112
+  },
+  {
+    "caller": "TableKeys_ok",
+    "callee": "TableKey_ok",
+    "declaration_id": "B002",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 124,
+    "end_line": 128
+  },
+  {
+    "caller": "TableKeys_ok",
+    "callee": "TableKeys_ok",
+    "declaration_id": "B002",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 124,
+    "end_line": 128
+  },
+  {
+    "caller": "Call_action_partial_ok",
+    "callee": "$forall_",
+    "declaration_id": "B003",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 166,
+    "end_line": 182
+  },
+  {
+    "caller": "Call_action_partial_ok",
+    "callee": "$is_table_application",
+    "declaration_id": "B003",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 166,
+    "end_line": 182
+  },
+  {
+    "caller": "Call_action_partial_ok",
+    "callee": "$split_dataplane_parameters",
+    "declaration_id": "B003",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 166,
+    "end_line": 182
+  },
+  {
+    "caller": "Call_action_partial_ok",
+    "callee": "$subexpressions_of_argumentListIR",
+    "declaration_id": "B003",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 166,
+    "end_line": 182
+  },
+  {
+    "caller": "Call_action_partial_ok",
+    "callee": "Call_convention_ok",
+    "declaration_id": "B003",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 166,
+    "end_line": 182
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$add_action_tbl",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$add_annotationList",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$find_callableDef_non_overloaded_t",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$find_name_annotation_opt",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "Call_action_partial_ok",
+    "declaration_id": "B004",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 191,
+    "end_line": 210
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$add_action_tbl",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$add_annotationList",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$find_callableDef_non_overloaded_t",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$find_name_annotation_opt",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "ArgumentList_ok",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableAction_ok",
+    "callee": "Call_action_partial_ok",
+    "declaration_id": "B004",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 214,
+    "end_line": 236
+  },
+  {
+    "caller": "TableActions_ok",
+    "callee": "TableAction_ok",
+    "declaration_id": "B005",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 249,
+    "end_line": 253
+  },
+  {
+    "caller": "TableActions_ok",
+    "callee": "TableActions_ok",
+    "declaration_id": "B005",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 249,
+    "end_line": 253
+  },
+  {
+    "caller": "Call_action_default_ok",
+    "callee": "$forall_",
+    "declaration_id": "B006",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 262,
+    "end_line": 276
+  },
+  {
+    "caller": "Call_action_default_ok",
+    "callee": "$is_table_application",
+    "declaration_id": "B006",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 262,
+    "end_line": 276
+  },
+  {
+    "caller": "Call_action_default_ok",
+    "callee": "$split_dataplane_parameters",
+    "declaration_id": "B006",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 262,
+    "end_line": 276
+  },
+  {
+    "caller": "Call_action_default_ok",
+    "callee": "$subexpressions_of_argumentListIR",
+    "declaration_id": "B006",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 262,
+    "end_line": 276
+  },
+  {
+    "caller": "Call_action_default_ok",
+    "callee": "Call_convention_ok",
+    "declaration_id": "B006",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 262,
+    "end_line": 276
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "$find_action",
+    "declaration_id": "B007",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 282,
+    "end_line": 287
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B007",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 282,
+    "end_line": 287
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "$find_action",
+    "declaration_id": "B007",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 289,
+    "end_line": 310
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B007",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 289,
+    "end_line": 310
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "ArgumentList_ok",
+    "declaration_id": "B007",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 289,
+    "end_line": 310
+  },
+  {
+    "caller": "TableDefaultAction_ok",
+    "callee": "Call_action_default_ok",
+    "declaration_id": "B007",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 289,
+    "end_line": 310
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 544,
+    "end_line": 552
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 558,
+    "end_line": 566
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 568,
+    "end_line": 576
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 583,
+    "end_line": 591
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 593,
+    "end_line": 601
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "$flatten_simpleKeysetExpressionList",
+    "declaration_id": "B008",
+    "clause_index": 13,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 656,
+    "end_line": 668
+  },
+  {
+    "caller": "TableEntry_keyset_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B008",
+    "clause_index": 13,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 656,
+    "end_line": 668
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "$find_action",
+    "declaration_id": "B009",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 680,
+    "end_line": 684
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B009",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 680,
+    "end_line": 684
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "$find_action",
+    "declaration_id": "B009",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 686,
+    "end_line": 707
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "$prefixedNonTypeName",
+    "declaration_id": "B009",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 686,
+    "end_line": 707
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "ArgumentList_ok",
+    "declaration_id": "B009",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 686,
+    "end_line": 707
+  },
+  {
+    "caller": "TableEntry_action_ok",
+    "callee": "Call_action_default_ok",
+    "declaration_id": "B009",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 686,
+    "end_line": 707
+  },
+  {
+    "caller": "TableEntry_priority_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B010",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 724,
+    "end_line": 730
+  },
+  {
+    "caller": "TableEntry_priority_ok",
+    "callee": "$nat_of_integerValue",
+    "declaration_id": "B010",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 724,
+    "end_line": 730
+  },
+  {
+    "caller": "TableEntry_priority_ok",
+    "callee": "Expr_eval_lctk",
+    "declaration_id": "B010",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 724,
+    "end_line": 730
+  },
+  {
+    "caller": "TableEntry_priority_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B010",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 724,
+    "end_line": 730
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B011",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 737,
+    "end_line": 754
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "TableEntry_action_ok",
+    "declaration_id": "B011",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 737,
+    "end_line": 754
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "TableEntry_keyset_ok",
+    "declaration_id": "B011",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 737,
+    "end_line": 754
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "TableEntry_priority_ok",
+    "declaration_id": "B011",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 737,
+    "end_line": 754
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B011",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 756,
+    "end_line": 772
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "TableEntry_action_ok",
+    "declaration_id": "B011",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 756,
+    "end_line": 772
+  },
+  {
+    "caller": "TableEntry_ok",
+    "callee": "TableEntry_keyset_ok",
+    "declaration_id": "B011",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 756,
+    "end_line": 772
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_tableKeyList",
+    "declaration_id": "B012",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 783,
+    "end_line": 789
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$update_mode_tbl",
+    "declaration_id": "B012",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 783,
+    "end_line": 789
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "TableKeys_ok",
+    "declaration_id": "B012",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 783,
+    "end_line": 789
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_tableActionList",
+    "declaration_id": "B012",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 793,
+    "end_line": 798
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "TableActions_ok",
+    "declaration_id": "B012",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 793,
+    "end_line": 798
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 802,
+    "end_line": 817
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_tableEntryList",
+    "declaration_id": "B012",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 802,
+    "end_line": 817
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$set_priorities_of_tableEntryListIR",
+    "declaration_id": "B012",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 802,
+    "end_line": 817
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "TableEntry_ok",
+    "declaration_id": "B012",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 802,
+    "end_line": 817
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 821,
+    "end_line": 832
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$tableCustomName",
+    "declaration_id": "B012",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 821,
+    "end_line": 832
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "TableDefaultAction_ok",
+    "declaration_id": "B012",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 821,
+    "end_line": 832
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$tableCustomName",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$unroll_typeIR",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_eval_lctk",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B012",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 835,
+    "end_line": 854
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$nat_of_integerValue",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$tableCustomName",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$unroll_typeIR",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_eval_lctk",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B012",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 856,
+    "end_line": 878
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 882,
+    "end_line": 897
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$tableCustomName",
+    "declaration_id": "B012",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 882,
+    "end_line": 897
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B012",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 882,
+    "end_line": 897
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$unroll_typeIR",
+    "declaration_id": "B012",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 882,
+    "end_line": 897
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B012",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 882,
+    "end_line": 897
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$flatten_constOpt",
+    "declaration_id": "B012",
+    "clause_index": 7,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 899,
+    "end_line": 914
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "$tableCustomName",
+    "declaration_id": "B012",
+    "clause_index": 7,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 899,
+    "end_line": 914
+  },
+  {
+    "caller": "TableProperty_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B012",
+    "clause_index": 7,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 899,
+    "end_line": 914
+  },
+  {
+    "caller": "TableProperties_ok",
+    "callee": "TableProperties_ok",
+    "declaration_id": "B013",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 927,
+    "end_line": 933
+  },
+  {
+    "caller": "TableProperties_ok",
+    "callee": "TableProperty_ok",
+    "declaration_id": "B013",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 927,
+    "end_line": 933
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$empty_tableContext",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$filter_",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$insert_NoAction_tablePropertyIR",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableActionsProperty",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableDefaultActionProperty",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableKeysProperty",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "TableProperties_ok",
+    "declaration_id": "B014",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1000,
+    "end_line": 1019
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$empty_tableContext",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$filter_",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableActionsProperty",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableDefaultActionProperty",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "$is_tableKeysProperty",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "Table_ok",
+    "callee": "TableProperties_ok",
+    "declaration_id": "B014",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1021,
+    "end_line": 1034
+  },
+  {
+    "caller": "TableType_ok",
+    "callee": "$add_vars_t",
+    "declaration_id": "B015",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1037,
+    "end_line": 1060
+  },
+  {
+    "caller": "TableType_ok",
+    "callee": "$flatten_prefixedNameIR",
+    "declaration_id": "B015",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1037,
+    "end_line": 1060
+  },
+  {
+    "caller": "TableType_ok",
+    "callee": "$name",
+    "declaration_id": "B015",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 1037,
+    "end_line": 1060
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "ConstDecl_ok",
+    "declaration_id": "B016",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 9,
+    "end_line": 13
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "InstDecl_ok",
+    "declaration_id": "B016",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 17,
+    "end_line": 21
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "VarDecl_ok",
+    "declaration_id": "B016",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 25,
+    "end_line": 29
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "ActionDecl_ok",
+    "declaration_id": "B016",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 33,
+    "end_line": 37
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "$add_var_t",
+    "declaration_id": "B016",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 43,
+    "end_line": 58
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "$flatten_tablePropertyList",
+    "declaration_id": "B016",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 43,
+    "end_line": 58
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "$name",
+    "declaration_id": "B016",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 43,
+    "end_line": 58
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "TableType_ok",
+    "declaration_id": "B016",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 43,
+    "end_line": 58
+  },
+  {
+    "caller": "ControlLocalDecl_ok",
+    "callee": "Table_ok",
+    "declaration_id": "B016",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 43,
+    "end_line": 58
+  },
+  {
+    "caller": "ControlLocalDeclList_ok",
+    "callee": "$flatten_controlLocalDeclarationList",
+    "declaration_id": "B017",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 86,
+    "end_line": 93
+  },
+  {
+    "caller": "ControlLocalDeclList_ok",
+    "callee": "ControlLocalDecls_ok",
+    "declaration_id": "B017",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 86,
+    "end_line": 93
+  },
+  {
+    "caller": "$compat_table_exact_optional_key",
+    "callee": "$compat_table_exact_optional_key",
+    "declaration_id": "B018",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 11,
+    "end_line": 11
+  },
+  {
+    "caller": "$compat_table_exact_optional_key",
+    "callee": "$compat_table_exact_optional_key",
+    "declaration_id": "B018",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 12,
+    "end_line": 12
+  },
+  {
+    "caller": "$compat_table_exact_optional_key",
+    "callee": "$compat_table_exact_optional_key",
+    "declaration_id": "B018",
+    "clause_index": 6,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 14,
+    "end_line": 14
+  },
+  {
+    "caller": "$compat_table_lpm_ternary_range_key",
+    "callee": "$compat_table_lpm_ternary_range_key",
+    "declaration_id": "B019",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 21,
+    "end_line": 21
+  },
+  {
+    "caller": "$compat_table_lpm_ternary_range_key",
+    "callee": "$compat_table_lpm_ternary_range_key",
+    "declaration_id": "B019",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 22,
+    "end_line": 22
+  },
+  {
+    "caller": "$compat_table_lpm_ternary_range_key",
+    "callee": "$compat_table_lpm_ternary_range_key",
+    "declaration_id": "B019",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 23,
+    "end_line": 23
+  },
+  {
+    "caller": "$compat_table_key",
+    "callee": "$compat_table_exact_optional_key",
+    "declaration_id": "B020",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 30,
+    "end_line": 32
+  },
+  {
+    "caller": "$compat_table_key",
+    "callee": "$compat_table_lpm_ternary_range_key",
+    "declaration_id": "B020",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 33,
+    "end_line": 35
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$int_to_text",
+    "declaration_id": "B021",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 51,
+    "end_line": 51
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$int_to_text",
+    "declaration_id": "B021",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 52,
+    "end_line": 52
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$int_to_text",
+    "declaration_id": "B021",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 53,
+    "end_line": 53
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name",
+    "declaration_id": "B021",
+    "clause_index": 7,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 58,
+    "end_line": 58
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name",
+    "declaration_id": "B021",
+    "clause_index": 8,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 59,
+    "end_line": 59
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name",
+    "declaration_id": "B021",
+    "clause_index": 9,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 62,
+    "end_line": 62
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$flatten_prefixedNameIR",
+    "declaration_id": "B021",
+    "clause_index": 10,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 63,
+    "end_line": 65
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name",
+    "declaration_id": "B021",
+    "clause_index": 10,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 63,
+    "end_line": 65
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$prefixedTypeName",
+    "declaration_id": "B021",
+    "clause_index": 10,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 63,
+    "end_line": 65
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name",
+    "declaration_id": "B021",
+    "clause_index": 11,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 66,
+    "end_line": 67
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name_expression",
+    "declaration_id": "B021",
+    "clause_index": 11,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 66,
+    "end_line": 67
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name_expression",
+    "declaration_id": "B021",
+    "clause_index": 12,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 68,
+    "end_line": 70
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name_expression",
+    "declaration_id": "B021",
+    "clause_index": 13,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 71,
+    "end_line": 74
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name_expression",
+    "declaration_id": "B021",
+    "clause_index": 14,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 75,
+    "end_line": 78
+  },
+  {
+    "caller": "$name_expression",
+    "callee": "$name_expression",
+    "declaration_id": "B021",
+    "clause_index": 15,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 81,
+    "end_line": 81
+  },
+  {
+    "caller": "$split_dataplane_parameters",
+    "callee": "$split_dataplane_parameters",
+    "declaration_id": "B022",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 144,
+    "end_line": 148
+  },
+  {
+    "caller": "$split_dataplane_parameters",
+    "callee": "$split_dataplane_parameters",
+    "declaration_id": "B022",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 149,
+    "end_line": 154
+  },
+  {
+    "caller": "$is_table_application",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B023",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 161,
+    "end_line": 164
+  },
+  {
+    "caller": "$is_table_application",
+    "callee": "$unroll_typeIR",
+    "declaration_id": "B023",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 161,
+    "end_line": 164
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 347,
+    "end_line": 361
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 347,
+    "end_line": 361
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Cast_impl",
+    "declaration_id": "B024",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 347,
+    "end_line": 361
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 347,
+    "end_line": 361
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 363,
+    "end_line": 380
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$is_singleton_list_expression",
+    "declaration_id": "B024",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 363,
+    "end_line": 380
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 363,
+    "end_line": 380
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Cast_impl",
+    "declaration_id": "B024",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 363,
+    "end_line": 380
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 363,
+    "end_line": 380
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 382,
+    "end_line": 398
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$is_singleton_list_expression",
+    "declaration_id": "B024",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 382,
+    "end_line": 398
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$type_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 382,
+    "end_line": 398
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Cast_impl",
+    "declaration_id": "B024",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 382,
+    "end_line": 398
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 382,
+    "end_line": 398
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$cast_unary",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$compat_mask",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$ctk_of_typedExpressionIR",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$int_to_bitstr",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$nat_of_integerValue",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$reduce_serenum_binary",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$tableEntry_lpm_prefix",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_eval_lctk",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 404,
+    "end_line": 432
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$cast_unary",
+    "declaration_id": "B024",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 434,
+    "end_line": 450
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$compat_mask",
+    "declaration_id": "B024",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 434,
+    "end_line": 450
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$reduce_serenum_binary",
+    "declaration_id": "B024",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 434,
+    "end_line": 450
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 4,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 434,
+    "end_line": 450
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$cast_unary",
+    "declaration_id": "B024",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 455,
+    "end_line": 471
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$compat_range",
+    "declaration_id": "B024",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 455,
+    "end_line": 471
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "$reduce_serenum_binary",
+    "declaration_id": "B024",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 455,
+    "end_line": 471
+  },
+  {
+    "caller": "TableEntry_keyset_simple_ok",
+    "callee": "Expr_ok",
+    "declaration_id": "B024",
+    "clause_index": 5,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 455,
+    "end_line": 471
+  },
+  {
+    "caller": "TableEntry_keysets_simple_ok",
+    "callee": "$join_tableEntryState",
+    "declaration_id": "B026",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 523,
+    "end_line": 533
+  },
+  {
+    "caller": "TableEntry_keysets_simple_ok",
+    "callee": "TableEntry_keyset_simple_ok",
+    "declaration_id": "B026",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 523,
+    "end_line": 533
+  },
+  {
+    "caller": "TableEntry_keysets_simple_ok",
+    "callee": "TableEntry_keysets_simple_ok",
+    "declaration_id": "B026",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 523,
+    "end_line": 533
+  },
+  {
+    "caller": "$is_tableDefaultActionProperty",
+    "callee": "$tableCustomName",
+    "declaration_id": "B029",
+    "clause_index": 0,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 953,
+    "end_line": 954
+  },
+  {
+    "caller": "$insert_NoAction_tablePropertyIR",
+    "callee": "$add_action_tbl",
+    "declaration_id": "B030",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 964,
+    "end_line": 979
+  },
+  {
+    "caller": "$insert_NoAction_tablePropertyIR",
+    "callee": "$tableActionReferenceIR_of_tableActionIR",
+    "declaration_id": "B030",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 964,
+    "end_line": 979
+  },
+  {
+    "caller": "$insert_NoAction_tablePropertyIR",
+    "callee": "$tableActionReferenceIR_of_tableActionIR",
+    "declaration_id": "B030",
+    "clause_index": 2,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 980,
+    "end_line": 989
+  },
+  {
+    "caller": "$insert_NoAction_tablePropertyIR",
+    "callee": "$insert_NoAction_tablePropertyIR",
+    "declaration_id": "B030",
+    "clause_index": 3,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+    "start_line": 990,
+    "end_line": 997
+  },
+  {
+    "caller": "ControlLocalDecls_ok",
+    "callee": "ControlLocalDecl_ok",
+    "declaration_id": "B031",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 77,
+    "end_line": 83
+  },
+  {
+    "caller": "ControlLocalDecls_ok",
+    "callee": "ControlLocalDecls_ok",
+    "declaration_id": "B031",
+    "clause_index": 1,
+    "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+    "start_line": 77,
+    "end_line": 83
+  }
+]

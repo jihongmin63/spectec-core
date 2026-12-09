@@ -1,0 +1,14 @@
+test_deep_rewrite_preserves_siblings (__main__.IndependentTrsTests.test_deep_rewrite_preserves_siblings) ... ok
+test_invalid_positions_rejected (__main__.IndependentTrsTests.test_invalid_positions_rejected) ... ok
+test_normal_form_check_sees_nested_and_later_rules (__main__.IndependentTrsTests.test_normal_form_check_sees_nested_and_later_rules) ... ok
+test_parser_preserves_order_and_arity (__main__.IndependentTrsTests.test_parser_preserves_order_and_arity) ... ok
+test_parser_rejects_partial_or_malformed_terms (__main__.IndependentTrsTests.test_parser_rejects_partial_or_malformed_terms) ... ok
+test_repeated_variable_requires_equal_subterms (__main__.IndependentTrsTests.test_repeated_variable_requires_equal_subterms) ... ok
+test_step_rejects_forged_record_or_broken_chain (__main__.IndependentTrsTests.test_step_rejects_forged_record_or_broken_chain) ... ok
+test_step_rejects_non_ground_terms (__main__.IndependentTrsTests.test_step_rejects_non_ground_terms) ... ok
+test_unbound_rhs_variable_rejected (__main__.IndependentTrsTests.test_unbound_rhs_variable_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

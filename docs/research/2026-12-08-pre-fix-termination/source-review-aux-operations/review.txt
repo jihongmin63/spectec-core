@@ -1,0 +1,1060 @@
+0-aux / 3-operations 사전 원문 조사 — 원문 선언별 수동 노트
+역사 commit: 8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586
+범위: 108 roots / 81 original declarations. 모든 source clause를 직접 읽었다.
+이 문서는 solver 결과를 분류한 것이 아니며, 최종 noYES+MAYBE 집합 전수조사를 뜻하지 않는다.
+원문 수준의 감소 후보/분기 구분은 번역 전체의 종료성 또는 합류성 증명이 아니다.
+named_calls는 원문 이름 토큰의 보조 index이며 인수·타입을 무시한 reachability 증명으로 사용하지 않는다.
+
+[AO-001] $ite
+roots: $ite_boolValue, $ite_callTargetMatch, $ite_controlPlaneNameIR, $ite_int, $ite_text
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 18-19
+all clauses: 20, 21
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 20–21: 재귀 없이 true/false에 따라 이미 전달된 X 중 하나를 반환한다. 다섯 specialization은 같은 두 절을 공유한다.
+절 중첩 관찰: true와 false head가 구분된다.
+경계값·부분 정의: 임의 X의 내부 계산 종료성이나 lazy 평가를 이 두 절로 보장하지 않는다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-002] $concat_text
+roots: $concat_text
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 57-58
+all clauses: 59, 60
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $concat_text
+재귀·호출 의존성: 59–60: eps에서 끝나고 cons의 tail에 재귀하므로 유한 입력 리스트 길이가 1 감소한다.
+절 중첩 관찰: eps/cons head가 구분된다.
+경계값·부분 정의: 빈 문자열 원소가 있어도 리스트 길이 감소는 유지된다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-003] $join_text
+roots: $join_text
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 62-63
+all clauses: 64, 65, 66-67
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $join_text
+재귀·호출 의존성: 64–67: 길이 0/1에서 끝나고 길이 2 이상에서 첫 원소 하나를 제거한 리스트에 재귀한다.
+절 중첩 관찰: eps/singleton/두 개 이상 head가 구분된다.
+경계값·부분 정의: 빈 separator나 빈 원소는 리스트 길이 감소를 바꾸지 않는다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-004] $replace_text
+roots: $replace_text
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 69-70
+all clauses: 72-73
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $replace_text'
+재귀·호출 의존성: 72–73: helper에 (0,|t|,t,old,new)를 전달한다. helper의 고정 상한 순회에 의존한다.
+절 중첩 관찰: 절이 하나여서 sibling 중첩 없음.
+경계값·부분 정의: 빈 입력은 helper의 n=n_len base에 해당한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: helper에서 한 문자 인덱스와 임의 text를 비교·교체한다. substring 치환 전체를 구현한다고 해석하지 않는다.
+
+[AO-005] $replace_text'
+roots: $replace_text_prime
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 71
+all clauses: 74, 75-78
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $ite, $replace_text'
+재귀·호출 의존성: 74–78: n<n_len일 때 n+1로 진행하며 n_len은 고정된다. 진입 n<=n_len에 대해 n_len-n이 감소한다. $ite<text>에 의존한다.
+절 중첩 관찰: n=n_len base와 n<n_len guard가 구분된다.
+경계값·부분 정의: 직접 helper 호출의 n>n_len에는 절이 없다. 교체 후 문자열이 짧아지면 후속 index가 정의되지 않을 가능성은 종료 실패와 구분한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 길이가 바뀌는 t_new에서 고정 n_len과 현재 t[n]의 유효성은 별도 기능 검증 대상이며 새 결함으로 세지 않는다.
+
+[AO-006] $replace_text_except
+roots: $replace_text_except
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 80-81
+all clauses: 83-84
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $replace_text_except'
+재귀·호출 의존성: 83–84: helper에 (0,|t|,t,old,new)를 전달한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 입력은 helper base로 간다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 이름과 prose의 기대 동작은 별도 기능 요구사항이며 이번 종료성 조사에서는 판정하지 않는다.
+
+[AO-007] $replace_text_except'
+roots: $replace_text_except_prime
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 82
+all clauses: 85, 86-89
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $ite, $replace_text_except'
+재귀·호출 의존성: 85–89: n<n_len guard 아래 n+1, 고정 n_len으로 진행한다. $ite<text>의 반대 선택으로 비일치 문자를 교체한다.
+절 중첩 관찰: n=n_len/n<n_len가 구분된다.
+경계값·부분 정의: n>n_len 직접 호출이나 교체 후 유효하지 않은 index는 부분 정의 가능성이다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 길이를 바꾸는 replacement의 index 유효성은 미검증 기능 메모이다.
+
+[AO-008] $starts_with
+roots: $starts_with
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 98-99
+all clauses: 100-102, 103-104
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 100–104: 길이 비교와 text slice만 사용하며 재귀 없음.
+절 중첩 관찰: 같은 head 두 절이지만 두 번째는 otherwise이다. 원문 우선 적용 의미에 한정한 관찰이다.
+경계값·부분 정의: 빈 prefix는 길이 0 slice와 같아 true가 된다. 긴 prefix는 첫 guard에서 제외된다.
+기존 메커니즘 연결: strip_prefix_rec의 빈 패턴 재귀를 허용하는 조건이다.
+별도 기능 메모: 없음.
+
+[AO-009] $ends_with
+roots: $ends_with
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 106-107
+all clauses: 108-111, 112-113
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 108–113: 길이 비교 뒤 시작점과 slice를 계산하며 재귀 없음.
+절 중첩 관찰: 동일 head이지만 otherwise가 첫 절의 실패 경우를 맡는다.
+경계값·부분 정의: 빈 suffix는 true이다. 길이 검사가 nat 뺄셈 앞에 위치한다.
+기존 메커니즘 연결: strip_suffix_rec의 빈 패턴 재귀를 허용하는 조건이다.
+별도 기능 메모: 없음.
+
+[AO-010] $strip_prefix_rec
+roots: $strip_prefix_rec
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 115-116
+all clauses: 117-120, 121-122
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $starts_with, $strip_prefix, $strip_prefix_rec
+재귀·호출 의존성: 117–122: starts_with가 true이면 strip_prefix 결과에 재귀한다. 비어 있지 않은 일치 prefix는 문자열을 줄이지만, 빈 prefix에는 진행량이 0이다.
+절 중첩 관찰: starts_with와 그 부정으로 분기한다. 같은 head 자체만으로 비합류를 주장하지 않는다.
+경계값·부분 정의: ("x", "")에서 starts_with=true이고 strip_prefix가 "x"를 그대로 돌려 같은 호출로 돌아간다.
+기존 메커니즘 연결: 기존에 확인된 empty-pattern strip 메커니즘. 새 결함이 아니며 기존 finite/native witness와 연결한다.
+별도 기능 메모: P4 프로그램 진입점에서 이 인수가 발생함까지 이 관찰로 주장하지 않는다.
+
+[AO-011] $strip_suffix_rec
+roots: $strip_suffix_rec
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 124-125
+all clauses: 126-129, 130-131
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $ends_with, $strip_suffix, $strip_suffix_rec
+재귀·호출 의존성: 126–131: ends_with가 true이면 strip_suffix 결과에 재귀한다. 비어 있지 않은 suffix는 text 길이를 줄이지만 빈 suffix는 줄이지 않는다.
+절 중첩 관찰: ends_with/부정 분기가 구분된다.
+경계값·부분 정의: ("x", "")에서 원래 호출로 돌아가는 기존 반복이다.
+기존 메커니즘 연결: 기존에 확인된 empty-pattern strip 메커니즘의 suffix 사례. prefix와 별개 신규 메커니즘으로 세지 않는다.
+별도 기능 메모: P4 진입점 도달 가능성은 여기서 확인하지 않았다.
+
+[AO-012] $contains
+roots: $contains
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 133-134
+all clauses: 136
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $contains'
+재귀·호출 의존성: 136: helper를 n=0, n_len=|t|로 호출한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 t는 helper base false이다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 전체 substring 검색이 아니라 t[n]과 t_c 비교라는 실제 절을 기준으로 읽었다.
+
+[AO-013] $contains'
+roots: $contains_prime
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 135
+all clauses: 137, 138-140, 141-144
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $contains'
+재귀·호출 의존성: 137–144: n=n_len 종료, 일치 시 true, 비일치 시 n+1로 재귀한다. 고정 n_len-n이 감소한다.
+절 중첩 관찰: n=n_len/n<n_len와 동일 index의 =/=/= guard가 분리된다.
+경계값·부분 정의: n>n_len 직접 호출에는 절이 없다. wrapper로부터는 n_len=|t|가 고정된다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: empty query 또는 다문자 query의 검색 기대 의미는 기능 메모이며 결함 집계 제외.
+
+[AO-014] $is_some_
+roots: $is_some_
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 150
+all clauses: 151, 152
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 151–152: option의 없음/있음을 bool로 바꾸는 두 절, 재귀 없음.
+절 중첩 관찰: option eps와 present X는 해당 option 문법에서 구분된다.
+경계값·부분 정의: X가 리스트 같은 타입이어도 present 값과 option 부재를 동일하게 취급하지 않는다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-015] $opt_as_seq_
+roots: $opt_as_seq__nameIR
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 154
+all clauses: 155, 156
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 155–156: option 부재는 eps, present 값은 singleton을 만든다. 재귀 없음.
+절 중첩 관찰: option 없음/있음 분기.
+경계값·부분 정의: nameIR specialization 하나이며 빈 결과 리스트가 정상 base이다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-016] $exists_
+roots: $exists_
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 162-164
+all clauses: 165, 166
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $exists_
+재귀·호출 의존성: 165–166: cons tail에 재귀하므로 리스트 길이가 감소한다.
+절 중첩 관찰: eps/cons 구분.
+경계값·부분 정의: 빈 리스트 false. 종료 관찰에 boolean short-circuit를 가정할 필요가 없다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-017] $forall_
+roots: $forall_
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 168-170
+all clauses: 171, 172
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $forall_
+재귀·호출 의존성: 171–172: tail 재귀이며 유한 bool 리스트 길이가 감소한다.
+절 중첩 관찰: eps/cons 구분.
+경계값·부분 정의: 빈 리스트 true. short-circuit 가정 없이 감소한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-018] $init_
+roots: $init_
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 174-175
+all clauses: 176, 177-179
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $init_
+재귀·호출 의존성: 176–179: n!=0에서 n'=n-1에 재귀한다. 선언의 nat 영역에서 n이 감소한다.
+절 중첩 관찰: 0 head와 n!=0 guard가 구분된다.
+경계값·부분 정의: 0은 eps; 음수 정수까지 이 감소 주장을 확장하지 않는다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 반환 순서는 n-1부터 내려간다. 정렬 방향 기능 판단은 범위 밖이다.
+
+[AO-019] $repeat_
+roots: $repeat__value
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 181-182
+all clauses: 183, 184-186
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $repeat_
+재귀·호출 의존성: 183–186: nat count가 0이면 eps, 양수이면 n-1로 재귀한다. value specialization.
+절 중첩 관찰: 0/!=0 분기.
+경계값·부분 정의: 반복할 값의 크기는 count 감소를 바꾸지 않는다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-020] $filter_
+roots: $filter__externConstructorOrMethodPrototype, $filter__id, $filter__tableKeyIR, $filter__tableProperty, $filter__tablePropertyIR
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 195-196
+all clauses: 197, 198-200, 201-203
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $filter_
+재귀·호출 의존성: 197–203: 두 입력 리스트에서 동시에 head를 제거한다. 다섯 specialization 모두 같은 순회이다.
+절 중첩 관찰: 양쪽 eps base, cons/cons의 b_h와 ~b_h 분기.
+경계값·부분 정의: 입력 길이가 다르면 한쪽만 eps인 상태에 대응 절이 없다. 종료성과 충분 완전성을 분리한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 길이 일치 전제 누락을 새로운 기능 결함이라고 확정하지 않는다.
+
+[AO-021] $empty_set
+roots: $empty_set
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 220
+all clauses: 221
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 221: eps 원소 목록의 set 생성. 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 set을 반환한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-022] $in_set
+roots: $in_set_callableId, $in_set_id, $in_set_nameIR, $in_set_typeId
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 223-224
+all clauses: 225
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 225: 유한 원소열에 대한 membership 표현식이다. 직접 이름 붙은 재귀 호출 없음.
+절 중첩 관찰: 절 하나이며 네 key specialization이 같은 절을 공유한다.
+경계값·부분 정의: 빈 set과 key equality 처리는 membership 의미에 의존한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: membership/equality 번역 전체의 증명은 수행하지 않았다.
+
+[AO-023] $empty_map
+roots: $empty_map_callableId_callableDef, $empty_map_callableId_callableTypeDefIR, $empty_map_callableId_constructorDef, $empty_map_constructorId_constructorTypeDefIR, $empty_map_id_parserStateIR, $empty_map_id_value, $empty_map_id_varTypeIR, $empty_map_objectId_object, $empty_map_typeId_typeDefIR, $empty_map_typeId_typeIR
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 255-256
+all clauses: 257
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 257: 빈 pair 집합을 생성한다. 재귀 없음. 열 개 specialization.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 map 반환.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-024] $dom_map
+roots: $dom_map_callableId_callableDef, $dom_map_callableId_callableTypeDefIR, $dom_map_callableId_constructorTypeDefIR, $dom_map_id_value, $dom_map_id_varTypeIR, $dom_map_nameIR_parserStateIR, $dom_map_typeId_infer, $dom_map_typeId_typeDefIR
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 259-260
+all clauses: 261
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 261: 유한 pair sequence의 key projection이며 이름 붙은 재귀 없음. 여덟 specialization.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 map은 빈 key 목록; 중복 key 제거 여부는 이 절에 없다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 집합 표현상의 중복 처리 전체는 별도 기능 의미이다.
+
+[AO-025] $codom_map
+roots: $codom_map
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 263-264
+all clauses: 265
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: (none)
+재귀·호출 의존성: 265: 유한 pair sequence의 value projection이며 이름 붙은 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈 map에서 빈 value 목록.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 중복 value 정규화는 이 절에 명시되지 않는다. 결함 주장 아님.
+
+[AO-026] $extend_map
+roots: $extend_map_typeId_typeIR
+source: spectec/specs/p4/0-aux/0.0-stdlib.spectec
+declaration: 282
+all clauses: 283-286
+source sha256: 547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54
+named calls: $adds_map
+재귀·호출 의존성: 283–286: 두 번째 map의 key/value 열을 $adds_map에 전달한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 빈/중복 key의 결과는 builtin adds_map에 의존한다. 이번에는 그 전체 builtin을 다시 조사하지 않았다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 덮어쓰기 우선순위는 종료성 판단과 분리한다.
+
+[AO-027] $modulo
+roots: $modulo
+source: spectec/specs/p4/0-aux/0.1-example.spectec
+declaration: 1-2
+all clauses: 4-5, 6-7
+source sha256: 9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d
+named calls: (none)
+재귀·호출 의존성: 4–7: divisor가 0이면 eps, 아니면 modulo primitive를 한 번 계산한다.
+절 중첩 관찰: n_b!=0와 n_b=0 guard가 구분된다.
+경계값·부분 정의: 0 divisor를 명시적으로 처리한다. nat 입력이다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-028] $modulo_42
+roots: $modulo_42
+source: spectec/specs/p4/0-aux/0.1-example.spectec
+declaration: 9-10
+all clauses: 12-13
+source sha256: 9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d
+named calls: $modulo
+재귀·호출 의존성: 12–13: divisor 42로 $modulo를 부른 뒤 present 결과를 match한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 42!=0이라 zero-divisor eps 분기가 발생하지 않는 호출이다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-029] $un_op
+roots: $un_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 33-35
+all clauses: 47, 57, 69, 83
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $un_bnot, $un_lnot, $un_minus, $un_plus
+재귀·호출 의존성: 47,57,69,83: 네 연산자 토큰별 unary helper dispatch이다. 자체 재귀 없음.
+절 중첩 관찰: ~, !, +, - 토큰이 구분된다.
+경계값·부분 정의: 잘못된 operand는 helper의 적용 가능한 절 부재일 수 있다.
+기존 메커니즘 연결: un_minus의 S 분기를 통해 기존 decoder에 간접 의존한다.
+별도 기능 메모: 없음.
+
+[AO-030] $un_bnot
+roots: $un_bnot
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 39-41
+all clauses: 43-45
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bneg, $ite, $pow2
+재귀·호출 의존성: 43–45: W operand를 bneg, pow2, ite로 처리한다. 직접 재귀/decoder 호출 없음.
+절 중첩 관찰: W 한 절.
+경계값·부분 정의: 폭 0의 원시 W 0에서는 bneg와 pow2 builtin 경계 의미에 의존한다. signed S 절은 없다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 지원 operand 범위의 적합성은 typechecker 전제와 별도 확인이 필요하다.
+
+[AO-031] $un_lnot
+roots: $un_lnot
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 51-53
+all clauses: 55
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 55: bool 부정 한 번, 재귀 없음.
+절 중첩 관찰: bool constructor 한 절.
+경계값·부분 정의: true/false 모두 primitive 부정으로 처리한다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-032] $un_plus
+roots: $un_plus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 61-63
+all clauses: 65, 66, 67
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 65–67: D/W/S operand를 그대로 돌려준다. 재귀 없음.
+절 중첩 관찰: 서로 다른 D/W/S constructor가 구분된다.
+경계값·부분 정의: 폭·정수 크기와 무관하게 이 절에서는 계산 반복이 없다.
+기존 메커니즘 연결: 두 기존 메커니즘으로 향하는 명시적 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-033] $un_minus
+roots: $un_minus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 73-75
+all clauses: 77, 78-79, 80-81
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr, $pow2
+재귀·호출 의존성: 77–81: D는 정수 부정, W는 pow2(w)-i, S는 decoder 뒤 encoder를 호출한다. 직접 재귀 없음.
+절 중첩 관찰: D/W/S head 구분.
+경계값·부분 정의: S의 w=0은 decoder의 기존 경계 문제와 연결된다. W의 i=0은 2^w를 반환한다.
+기존 메커니즘 연결: 81의 $bitstr_to_int 호출은 기존 width-zero 메커니즘에 의존한다. 유효 signed 폭 0의 P4 도달 가능성은 별도이다.
+별도 기능 메모: 79의 unsigned zero negation은 PR 287의 일반 기능 문제와 연결되며 종료성 결함 집계에서 제외한다.
+
+[AO-034] $bin_op
+roots: $bin_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 89-91
+all clauses: 109, 140, 158, 188, 206, 216, 226, 257, 314, 329, 344, 359, 374, 444, 455, 470, 485, 500, 532
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_band, $bin_bor, $bin_bxor, $bin_concat, $bin_div, $bin_eq, $bin_ge, $bin_gt, $bin_le, $bin_lt, $bin_minus, $bin_mod, $bin_mul, $bin_ne, $bin_plus, $bin_satminus, $bin_satplus, $bin_shl, $bin_shr
+재귀·호출 의존성: 109–532의 19개 절은 operator token별 helper dispatch이다. 직접 재귀 없음.
+절 중첩 관찰: 각 token은 서로 다르다. helper 내부 분기는 별도 노트로 검토했다.
+경계값·부분 정의: 혼합 value나 지원하지 않는 연산은 helper의 부분 정의에 의존한다.
+기존 메커니즘 연결: +, -, *, shifts 등 helper를 통해 기존 decoder에 간접 의존한다. +의 bit<0> 증인은 기존 자료에 있다.
+별도 기능 메모: 이 dispatch 자체를 독립 결함으로 세지 않는다.
+
+[AO-035] $bin_plus
+roots: $bin_plus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 95-97
+all clauses: 99, 100-103, 104-107
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr
+재귀·호출 의존성: 99–107: D arithmetic, 동일 폭 W/S는 두 operand decode 후 합을 encode한다. 직접 재귀 없음.
+절 중첩 관찰: D/W/S 형태 구분; W/S head의 반복 w는 폭 일치를 요구한다.
+경계값·부분 정의: W 0,0 operands에서 decoder(0,0)에 들어간다.
+기존 메커니즘 연결: 101–102/105–106의 직접 decoder 의존. 기존 full-P4 bit0 addition 증인의 source 경로이다.
+별도 기능 메모: 같은 메커니즘의 여러 호출 지점을 별개 결함으로 세지 않는다.
+
+[AO-036] $bin_satplus
+roots: $bin_satplus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 113-115
+all clauses: 117-120, 121-129, 130-138
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr, $ite, $pow2
+재귀·호출 의존성: 117–138: W는 pow2 한계와 ite; S는 decode 후 합의 >0/<=0 분기에 따라 포화하고 encode한다. 자체 재귀 없음.
+절 중첩 관찰: W/S 구분, 동일 S head의 합>0와 합<=0는 상보적이다.
+경계값·부분 정의: S 분기의 w-1은 양의 폭을 전제로 읽어야 한다. decoder가 끝나야 뒤 guard에 도달한다.
+기존 메커니즘 연결: 122–123/131–132의 직접 decoder 의존; width-zero 기존 메커니즘과 연결된다.
+별도 기능 메모: 새로운 포화 산술 결과 오류는 검증하지 않았다.
+
+[AO-037] $bin_minus
+roots: $bin_minus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 144-146
+all clauses: 148, 149-152, 153-156
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr
+재귀·호출 의존성: 148–156: D subtraction; W/S는 두 decode, subtraction, encode 순이다. 직접 재귀 없음.
+절 중첩 관찰: D/W/S head와 동일 폭 조건.
+경계값·부분 정의: 폭 0 W/S에서 decoder 호출이 생긴다.
+기존 메커니즘 연결: 150–151/154–155의 직접 decoder 의존.
+별도 기능 메모: 추가 독립 결함 주장 없음.
+
+[AO-038] $bin_satminus
+roots: $bin_satminus
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 162-164
+all clauses: 166-168, 169-177, 178-186
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr, $ite, $pow2
+재귀·호출 의존성: 166–186: W는 음수 결과를 0으로 제한; S는 decode한 차의 >0/<=0 분기로 제한 후 encode한다.
+절 중첩 관찰: W/S 구분 및 S 차>0/<=0 guard 구분.
+경계값·부분 정의: w-1은 signed 양의 폭 경계가 필요하다. 앞선 decoder 평가를 생략할 수 없다.
+기존 메커니즘 연결: 170–171/179–180의 직접 decoder 의존.
+별도 기능 메모: 포화 연산의 기능 정합성은 이번 조사에서 확정하지 않는다.
+
+[AO-039] $bin_mul
+roots: $bin_mul
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 192-194
+all clauses: 196, 197-200, 201-204
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr
+재귀·호출 의존성: 196–204: D multiplication; W/S는 두 decode 후 곱을 encode한다. 직접 재귀 없음.
+절 중첩 관찰: D/W/S와 동일 폭 pattern 구분.
+경계값·부분 정의: 폭 0 operand가 decoder로 간다.
+기존 메커니즘 연결: 198–199/202–203의 직접 decoder 의존.
+별도 기능 메모: 추가 독립 결함 주장 없음.
+
+[AO-040] $bin_div
+roots: $bin_div
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 210-212
+all clauses: 214
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 214: D×D primitive division 한 절이다. 자체 재귀 및 decoder 호출 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: divisor 0이나 비정확 몫의 primitive 동작은 별도 의미를 확인해야 한다. W/S 절은 없다.
+기존 메커니즘 연결: 이 로컬 버전에는 decoder 경로가 없다. PR 287 설명의 다른 revision을 그대로 적용하지 않는다.
+별도 기능 메모: 부분성/나눗셈 결과 문제는 기능 메모이며 종료성 결함 집계 제외.
+
+[AO-041] $bin_mod
+roots: $bin_mod
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 220-222
+all clauses: 224
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 224: D×D primitive modulo 한 절. 자체 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: divisor 0 guard가 이 절에는 없다. W/S 절도 없다.
+기존 메커니즘 연결: 이 로컬 버전에는 decoder 호출이 없다.
+별도 기능 메모: 0 divisor의 오류/부분성은 nontermination과 구분한다.
+
+[AO-042] $bin_shl
+roots: $bin_shl
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 230-232
+all clauses: 234, 235, 236-237, 239-240, 241-242, 243-245, 247-248, 249-251, 252-255
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_shl, $bitstr_to_int, $int_to_bitstr, $shl
+재귀·호출 의존성: 234–255: W×D와 S×D에서 오른쪽 D를 W/S로 바꾸어 자기 호출한다(239–240,247–248). 그 후 동일 D-normalization 절로 돌아가지 않아 constructor 단계가 줄어든다. 나머지는 shift/codec 호출이다.
+절 중첩 관찰: D/W/S operand의 3×3 형태가 구분된다.
+경계값·부분 정의: 변환 전 decoder가 끝나야 단계 감소가 실행된다. 음수·큰 shift는 builtin 동작에 의존한다.
+기존 메커니즘 연결: 237,240,244,248,250,253–254의 decoder 호출; 특히 width-zero 경계는 기존 메커니즘이다.
+별도 기능 메모: 정규화에 bitstr_to_int를 쓰는 shift count 의미는 별도 기능 평가 대상이다.
+
+[AO-043] $bin_shr
+roots: $bin_shr
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 261-263
+all clauses: 265, 266, 267-268, 270-271, 272-273, 274-276, 278-283, 284-288, 289-294, 295-299, 300-306, 307-312
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_shr, $bitstr_to_int, $int_to_bitstr, $pow2, $shr, $shr_arith
+재귀·호출 의존성: 265–312: W×D만 W×W로 한 단계 재귀(270–271). S left는 decode 결과의 부호별 shr/shr_arith 호출이며 자체 반복이 없다.
+절 중첩 관찰: operand constructor로 나뉘며 S left의 <0/>=0 guard가 상보적이다.
+경계값·부분 정의: negative branch의 w_l-1과 signed shift count 경계는 builtin/유효 타입에 의존한다.
+기존 메커니즘 연결: 268,271,275,279,285,290,296,301–302,308–309의 decoder 의존.
+별도 기능 메모: 300–312는 i_r'를 계산하지만 shr/shr_arith에 i_r를 넘긴다. 기능상 검토 후보일 뿐 finite 결과 증인 없이 오류로 확정하지 않는다.
+
+[AO-044] $bin_le
+roots: $bin_le
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 318-321
+all clauses: 323, 324, 325-327
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int
+재귀·호출 의존성: 323–327: D/W raw 비교, S는 양쪽 decode 후 비교한다. 자체 재귀 없음.
+절 중첩 관찰: D/W/S head 구분; fixed-width는 같은 w.
+경계값·부분 정의: 동일 폭 요구, signed 폭 0은 decoder 경계이다.
+기존 메커니즘 연결: 326–327의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-045] $bin_ge
+roots: $bin_ge
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 333-336
+all clauses: 338, 339, 340-342
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int
+재귀·호출 의존성: 338–342: D/W raw 비교, S decode 후 >=. 자체 재귀 없음.
+절 중첩 관찰: D/W/S head 구분.
+경계값·부분 정의: 같은 폭 조건과 signed 폭 0 경계.
+기존 메커니즘 연결: 341–342의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-046] $bin_lt
+roots: $bin_lt
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 348-351
+all clauses: 353, 354, 355-357
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int
+재귀·호출 의존성: 353–357: D/W raw 비교, S decode 후 <. 자체 재귀 없음.
+절 중첩 관찰: D/W/S head 구분.
+경계값·부분 정의: 같은 폭 조건과 signed 폭 0 경계.
+기존 메커니즘 연결: 356–357의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-047] $bin_gt
+roots: $bin_gt
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 363-366
+all clauses: 368, 369, 370-372
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int
+재귀·호출 의존성: 368–372: D/W raw 비교, S decode 후 >. 자체 재귀 없음.
+절 중첩 관찰: D/W/S head 구분.
+경계값·부분 정의: 같은 폭 조건과 signed 폭 0 경계.
+기존 메커니즘 연결: 371–372의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-048] $bin_eq
+roots: $bin_eq
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 378-381
+all clauses: 383, 384, 385, 386-387, 389, 390-391, 392-393, 394-395, 397-399, 400-402, 403-408, 409-417, 418-426, 427-435, 436-437, 438-441, 442
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_eq, $forall_
+재귀·호출 의존성: 383–442: base 값은 직접 equality; LIST/TUPLE/stack/field 구조와 enum payload에서 $bin_eq를 strict subvalue에 재귀하고 $forall_로 유한 결과열을 합친다.
+절 중첩 관찰: 각 value constructor 형태가 구분된다. broad stringValue는 문법상 stringLiteral이다. 같은 constructor 내부에서 competing sibling은 없다.
+경계값·부분 정의: 길이가 다른 parallel sequences의 iteration은 부분성 점검 대상이다. boolean 단락 평가를 가정해 모든 mismatch가 안전하다고 주장하지 않는다.
+기존 메커니즘 연결: W/S equality는 raw 폭·값을 비교하며 decoder를 호출하지 않는다. 두 기존 메커니즘 직접 연결 없음.
+별도 기능 메모: HEADER validity와 stack index를 pattern '_'로 무시하며 enum payload name도 일부 무시한다. 요구사항 적합성 미검증, 합류성 결함으로 세지 않는다.
+
+[AO-049] $bin_ne
+roots: $bin_ne
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 448-451
+all clauses: 453
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_eq
+재귀·호출 의존성: 453: $bin_eq 결과를 부정한다. 직접 재귀 없음; 하위 값 비교에 의존한다.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: bin_eq의 지원 constructor/parallel sequence 제약을 따른다.
+기존 메커니즘 연결: bin_eq 자체는 decoder를 호출하지 않는다.
+별도 기능 메모: 없음.
+
+[AO-050] $bin_band
+roots: $bin_band
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 459-461
+all clauses: 463-464, 465-468
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $band, $bitstr_to_int, $int_to_bitstr
+재귀·호출 의존성: 463–468: W는 raw band 후 encode, S는 양쪽 decode 후 band/encode. 직접 재귀 없음.
+절 중첩 관찰: W/W와 S/S head 구분.
+경계값·부분 정의: 같은 w 필요; signed 폭 0은 decoder 경계이다.
+기존 메커니즘 연결: 466–467의 직접 decoder 의존; W 절은 decoder를 호출하지 않는다.
+별도 기능 메모: 없음.
+
+[AO-051] $bin_bxor
+roots: $bin_bxor
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 474-476
+all clauses: 478-479, 480-483
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $bxor, $int_to_bitstr
+재귀·호출 의존성: 478–483: W는 raw bxor/encode, S는 decode/bxor/encode. 직접 재귀 없음.
+절 중첩 관찰: W/W와 S/S 구분.
+경계값·부분 정의: 동일 폭 및 signed 폭 0 경계.
+기존 메커니즘 연결: 481–482의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-052] $bin_bor
+roots: $bin_bor
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 489-491
+all clauses: 493-494, 495-498
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $bor, $int_to_bitstr
+재귀·호출 의존성: 493–498: W는 raw bor/encode, S는 decode/bor/encode. 직접 재귀 없음.
+절 중첩 관찰: W/W와 S/S 구분.
+경계값·부분 정의: 동일 폭 및 signed 폭 0 경계.
+기존 메커니즘 연결: 496–497의 직접 decoder 의존.
+별도 기능 메모: 없음.
+
+[AO-053] $bin_concat
+roots: $bin_concat
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 504-506
+all clauses: 508, 509-513, 514-518, 519-524, 525-530
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $int_to_bitstr, $shl
+재귀·호출 의존성: 508–530: text concat 또는 W/S 네 조합이다. 왼쪽을 right width만큼 shift하고 더해 합친 폭에 encode한다. 직접 재귀 없음.
+절 중첩 관찰: text와 W/S 2×2 형태가 구분된다.
+경계값·부분 정의: left S만 decode한다. right width 0의 shift와 합친 폭 0 encoder는 별도 builtin 경계이다.
+기존 메커니즘 연결: 520,526의 left signed decoder 의존. W-left 절에는 decoder가 없다.
+별도 기능 메모: right S raw bit pattern을 더한다는 실제 동작을 기록하며 결과 정합성까지 확정하지 않는다.
+
+[AO-054] $cast_op
+roots: $cast_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 538-540
+all clauses: 581-582, 627-628, 639-640, 651-652, 665-667, 680-681, 694-695, 709-710, 737-738, 762-763, 773-774, 785-786, 807-808
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_bool, $cast_default, $cast_enum, $cast_error, $cast_header, $cast_header_stack, $cast_int, $cast_invalid_header, $cast_list, $cast_record, $cast_sequence, $cast_set, $cast_struct, $unroll_typeIR
+재귀·호출 의존성: 581–808: source value 종류별 helper dispatch 전에 $unroll_typeIR를 부른다. TYPEDEF unroll은 하위 typeIR로 진행한다(보조 파일 2.2.3:7–9). helper→cast_op 재진입은 각 helper의 하위 타입/값 진행을 따로 보아야 한다.
+절 중첩 관찰: 13개 절의 source value 종류가 문법상 구분된다. tuple/headerUnion/objectReference 등 모든 value를 덮는다고 주장하지 않는다.
+경계값·부분 정의: 직접 호출 가능한 미지원 source/target은 부분 정의이다. type/value 크기와 dispatch 단계를 조합하는 것이 감소 척도의 후보이다.
+기존 메커니즘 연결: integer/enum payload/aggregate 원소 경로를 통해 기존 decoder를 호출할 수 있다. 실제 P4 도달성은 개별 경로마다 미확인이다.
+별도 기능 메모: cast 전체의 totality나 번역 후 confluence 증명은 아니다.
+
+[AO-055] $default
+roots: $default
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 542-543
+all clauses: 815, 816, 817-818, 820, 821, 822, 823, 825, 827, 829, 831-832, 834-835, 837-838, 840-841, 843, 845-848, 850-854
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $assoc_, $cast_int, $default, $repeat_
+재귀·호출 의존성: 815–854: TYPEDEF/TYPE, tuple, stack, struct/header/union의 strict subtype으로 재귀한다. stack은 $repeat_, serializable enum은 하위 type에 cast_int(D 0)와 assoc_를 사용한다.
+절 중첩 관찰: 대부분 type constructor 구분. serializable enum 두 절은 assoc_의 present id와 eps 결과로 분리된다.
+경계값·부분 정의: 빈 ordinary enum에는 843 head가 안 맞는다. stack count=0은 repeat base; 빈 field lists는 유한 반복이다.
+기존 메커니즘 연결: 명시적 decoder 호출 없음. cast_int(D 0) 호출을 일반 S decoder 경로와 동일시하지 않는다.
+별도 기능 메모: target-specific TODO(812), zero enum lookup 정책은 기능 범위. 새로운 결함 주장 없음.
+
+[AO-056] $cast_to_enum
+roots: $cast_to_enum
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 547-548
+all clauses: 566-567
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_to_enum'
+재귀·호출 의존성: 566–567: enum의 underlying type과 field list를 helper에 전달한다. 직접 재귀 없음.
+절 중첩 관찰: serializable enum 한 절.
+경계값·부분 정의: 빈 fields는 helper base가 underlying cast를 호출한다.
+기존 메커니즘 연결: helper의 empty-list underlying cast에 S 값이 전달되면 decoder 경로일 수 있다. 단순 call graph만으로 P4 도달성을 주장하지 않는다.
+별도 기능 메모: 없음.
+
+[AO-057] $cast_to_enum'
+roots: $cast_to_enum_prime
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 549
+all clauses: 551-554, 556-559, 561-564
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bin_eq, $cast_op, $cast_to_enum'
+재귀·호출 의존성: 551–564: 일치 field는 반환, 비일치는 tail에 재귀하여 field 수가 줄어든다. eps에서 underlying $cast_op로 전환한다.
+절 중첩 관찰: eps/cons 구분, cons 두 절의 bin_eq/부정 guard 구분.
+경계값·부분 정의: 중복 동일값 field는 첫 일치에서 반환한다. bin_eq 또는 final cast의 종료성에 의존한다.
+기존 메커니즘 연결: empty-list의 underlying cast 경로에서 기존 decoder에 간접 의존할 수 있다.
+별도 기능 메모: 동일 값의 이름 선택은 first-match 동작이며 비합류 증거가 아니다.
+
+[AO-058] $cast_bool
+roots: $cast_bool
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 571-573
+all clauses: 575, 576, 577, 578, 579
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_bool
+재귀·호출 의존성: 575–579: BOOL/BIT 결과 생성; TYPE 또는 SET를 벗겨 strict target subtype에 자기 재귀한다.
+절 중첩 관찰: BOOL/BIT/TYPE/SET target constructor 구분, BIT의 true/false도 구분.
+경계값·부분 정의: BIT<0> true는 원시 W 1을 만든다. 허용 cast/type 범위와 결과 정합성은 별도이다.
+기존 메커니즘 연결: decoder 호출 없음. bool을 보존하는 이 재귀를 일반 cast_op의 모든 경로와 혼동하지 않는다.
+별도 기능 메모: BIT<0> true 경계는 미검증 기능 메모, 종료성 결함 아님.
+
+[AO-059] $cast_int
+roots: $cast_int
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 586-588
+all clauses: 590, 591, 593, 594, 595, 597-598, 599-600, 601-603, 605-606, 607-608, 609-611, 613-614, 616, 617, 618, 620, 621, 623, 624, 625
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitstr_to_int, $cast_op, $cast_to_enum, $int_to_bitstr
+재귀·호출 의존성: 590–625: primitive target cast; TYPE/SET는 strict target subtype으로 cast_op를 재호출하고 enum target은 cast_to_enum을 쓴다. S source의 INT/BIT/INT<w> 변환은 decoder를 쓴다.
+절 중첩 관찰: target constructor와 D/W/S/V source 조합이 구분된다. generic enumTypeIR는 enum 문법에 제한된다.
+경계값·부분 정의: BOOL에는 D/W 절만 있고 VARBIT는 동일 최대폭 V identity 한 절이다. source/target mismatch는 부분 정의일 수 있다.
+기존 메커니즘 연결: 595,602,610의 직접 decoder 의존. D 0를 받는 default 경로에 자동으로 적용되는 경로는 아니다.
+별도 기능 메모: 정수 폭·캐스트 적법성 전체는 typechecker와 별도 검증 대상이다.
+
+[AO-060] $cast_error
+roots: $cast_error
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 632-634
+all clauses: 636, 637
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op
+재귀·호출 의존성: 636–637: ERROR identity 또는 SET target을 벗겨 cast_op(errorValue)로 보낸다.
+절 중첩 관찰: ERROR/SET target constructor 구분.
+경계값·부분 정의: 동일 error value가 유지되고 target subtype이 작아진다.
+기존 메커니즘 연결: error를 유지하는 경로에서 decoder 호출은 관찰되지 않는다. generic call graph의 다른 cast_op branch를 실제 경로로 세지 않는다.
+별도 기능 메모: 없음.
+
+[AO-061] $cast_list
+roots: $cast_list
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 644-646
+all clauses: 648-649
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op
+재귀·호출 의존성: 648–649: LIST target element type과 source의 strict element values를 cast_op에 유한 반복으로 전달한다.
+절 중첩 관찰: LIST target/source 한 절.
+경계값·부분 정의: 빈 list는 빈 iteration; element cast가 부분적이거나 비종료면 전체도 영향을 받는다.
+기존 메커니즘 연결: S 원소의 변환 같은 하위 cast가 기존 decoder 경로일 수 있다. 인수 도달성은 별도이다.
+별도 기능 메모: 없음.
+
+[AO-062] $cast_header_stack
+roots: $cast_header_stack
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 656-658
+all clauses: 660-663
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 660–663: target size와 source size를 같은 n_size로 match하고 원 값을 반환한다. 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: size mismatch에는 절이 없다. 원소 재캐스트는 하지 않는다.
+기존 메커니즘 연결: decoder 호출 없음.
+별도 기능 메모: 원소 타입 호환성 검사를 이 절이 수행한다고 해석하지 않는다.
+
+[AO-063] $cast_struct
+roots: $cast_struct
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 671-673
+all clauses: 675-678
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 675–678: target/source typeId가 같은 STRUCT를 그대로 반환한다. 재귀 없음.
+절 중첩 관찰: STRUCT 한 절.
+경계값·부분 정의: typeId mismatch는 match 실패. target field 설명은 '_'로 읽지 않는다.
+기존 메커니즘 연결: decoder 호출 없음.
+별도 기능 메모: field 적합성은 caller/typechecker 전제일 수 있으며 새 결함으로 확정하지 않는다.
+
+[AO-064] $cast_header
+roots: $cast_header
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 685-687
+all clauses: 689-692
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: (none)
+재귀·호출 의존성: 689–692: 같은 typeId HEADER를 validity와 fields 그대로 반환한다. 재귀 없음.
+절 중첩 관찰: HEADER 한 절.
+경계값·부분 정의: typeId mismatch는 적용 절이 없다.
+기존 메커니즘 연결: decoder 호출 없음.
+별도 기능 메모: target field 검사 전체를 수행하는 함수라고 주장하지 않는다.
+
+[AO-065] $cast_enum
+roots: $cast_enum
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 699-701
+all clauses: 703, 704, 705, 706-707
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op
+재귀·호출 의존성: 703–707: 같은 enum identity, SET subtype으로 cast_op, 또는 serializable payload를 벗겨 cast_op한다. 후자는 strict subvalue로 진행한다.
+절 중첩 관찰: plain/serializable enum value shape 구분. fallback은 serializableEnumTypeIR와 setTypeIR target을 guard로 제외해 identity/SET와 겹침을 막는다.
+경계값·부분 정의: fallback payload cast는 지원 target/source에 의존한다.
+기존 메커니즘 연결: payload가 S이면 후속 cast_int에서 기존 decoder 경로가 가능하다. 새로운 메커니즘 아님.
+별도 기능 메모: name/typeId를 버리는 fallback은 의도한 cast 규칙인지 별도 기능 검토 대상이다.
+
+[AO-066] $cast_sequence
+roots: $cast_sequence
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 714-716
+all clauses: 718-719, 720-721, 722-725, 726-730, 731-735
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op
+재귀·호출 의존성: 718–735: SEQ 원소를 LIST/TUPLE/stack/STRUCT/HEADER target의 element/field subtype으로 cast_op한다. 각각 strict source subvalue를 쓰는 유한 iteration이다.
+절 중첩 관찰: target constructor 다섯 종류가 구분된다.
+경계값·부분 정의: 빈 sequence, target field count mismatch, stack count와 |value*| 차이는 별도 적용성 경계이다. ellipsis SEQ 절은 없다.
+기존 메커니즘 연결: 원소 cast를 통한 기존 decoder 의존 가능. aggregate root마다 별개 defect로 세지 않는다.
+별도 기능 메모: 유효 길이 보장을 여기서 증명하지 않았다.
+
+[AO-067] $cast_record
+roots: $cast_record
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 742-744
+all clauses: 746-752, 754-760
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op, $find_map
+재귀·호출 의존성: 746–760: target fields를 유한 반복하며 find_map으로 source field value를 찾은 뒤 strict target field type에 cast_op한다.
+절 중첩 관찰: STRUCT/HEADER target 두 절이 구분된다.
+경계값·부분 정의: 누락 key는 optional lookup match 실패 가능; duplicate key 정책은 builtin에 의존. ellipsis RECORD 절은 없다.
+기존 메커니즘 연결: 찾은 원소 cast가 기존 decoder를 호출할 수 있다. source feasibility 별도.
+별도 기능 메모: target 순서로 lookup한 결과와 source nameIR_field 목록의 pairing(749,757)은 순서가 다른 record에서 기능 검토 후보이며 오류로 확정하지 않는다.
+
+[AO-068] $cast_default
+roots: $cast_default
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 767-769
+all clauses: 771
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $default
+재귀·호출 의존성: 771: 전달된 typeIR에 $default를 호출하는 한 절이다. 자체 재귀 없음.
+절 중첩 관찰: defaultValue 하나.
+경계값·부분 정의: default의 지원 type과 빈 enum 경계를 그대로 따른다.
+기존 메커니즘 연결: 명시적 decoder 호출 없음. default의 cast_int(D 0)와 S decode를 구분한다.
+별도 기능 메모: 없음.
+
+[AO-069] $cast_invalid_header
+roots: $cast_invalid_header
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 778-780
+all clauses: 782, 783
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $default
+재귀·호출 의존성: 782–783: headerTypeIR 또는 headerUnionTypeIR에 $default를 호출한다. 자체 재귀 없음.
+절 중첩 관찰: HEADER/HEADER_UNION 문법상 구분.
+경계값·부분 정의: 유효 header 종류 외 target은 절이 없다. default의 field 재귀에 의존한다.
+기존 메커니즘 연결: 직접 decoder 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-070] $cast_set
+roots: $cast_set
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 790-792
+all clauses: 794-795, 797-800, 802-805
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $cast_op
+재귀·호출 의존성: 794–805: single/mask/range set의 strict value component를 strict element type으로 cast_op한다. 최대 두 component 호출이며 자체 재귀 없음.
+절 중첩 관찰: SET 내부의 singleton/&&&/.. 형태가 구분된다.
+경계값·부분 정의: empty/ellipsis/size-annotated SET value는 이 세 절에 없다.
+기존 메커니즘 연결: component cast가 기존 decoder 경로일 수 있다.
+별도 기능 메모: 지원 set 형태의 충분 완전성은 별도 과제이며 nontermination으로 세지 않는다.
+
+[AO-071] $bitacc_range_op
+roots: $bitacc_range_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 860-862
+all clauses: 864-869
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitacc, $int_of_integerValue
+재귀·호출 의존성: 864–869: 세 integerValue를 int로 바꾸어 width=i_h+1-i_l와 bitacc를 계산한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: h<l 또는 음수 bounds는 width/bitacc 의미에 의존한다. 선언만으로 P4 적법 인수를 보장하지 않는다.
+기존 메커니즘 연결: 보조 2.1.2:36의 signed int_of_integerValue→decoder를 통한 간접 의존.
+별도 기능 메모: 잘못된 범위의 오류/부분성은 기능 메모이다.
+
+[AO-072] $bitacc_offset_op
+roots: $bitacc_offset_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 875-877
+all clauses: 879-884
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitacc, $int_of_integerValue, $nat_of_integerValue
+재귀·호출 의존성: 879–884: base/offset int 변환, width nat 변환 뒤 high=low+w-1과 bitacc를 계산한다.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: w=0이면 high=low-1; nat conversion 실패나 음수 offset 경계가 있다.
+기존 메커니즘 연결: 보조 2.1.2:36,43–46을 거치는 signed decoder 간접 의존.
+별도 기능 메모: zero-width bitacc의 결과 적합성은 따로 검증하지 않았다.
+
+[AO-073] $bitacc_range_replace_op
+roots: $bitacc_range_replace_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 890-892
+all clauses: 894-899
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitacc_replace, $int_of_integerValue
+재귀·호출 의존성: 894–899: base와 replacement는 W로 match하고 high/low만 int 변환한 뒤 bitacc_replace를 호출한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: base/replacement S는 pattern에서 제외되지만 high/low S는 conversion 가능하다.
+기존 메커니즘 연결: high/low의 int_of_integerValue signed 경로에서 기존 decoder에 간접 의존한다.
+별도 기능 메모: 범위와 replacement 폭 적합성은 별도 기능 전제이다.
+
+[AO-074] $bitacc_offset_replace_op
+roots: $bitacc_offset_replace_op
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 905-907
+all clauses: 909-915
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $bitacc_replace, $int_of_integerValue, $nat_of_integerValue
+재귀·호출 의존성: 909–915: W base/replacement를 match하고 offset int, width nat로 바꾸어 bitacc_replace 호출한다.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: n_w=0에서 high=low-1; negative width는 nat match 실패 가능.
+기존 메커니즘 연결: offset/width 변환의 signed 경로에서 기존 decoder에 간접 의존한다.
+별도 기능 메모: base 폭과 replacement 폭 검증 전체를 수행한다고 주장하지 않는다.
+
+[AO-075] $sizeof
+roots: $sizeof
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 921-922
+all clauses: 965, 972, 999, 1006
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $sizeof_maxSizeInBits, $sizeof_maxSizeInBytes, $sizeof_minSizeInBits, $sizeof_minSizeInBytes
+재귀·호출 의존성: 965,972,999,1006: 네 문자열 method 이름에 따라 size helper를 호출한다. 직접 재귀 없음.
+절 중첩 관찰: 서로 다른 네 literal id가 구분된다.
+경계값·부분 정의: 그 외 id에는 절이 없다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: 지원 method 영역의 부분성은 종료성 결함 아님.
+
+[AO-076] $sizeof_minSizeInBits
+roots: $sizeof_minSizeInBits
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 924-925
+all clauses: 942
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $sizeof_minSizeInBits'
+재귀·호출 의존성: 942: recursive nat helper 결과를 D로 감싼다. 자체 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: helper의 지원 type과 empty header-union 처리에 의존한다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-077] $sizeof_minSizeInBits'
+roots: $sizeof_minSizeInBits_prime
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 926-927
+all clauses: 944, 945, 946, 947, 948-949, 950-951, 952-953, 954-955, 956-957, 958-959, 960-961, 962-963
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $min_nat, $sizeof_minSizeInBits', $sum_nat
+재귀·호출 의존성: 944–963: TYPEDEF/TYPE/serializable ENUM을 벗기거나 aggregate의 strict subtype에 재귀한다. tuple/fields는 sum_nat, union은 min_nat, stack은 size 곱이다.
+절 중첩 관찰: type constructor별 절이 구분된다.
+경계값·부분 정의: VARBIT minimum=0; 빈 union의 min_nat(empty)와 INT/ERROR 등 미지원 type은 별도 경계이다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: 빈 min의 builtin 정책은 이번 검토에서 재증명하지 않았다.
+
+[AO-078] $sizeof_minSizeInBytes
+roots: $sizeof_minSizeInBytes
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 929-930
+all clauses: 969-970
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $sizeof_minSizeInBits'
+재귀·호출 의존성: 969–970: min-bit helper 결과에 /8을 적용한다. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 8로 나누어떨어지지 않는 bit size의 division 의미는 별도 확인 대상이다. floor/ceil라고 단정하지 않는다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: byte rounding/partiality의 기능 문제 가능성은 종료성 결함으로 세지 않는다.
+
+[AO-079] $sizeof_maxSizeInBits
+roots: $sizeof_maxSizeInBits
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 932-933
+all clauses: 976
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $sizeof_maxSizeInBits'
+재귀·호출 의존성: 976: max-bit nat helper 결과를 D로 감싼다. 자체 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: helper의 지원 type에 의존한다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: 없음.
+
+[AO-080] $sizeof_maxSizeInBits'
+roots: $sizeof_maxSizeInBits_prime
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 934-935
+all clauses: 978, 979, 980, 981, 982-983, 984-985, 986-987, 988-989, 990-991, 992-993, 994-995, 996-997
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $max_nat, $sizeof_maxSizeInBits', $sum_nat
+재귀·호출 의존성: 978–997: strict target subtype 재귀와 finite sum/max; stack은 하위 size에 n_size를 곱한다. VARBIT은 최대 폭 w 반환.
+절 중첩 관찰: type constructor별 절이 구분된다.
+경계값·부분 정의: 빈 union의 max_nat(empty), 지원하지 않는 type은 별도 경계이다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: 빈 max의 builtin 정책은 이번 검토에서 재증명하지 않았다.
+
+[AO-081] $sizeof_maxSizeInBytes
+roots: $sizeof_maxSizeInBytes
+source: spectec/specs/p4/3-operations/3-operations.spectec
+declaration: 937-938
+all clauses: 1003-1004
+source sha256: 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+named calls: $sizeof_maxSizeInBits'
+재귀·호출 의존성: 1003–1004: max-bit helper 결과 /8. 직접 재귀 없음.
+절 중첩 관찰: 절 하나.
+경계값·부분 정의: 8의 배수가 아닌 bit size는 primitive division 경계이며 floor/ceil를 가정하지 않는다.
+기존 메커니즘 연결: 명시적 decoder/strip 호출 없음.
+별도 기능 메모: byte rounding/partiality 기능 검증은 별도이다.
+

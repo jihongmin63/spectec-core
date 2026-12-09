@@ -1,0 +1,45 @@
+{
+  "verified_at_kst": "2026-12-08T18:38:38.934615+09:00",
+  "scope": "Independent artifact audit; no solver launches and no pilot/driver/source-map mutations.",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination",
+    "-p",
+    "test_audit_run.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "auditor_sha256": "4931fab582540c5835631f28cb0f816dc9fef5712dd70497902f4bc1de23cd65",
+  "test_sha256": "fe3cc8317a218615dc79f8b1a0b414b2eb778121002e1ff4e2ad8e4720af2d55",
+  "tests": 21,
+  "initial_auditor_sha256": "aa1ab48f4d784c4bd54863d5033287fdd0726a0ef730106842a3a78e8ad582f9",
+  "initial_results": "1fa57835f230c671d9ea1c25ab92d32ae21125160ef99270bdc5e445f94ee35b",
+  "confirmed_fixes": [
+    "Manifest/config population and budget agreement; control and selected input manifest coverage",
+    "Final key and TSV uniqueness/completeness relative to the frozen population",
+    "All preserved solver attempts validate input, command, environment, pins, raw TSV fingerprint and stdout/stderr hashes",
+    "Saved header token is reparsed and recorded timing/exit facts reproduce final solver classification",
+    "Malformed infrastructure/interruption JSON rejected; real HARNESS_TIMEOUT/deadline_reached/early frozen_contract shapes accepted",
+    "Known cycle matching requires equal raw input identity and manifest-bound witness/template hashes",
+    "Finite nonnegative final resource timing checks"
+  ],
+  "remaining_boundaries": [
+    "The audit establishes completeness relative to config and manifest; source-to-population extraction is supported by the separate source-map work.",
+    "Past verdict observation time cannot be reconstructed independently from saved logs; recorded timing consistency and range are checked.",
+    "Interrupted raw logs lacking original recorded hashes receive audit-time inventory hashes only.",
+    "The attempt scan validates preserved artifacts; it does not independently prove that an unrecorded/deleted attempt never existed.",
+    "The initial fixture generator is archived provenance for the original auditor; the maintained current regression command is test_audit_run.py.",
+    "Assertions must remain enabled when running audit_run.py."
+  ]
+}

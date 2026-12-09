@@ -1,0 +1,23 @@
+{
+  "validated_at_kst": "2026-12-08T18:59:24.945563+09:00",
+  "status": "PASS",
+  "roots": 145,
+  "declarations": 116,
+  "clauses": 524,
+  "source_files": 17,
+  "unique_source_lines": 1901,
+  "observations": 10,
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "source_files_match_map": true,
+  "root_and_clause_coverage_exact": true,
+  "manual_note_coverage_exact": true,
+  "observations_match_original_lines": true,
+  "artifact_hashes_verified": null,
+  "caveat": "Integrity and coverage checks do not independently establish the truth of the manual semantic observations."
+}

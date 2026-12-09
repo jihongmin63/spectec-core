@@ -1,0 +1,116 @@
+논문 claim–evidence ledger
+
+범위: 2026-12-08 보관 원시 증거의 독립 검토. 기존 파일 수정, solver/interpreter
+실행, 빌드, 새 TRS 탐색 없음. CPU 14,15,30,31에서 작업했다.
+244개 경량 확인 통과; 기존 짧은 TRS 경로 네 개(33/76/91-step cycle, 7-step
+return)를 규칙 그대로 재적용했다. 154개 embedding은 기존 인증 기록·template
+해시·입력 metadata의 일치만 확인했고 전체 대용량 입력을 다시 실행하지 않았다.
+원시 증거 74개 SHA-256은 evidence-files.json, 확인 결과는 verification.json.
+
+경로 약칭
+  D = docs/research/2026-12-08-pre-fix-termination
+  B = sweeps/termination-pre-fix-20261208
+  W = B/witnesses
+  F = W/bounded-20261208-174724
+최종 bounded 증거는 F/results.json의 14건이다. 이름이 bounded-final인 이전
+묶음 및 초기 탐색을 여기에 합치거나 반복 표본 수로 계산하지 않는다.
+
+C1. 두 원명세 실행의미의 비종료 메커니즘 — 확립
+  허용: 전체 79개 파일을 읽은 역사 명세에서 빈 패턴 strip 계열과 폭 0 decoder
+  계열의 실제 실행 가능한 순환을 재현했다. 두 계열, 세 helper이다.
+  근거: F/results.json 및 14개 stdout; 하네스가 원 spec에 호출용 ReplayProbe만
+  추가하며 정의를 대체하지 않음. 두 observed_numerics.ml에서 관측 삽입 부분을
+  제거하면 각각의 원본 numerics.ml와 바이트 단위로 일치함.
+  제한: decoder는 .spectec 절 자체가 아니라 native builtin에 구현된 의미다.
+  “원명세와 native builtin으로 이루어진 실행 의미”라고 명시하는 것이 정확하다.
+  종료코드 10은 중복 상태 관측 후 의도적으로 중단한 코드이지 solver NO가 아니다.
+
+C2. 빈 패턴 prefix/suffix 직접 호출의 발산 — 확립, P4 진입 도달성 미확립
+  허용: strip_*_rec("x", "")의 guard는 true이고 native strip은 항등이라 동일
+  인자의 자기 재귀가 반복된다. source 함수 본문과 유한 관측이 결합된 증인이다.
+  근거: F/candidate-8b5bb4d5-{prefix,suffix}-empty.stdout;
+  candidate의 0-aux/0.0-stdlib.spectec:98–131, builtins/texts.ml:20–39.
+  제한: 당시 명세에는 두 _rec helper의 자기 재귀 외 호출부가 없다. 실제 P4
+  프로그램이 이 빈 패턴 호출에 도달한다고 쓰면 안 된다. upstream 다른 버전의
+  suffix 호출부 세 곳을 이 로컬 버전에 옮겨 해석해서도 안 된다.
+
+C3. 폭 0 decoder 발산 및 P4 typecheck 도달성 — 확립
+  허용: 2^0=1, native 정수 나눗셈 1/2=0이므로 (0,0)->(0,-1)->(0,0)이다.
+  실제 두 줄 P4 프로그램에서 $bin_plus가 $bitstr_to_int(0,0)에 진입한다.
+  근거: F/candidate-8b5bb4d5-bit0.stdout; W/candidate-8b5bb4d5-p4.trace:716–721;
+  W/bit0_add.p4; 원 numerics.ml:43–60 및 관측 삽입 제거의 바이트 동일성.
+  제한: W/full-p4-replays.json의 12초 외부 중단만으로 비종료를 증명하지 않는다.
+  source IL 일반 산술의 exact division과 native Bigint의 truncating division을
+  혼동하지 않는다. 무계 실행 대신 구체 순환과 함수 본문이 비종료 근거다.
+
+C4. 같은 입력의 수정 전후 변화 — 특정 입력에 대해 확립
+  허용: 전후 동일 probe SHA를 가진 빈 패턴 두 입력은 반복에서 "x" 반환으로,
+  decoder(0,0)은 반복에서 0 반환으로 바뀐다. (1,1),(4,15)는 전후 -1이고
+  strip("x","x") 대조는 전후 빈 문자열이다.
+  근거: F/results.json의 7쌍 동일 probe_sha256과 해당 stdout.
+  전체 P4는 전후 trace 2행의 프로그램이 정확히 같고, 수정 후 trace가 Program_ok
+  성공과 두 상수 값 0에 도달하며 stdout은 Typechecker succeeded이다.
+  제한: 입력별 회복과 소수 대조 사례를 전체 명세 종료성·모든 입력의 동치·전수
+  회귀 성공으로 확대하지 않는다. 12초 중단 대 0.164초 관측은 성능 향상률이 아니다.
+
+C5. native/analysis 의미 대응 — 세 수정 전 증인에 한정하여 확립
+  허용: native에서 확인한 세 구체 경계 순환이 같은 역사 translator/builtin/
+  structural arithmetic/unravel로 만든 TRS에서도 원항으로 돌아간다.
+  근거: W/{strip_prefix_rec,strip_suffix_rec,bitstr_to_int}-before-trs-replay.json;
+  실제 규칙 번호·부분항 위치·전후 항의 33/76/91단계 경로를 이번 검토에서 재적용.
+  분석 builtin.ml:474–509 및 prelude.ml:263–280도 해당 pow/div 분기를 보존한다.
+  제한: 이는 구체 증인 수준의 대응이다. 전체 native/analysis 의미 동치나 source
+  translation의 일반 soundness/completeness 증명이 아니다. Maude native delegation
+  및 다른 scalar/backend에도 이 결과를 일반화하지 않는다.
+
+C6. 154개 전체 exported TRS의 비종료 — 기록된 ground cycle로 확립
+  허용: 서로 다른 154개 raw TRS에 비어 있지 않은 ground cycle이 포함된다:
+  decoder 포함 152개와 prefix/suffix 각 1개. 전체 TRS의 종료성은 모든 항을
+  대상으로 하므로, 그 안의 한 구체 순환으로 전체 TRS의 비종료가 성립한다.
+  근거: W/full-input-cycle-embeddings.json의 154개 distinct symbol, 입력/template
+  SHA, helper 번호 이동, 실제 적용 규칙 번호; D/embed_cycles.py의 각 단계 matching.
+  제한: 154개의 독립 source 결함도, 154개 지정 root의 source 진입점에서 도달하는
+  발산도 아니다. custom replay로 확인한 결과이며 외부 인증 검증기의 결과는 아니다.
+  이 증거로 여섯 solver의 NO 행을 대입하거나 미증명 행을 덮어쓰면 안 된다.
+
+C7. 수정 후 분석 TRS — decoder 양성 경로 확인, strip 반환은 공백
+  허용: bitstr_to_int-after-trs-replay.json은 동일 원항에서 0으로 가는 7단계
+  경로를 보존하며 이번 검토에서도 재적용됐다. 이는 하나의 반환 경로다.
+  strip 두 after JSON은 not_found, steps=0이며 native의 "x" 반환과 구분한다.
+  근거: W/*-after-trs-replay.json. fixed strip TRS에는 nested isStuckHead guard가
+  있으나 isStuckHead를 정의하는 lhs 규칙은 없다. D/replay_trs.py는 모든 rewrite
+  전략을 열거하는 도구가 아니라 leftmost-innermost 위치에서 matching 규칙을 탐색한다.
+  제한: not_found는 이 탐색의 반환 경로 미발견이다. 수정 후 전체 TRS 종료성,
+  모든 전략에서 반환 불가능, 새 source 비종료·합류성 결함을 의미하지 않는다.
+
+C8. 공개 보고와 로컬 수정의 연결 — 확립, 최초 발견 이력 미확정
+  허용: 공개 PR 287은 merged=true이며 native decoder 함수의 전후 실행 코드가
+  로컬 442054ee와 주석·공백 제외 같다. PR 292/293은 같은 commit과 patch이고
+  strip 원문 파일은 로컬 87ec9d37 전후와 바이트 단위로 같다.
+  근거: D/report-linkage/verification.json 및 보관한 공개 API 원시 응답.
+  상태: #292 closed/unmerged, #293 open/unmerged; 저장된 수집 시점 기준.
+  제한: #287의 unsigned negation 값 범위 기능 수정은 종료성 집계에서 제외한다.
+  로컬 8b5(2026-09-04)는 #287 공개(08-21)·병합(08-22)보다 늦다. 두 로컬 수정
+  전의 실제 snapshot이지 최초 발견 커밋·최초 공개 보고 전 snapshot은 아니다.
+  과거 머신/도구체인 복원, 정확한 최초 발견 환경, 이번 여섯 solver의 최초 발견
+  기여도는 이 증거로 확립하지 못한다.
+
+C9. 모집단과 남은 논문 작업 — 구분 필수
+  허용: 역사650 root의 source 위치를 전수 매핑했고, 위 두 결함 계열의 증인을
+  재현했다. 기존1020 root 측정과 버전·번역기·모집단이 다르다.
+  근거: D/source-map/verification.json; D/README.txt:34–37,163–169.
+  공백: 650 source 정의에 대한 수동 전수 진단, 3900개 본 측정 완료, 여섯 도구의
+  비교 및 발견율·소요시간 주장은 아직 별도 결과가 필요하다. source 위치표 생성이
+  수동 전수 진단 완료를 뜻하지 않는다. 이 재현은 새 합류성 결함을 확립하지 않는다.
+
+구체적인 문구 제안
+- 현재 D/README.txt에는 주요 범위를 뒤집는 과장은 없었다. 94–95행은 더 엄밀히
+  “수정 후 strip TRS에서 nested isStuckHead guard를 확인했으며, 현재
+  leftmost-innermost replay로는 반환 경로를 찾지 못했다”로 쓰면 탐색 범위가 명확하다.
+- 논문에 “154개 정의가 발산한다”가 있다면 “154개 exported TRS에서 concrete
+  ground cycles를 확인했다; 각 source root에서의 도달성은 주장하지 않는다”로 교체.
+- “수정으로 종료성을 검증했다”가 있다면 “동일 source 입력의 정상 반환을 확인했다.
+  decoder TRS에서는 반환 경로도 재현했으나 fixed strip TRS에는 분석 공백이 남았다”로 교체.
+- “발견 환경을 복원/여섯 도구가 두 버그를 발견”이 있다면 “실제 수정 전 로컬
+  snapshot의 전체 명세와 역사 라이브러리를 현재 기록된 환경에서 재빌드하여
+  이미 보고된 두 메커니즘을 재현했다”로 교체. 최초 발견 commit은 미확정으로 유지.

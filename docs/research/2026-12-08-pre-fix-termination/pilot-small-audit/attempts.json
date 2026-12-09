@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/aprove/jobs/0000/attempt-1796720327760290992",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/mint/jobs/0000/attempt-1796720327764808940",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/muterm/jobs/0000/attempt-1796720327741938701",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/natt/jobs/0000/attempt-1796720327759750679",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/nattpp/jobs/0000/attempt-1796720327765975237",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-small/tools/nti/jobs/0000/attempt-1796720327742951177",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ]
+  }
+]

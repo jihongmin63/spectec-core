@@ -1,0 +1,3 @@
+FULL_SPEC_ELAB_OK files=81 check_determinism=true; calling ReplayProbe(0)
+RESULT { [] }
+RESULT 3 w 5

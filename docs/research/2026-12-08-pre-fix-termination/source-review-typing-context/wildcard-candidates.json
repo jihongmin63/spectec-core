@@ -1,0 +1,554 @@
+[
+  {
+    "declaration_id": "T055",
+    "original_symbol": "$nestable_typedef",
+    "roots": [
+      "$nestable_typedef"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 12,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 92,
+      "end_line": 92,
+      "text": "def $nestable_typedef(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T056",
+    "original_symbol": "$nestable_new",
+    "roots": [
+      "$nestable_new"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 6,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 109,
+      "end_line": 109,
+      "text": "def $nestable_new(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T057",
+    "original_symbol": "$nestable_list",
+    "roots": [
+      "$nestable_list"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 9,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 131,
+      "end_line": 131,
+      "text": "def $nestable_list(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T058",
+    "original_symbol": "$nestable_tuple",
+    "roots": [
+      "$nestable_tuple"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 14,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 156,
+      "end_line": 156,
+      "text": "def $nestable_tuple(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T059",
+    "original_symbol": "$nestable_headerStack",
+    "roots": [
+      "$nestable_headerStack"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 171,
+      "end_line": 171,
+      "text": "def $nestable_headerStack(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T061",
+    "original_symbol": "$nestable_header",
+    "roots": [
+      "$nestable_header"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 9,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 206,
+      "end_line": 206,
+      "text": "def $nestable_header(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T062",
+    "original_symbol": "$nestable_struct_in_header",
+    "roots": [
+      "$nestable_struct_in_header"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 8,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 216,
+      "end_line": 216,
+      "text": "def $nestable_struct_in_header(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T063",
+    "original_symbol": "$nestable_headerUnion",
+    "roots": [
+      "$nestable_headerUnion"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 232,
+      "end_line": 232,
+      "text": "def $nestable_headerUnion(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T064",
+    "original_symbol": "$nestable_enum_serializable",
+    "roots": [
+      "$nestable_enum_serializable"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 252,
+      "end_line": 252,
+      "text": "def $nestable_enum_serializable(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T065",
+    "original_symbol": "$nestable_new_in_enum_serializable",
+    "roots": [
+      "$nestable_new_in_enum_serializable"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 259,
+      "end_line": 259,
+      "text": "def $nestable_new_in_enum_serializable(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T066",
+    "original_symbol": "$nestable_set",
+    "roots": [
+      "$nestable_set"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 10,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 345,
+      "end_line": 345,
+      "text": "def $nestable_set(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T067",
+    "original_symbol": "$nestable_tuple_in_set",
+    "roots": [
+      "$nestable_tuple_in_set"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 8,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 355,
+      "end_line": 355,
+      "text": "def $nestable_tuple_in_set(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T068",
+    "original_symbol": "$nestable_sequence_in_set",
+    "roots": [
+      "$nestable_sequence_in_set"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 9,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 366,
+      "end_line": 366,
+      "text": "def $nestable_sequence_in_set(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T071",
+    "original_symbol": "$nestable_action",
+    "roots": [
+      "$nestable_action"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 471,
+      "end_line": 471,
+      "text": "def $nestable_action(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T072",
+    "original_symbol": "$nestable_definedFunction",
+    "roots": [
+      "$nestable_definedFunction"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 3,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 491,
+      "end_line": 491,
+      "text": "def $nestable_definedFunction(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T073",
+    "original_symbol": "$nestable_externFunction",
+    "roots": [
+      "$nestable_externFunction"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 510,
+      "end_line": 510,
+      "text": "def $nestable_externFunction(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T074",
+    "original_symbol": "$nestable_externMethod",
+    "roots": [
+      "$nestable_externMethod"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 536,
+      "end_line": 536,
+      "text": "def $nestable_externMethod(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T075",
+    "original_symbol": "$nestable_parserApplyMethod",
+    "roots": [
+      "$nestable_parserApplyMethod"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 564,
+      "end_line": 564,
+      "text": "def $nestable_parserApplyMethod(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T076",
+    "original_symbol": "$nestable_controlApplyMethod",
+    "roots": [
+      "$nestable_controlApplyMethod"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 581,
+      "end_line": 581,
+      "text": "def $nestable_controlApplyMethod(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T077",
+    "original_symbol": "$nestable_constructor_extern",
+    "roots": [
+      "$nestable_constructor_extern"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 632,
+      "end_line": 632,
+      "text": "def $nestable_constructor_extern(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T078",
+    "original_symbol": "$nestable_constructor_parser",
+    "roots": [
+      "$nestable_constructor_parser"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 650,
+      "end_line": 650,
+      "text": "def $nestable_constructor_parser(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T079",
+    "original_symbol": "$nestable_constructor_control",
+    "roots": [
+      "$nestable_constructor_control"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 4,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 668,
+      "end_line": 668,
+      "text": "def $nestable_constructor_control(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T080",
+    "original_symbol": "$nestable_constructor_package",
+    "roots": [
+      "$nestable_constructor_package"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 2,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 689,
+      "end_line": 689,
+      "text": "def $nestable_constructor_package(_) = true",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  {
+    "declaration_id": "T081",
+    "original_symbol": "$definable_constructor",
+    "roots": [
+      "$definable_constructor"
+    ],
+    "classification": "syntactic_overlap_candidate_only",
+    "fallback_clause": {
+      "index": 5,
+      "rule_label": "",
+      "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "source_file_sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb",
+      "start_line": 712,
+      "end_line": 712,
+      "text": "def $definable_constructor(_) = false",
+      "source_read": true,
+      "syntactic_calls": [],
+      "direct_self_call": false
+    },
+    "new_defect_claim": false,
+    "remaining_obligation": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  }
+]

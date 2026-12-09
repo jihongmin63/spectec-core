@@ -1,0 +1,2613 @@
+diff --git a/paper/figures/confluence-outcomes.tex b/paper/figures/confluence-outcomes.tex
+index 990aa8a8..c3bbf31c 100644
+--- a/paper/figures/confluence-outcomes.tex
++++ b/paper/figures/confluence-outcomes.tex
+@@ -1,7 +1,8 @@
+-% One checker, two historical populations; segment widths count definitions.
++% One checker, one in-progress snapshot; segment widths count definitions.
+ \begingroup
+-\input{data/confluence-2026-08-11/outcome-data}
+-\tikzset{verdict TIMEOUT/.style={fill=hInk!23}}
++\input{data/confluence-2026-12-07-204454/outcome-data}
++\tikzset{verdict Pending/.style={verdict Unrecorded},
++  verdict Inconclusive/.style={verdict Other}}
+ \newcommand{\crcsegment}[3]{%
+   \path[verdict #3] (#1,-.2) rectangle (#2,.2);%
+ }
+@@ -25,13 +26,8 @@
+     \draw[verdict axis] ({\tick/100},-1.35) -- ++(0,-.08);
+     \node[anchor=north,yshift=-2pt] at ({\tick/100},-1.43) {\tick\%};
+   }
+-  \node[anchor=north] at (.5,-1.95) {Fraction of all definitions in the historical population};
++  \node[anchor=north] at (.5,-1.95) {Fraction of all definitions of each kind};
+ \end{tikzpicture}
+ \par\smallskip
+-{\scriptsize\color{hInk}%
+-  \verdictkey{YES}{YES}\qquad
+-  \verdictkey{NO}{NO (0)}\qquad
+-  \verdictkey{MAYBE}{MAYBE (0)}\qquad
+-  \verdictkey{TIMEOUT}{TIMEOUT}\qquad
+-  \verdictkey{Unrecorded}{Unrecorded}}
++{\scriptsize\color{hInk}\crclegend}
+ \endgroup
+diff --git a/paper/figures/termination-budget.tex b/paper/figures/termination-budget.tex
+index c35185b1..e9825d0e 100644
+--- a/paper/figures/termination-budget.tex
++++ b/paper/figures/termination-budget.tex
+@@ -1,13 +1,13 @@
+ % Observed proof-time thresholds; each checker has an independent budget.
+ \begingroup
+ \newcommand{\coverageplots}[1]{%
+-  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {data/2026-12-05-143657/coverage-#1.tsv};
+-  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {data/2026-12-05-143657/coverage-#1.tsv};
++  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {data/2026-12-06-134552/coverage-#1.tsv};
++  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {data/2026-12-06-134552/coverage-#1.tsv};
+ }
+ \begin{tikzpicture}
+   \begin{groupplot}[
+diff --git a/paper/figures/termination-matrix.tex b/paper/figures/termination-matrix.tex
+index c23ec4ab..a2cb14d1 100644
+--- a/paper/figures/termination-matrix.tex
++++ b/paper/figures/termination-matrix.tex
+@@ -1,6 +1,6 @@
+ % One column per definition, ordered by its set of proving checkers.
+ \begingroup
+-\input{data/2026-12-05-143657/proof-matrix-data}
++\input{data/2026-12-06-134552/proof-matrix-data}
+ \newcommand{\matrixrun}[4]{%
+   \path[verdict #4] (#2,{-#1-.36}) rectangle (#3,{-#1+.36});%
+ }
+@@ -29,9 +29,6 @@
+ \begin{tikzpicture}[verdict figure,x=\matrixxunit,y=.31cm]
+   \matrixpanel{\functionkind}{\functionmatrixcolumns}
+     {\functionmatrixruns\functionmatrixgroups}{\functionmatrixcounts}{1,200,400,600,795}
+-  \draw[hInput,line width=.65pt] (\unbnotposition,.4) -- (\unbnotposition,.85);
+-  \node[anchor=south,font=\tiny,text=hInput] at (\unbnotposition,.95)
+-    {\texttt{\$un\_bnot}};
+   \begin{scope}[shift={(0,-9.1)}]
+     \matrixpanel{\relationkind}{\relationmatrixcolumns}
+       {\relationmatrixruns\relationmatrixgroups}{\relationmatrixcounts}{1,50,100,150,225}
+diff --git a/paper/figures/termination-size-time.tex b/paper/figures/termination-size-time.tex
+index d36ce172..b76a913f 100644
+--- a/paper/figures/termination-size-time.tex
++++ b/paper/figures/termination-size-time.tex
+@@ -1,51 +1,45 @@
+-% One selected checker outcome per definition; TIMEOUTs are right-censored.
++% Shared axes for functions and relations; shape identifies kind, color verdict.
+ \begingroup
+-\input{data/2026-12-05-143657/proof-size-time-data}
++\input{data/2026-12-06-134552/proof-size-time-data}
+ \begin{tikzpicture}[text=hInk,font=\scriptsize]
+-\begin{groupplot}[
+-  group style={group size=2 by 1,horizontal sep=30pt},
+-  scale only axis,width=.40\linewidth,height=.39\linewidth,
++\begin{axis}[
++  scale only axis,width=.80\linewidth,height=.43\linewidth,
+   xmin=-.08,xmax=4.58,
+   xtick={0,1.041392685,2.004321374,3.000434077,4.000043427},
+   xticklabels={0,10,$10^2$,$10^3$,$10^4$},
++  xlabel={CTRS slice rules, $|R|$ (scale: $\log_{10}(1+|R|)$)},
+   ymode=log,ymin=.001,ymax=2600,ytick={.01,1,100,1800},
+   yticklabels={0.01,1,100,{1,800}},
++  ylabel={Selected checker outcome time (s)},
+   grid=major,grid style={hInk!10,line width=.3pt},
+   axis line style={hInk!40,line width=.4pt},tick style={hInk!45},
+   tick label style={font=\scriptsize,text=hInk},
+-  title style={font=\small,text=hInk},label style={font=\scriptsize,text=hInk},
++  label style={font=\scriptsize,text=hInk},
+ ]
+-  \nextgroupplot[title={\functionkind\ ($n=795$)},
+-    ylabel={Selected checker outcome time (s)}]
+   \addplot[no marks,color=hInk!45,densely dashed,line width=.45pt]
+     coordinates {(-.08,1800) (4.58,1800)};
+-  \addplot[only marks,color=hInput,mark=square*,mark size=1.35pt,opacity=.55]
++  \addplot[only marks,color=hInput,mark=square*,mark size=1.55pt,opacity=.55]
++    coordinates {\relationmaybepoints};
++  \addplot[only marks,color=hInput,mark=*,mark size=1.25pt,opacity=.55]
+     coordinates {\functionmaybepoints};
+-  \addplot[only marks,color=hProof,mark=*,mark size=1.05pt,opacity=.55]
++  \addplot[only marks,color=hProof,mark=*,mark size=1.0pt,opacity=.55]
+     coordinates {\functionyespoints};
+-  \addplot[only marks,color=hInk!80,mark=triangle*,mark size=2.0pt,
+-    mark options={fill=white,line width=.5pt}]
+-    coordinates {\functiontimeoutpoints};
+-  \nextgroupplot[title={\relationkind\ ($n=225$)}]
+-  \addplot[no marks,color=hInk!45,densely dashed,line width=.45pt]
+-    coordinates {(-.08,1800) (4.58,1800)};
+-  \addplot[only marks,color=hInput,mark=square*,mark size=1.4pt,opacity=.60]
+-    coordinates {\relationmaybepoints};
+-  \addplot[only marks,color=hProof,mark=*,mark size=1.35pt,opacity=.8]
++  \addplot[only marks,color=hProof,mark=square*,mark size=1.5pt,opacity=.8]
+     coordinates {\relationyespoints};
+-  \addplot[only marks,color=hInk!80,mark=triangle*,mark size=2.0pt,
+-    mark options={fill=white,line width=.5pt}]
++  \addplot[only marks,color=hInk!80,mark=*,mark size=2.1pt,
++    mark options={fill=white,line width=.6pt}]
++    coordinates {\functiontimeoutpoints};
++  \addplot[only marks,color=hInk!80,mark=square*,mark size=2.2pt,
++    mark options={fill=white,line width=.6pt}]
+     coordinates {\relationtimeoutpoints};
+-\end{groupplot}
+-\node[anchor=north,yshift=-19pt] at
+-  ($(group c1r1.south west)!.5!(group c2r1.south east)$)
+-  {CTRS slice rules, $|R|$ (scale: $\log_{10}(1+|R|)$)};
++\end{axis}
+ \end{tikzpicture}
+ \par\smallskip
+ {\scriptsize\color{hInk}
+-  \tikz[baseline=-.5ex]{\fill[hProof] (0,0) circle (1.4pt);}\,YES (fastest proof)\qquad
+-  \tikz[baseline=-.5ex]{\fill[hInput] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt);}\,MAYBE (fastest, no YES)\qquad
+-  \tikz[baseline=-.5ex]{\draw[hInk!80,line width=.5pt]
+-    (-2pt,-1.5pt) -- (2pt,-1.5pt) -- (0,2pt) -- cycle;}
+-  \,TIMEOUT (1,800 s cap)}
++  \tikz[baseline=-.5ex]{\fill[hInk] (0,0) circle (1.5pt);}\,Function\qquad
++  \tikz[baseline=-.5ex]{\fill[hInk] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt);}\,Relation
++  \par\smallskip
++  \tikz[baseline=-.5ex]{\fill[hProof] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,YES\qquad
++  \tikz[baseline=-.5ex]{\fill[hInput] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,MAYBE\qquad
++  \tikz[baseline=-.5ex]{\draw[hInk!80,line width=.6pt] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,TIMEOUT (censored at 1,800 s)}
+ \endgroup
+diff --git a/paper/figures/termination-style.tex b/paper/figures/termination-style.tex
+index f4600adb..de83826e 100644
+--- a/paper/figures/termination-style.tex
++++ b/paper/figures/termination-style.tex
+@@ -6,7 +6,8 @@
+   verdict YES/.style={fill=hProof},
+   verdict NO/.style={fill=hRefute},
+   verdict MAYBE/.style={fill=hInput},
+-  verdict Other/.style={fill=hInk!23},
++  verdict TIMEOUT/.style={fill=hInk!23},
++  verdict Other/.style={fill=hInk!60},
+   verdict Unrecorded/.style={fill=white},
+   verdict outline/.style={draw=hInk!35,line width=.3pt},
+   verdict axis/.style={draw=hInk!50,line width=.4pt},
+@@ -27,8 +28,7 @@
+ \newcommand{\verdictlegend}{%
+   {\scriptsize\color{hInk}%
+     \verdictkey{YES}{YES}\qquad
+-    \verdictkey{NO}{NO (0)}\qquad
+     \verdictkey{MAYBE}{MAYBE}\qquad
+-    \verdictkey{Other}{Other}\qquad
+-    \verdictkey{Unrecorded}{Unrecorded}}%
++    \verdictkey{TIMEOUT}{TIMEOUT}\qquad
++    \verdictkey{Other}{Other}}%
+ }
+diff --git a/paper/scripts/render_confluence_figures.py b/paper/scripts/render_confluence_figures.py
+index a474c34f..c96acc02 100644
+--- a/paper/scripts/render_confluence_figures.py
++++ b/paper/scripts/render_confluence_figures.py
+@@ -1,70 +1,150 @@
+ #!/usr/bin/env python3
+-"""Render the historical CRC verdicts, without using unreliable elapsed times."""
++"""Render Section 4.3.2's CRC outcomes from one frozen confluence snapshot.
++
++Only derived files are written; no checker or sweep is invoked. Each job's
++verdict is expanded to every definition sharing its byte-identical slice, and
++every configured definition stays in its kind's denominator.
++
++The paper reports the original slice's verdict only (decision D3). The CLI
++records a normalized retry's YES in place of the original verdict. Such a
++verdict comes from original-recheck/recheck.tsv when the original slice was
++re-measured, and is otherwise shown as Inconclusive.
++"""
++import argparse
+ import collections
+-import csv
+ import hashlib
+ import json
+ from pathlib import Path
+ 
+-from render_verification_figures import write_text, write_tsv
+-
+-DATA = Path(__file__).resolve().parents[1] / 'data/confluence-2026-08-11'
+-STATES = ('YES', 'NO', 'MAYBE', 'TIMEOUT', 'Unrecorded')
+-
+-
+-def main():
+-    meta = json.loads((DATA / 'metadata.json').read_text())
+-    for name, digest in meta['source_files'].items():
+-        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest
+-    with (DATA / 'sizes.tsv').open(newline='') as stream:
+-        # Only the historical population is taken from this earlier size list.
+-        symbols = [row[1] for row in csv.reader(stream, delimiter='\t')]
+-    assert len(set(symbols)) == len(symbols) == meta['population']
+-    with (DATA / 'crc_after_cap.tsv').open(newline='') as stream:
+-        runs = list(csv.reader(stream, delimiter='\t'))
+-    assert len(runs) == meta['recorded']
+-    observed = {}
+-    for symbol, crc, _coherence, _elapsed in runs:
+-        assert symbol in symbols and symbol not in observed
+-        assert crc in STATES[:-1], (symbol, crc)
+-        observed[symbol] = crc
+-
+-    rows = [dict(symbol=s, kind='function' if s.startswith('$') else 'relation',
+-                 verdict=observed.get(s, 'Unrecorded')) for s in sorted(symbols)]
+-    report = {'measurement_revision': meta['measurement_revision'],
+-              'population': len(rows), 'recorded': len(observed), 'kinds': {}}
++from render_verification_figures import read_tsv, write_text, write_tsv
++
++PAPER = Path(__file__).resolve().parents[1]
++DEFAULT_DATA = PAPER / 'data/confluence-2026-12-07-204454'
++STATES = ('YES', 'NO', 'MAYBE', 'TIMEOUT', 'Inconclusive', 'Other', 'Pending')
++KINDS = ('function', 'relation')
++
++
++def state(verdict):
++    return verdict if verdict in STATES else 'Other'
++
++
++def rechecked_originals(data):
++    """Original-slice CRC verdicts re-measured for retried YES records,
++    checked against the archived module and MFE output."""
++    path = data / 'original-recheck/recheck.tsv'
++    if not path.exists():
++        return {}
++    digest = lambda name: hashlib.sha256((path.parent / name).read_bytes()).hexdigest()
++    rows = read_tsv(path)
++    assert all(r['slice_sha256'] == digest('module.maude')
++               and r['output_sha256'] == digest('output.txt') for r in rows)
++    return {r['symbol']: r['original_crc'] for r in rows}
++
++
++def original_verdict(job, rechecked):
++    if job is None:
++        return 'Pending'
++    if job['normalized'] != '-':
++        assert job['verdict'] == 'YES', job
++        return rechecked.get(job['representative'], 'Inconclusive')
++    return job['verdict']
++
++
++def main(data):
++    meta = json.loads((data / 'metadata.json').read_text())
++    for name, key in [('definitions.tsv', 'definitions_sha256'),
++                      ('confluence.tsv', 'results_sha256'),
++                      ('groups.json', 'groups_sha256'),
++                      ('jobs.tsv', 'jobs_sha256')]:
++        assert hashlib.sha256((data / name).read_bytes()).hexdigest() == meta[key]
++    definitions = read_tsv(data / 'definitions.tsv')
++    groups = json.loads((data / 'groups.json').read_text())
++    jobs = {j['representative']: j for j in read_tsv(data / 'jobs.tsv')}
++    assert len(jobs) == meta['recorded_jobs'] and set(jobs) <= set(groups)
++    representative = {m: rep for rep, members in groups.items() for m in members}
++    termination = PAPER.parent / meta['termination_snapshot'] / 'termination.tsv'
++    term_meta = json.loads((termination.parent / 'metadata.json').read_text())
++    assert hashlib.sha256(termination.read_bytes()).hexdigest() == term_meta['results_sha256']
++    terminating = {r['symbol'] for r in read_tsv(termination) if r['verdict'] == 'YES'}
++    rechecked = rechecked_originals(data)
++
++    rows = []
++    for d in definitions:
++        job = jobs.get(representative[d['symbol']])
++        rows.append(dict(symbol=d['symbol'], kind=d['kind'], ctrs_rules=d['ctrs_rules'],
++                         representative=representative[d['symbol']],
++                         verdict=original_verdict(job, rechecked),
++                         recorded_verdict=job['verdict'] if job else '-',
++                         normalized=job['normalized'] if job else '-',
++                         termination_yes='yes' if d['symbol'] in terminating else 'no'))
++    assert sum(r['verdict'] != 'Pending' for r in rows) == meta['recorded_definitions']
++
++    report = {'cutoff': meta['cutoff'], 'recorded_jobs': meta['recorded_jobs'],
++              'planned_jobs': meta['planned_jobs'],
++              'recorded_definitions': meta['recorded_definitions'],
++              'population': len(rows), 'kinds': {}}
+     tex = ['% Generated by scripts/render_confluence_figures.py.',
+-           '% Historical CRC verdicts only; no elapsed times are plotted.']
+-    for kind in ('function', 'relation'):
++           f"% Snapshot {meta['cutoff']} of {meta['run']}; no elapsed times are plotted."]
++    for kind in KINDS:
+         population = [r for r in rows if r['kind'] == kind]
+         total = len(population)
+-        counts = collections.Counter(r['verdict'] for r in population)
+-        report['kinds'][kind] = {'population': total,
+-                                'counts': {s: counts[s] for s in STATES}}
++        counts = collections.Counter(state(r['verdict']) for r in population)
++        by_verdict = lambda v: sorted(int(r['ctrs_rules']) for r in population
++                                      if r['verdict'] == v)
++        report['kinds'][kind] = {
++            'population': total,
++            'counts': {s: counts[s] for s in STATES},
++            'upgraded_by_retry': sorted(r['symbol'] for r in population
++                                        if r['normalized'] != '-'),
++            'yes_with_termination_yes': sum(r['verdict'] == 'YES' and r['termination_yes'] == 'yes'
++                                            for r in population),
++            'rule_range': {v: [xs[0], xs[-1]] for v in ('YES', 'MAYBE', 'TIMEOUT')
++                           if (xs := by_verdict(v))},
++            'maybe': sorted(r['symbol'] for r in population if r['verdict'] == 'MAYBE')}
+         tex.append(rf'\def\crc{kind}total{{{total}}}')
+         tex.append(rf'\def\crc{kind}yeslabel{{{counts["YES"]}/{total}'
+                    rf' ({100*counts["YES"]/total:.1f}\%)}}')
+-        segments = []
+-        start = 0
+-        for state in STATES:
+-            end = start + counts[state]
++        segments, start = [], 0
++        for s in STATES:
++            end = start + counts[s]
+             if end > start:
+                 segments.append(rf'\crcsegment{{{start/total:.12f}}}'
+-                                rf'{{{end/total:.12f}}}{{{state}}}')
++                                rf'{{{end/total:.12f}}}{{{s}}}')
+             start = end
+         assert start == total
+-        tex.append(rf'\def\crc{kind}segments{{%' + '\n' +
+-                   '\n'.join(segments) + '\n}')
++        tex.append(rf'\def\crc{kind}segments{{%' + '\n' + '\n'.join(segments) + '\n}')
++    overall = collections.Counter(state(r['verdict']) for r in rows)
++    keys = [rf'\verdictkey{{{s}}}{{{s}' + ('' if overall[s] else ' (0)') + '}'
++            for s in STATES if overall[s] or s == 'NO']
++    tex.append(r'\def\crclegend{%' + '\n' + r'\qquad'.join(keys) + '}')
+     assert report['kinds'] == {
+-        'function': {'population': 498, 'counts': {
+-            'YES': 219, 'NO': 0, 'MAYBE': 0, 'TIMEOUT': 33, 'Unrecorded': 246}},
+-        'relation': {'population': 152, 'counts': {
+-            'YES': 6, 'NO': 0, 'MAYBE': 0, 'TIMEOUT': 4, 'Unrecorded': 142}}}
+-    write_tsv(DATA / 'definition-outcomes.tsv', ['symbol', 'kind', 'verdict'], rows)
+-    write_text(DATA / 'outcome-summary.json', json.dumps(report, indent=2) + '\n')
+-    write_text(DATA / 'outcome-data.tex', '\n'.join(tex) + '\n')
+-    print('Historical CRC: 225 YES, 37 TIMEOUT, 388 unrecorded / 650 definitions')
++        'function': {'population': 795,
++                     'counts': {'YES': 64, 'NO': 0, 'MAYBE': 4, 'TIMEOUT': 65,
++                                'Inconclusive': 0, 'Other': 0, 'Pending': 662},
++                     'upgraded_by_retry': ['$callable_externMethod'],
++                     'yes_with_termination_yes': 60,
++                     'rule_range': {'YES': [1, 766], 'MAYBE': [46, 55], 'TIMEOUT': [202, 6830]},
++                     'maybe': ['$callable_externMethod', '$find_action',
++                               '$resolve_constraint', '$split_dataplane_parameters']},
++        'relation': {'population': 225,
++                     'counts': {'YES': 7, 'NO': 0, 'MAYBE': 3, 'TIMEOUT': 214,
++                                'Inconclusive': 0, 'Other': 0, 'Pending': 1},
++                     'upgraded_by_retry': [],
++                     'yes_with_termination_yes': 6,
++                     'rule_range': {'YES': [0, 78], 'MAYBE': [1, 100], 'TIMEOUT': [184, 29491]},
++                     'maybe': ['ExternFunctionCall_eval', 'ExternMethodCall_eval',
++                               'SwitchLabel_table_ok']}}, report['kinds']
++    write_tsv(data / 'definition-outcomes.tsv', list(rows[0]), rows)
++    write_text(data / 'outcome-summary.json', json.dumps(report, indent=2) + '\n')
++    write_text(data / 'outcome-data.tex', '\n'.join(tex) + '\n')
++    print(f"CRC snapshot {meta['cutoff']}: {meta['recorded_jobs']}/{meta['planned_jobs']} slices, "
++          f"{meta['recorded_definitions']}/{len(rows)} definitions; "
++          f"original-slice YES {overall['YES']}, MAYBE {overall['MAYBE']}, "
++          f"TIMEOUT {overall['TIMEOUT']}, inconclusive {overall['Inconclusive']}, "
++          f"pending {overall['Pending']}")
+ 
+ 
+ if __name__ == '__main__':
+-    main()
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--data', type=Path, default=DEFAULT_DATA)
++    main(parser.parse_args().data.resolve())
+diff --git a/paper/scripts/render_measurements.py b/paper/scripts/render_measurements.py
+index 9e879231..3d8ec611 100644
+--- a/paper/scripts/render_measurements.py
++++ b/paper/scripts/render_measurements.py
+@@ -1,16 +1,18 @@
+ #!/usr/bin/env python3
+-"""Render tables and proof-time curves from the frozen December 2 snapshot.
++"""Render tables and proof-time curves from a frozen reporting snapshot.
+ 
+ Run from any directory with Python 3; does not invoke checkers or alter the sweep.
+ """
++import argparse
+ import bisect
+ import collections
+ import csv
+ import hashlib
+ import json
++import math
+ from pathlib import Path
+ 
+-DATA = Path(__file__).resolve().parents[1] / "data" / "2026-12-02"
++DATA = Path(__file__).resolve().parents[1] / "data" / "2026-12-05-143657"
+ TOOLS = {
+     "aprove": "AProVE", "natt": "NaTT", "nattpp": "NaTT++",
+     "mint": "Mint", "muterm": "MU-TERM", "nti": "NTI",
+@@ -40,7 +42,10 @@ def main():
+         assert r["verdict"] in OTHER | {"YES", "NO", "MAYBE", "TIMEOUT"}
+         assert r["finished_at"] <= meta["cutoff"]
+         if r["verdict"] == "YES":
+-            assert 0 <= float(r["seconds"]) <= meta["checker_limit_seconds"]
++            elapsed = float(r["seconds"])
++            assert math.isfinite(elapsed) and elapsed >= 0
++            # Recorded elapsed time can exceed the configured checker limit.
++            # Keep the verdict; the curves count it only at its measured time.
+ 
+     table = [r"% Generated by scripts/render_measurements.py.",
+              r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+@@ -99,4 +104,8 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--data", type=Path, default=DATA,
++                        help="directory containing the frozen snapshot")
++    DATA = parser.parse_args().data.resolve()
+     main()
+diff --git a/paper/scripts/render_verification_figures.py b/paper/scripts/render_verification_figures.py
+index 03a0290e..41edaf02 100644
+--- a/paper/scripts/render_verification_figures.py
++++ b/paper/scripts/render_verification_figures.py
+@@ -16,7 +16,7 @@ import math
+ from pathlib import Path
+ 
+ PAPER = Path(__file__).resolve().parents[1]
+-DEFAULT_DATA = PAPER / 'data/2026-12-05-143657'
++DEFAULT_DATA = PAPER / 'data/2026-12-06-134552'
+ TOOLS = ('aprove', 'natt', 'nattpp', 'muterm', 'nti', 'mint')
+ KINDS = ('function', 'relation')
+ NONPROOFS = {'MAYBE', 'TIMEOUT', 'RESOURCE_LIMIT', 'ERROR',
+@@ -44,7 +44,7 @@ def write_tsv(path, fields, rows):
+ 
+ 
+ def matrix_state(verdict):
+-    if verdict in {'YES', 'NO', 'MAYBE', 'Unrecorded'}:
++    if verdict in {'YES', 'NO', 'MAYBE', 'TIMEOUT', 'Unrecorded'}:
+         return verdict
+     assert verdict in NONPROOFS, verdict
+     return 'Other'
+@@ -100,8 +100,6 @@ def main(data):
+             s = d['symbol']
+             matrix_rows.append(dict(kind=kind, position=position, symbol=s,
+                                     proving_tools=','.join(proofs[s]), **verdicts[s]))
+-            if s == '$un_bnot':
+-                matrix_tex.append(rf'\def\unbnotposition{{{(position-.5)/total:.12f}}}')
+         matrix_tex.append(rf'\def\{kind}matrixruns{{%')
+         counts = {}
+         for row_index, tool in enumerate(TOOLS):
+@@ -209,7 +207,7 @@ def main(data):
+             for k in KINDS] == [(95, 10), (194, 3)]
+     assert [(report['kinds'][k]['censored_timeouts'], report['kinds'][k]['untimed_empty'])
+             for k in KINDS] == [(10, 0), (2, 1)]
+-    assert len(runs) == 6088 and report['unrecorded'] == 32
++    assert len(runs) == 6120 and report['unrecorded'] == 0
+     write_tsv(data / 'proof-matrix-order.tsv',
+               ['kind', 'position', 'symbol', 'proving_tools', *TOOLS], matrix_rows)
+     write_tsv(data / 'fastest-proofs.tsv', list(proof_rows[0]), proof_rows)
+@@ -218,7 +216,7 @@ def main(data):
+     write_text(data / 'proof-size-time-data.tex', '\n'.join(points_tex) + '\n')
+     write_text(data / 'verification-figures.json', json.dumps(report, indent=2) + '\n')
+     print(f'Verified {len(runs)} records; 795 functions / 225 relations; '
+-          '690 / 28 proved; 105 / 197 unproved; 32 unrecorded pairs; 0 conflicts.')
++          '690 / 28 proved; 105 / 197 unproved; 0 unrecorded pairs; 0 conflicts.')
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/paper/sections/background.tex b/paper/sections/background.tex
+index cd9be7c8..68a072f5 100644
+--- a/paper/sections/background.tex
++++ b/paper/sections/background.tex
+@@ -3,13 +3,75 @@
+ 
+ \subsection{From SpecTec to SpecTecX}
+ \label{sec:background-spectec}
+-We use SpecTecX to translate executable specifications based on SpecTec's
+-common notation into CTRSs.
+-SpecTec supports documents and execution through BNF and inference
+-rules~\cite{youn2024spectec,lee2026p4spectec}; SpecTecX is an executable
+-subset derived from P4-SpecTec~\cite{spectecx}.
+-Elaboration and algorithmization produce AL with explicit bindings and
+-iteration inputs and outputs; its interpreter supports execution validation.
++SpecTec provides a language and toolchain for writing mechanized language
++definitions in notation close to conventional semantics.
++Its specifications combine BNF-style syntax declarations, judgments defined
++by inference rules, and auxiliary functions.
++The same formal source supports specification documents and execution,
++as demonstrated for WebAssembly~\cite{youn2024spectec} and
++P4~\cite{lee2026p4spectec}.
++
++Figure~\ref{fig:spectec-typing} illustrates this notation with an excerpt
++from impty, the small imperative language used in
++Section~\ref{sec:translation}.
++The \texttt{syntax} declarations describe types and expressions;
++\texttt{relation} declares the form of a typing judgment, and
++\texttt{rule} gives one case of that judgment.
++The addition rule assigns \texttt{INT} to a sum when both operands have
++that type.
++The source places the conclusion first and introduces each premise with
++\verb|--|.
++Premises can invoke another judgment or test an expression with
++\texttt{if}; auxiliary computations are declared with \texttt{dec} and
++defined by \texttt{def} clauses, as with the environment lookup used in
++Section~\ref{sec:translation}.
++
++\begin{figure}[htbp]
++  \centering
++  \begin{minipage}{0.9\linewidth}
++  \small
++\begin{verbatim}
++syntax type = INT | BOOL
++syntax expr = ... | expr '+' expr
++var e : expr
++
++relation Check_expr:
++  tenv |- expr : type
++  hint(input %0 %1)
++
++rule Check_expr/add:
++  tenv |- e_l '+' e_r : INT
++  -- Check_expr: tenv |- e_l : INT
++  -- Check_expr: tenv |- e_r : INT
++\end{verbatim}
++  \end{minipage}
++  \caption{Expression typing in impty's SpecTec specification.
++    The expression grammar is abbreviated and the environment declaration
++    is omitted.}
++  \Description{A relation Check_expr takes a typing environment and an
++    expression as inputs and returns a type. Its addition rule returns INT
++    when both operand-typing premises return INT.}
++  \label{fig:spectec-typing}
++\end{figure}
++
++Our translation uses the executable interpretation of rules developed in
++P4-SpecTec~\cite{lee2026p4spectec}.
++Input hints distinguish the arguments supplied to a relation from its
++outputs: \texttt{hint(input \%0 \%1)} above selects the environment and
++expression as inputs, leaving the type as output.
++Premises run in order, allowing a value obtained from one premise to be
++used in the next.
++An \texttt{otherwise} premise designates a fallback case, whose applicability
++depends on the failure of the ordinary rules.
++
++We use SpecTecX, an executable subset derived from
++P4-SpecTec~\cite{spectecx}, as the frontend for CTRS translation.
++Elaboration checks types and resolves source notation into an internal
++language (IL).
++Algorithmization then produces the algorithmic language (AL), making
++variable bindings, checks, and iteration inputs and outputs explicit.
++AL is the input to our translation, and its interpreter supplies the
++reference executions for validation.
+ 
+ \subsection{Properties of Executable Specifications}
+ \label{sec:background-metatheory}
+diff --git a/paper/sections/case-study.tex b/paper/sections/case-study.tex
+index f2257b6b..033f61ee 100644
+--- a/paper/sections/case-study.tex
++++ b/paper/sections/case-study.tex
+@@ -8,27 +8,36 @@ specification with its transitive dependencies for termination and
+ confluence analysis~\cite{lee2026p4spectec,spectecx}.
+ Termination analysis uses AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI
+ on a common unsorted TRS~\cite{giesl2017aprove,yamada2014natt,yamadaNattpp,saito2025lexicographic,gutierrez2020muterm,payetNti}.
+-Confluence analysis uses MFE's CRC on the order-sorted
+-CTRS~\cite{duran2010crc}. Section~\ref{sec:confluence-results} reports
+-an earlier partial measurement on a separate specification revision;
+-the planned 30-minute run on the termination population has not run.
+-Termination checks use a 30-minute limit per problem and tool; we plan
+-the same limit for confluence.
++Confluence analysis uses MFE's CRC on the order-sorted CTRS of the same
++definitions~\cite{duran2010crc}.
++Termination checks use a 30-minute limit per problem and tool; each CRC
++attempt uses the same limit. The confluence run is still in progress, and
++Section~\ref{sec:confluence-results} reports a snapshot.
+ Verified confluence requires CRC success and established side
+ conditions~\cite{duran2012churchrosser}.
+ 
+ % SOURCE: sweeps/termination-full-30m-20261125-153402/config.json,
+ % symbols: count all entries, separating function names (leading $) from
+ % relations. These are configuration counts, not measured outcomes.
+-% Provenance and full hashes: data/2026-12-05-143657/metadata.json.
++% Provenance and full hashes: data/2026-12-06-134552/metadata.json.
+ % D1 remains open only for correspondence with the current AL exports:
+ % al-entry.md compares against 1e73f5bf, not this frozen run.
+ We count each definition separately, including definitions with identical
+ analysis inputs.
+ The November 14, 2026 archive contains 795 functions and 225 relations
+-(1,020 definitions), with revision \texttt{2b913d6c} and artifact hashes
+-in its manifest. Its translator predates AL entry migration; equivalence
+-of these exported TRSs with current AL exports remains unchecked.
++(1,020 definitions) at local revision \texttt{2b913d6c}. Its 103 source
++files match that revision exactly; their combined SHA-256 starts with
++\texttt{3e599321e56f}, with the full hash and per-file hashes in the
++manifest. This is a SpecTecX adaptation of P4-SpecTec revision
++\texttt{89a37425ebfe}, including local guards and target adaptations.
++It already includes the termination fixes described in
++Section~\ref{sec:diagnosis}. The November 25 run and December 6 results
++snapshot therefore measure a specification containing those fixes.
++Its translator predates AL entry migration; equivalence of these
++exported TRSs with current AL exports remains unchecked.
++% SOURCE: audit/version-provenance.json verifies 103/103 source files against
++% 2b913d6c and the frozen run. Port commits 835b20fd and 98f5df20 both name
++% upstream 89a37425ebfe; this is not an unmodified upstream release.
+ 
+ % SOURCE: the run's config.json (timeout_seconds, job_wall_seconds,
+ % max_parallel, slots, tool_slots); README.txt and termination_full.py.
+@@ -49,9 +58,11 @@ times reflect concurrent workloads.
+ % time with b; group by checker and definition kind, retaining every
+ % configured definition in the denominator. Union deduplicates definitions.
+ % D2: use seconds (reported checker elapsed time), excluding CLI preprocessing.
+-% DECISION: D3. The 30-minute CRC run has not yet been performed. Decide
+-% whether to include the upgrade-only normalization retry and how to charge
+-% its time. Specify evidence for every CRC side condition. A termination YES
++% DECISION: D3 (2026-12-07): report only the original slice's CRC verdict.
++% The CLI's upgrade-only normalization retry still runs (no switch); a
++% retried YES is replaced by its re-measured original verdict
++% (original-recheck/) and retry time is reported separately.
++% Snapshot: data/confluence-2026-12-07-204454. Specify evidence for every CRC side condition. A termination YES
+ % is not automatically sufficient: check the common CTRS, residual fallback
+ % removal, and the unresolved simulation for normalized rules (Section 3.3).
+ \texttt{YES} proves termination of the supplied TRS.
+@@ -67,12 +78,14 @@ excluding CLI preprocessing, of 1,800-second runs; independent shorter
+ runs may use different search strategies. Union allows each checker its
+ own $b$, costing up to six budgets per definition.
+ 
+-% SOURCE: data/2026-12-05-143657/metadata.json, artifacts from the run manifest.
++% SOURCE: data/2026-12-06-134552/metadata.json, artifacts from the run manifest;
++% Maude and MFE: data/confluence-2026-12-07-204454/metadata.json (tools), whose
++% run manifest also hashes Full Maude, mfe.maude, and the Maude libraries.
+ \begin{table}[htbp]
+   \centering
+   \small
+   \caption{Executable identities: first 12 hexadecimal digits of SHA-256 hashes;
+-    full hashes are retained in the data snapshot.}
++    full hashes are retained in the data snapshots.}
+   \label{tab:checker-versions}
+   \begin{tabular}{@{}lc@{}}
+     \toprule
+@@ -84,6 +97,8 @@ own $b$, costing up to six budgets per definition.
+     Mint & \texttt{36a41d3203c8} \\
+     MU-TERM & \texttt{a588ed234471} \\
+     NTI & \texttt{e62e51055a60} \\
++    Maude 3.5.1 & \texttt{9dd4044e6939} \\
++    MFE CRC (\texttt{crchc3u.maude}) & \texttt{02b42f666f3b} \\
+     SpecTecX translator & \texttt{146fa693e0a0} \\
+     \bottomrule
+   \end{tabular}
+@@ -94,8 +109,8 @@ own $b$, costing up to six budgets per definition.
+ \subsection{Verification Results}
+ 
+ We report termination and confluence separately, distinguishing functions
+-from relations in each experiment. The available confluence results use
+-an earlier specification revision and a different population.
++from relations in each experiment. Both analyze the same definitions;
++the confluence run is still in progress.
+ 
+ \subsubsection{Termination (six checkers)}
+ \label{sec:termination-results}
+@@ -104,7 +119,7 @@ All six checkers, including AProVE, analyze termination of the same
+ exported TRSs. Figures~\ref{fig:termination-matrix}--\ref{fig:termination-size-time}
+ report this property only; confluence is treated separately in
+ Section~\ref{sec:confluence-results}.
+-% SOURCE: data/2026-12-05-143657/config.json: every tools.*.command
++% SOURCE: data/2026-12-06-134552/config.json: every tools.*.command
+ % invokes the termination subcommand, including --tool aprove.
+ 
+ \pending{TODO: Treat the specializations of each source definition induced
+@@ -114,16 +129,14 @@ combine instance verdicts, time budgets, and costs before updating counts,
+ percentages, tables, and plots. The current results count specialized
+ definitions separately.}
+ 
+-The December 5, 2026, 14:36:57 KST cutoff contains 6,088 of the
+-planned 6,120 definition--checker outcomes (99.5\%): 4,748 of 4,770
+-function checks and 1,340 of 1,350 relation checks. The run was active
+-at the cutoff after resuming from disk exhaustion on December 3;
+-32 pairs remain unrecorded. NaTT++, MU-TERM, and NTI have outcomes for
+-all 1,020 definitions; the other three checkers have incomplete coverage.
+-Non-verdict outcomes include 157 memory cancellations, seven errors,
++The run completed on December 6, 2026, at 00:44:56 KST, after
++resuming from disk exhaustion on December 3. It records all 6,120
++planned definition--checker outcomes: 4,770 function checks and 1,350
++relation checks, so each checker has an outcome for all 1,020 definitions.
++Non-verdict outcomes include 158 memory cancellations, seven errors,
+ and six empty-input records for one relation; no outer-limit timeout
+-occurred. All three figures use this same frozen snapshot.
+-% SOURCE: data/2026-12-05-143657/{definitions,termination}.tsv and metadata.json.
++occurred. All three figures use the same frozen snapshot of this run.
++% SOURCE: data/2026-12-06-134552/{definitions,termination}.tsv and metadata.json.
+ % scripts/render_verification_figures.py verifies the source hashes and retains
+ % identities in proof-matrix-order.tsv and fastest-proofs.tsv.
+ 
+@@ -132,9 +145,11 @@ definition. From left to right, columns have decreasing numbers of
+ \texttt{YES} checkers. Within each count, columns are grouped by the
+ exact checker combination and then ordered by definition name; slice
+ size does not determine their position.
+-\texttt{MAYBE} has its own color. \emph{Other} combines timeouts,
+-resource limits, execution failures, and empty inputs;
+-\emph{Unrecorded} denotes a missing outcome.
++\texttt{MAYBE} and \texttt{TIMEOUT} have their own colors.
++\emph{Other} combines memory cancellations, execution failures, and
++empty inputs, which are not checker verdicts. The memory cancellations
++were not re-measured; they include 101 of NaTT++'s 225 relation checks,
++covering every relation with more than 10,000 CTRS rules.
+ No \texttt{NO} occurs, so the recorded results contain no
+ \texttt{YES}--\texttt{NO} conflict on the common TRS inputs.
+ A \texttt{YES} from one checker and a \texttt{MAYBE} or \texttt{TIMEOUT}
+@@ -148,25 +163,25 @@ from another differ in proof coverage, without contradicting each other.
+     within its panel. The horizontal index orders definitions by
+     decreasing number of \texttt{YES} checkers, then checker combination
+     and name; it does not represent slice size. Row annotations
+-    give proofs over the full population. Ochre is \texttt{MAYBE}; gray
+-    includes timeouts, resource limits, execution failures, and empty
+-    inputs; white is unrecorded. No \texttt{NO} was recorded.}
++    give proofs over the full population. Ochre is \texttt{MAYBE},
++    light gray is \texttt{TIMEOUT}, and dark gray marks memory
++    cancellations, execution failures, and empty inputs.
++    No \texttt{NO} was recorded.}
+   \Description{Two matrices, for 795 functions and 225 relations, with
+     one row per checker. Teal cells indicate YES, ochre cells MAYBE,
+-    gray cells other recorded outcomes, and white cells unrecorded outcomes.
+-    Each row ends with its proof count and percentage. The function
+-    un\_bnot is marked as the only proof added to NaTT++ by another checker.}
++    light gray cells TIMEOUT, and dark gray cells other outcomes.
++    Each row ends with its proof count and percentage.}
+   \label{fig:termination-matrix}
+ \end{figure}
+ 
+ The union proves the exported TRSs for 690 of 795 functions (86.8\%)
+ and 28 of 225 relations (12.4\%), totaling 718 of 1,020 definitions
+-(70.4\%). All six checkers prove 444 definitions. NaTT++ proves 717
+-of the 718 in the union, including 33 with no recorded proof from
+-another checker. MU-TERM supplies the remaining definition,
+-\texttt{\$un\_bnot}. These are observed proof sets at the cutoff;
+-missing or inconclusive outcomes do not establish nontermination or
+-show that another checker cannot prove a definition.
++(70.4\%). All six checkers prove 445 definitions. NaTT++ proves 717
++of the 718 in the union, including 31 with no proof from
++another checker; AProVE and MU-TERM prove the remaining one.
++These are observed proof sets; the absence
++of a proof does not establish nontermination or show that another
++checker cannot prove a definition.
+ 
+ Figure~\ref{fig:budget} shows how coverage accumulates with checker
+ time, retaining the full population in each denominator.
+@@ -176,7 +191,7 @@ proved it by $b$. These thresholds truncate observations from the
+ 1,800-second runs, rather than rerunning the checkers with shorter
+ caps. Each checker has its own budget, so Union is not the coverage
+ of a single run with a total budget of $b$.
+-At 60 seconds, Union proves 604 functions, 26 more than NaTT++;
++At 60 seconds, Union proves 606 functions, 28 more than NaTT++;
+ at 1,800 seconds, the difference is one. All 28 relation proofs
+ are available within 600 seconds. One Mint \texttt{YES}, for
+ \texttt{\$find\_constructorDef\_i}, records 1,800.079 seconds;
+@@ -191,7 +206,7 @@ so the distinction does not change Union.
+     within a recorded time threshold. The horizontal logarithmic axis
+     includes subsecond proofs; time excludes CLI preprocessing.
+     The thick Union curve deduplicates proofs across independently
+-    budgeted checkers. The run is incomplete.}
++    budgeted checkers.}
+   \Description{Two cumulative step plots with six thin checker curves
+     and one thick Union curve, using the same zero-to-100-percent scale.
+     At 1,800 seconds Union reaches 86.8 percent of functions and
+@@ -199,8 +214,9 @@ so the distinction does not change Union.
+   \label{fig:budget}
+ \end{figure}
+ 
+-Figure~\ref{fig:termination-size-time} relates slice size to recorded
+-checker outcome time. Each definition contributes at most one point:
++Figure~\ref{fig:termination-size-time} places functions and relations
++on the same axes to relate slice size to recorded checker outcome time.
++Each definition contributes at most one point:
+ the fastest \texttt{YES} when available (690 functions and 28 relations),
+ otherwise the fastest \texttt{MAYBE} (95 functions and 194 relations).
+ Both use actual checker elapsed time. A fast \texttt{MAYBE} means the
+@@ -220,19 +236,21 @@ size as a cause of proof difficulty.
+ \begin{figure}[!htbp]
+   \centering
+   \input{figures/termination-size-time}
+-  \caption{CTRS slice size and selected checker outcome time, with one
+-    point per timed definition. Teal circles show the fastest recorded
+-    \texttt{YES}; ochre squares show the fastest \texttt{MAYBE} among
+-    definitions without a \texttt{YES}. Open triangles at 1,800 seconds
++  \caption{CTRS slice size and selected checker outcome time for
++    functions and relations on shared axes. Circles denote functions;
++    squares denote relations. Teal shows the fastest recorded
++    \texttt{YES}; ochre shows the fastest \texttt{MAYBE} among
++    definitions without a \texttt{YES}. Open gray marks at 1,800 seconds
+     denote censored \texttt{TIMEOUT}s. Time excludes CLI preprocessing
+     and is not the total cost of running all six checkers. The horizontal
+     scale is $\log_{10}(1+|R|)$; the one empty relation has no time point.
+     Coincident points overlap.}
+-  \Description{Side-by-side function and relation scatter plots show
+-    690 and 28 YES proofs as teal circles, 95 and 194 MAYBE outcomes as
+-    ochre squares, and 10 and two timeout-only definitions as open
+-    triangles at the 1,800-second cap. One empty relation is omitted
+-    because it has no meaningful checker time.}
++  \Description{One scatter plot contains 690 function and 28 relation
++    YES proofs in teal, 95 function and 194 relation MAYBE outcomes in
++    ochre, and 10 function and two relation timeout-only definitions as
++    open gray marks at the 1,800-second cap. Circles identify functions
++    and squares identify relations. One empty relation has no meaningful
++    checker time and is omitted.}
+   \label{fig:termination-size-time}
+ \end{figure}
+ \FloatBarrier
+@@ -246,137 +264,260 @@ higher-order function arguments should form one analysis and reporting
+ unit. Confirm how instance verdicts and side conditions combine into a
+ definition-level result, then update the population and coverage figures.}
+ 
+-MFE's Church-Rosser Checker (CRC) has recorded outcomes for an earlier
+-P4 analysis at revision \texttt{43ed519d}, archived on August 11, 2026.
+-That population contains 498 functions and 152 relations (650 definitions).
+-The measured subset is the union of 225 earlier CRC successes and
+-40 definitions affected by translation changes, totaling 262 definitions.
+-This selection serves a regression check; it is not a representative
+-sample of the whole population.
+-% SOURCE: data/confluence-2026-08-11/{crc_after_cap,sizes}.tsv;
+-% metadata.json records hashes and archival commits. The population names
+-% match all 650 rows of verification.md. No earlier or normalized retries
+-% are merged with these verdicts. Size values from the earlier sizes.tsv
+-% are not used for the later measurement surface.
+-
+-Figure~\ref{fig:confluence-outcomes} reports CRC outcomes over the full
+-population of each kind. CRC returns \texttt{YES} for 219 of 498 functions
+-(44.0\%) and six of 152 relations (3.9\%), totaling 225 of 650 definitions
+-(34.6\%). The remaining recorded outcomes are 33 function and four relation
+-\texttt{TIMEOUT}s. No \texttt{MAYBE} or \texttt{NO} occurs in this measurement;
+-246 functions and 142 relations are unrecorded. All 225 earlier successes
+-remain \texttt{YES}. With one confluence checker, this experiment does not
+-provide a comparison of conflicting checker verdicts.
++The CRC run analyzes the 1,020 definitions of
++Section~\ref{sec:termination-results} with the same archived
++specification and translator. It started on December 6, 2026, at
++13:45 KST and is still running; we report a snapshot taken on
++December 7 at 20:44 KST. Definitions with byte-identical analysis slices
++share one check, giving 828 distinct slices; the largest group has 50
++definitions. The snapshot records 228 slices covering 357 definitions:
++133 of 795 functions and 224 of 225 relations. Relations were scheduled
++before functions, so nearly all are recorded.
++% SOURCE: data/confluence-2026-12-07-204454/{metadata,outcome-summary}.json.
++% capture_confluence.py checks the population, specification, and
++% translator against data/2026-12-06-134552, and each job's CLI rows
++% (one measured row, the other group members recorded as its copies).
++% Queue: relations by decreasing slice size, then functions in seeded
++% random order (config.json queue_seed). The August 2026 CRC measurement
++% (data/confluence-2026-08-11, revision 43ed519d) is no longer reported.
++
++Each CRC attempt has a 1,800-second limit after a 240-second allowance
++for loading Full Maude. The checker command also retries an inconclusive
++original result (\texttt{MAYBE}, \texttt{TIMEOUT}, or a failed check)
++on up to three normalized slices, each with its own limit, and records a
++\texttt{YES} from any of them in place of the original verdict.
++We report only the original slice's verdict, so each definition receives
++one 1,800-second CRC attempt, as each termination checker does.
++Each slice has a 9,000-second outer limit. Six
++checks run concurrently in the termination run's slots under the same
++memory monitor. Three checks stopped by the monitor were requeued
++without a verdict and remain pending.
++% SOURCE: spectec/lib/cli/rewrite/confluence_command.ml (ladder: rerun only
++% slices that normalization changes; upgrade needs CRC and ChC YES) and
++% Crc_surface.normalize_ladder; metadata.json requeued_after_resource_limit
++% and running_at_cutoff.
++
++Figure~\ref{fig:confluence-outcomes} keeps the full population of each
++kind as denominator. CRC returns \texttt{YES} for 64 of 795 functions
++(8.1\%) and seven of 225 relations (3.1\%), totaling 71 of 1,020
++definitions (7.0\%). The other recorded outcomes are \texttt{MAYBE} for
++four functions and three relations and \texttt{TIMEOUT} for 65
++functions and 214 relations. For \texttt{\$callable\_externMethod},
++the run retains only the \texttt{YES} of a normalized retry, so we
++re-ran CRC once on its original slice, which returned \texttt{MAYBE}.
++No \texttt{NO}, failed check, or memory stop is recorded as a final
++outcome; 662 functions and one relation are pending. Pending definitions can only
++add \texttt{YES} outcomes, so these percentages are lower bounds for the
++run; they do not estimate its final coverage.
++With one confluence checker, this experiment does not provide a
++comparison of conflicting checker verdicts.
+ 
+ \begin{figure}[!htbp]
+   \centering
+   \input{figures/confluence-outcomes}
+-  \caption{Historical MFE CRC outcomes, with the full population of each
+-    kind as denominator. Teal is \texttt{YES}, gray is \texttt{TIMEOUT},
+-    and white is unrecorded; \texttt{MAYBE} and \texttt{NO} each have zero
+-    records. This August experiment uses a different specification
+-    revision and population from Figures~\ref{fig:termination-matrix}--\ref{fig:termination-size-time}.
+-    CRC success still requires its side conditions to establish confluence.}
+-  \Description{Two stacked bars for 498 functions and 152 relations.
+-    Functions have 219 YES, 33 TIMEOUT, and 246 unrecorded outcomes.
+-    Relations have six YES, four TIMEOUT, and 142 unrecorded outcomes.
+-    The right column shows CRC YES coverage of 44.0 and 3.9 percent.}
++  \caption{MFE CRC outcomes in the December 7 snapshot of the
++    in-progress run, with the full population of each kind as
++    denominator. Each definition shows its original slice's verdict.
++    Teal is \texttt{YES}, ochre \texttt{MAYBE}, gray \texttt{TIMEOUT},
++    and white pending; no \texttt{NO} was recorded.
++    Definitions sharing a slice share its outcome. CRC success still
++    requires its side conditions to establish confluence.}
++  \Description{Two stacked bars for 795 functions and 225 relations.
++    Functions have 64 YES, four MAYBE, 65 TIMEOUT, and 662 pending
++    outcomes. Relations have seven YES, three MAYBE, 214
++    TIMEOUT, and one pending outcome. The right column shows CRC YES
++    coverage of 8.1 and 3.1 percent.}
+   \label{fig:confluence-outcomes}
+ \end{figure}
+ 
+-The historical command specified a 60-second timeout, but its shared
+-deadline included 240 seconds of loading allowance, giving an effective
+-combined limit of about 300 seconds. Subsequent measurements also exposed
+-workload effects on elapsed time. We retain the recorded verdicts but do
+-not use these times for a budget curve or a size--time plot.
+-The planned 1,800-second CRC experiment on the November termination
+-population has no recorded results at the December 5 cutoff; these
+-historical percentages do not estimate its coverage.
++One relation \texttt{YES} is the zero-rule relation that is
++\texttt{DEGENERATE} for every termination checker; its empty slice
++is trivially confluent.
++
++CRC \texttt{YES} occurs only on small slices: at most 766 rules for
++functions and 78 for relations. Every recorded \texttt{TIMEOUT} has at
++least 184 rules, and slices between these sizes show both outcomes.
++Every recorded relation with more than 100 rules times out. As in Section~\ref{sec:termination-results}, these
++observations do not isolate size as a cause of difficulty.
++The seven \texttt{MAYBE}s occur on slices of at most 100 rules, including
++two one-rule relations, and each ends within 138 seconds including
++retries. A CRC \texttt{MAYBE} leaves critical pairs that the checker
++could not prove joinable; it is not a nonconfluence witness.
++For \texttt{\$callable\_externMethod}, the one remaining pair binds the
++result of the same call to two variables; it is joinable whenever that
++call has a unique normal form, which CRC does not assume. We have not
++yet diagnosed the other six.
++% SOURCE: outcome-summary.json (rule_range, maybe); jobs.tsv seconds.
++% jobs.tsv keeps the retried YES for $callable_externMethod; its original
++% verdict: original-recheck/{recheck.tsv,output.txt,README.txt} (2026-12-07
++% 20:58 KST, monitor CPUs, frozen translator and MFE; slice hash = slices.tsv).
++% Mfe.upgrade at 2b913d6c promotes only MAYBE/TIMEOUT, consistent with MAYBE.
++
++Timeouts dominate the cost. Each of the 150 \texttt{TIMEOUT} slices
++spends the full 1,800 seconds on its original check (75.0 hours in total),
++whereas the median \texttt{YES} takes one second. Retries on normalized
++slices add 104.1 hours for 134 of these slices without changing their
++verdicts; we report this time separately because it does not contribute
++to the reported verdicts. These figures exclude Full Maude loading and
++pending checks; elapsed times reflect concurrent workloads.
++% SOURCE: jobs.tsv: TIMEOUT seconds are 1,801.0--1,801.3 per original
++% attempt; retry hours = sum(seconds - 1800) over TIMEOUT rows; 134 rows
++% exceed one attempt. Retry time of MAYBE rows is not separable (<= 138 s).
+ 
+ CRC \texttt{YES} is a checker outcome. Establishing confluence also
+ requires CRC's side conditions, including operational termination.
+-The available records do not establish all of these conditions, and
+-Section~\ref{sec:termination-results}'s TRS proofs concern a different
+-revision and leave Section~\ref{sec:automated-analysis}'s correspondence
+-obligation open. Thus, the 225 CRC successes are not a count of completed
+-confluence proofs for the current pipeline.
++Of the 71 definitions with CRC \texttt{YES}, 66 also have a termination
++proof from at least one checker in Section~\ref{sec:termination-results}.
++Those proofs concern the exported TRSs and leave
++Section~\ref{sec:automated-analysis}'s transfer to CTRS operational
++termination open, and the available records do not establish CRC's
++other side conditions. Thus, the 71 CRC successes are not a count of
++completed confluence proofs.
+ \FloatBarrier
+ 
+-\subsection{Confirmed Specification Bugs}
+-
+-We investigate \texttt{MAYBE} and \texttt{NO} for source bugs using
+-explicit case selection and counts restricted to completed diagnoses.
+-% RESULT: State how cases were selected for investigation.
+-% SOURCE: pending diagnosis records linked to finalized checker outputs;
+-% record the selection rule and the investigated population by kind.
+-We select cases for investigation using
+-\pending{selection criteria and selected definitions / eligible definitions}.
+-% SOURCE: evaluation counting protocol supplied with this revision request.
+-Bug frequencies count distinct definitions with completed diagnoses;
+-uninvestigated and in-progress cases remain separate. Frequencies do not
+-extend to all unverified definitions.
+-
+-% SOURCE: requested diagnosis taxonomy; Sections 3.3 and 5 constrain the
+-% interpretation of approximation and translation; each classification
+-% requires the case evidence specified here, not a verdict alone.
+-Case classification distinguishes specification bugs, analysis
+-approximations, unproved properties, translation bugs, and incomplete diagnoses.
+-A \emph{specification bug} has a witness that reproduces the offending
+-behavior in the SpecTecX interpreter.
+-An \emph{analysis approximation} needs evidence of behavior introduced by
+-sort erasure, fallback removal, or unraveling. An \emph{unproved property}
+-holds by a recorded independent argument but lacks a checker proof;
+-a \emph{translation bug} misrepresents AL computation.
+-An \emph{in progress} case lacks a completed diagnosis.
+-Table~\ref{tab:bugs} records the diagnosis and evidence for each case.
+-% DECISION: D5. Decide whether to include bugs found in older specification
+-% revisions during development. Candidates already fixed in the source are
+-% bit<0>/$bitstr_to_int, n_var=0/$write_value_from_bits', and the empty-prefix
+-% divergence of $strip_prefix_rec. If included, tag each with the affected
+-% revision and separate its counts from bugs in the D1 evaluation revision.
+-% SOURCE: pending per-definition diagnosis records, checker logs, witness
+-% inputs, interpreter observations, and fix/report references; no historical
+-% or current case is inserted before D5 and the evidence are resolved.
+-\begin{table}[htbp]
++\subsection{Source Audit and Reported Termination Defects}
++\label{sec:diagnosis}
++
++\texttt{MAYBE} is a result returned by a checker. We preserve that result
++separately from \texttt{TIMEOUT} and execution failures. Of the 531
++definitions receiving at least one \texttt{MAYBE}, 242 also receive
++\texttt{YES} from another checker on the same exported TRS. We audited
++all remaining 289 definitions: 95 functions and 194 relations for which
++no checker returns \texttt{YES} and at least one returns \texttt{MAYBE}.
++The selection uses the six-checker measurement in
++Section~\ref{sec:termination-results} without replacing any recorded
++outcome by a later run.
++% SOURCE: docs/research/2026-12-08-termination-maybe-audit/summary.json;
++% audit.py verifies all 6120 final job records against the frozen snapshot.
++
++\paragraph{Audit coverage and property criteria.}
++We inspected every source clause of the 289 selected definitions,
++including guards, recursive calls, and relevant dependencies. The audit
++ledger contains source locations, a diagnosis, witness status, and the
++six outcomes for every definition. Its 1,324 clause instances cover
++288 distinct source definitions: two selected instances specialize
++\texttt{repeat\_}. Source hashes and clause locations were checked
++against the frozen measurement specification.
++
++We restrict defect claims here to termination and confluence. A
++termination defect requires a feasible infinite computation that violates
++the intended behavior of the specification. A confluence defect requires
++two derivations from the same term whose results cannot be joined, under
++the stated rule semantics. An incorrect return value or a failed
++computation alone establishes neither property violation. The source
++review has not established a new specification defect meeting these
++criteria in the selected population. This is an audit result, not a
++proof that the 289 definitions terminate or are confluent; unresolved
++input invariants and the transfer between source, CTRS, and TRS remain
++limitations. Difficulty in proving termination is discussed in
++Section~\ref{sec:discussion}.
++% SOURCE: docs/research/2026-12-08-termination-maybe-audit/census.{json,tsv},
++% verify_census.py, and property-scope.json. The six functional mechanisms in
++% findings.json are excluded: neither a divergence nor an unjoinable fork was
++% established by their value/failure/state-propagation probes.
++
++\paragraph{Termination defects found during development.}
++The measured revision already contains corrections arising from our
++earlier analysis. Investigation of unresolved termination checks led us
++to two kinds of nontermination affecting three definitions: two
++specification helpers and one native builtin used by the specification
++(Table~\ref{tab:reported-termination-defects}). We report these as
++discoveries made during development, with their earlier source versions,
++witnesses, and patch status. They are not additional defects detected
++in the current 289-definition audit. The pre-correction replays use
++the text-helper source at \texttt{442054ee} and native decoder code at
++\texttt{8b5bb4d5}.
++
++\begin{table}[t]
+   \centering
+-  \footnotesize
++  \small
+   \setlength{\tabcolsep}{3pt}
+-  \caption{Investigated definitions, diagnoses, and evidence;
+-    status is fixed, reported, or open.}
+-  \label{tab:bugs}
+-  \begin{tabular}{@{}p{.14\linewidth}p{.10\linewidth}
+-      p{.14\linewidth}p{.15\linewidth}p{.22\linewidth}
+-      p{.13\linewidth}@{}}
++  \caption{Termination defects found and reported during development.
++  All corrections are present in measured revision \texttt{2b913d6c}.
++  Upstream status was checked on 8 December 2026.}
++  \label{tab:reported-termination-defects}
++  \begin{tabular}{@{}p{.25\linewidth}p{.34\linewidth}p{.35\linewidth}@{}}
+     \toprule
+-    Definition & Property & Verdicts & Classification & Evidence & Status \\
++    Definition & Earlier nontermination witness & Report and patch status \\
+     \midrule
+-    \pending{name; revision} & \pending{property}
+-      & \raggedright\pending{checker: verdict} & \pending{category}
+-      & \pending{input; interpreter observation}
+-      & \pending{fixed / reported / open} \\
++    \raggedright\texttt{\$strip\_prefix\_rec}, \texttt{\$strip\_suffix\_rec}
++      & Empty pattern: a successful match and identity removal repeat
++        the same call.
++      & We added positive-length guards locally. PR
++        \href{https://github.com/kaist-plrg/p4-spectec/pull/292}{\#292}
++        reports both helpers (closed, unmerged); follow-up
++        \href{https://github.com/kaist-plrg/p4-spectec/pull/293}{\#293}
++        remains open. \\
++    \raggedright\texttt{\$bitstr\_to\_int} (native builtin)
++      & At width 0, decoding 0 repeats the cycle $0\to-1\to0$.
++      & We added the width-zero boundary case. PR
++        \href{https://github.com/kaist-plrg/p4-spectec/pull/287}{\#287}
++        was merged into upstream \texttt{main} on 22 August 2026. \\
+     \bottomrule
+   \end{tabular}
+ \end{table}
++% SOURCE: audit/version-provenance.json and upstream-status-20261208.json;
++% docs/research/2026-12-06-termination-diagnosis/historical-{strip,numeric}/
++% provenance.json and results.json. Relevant file patches match measured
++% ancestors e3ed435b (strip) and d5022d69 (decode).
++
++For the text helpers, the earlier recursive clauses allowed an empty
++pattern. Matching it succeeds, removing it leaves the text unchanged,
++and recursion repeats the same arguments. We reproduced the cycles on
++direct helper calls; no P4 execution reaching them with an empty
++pattern was established. The stored AProVE records contain
++\texttt{MAYBE} for the earlier prefix helper and \texttt{TIMEOUT} for
++the suffix helper. The source cycles establish nontermination; the
++verdict records document unresolved analysis of the earlier definitions.
++Positive-pattern-length
++guards and fallback clauses make the empty-pattern calls return the
++original text.
++
++For the native decoder, width 0 makes the target signed interval empty,
++so the correction loop alternates between 0 and $-1$. The original
++investigation traced this cycle through a typechecking example with
++\texttt{const bit<0> A = 0;} followed by
++\texttt{const bit<0> B = A + A;}. A boundary case returning 0 at
++nonpositive width removes the cycle. The builtin is a dependency of
++analyzed slices, not a separately counted root in the current
++1,020-definition matrix. Its discovery therefore has no independent
++builtin \texttt{MAYBE} row in that matrix.
++% SOURCE: sweeps/witness/WITNESSES.md and ISSUE-bit0-divergence.md preserve
++% the original source-cycle and P4 execution evidence. The later replay uses
++% installed interpreter d5dd138 and extracted original clauses/native code;
++% it is not a new full-program run with the measurement executable.
++
++The archived replays execute extracted original clauses and native code
++before and after the corrections with installed IL interpreter
++\texttt{d5dd138}, which differs from the measurement executable.
++They support the source-cycle
++arguments and the effects of the patches; their time limits alone are
++not proofs of nontermination. In the current, corrected snapshot,
++both text helpers still receive \texttt{MAYBE} from NaTT, NaTT++, and
++NTI and \texttt{TIMEOUT} from AProVE, MU-TERM, and MINT. Thus, a
++continuing \texttt{MAYBE} does not show that the repaired cycle persists.
++The earlier discoveries and the current checker coverage concern
++different specification versions and are not combined into a defect
++detection rate.
++% SOURCE: audit/census.json, historical-strip-outcomes.tsv, and the current
++% termination.tsv. No historical verdict replaces a current measurement row.
++
++\paragraph{Divergence of the modeled computation.}
++Some execution relations describe potentially infinite computations.
++For \texttt{ForThreeClauseStmt\_eval}, a true condition, an empty body,
++and empty updates preserve the state and lead back to the same recursive
++call. \texttt{Stmt\_eval} reaches this relation through the corresponding
++\texttt{for} statement. Likewise, \texttt{ParserState\_trans} can revisit
++the same parser state without changing the evaluation state. These are
++source-rule cycles on direct semantic inputs; frontend and target
++restrictions on such inputs have not been established by this audit.
++They show why unrestricted termination of execution relations must be
++distinguished from unintended recursion in specification helpers.
++We do not count them as specification defects. No nonjoinable fork was
++established by this source audit, and the CRC results remain as reported
++in Section~\ref{sec:confluence-results}.
++% SOURCE: census.json entries ForThreeClauseStmt_eval, Stmt_eval,
++% ParserState_trans; frozen 8.06-eval-statement.spectec:453--469 and
++% 8.08.3-eval-parser-state.spectec:59--68. No new checker run is claimed.
+ 
+-% RESULT: Confirmed specification bugs among completed diagnoses only.
+-% SOURCE: diagnosis records; deduplicate by definition, exclude in-progress
+-% and uninvestigated cases from N, and separate historical cases under D5.
+-Among \pending{$N$ definitions with completed diagnoses},
+-\pending{$k$ specification bugs / $N$ completed diagnoses} are confirmed
+-specification bugs; this fraction describes only those diagnosed cases.
+-% RESULT: Account separately for cases without completed diagnoses.
+-% SOURCE: selection register joined with diagnosis status; the denominator
+-% is all eligible definitions, not only the completed diagnoses.
+-The remaining investigation statuses are
+-\pending{uninvestigated definitions / eligible definitions and in-progress
+-definitions / eligible definitions}.
+-
+-% RESULT: Duplicate this paragraph for each evidence-backed confirmed bug.
+-% SOURCE: case record linking the affected rule and revision, witness input,
+-% interpreter trace or observation, and fix commit or unresolved status.
+-For \pending{confirmed definition and affected revision}, the relevant
+-rule is \pending{rule and property}, the witness is
+-\pending{input reproducing the specification bug}, and the SpecTecX
+-interpreter exhibits \pending{observed behavior and supporting trace}.
+-The correction is \pending{change and fix reference, or unresolved status}.
+-We do not call a case a specification bug without a witness.
++\FloatBarrier
+diff --git a/paper/sections/discussion.tex b/paper/sections/discussion.tex
+index 0cd76ccd..f270a59c 100644
+--- a/paper/sections/discussion.tex
++++ b/paper/sections/discussion.tex
+@@ -1,17 +1,96 @@
+ \section{Discussion}
+ \label{sec:discussion}
+ 
+-% TODO(discussion): Explain first-success selection and the optional rejection
+-% of multiple successful ordinary rules, including equal outputs, versus
+-% result consistency in the generated CTRS. Discuss success/failure/error
+-% handling and the reason for choosing this analysis representation.
++% TODO(discussion): Explain optional rejection of multiple successful ordinary
++% rules, including equal outputs, versus CTRS result consistency; also discuss
++% success/failure/error handling and the choice of analysis representation.
+ Our translation makes existing rewriting tools useful for finding
+ specification bugs while leaving broader verification questions open.
+ AL evaluates rules sequentially; the CTRS represents separate rules.
+ Execution validation covers tested executions, leaving general AL
+-correspondence open. Analysis also depends on representation choices.
+-% TODO(discussion): Support the following provisional observation with the
+-% finalized results in Section~\ref{sec:case-study}; revise it if needed.
+-However, termination and confluence remain unproved for some larger systems
+-within our analysis budget. Alternative translations may make these cases
+-more tractable for the same tools.
++correspondence open. For example, two historical clauses of
++\texttt{\$write\_value\_from\_bits'} overlap at zero variable width.
++An added guard removes the overlap without changing the first-success
++interpreter behavior. We reported the overlap in
++issue~\href{https://github.com/kaist-plrg/p4-spectec/issues/168}{\#168}
++and corrected upstream by
++PR~\href{https://github.com/kaist-plrg/p4-spectec/pull/169}{\#169}.
++We treat this correction as addressing the difference between ordered
++execution and the analysis representation. Measured revision
++\texttt{2b913d6c} already contains the guard. This reported correction
++is part of the development history, while an execution defect under
++first-success semantics was not established. Its base CRC verdict
++remained \texttt{MAYBE} after the guard was added, so that
++verdict alone did not identify the overlap as its cause.
++% SOURCE: local correction cfe6ee8e; verification-notes.md's write_value
++% remeasurement; diagnosis/upstream-reports.json for author and merge evidence.
++
++\paragraph{Why proofs remain difficult.}
++Even small slices require more than direct subterm descent.
++In \texttt{init\_}, a guard excludes zero and an auxiliary rule binds
++the result of binary subtraction $n-1$ before the recursive call.
++The result's decrease must be established through the arithmetic rules.
++For prefix removal, the checker must connect a positive pattern length
++with the length of the result of \texttt{drop}. Text search instead
++increments an index, requiring its upper-bound guard to recover a
++decreasing measure. These are obligations visible in the exported
++rules, not measurements of time spent by individual proof processors.
++
++Large slices add extensive shared dependencies. \texttt{Program\_ok}
++expands from 28,845 CTRS rules to 38,746 TRS rules with 9,901 auxiliary
++symbols. Moreover, the exports for \texttt{\$cast\_op},
++\texttt{\$cast\_int}, and \texttt{\$default} are byte-identical
++2,186-rule TRSs. Thus, several unproved definitions can repeat the
++same proof problem and its cost; they need not represent independent
++defects.
++% SOURCE: frozen-translator exports under diagnosis/slices/;
++% cost-summary.json records rule counts and SHA-256 identities.
++
++The cost is concentrated in timeouts. Summing reported checker seconds
++over selected final attempts gives 912.1 hours, of which
++\texttt{TIMEOUT} accounts for 816.1 hours (89.5\%). In contrast,
++the median \texttt{MAYBE} takes 19.5 seconds for NaTT++ and
++13.1 seconds for NTI, versus 1,380.8 seconds for AProVE.
++These sums are neither CPU time nor sweep wall time; they exclude
++preprocessing, discarded attempts, and memory cancellations without
++reported checker seconds.
++
++Execution failures also limit interpretation. AProVE stderr records
++failures to invoke \texttt{yices} in 424 final attempts and internal
++out-of-memory errors in 205; these sets overlap and include some eventual
++\texttt{YES} results. We neither invalidate those proofs nor infer
++how many additional proofs a repaired environment would yield.
++The logs do not provide complete processor-level profiles, so we
++cannot attribute every timeout to proof-search complexity.
++% SOURCE: log-audit.json audits only the attempt selected by result.json;
++% environment failures do not replace the recorded checker verdicts.
++
++Exposing numeric and length measures or reusing proofs for identical
++inputs may improve tractability. Environment failures and incomplete
++processor logs prevent attributing every inconclusive outcome to the
++representation alone.
++
++Termination proofs apply to the exported TRSs.
++As discussed in Section~\ref{sec:automated-analysis}, an equality condition
++may compare two function calls that evaluate to the same value.
++The current exporter places one side in an auxiliary rule's pattern,
++which can block the continuation and hide recursive behavior.
++Thus, these proofs do not generally establish operational termination of
++the analysis CTRS or termination of the source specification.
++Preserving both sides' evaluation during export remains future work.
++
++A synthetic example reproduces this limitation with the frozen
++measurement executable. Let \texttt{identity} return its argument,
++\texttt{pair} duplicate it, and \texttt{loop(n)} call itself after
++binding \texttt{(n,n')} to \texttt{pair(n)} and checking
++\texttt{n' = identity(n)}. Both premises succeed and the source repeats
++the same call. The export instead places \texttt{identity(n)} inside
++an auxiliary rule's tuple pattern, blocking the continuation after
++\texttt{pair(n)} evaluates. NTI and NaTT++ prove the resulting TRS
++terminating. Replacing just the second premise by \texttt{n' = n}
++restores a cycle in the export, for which NTI returns \texttt{NO}.
++This is evidence about the exporter's correspondence failure; it is
++neither a P4 source defect nor a disagreement between checkers on the
++same TRS.
++% SOURCE: docs/research/2026-12-06-termination-diagnosis/equality-*-probe.*,
++% corresponding proof directories, and interpreter-identity.json.
+diff --git a/paper/sections/validation.tex b/paper/sections/validation.tex
+index 1ca13574..b491fd79 100644
+--- a/paper/sections/validation.tex
++++ b/paper/sections/validation.tex
+@@ -1,36 +1,56 @@
+ \subsection{Execution Agreement}
+ \label{sec:validation}
+ 
+-Execution validation requires agreement among the SpecTecX interpreter,
+-the order-sorted CTRS, and the unsorted TRS across the same P4 test corpus.
+-Maude runs both generated systems at the interpreter's specification
+-revision. All executions must agree on success/rejection and, when successful,
+-values, after normalizing generated names and map-entry order.
+-Timeouts and errors leave tests unresolved.
++Execution validation compares the SpecTecX interpreter, the order-sorted
++CTRS, and the unsorted TRS at the same specification revision.
+ The test corpus comprises programs from \path{p4_16_samples} and
+ \path{p4_16_errors} under \path{spectec/testdata/interp/p4/p4c/}.
+-Agreement is required for every tested program (Table~\ref{tab:validation}).
++We report successful-value agreement and ordinary-rejection agreement
++separately (Table~\ref{tab:validation}).
++
++For successful interpreter executions, we compare the CTRS result and
++a replay-validated TRS result with the interpreter's value, after
++normalizing generated names and map-entry order. A TRS witness must start
++from the encoded input and replay against the exact exported rules,
++ending in a valid constructor normal form. A matching witness establishes
++reachability of that value, not uniqueness; unfinished exploration does
++not invalidate the witness. Any observed different value is recorded as
++a disagreement, even if a matching value is also reachable.
++
++For interpreter-rejected inputs, rejection agreement requires a CTRS
++rejection and evidence excluding successful TRS alternatives, such as
++exhaustive exploration or a checked rejection certificate. A stuck helper
++or a failed branch does not establish rejection. Without decisive evidence,
++timeouts and execution errors leave the corresponding check unresolved.
++Inputs are grouped by interpreter success or ordinary rejection;
++unresolved checks remain in their group and do not count as agreements.
++Interpreter timeouts and execution errors are reported separately as
++unresolved, not classified as ordinary rejections.
+ 
+ % Populate counts only from a joint, per-program record for the interpreter,
+ % structural CTRS, and unsorted TRS at the same specification revision.
+-% Outcome agreement includes ordinary rejection but excludes timeouts and
+-% execution errors. Value checks require successful executions in all three.
++% Keep interpreter-success and ordinary-rejection populations separate.
++% Success checks require a CTRS value and a replay-validated, decoded TRS value;
++% MATCH_FOUND with incomplete search proves existence, not result uniqueness.
++% Rejection checks require absence-of-success evidence, not one stuck trace.
++% TODO: Establish rejection evidence independently of successful trace replay.
++% Report unresolved counts; never count TIMEOUT or an execution error as rejection.
+ % Current pairwise/native or historical IL runs do not establish these counts.
+-% TRS execution exists on feat/rewrite-trs-run (a555fdcf); its presence and
+-% completed execution must be established for the chosen validation snapshot.
++% TRS execution exists in .worktrees/rewrite-trs-run, new-rewrite (22d2822841d3),
++% originating from feat/rewrite-trs-run (a555fdcf). Joint validation remains pending.
+ % SOURCE: canonicalization in maude/of_maude.ml; final joint run pending.
+ \begin{table}[htbp]
+   \centering
+   \small
+-  \caption{Interpreter--CTRS--TRS agreement: outcomes on all tested programs,
+-    values on jointly successful executions.}
++  \caption{Interpreter--CTRS--TRS agreement, separating successful values
++    from ordinary rejections.}
+   \label{tab:validation}
+   \begin{tabular}{@{}lcc@{}}
+     \toprule
+     Check & Programs checked & Programs agreeing \\
+     \midrule
+-    Success or rejection & \pending{count} & \pending{count} \\
+-    Returned value & \pending{successful count} & \pending{count} \\
++    Successful values & \pending{count} & \pending{count} \\
++    Ordinary rejections & \pending{count} & \pending{count} \\
+     \bottomrule
+   \end{tabular}
+ \end{table}
+diff --git a/sweeps/termination_full.py b/sweeps/termination_full.py
+index 5928e22c..f8c953d7 100644
+--- a/sweeps/termination_full.py
++++ b/sweeps/termination_full.py
+@@ -1,24 +1,38 @@
+ #!/usr/bin/env python3
+-"""Six independent queues; persist each measurement before starting the next."""
++"""Run (tool, symbol) jobs on equal CPU slots, admitting each by its expected memory.
++
++Every job is measured by its own short-lived process pinned to one slot, and its
++result is persisted before the slot takes another job.  A job whose result was
++set aside (``superseded-*.json``) is a rerun; reruns wait behind the remaining
++jobs.  Relations precede functions, as in the original per-tool queues.  When the
++memory guard fires, a recently started job that frees enough is preempted and
++requeued; only the largest job's cancellation counts as RESOURCE_LIMIT.
++"""
+ import argparse
++import bisect
+ import collections
+ import ctypes
+ import datetime
+ import fcntl
+ import hashlib
++import itertools
+ import json
++import math
+ import os
+ from pathlib import Path
++import random
+ import signal
+ import subprocess
+ import sys
+ import time
+ 
+ from termination_monitor import atomic_write, descendants, live_identity, read_rows, stamp, stop_children, verify_inputs
+-from termination_parallel_resources import memory_guard_reason, sample_processes, system_memory_snapshot
++from termination_parallel_resources import memory_guard_reason, memory_headroom, sample_processes, system_memory_snapshot
+ 
+-WORKER_FINAL_STATES = ('complete', 'stopped', 'deadline_reached', 'supervisor_lost')
++INTERRUPTED = ('stopped', 'deadline_reached', 'supervisor_lost')
+ VERDICTS = ('YES', 'NO', 'MAYBE', 'TIMEOUT', 'ERROR', 'DEGENERATE', 'RESOURCE_LIMIT', 'HARNESS_TIMEOUT')
++RESOURCE_EXIT = 3
++GIB = 2**30
+ 
+ 
+ def read_json(path, default=None):
+@@ -40,6 +54,9 @@ def fixed_config(root):
+     for tool in config['tools']:
+         if not tool.replace('_', '').isalnum():
+             raise ValueError('Unsafe tool name')
++    slots = config['slots']
++    if not slots or any(not cpus for cpus in slots) or len({len(cpus) for cpus in slots}) != 1:
++        raise ValueError('Slots must be non-empty CPU sets of equal width')
+     verify_inputs(root)
+     atomic_write(marker, digest+'\n')
+     return config
+@@ -75,29 +92,45 @@ def job_command(template, symbol, attempt):
+     return command + ['--out', str(attempt/'raw.tsv'), '--proof-dir', str(attempt/'proofs')]
+ 
+ 
++def job_dir(root, tool, index):
++    return root/'tools'/tool/'jobs'/f'{index:04d}'
++
++
++def slot_dir(root, slot):
++    return root/'slots'/str(slot)
++
++
+ def pressure(config):
+     memory = system_memory_snapshot()
+     return memory_guard_reason(memory, config['memory_guard']), memory
+ 
+ 
+-def worker(root, tool, parent_pid=None):
++def run_job(root, tool, index, slot, parent_pid=None):
++    """Measure one job on one slot; exit RESOURCE_EXIT when cancelled for memory."""
+     config = read_json(root/'config.json')
+-    directory = root/'tools'/tool
+-    directory.mkdir(parents=True, exist_ok=True)
+-    with (directory/'worker.lock').open('a') as lock:
++    symbol = config['symbols'][index]
++    spec = config['tools'][tool]
++    cpus = config['slots'][slot]
++    job = job_dir(root, tool, index)
++    job.mkdir(parents=True, exist_ok=True)
++    slot_dir(root, slot).mkdir(parents=True, exist_ok=True)
++    with (job/'job.lock').open('a') as lock:
+         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-        # Parent verifies the immutable manifest once, before any worker launches.
++        if (job/'result.json').exists():
++            return 0
+         become_subreaper()
+-        spec = config['tools'][tool]
+-        os.sched_setaffinity(0, spec['cpus'])
++        os.sched_setaffinity(0, cpus)
+         stopped = False
+         child = None
+-        state = dict(tool=tool, pid=os.getpid(), start_ticks=live_identity(os.getpid()),
+-                     state='starting', symbol=None, job_id=None, rss_bytes=0)
++        attempt = job/f'attempt-{time.time_ns()}'
++        identity = f'{attempt.name}-{index}'
++        state = dict(slot=slot, cpus=cpus, pid=os.getpid(), start_ticks=live_identity(os.getpid()),
++                     tool=tool, index=index, symbol=symbol, job_id=identity, state='starting_job',
++                     rss_bytes=0)
+ 
+         def publish(**fields):
+             state.update(fields, updated_at=stamp())
+-            write_json(directory/'state.json', state)
++            write_json(slot_dir(root, slot)/'state.json', state)
+ 
+         def stop(*_):
+             nonlocal stopped
+@@ -115,80 +148,66 @@ def worker(root, tool, parent_pid=None):
+         signal.signal(signal.SIGTERM, stop)
+         signal.signal(signal.SIGINT, stop)
+         try:
+-            for index, symbol in enumerate(config['symbols']):
+-                job = directory/'jobs'/f'{index:04d}'
+-                result_file = job/'result.json'
+-                if result_file.exists():
+-                    previous = read_json(result_file)
+-                    if (previous['symbol'], previous['tool']) != (symbol, tool):
+-                        raise ValueError('Foreign result')
+-                    continue
+-                while True:
++            (attempt/'proofs').mkdir(parents=True)
++            reason = stop_reason()
++            if reason:
++                write_json(attempt/'interrupted.json', dict(reason=reason, finished_at=stamp()))
++                publish(state=reason)
++                return 1
++            command = job_command(spec['command'], symbol, attempt)
++            started = stamp()
++            begin = time.monotonic()
++            peak = 0
++            terminal = None
++            detail = None
++            publish(started_at=started)
++            with (attempt/'stdout.log').open('w') as out, (attempt/'stderr.log').open('w') as err:
++                child = subprocess.Popen(command, cwd=spec.get('cwd', str(root)),
++                                         env=spec['environment'], stdin=subprocess.DEVNULL,
++                                         stdout=out, stderr=err, start_new_session=True)
++                while child.poll() is None:
+                     reason = stop_reason()
+                     if reason:
+-                        publish(state=reason, symbol=None, job_id=None, rss_bytes=0)
+-                        return 1
+-                    why, memory = pressure(config)
+-                    if not why:
++                        terminal, detail = reason, reason
+                         break
+-                    publish(state='waiting_memory', symbol=None, job_id=None, reason=why, rss_bytes=0)
++                    cancel = read_json(slot_dir(root, slot)/'cancel-current.json', {})
++                    if cancel.get('job_id') == identity:
++                        terminal, detail = 'RESOURCE_LIMIT', cancel
++                        break
++                    if time.monotonic()-begin >= config['job_wall_seconds']:
++                        terminal, detail = 'HARNESS_TIMEOUT', 'CLI wall limit including preprocessing'
++                        break
++                    sampled = sample_processes(descendants(os.getpid()))
++                    peak = max(peak, sampled['rss_bytes'])
++                    publish(state='running', cli_pid=child.pid, rss_bytes=sampled['rss_bytes'],
++                            peak_rss_bytes=peak, elapsed_seconds=time.monotonic()-begin)
+                     time.sleep(config['poll_seconds'])
+-                attempt = job/f'attempt-{time.time_ns()}'
+-                (attempt/'proofs').mkdir(parents=True)
+-                identity = attempt.name + f'-{index}'
+-                command = job_command(spec['command'], symbol, attempt)
+-                started = stamp()
+-                begin = time.monotonic()
+-                peak = 0
+-                terminal = None
+-                detail = None
+-                publish(state='starting_job', symbol=symbol, job_id=identity, started_at=started,
+-                        rss_bytes=0, reason=None)
+-                with (attempt/'stdout.log').open('w') as out, (attempt/'stderr.log').open('w') as err:
+-                    child = subprocess.Popen(command, cwd=spec.get('cwd', str(root)),
+-                                             env=spec['environment'], stdin=subprocess.DEVNULL,
+-                                             stdout=out, stderr=err, start_new_session=True)
+-                    while child.poll() is None:
+-                        reason = stop_reason()
+-                        if reason:
+-                            terminal, detail = reason, reason
+-                            break
+-                        cancel = read_json(directory/'cancel-current.json', {})
+-                        if cancel.get('job_id') == identity:
+-                            terminal, detail = 'RESOURCE_LIMIT', cancel
+-                            break
+-                        if time.monotonic()-begin >= config['job_wall_seconds']:
+-                            terminal, detail = 'HARNESS_TIMEOUT', 'CLI wall limit including preprocessing'
+-                            break
+-                        sampled = sample_processes(descendants(os.getpid()))
+-                        peak = max(peak, sampled['rss_bytes'])
+-                        publish(state='running', cli_pid=child.pid, rss_bytes=sampled['rss_bytes'],
+-                                peak_rss_bytes=peak, elapsed_seconds=time.monotonic()-begin)
+-                        time.sleep(config['poll_seconds'])
+-                    stop_children()
+-                    code = child.wait()
+-                    reap()
+-                elapsed = time.monotonic()-begin
+-                if terminal in ('stopped', 'deadline_reached', 'supervisor_lost'):
+-                    write_json(attempt/'interrupted.json', dict(reason=terminal, finished_at=stamp()))
+-                    publish(state=terminal, symbol=None, job_id=None, rss_bytes=0)
+-                    return 1
+-                result = dict(symbol=symbol, tool=tool, verdict=terminal, stats='-', seconds=None,
+-                              detail=detail, wall_seconds=elapsed, peak_rss_bytes=peak,
+-                              started_at=started, finished_at=stamp(), exit_code=code,
+-                              attempt=str(attempt.relative_to(root)))
+-                if terminal is None:
+-                    try:
+-                        rows = read_rows(attempt/'raw.tsv')
+-                        if code not in (0, 1) or len(rows) != 1 or (rows[0]['symbol'], rows[0]['tool']) != (symbol, tool):
+-                            raise ValueError(f'CLI exit {code}; expected one result for {symbol}/{tool}')
+-                        result.update(rows[0])
+-                    except Exception as error:
+-                        result.update(verdict='ERROR', detail=str(error))
+-                write_json(result_file, result)
+-                publish(state='between_jobs', symbol=None, job_id=None, rss_bytes=0,
+-                        last_result_at=result['finished_at'], last_result=result)
+-            publish(state='complete', symbol=None, job_id=None, rss_bytes=0)
++                stop_children()
++                code = child.wait()
++                reap()
++            elapsed = time.monotonic()-begin
++            if terminal in INTERRUPTED:
++                write_json(attempt/'interrupted.json', dict(reason=terminal, finished_at=stamp()))
++                publish(state=terminal, rss_bytes=0)
++                return 1
++            result = dict(symbol=symbol, tool=tool, verdict=terminal, stats='-', seconds=None,
++                          detail=detail, wall_seconds=elapsed, peak_rss_bytes=peak,
++                          started_at=started, finished_at=stamp(), exit_code=code,
++                          attempt=str(attempt.relative_to(root)), slot=slot, cpus=cpus)
++            if terminal == 'RESOURCE_LIMIT':
++                write_json(attempt/'resource-limit.json', result)
++                publish(state='resource_limit', rss_bytes=0)
++                return RESOURCE_EXIT
++            if terminal is None:
++                try:
++                    rows = read_rows(attempt/'raw.tsv')
++                    if code not in (0, 1) or len(rows) != 1 or (rows[0]['symbol'], rows[0]['tool']) != (symbol, tool):
++                        raise ValueError(f'CLI exit {code}; expected one result for {symbol}/{tool}')
++                    result.update(rows[0])
++                except Exception as error:
++                    result.update(verdict='ERROR', detail=str(error))
++            write_json(job/'result.json', result)
++            publish(state='finished', rss_bytes=0, last_result=result)
+             return 0
+         except Exception as error:
+             publish(state='interrupted', reason=repr(error))
+@@ -200,12 +219,143 @@ def worker(root, tool, parent_pid=None):
+             reap()
+ 
+ 
+-def collect(root, config, state, reason=None):
++def symbol_sizes(root, config):
++    sizes = {symbol: int(size) for symbol, size in
++             (line.split('\t') for line in (root/'symbols.tsv').read_text().splitlines() if line)}
++    missing = [s for s in config['symbols'] if s not in sizes]
++    if missing:
++        raise ValueError('Symbols without a size: '+', '.join(missing[:5]))
++    return sizes
++
++
++def kind_of(symbol):
++    return 'function' if symbol.startswith('$') else 'relation'
++
++
++def group_key(policy, sizes, tool, symbol):
++    buckets = policy['size_buckets']
++    return tool, kind_of(symbol), buckets[bisect.bisect_right(buckets, sizes[symbol])-1]
++
++
++def peak_samples(root, config, sizes):
++    """Measured peaks by (tool, kind, size bucket). A cancelled run's peak is only a lower bound."""
++    groups = collections.defaultdict(list)
++    for tool in config['tools']:
++        for path in (root/'tools'/tool/'jobs').glob('*/result.json'):
++            result = read_json(path)
++            if result['verdict'] != 'RESOURCE_LIMIT':
++                groups[group_key(config['memory_estimate'], sizes, tool, result['symbol'])].append(result['peak_rss_bytes'])
++    return {key: sorted(values) for key, values in groups.items()}
++
++
++def prior_peak(job):
++    """Largest peak an earlier, set-aside or cancelled attempt of this job reached."""
++    records = [*job.glob('superseded-*.json'), *job.glob('attempt-*/resource-limit.json')]
++    return max((read_json(path)['peak_rss_bytes'] for path in records), default=0)
++
++
++def estimate(policy, samples, key, prior):
++    """Expected peak RSS of one job. Borrowed evidence is capped; the job's own is not."""
++    tool, kind, bucket = key
++
++    def quantile(values):
++        return values[min(len(values)-1, int(policy['quantile']*len(values)))]
++
++    own = samples.get(key, [])
++    if len(own) >= policy['min_samples']:
++        expected = quantile(own)
++    else:
++        other = 'relation' if kind == 'function' else 'function'
++        borrowed = samples.get((tool, other, bucket), [])
++        if len(borrowed) < policy['min_samples']:
++            borrowed = sorted(v for k, values in samples.items() if k[0] == tool for v in values)
++        expected = min(quantile(borrowed) if borrowed else policy['default_bytes'],
++                       policy['fallback_cap_bytes'])
++    return max(expected, int(policy['rerun_factor']*prior))
++
++
++def build_queues(root, config, sizes):
++    """Reruns by ascending prior peak; remaining relations largest first, then shuffled functions."""
++    reruns, relations, functions = [], collections.defaultdict(list), collections.defaultdict(list)
++    for tool in config['tools']:
++        for index, symbol in enumerate(config['symbols']):
++            job = job_dir(root, tool, index)
++            if (job/'result.json').exists():
++                continue
++            if any(job.glob('superseded-*.json')):
++                reruns.append((prior_peak(job), tool, index))
++            elif kind_of(symbol) == 'relation':
++                relations[tool].append(index)
++            else:
++                functions[tool].append(index)
++    shuffle = random.Random(config['queue_seed'])
++    for tool in config['tools']:
++        relations[tool].sort(key=lambda i: -sizes[config['symbols'][i]])
++        shuffle.shuffle(functions[tool])
++
++    def interleave(per_tool):
++        lanes = [[(tool, i) for i in per_tool[tool]] for tool in config['tools']]
++        return [job for group in itertools.zip_longest(*lanes) for job in group if job]
++
++    return [(tool, index) for _, tool, index in sorted(reruns)], interleave(relations)+interleave(functions)
++
++
++def choose(candidates, expected, free, idle, busy, caps):
++    """First candidate within its tool's slot cap whose expected peak fits;
++    with every slot idle, the first such candidate regardless of memory."""
++    allowed = [job for job in candidates if busy[job[0]] < caps.get(job[0], math.inf)]
++    for job in allowed:
++        if expected(job) <= free:
++            return job
++    return allowed[0] if idle and allowed else None
++
++
++def choose_victim(states, deficit):
++    """The most recently started job whose RSS covers the deficit; else the largest.
++
++    A job cancelled to make room for a larger one is preempted, not resource
++    limited: it is requeued without counting against its retries.
++    """
++    running = [(slot, s) for slot, s in states.items() if s.get('state') == 'running']
++    if not running:
++        return None
++    largest = max(running, key=lambda item: item[1].get('rss_bytes', 0))
++    covering = [item for item in running if item[1].get('rss_bytes', 0) >= deficit]
++    victim = min(covering, key=lambda item: item[1].get('elapsed_seconds', 0)) if covering else largest
++    return victim + (victim is not largest,)
++
++
++def kill_orphans(jobs):
++    # Solver sessions of a job process that died abruptly are reparented to this
++    # subreaper; they must go before the job is retried.
++    keep = set()
++    for pid in jobs:
++        keep |= {pid, *descendants(pid)}
++    end = time.monotonic()+120
++    while time.monotonic() < end:
++        orphans = {p:i for p,i in descendants(os.getpid()).items() if p not in keep}
++        if not orphans:
++            return
++        for pid, identity in orphans.items():
++            if live_identity(pid) == identity:
++                try:
++                    os.kill(pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++        time.sleep(.5)
++        reap()
++    raise RuntimeError('Orphaned solver processes could not be stopped')
++
++
++def collect(root, config, state, reason=None, running=(), queued=(0, 0), set_aside=()):
+     per_tool = {}
+     rows = []
+-    states = {}
++    reruns = {tool: {int(p.parent.name) for p in (root/'tools'/tool/'jobs').glob('*/superseded-*.json')}
++              for tool in config['tools']}
++    busy = collections.defaultdict(list)
++    for tool, symbol in running:
++        busy[tool].append(symbol)
+     for tool in config['tools']:
+-        states[tool] = read_json(root/'tools'/tool/'state.json', {'state': 'pending'})
+         found = [read_json(f) for f in sorted((root/'tools'/tool/'jobs').glob('*/result.json'))]
+         if len({r['symbol'] for r in found}) != len(found):
+             raise ValueError('Duplicate result')
+@@ -215,20 +365,32 @@ def collect(root, config, state, reason=None):
+         counts = dict.fromkeys(VERDICTS, 0)
+         for r in found:
+             counts[r['verdict']] += 1
+-        counts.update(completed=len(found), remaining=len(config['symbols'])-len(found),
+-                      state=states[tool]['state'], symbol=states[tool].get('symbol'),
++        remaining = len(config['symbols'])-len(found)
++        counts.update(completed=len(found), remaining=remaining,
++                      state='complete' if not remaining else 'running' if busy[tool] else
++                            'queued' if state in ('running', 'waiting_memory') else state,
++                      symbol=','.join(busy[tool]) or None,
+                       solver_seconds=sum(r['seconds'] or 0 for r in found),
+                       wall_seconds=sum(r['wall_seconds'] for r in found))
+         per_tool[tool] = counts
+         rows += found
+     total = len(config['symbols'])*len(config['tools'])
++    index = {s: i for i, s in enumerate(config['symbols'])}
++    rerun_total = sum(len(v) for v in reruns.values())
++    rerun_done = sum(index[r['symbol']] in reruns[r['tool']] for r in rows)
++    groups = dict(remaining=dict(total=total-rerun_total, completed=len(rows)-rerun_done),
++                  reruns=dict(total=rerun_total, completed=rerun_done))
+     kinds = {}
+     for kind in ('relations', 'functions'):
+-        wanted = [s for s in config['symbols'] if s.startswith('$') == (kind == 'functions')]
++        wanted = {s for s in config['symbols'] if kind_of(s)+'s' == kind}
+         kinds[kind] = dict(total=len(wanted)*len(config['tools']),
+                            completed=sum(r['symbol'] in wanted for r in rows))
++    slots = {slot: read_json(slot_dir(root, slot)/'state.json', {'state': 'idle'})
++             for slot in range(len(config['slots']))}
+     summary = dict(state=state, reason=reason, updated_at=stamp(), completed=len(rows), total=total,
+-                   remaining=total-len(rows), per_tool=per_tool, workers=states, categories=kinds,
++                   remaining=total-len(rows), per_tool=per_tool, slots=slots, categories=kinds,
++                   groups=groups, queued=dict(reruns=queued[0], remaining=queued[1]),
++                   set_aside=[dict(tool=t, symbol=config['symbols'][i], reason=why) for (t, i), why in set_aside],
+                    last_result_at=max((r['finished_at'] for r in rows), default=None),
+                    deadline_at=datetime.datetime.fromtimestamp(config['deadline_epoch'],datetime.timezone(datetime.timedelta(hours=9))).isoformat(),
+                    timeout_seconds=config['timeout_seconds'], supervisor_pid=os.getpid())
+@@ -238,51 +400,36 @@ def collect(root, config, state, reason=None):
+     for tool,c in per_tool.items():
+         table.append('\t'.join([tool]+[str(c[k]) for k in columns[1:]]))
+     atomic_write(root/'summary.tsv', '\n'.join(table)+'\n')
+-    result_columns = ['symbol','tool','verdict','seconds','wall_seconds','peak_rss_bytes','finished_at']
++    result_columns = ['symbol','tool','verdict','seconds','wall_seconds','peak_rss_bytes','finished_at','slot']
+     atomic_write(root/'results.tsv', '\n'.join(['\t'.join(result_columns)]+[
+         '\t'.join(str(r.get(k, '')) for k in result_columns) for r in rows])+'\n')
+-    text = ['P4 종료성 30분 전수 측정', f"갱신: {summary['updated_at']}", f'상태: {state}',
++    lines = []
++    for slot, s in slots.items():
++        busy_now = s.get('state') == 'running'
++        lines.append(f"slot {slot} {config['slots'][slot]}: " +
++                     (f"{s['tool']} {s['symbol']} {int(s.get('elapsed_seconds', 0))}s "
++                      f"{s.get('rss_bytes', 0)/GIB:.1f}GiB" if busy_now else s.get('state', 'idle')))
++    text = [config.get('status_title', 'P4 종료성 30분 전수 측정 (CPU 슬롯 공용 배치)'),
++            f"갱신: {summary['updated_at']}", f'상태: {state}',
+             f"결과 기록: {len(rows)} / {total}", f"마지막 결과: {summary['last_result_at']}",
+-            f"마감: {summary['deadline_at']}", 'solver 제한: 1800초; 전처리 포함 외부 제한: 2400초',
++            f"마감: {summary['deadline_at']}",
++            config.get('status_limits', 'solver 제한: 1800초; 전처리 포함 외부 제한: 2400초'),
++            f"남은 측정: {groups['remaining']['completed']} / {groups['remaining']['total']} (대기 {queued[1]})",
++            f"재측정: {groups['reruns']['completed']} / {groups['reruns']['total']} (대기 {queued[0]})",
+             f"relation: {kinds['relations']['completed']} / {kinds['relations']['total']}",
+             f"function: {kinds['functions']['completed']} / {kinds['functions']['total']}",
+-            'RESOURCE_LIMIT: 전체 메모리 여유 부족으로 해당 검사 중단; 도구의 판정이 아님.',
++            *lines,
++            'RESOURCE_LIMIT: 가장 큰 작업으로서 메모리 감시에 걸려 재시도 후에도 중단된 검사; 도구의 판정이 아님.',
+             'TIMEOUT/MAYBE는 미증명. RSS는 표본 합이며 공유 페이지 중복 가능.',
+             '원본: tools/<tool>/jobs/<index>/result.json 및 attempt-*/raw.tsv, 로그, proofs.', '', *table]
++    if set_aside:
++        text.append('보류: '+', '.join(f"{t}/{config['symbols'][i]} ({why})" for (t, i), why in set_aside))
+     if reason:
+         text.append(str(reason))
+     atomic_write(root/'STATUS.txt', '\n'.join(text)+'\n')
+     return summary
+ 
+ 
+-def kill_orphans(workers):
+-    # Solver sessions of a worker that died abruptly are reparented to this
+-    # subreaper; they must go before the job is retried.
+-    keep = set()
+-    for pid in workers:
+-        keep |= {pid, *descendants(pid)}
+-    end = time.monotonic()+120
+-    while time.monotonic() < end:
+-        orphans = {p:i for p,i in descendants(os.getpid()).items() if p not in keep}
+-        if not orphans:
+-            return
+-        for pid, identity in orphans.items():
+-            if live_identity(pid) == identity:
+-                try:
+-                    os.kill(pid, signal.SIGKILL)
+-                except ProcessLookupError:
+-                    pass
+-        time.sleep(.5)
+-        reap()
+-    raise RuntimeError('Orphaned solver processes could not be stopped')
+-
+-
+-def choose_victim(states):
+-    candidates = [(s.get('rss_bytes', 0), tool, s) for tool,s in states.items()
+-                  if s.get('state') == 'running' and s.get('job_id')]
+-    return max(candidates, default=None, key=lambda item: item[0])
+-
+-
+ def supervise(root):
+     with (root/'supervisor.lock').open('a') as lock:
+         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+@@ -290,8 +437,6 @@ def supervise(root):
+         os.sched_setaffinity(0, config['monitor_cpus'])
+         become_subreaper()
+         stopped = False
+-        processes = {}
+-        streams = []
+ 
+         def stop(*_):
+             nonlocal stopped
+@@ -302,122 +447,167 @@ def supervise(root):
+         if time.time() >= config['deadline_epoch'] or (root/'stop.request').exists():
+             collect(root, config, 'deadline_reached' if time.time() >= config['deadline_epoch'] else 'stopped')
+             return 1
+-        for tool in config['tools']:
+-            old = read_json(root/'tools'/tool/'state.json', {})
++        for slot in range(len(config['slots'])):
++            old = read_json(slot_dir(root, slot)/'state.json', {})
+             if old.get('pid') and live_identity(old['pid']) == old.get('start_ticks'):
+-                raise RuntimeError('Previous worker still alive: '+tool)
++                raise RuntimeError(f'Previous job still alive in slot {slot}')
++            slot_dir(root, slot).mkdir(parents=True, exist_ok=True)
++        policy = config['memory_estimate']
++        sizes = symbol_sizes(root, config)
++        reruns, remaining = build_queues(root, config, sizes)
++        is_rerun = set(reruns)
++        samples, sampled_at, expectations = peak_samples(root, config, sizes), time.monotonic(), {}
++        running = {}
++        crashes = collections.Counter()
++        set_aside = {}
+         terminal = None
+         reason = None
+         pending_cancel = None
+         published = 0
+-        crashes = {}
+-        restart_at = {}
+-        abandoned = []
+-        max_restarts = config.get('max_worker_restarts', 3)
+-        delay = config.get('restart_delay_seconds', 30)
+-
+-        def completed(tool):
+-            return len(list((root/'tools'/tool/'jobs').glob('*/result.json')))
+-
+-        def spawn(tool):
+-            directory = root/'tools'/tool
+-            directory.mkdir(parents=True, exist_ok=True)
+-            log = (directory/'worker.log').open('a')
+-            streams.append(log)
+-            processes[tool] = subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()),
+-                                                str(root), '--worker', tool, '--parent-pid', str(os.getpid())],
+-                                               stdout=log, stderr=log, stdin=subprocess.DEVNULL,
+-                                               start_new_session=True)
+-
+-        def worker_event(**event):
++
++        def expected(job):
++            if job not in expectations:
++                tool, index = job
++                expectations[job] = estimate(policy, samples, group_key(policy, sizes, tool, config['symbols'][index]),
++                                             prior_peak(job_dir(root, tool, index)))
++            return expectations[job]
++
++        def requeue(job):
++            expectations.pop(job, None)
++            (reruns if job in is_rerun else remaining).insert(0, job)
++
++        def event(**fields):
+             with (root/'worker-events.jsonl').open('a') as log:
+-                log.write(json.dumps(dict(at=stamp(), **event), ensure_ascii=False)+'\n');log.flush()
++                log.write(json.dumps(dict(at=stamp(), **fields), ensure_ascii=False)+'\n')
++
++        def spawn(slot, job):
++            tool, index = job
++            with (slot_dir(root, slot)/'worker.log').open('a') as log:
++                return subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()), str(root),
++                                         '--job', tool, str(index), '--slot', str(slot),
++                                         '--parent-pid', str(os.getpid())],
++                                        stdout=log, stderr=log, stdin=subprocess.DEVNULL,
++                                        start_new_session=True)
++
++        def publish_state(state, why=None):
++            collect(root, config, state, why,
++                    running=[(t, config['symbols'][i]) for t, i in (r['job'] for r in running.values())],
++                    queued=(len(reruns), len(remaining)), set_aside=list(set_aside.items()))
+ 
+         try:
+-            for tool in config['tools']:
+-                spawn(tool)
+             while True:
+-                codes = {t:p.poll() for t,p in processes.items()}
+-                states = {t:read_json(root/'tools'/t/'state.json', {}) for t in processes}
+                 if stopped or (root/'stop.request').exists():
+-                    terminal,reason = 'stopped','stop requested'
++                    terminal, reason = 'stopped', 'stop requested'
+                 elif time.time() >= config['deadline_epoch']:
+-                    terminal,reason = 'deadline_reached','absolute deadline'
+-                for tool,code in codes.items():
+-                    if terminal or code in (None, 0) or tool in restart_at or tool in abandoned:
++                    terminal, reason = 'deadline_reached', 'absolute deadline'
++                if terminal:
++                    break
++                for slot, run in list(running.items()):
++                    code = run['process'].poll()
++                    if code is None:
++                        continue
++                    del running[slot]
++                    tool, index = job = run['job']
++                    directory = job_dir(root, tool, index)
++                    if (directory/'result.json').exists():
+                         continue
+-                    if states[tool].get('state') in WORKER_FINAL_STATES:
++                    attempts = sorted(directory.glob('attempt-*'))
++                    latest = attempts[-1] if attempts else None
++                    if code == RESOURCE_EXIT and latest and (latest/'resource-limit.json').exists():
++                        record = read_json(latest/'resource-limit.json')
++                        limited = sum(not read_json(p)['detail'].get('preempted')
++                                      for p in directory.glob('attempt-*/resource-limit.json'))
++                        if limited > policy['resource_retries']:
++                            write_json(directory/'result.json', record)
++                        else:
++                            event(action='requeue_after_preemption' if record['detail'].get('preempted')
++                                  else 'requeue_after_resource_limit', tool=tool, symbol=record['symbol'],
++                                  peak_rss_bytes=record['peak_rss_bytes'])
++                            requeue(job)
+                         continue
+-                    kill_orphans([p.pid for p in processes.values() if p.poll() is None])
+-                    done = completed(tool)
+-                    count = crashes.get(tool, (0, done))
+-                    count = (count[0]+1, done) if count[1] == done else (1, done)
+-                    crashes[tool] = count
+-                    event = dict(tool=tool, exit_code=code, worker_state=states[tool].get('state'),
+-                                 symbol=states[tool].get('symbol'), reason=states[tool].get('reason'),
+-                                 consecutive_crashes=count[0])
+-                    if count[0] > max_restarts:
+-                        abandoned.append(tool)
+-                        worker_event(action='abandon', **event)
++                    interrupted = read_json(latest/'interrupted.json', {}) if latest else {}
++                    if interrupted.get('reason') == 'stopped':
++                        set_aside[job] = 'stopped by operator'
++                        event(action='hold', tool=tool, symbol=config['symbols'][index], exit_code=code)
++                        continue
++                    kill_orphans([r['process'].pid for r in running.values()])
++                    crashes[job] += 1
++                    if crashes[job] > config['max_job_restarts']:
++                        set_aside[job] = 'repeated crashes'
++                        event(action='abandon', tool=tool, symbol=config['symbols'][index], exit_code=code)
+                     else:
+-                        restart_at[tool] = time.monotonic()+delay
+-                        worker_event(action='restart', **event)
+-                for tool,when in list(restart_at.items()):
+-                    if not terminal and time.monotonic() >= when:
+-                        del restart_at[tool]
+-                        spawn(tool)
+-                        codes[tool] = None
+-                why,memory = pressure(config)
+-                if pending_cancel:
+-                    tool,identity = pending_cancel
+-                    if states[tool].get('job_id') != identity or codes[tool] is not None:
+-                        pending_cancel = None
+-                if why and not terminal and not pending_cancel:
+-                    victim = choose_victim({t:s for t,s in states.items() if codes[t] is None})
++                        event(action='restart', tool=tool, symbol=config['symbols'][index], exit_code=code,
++                              consecutive_crashes=crashes[job])
++                        requeue(job)
++                why, memory = pressure(config)
++                states = {slot: read_json(slot_dir(root, slot)/'state.json', {}) for slot in running}
++                current = {slot: s for slot, s in states.items()
++                           if (s.get('tool'), s.get('index')) == running[slot]['job']}
++                if pending_cancel and current.get(pending_cancel[0], {}).get('job_id') != pending_cancel[1]:
++                    pending_cancel = None
++                if why and not pending_cancel:
++                    deficit = max(0, -memory_headroom(memory, config['memory_guard'])) + policy['preempt_margin_bytes']
++                    victim = choose_victim(current, deficit)
+                     if victim:
+-                        _,tool,s = victim
+-                        request = dict(job_id=s['job_id'],symbol=s['symbol'],reason=why,
+-                                       requested_at=stamp(),system_memory=memory,rss_bytes=s['rss_bytes'])
+-                        write_json(root/'tools'/tool/'cancel-current.json', request)
++                        slot, s, preempted = victim
++                        request = dict(job_id=s['job_id'], tool=s['tool'], symbol=s['symbol'], reason=why,
++                                       preempted=preempted, deficit_bytes=deficit,
++                                       requested_at=stamp(), system_memory=memory, rss_bytes=s['rss_bytes'])
++                        write_json(slot_dir(root, slot)/'cancel-current.json', request)
+                         with (root/'resource-events.jsonl').open('a') as log:
+-                            log.write(json.dumps(dict(tool=tool,**request))+'\n');log.flush()
+-                        pending_cancel = tool,s['job_id']
+-                if terminal:
+-                    for p in processes.values():
+-                        if p.poll() is None:
+-                            p.terminate()
+-                    break
+-                if not restart_at and all(code is not None for code in codes.values()):
+-                    summary = collect(root,config,'complete')
+-                    terminal = 'complete' if summary['remaining']==0 else 'interrupted'
+-                    if abandoned:
+-                        reason = 'workers abandoned after repeated crashes: '+', '.join(abandoned)
+-                    elif terminal == 'interrupted':
+-                        reason = 'every worker exited with jobs remaining'
++                            log.write(json.dumps(dict(slot=slot, **request))+'\n')
++                        pending_cancel = slot, s['job_id']
++                if not why:
++                    free = memory_headroom(memory, config['memory_guard']) - sum(
++                        max(0, run['expected'] - current.get(slot, {}).get('rss_bytes', 0))
++                        for slot, run in running.items())
++                    for slot in range(len(config['slots'])):
++                        if slot in running:
++                            continue
++                        rerunning = sum(r['job'] in is_rerun for r in running.values())
++                        candidates = remaining + (reruns if rerunning < policy['rerun_slots'] else [])
++                        busy = collections.Counter(r['job'][0] for r in running.values())
++                        job = choose(candidates, expected, free, not running, busy, config['tool_slots'])
++                        if job is None:
++                            break
++                        (reruns if job in is_rerun else remaining).remove(job)
++                        running[slot] = dict(process=spawn(slot, job), job=job, expected=expected(job))
++                        free -= expected(job)
++                if not running and not reruns and not remaining:
++                    terminal = 'complete' if not set_aside else 'interrupted'
++                    reason = 'jobs set aside: '+str(len(set_aside)) if set_aside else None
+                     break
++                if time.monotonic()-sampled_at >= policy['refresh_seconds']:
++                    samples, sampled_at = peak_samples(root, config, sizes), time.monotonic()
++                    expectations.clear()
+                 if time.monotonic()-published >= config['publish_seconds']:
+-                    collect(root,config,'waiting_memory' if why else 'running',why)
++                    publish_state('waiting_memory' if why else 'running', why)
+                     published = time.monotonic()
+                 time.sleep(config['poll_seconds'])
+         finally:
+-            for p in processes.values():
+-                if p.poll() is None:p.terminate()
++            for run in running.values():
++                if run['process'].poll() is None:
++                    run['process'].terminate()
+             end = time.monotonic()+8
+-            while any(p.poll() is None for p in processes.values()) and time.monotonic()<end:
++            while any(r['process'].poll() is None for r in running.values()) and time.monotonic() < end:
+                 time.sleep(.05)
+             stop_children()
+-            for p in processes.values():p.wait()
++            for run in running.values():
++                run['process'].wait()
+             reap()
+-            for stream in streams:stream.close()
+-            collect(root,config,terminal or 'interrupted',reason)
++            running.clear()
++            publish_state(terminal or 'interrupted', reason)
+         return 0 if terminal == 'complete' else 1
+ 
+ 
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('root', type=Path)
+-    parser.add_argument('--worker')
++    parser.add_argument('--job', nargs=2, metavar=('TOOL', 'INDEX'))
++    parser.add_argument('--slot', type=int)
+     parser.add_argument('--parent-pid', type=int)
+     args = parser.parse_args()
+     root = args.root.resolve()
+-    raise SystemExit(worker(root,args.worker,args.parent_pid) if args.worker else supervise(root))
++    if args.job:
++        raise SystemExit(run_job(root, args.job[0], int(args.job[1]), args.slot, args.parent_pid))
++    raise SystemExit(supervise(root))
+diff --git a/sweeps/termination_parallel_resources.py b/sweeps/termination_parallel_resources.py
+index 231b5a8c..ed7d7a1a 100644
+--- a/sweeps/termination_parallel_resources.py
++++ b/sweeps/termination_parallel_resources.py
+@@ -100,6 +100,16 @@ def system_memory_snapshot():
+                 host_available_bytes=available)
+ 
+ 
++def memory_headroom(memory, policy):
++    """Bytes that can still be committed before memory_guard_reason fires."""
++    room = memory['host_available_bytes'] - policy['host_reserve_bytes']
++    if memory['cgroup_max_bytes'] is not None:
++        working = max(0, memory['cgroup_current_bytes'] - memory['inactive_file_bytes']
++                      - memory['slab_reclaimable_bytes'])
++        room = min(room, memory['cgroup_max_bytes'] - working - policy['cgroup_reserve_bytes'])
++    return room
++
++
+ def memory_guard_reason(memory, policy):
+     if memory['host_available_bytes'] < policy['host_reserve_bytes']:
+         return 'host available memory below reserve'
+diff --git a/sweeps/test_termination_full.py b/sweeps/test_termination_full.py
+index 685e83d9..94e99df1 100644
+--- a/sweeps/test_termination_full.py
++++ b/sweeps/test_termination_full.py
+@@ -1,3 +1,4 @@
++import collections
+ import json
+ import os
+ from pathlib import Path
+@@ -8,6 +9,9 @@ import time
+ import unittest
+ 
+ SCRIPT = Path(__file__).with_name('termination_full.py')
++sys.path.insert(0, str(SCRIPT.parent))
++import termination_full as full  # noqa: E402
++
+ FAKE = '''import pathlib,sys,time,subprocess
+ a=sys.argv
+ s=a[a.index('--symbol')+1]
+@@ -31,177 +35,301 @@ p.write_text('# spectec-termination-v1\\ttest\\n'+f'{s}\\t{t}\\t{v}\\t-\\t0.01\\
+ sys.exit(1 if s == 'bad' else 0)
+ '''
+ 
++POLICY = dict(quantile=.9, min_samples=2, default_bytes=4, fallback_cap_bytes=20,
++              rerun_factor=1.25, size_buckets=[0, 100, 1000], resource_retries=1,
++              rerun_slots=1, refresh_seconds=.2, preempt_margin_bytes=1)
++
+ 
+ class FullSweepTests(unittest.TestCase):
+     def setUp(self):
+         self.temp = tempfile.TemporaryDirectory()
+         self.root = Path(self.temp.name)
+-        fake = self.root/'fake.py'
+-        fake.write_text(FAKE)
++        self.fake = self.root/'fake.py'
++        self.fake.write_text(FAKE)
+         cpus = sorted(os.sched_getaffinity(0))
+         self.config = dict(symbols=['bad', 'crash', 'good'], timeout_seconds=1800,
+-                          job_wall_seconds=30, deadline_epoch=time.time()+40,
+-                          poll_seconds=.05, publish_seconds=.05,
+-                          memory_guard={'cgroup_reserve_bytes': 1, 'host_reserve_bytes': 1},
+-                          restart_delay_seconds=.1,
+-                          monitor_cpus=cpus, tools={name:dict(cpus=cpus,environment=dict(os.environ),
+-                          command=[sys.executable,str(fake),'termination','--tool',name,'--timeout','1800','--all'])
+-                          for name in ['a','b']})
+-        self.children=[]
++                           job_wall_seconds=30, deadline_epoch=time.time()+40,
++                           poll_seconds=.05, publish_seconds=.05,
++                           memory_guard={'cgroup_reserve_bytes': 1, 'host_reserve_bytes': 1},
++                           memory_estimate=dict(POLICY, default_bytes=1, fallback_cap_bytes=1),
++                           queue_seed=0, max_job_restarts=3, monitor_cpus=cpus, slots=[cpus, cpus],
++                           tool_slots={},
++                           tools={name: self.tool(name) for name in ['a', 'b']})
++        self.children = []
++
++    def tool(self, name, command=None):
++        return dict(environment=dict(os.environ),
++                    command=command or [sys.executable, str(self.fake), 'termination', '--tool', name,
++                                        '--timeout', '1800', '--all'])
+ 
+     def tearDown(self):
+         for p in self.children:
+             if p.poll() is None:
+                 p.terminate()
+-                try:p.wait(timeout=8)
+-                except subprocess.TimeoutExpired:p.kill();p.wait()
++                try:
++                    p.wait(timeout=8)
++                except subprocess.TimeoutExpired:
++                    p.kill()
++                    p.wait()
+         self.temp.cleanup()
+ 
+-    def start(self, worker=None):
+-        self.assertTrue(SCRIPT.exists(), 'per-job supervisor has not been implemented')
++    def start(self):
+         (self.root/'config.json').write_text(json.dumps(self.config))
+-        args=[sys.executable,'-B',str(SCRIPT),str(self.root)]
+-        if worker:args+=['--worker',worker]
+-        p=subprocess.Popen(args,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True)
++        (self.root/'symbols.tsv').write_text(''.join(f'{s}\t1\n' for s in self.config['symbols']))
++        p = subprocess.Popen([sys.executable, '-B', str(SCRIPT), str(self.root)],
++                             stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+         self.children.append(p)
+         return p
+ 
+-    def finish(self,p,code=0):
+-        _,err=p.communicate(timeout=20)
+-        self.assertEqual(p.returncode,code,err)
+-
+-    def wait_state(self,tool,predicate):
+-        f=self.root/'tools'/tool/'state.json'
+-        end=time.monotonic()+10
+-        while time.monotonic()<end:
+-            if f.exists():
+-                s=json.loads(f.read_text())
+-                if predicate(s):return s
++    def finish(self, p, code=0):
++        _, err = p.communicate(timeout=30)
++        self.assertEqual(p.returncode, code, err)
++
++    def wait_slot(self, predicate):
++        end = time.monotonic()+10
++        while time.monotonic() < end:
++            for f in self.root.glob('slots/*/state.json'):
++                try:
++                    s = json.loads(f.read_text())
++                except (json.JSONDecodeError, FileNotFoundError):
++                    continue
++                if predicate(s):
++                    return int(f.parent.name), s
+             time.sleep(.05)
+-        self.fail('state not reached')
++        self.fail('slot state not reached')
+ 
+-    def rows(self,tool):
++    def cancel(self, slot, s, **fields):
++        (self.root/'slots'/str(slot)/'cancel-current.json').write_text(
++            json.dumps(dict(job_id=s['job_id'], reason='test pressure', **fields)))
++
++    def rows(self, tool):
+         return [json.loads(f.read_text()) for f in sorted((self.root/'tools'/tool/'jobs').glob('*/result.json'))]
+ 
++    def events(self):
++        return [json.loads(l) for l in (self.root/'worker-events.jsonl').read_text().splitlines()]
++
++    def progress(self):
++        return json.loads((self.root/'progress.json').read_text())
++
+     def test_errors_do_not_stop_other_jobs_or_tools(self):
+         self.finish(self.start())
+-        for t in ['a','b']:
+-            self.assertEqual([r['verdict'] for r in self.rows(t)],['ERROR','ERROR','YES'])
+-        s=json.loads((self.root/'progress.json').read_text())
+-        self.assertEqual((s['state'],s['completed'],s['total']),('complete',6,6))
+-
+-    def test_resource_cancel_is_one_job_and_cleans_descendants(self):
+-        self.config['symbols']=['hang','good']
+-        p=self.start(worker='a')
+-        s=self.wait_state('a',lambda s:s.get('symbol')=='hang' and s.get('rss_bytes',0)>0)
+-        request=self.root/'tools/a/cancel-current.json'
+-        request.write_text(json.dumps(dict(job_id=s['job_id'],reason='test pressure')))
++        for t in ['a', 'b']:
++            self.assertEqual([r['verdict'] for r in self.rows(t)], ['ERROR', 'ERROR', 'YES'])
++            self.assertEqual({r['slot'] for r in self.rows(t)} <= {0, 1}, True)
++        s = self.progress()
++        self.assertEqual((s['state'], s['completed'], s['total']), ('complete', 6, 6))
++
++    def test_resource_cancel_requeues_once(self):
++        self.config.update(symbols=['once'], tools={'a': self.tool('a')})
++        p = self.start()
++        slot, s = self.wait_slot(lambda s: s.get('state') == 'running' and s.get('rss_bytes', 0) > 0)
++        self.cancel(slot, s)
+         self.finish(p)
+-        self.assertEqual([r['verdict'] for r in self.rows('a')],['RESOURCE_LIMIT','YES'])
+-        pid=int(next((self.root/'tools/a/jobs').glob('*/attempt-*/child.pid')).read_text())
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['YES'])
++        self.assertEqual(len(list(self.root.glob('tools/a/jobs/0000/attempt-*/resource-limit.json'))), 1)
++        self.assertEqual([e['action'] for e in self.events()], ['requeue_after_resource_limit'])
++        pid = int(next(self.root.glob('tools/a/jobs/*/attempt-*/child.pid')).read_text())
+         self.assertFalse(Path(f'/proc/{pid}').exists())
+ 
++    def test_resource_cancel_is_recorded_after_retries(self):
++        self.config.update(symbols=['hang'], tools={'a': self.tool('a')})
++        self.config['memory_estimate']['resource_retries'] = 0
++        p = self.start()
++        slot, s = self.wait_slot(lambda s: s.get('state') == 'running' and s.get('rss_bytes', 0) > 0)
++        self.cancel(slot, s)
++        self.finish(p)
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['RESOURCE_LIMIT'])
++        pid = int(next(self.root.glob('tools/a/jobs/*/attempt-*/child.pid')).read_text())
++        self.assertFalse(Path(f'/proc/{pid}').exists())
++
++    def test_preemption_is_requeued_without_counting(self):
++        self.config.update(symbols=['once'], tools={'a': self.tool('a')})
++        self.config['memory_estimate']['resource_retries'] = 0
++        p = self.start()
++        slot, s = self.wait_slot(lambda s: s.get('state') == 'running' and s.get('rss_bytes', 0) > 0)
++        self.cancel(slot, s, preempted=True)
++        self.finish(p)
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['YES'])
++        self.assertEqual([e['action'] for e in self.events()], ['requeue_after_preemption'])
++
++    def test_tool_slot_cap_keeps_one_job_of_that_tool(self):
++        self.config.update(symbols=['hang', 'good'], tools={'a': self.tool('a')}, tool_slots={'a': 1})
++        p = self.start()
++        self.wait_slot(lambda s: s.get('symbol') == 'hang' and s.get('state') == 'running')
++        time.sleep(1)
++        self.assertEqual(self.rows('a'), [])
++        (self.root/'stop.request').touch()
++        self.finish(p, 1)
++
+     def test_stale_cancel_does_not_cancel_next_job(self):
+-        self.config['symbols']=['good']
+-        d=self.root/'tools/a';d.mkdir(parents=True)
+-        (d/'cancel-current.json').write_text(json.dumps(dict(job_id='obsolete',reason='old')))
+-        self.finish(self.start(worker='a'))
+-        self.assertEqual(self.rows('a')[0]['verdict'],'YES')
++        self.config.update(symbols=['good'], tools={'a': self.tool('a')})
++        for slot in (0, 1):
++            d = self.root/'slots'/str(slot)
++            d.mkdir(parents=True)
++            (d/'cancel-current.json').write_text(json.dumps(dict(job_id='obsolete', reason='old')))
++        self.finish(self.start())
++        self.assertEqual(self.rows('a')[0]['verdict'], 'YES')
+ 
+     def test_external_wall_limit_records_then_continues(self):
+-        self.config['symbols']=['hang','good'];self.config['job_wall_seconds']=.3
+-        self.finish(self.start(worker='a'))
+-        self.assertEqual([r['verdict'] for r in self.rows('a')],['HARNESS_TIMEOUT','YES'])
++        self.config.update(symbols=['hang', 'good'], job_wall_seconds=.3)
++        self.finish(self.start())
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['HARNESS_TIMEOUT', 'YES'])
+ 
+     def test_global_stop_leaves_current_unmeasured(self):
+-        self.config['symbols']=['hang','good']
+-        p=self.start()
+-        self.wait_state('a',lambda s:s.get('symbol')=='hang')
++        self.config['symbols'] = ['hang', 'good']
++        p = self.start()
++        self.wait_slot(lambda s: s.get('symbol') == 'hang' and s.get('state') == 'running')
+         (self.root/'stop.request').touch()
+-        self.finish(p,1)
+-        self.assertEqual(self.rows('a'),[])
+-        self.assertEqual(json.loads((self.root/'progress.json').read_text())['state'],'stopped')
++        self.finish(p, 1)
++        self.assertEqual(self.rows('a'), [])
++        self.assertEqual(self.progress()['state'], 'stopped')
+ 
+     def test_deadline_launches_nothing(self):
+-        self.config['deadline_epoch']=time.time()-1
+-        self.finish(self.start(),1)
++        self.config['deadline_epoch'] = time.time()-1
++        self.finish(self.start(), 1)
+         self.assertFalse(any(self.root.glob('tools/*/jobs/*/result.json')))
+-        self.assertEqual(json.loads((self.root/'progress.json').read_text())['state'],'deadline_reached')
++        self.assertEqual(self.progress()['state'], 'deadline_reached')
+ 
+     def test_resume_skips_complete_and_rejects_config_change(self):
+-        p=self.start();self.finish(p)
+-        f=next(self.root.glob('tools/a/jobs/*/result.json'));before=f.stat().st_mtime_ns
+         self.finish(self.start())
+-        self.assertEqual(f.stat().st_mtime_ns,before)
+-        self.config['timeout_seconds']=12
+-        p=self.start();self.finish(p,1)
+-
+-    def test_worker_stopped_by_operator_is_not_restarted_and_others_continue(self):
+-        self.config['symbols']=['hang']
+-        p=self.start()
+-        s=self.wait_state('a',lambda s:s.get('symbol')=='hang')
+-        os.kill(s['pid'],15)
+-        self.wait_state('a',lambda s:s.get('state')=='stopped')
+-        b=self.wait_state('b',lambda s:s.get('state')=='running')
+-        time.sleep(3)
+-        self.assertEqual(p.poll(),None)
+-        self.assertEqual(json.loads((self.root/'tools/b/state.json').read_text())['state'],'running')
+-        self.assertEqual(json.loads((self.root/'tools/a/state.json').read_text())['pid'],s['pid'])
+-        os.kill(b['pid'],15)
+-        self.finish(p,1)
+-        self.assertEqual(json.loads((self.root/'progress.json').read_text())['state'],'interrupted')
+-
+-    def test_crashed_worker_restarts_without_stopping_others(self):
+-        self.config['symbols']=['once','good']
+-        seen=self.root/'tools/b/jobs/0000';seen.mkdir(parents=True);(seen/'seen').touch()
+-        p=self.start()
+-        s=self.wait_state('a',lambda s:s.get('symbol')=='once' and s.get('state')=='running')
+-        child=self.wait_child('a')
+-        os.kill(s['pid'],9)
++        f = next(self.root.glob('tools/a/jobs/*/result.json'))
++        before = f.stat().st_mtime_ns
++        self.finish(self.start())
++        self.assertEqual(f.stat().st_mtime_ns, before)
++        self.config['timeout_seconds'] = 12
++        self.finish(self.start(), 1)
++
++    def test_superseded_result_is_measured_again(self):
++        self.config['symbols'] = ['good']
++        self.finish(self.start())
++        job = self.root/'tools/a/jobs/0000'
++        (job/'result.json').rename(job/'superseded-test.json')
++        self.finish(self.start())
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['YES'])
++        s = self.progress()
++        self.assertEqual((s['groups']['reruns'], s['groups']['remaining']['completed']),
++                         ({'total': 1, 'completed': 1}, 1))
++
++    def test_job_stopped_by_operator_is_held_and_others_continue(self):
++        self.config['symbols'] = ['hang']
++        p = self.start()
++        _, a = self.wait_slot(lambda s: s.get('tool') == 'a' and s.get('state') == 'running')
++        _, b = self.wait_slot(lambda s: s.get('tool') == 'b' and s.get('state') == 'running')
++        os.kill(a['pid'], 15)
++        self.wait_slot(lambda s: s.get('tool') == 'a' and s.get('state') == 'stopped')
++        time.sleep(1)
++        self.assertIsNone(p.poll())
++        self.assertEqual(self.wait_slot(lambda s: s.get('tool') == 'a')[1]['job_id'], a['job_id'])
++        os.kill(b['pid'], 15)
++        self.finish(p, 1)
++        s = self.progress()
++        self.assertEqual((s['state'], len(s['set_aside'])), ('interrupted', 2))
++        self.assertEqual([e['action'] for e in self.events()], ['hold', 'hold'])
++
++    def test_crashed_job_is_retried_without_stopping_others(self):
++        self.config['symbols'] = ['once', 'good']
++        seen = self.root/'tools/b/jobs/0000'
++        seen.mkdir(parents=True)
++        (seen/'seen').touch()
++        p = self.start()
++        _, s = self.wait_slot(lambda s: s.get('tool') == 'a' and s.get('symbol') == 'once'
++                              and s.get('state') == 'running')
++        child = self.wait_child('a')
++        os.kill(s['pid'], 9)
+         self.finish(p)
+-        for t in ['a','b']:
+-            self.assertEqual([r['verdict'] for r in self.rows(t)],['YES','YES'])
++        for t in ['a', 'b']:
++            self.assertEqual([r['verdict'] for r in self.rows(t)], ['YES', 'YES'])
+         self.assertFalse(Path(f'/proc/{child}').exists())
+-        events=[json.loads(l) for l in (self.root/'worker-events.jsonl').read_text().splitlines()]
+-        self.assertEqual([(e['tool'],e['action']) for e in events],[('a','restart')])
+-        self.assertEqual(json.loads((self.root/'progress.json').read_text())['state'],'complete')
+-
+-    def test_repeatedly_crashing_worker_is_abandoned_alone(self):
+-        self.config['symbols']=['good','good2']
+-        job=self.root/'tools/a/jobs/0000';job.mkdir(parents=True)
+-        (job/'result.json').write_text(json.dumps(dict(symbol='good2',tool='a',verdict='YES',
+-                                                       seconds=0,wall_seconds=0,finished_at='x')))
+-        p=self.start()
+-        self.finish(p,1)
+-        self.assertEqual([r['verdict'] for r in self.rows('b')],['YES','YES'])
+-        events=[json.loads(l) for l in (self.root/'worker-events.jsonl').read_text().splitlines()]
+-        self.assertEqual([e['action'] for e in events],['restart']*3+['abandon'])
+-        s=json.loads((self.root/'progress.json').read_text())
+-        self.assertEqual(s['state'],'interrupted')
+-        self.assertIn('a',s['reason'])
+-
+-    def wait_child(self,tool):
+-        end=time.monotonic()+10
+-        while time.monotonic()<end:
+-            found=list((self.root/'tools'/tool/'jobs').glob('*/attempt-*/child.pid'))
+-            if found and found[0].read_text():return int(found[0].read_text())
++        self.assertEqual([(e['tool'], e['action']) for e in self.events()], [('a', 'restart')])
++        self.assertEqual(self.progress()['state'], 'complete')
++
++    def test_repeatedly_crashing_job_is_set_aside_alone(self):
++        self.config.update(symbols=['good'], tools={'a': self.tool('a'),
++                                                    'c': self.tool('c', ['/nonexistent/solver'])})
++        self.finish(self.start(), 1)
++        self.assertEqual([r['verdict'] for r in self.rows('a')], ['YES'])
++        self.assertEqual([e['action'] for e in self.events()], ['restart']*3+['abandon'])
++        s = self.progress()
++        self.assertEqual((s['state'], s['set_aside'][0]['tool']), ('interrupted', 'c'))
++
++    def wait_child(self, tool):
++        end = time.monotonic()+10
++        while time.monotonic() < end:
++            found = list((self.root/'tools'/tool/'jobs').glob('*/attempt-*/child.pid'))
++            if found and found[0].read_text():
++                return int(found[0].read_text())
+             time.sleep(.05)
+         self.fail('child not started')
+ 
+-    def test_supervisor_sigkill_stops_workers_without_results(self):
+-        self.config['symbols']=['hang']
+-        p=self.start()
+-        states=[self.wait_state(t,lambda s:s.get('state')=='running') for t in ['a','b']]
++    def test_supervisor_sigkill_stops_jobs_without_results(self):
++        self.config['symbols'] = ['hang']
++        p = self.start()
++        states = [self.wait_slot(lambda s, t=t: s.get('tool') == t and s.get('state') == 'running')[1]
++                  for t in ['a', 'b']]
+         try:
+-            p.kill();p.wait()
+-            for tool in ['a','b']:
+-                self.wait_state(tool,lambda s:s.get('state')=='supervisor_lost')
+-                self.assertEqual(self.rows(tool),[])
++            p.kill()
++            p.wait()
++            for tool in ['a', 'b']:
++                self.wait_slot(lambda s, t=tool: s.get('tool') == t and s.get('state') == 'supervisor_lost')
++                self.assertEqual(self.rows(tool), [])
+         finally:
+             for s in states:
+-                try:os.kill(s['pid'],15)
+-                except ProcessLookupError:pass
++                try:
++                    os.kill(s['pid'], 15)
++                except ProcessLookupError:
++                    pass
+             time.sleep(2.5)
+ 
+ 
+-if __name__=='__main__': unittest.main()
++class SchedulingTests(unittest.TestCase):
++    def test_choose_takes_first_fitting_job_within_caps_and_starts_one_when_idle(self):
++        need = {('t', 'big'): 30, ('t', 'small'): 2, ('u', 'mid'): 10, ('u', 'tiny'): 1}.get
++        idle, busy = collections.Counter(), collections.Counter(u=1)
++        jobs = [('t', 'big'), ('u', 'tiny'), ('t', 'small'), ('u', 'mid')]
++        self.assertEqual(full.choose(jobs, need, 12, False, idle, {}), ('u', 'tiny'))
++        self.assertEqual(full.choose(jobs, need, 12, False, busy, {'u': 1}), ('t', 'small'))
++        self.assertIsNone(full.choose([('t', 'big')], need, 12, False, idle, {}))
++        self.assertEqual(full.choose(jobs, need, 0, True, busy, {'u': 1}), ('t', 'big'))
++        self.assertIsNone(full.choose([('u', 'mid')], need, 99, True, busy, {'u': 1}))
++
++    def test_victim_is_youngest_job_covering_the_deficit_else_largest(self):
++        states = {0: dict(state='running', rss_bytes=20, elapsed_seconds=900),
++                  1: dict(state='running', rss_bytes=5, elapsed_seconds=30),
++                  2: dict(state='running', rss_bytes=6, elapsed_seconds=10),
++                  3: dict(state='finished', rss_bytes=50, elapsed_seconds=1)}
++        self.assertEqual(full.choose_victim(states, 4)[0::2], (2, True))
++        self.assertEqual(full.choose_victim(states, 6)[0::2], (2, True))
++        self.assertEqual(full.choose_victim(states, 7)[0::2], (0, False))
++        self.assertEqual(full.choose_victim(states, 30)[0::2], (0, False))
++        self.assertIsNone(full.choose_victim({3: states[3]}, 1))
++
++    def test_estimate_prefers_own_group_caps_borrowed_and_scales_prior_peak(self):
++        samples = {('t', 'relation', 100): [5, 30], ('t', 'function', 0): [1, 2]}
++        self.assertEqual(full.estimate(POLICY, samples, ('t', 'relation', 100), 0), 30)
++        self.assertEqual(full.estimate(POLICY, samples, ('t', 'function', 100), 0), 20)
++        self.assertEqual(full.estimate(POLICY, samples, ('t', 'function', 1000), 0), 20)
++        self.assertEqual(full.estimate(POLICY, samples, ('u', 'function', 0), 0), 4)
++        self.assertEqual(full.estimate(POLICY, samples, ('t', 'function', 0), 40), 50)
++
++    def test_queues_put_reruns_apart_and_relations_first_largest_first(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            symbols = ['R1', 'R2', '$f1', '$f2', '$f3']
++            sizes = dict(R1=10, R2=20, **{'$f1': 1, '$f2': 2, '$f3': 3})
++            config = dict(symbols=symbols, tools={'a': {}, 'b': {}}, queue_seed=0)
++            done = full.job_dir(root, 'a', 2)
++            done.mkdir(parents=True)
++            (done/'result.json').write_text('{}')
++            for index, peak in ((0, 9), (3, 1)):
++                job = full.job_dir(root, 'b', index)
++                job.mkdir(parents=True)
++                (job/'superseded-x.json').write_text(json.dumps(dict(peak_rss_bytes=peak)))
++            reruns, remaining = full.build_queues(root, config, sizes)
++            self.assertEqual(reruns, [('b', 3), ('b', 0)])
++            self.assertEqual(remaining[:3], [('a', 1), ('b', 1), ('a', 0)])
++            self.assertEqual(sorted(remaining[3:]), [('a', 3), ('a', 4), ('b', 2), ('b', 4)])
++            self.assertEqual(remaining, full.build_queues(root, config, sizes)[1])
++
++
++if __name__ == '__main__':
++    unittest.main()

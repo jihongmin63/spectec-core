@@ -1,0 +1,27 @@
+<section id="S4.SS1.SSS0.Px5" class="ltx_paragraph">
+<h4 class="ltx_title ltx_title_paragraph">5. Validating determinism</h4>
+
+<div id="S4.SS1.SSS0.Px5.p1" class="ltx_para">
+<p id="S4.SS1.SSS0.Px5.p1.1" class="ltx_p"><span id="S4.SS1.SSS0.Px5.p1.1.1" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#464696;">rule</span>s specify each case of the <span id="S4.SS1.SSS0.Px5.p1.1.2" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#464696;">rel</span>.
+If multiple rules can be applied simultaneously,
+the semantics may be non-deterministic.
+However, this is difficult to check statically, as it requires verifying that
+each rule specifies a mutually exclusive case of the input.
+This reduces to a non-trivial problem of checking whether two Boolean
+meta-expressions are mutually exclusive.
+Suppose we have two rules with premises
+<span id="S4.SS1.SSS0.Px5.p1.1.3" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#464696;">if<span id="S4.SS1.SSS0.Px5.p1.1.3.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;"> </span><span id="S4.SS1.SSS0.Px5.p1.1.3.2" class="ltx_text" style="--ltx-fg-color:#967BB6;">$odd<span id="S4.SS1.SSS0.Px5.p1.1.3.2.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;">(n_a * n_b)</span></span></span> and
+<span id="S4.SS1.SSS0.Px5.p1.1.4" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#464696;">if<span id="S4.SS1.SSS0.Px5.p1.1.4.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;"> </span><span id="S4.SS1.SSS0.Px5.p1.1.4.2" class="ltx_text" style="--ltx-fg-color:#967BB6;">$even<span id="S4.SS1.SSS0.Px5.p1.1.4.2.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;">(n_a) \/ </span>$even<span id="S4.SS1.SSS0.Px5.p1.1.4.2.2" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;">(n_b)</span></span></span>,
+respectively, where <span id="S4.SS1.SSS0.Px5.p1.1.5" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_a</span> and <span id="S4.SS1.SSS0.Px5.p1.1.6" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_b</span> are inputs.
+While they are mutually exclusive for all <span id="S4.SS1.SSS0.Px5.p1.1.7" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_a</span> and
+<span id="S4.SS1.SSS0.Px5.p1.1.8" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_b</span>, statically verifying this is non-trivial.
+Hence, it is also challenging to rule out non-determinism that arises from
+mistakes, e.g. writing
+<span id="S4.SS1.SSS0.Px5.p1.1.9" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#967BB6;">$odd<span id="S4.SS1.SSS0.Px5.p1.1.9.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;">(n_a + n_b)</span></span> instead of
+<span id="S4.SS1.SSS0.Px5.p1.1.10" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#967BB6;">$odd<span id="S4.SS1.SSS0.Px5.p1.1.10.1" class="ltx_text ltx_font_medium" style="--ltx-fg-color:#000000;">(n_a * n_b)</span></span>.
+Instead of statically verifying determinism, we validate it dynamically during
+inference rule execution.
+For instance, if <span id="S4.SS1.SSS0.Px5.p1.1.11" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_a</span> is 7 and <span id="S4.SS1.SSS0.Px5.p1.1.12" class="ltx_text ltx_font_typewriter" style="font-size:90%;">n_b</span> is 42, both rules
+would be satisfied, reporting a non-determinism error.</p>
+</div>
+</section>

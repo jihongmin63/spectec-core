@@ -1,0 +1,360 @@
+{
+  "files": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+      "sha256": "5ee79651fb39e25b55f2fc3965778d761ab954c6724dfd484c5c023440be45cf"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml",
+      "sha256": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/observed_numerics.ml",
+      "sha256": "03d9ba84ef8be84bd01220d5028e9d02e2ad7d79d84ab8e3ba3d6dc8caf2305e"
+    },
+    {
+      "path": "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/replay_trs.py",
+      "sha256": "1a61d0a81a8857018d58831272d3f4cde70c6236005c1674e0e54fd973a4af81"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+      "sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "sha256": "547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/0-aux/0.1-example.spectec",
+      "sha256": "9aa052ebc9deff5c3022ba778dcf1a65db850df6c44587a694ae5a2c589ff11d"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/1-p4-surface/1-syntax.spectec",
+      "sha256": "348cae70f6bfc0c95b2315db743c1fce1152d05a17a87b850b19a0f940f67c0c"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.1-value.spectec",
+      "sha256": "1c36cf3d238bcbb5f717c2291d625a18de456fa1186cf8b48598e0f3248d874f"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "sha256": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.1-type.spectec",
+      "sha256": "52f6b6ebdac511597282043d0364f69c50e7d93fb5ffcb18addad00a1445b250"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.2-type-def.spectec",
+      "sha256": "be40b899bd53428a4c233793f462f7d14de71c68af99f7ee5ecaf3e56578f102"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+      "sha256": "ca231bc93d9a8b2e1c1416f8152744177944f49f20ee2101c827aba827fc822b"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "sha256": "ca7e404051ea611acf7d11e9fc8058b2582f41a47f7f114051bba7358f752038"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.1-type-callable.spectec",
+      "sha256": "fbbb4ca7f72b05ec9c0211d833be4828016bcc0a49e74df63a38969abc757096"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec",
+      "sha256": "02ff48d9229558d1227483c52afb556d0f698ee4fefef855aaa44dfc1b306387"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.3-type-callable-def.spectec",
+      "sha256": "74c129ce6d386a02ab0bba71aae078146608d8454700cc053040571e71044c19"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+      "sha256": "c0a626571c63a1145a98263dd02c6ae9cca5d018f9d5699715fac15ff0cca4af"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.1-type-constructor.spectec",
+      "sha256": "e97c31b016eb4f0241b00e4840cb6727d00902a8f21bbce7117c8a18be650649"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.2-type-constructor-def.spectec",
+      "sha256": "31d85c97ae55b9855079f1d0162090662fb28d5900369019e6d66918ff446b15"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+      "sha256": "b859a19c172209af02b2286fe0e9148c1ee7f84d2b9eee52c4c9b23791cb6568"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec",
+      "sha256": "b9b7fa0195b7780bdf0b06eeaece9ddf05f1c7a4f7d51eaeed7f65334f0b0166"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+      "sha256": "a1fc37cd532140ae4b4cdb654ca3fb3b53150fac406afe7b6ea4f7a69e059a26"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+      "sha256": "1edb6626d7deea78ec7901a50b6189b81d41377a52512498723f372b4b10a6b5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+      "sha256": "0edcea6cce6e273593c9afef8361e1214db4a356e973f8102c1f97748aaa4bb1"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+      "sha256": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec",
+      "sha256": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+      "sha256": "04dd048b21aa7b880dd2ea088283b3b41e3e7038388383048964e3433b819d1b"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+      "sha256": "1242412fea046828d2797281b68ee1a14f93491022342c59a205cbc8baaf3158"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+      "sha256": "55126089202339b23e0d312e1f00c8285d8d8e59379c10ab820dca20bd32eeff"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+      "sha256": "61fd48ed0a0021cb2cf64e62e7e21d0a3a65abe4b79f975b227f50c94e137724"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.00-flow.spectec",
+      "sha256": "5ac866e157e5375d13436ee1428252893cb3ff6b2facb0c15585c8d2bc12cd11"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.01-static-env.spectec",
+      "sha256": "9af196c901a1d278912fb138ae4b2aae67477f10310dcf1c79db38602518c915"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.1-typing-context.spectec",
+      "sha256": "c5fa667084581970a8f41baec77c69c6bfbfac886d4e8ef8d534c78ea693de94"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec",
+      "sha256": "587da81383cb0fb0e75e217acac5cf820a515018d872c4883fce7c0c4cdac99a"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec",
+      "sha256": "7305dfe6ca7ebcca644f67938b504871e38d5f6d8707dd6abc2649f73f57b5fb"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.1-typing-type.spectec",
+      "sha256": "262b052fd4ebc192bace5f9046fa41f243c7277c442e74bcd7f3e11f6de30eed"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.2-typing-casting.spectec",
+      "sha256": "344d0ef83570b75c8c99197d3cba3669a5ddf1d313b091e3cfd692a6a1b5936f"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.3-typing-type-argument.spectec",
+      "sha256": "df2f632727ec749ded63f3b87e8d195ae6eb7ccc005e380f8654884be41f7fa9"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.4-typing-type-parameter.spectec",
+      "sha256": "c1d0196ca820a712fa8ed10504741b930705e2240eaf8ce00884b1134cb240a9"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.1-typing-expression.spectec",
+      "sha256": "564b069a5d72c9a54fc578bfc7727b5061f43f8b948e9835f7a8af6f531dcd28"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.2-typing-expression-eval.spectec",
+      "sha256": "9cf8d078825854002dfe7ebf1d49d4eb219ff1457aeaf7d11a54e7a831e44019"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.07-typing-argument.spectec",
+      "sha256": "45a32e130458b315e83cd5300b232c948fc60981e04014e6d429170ebaa00438"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.08-typing-lvalue.spectec",
+      "sha256": "09c0d8f1312cd2c5f9fe3f0c302623eb73a010932b0d60c76f37ce4e81a49f41"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.09-typing-parameter.spectec",
+      "sha256": "b58a8a90f1f3d6690a0e71b7ccfab1b67d306bcb7325f23a9bc968fb278f5ce9"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.10-typing-statement.spectec",
+      "sha256": "7cfe007e6009bfea612bdfbad7658663c5af190839e09306679f7ae7becd5934"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.11-typing-declaration.spectec",
+      "sha256": "381f0712a7311f8d6b56edae87b1f97c74aff2b8b9cb4a3c11e915ca3295c4e7"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec",
+      "sha256": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec",
+      "sha256": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec",
+      "sha256": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec",
+      "sha256": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+      "sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.1-typing-call-convention.spectec",
+      "sha256": "2892a6627f9ed5f2a975d994ef3f8f67004431201ccaf4cf4092d494e4b86ece"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec",
+      "sha256": "274feed450fa81746c07ba33b71fcc8bb6ee1ef569491e57942771ea2b860097"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.3-typing-constructor-call.spectec",
+      "sha256": "1981c86dece307f99258aa887ce66d7479e63885851a28fcba43b37a53a0885f"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.4-typing-callable-call.spectec",
+      "sha256": "68f6b0bc835de52ab7744f03d71f33078ee6a10463c9782743ed4d356f550e05"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec",
+      "sha256": "74a8018640c027279f4390ff926399dd19acb43e11e4994d2b0b31c6fc32af40"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.1-storage-reference.spectec",
+      "sha256": "a2753d828858cf1dc010543338e65bc8c3879b30c11c2e58deeeef67be758400"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.1-callable-def.spectec",
+      "sha256": "bc6e8814e2b50c29ebd0cf702f6bcd7ea201c107b77e9d59309a968a8ff3967c"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "sha256": "2cbb2856a35d93e152ff76a9baaef4f2da39194be513484a157f5db2cd6e418b"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.2.3-callable-callee.spectec",
+      "sha256": "f7dedab89471886f98b318f12f54adfb8612642098b46eb2f6d042eba2c39e39"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.3.1-constructor-def.spectec",
+      "sha256": "1bccfe9b7ce37aa52b8779acd913bf4292119d3732f495325227fab0b7ec5c88"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+      "sha256": "6fd8e83b7f567e554debed2517cd5d2b0847d8117d4644a8565d31eec5253d00"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec",
+      "sha256": "5b460a24c8deb7cefc56126d6880b5cea3b02dd94f9d2c3395bcd9dee453e330"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.1-dynamic-env.spectec",
+      "sha256": "e919d77bcbec88e7fbd186a7b97c96a7f92710d56cdf4bc5733a067ed63a3901"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec",
+      "sha256": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec",
+      "sha256": "199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec",
+      "sha256": "29e17ea33e3779317b2844666c8d8e37ff27ea6f664659e64b6261f3df6e4399"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec",
+      "sha256": "081546be5c62652925cb8d46c86a31a4871c7f84f2824bae9ebe2fc02832894e"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec",
+      "sha256": "7dc473139f7b1b3c4bf374e0786ec0f2897ef776645cf197da17981b03cb03d5"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec",
+      "sha256": "269f2de244a1b51cec86d4a78a266e35ddc4a19b94b2a5054620802802c01837"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec",
+      "sha256": "5c07789c5c2e492f80f596e2e2cfcb259ee264d5d9f4b6bded8ffac84cecac48"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec",
+      "sha256": "1e00517a17246136a8d3a9d260eadf478635d6dc00251c418ee02edb7fe4ce69"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec",
+      "sha256": "6102cba4cb235b6cc836f5ff05bb96bd125bfc86f38954d55fcbba2492bb9aca"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec",
+      "sha256": "4ced2b9945b63528b7b49513d7c4f868638ef1d5f45d5cdb356604b9d937ca1f"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec",
+      "sha256": "3bb331b533a8bc9e634d940ab7a39b239cc25e663e517d58d8227430fc4a8e73"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec",
+      "sha256": "1ca36f19ff280f7cea75107b0400163adec420d1c87b949a44385f6b1720f281"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.1-inst-constructor.spectec",
+      "sha256": "3e8a779b199b41ed6aa50b8b8775c33dc7ca17f1597d4866349152d8364e2bbe"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec",
+      "sha256": "04592fd4f27f062135cf4ea64d7f0756656ae0ff3411b9686604a222f1f8c73b"
+    },
+    {
+      "path": "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/claim-evidence-review/ledger.txt",
+      "sha256": "13f00defb89913143b55351ee238a7b5243a604424caaceee970fde48bd22be9"
+    },
+    {
+      "path": "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-map/source-map.json",
+      "sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77"
+    },
+    {
+      "path": "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-review-aux-operations/artifact-hashes.json",
+      "sha256": "47a2bc1bc4d32e756b2f1af7e6d69cac762ac037f80cc6701736850b10d09b4d"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/bin/main.exe",
+      "sha256": "083b58f08cfe3cd901745f39aa6077ac9472666e3c3c004ab3e7996ecddd8123"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_export/export_main.exe",
+      "sha256": "39366f65bbddbbd7c09c1ee0792b9bcd803d63ab81d083079064f2c6fee7fb3c"
+    }
+  ]
+}

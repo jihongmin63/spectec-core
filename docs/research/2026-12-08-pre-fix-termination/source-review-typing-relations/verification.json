@@ -1,0 +1,86 @@
+{
+  "checked_at_kst": "2026-12-08T19:11:01.527853+09:00",
+  "roots": 161,
+  "clauses": 702,
+  "source_files": 20,
+  "checks": 2685,
+  "exact_evidence_anchors": 154,
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "documents": [
+    {
+      "document": "argument-lvalue-parameter.json",
+      "roots": 7,
+      "clauses": 22,
+      "sha256": "bd27732fd13d59227c2ee61f94fc42fffdbf0ea63a52bde4d43a7612d6c5ec75"
+    },
+    {
+      "document": "call-inference-typing.json",
+      "roots": 42,
+      "clauses": 147,
+      "sha256": "43168828cd33d0e47d587bf5732f721254dd1cedb8dbd3d03f1cbfaf16e47e25"
+    },
+    {
+      "document": "declaration-typing.json",
+      "roots": 19,
+      "clauses": 49,
+      "sha256": "9353c9b59307b33cffbc038acaa4cbf0847ace1f1ff9710789963b7ef797f2a4"
+    },
+    {
+      "document": "expression-eval.json",
+      "roots": 3,
+      "clauses": 38,
+      "sha256": "e51a9e3d17a9105e88feddec4caa51fae2048266d98c69c71c5755cc02c6a8ee"
+    },
+    {
+      "document": "expression-typing.json",
+      "roots": 22,
+      "clauses": 161,
+      "sha256": "139083db27934aaf23a0a2f9236d0d4b534046a40e11f408c56aa6a6c84f06d8"
+    },
+    {
+      "document": "extern-parser-typing.json",
+      "roots": 16,
+      "clauses": 58,
+      "sha256": "117b909801ce68f69e506ebe5ebf483e2ae26c48e072d273b2ef9c3fcb7c4e13"
+    },
+    {
+      "document": "statement-typing.json",
+      "roots": 22,
+      "clauses": 69,
+      "sha256": "da01c9d8e20092452dd91a35a19afe2eee434132293cb210ab1e369205a13750"
+    },
+    {
+      "document": "type-and-cast.json",
+      "roots": 30,
+      "clauses": 158,
+      "sha256": "f46ee23c2038c531827d28c49390866c67100575562df7fc3c484e8f024acd99"
+    }
+  ],
+  "source_file_hashes": {
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.1-typing-type.spectec": "262b052fd4ebc192bace5f9046fa41f243c7277c442e74bcd7f3e11f6de30eed",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.2-typing-casting.spectec": "344d0ef83570b75c8c99197d3cba3669a5ddf1d313b091e3cfd692a6a1b5936f",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.3-typing-type-argument.spectec": "df2f632727ec749ded63f3b87e8d195ae6eb7ccc005e380f8654884be41f7fa9",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.05.4-typing-type-parameter.spectec": "c1d0196ca820a712fa8ed10504741b930705e2240eaf8ce00884b1134cb240a9",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.1-typing-expression.spectec": "564b069a5d72c9a54fc578bfc7727b5061f43f8b948e9835f7a8af6f531dcd28",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.06.2-typing-expression-eval.spectec": "9cf8d078825854002dfe7ebf1d49d4eb219ff1457aeaf7d11a54e7a831e44019",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.07-typing-argument.spectec": "45a32e130458b315e83cd5300b232c948fc60981e04014e6d429170ebaa00438",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.08-typing-lvalue.spectec": "09c0d8f1312cd2c5f9fe3f0c302623eb73a010932b0d60c76f37ce4e81a49f41",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.09-typing-parameter.spectec": "b58a8a90f1f3d6690a0e71b7ccfab1b67d306bcb7325f23a9bc968fb278f5ce9",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.10-typing-statement.spectec": "7cfe007e6009bfea612bdfbad7658663c5af190839e09306679f7ae7becd5934",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.11-typing-declaration.spectec": "381f0712a7311f8d6b56edae87b1f97c74aff2b8b9cb4a3c11e915ca3295c4e7",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.12-typing-extern-method.spectec": "9ddf082d64aeb5feb8a4d20c43d766b4446d32558c3ffd0ba0978d41d2f525eb",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.1-typing-parser-statement.spectec": "c8486cb082ea2e7004dd9ee3d11b33c54e4b6dc8dd20ddb04d8ccb6a9e13e731",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.2-typing-parser-state.spectec": "84551ce58b9442cc73b6b26788f9194c247423e480837565632d143dcd934206",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.13.3-typing-parser-declaration.spectec": "bebe76545fae6960b53dcb92eb47c8efe7d5a312afcab848856172d46e6bd07a",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.1-typing-call-convention.spectec": "2892a6627f9ed5f2a975d994ef3f8f67004431201ccaf4cf4092d494e4b86ece",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec": "274feed450fa81746c07ba33b71fcc8bb6ee1ef569491e57942771ea2b860097",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.3-typing-constructor-call.spectec": "1981c86dece307f99258aa887ce66d7479e63885851a28fcba43b37a53a0885f",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.15.4-typing-callable-call.spectec": "68f6b0bc835de52ab7744f03d71f33078ee6a10463c9782743ed4d356f550e05"
+  },
+  "limitations": [
+    "Verifies recorded coverage, source identity, and exact anchors only.",
+    "Does not validate all semantic reasoning or establish absence of defects.",
+    "Verdict-blind pre-review; final measured-population audit remains separate."
+  ]
+}

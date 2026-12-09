@@ -1,0 +1,25 @@
+commit 835b20fd96dbeef584710e9236ab303cd139a0b4
+Author:     KunJeong <kunjeong99@naver.com>
+AuthorDate: Wed Nov 4 21:43:39 2026 +0900
+Commit:     KunJeong <kunjeong99@naver.com>
+CommitDate: Fri Nov 6 00:30:45 2026 +0900
+
+    feat(spec/p4): sync spec sections 0-7 with P4-SpecTec main
+    
+    P4-SpecTec's dynamic semantics in sections 8 and 9 required surface
+    syntax absent from the existing spec.
+    
+    Syncs sections 0 to 7 to P4-SpecTec's revision 89a37425ebfe in SpecTecX
+    notation and updates the frontend to build values of that syntax.
+    
+    Keeps explicit index, slice, divisor, and iteration conditions because
+    SpecTecX does not generate those checks. Retains `id_cparam_default`
+    from `d2e3f00fa92d` to avoid upstream's accidental order check on
+    defaulted parameter names. Explicit name helpers replace `$print_`, with
+    only string-literal `@name` annotations supplying a name. The frontend
+    reads `+:` as two tokens so annotation bodies and whitespace in offset
+    slices work as in p4c.
+    
+    Ported from P4-SpecTec.
+    
+    Reference: https://github.com/kaist-plrg/p4-spectec/compare/89a52b51fb24...89a37425ebfe

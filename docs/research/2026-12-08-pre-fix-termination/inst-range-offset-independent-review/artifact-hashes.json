@@ -1,0 +1,14 @@
+{
+  "frozen_at_kst": "2026-12-08T19:32:28.515555+09:00",
+  "files": {
+    "README.txt": "fc342e22e66e84388b60a19e466f77955526c5ea42f9679c74c162e5243beab6",
+    "independent_trs.py": "213c5e1800cb0a46c4b6d712ccf7d2cb96ccea30a5d3d0954326603e5dee6895",
+    "input-hashes.json": "baae4e92a3aa632658e2793dad6f97e37403ecd463b2a7bb7f4156a5af28d191",
+    "source-evidence.json": "c4f44acbf6238cf3c25f90ce4bc5e0d3846d03eb754766772287818640e4b1b7",
+    "test-green.txt": "24360956de0c4a6a9576b5c028bd3270c75f99afc4c3cc0929d5b390094f210d",
+    "test-red.txt": "f2290dfad1cf01f453bb92ecff8064e34e0e9e92771513cb43933fd202060943",
+    "test_independent_trs.py": "be80e0467cb1f3451775ed8001723d69eb325e8874586d45d3ed2968aa38657f",
+    "verification.json": "80f1d50312133c44f2e29223e1ebc26922f7ec88e04169adeedbbb175d2a23d1",
+    "verify_candidate.py": "a7c0f6ac62d08b7707e4c151e3ab8d0d7de51e971e493f2bcd302d2b777a6377"
+  }
+}

@@ -1,0 +1,25 @@
+2026-12-08 수정 전 명세 전수 재측정 — 사용자 계획 1–13 실행 기록
+시각은 KST. 현재 브랜치/기존 결과/무관한 변경 보존. 커밋·브랜치·worktree 생성 금지.
+완료 조건: 실제 역사 명세+native/analysis 의미 대조+두 증인+manifest 고정, 전체 정의×6도구(1800초, 6슬롯, AProVE 동시1) 및 원시 로그, NO/미증명 집합 조사, 수정 전후/보고 이력, 논문 갱신·빌드.
+진행: 초기 HEAD/브랜치 일치, 기존 변경 스냅샷 저장. 관련 solver/측정 프로세스 없음 확인. 후보 명세와 드라이버는 별도 읽기 전용 조사 중.
+의존성: 단계2–5 의미 검증이 단계6–8 실행 환경/입력 확정의 선행조건. 단계8–10 완전한 결과가 단계11–13의 선행조건. 기존 수정 후 자료는 합치지 않음.
+
+2026-12-08 17:58 KST — 복원/증인/입력 생성 완료, 사전 실행 준비
+- rewrite_paper HEAD 569018731c6a22919237baf57bbfb4f460816421 확인. 초기 변경은 initial-state.json/initial-working-tree.patch에 보존. 현재 브랜치/원본 소스/기존 결과 미수정.
+- 실재 pre-fix 8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586 전체 git archive와 fixed 87ec9d376ae74dd23e4cc79ac8f407e92c16a768 복원. 두 원래 실행기 모두 동일 opam spectecx 환경(OCaml5.1.1,dune3.24.0)에서 빌드. 원본 각2804파일 불변 확인. 원본 첫 발견 커밋은 여전히 미확정.
+- 원래 전체 P4 실행: bit<0> 덧셈이 수정 전 decoder 진입 후12초 외부 제한, 수정 후0.164초 정상. 비종료 근거는 별도 계측 반복경로: decoder(0,0)→(0,-1)→(0,0); 빈 prefix/suffix 제거는 인자를 바꾸지 않고 재호출. 수정 후 정상 반환; 양의 폭/비어있지 않은 패턴 대조 포함14/14검증. run_witnesses.py와 witnesses/bounded-* 원시 기록 참조.
+- 구조적 builtin도 동일 의미임을 전체 명세에서 생성한 TRS로 검증. prefix33단계, suffix76단계, decoder91단계 원항 복귀, 모든 규칙 적용 재검증. fixed decoder는7단계0반환. fixed strip 분석에는 isStuckHead 미평가 제한으로 반환 경로 미확인: native 수정 검증과 구분, 증명 동치 주장 금지.
+- full old spec79파일: 650roots(498함수+152관계), 3900jobs. 빈 슬라이스2개. 역사 번역/분석정규화/unravel 그대로, 현재 formatter만 사용하여4형식×650=2600입력(2,517,858,168bytes) 생성. 전수 형식/규칙수 검증 및 두CLI raw TRS byte동일 확인. inputs.json에 모든도구 입력SHA256.
+- 여섯 solver 배포본, z3, Java25.0.3 전체 복사, 공유라이브러리/실행기SHA 고정. 새드라이버29테스트와기존50테스트통과. 독립검토 진행.6개 동폭CPU슬롯·AProVE동시1·solver1800초·외부2400초·memory/diskguard·인프라3재시도·무전체deadline. 새pilot-small/moderate 별도manifest; 본결과합산금지.
+- PR287병합,292미병합종료,293미병합공개 재확인(raw API저장).
+- 동시다른세션 confluence-stuckhead-30m-20261208-173653 실행중(CPU6,7,22,23); 본6슬롯과분리. ROCQ별도~7GB. 전체121GiB/cgroup96GiB, 초기disk~1.45TiB. 다른프로세스에신호금지.
+- 남음: pilot 실제실행/자원검증, main manifest고정 및3900검사, 인프라/결과감시, 새noYES+MAYBE집합전수조사및NO증인검증, 논문갱신·빌드. 완료로표시하지말것.
+
+2026-12-08T18:04:00.064184+09:00 — pilot-small6/6YES; pilot-moderate는NTI/NaTT++MAYBE,나머지실행중드라이버독립검토결함으로소유작업중단요청. 64KiB초과줄파서가내부YES를전역으로인정하는문제와실행중metadata해시검증공백확인. 기존pilotdriver/로그불변, main driver수정후새pilot디렉터리에서재실행예정. moderate AProVE약25GiB표본; small peak8MB는짧은작업으로실제solver최대치아님. yices부재및QTRSRRR NPE는기존동일root로그에도존재.
+
+2026-12-08T18:16:08.126663+09:00 — 독립드라이버40회귀 직접PASS(8.949초),외부45개경계추가검증PASS. 650×4형식전체규칙트리동형검증PASS;decoder152+strip각1실제입력순환재검증. PR연결36/36검증:292/293동일패치,strip87postimage동일;287native함수442수정과동일(주석제외).8b5로컬커밋09-04는287공개/병합이후라는연대기제한추가. 18:15:11KST pilot-revised-v2 PID3276682 시작(3정의18검사,1800초). manifest8654파일SHA4dbd19a6ca132af6bc92d57086c398020dc2e4c981a5f3dfb9e941980fd3c32d.
+
+2026-12-08T18:38:54.137440+09:00 — 650개 root의 원EL/원IL/준비IL 위치를 전수 연결(원문symbol578개, 절occurrence2438개), 새source-map 하네스만추가하고기존실행기3개SHA불변. 독립claim-evidence 검토244확인/원시증거74파일: source반복2메커니즘 및전후동일입력반환확인;154는whole-TRS순환수이지source진입도달성수아님. fixedstrip의반환미발견은현재replay전략한계로명확화.
+감사스크립트독립검토로원시판정/exit/시각·manifest누락·중단기록스키마공백을수정하고21회귀PASS. 측정드라이버/solver/현재pilotmanifest는불변. 중단로그중측정당시SHA없는것은사후inventory와구분. 본측정준비스크립트prepare_main.py는pilot18건완료+감사+assessment없으면거부하며아직미실행.
+
+2026-12-08 19:04 KST: revised pilot 18/18 audited; main 650×6 launched fresh at19:03:07, PID3327869; first launcher failed pre-solver affinity/topology check and is preserved separately. Main config/manifest unchanged. Six active slots, one AProVE; source review and eventual final-matrix audit/paper build remain.

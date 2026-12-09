@@ -1,0 +1,18 @@
+[WARNING] Running as root is not recommended
+Entering directory '/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd'
+Warning: one state has shift/reduce conflicts.
+Warning: one shift/reduce conflict was arbitrarily resolved.
+File "spectec/targets/p4/frontend/parser.mly", line 602, characters 46-49:
+Warning: this %prec declaration is never useful.
+File "spectec/targets/p4/frontend/parser.mly", line 630, characters 54-57:
+Warning: this %prec declaration is never useful.
+File "spectec/targets/p4/frontend/parser.mly", line 862, characters 37-40:
+Warning: this %prec declaration is never useful.
+Warning: 2 states have reduce/reduce conflicts.
+Warning: 70 reduce/reduce conflicts were arbitrarily resolved.
+File "spectec/targets/p4/frontend/parser.mly", line 995, characters 4-136:
+Warning: production forStatement -> FOR L_PAREN typeRef name IN forCollectionExpression R_PAREN statement is never reduced.
+File "spectec/targets/p4/frontend/parser.mly", line 995, characters 4-136:
+Warning: production forStatement -> annotationListNonEmpty FOR L_PAREN typeRef name IN forCollectionExpression R_PAREN statement is never reduced.
+Warning: in total, 2 productions are never reduced.
+Leaving directory '/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd'

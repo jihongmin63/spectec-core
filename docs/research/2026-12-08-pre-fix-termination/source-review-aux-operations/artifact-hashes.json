@@ -1,0 +1,65 @@
+{
+  "at_kst": "2026-12-08T18:50:22.310202+09:00",
+  "files": [
+    {
+      "file": "README.txt",
+      "sha256": "c620b53077cb673b34423f627ce4aad13ee065e698d9e001d6f9f8e1075faea5",
+      "bytes": 6126
+    },
+    {
+      "file": "assemble_review.py",
+      "sha256": "6b39db1e97b0b7484ec9ff86b55608d1f962828367a3b9f86a154017ea4cda9a",
+      "bytes": 9277
+    },
+    {
+      "file": "coverage.tsv",
+      "sha256": "e46e45b198fa814655976c04fa9ebfc5d72fb81f47c5da8b1669d0c6f4347e6a",
+      "bytes": 26699
+    },
+    {
+      "file": "functional-notes.txt",
+      "sha256": "4016ac6b4737d951eea1a28036138932dfaf9a14f0152b77a0a96a37b7d08fc9",
+      "bytes": 3153
+    },
+    {
+      "file": "manual-notes.tsv",
+      "sha256": "050c554b37a358eaa86f957970d44e31d271be22d1c9d8878f65ea54fc4ae02f",
+      "bytes": 30328
+    },
+    {
+      "file": "protected-after.json",
+      "sha256": "efa8ce59c3d81a6ca84f9ba4986613b50264fe6a86a7e17a185515f4957162f8",
+      "bytes": 2854
+    },
+    {
+      "file": "protected-before.json",
+      "sha256": "9d9abcc399c215d9b6614da85195801291c3572dcb59a7d7d67fb92b7402d73d",
+      "bytes": 2805
+    },
+    {
+      "file": "review.json",
+      "sha256": "044e929e9d9957088bd66f3c501568f874ec14244762a3ad136e37dc15e20379",
+      "bytes": 361507
+    },
+    {
+      "file": "review.txt",
+      "sha256": "77a092f494ddb278ba9dd15483b3b910ece0d0973b219566b9bb02c532f9e1af",
+      "bytes": 62573
+    },
+    {
+      "file": "source-excerpts.txt",
+      "sha256": "cdd1d40bfd4d7ab78aff73b7674b54d4dd4498300cc1c21b6c4b3a4900813453",
+      "bytes": 64475
+    },
+    {
+      "file": "verification-independent.json",
+      "sha256": "a471e9c59ed2aeb9c0bd798e6bc7b19a1ceb8daed56a9885adce343c07dbfb31",
+      "bytes": 14225
+    },
+    {
+      "file": "verification.json",
+      "sha256": "82b56bc36656051513ac031fb6429787d648681c5fc114e49b260d8c977ff9d7",
+      "bytes": 53799
+    }
+  ]
+}

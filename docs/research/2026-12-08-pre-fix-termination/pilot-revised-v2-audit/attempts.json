@@ -1,0 +1,938 @@
+[
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/invocation.json",
+        "sha256": "38e59f627c23b13552d4397e22fb4753f25b63f5abc1390b7b921baf9124c91d",
+        "bytes": 1177,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/proofs/aprove/solver.stderr",
+        "sha256": "3d39e0cb677a4047fdd4a2b0ed717c7b33b759f5698df68fbf6bc32d57423770",
+        "bytes": 3481,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/proofs/aprove/solver.stdout",
+        "sha256": "06a30e3717e4892f8660ec92132a5e95eab079e3e34833460651f99078ba08de",
+        "bytes": 1518,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/raw.tsv",
+        "sha256": "397f49909ef1e991320e7e08086e4c96e5e9113f559304fc89dabef520be194d",
+        "bytes": 178,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/solver-result.json",
+        "sha256": "7f93688dca216c40e73a2f9444b0ba98c08501c4304b6fffcbb1fcaa82c551d1",
+        "bytes": 2135,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0000/attempt-1796723768274452307/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/invocation.json",
+        "sha256": "5af834431baea5b59764c40a4fdf30b5919112f9159cf2f189edd01e4b6c4619",
+        "bytes": 1165,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/proofs/aprove/solver.stderr",
+        "sha256": "dc67c88f1af28c7daa182f5b9f08243c8693f78b77caca7a6da135356823a354",
+        "bytes": 15238,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/proofs/aprove/solver.stdout",
+        "sha256": "2d994a7cd54f02e90402032ec0fa11b8c453f99e7e496a193e3df3aff247735c",
+        "bytes": 36659,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/raw.tsv",
+        "sha256": "a8e673cba36edcbac93c848d4e01df4e9c40d87140b41e659be9c9a9d04e8568",
+        "bytes": 172,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/solver-result.json",
+        "sha256": "16b0f332d6f606712b9752aff372fa7d1e5b6d510d3b48e3a8e07adaf7641180",
+        "bytes": 2123,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0001/attempt-1796723114925378602/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/invocation.json",
+        "sha256": "35d117c9948212c4ccf85027f85902607e42aa5809c9e853aa8388a04024c903",
+        "bytes": 1161,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/proofs/aprove/solver.stderr",
+        "sha256": "52d7a84a6ad9ef5aa48cd120ed2798cbafe5577c598862bb21bc3257908d8948",
+        "bytes": 61,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/proofs/aprove/solver.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/raw.tsv",
+        "sha256": "fc37ed2301e48e095f45752d4c3d2a30126ee49d3ce01a5d945f1e332834f5bf",
+        "bytes": 179,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/solver-result.json",
+        "sha256": "4ac7e6518b004208ae1d16d9301d039750629d93f99b0617d8318d8e29e204d5",
+        "bytes": 2111,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/aprove/jobs/0002/attempt-1796721312879625067/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/invocation.json",
+        "sha256": "903b40e257f91b185f3c06bb2d1b3c9bc3407ebe5d49de2f8891df5374bab160",
+        "bytes": 1368,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/proofs/mint/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/proofs/mint/solver.stdout",
+        "sha256": "d0fa35c38cce6095fd649b380b435c3e49d439446fc6cf31b9f5065d467aed48",
+        "bytes": 631,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/raw.tsv",
+        "sha256": "0de0c222883fca54b949514cb22fcf6d33e129873314736aa1a5c1ca09d4bf05",
+        "bytes": 176,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/solver-result.json",
+        "sha256": "bc45a25d1a123c398c143f0888132ecdfaa20a6ede1ad0d519ec26bd6b368838",
+        "bytes": 2322,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0000/attempt-1796721324709052318/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/invocation.json",
+        "sha256": "52f379df98bc2c03ad6e521811d29877e488bab227d7187d7b74910b76b89b35",
+        "bytes": 1356,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/proofs/mint/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/proofs/mint/solver.stdout",
+        "sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+        "bytes": 6,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/raw.tsv",
+        "sha256": "5f0fe1b9ff7fa8c3f9ab59cb76370e1a640880af5f836360eac46928615f5468",
+        "bytes": 169,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/solver-result.json",
+        "sha256": "a36d704cea2ab3b748be8a70e46e0db2f883ace69ba32138dba9def1cf5bef2a",
+        "bytes": 2307,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0001/attempt-1796723051888862997/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/invocation.json",
+        "sha256": "f7c169bab8496cbdcfe54f9f43af2764e233b244d823dab7fb963a256f45641e",
+        "bytes": 1352,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/proofs/mint/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/proofs/mint/solver.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/raw.tsv",
+        "sha256": "d9f3aceacc6b477fd2d98b8e4c79a3b6c33c9a3ff314d4f7e4cc723eacd37aa1",
+        "bytes": 177,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/solver-result.json",
+        "sha256": "355f7ab8228a42292f1d349e4560f146f0003e92abea2dde745fdd9839e052bd",
+        "bytes": 2294,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/mint/jobs/0002/attempt-1796721312839718915/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/invocation.json",
+        "sha256": "eb883e8c71516084065d7e0d95798e8f312e54ec3c1d56ced393d0f560418240",
+        "bytes": 1213,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/proofs/muterm/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/proofs/muterm/solver.stdout",
+        "sha256": "6e54dcb69f3e4be8e5544a9160635baab4e22b817b2b1eff7b5c64571c6867ea",
+        "bytes": 1495,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/raw.tsv",
+        "sha256": "d31e9ee92b32860967cf8f448efdd6aa5701b6906ee0a46cbd0bf7ec46ab2c19",
+        "bytes": 178,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/solver-result.json",
+        "sha256": "1d4bdbee4aac945dc5cb3c35f06999abd37b0aefeb5cda3b807fca67e4725126",
+        "bytes": 2176,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0000/attempt-1796721320710257854/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/invocation.json",
+        "sha256": "8a304420e8268f30305b02c4118c07e39992162672f95e8bf9d21f11f6871f67",
+        "bytes": 1201,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/proofs/muterm/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/proofs/muterm/solver.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/raw.tsv",
+        "sha256": "02f9ef20f3371053d8a1589f9d995838e93787aab75c298d18daf8c795c21aa1",
+        "bytes": 175,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/solver-result.json",
+        "sha256": "977c5ce8de4a62f8b502c9fc43f6987870ea22920f155f3814c1e9febc8e3e35",
+        "bytes": 2149,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0001/attempt-1796721330716296140/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/invocation.json",
+        "sha256": "387e6eb6bad68ae9980e0db024f51f4e750c6748407030d9076faa9c7ea508f5",
+        "bytes": 1197,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/proofs/muterm/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/proofs/muterm/solver.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/raw.tsv",
+        "sha256": "86e45b204303176b2169302b2e97b71c7b622943dc2ec5e2ea4a8e6a33226364",
+        "bytes": 179,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/solver-result.json",
+        "sha256": "1e1cedf7c751a9d2fb66fd0d3e1f98a8a793f23b72a1fd0fc43d8c4bb6a94b50",
+        "bytes": 2147,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/muterm/jobs/0002/attempt-1796721312849742486/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/invocation.json",
+        "sha256": "41e39c7c1d22e5f3be422f9c3d939cfaac9bb7f51cf9e0e5c5b54fb2dd843ecb",
+        "bytes": 1176,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/proofs/natt/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/proofs/natt/solver.stdout",
+        "sha256": "a115e91c2e84c3078fa06914eff28d07590ddfaa47a55fb4f31dd7c5b3566194",
+        "bytes": 4,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/raw.tsv",
+        "sha256": "900770e63b9d9fd92eac8189b815f5c15e3f77eb3043bd552a3a1231d7285892",
+        "bytes": 176,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/solver-result.json",
+        "sha256": "289f215b9351982b8cca4b9f93b6b9ec6ec668b469e4b33aa8fbc697e1a91c02",
+        "bytes": 2128,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0000/attempt-1796721328714496483/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/invocation.json",
+        "sha256": "7f972e3d741793a312a78a4c753d59f1dc467a9530e48242a71bbc7e99cd40ae",
+        "bytes": 1165,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/proofs/natt/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/proofs/natt/solver.stdout",
+        "sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+        "bytes": 6,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/raw.tsv",
+        "sha256": "47bde08a6b5e9aca76c2a1d9073f281e3ff521f9e6b0b1986bca825eee0347ca",
+        "bytes": 168,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/solver-result.json",
+        "sha256": "c954aca58ea199a7a7c134368394a64c5b5d0d42687bbb0a61bb85f4ae2d6924",
+        "bytes": 2114,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0001/attempt-1796721314706882505/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/invocation.json",
+        "sha256": "b3a5a111fff438d0b96bb11781437e3b3764683d0c56a443ddb8264b65020d3f",
+        "bytes": 1161,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/proofs/natt/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/proofs/natt/solver.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/raw.tsv",
+        "sha256": "14e0e98dcfeeeef2f7f5fe67ad98ac4798239e10c059bf04f9acfc555373fa44",
+        "bytes": 177,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/solver-result.json",
+        "sha256": "19e23139f9c317e472af9e228184d60dc601588d0b287f67512a28819b024ce9",
+        "bytes": 2103,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/natt/jobs/0002/attempt-1796721312800324186/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/invocation.json",
+        "sha256": "04020efd89241fa171b109e357ba2909dd0f50cf20acaa4a37342bc3de92ac11",
+        "bytes": 1180,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/proofs/nattpp/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/proofs/nattpp/solver.stdout",
+        "sha256": "a115e91c2e84c3078fa06914eff28d07590ddfaa47a55fb4f31dd7c5b3566194",
+        "bytes": 4,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/raw.tsv",
+        "sha256": "fbcabc0da48824fa8ac294399672aeffaa5a5031af9e96f23708310170ff328b",
+        "bytes": 178,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/solver-result.json",
+        "sha256": "7c549628c7eed6fd9fdb2afdab9790128a4c32dd5d0bdb39c3797f709b2fe2d5",
+        "bytes": 2141,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0000/attempt-1796723073903586271/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/invocation.json",
+        "sha256": "ffd28e7ba973a78c58404916a1aad54e6cccbe1a2eda6ea77a379c200403c1d8",
+        "bytes": 1168,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/proofs/nattpp/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/proofs/nattpp/solver.stdout",
+        "sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+        "bytes": 6,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/raw.tsv",
+        "sha256": "d863c8ceebfbdbbe918e1b5e9bc94a2c0735b44c733b870cc4283d5c65066b40",
+        "bytes": 170,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/solver-result.json",
+        "sha256": "d831152f6299443b012c9a2bd896dbd170b425b576efc5628772278c4e45802b",
+        "bytes": 2132,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0001/attempt-1796721326712783667/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/invocation.json",
+        "sha256": "7312bf4d527a18d1705b6e2284ef3f825e56feb30b176a6c68b06159df59f7fd",
+        "bytes": 1164,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/proofs/nattpp/solver.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/proofs/nattpp/solver.stdout",
+        "sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+        "bytes": 6,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/raw.tsv",
+        "sha256": "fc822b293c563d129b11253de4734c91c2c5eca43810da50724c73ee9bf0a7c7",
+        "bytes": 177,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/solver-result.json",
+        "sha256": "126df5a942d09c684eeef82d9b452599cc881457e330b24d3d9da82afd92f421",
+        "bytes": 2124,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nattpp/jobs/0002/attempt-1796721312879665887/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/invocation.json",
+        "sha256": "99a4efe6b365b4d2fa0ee1806ece98d8a3f89274a602eecc19fb0c23031ef958",
+        "bytes": 1182,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/proofs/nti/solver.stderr",
+        "sha256": "52d7a84a6ad9ef5aa48cd120ed2798cbafe5577c598862bb21bc3257908d8948",
+        "bytes": 61,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/proofs/nti/solver.stdout",
+        "sha256": "5c6e14020c2856706c3fb8c66f5cddd1770fd257d7e7b47daef5aa9f80e95b3d",
+        "bytes": 1985,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/raw.tsv",
+        "sha256": "e57419f855388e4323319a2a4c422f9cf0cdcbb274d1f6079d65cca649361982",
+        "bytes": 175,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/solver-result.json",
+        "sha256": "5dedc276d9e736f3e296e079e0bfa20038d29db9ef4494c7f0efb948c1719a43",
+        "bytes": 2128,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0000/attempt-1796721322708196687/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/invocation.json",
+        "sha256": "e97df96ff5b2c2f21ecdfea18f8bd39c9899694a85fcb373e256979b73769fb8",
+        "bytes": 1170,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/proofs/nti/solver.stderr",
+        "sha256": "52d7a84a6ad9ef5aa48cd120ed2798cbafe5577c598862bb21bc3257908d8948",
+        "bytes": 61,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/proofs/nti/solver.stdout",
+        "sha256": "17068ca775417d0564355b6d2ac9217e327e61050a266082a436dfe66748ec09",
+        "bytes": 41667,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/raw.tsv",
+        "sha256": "6b96d150028d5a2a4cc460a4a4b0b5371c951abd2ebb7852a6c41feabf29b36c",
+        "bytes": 167,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/solver-result.json",
+        "sha256": "5313cfe80ef7d84d47c9efe9b028c9d0ca2836e5a90e9569e446ffffa7f51fcc",
+        "bytes": 2118,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0001/attempt-1796723048887654818/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  },
+  {
+    "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359",
+    "selected_final": true,
+    "evidence": [
+      "solver-result.json"
+    ],
+    "final_harness_timeout": false,
+    "files": [
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/invocation.json",
+        "sha256": "6f6c3a356446bba4be927951f9b3d8c76ffede0f8a44ab76173fffce38dca788",
+        "bytes": 1166,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/proofs/nti/solver.stderr",
+        "sha256": "52d7a84a6ad9ef5aa48cd120ed2798cbafe5577c598862bb21bc3257908d8948",
+        "bytes": 61,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/proofs/nti/solver.stdout",
+        "sha256": "664d15df11f2a43a9b0c902d69724918bdd81b4d97352973145c714015abd3c4",
+        "bytes": 1863,
+        "hash_status": "matched_measurement_record"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/raw.tsv",
+        "sha256": "730b476a30003eb45484103394edbf35f7d189171ccc7b7b66ab8522d0140066",
+        "bytes": 171,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/solver-result.json",
+        "sha256": "0384c0eff2ff66cfbeecbf9faf59d91c5a5c12ebdd5faf668ed2c847fa43f3af",
+        "bytes": 2116,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      },
+      {
+        "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/preflight/pilot-revised-v2/tools/nti/jobs/0002/attempt-1796721312820682359/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "hash_status": "audit_time_inventory_only"
+      }
+    ]
+  }
+]

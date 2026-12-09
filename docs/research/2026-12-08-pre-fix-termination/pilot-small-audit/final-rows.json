@@ -1,0 +1,164 @@
+[
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "aprove",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.510019276,
+    "detail": "",
+    "wall_seconds": 1.007335813716054,
+    "peak_rss_bytes": 9252864,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/aprove/jobs/0000/attempt-1796720327760290992",
+    "slot": 0,
+    "cpus": [
+      0,
+      1,
+      16,
+      17
+    ],
+    "first_global_verdict_seconds": 0.5057094600051641,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.trs",
+      "sha256": "fe19dbbb7536300e321f32bcf79ee5f92dcbdc214300cfbbcc0723043f72fc25",
+      "bytes": 230
+    }
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "mint",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.024783841,
+    "detail": "",
+    "wall_seconds": 1.007982277777046,
+    "peak_rss_bytes": 8572928,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/mint/jobs/0000/attempt-1796720327764808940",
+    "slot": 4,
+    "cpus": [
+      10,
+      11,
+      26,
+      27
+    ],
+    "first_global_verdict_seconds": 0.020599205046892166,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.ari",
+      "sha256": "8a962f3be0955f1acfe721aefc9047662a8f31f77890415ac95a9ec25dd69a20",
+      "bytes": 312
+    }
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "muterm",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.025357444,
+    "detail": "",
+    "wall_seconds": 1.0088433637283742,
+    "peak_rss_bytes": 8626176,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/muterm/jobs/0000/attempt-1796720327741938701",
+    "slot": 2,
+    "cpus": [
+      4,
+      5,
+      20,
+      21
+    ],
+    "first_global_verdict_seconds": 0.020525684114545584,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.renamed.trs",
+      "sha256": "d79168c8ad062038a87db771cc3aa66a76ae3d87af56e12833689d58c25a608d",
+      "bytes": 295
+    }
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "natt",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.024970331,
+    "detail": "",
+    "wall_seconds": 1.008325600065291,
+    "peak_rss_bytes": 8626176,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/natt/jobs/0000/attempt-1796720327759750679",
+    "slot": 1,
+    "cpus": [
+      2,
+      3,
+      18,
+      19
+    ],
+    "first_global_verdict_seconds": 0.02052144380286336,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.xml",
+      "sha256": "08bc2d3cb8d33bfaef19182988249ea35bc9e7014e6766d8c7cc17363b3ac529",
+      "bytes": 607
+    }
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "nattpp",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.02472438,
+    "detail": "",
+    "wall_seconds": 1.0068414020352066,
+    "peak_rss_bytes": 8052736,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/nattpp/jobs/0000/attempt-1796720327765975237",
+    "slot": 5,
+    "cpus": [
+      12,
+      13,
+      28,
+      29
+    ],
+    "first_global_verdict_seconds": 0.02052534418180585,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.ari",
+      "sha256": "8a962f3be0955f1acfe721aefc9047662a8f31f77890415ac95a9ec25dd69a20",
+      "bytes": 312
+    }
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "tool": "nti",
+    "verdict": "YES",
+    "stats": "eqs=1 rules=1 u=0 vars=5 owise=0",
+    "seconds": 0.085046266,
+    "detail": "",
+    "wall_seconds": 1.00865808269009,
+    "peak_rss_bytes": 8761344,
+    "started_at": "2026-12-08T17:58:47+09:00",
+    "finished_at": "2026-12-08T17:58:48+09:00",
+    "exit_code": 0,
+    "attempt": "tools/nti/jobs/0000/attempt-1796720327742951177",
+    "slot": 3,
+    "cpus": [
+      8,
+      9,
+      24,
+      25
+    ],
+    "first_global_verdict_seconds": 0.08079231018200517,
+    "input": {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-a82de408d6ced5dd6909dc9f7dfec828.renamed.trs",
+      "sha256": "d79168c8ad062038a87db771cc3aa66a76ae3d87af56e12833689d58c25a608d",
+      "bytes": 295
+    }
+  }
+]

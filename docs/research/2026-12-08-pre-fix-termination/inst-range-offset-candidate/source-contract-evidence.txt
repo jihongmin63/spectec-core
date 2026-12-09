@@ -1,0 +1,381 @@
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml
+sha256 e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5
+25:     if name = "bitstr_to_int" then (name,List.assoc name Observed_numerics.builtins)
+26:     else (name,impl)) P4.Target.builtins
+27: end
+28: let () =
+29:   let spec_dir = Sys.argv.(1) and probe = Sys.argv.(2) in
+30:   let files = Spectec.collect_spec_files spec_dir @ [probe] in
+31:   let result, diagnostics = Spectec.with_diagnostics (fun () ->
+32:     Result.bind (Spectec.parse_spec_files files) Spectec.elaborate) in
+33:   match result with
+34:   | Error _ ->
+35:     prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain diagnostics); exit 1
+36:   | Ok spec ->
+37:     Printf.printf "FULL_SPEC_ELAB_OK files=%d; calling ReplayProbe(0)\n%!" (List.length files - 1);
+38:     let config : Instrumentation.Handler.Config.t = {
+39:       name="bounded-witness"; mode=`IL; handler=(module Observer); output=Instrumentation.Output.stdout
+40:     } in
+41:     try
+42:       Instrumentation.with_instrumentation [config] (Instrumentation.Static.IlSpec spec) (fun () ->
+43:       match Interp.eval_il (module Target) spec "ReplayProbe" [V.nat Bigint.zero] probe with
+44:       | Ok (_,values) -> List.iter (fun v -> Printf.printf "RESULT %s\n%!" (V.to_string v)) values
+45:       | Error e ->
+46:         prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain (Spectec.Diagnostic.Bag.singleton (Interp.error_to_diagnostic e))); exit 2)
+47:     with
+48:     | Repeated_strip_state -> print_endline "REPEATED_STRIP_STATE: bounded observation stopped"; exit 10
+49:     | Observed_numerics.Repeated_numeric_state -> print_endline "REPEATED_NUMERIC_STATE: bounded observation stopped"; exit 10
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/interp.mli
+sha256 23d33e1ab35fdad7ec3cc21df885417b4323357b5ad0a0b6608d0802b2905649
+1: module Builtins = Builtins
+2: module Target = Target
+3: 
+4: type error
+5: type ctx_il
+6: type ctx_sl
+7: 
+8: val error_to_diagnostic : error -> Diag.t
+9: 
+10: val eval_il :
+11:   (module Target.S) ->
+12:   Lang.Il.spec ->
+13:   string ->
+14:   Lang.Il.Value.t list ->
+15:   string ->
+16:   (ctx_il * Lang.Il.Value.t list, error) result
+17: 
+18: val eval_sl :
+19:   (module Target.S) ->
+20:   Lang.Sl.spec ->
+21:   string ->
+22:   Lang.Il.Value.t list ->
+23:   string ->
+24:   (ctx_sl * Lang.Il.Value.t list, error) result
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/eval_il.mli
+sha256 6368772da64d240c6f98fbc6569d4c30ae0038c91e39d60f8a96b56ac642e19c
+1: open Common.Source
+2: 
+3: module Ctx : sig
+4:   type t
+5: end
+6: 
+7: type error =
+8:   | Plain of region * string
+9:   | Backtrack of Common.Attempt.failtrace list
+10: 
+11: val error_to_diagnostic : error -> Diag.t
+12: 
+13: val run :
+14:   (module Target.S) ->
+15:   Lang.Il.spec ->
+16:   string ->
+17:   Lang.Il.Value.t list ->
+18:   string ->
+19:   (Ctx.t * Lang.Il.Value.t list, error) result
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/eval_il.ml
+sha256 90e7f0ec039133a710281a64a096f39ab2c58aabc1c7cd72f7649016d4eea639
+1: open Lang.Il
+2: module F = Format
+3: open Attempt
+4: open Common.Source
+5: 
+6: let run_relation (filename : string) (builtins : Builtins.t) (cache : Cache.t)
+7:     (spec : spec) (rid : id') (values : value list) : Ctx.t * value list =
+8:   let ctx = Interp.load_spec filename builtins cache spec in
+9:   let+ ctx, values = Interp.invoke_rel ctx (rid $ no_region) values in
+10:   (ctx, values)
+11: 
+12: let run_relation_fresh (filename : string) (builtins : Builtins.t)
+13:     (cache : Cache.t) (spec : spec) (rid : id') (values : value list) :
+14:     Ctx.t * value list =
+15:   Cache.clear cache;
+16:   run_relation filename builtins cache spec rid values
+17: 
+18: type error = Plain of region * string | Backtrack of failtrace list
+19: 
+20: let run (module T : Target.S) (spec : spec) (rid : string) (values : value list)
+21:     (filename : string) : (Ctx.t * value list, error) result =
+22:   let builtins = Builtins.make T.builtins in
+23:   let cache =
+24:     Cache.make ~is_impure_func:T.is_impure_func ~is_impure_rel:T.is_impure_rel
+25:       ~state_version:T.state_version
+26:   in
+27:   let inner () =
+28:     run_relation_fresh filename builtins cache spec rid values |> Result.ok
+29:   in
+30:   try T.handler inner with
+31:   | Error.InterpError (at, msg) -> Error (Plain (at, msg))
+32:   | Error.BacktrackError failtraces -> Error (Backtrack failtraces)
+33: 
+34: let error_to_diagnostic = function
+35:   | Plain (at, msg) -> Diag.error ~source:"il-interp" at msg
+36:   | Backtrack failtraces ->
+37:       Diag.of_failtraces ~source:"il-interp" ~fallback:"evaluation failed"
+38:         (prune_failtraces failtraces)
+39: 
+40: module Ctx = Ctx
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml
+sha256 ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26
+1101: and invoke_rel (ctx : Ctx.t) (id : id) (values_input : value list) :
+1102:     (Ctx.t * value list) attempt =
+1103:   Instrumentation.Dispatcher.emit
+1104:     (Events.Rel_enter { id = id.it; at = id.at; inputs = values_input });
+1105:   (* Rule matching *)
+1106:   let match_rule ctx reltyp rule values_input =
+1107:     let { concl; prems; _ } = rule.it in
+1108:     let exps_input, exps_output =
+1109:       Mode.partition reltyp.it (Mixfix.args concl)
+1110:     in
+1111:     check
+1112:       (List.length exps_input = List.length values_input)
+1113:       rule.at "arity mismatch in rule";
+1114:     let ctx = assign_exps ctx exps_input values_input in
+1115:     (ctx, prems, exps_output)
+1116:   in
+1117:   let reltyp, rules = Ctx.find_rel ctx id in
+1118:   (* Main invocation logic *)
+1119:   let invoke_rel' () =
+1120:     check_warn (rules <> []) id.at "relation has no rules";
+1121:     (* Apply the first matching rule *)
+1122:     let attempt_rules () =
+1123:       let attempt_rules' =
+1124:         List.map
+1125:           (fun rule ->
+1126:             let { ruleid = id_rule; _ } = rule.it in
+1127:             let attempt_rule' (ctx_local : Ctx.t) (prems : prem list)
+1128:                 (exps_output : exp list) : (Ctx.t * value list) attempt =
+1129:               let* ctx_local = eval_prems ctx_local prems in
+1130:               let _, values_output = eval_exps ctx_local exps_output in
+1131:               Ok (ctx, values_output)
+1132:             in
+1133:             let attempt_rule () : (Ctx.t * value list) attempt =
+1134:               Instrumentation.Dispatcher.emit
+1135:                 (Events.Rule_enter
+1136:                    { id = id.it; rule_id = id_rule.it; at = id.at });
+1137:               (* Create a subtrace for the rule *)
+1138:               let ctx_local = Ctx.localize ctx in
+1139:               (* Try to match the rule *)
+1140:               let ctx_local, prems, exps_output =
+1141:                 match_rule ctx_local reltyp rule values_input
+1142:               in
+1143:               (* Try evaluating the rule *)
+1144:               let result =
+1145:                 attempt_rule' ctx_local prems exps_output
+1146:                 |> nest id.at
+1147:                      (F.asprintf "application of rule %s/%s failed" id.it
+1148:                         id_rule.it)
+1149:               in
+1150:               Instrumentation.Dispatcher.emit
+1151:                 (Events.Rule_exit
+1152:                    {
+1153:                      id = id.it;
+1154:                      rule_id = id_rule.it;
+1155:                      at = id.at;
+1156:                      success = Result.is_ok result;
+1157:                    });
+1158:               result
+1159:             in
+1160:             attempt_rule)
+1161:           rules
+1162:       in
+1163:       choice attempt_rules'
+1164:     in
+1165:     let invoke () =
+1166:       let* _, values_output = attempt_rules () in
+1167:       Ok values_output
+1168:     in
+1169:     let* values_output =
+1170:       invoke |> Cache.with_rel_cache ctx.cache (id.it, values_input)
+1171:     in
+1172:     Ok (ctx, values_output)
+1173:   in
+1174:   let result = invoke_rel' () in
+1175:   Instrumentation.Dispatcher.emit_on_demand (fun () ->
+1176:       let outs =
+1177:         match result with
+1178:         | Ok (_, values_output) -> List.map Option.some values_output
+1179:         | Error _ -> List.map (fun _ -> None) (Mode.outputs reltyp.it)
+1180:       in
+1181:       let conclusion = Mode.fill reltyp.it ~ins:values_input ~outs in
+1182:       Events.Rel_exit
+1183:         { id = id.it; at = id.at; success = Result.is_ok result; conclusion });
+1184:   result |> nest id.at (F.asprintf "invocation of relation %s failed" id.it)
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/common/attempt.ml
+sha256 390ce868913ee805f2df634fe6deb9712ce1d5c98e204a9f48ef7c597ac299b5
+35: (* Combinators *)
+36: 
+37: (* Try alternatives in order, collecting all failtraces *)
+38: let rec choice = function
+39:   | [] -> fail_silent
+40:   | f :: fs -> (
+41:       match f () with
+42:       | Ok a -> Ok a
+43:       | Error failtraces_h -> (
+44:           match choice fs with
+45:           | Ok a -> Ok a
+46:           | Error failtraces_t -> Error (failtraces_h @ failtraces_t)))
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/gensym.ml
+sha256 b09384f7c63259f93149505a4cc1b06c4a9e75829853bbc7ff343114ac711fc8
+1: (* Make the stateful gensym builtins ([$fresh_typeId] / p4-old's [$fresh_tid])
+2:    pure by threading the issuing state through the CTRS.
+3: 
+4:    The interpreter implements these builtins as a global counter -- a nullary
+5:    call that returns a different name each time, which no equation can express
+6:    (and Maude's COUNTER is rule-only, unreachable from the substitution
+7:    functions' equations). Here the state is the LAST ISSUED NAME (a text) and
+8:    issuing appends a prime:
+9: 
+10:      $fresh_typeId(st) -> tuple(cat(st, "'"), cat(st, "'"))
+11: 
+12:    Seeded with "FRESH", the issued names are FRESH', FRESH'', ...: a P4
+13:    identifier cannot contain a prime, so they collide neither with source names
+14:    nor (strictly growing) with each other -- full gensym fidelity from a single
+15:    unconditional rule, on both the analysis and the execution pipeline.
+16: 
+17:    Every symbol that transitively reaches a gensym (the "effectful" symbols)
+18:    gets an extra state argument and returns a [tuple(result, state')]; inside
+19:    its rules the state is threaded through the conditions in premise order.
+20:    Each effectful call occurrence counts as one issuance -- the premise
+21:    environment {!Simplify} reuses must keep such calls out of the equivalence
+22:    classes (see {!gensym_ids}) so one instance is never duplicated into many. *)
+23: 
+68: (* The start-of-run state. Issued names extend it by primes, so the first
+69:    issued name is FRESH' -- already impossible as a source identifier. *)
+70: let seed_text = "FRESH"
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/to_ctrs.ml
+sha256 ee0097f64e9b851640ef1955e8e3a7a1ce951e3f84a81f197a53d744c2391222
+1858: (* A clause/rule carries [-- otherwise] ([ElsePr]) when it should fire only if
+1859:    no earlier sibling did. [conds_of_prem] drops [ElsePr] (it contributes no
+1860:    condition); the flag is preserved here for {!To_maude} to emit as [owise]. *)
+1861: let has_otherwise (prems : prem list) : bool =
+1862:   List.exists (fun p -> match p.it with ElsePr -> true | _ -> false) prems
+1883: let rule_of_rel_rule ~scalars (orig : spec) (id : id) (inputs : int list)
+1884:     (rl : rule) : R.rule =
+1885:   let { concl = ne; prems; _ } = rl.it in
+1886:   let args = Mixfix.args ne in
+1887:   let in_args, out_args = split_inputs inputs args in
+1888:   let fresh = fresh_binder () in
+1889:   let ctx = empty_ctx () in
+1890:   let in_pairs = List.map (pattern_of_exp ~scalars ~ctx fresh) in_args in
+1891:   let arg_conds = List.concat_map snd in_pairs in
+1892:   let prem_conds = conds_of_prems ~scalars orig ~ctx fresh prems in
+1893:   let rhs =
+1894:     output_term ~scalars (List.map (term_of_exp ~scalars ~ctx) out_args)
+1895:   in
+1896:   {
+1897:     R.lhs = app_t (rel_sym id) (List.map fst in_pairs);
+1898:     rhs;
+1899:     conds = prune_absorbed_projs ctx rhs (arg_conds @ prem_conds);
+1900:     owise = has_otherwise prems;
+1901:   }
+1902: 
+1903: let rules_of_def ~scalars (orig : spec) (def : def) : R.rule list =
+1904:   match def.it with
+1905:   | DecD { defid = id; clauses; _ } ->
+1906:       List.map (rule_of_clause ~scalars orig id) clauses
+1907:   | RelD { relid = id; reltyp; rules } ->
+1908:       let n = List.length (Mixfix.args (Mode.notation reltyp.it)) in
+1909:       let inputs, _ = Mode.partition reltyp.it (List.init n Fun.id) in
+1910:       List.map (rule_of_rel_rule ~scalars orig id inputs) rules
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/reflect.ml
+sha256 9908f0beac3c5bc8035b6b60b47d7b545393c4da08b1a323ad2dc56be930ba0c
+1976:   (* ---- owise phase. ---- *)
+1977:   let rules = Array.of_list base_rules in
+1978:   let reflected = ref 0 and enumerated = ref 0 and kept = ref 0 in
+1979:   let out =
+1980:     List.concat
+1981:       (List.mapi
+1982:          (fun i (r : R.rule) ->
+1983:            if not r.R.owise then [ r ]
+1984:            else
+1985:              match R.defined_head r with
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec
+sha256 61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341
+22: rule Expr_inst/integerLiteral:
+23:   p IC STO |- integerLiteral '#' _ : STO integerLiteral
+250: rule Expr_inst/range:
+251:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' _
+252:               : STO_3 $bitacc_range_op(value_base, value_hi, value_lo)
+253:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+254:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi
+255:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo
+256: 
+257: rule Expr_inst/offset:
+258:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_l ':' typedExpressionIR_w `]) '#' _
+259:               : STO_3 $bitacc_offset_op(value_base, value_l, value_w)
+260:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+261:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_l : STO_2 value_l
+262:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_w : STO_3 value_w
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec
+sha256 199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a
+43: dec $empty_instContext : instContext
+44:   hint(prose_in "an empty instantiation context")
+45: 
+46: def $empty_instContext = IC
+47:   -- if globalInstLayer
+48:       = { CONSTRUCTOR $empty_constructorDefEnv,
+49:           TYPE $empty_typeDefEnv,
+50:           CALLABLE $empty_callableDefEnv,
+51:           FRAME $empty_frame }
+52:   -- if blockInstLayer
+53:       = { TYPE $empty_theta,
+54:           CALLABLE $empty_callableDefEnv,
+55:           STATE $empty_stateEnv,
+56:           FRAME $empty_frame }
+57:   -- if localInstLayer
+58:       = { TYPE $empty_theta,
+59:           FRAMES ([ $empty_frame ]) }
+60:   -- if IC
+61:       = { PATH ([]),
+62:           GLOBAL globalInstLayer,
+63:           BLOCK blockInstLayer,
+64:           LOCAL localInstLayer }
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec
+sha256 c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822
+7: syntax store = map<objectId, object>
+8: 
+9: var STO : store
+10: 
+11: dec $empty_store : store
+12:   hint(prose_in "an empty store")
+13: def $empty_store = store
+14:   -- if store = $empty_map<objectId, object>
+
+sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec
+sha256 0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473
+860: dec $bitacc_range_op(value, value, value) : value
+861:   hint(testgen_ignore)
+862:   hint(prose_in %0 `[ %1 ':' %2 `])
+863: 
+864: def $bitacc_range_op(integerValue_b, integerValue_h, integerValue_l) = w W i
+865:   -- if i_b = $int_of_integerValue(integerValue_b)
+866:   -- if i_h = $int_of_integerValue(integerValue_h)
+867:   -- if i_l = $int_of_integerValue(integerValue_l)
+868:   -- if w = $(i_h + 1 - i_l)
+869:   -- if i = $bitacc(i_b, i_h, i_l)
+870: 
+871: ;;
+872: ;; Bitstring access by offset and width
+873: ;;
+874: 
+875: dec $bitacc_offset_op(value, value, value) : value
+876:   hint(testgen_ignore)
+877:   hint(prose_in %0 `[ %1 '+': %2 `])
+878: 
+879: def $bitacc_offset_op(integerValue_b, integerValue_l, integerValue_w) = w W i
+880:   -- if i_b = $int_of_integerValue(integerValue_b)
+881:   -- if i_l = $int_of_integerValue(integerValue_l)
+882:   -- if w = $nat_of_integerValue(integerValue_w)
+883:   -- if i_h = $(i_l + w - 1)
+884:   -- if i = $bitacc(i_b, i_h, i_l)

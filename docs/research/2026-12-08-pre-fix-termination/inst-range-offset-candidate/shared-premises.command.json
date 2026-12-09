@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_witness/main.exe",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.spectec"
+  ],
+  "started_kst": "2026-12-08T19:14:44.642974+09:00",
+  "elapsed_seconds": 0.14763533510267735,
+  "exit_code": 0,
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "probe_sha256": "07e09086457bfc1d1c7e623f2b0fd061dbc2dc7d9e5a769abae36e1183ba4fdc"
+}

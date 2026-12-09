@@ -1,0 +1,55 @@
+Expr_inst range/offset — 미확정 property 후보, 신규 결함 집계 제외
+================================================================
+
+원문과 helper
+7-instantiation/7.04-inst-expression.spectec:250–255의 range 및 257–262의 offset은
+둘 다 typedExpressionIR_base [ second ':' third ]를 받는다. offset에도 '+:'가 없다.
+두 규칙 모두 동일 순서로 base, second, third에 Expr_inst를 호출한다.
+반면 4-p4-ir/4.0-ir-syntax.spectec:136–138은 ':'와 '+:'를 서로 다른 문법으로 선언한다.
+3-operations/3-operations.spectec:864–869와 879–884는 각각 range와 offset helper이다.
+
+수작업으로 구성한 동일 입력
+p=GLOBAL, IC=$empty_instContext의 값, STO=$empty_store의 값으로 둔다.
+e_b = (8 W 171) # (BIT<8> CTK)
+e_2 = (D 3) # (INT CTK)
+e_3 = (D 1) # (INT CTK)
+e = (e_b [ e_2 ':' e_3 ]) # (BIT<3> CTK)
+이는 사람이 읽기 위한 constructor 표기이며 parser에 넣어 검증한 파일이 아니다.
+integerLiteral 문법은 1-syntax:21–24, typedExpressionIR 및 note는 4.0:189–194에 있다.
+0 <= 171 < 2^8, 0 <= 1 <= 3 < 8, range 폭 3이라는 경계도 만족한다.
+아직 원 P4 프로그램을 typecheck해 이 typed IR가 생성됨을 보이지는 않았다.
+
+순서 없는 원문 rule 집합으로 읽었을 때의 유한 유도 계산
+각 e_b/e_2/e_3는 Expr_inst/integerLiteral(7.04:22–23)에 의해 같은 STO와 원 literal을
+돌려준다. 이 세 하위 유도는 두 상위 규칙에서 동일하다.
+range: int_of_integerValue는 8 W 171 -> 171, D 3 -> 3, D 1 -> 1이다
+(2-static-runtime/2.1.2-value-aux.spectec:35,37). width=3+1-1=3.
+bitacc(171,3,1): shifted=171>>1=85, mask=2^3-1=7, 85 & 7=5. 결과는 3 W 5.
+offset: 같은 literal을 base=171,low=3,width=1로 읽는다. nat_of_integerValue(D 1)=1
+(위 보조 파일:43–46), high=3+1-1=3.
+bitacc(171,3,3): shifted=171>>3=21, mask=2^1-1=1, 21 & 1=1. 결과는 1 W 1.
+두 경우 native bitacc의 l>=0, m>=l guard를 만족한다
+(targets/p4/builtins/numerics.ml:100–112). width-zero decoder를 거치지 않는다.
+이것은 원문과 native helper 정의에 근거한 수작업 유도이며 실행 증인이 아니다.
+
+실제 번역 보존
+고정 inputs/root-9c3d00340c9849d1810deafe2777d72f.trs:5653–5657 및 5658–5662에
+두 분기가 모두 있다. 5653/5658의 LHS는 hi->l, lo->w rename 후 문자 단위로 같음을
+가벼운 검증으로 확인했다. 원문에 있는 ':'가 같은 constructor로 번역됐다.
+u_1993..u_1996 끝은 d_bitacc_range_op, u_1997..u_2000 끝은 d_bitacc_offset_op이다.
+각 분기의 세 child call 및 typedExpressionIR subtype guard도 대응한다.
+TRS 원문 10개 규칙은 overlap-trs-lines.txt에 해시와 함께 기록했다.
+actual ground fork/guard/normal-form replay는 아직 하지 않았다.
+
+우선순위와 주장 경계
+lib/rewrite/translate/to_ctrs.ml:1858–1862,1883–1910은 relation rule 각각을 만들고
+명시적 ElsePr가 있는 경우에만 owise를 세운다. 두 원문 절에는 otherwise가 없다.
+translate/reflect.ml:1983은 non-owise rule을 그대로 유지한다.
+반면 lib/interp/eval_il/interp.ml:1121–1163은 첫 성공 규칙을 선택한다. 따라서 동일한
+수정 없는 interpreter invocation이 두 값을 낸다고 주장할 수 없다. 정상 첫 선택은 range다.
+인터프리터의 deterministic 선택은 순서 없는 inference-rule 집합에 두 유도가 존재할
+가능성을 자동으로 부정하지 않으며, 그것만으로 원문 의미가 순서 없는 것임을 확정하지도 않는다.
+안전한 현재 주장은 '같은 typed constructor 입력을 가진 두 원문 규칙과 실제 TRS 분기가
+존재하며, 명시된 helper 의미로 서로 다른 값을 계산하는 구체 후보를 구성했다'이다.
+논문의 source 비합류 주장은 rule priority/선언적 의미 계약과 실제 유한 TRS fork를 더
+확인해야 한다. rules를 필터링하거나 원본 명세/translator를 수정하여 강제 실행하지 않았다.

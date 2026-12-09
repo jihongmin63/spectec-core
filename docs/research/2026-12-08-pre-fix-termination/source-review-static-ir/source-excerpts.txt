@@ -1,0 +1,2773 @@
+
+D001 $name | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$name
+declaration
+15: dec $name(name) : nameIR
+16:   hint(prose_in "the name of" %0)
+clause 0 
+17: def $name(_ID text) = text
+clause 1 
+18: def $name(_TID text) = text
+clause 2 
+19: def $name(APPLY) = "apply"
+clause 3 
+20: def $name(KEY) = "key"
+clause 4 
+21: def $name(ACTIONS) = "actions"
+clause 5 
+22: def $name(STATE) = "state"
+clause 6 
+23: def $name(ENTRIES) = "entries"
+clause 7 
+24: def $name(TYPE) = "type"
+clause 8 
+25: def $name(PRIORITY) = "priority"
+clause 9 
+26: def $name(LIST) = "list"
+
+D002 $tableCustomName | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$tableCustomName
+declaration
+28: dec $tableCustomName(tableCustomName) : nameIR
+29:   hint(prose_in "the name of" %0)
+clause 0 
+30: def $tableCustomName(_ID text) = text
+clause 1 
+31: def $tableCustomName(_TID text) = text
+clause 2 
+32: def $tableCustomName(APPLY) = "apply"
+clause 3 
+33: def $tableCustomName(STATE) = "state"
+clause 4 
+34: def $tableCustomName(TYPE) = "type"
+clause 5 
+35: def $tableCustomName(PRIORITY) = "priority"
+
+D003 $fresh_typeIds | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$fresh_typeIds
+declaration
+52: dec $fresh_typeIds(nat) : typeId*
+53:   hint(prose_in %0 "fresh type variables")
+clause 0 
+54: def $fresh_typeIds(0) = eps
+clause 1 
+55: def $fresh_typeIds(n) = $fresh_typeId() :: $fresh_typeIds(n')
+56:   -- if n =/= 0
+57:   -- if n' = $(n - 1)
+
+D004 $callableId | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$callableId
+declaration
+69: dec $callableId(name, parameterList) : callableId
+70:   hint(prose_in "the callable identifier for" %0 `( %1 `))
+clause 0 
+76: def $callableId(name, parameterList)
+77:   = $name(name) `( $callableId'(parameterList) `)
+
+D005 $callableId' | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$callableId_prime
+declaration
+71: dec $callableId'(parameterList) : id*
+clause 0 
+82: def $callableId'(_EMPTY) = eps
+clause 1 
+83: def $callableId'(_ _ _ name _) = $name(name)
+clause 2 
+84: def $callableId'(nonEmptyParameterList ',' (_ _ _ name _))
+85:   = $callableId'(nonEmptyParameterList) ++ [ $name(name) ]
+
+D006 $constructorId | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$constructorId
+declaration
+73: dec $constructorId(name, constructorParameterListOpt) : constructorId
+74:   hint(prose_in "the constructor identifier for" %0 %1)
+clause 0 
+79: def $constructorId(name, _EMPTY) = $name(name) `( eps `)
+clause 1 
+80: def $constructorId(name, `( parameterList `)) = $callableId(name, parameterList)
+
+D007 $objectId_ends_with | spectec/specs/p4/2-static-runtime/2.0-domain.spectec | roots=$objectId_ends_with
+declaration
+93: dec $objectId_ends_with(objectId, nameIR) : bool
+94:   hint(prose_true %0 "is an object name that ends with" %1)
+95:   hint(prose_false %0 "is an object name that does not end with" %1)
+clause 0 
+97: def $objectId_ends_with(objectId, nameIR) = true
+98:   -- if nameIR :: _ = $rev_<id>(objectId)
+clause 1 
+99: def $objectId_ends_with(objectId, nameIR) = false
+100:   -- otherwise
+
+D008 $int_of_integerValue | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$int_of_integerValue
+declaration
+32: dec $int_of_integerValue(integerValue) : int
+33:   hint(prose_in "the integer representation of " %0)
+clause 0 
+35: def $int_of_integerValue(D i) = i
+clause 1 
+36: def $int_of_integerValue(w S i) = $bitstr_to_int(w, i)
+clause 2 
+37: def $int_of_integerValue(w W i) = i
+clause 3 
+38: def $int_of_integerValue(_ '.' _ V i) = i
+
+D009 $nat_of_integerValue | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$nat_of_integerValue
+declaration
+40: dec $nat_of_integerValue(integerValue) : nat?
+41:   hint(prose_in "the natural number representation of " %0)
+clause 0 
+43: def $nat_of_integerValue(integerValue) = n
+44:   -- if n = $int_of_integerValue(integerValue)
+clause 1 
+45: def $nat_of_integerValue(integerValue) = eps
+46:   -- otherwise
+
+D010 $update_fieldValue | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$update_fieldValue
+declaration
+52: dec $update_fieldValue(fieldValue*, nameIR, value) : fieldValue*
+clause 0 
+54: def $update_fieldValue(eps, nameIR, value) = eps
+clause 1 
+56: def $update_fieldValue(
+57:     (value_field_h nameIR_field_h ';') :: fieldValue_t*,
+58:     nameIR, value)
+59:   = (value nameIR ';') :: fieldValue_t*
+60:   -- if nameIR_field_h = nameIR
+clause 2 
+62: def $update_fieldValue(
+63:     (value_field_h nameIR_field_h ';') :: fieldValue_t*,
+64:     nameIR, value)
+65:   = (value_field_h nameIR_field_h ';') ::
+66:       $update_fieldValue(fieldValue_t*, nameIR, value)
+67:   -- if nameIR_field_h =/= nameIR
+
+D011 $update_headerUnion | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$update_headerUnion
+declaration
+73: dec $update_headerUnion(fieldValue*, nameIR) : fieldValue*
+clause 0 
+75: def $update_headerUnion(eps, nameIR) = eps
+clause 1 
+76: def $update_headerUnion(
+77:     (value_field_h nameIR_field_h ';') :: fieldValue_t*,
+78:     nameIR)
+79:   = (value_field_h nameIR_field_h ';') :: $update_headerUnion(fieldValue_t*, nameIR)
+80:   -- if nameIR_field_h = nameIR
+clause 2 
+81: def $update_headerUnion(
+82:     (value_field_h nameIR_field_h ';') :: fieldValue_t*,
+83:     nameIR)
+84:   = (value_field_h_update nameIR_field_h ';') :: $update_headerUnion(fieldValue_t*, nameIR)
+85:   -- if nameIR_field_h =/= nameIR
+86:   -- if HEADER typeId `{ _ ';' fieldValue* `} = value_field_h
+87:   -- if value_field_h_update = HEADER typeId `{ false ';' fieldValue* `}
+
+D012 $isValid_header | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$isValid_header
+declaration
+97: dec $isValid_header(value) : bool
+clause 0 
+98: def $isValid_header(headerValue) = b_valid
+99:   -- if HEADER _ `{ b_valid ';' _ `} = headerValue
+
+D013 $invalidate_value | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$invalidate_value
+declaration
+105: dec $invalidate_value(value) : value
+clause 0 
+115: def $invalidate_value(headerValue)
+116:   = $invalidate_header(headerValue)
+clause 1 
+117: def $invalidate_value(headerUnionValue)
+118:   = $invalidate_headerUnion(headerUnionValue)
+
+D014 $invalidate_header | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$invalidate_header
+declaration
+106: dec $invalidate_header(headerValue) : headerValue
+clause 0 
+109: def $invalidate_header(HEADER typeId `{ _ ';' fieldValue* `})
+110:   = HEADER typeId `{ false ';' fieldValue* `}
+
+D015 $invalidate_headerUnion | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$invalidate_headerUnion
+declaration
+107: dec $invalidate_headerUnion(headerUnionValue) : headerUnionValue
+clause 0 
+111: def $invalidate_headerUnion(HEADER_UNION typeId `{ (value_field nameIR_field ';')* `})
+112:   = HEADER_UNION typeId `{ (value_field_invalidated nameIR_field ';')* `}
+113:   -- if (value_field_invalidated = $invalidate_value(value_field))*
+
+D016 $write_value_from_bits | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_value_from_bits
+declaration
+124: dec $write_value_from_bits(value, nat, bool*) : value
+clause 0 
+130: def $write_value_from_bits(value, n_var, b*) = value_updated
+131:   -- if (value_updated, eps)
+132:       = $write_value_from_bits'(value, n_var, b*)
+
+D017 $write_value_from_bits' | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_value_from_bits_prime
+declaration
+125: dec $write_value_from_bits'(value, nat, bool*) : (value, bool*)
+clause 0 
+134: def $write_value_from_bits'(_B _, n_var, b_h :: b_t*) = (_B b_h, b_t*)
+clause 1 
+135: def $write_value_from_bits'(w W _, n_var, b*) = (w W i, b_t*)
+136:   -- if $(|b*| >= w)
+137:   -- if b_h* = b*[0 : w]
+138:   -- if n_t = $(|b*| - w)
+139:   -- if b_t* = b*[w : n_t]
+140:   -- if i = $int_to_bitstr(w, $bits_to_int_unsigned(b_h*))
+clause 2 
+141: def $write_value_from_bits'(w S _, n_var, b*) = (w S i, b_t*)
+142:   -- if $(|b*| >= w)
+143:   -- if b_h* = b*[0 : w]
+144:   -- if n_t = $(|b*| - w)
+145:   -- if b_t* = b*[w : n_t]
+146:   -- if i = $int_to_bitstr(w, $bits_to_int_signed(b_h*))
+clause 3 
+147: def $write_value_from_bits'(n_max '.' _ V i, 0, b*) = (n_max '.' 0 V i, b*)
+clause 4 
+148: def $write_value_from_bits'(n_max '.' _ V _, n_var, b*) = (n_max '.' n_var V i, b_t*)
+149:   -- if $(n_var > 0)
+150:   -- if $(|b*| >= n_var)
+151:   -- if b_h* = b*[0 : n_var]
+152:   -- if n_t = $(|b*| - n_var)
+153:   -- if b_t* = b*[n_var : n_t]
+154:   -- if i = $int_to_bitstr(n_var, $bits_to_int_signed(b_h*))
+clause 5 
+180: def $write_value_from_bits'(
+181:     STRUCT typeId `{ fieldValue* `}, n_var, b*)
+182:   = (STRUCT typeId `{ fieldValue_updated* `}, b_rest*)
+183:   -- if (fieldValue_updated*, b_rest*)
+184:       = $write_value_fields_from_bits'(fieldValue*, n_var, b*)
+clause 6 
+185: def $write_value_from_bits'(
+186:     HEADER typeId `{ _ ';' fieldValue* `}, n_var, b*)
+187:   = (HEADER typeId `{ true ';' fieldValue_updated* `}, b_rest*)
+188:   -- if (fieldValue_updated*, b_rest*)
+189:       = $write_value_fields_from_bits'(fieldValue*, n_var, b*)
+clause 7 
+191: def $write_value_from_bits'(
+192:     typeId '.' nameIR '.' value, n_var, b*)
+193:   = (typeId '.' "__UNSPECIFIED" '.' value_updated, b_rest*)
+194:   -- if (value_updated, b_rest*) = $write_value_from_bits'(value, n_var, b*)
+clause 8 
+196: def $write_value_from_bits'(
+197:     HEADER_STACK `[ value* `( n_idx ';' n_size `) `], n_var, b*)
+198:   = (HEADER_STACK `[ value_updated* `( n_idx ';' n_size `) `], b_rest*)
+199:   -- if (value_updated*, b_rest*) = $write_values_from_bits'(value*, n_var, b*)
+
+D018 $write_values_from_bits' | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_values_from_bits_prime
+declaration
+126: dec $write_values_from_bits'(value*, nat, bool*) : (value*, bool*)
+clause 0 
+156: def $write_values_from_bits'(eps, n_var, b*) = (eps, b*)
+clause 1 
+157: def $write_values_from_bits'(
+158:   value_h :: value_t*, n_var, b*)
+159:   = (value_h_updated :: value_t_updated*, b_rest*)
+160:   -- if (value_h_updated, b_t*)
+161:       = $write_value_from_bits'(value_h, n_var, b*)
+162:   -- if (value_t_updated*, b_rest*)
+163:       = $write_values_from_bits'(value_t*, n_var, b_t*)
+
+D019 $write_value_fields_from_bits' | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_value_fields_from_bits_prime
+declaration
+127: dec $write_value_fields_from_bits'(fieldValue*, nat, bool*) : (fieldValue*, bool*)
+clause 0 
+165: def $write_value_fields_from_bits'(eps, n_var, b*) = (eps, b*)
+clause 1 
+166: def $write_value_fields_from_bits'(
+167:     fieldValue_h :: fieldValue_t*, n_var, b*)
+168:   = (fieldValue_h_updated :: fieldValue_t_updated*, b_rest*)
+169:   -- if (fieldValue_h_updated, b_t*)
+170:       = $write_value_field_from_bits'(fieldValue_h, n_var, b*)
+171:   -- if (fieldValue_t_updated*, b_rest*)
+172:       = $write_value_fields_from_bits'(fieldValue_t*, n_var, b_t*)
+
+D020 $write_value_field_from_bits' | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_value_field_from_bits_prime
+declaration
+128: dec $write_value_field_from_bits'(fieldValue, nat, bool*) : (fieldValue, bool*)
+clause 0 
+174: def $write_value_field_from_bits'(
+175:     value id ';', n_var, b*)
+176:   = (value_updated id ';', b_rest*)
+177:   -- if (value_updated, b_rest*)
+178:       = $write_value_from_bits'(value, n_var, b*)
+
+D021 $write_bits_from_value | spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec | roots=$write_bits_from_value
+declaration
+205: dec $write_bits_from_value(value) : bool*
+clause 0 
+207: def $write_bits_from_value(_B b) = [ b ]
+clause 1 
+208: def $write_bits_from_value(w S i)
+209:   = $int_to_bits_signed(w, i)
+clause 2 
+210: def $write_bits_from_value(w W i)
+211:   = $int_to_bits_unsigned(w, i)
+clause 3 
+212: def $write_bits_from_value(_ '.' w V i)
+213:   = $int_to_bits_unsigned(w, i)
+clause 4 
+215: def $write_bits_from_value(
+216:     HEADER_STACK `[ value_element* `( _ ';' _ `) `])
+217:   = $concat_<bool>($write_bits_from_value(value_element)*)
+clause 5 
+219: def $write_bits_from_value(
+220:     STRUCT _ `{ (value_field id_field ';')* `})
+221:   = $concat_<bool>($write_bits_from_value(value_field)*)
+clause 6 
+222: def $write_bits_from_value(
+223:     HEADER _ `{ true ';' (value_field id_field ';')* `})
+224:   = $concat_<bool>($write_bits_from_value(value_field)*)
+clause 7 
+225: def $write_bits_from_value(HEADER _ `{ false ';' _ `}) = eps
+clause 8 
+226: def $write_bits_from_value(
+227:     HEADER_UNION _ `{ (value id ';')* `})
+228:   = $concat_<bool>($write_bits_from_value(value)*)
+clause 9 
+230: def $write_bits_from_value(typeId '.' id '.' value)
+231:   = $write_bits_from_value(value)
+
+D022 $unroll_typeIR | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$unroll_typeIR
+declaration
+5: dec $unroll_typeIR(typeIR) : typeIR
+6:   hint(prose_in %0 "with typedefs unrolled")
+clause 0 
+7: def $unroll_typeIR(TYPEDEF _ typeIR) = $unroll_typeIR(typeIR)
+clause 1 
+8: def $unroll_typeIR(typeIR) = typeIR
+9:   -- otherwise
+
+D023 $unroll_aliasType | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$unroll_aliasType
+declaration
+15: dec $unroll_aliasType(typeIR) : typeIR
+16:   hint(prose_in %0 "with aliases unrolled")
+clause 0 
+17: def $unroll_aliasType(TYPE _ typeIR) = $unroll_aliasType(typeIR)
+clause 1 
+18: def $unroll_aliasType(TYPEDEF _ typeIR) = $unroll_aliasType(typeIR)
+clause 2 
+19: def $unroll_aliasType(typeIR) = typeIR
+20:   -- otherwise
+
+D024 $width_of_integerTypeIR | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$width_of_integerTypeIR
+declaration
+26: dec $width_of_integerTypeIR(integerTypeIR) : nat?
+27:   hint(prose_in "width of integer type" %0)
+clause 0 
+28: def $width_of_integerTypeIR(INT) = eps
+clause 1 
+29: def $width_of_integerTypeIR(INT `< n `>) = n
+clause 2 
+30: def $width_of_integerTypeIR(BIT `< n `>) = n
+clause 3 
+31: def $width_of_integerTypeIR(VARBIT `< n `>) = n
+
+D025 $is_defaultable_typeIR | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$is_defaultable_typeIR
+declaration
+39: dec $is_defaultable_typeIR(typeIR) : bool
+40:   hint(prose_true %0 "can be default-initialized")
+41:   hint(prose_false %0 "cannot be default-initialized")
+clause 0 
+42: def $is_defaultable_typeIR(BOOL) = true
+clause 1 
+43: def $is_defaultable_typeIR(ERROR) = true
+clause 2 
+44: def $is_defaultable_typeIR(STRING) = true
+clause 3 
+45: def $is_defaultable_typeIR(integerTypeIR) = true
+clause 4 
+46: def $is_defaultable_typeIR(TYPEDEF _ typeIR) = $is_defaultable_typeIR(typeIR)
+clause 5 
+47: def $is_defaultable_typeIR(TYPE _ typeIR) = $is_defaultable_typeIR(typeIR)
+clause 6 
+48: def $is_defaultable_typeIR(TUPLE `< typeIR* `>) = $forall_($is_defaultable_typeIR(typeIR)*)
+clause 7 
+49: def $is_defaultable_typeIR(typeIR `[ _ `]) = $is_defaultable_typeIR(typeIR)
+clause 8 
+50: def $is_defaultable_typeIR(STRUCT _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)
+clause 9 
+51: def $is_defaultable_typeIR(HEADER _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)
+clause 10 
+52: def $is_defaultable_typeIR(HEADER_UNION _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)
+clause 11 
+53: def $is_defaultable_typeIR(ENUM _ `{ _ `}) = true
+clause 12 
+54: def $is_defaultable_typeIR(ENUM _ `< typeIR `> `{ _ `}) = $is_defaultable_typeIR(typeIR)
+clause 13 
+55: def $is_defaultable_typeIR(_) = false
+
+D026 $is_equalable_typeIR | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$is_equalable_typeIR
+declaration
+59: dec $is_equalable_typeIR(typeIR) : bool
+60:   hint(prose_true %0 "supports equality comparison")
+61:   hint(prose_false %0 "does not support equality comparison")
+clause 0 
+62: def $is_equalable_typeIR(VOID) = false
+clause 1 
+63: def $is_equalable_typeIR(_NAME typeId) = false
+clause 2 
+64: def $is_equalable_typeIR(TYPEDEF _ typeIR) = $is_equalable_typeIR(typeIR)
+clause 3 
+65: def $is_equalable_typeIR(externObjectTypeIR) = false
+clause 4 
+66: def $is_equalable_typeIR(parserObjectTypeIR) = false
+clause 5 
+67: def $is_equalable_typeIR(controlObjectTypeIR) = false
+clause 6 
+68: def $is_equalable_typeIR(packageObjectTypeIR) = false
+clause 7 
+69: def $is_equalable_typeIR(tableObjectTypeIR) = false
+clause 8 
+70: def $is_equalable_typeIR(DEFAULT) = false
+clause 9 
+71: def $is_equalable_typeIR(sequenceTypeIR) = false
+clause 10 
+72: def $is_equalable_typeIR(recordTypeIR) = false
+clause 11 
+73: def $is_equalable_typeIR(HEADER_INVALID) = false
+clause 12 
+74: def $is_equalable_typeIR(setTypeIR) = false
+clause 13 
+75: def $is_equalable_typeIR(tableMetadataTypeIR) = false
+clause 14 
+76: def $is_equalable_typeIR(_) = true
+
+D027 $is_assignable_typeIR | spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec | roots=$is_assignable_typeIR
+declaration
+80: dec $is_assignable_typeIR(typeIR) : bool
+81:   hint(prose_true %0 "supports assignment")
+82:   hint(prose_false %0 "does not support assignment")
+clause 0 
+83: def $is_assignable_typeIR(VOID) = false
+clause 1 
+84: def $is_assignable_typeIR(STRING) = false
+clause 2 
+85: def $is_assignable_typeIR(INT) = false
+clause 3 
+86: def $is_assignable_typeIR(TYPEDEF _ typeIR) = $is_assignable_typeIR(typeIR)
+clause 4 
+87: def $is_assignable_typeIR(objectTypeIR) = false
+clause 5 
+88: def $is_assignable_typeIR(synthesizedTypeIR) = false
+clause 6 
+89: def $is_assignable_typeIR(_) = true
+
+D028 $typeId_of_typeDefIR | spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec | roots=$typeId_of_typeDefIR
+declaration
+5: dec $typeId_of_typeDefIR(typeDefIR) : typeId
+6:   hint(prose_in "the name of" %0)
+clause 0 
+10: def $typeId_of_typeDefIR(_NAME typeId) = typeId
+clause 1 
+14: def $typeId_of_typeDefIR(TYPEDEF typeId _) = typeId
+clause 2 
+15: def $typeId_of_typeDefIR(TYPE typeId _) = typeId
+clause 3 
+19: def $typeId_of_typeDefIR(STRUCT typeId `< _ `> `{ _ `}) = typeId
+clause 4 
+20: def $typeId_of_typeDefIR(HEADER typeId `< _ `> `{ _ `}) = typeId
+clause 5 
+21: def $typeId_of_typeDefIR(HEADER_UNION typeId `< _ `> `{ _ `}) = typeId
+clause 6 
+22: def $typeId_of_typeDefIR(ENUM typeId `{ _ `}) = typeId
+clause 7 
+23: def $typeId_of_typeDefIR(ENUM typeId `< _ `> `{ _ `}) = typeId
+clause 8 
+27: def $typeId_of_typeDefIR(EXTERN typeId `< _ ',' _ `> `{ _ `}) = typeId
+clause 9 
+28: def $typeId_of_typeDefIR(PARSER typeId `< _ ',' _ `> `( _ `)) = typeId
+clause 10 
+29: def $typeId_of_typeDefIR(CONTROL typeId `< _ ',' _ `> `( _ `)) = typeId
+clause 11 
+30: def $typeId_of_typeDefIR(PACKAGE typeId `< _ ',' _ `> `{ _ `}) = typeId
+clause 12 
+31: def $typeId_of_typeDefIR(TABLE typeId `{ _ `}) = typeId
+
+D029 $typeIR_of_typeDefIR | spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec | roots=$typeIR_of_typeDefIR
+declaration
+37: dec $typeIR_of_typeDefIR(typeDefIR) : typeIR
+38:   hint(prose_in "the underlying type of" %0)
+clause 0 
+42: def $typeIR_of_typeDefIR(nameTypeDefIR) = nameTypeDefIR
+clause 1 
+46: def $typeIR_of_typeDefIR(aliasTypeDefIR) = aliasTypeDefIR
+clause 2 
+50: def $typeIR_of_typeDefIR(
+51:     STRUCT typeId `< typeParameterIR* `> `{ fieldTypeIR* `})
+52:   = STRUCT typeId `< (_NAME typeParameterIR)* `> `{ fieldTypeIR* `}
+clause 3 
+54: def $typeIR_of_typeDefIR(
+55:     HEADER typeId `< typeParameterIR* `> `{ fieldTypeIR* `})
+56:   = HEADER typeId `< (_NAME typeParameterIR)* `> `{ fieldTypeIR* `}
+clause 4 
+58: def $typeIR_of_typeDefIR(
+59:     HEADER_UNION typeId `< typeParameterIR* `> `{ fieldTypeIR* `})
+60:   = HEADER_UNION typeId `< (_NAME typeParameterIR)* `> `{ fieldTypeIR* `}
+clause 5 
+62: def $typeIR_of_typeDefIR(enumTypeDefIR) = enumTypeDefIR
+clause 6 
+66: def $typeIR_of_typeDefIR(
+67:     EXTERN typeId `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+68:       `{ (callableId ':' externMethodTypeDefIR)* `})
+69:   = EXTERN typeId `< (_NAME typeParameterIR)* `> `{ (callableId ':' externMethodTypeDefIR)* `}
+70:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+clause 7 
+72: def $typeIR_of_typeDefIR(
+73:     PARSER typeId `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( parameterIR* `))
+74:   = PARSER typeId `< (_NAME typeParameterIR)* `> `( parameterIR* `)
+75:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+clause 8 
+77: def $typeIR_of_typeDefIR(
+78:     CONTROL typeId `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( parameterIR* `))
+79:   = CONTROL typeId `< (_NAME typeParameterIR)* `> `( parameterIR* `)
+80:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+clause 9 
+82: def $typeIR_of_typeDefIR(
+83:     PACKAGE typeId `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `{ typeIR* `})
+84:   = PACKAGE typeId `< (_NAME typeParameterIR)* `> `{ typeIR* `}
+85:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+clause 10 
+87: def $typeIR_of_typeDefIR(tableObjectTypeDefIR) = tableObjectTypeDefIR
+
+D030 $typeParameterListIR_of_typeDefIR | spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec | roots=$typeParameterListIR_of_typeDefIR
+declaration
+93: dec $typeParameterListIR_of_typeDefIR(typeDefIR)
+94:   : (typeParameterIR* , typeParameterIR*)
+95:   hint(prose_in "the type parameters of" %0)
+clause 0 
+99: def $typeParameterListIR_of_typeDefIR(nameTypeDefIR) = (eps, eps)
+clause 1 
+103: def $typeParameterListIR_of_typeDefIR(aliasTypeDefIR) = (eps, eps)
+clause 2 
+107: def $typeParameterListIR_of_typeDefIR(
+108:     STRUCT _ `< typeParameterIR* `> `{ _ `})
+109:   = (typeParameterIR* , eps)
+clause 3 
+111: def $typeParameterListIR_of_typeDefIR(
+112:     HEADER _ `< typeParameterIR* `> `{ _ `})
+113:   = (typeParameterIR* , eps)
+clause 4 
+115: def $typeParameterListIR_of_typeDefIR(
+116:     HEADER_UNION _ `< typeParameterIR* `> `{ _ `})
+117:   = (typeParameterIR* , eps)
+clause 5 
+119: def $typeParameterListIR_of_typeDefIR(enumTypeDefIR) = (eps, eps)
+clause 6 
+123: def $typeParameterListIR_of_typeDefIR(
+124:     EXTERN _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `{ _ `})
+125:   = (typeParameterIR_expl* , typeParameterIR_impl*)
+clause 7 
+127: def $typeParameterListIR_of_typeDefIR(
+128:     PARSER _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `))
+129:   = (typeParameterIR_expl* , typeParameterIR_impl*)
+clause 8 
+131: def $typeParameterListIR_of_typeDefIR(
+132:     CONTROL _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `))
+133:   = (typeParameterIR_expl* , typeParameterIR_impl*)
+clause 9 
+135: def $typeParameterListIR_of_typeDefIR(
+136:     PACKAGE _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `{ _ `})
+137:   = (typeParameterIR_expl* , typeParameterIR_impl*)
+clause 10 
+139: def $typeParameterListIR_of_typeDefIR(tableObjectTypeDefIR) = (eps, eps)
+
+D031 $is_monomorphic_typeDefIR | spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec | roots=$is_monomorphic_typeDefIR
+declaration
+145: dec $is_monomorphic_typeDefIR(typeDefIR) : bool
+146:   hint(prose_true %0 "is monomorphic")
+147:   hint(prose_false %0 "is not monomorphic")
+clause 0 
+152: def $is_monomorphic_typeDefIR(nameTypeDefIR) = true
+clause 1 
+153: def $is_monomorphic_typeDefIR(aliasTypeDefIR) = true
+clause 2 
+154: def $is_monomorphic_typeDefIR(enumTypeDefIR) = true
+clause 3 
+155: def $is_monomorphic_typeDefIR(tableObjectTypeDefIR) = true
+clause 4 
+156: def $is_monomorphic_typeDefIR(typeDefIR) = false
+157:   -- otherwise
+
+D032 $is_polymorphic_typeDefIR | spectec/specs/p4/2-static-runtime/2.2.4-type-def-aux.spectec | roots=$is_polymorphic_typeDefIR
+declaration
+148: dec $is_polymorphic_typeDefIR(typeDefIR) : bool
+149:   hint(prose_true %0 "is polymorphic")
+150:   hint(prose_false %0 "is not polymorphic")
+clause 0 
+159: def $is_polymorphic_typeDefIR(typeDefIR)
+160:   = ~$is_monomorphic_typeDefIR(typeDefIR)
+
+D033 $id_of_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$id_of_parameterIR
+declaration
+5: dec $id_of_parameterIR(parameterIR) : id
+6:   hint(prose_in "the identifier of" %0)
+clause 0 
+7: def $id_of_parameterIR(_ _ _ id _) = id
+
+D034 $direction_of_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$direction_of_parameterIR
+declaration
+9: dec $direction_of_parameterIR(parameterIR) : direction
+10:   hint(prose_in "the direction of" %0)
+clause 0 
+11: def $direction_of_parameterIR(_ direction _ _ _) = direction
+
+D035 $typeIR_of_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$typeIR_of_parameterIR
+declaration
+13: dec $typeIR_of_parameterIR(parameterIR) : typeIR
+14:   hint(prose_in "the type of" %0)
+clause 0 
+15: def $typeIR_of_parameterIR(_ _ typeIR _ _) = typeIR
+
+D036 $is_default_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$is_default_parameterIR
+declaration
+17: dec $is_default_parameterIR(parameterIR) : bool
+18:   hint(prose_true %0 "is a parameter with a default value")
+19:   hint(prose_false %0 "is a parameter without a default value")
+clause 0 
+20: def $is_default_parameterIR(_ _ _ _ eps) = false
+clause 1 
+21: def $is_default_parameterIR(_ _ _ _ _) = true
+22:   -- otherwise
+
+D037 $annotationList_of_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$annotationList_of_parameterIR
+declaration
+28: dec $annotationList_of_parameterIR(parameterIR) : annotationList
+29:   hint(prose_in "the annotations of" %0)
+clause 0 
+30: def $annotationList_of_parameterIR(annotationList _ _ _ _) = annotationList
+
+D038 $optional_annotation_of_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$optional_annotation_of_parameterIR
+declaration
+32: dec $optional_annotation_of_parameterIR(parameterIR) : bool
+33:   hint(prose_true %0 "is optional")
+34:   hint(prose_false %0 "is not optional")
+clause 0 
+42: def $optional_annotation_of_parameterIR(parameterIR)
+43:   = $optional_annotation_of_parameterIR'(annotationList)
+44:   -- if annotationList = $annotationList_of_parameterIR(parameterIR)
+
+D039 $optional_annotation_of_parameterIR' | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$optional_annotation_of_parameterIR_prime
+declaration
+35: dec $optional_annotation_of_parameterIR'(annotationList) : bool
+36:   hint(prose_true %0 "contains an optional annotation")
+37:   hint(prose_false %0 "does not contain an optional annotation")
+clause 0 
+45: def $optional_annotation_of_parameterIR'(annotationList) = $exists_(b*)
+46:   -- if annotation* = $flatten_annotationList(annotationList)
+47:   -- if (b = $optional_annotation_of_parameterIR''(annotation))*
+
+D040 $optional_annotation_of_parameterIR'' | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$optional_annotation_of_parameterIR_prime_prime
+declaration
+38: dec $optional_annotation_of_parameterIR''(annotation) : bool
+39:   hint(prose_true %0 "is an optional annotation")
+40:   hint(prose_false %0 "is not an optional annotation")
+clause 0 
+48: def $optional_annotation_of_parameterIR''('@' name) = true
+49:   -- if "optional" = $name(name)
+clause 1 
+50: def $optional_annotation_of_parameterIR''(annotation) = false
+51:   -- otherwise
+
+D041 $is_optional_parameterIR | spectec/specs/p4/2-static-runtime/2.3.2-type-callable-aux.spectec | roots=$is_optional_parameterIR
+declaration
+53: dec $is_optional_parameterIR(parameterIR) : bool
+54:   hint(prose_true %0 "is an optional parameter")
+55:   hint(prose_false %0 "is not an optional parameter")
+clause 0 
+56: def $is_optional_parameterIR(parameterIR)
+57:   = $optional_annotation_of_parameterIR(parameterIR)
+
+D042 $callableTypeIR_of_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$callableTypeIR_of_callableTypeDefIR
+declaration
+5: dec $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR)
+6:   : callableTypeIR
+7:   hint(prose_in "the underlying type of" %0)
+clause 0 
+11: def $callableTypeIR_of_callableTypeDefIR(actionTypeDefIR)
+12:   = actionTypeDefIR
+clause 1 
+16: def $callableTypeIR_of_callableTypeDefIR(
+17:     FUNCTION nameIR `< _ ',' _ `> `( parameterIR* `) ':' typeIR)
+18:   = FUNCTION nameIR `( parameterIR* `) ':' typeIR
+clause 2 
+20: def $callableTypeIR_of_callableTypeDefIR(
+21:     EXTERN_FUNCTION nameIR `< _ ',' _ `> `( parameterIR* `) ':' typeIR)
+22:   = EXTERN_FUNCTION nameIR `( parameterIR* `) ':' typeIR
+clause 3 
+26: def $callableTypeIR_of_callableTypeDefIR(
+27:     EXTERN_METHOD nameIR `< _ ',' _ `> `( parameterIR* `) ':' typeIR)
+28:   = EXTERN_METHOD nameIR `( parameterIR* `) ':' typeIR
+clause 4 
+30: def $callableTypeIR_of_callableTypeDefIR(
+31:     EXTERN_METHOD ABSTRACT nameIR `< _ ',' _ `> `( parameterIR* `) ':' typeIR)
+32:   = EXTERN_METHOD ABSTRACT nameIR `( parameterIR* `) ':' typeIR
+clause 5 
+34: def $callableTypeIR_of_callableTypeDefIR(
+35:     parserApplyMethodTypeDefIR)
+36:   = parserApplyMethodTypeDefIR
+clause 6 
+38: def $callableTypeIR_of_callableTypeDefIR(
+39:     controlApplyMethodTypeDefIR)
+40:   = controlApplyMethodTypeDefIR
+
+D043 $typeParameterListIR_of_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$typeParameterListIR_of_callableTypeDefIR
+declaration
+46: dec $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR)
+47:   : (typeParameterIR*, typeParameterIR*)
+48:   hint(prose_in "the type parameters of" %0)
+clause 0 
+52: def $typeParameterListIR_of_callableTypeDefIR(actionTypeDefIR)
+53:   = (eps, eps)
+clause 1 
+57: def $typeParameterListIR_of_callableTypeDefIR(
+58:     FUNCTION _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `) ':' _)
+59:   = (typeParameterIR_expl*, typeParameterIR_impl*)
+clause 2 
+61: def $typeParameterListIR_of_callableTypeDefIR(
+62:     EXTERN_FUNCTION _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `) ':' _)
+63:   = (typeParameterIR_expl*, typeParameterIR_impl*)
+clause 3 
+67: def $typeParameterListIR_of_callableTypeDefIR(
+68:     EXTERN_METHOD _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `) ':' _)
+69:   = (typeParameterIR_expl*, typeParameterIR_impl*)
+clause 4 
+71: def $typeParameterListIR_of_callableTypeDefIR(
+72:     EXTERN_METHOD ABSTRACT _ `< typeParameterIR_expl* ',' typeParameterIR_impl* `> `( _ `) ':' _)
+73:   = (typeParameterIR_expl*, typeParameterIR_impl*)
+clause 5 
+75: def $typeParameterListIR_of_callableTypeDefIR(
+76:     parserApplyMethodTypeDefIR)
+77:   = (eps, eps)
+clause 6 
+79: def $typeParameterListIR_of_callableTypeDefIR(
+80:     controlApplyMethodTypeDefIR)
+81:   = (eps, eps)
+
+D044 $parameterListIR_of_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_callableTypeDefIR
+declaration
+87: dec $parameterListIR_of_callableTypeDefIR(callableTypeDefIR)
+88:   : parameterIR*
+89:   hint(prose_in "the parameters of" %0)
+clause 0 
+98: def $parameterListIR_of_callableTypeDefIR(actionTypeDefIR)
+99:   = $parameterListIR_of_actionTypeDefIR(actionTypeDefIR)
+clause 1 
+123: def $parameterListIR_of_callableTypeDefIR(functionTypeDefIR)
+124:   = $parameterListIR_of_functionTypeDefIR(functionTypeDefIR)
+clause 2 
+166: def $parameterListIR_of_callableTypeDefIR(methodTypeDefIR)
+167:   = $parameterListIR_of_methodTypeDefIR(methodTypeDefIR)
+
+D045 $parameterListIR_of_actionTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_actionTypeDefIR
+declaration
+93: dec $parameterListIR_of_actionTypeDefIR(actionTypeDefIR)
+94:   : parameterIR*
+clause 0 
+95: def $parameterListIR_of_actionTypeDefIR(_ ACTION _ `( parameterIR* `))
+96:   = parameterIR*
+
+D046 $parameterListIR_of_functionTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_functionTypeDefIR
+declaration
+103: dec $parameterListIR_of_functionTypeDefIR(functionTypeDefIR)
+104:   : parameterIR*
+clause 0 
+118: def $parameterListIR_of_functionTypeDefIR(definedFunctionTypeDefIR)
+119:   = $parameterListIR_of_definedFunctionTypeDefIR(definedFunctionTypeDefIR)
+clause 1 
+120: def $parameterListIR_of_functionTypeDefIR(externFunctionTypeDefIR)
+121:   = $parameterListIR_of_externFunctionTypeDefIR(externFunctionTypeDefIR)
+
+D047 $parameterListIR_of_definedFunctionTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_definedFunctionTypeDefIR
+declaration
+106: dec $parameterListIR_of_definedFunctionTypeDefIR(definedFunctionTypeDefIR)
+107:   : parameterIR*
+clause 0 
+108: def $parameterListIR_of_definedFunctionTypeDefIR(
+109:     FUNCTION _ `< _ ',' _ `> `( parameterIR* `) ':' _)
+110:   = parameterIR*
+
+D048 $parameterListIR_of_externFunctionTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_externFunctionTypeDefIR
+declaration
+112: dec $parameterListIR_of_externFunctionTypeDefIR(externFunctionTypeDefIR)
+113:   : parameterIR*
+clause 0 
+114: def $parameterListIR_of_externFunctionTypeDefIR(
+115:     EXTERN_FUNCTION _ `< _ ',' _ `> `( parameterIR* `) ':' _)
+116:   = parameterIR*
+
+D049 $parameterListIR_of_methodTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_methodTypeDefIR
+declaration
+128: dec $parameterListIR_of_methodTypeDefIR(methodTypeDefIR)
+129:   : parameterIR*
+clause 0 
+157: def $parameterListIR_of_methodTypeDefIR(externMethodTypeDefIR)
+158:   = $parameterListIR_of_externMethodTypeDefIR(externMethodTypeDefIR)
+clause 1 
+159: def $parameterListIR_of_methodTypeDefIR(parserApplyMethodTypeIR)
+160:   = $parameterListIR_of_parserApplyMethodTypeIR(parserApplyMethodTypeIR)
+clause 2 
+161: def $parameterListIR_of_methodTypeDefIR(controlApplyMethodTypeIR)
+162:   = $parameterListIR_of_controlApplyMethodTypeIR(controlApplyMethodTypeIR)
+clause 3 
+163: def $parameterListIR_of_methodTypeDefIR(tableApplyMethodTypeDefIR)
+164:   = $parameterListIR_of_tableApplyMethodTypeDefIR(tableApplyMethodTypeDefIR)
+
+D050 $parameterListIR_of_externMethodTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_externMethodTypeDefIR
+declaration
+131: dec $parameterListIR_of_externMethodTypeDefIR(externMethodTypeDefIR)
+132:   : parameterIR*
+clause 0 
+133: def $parameterListIR_of_externMethodTypeDefIR(
+134:     EXTERN_METHOD _ `< _ ',' _ `> `( parameterIR* `) ':' _)
+135:   = parameterIR*
+clause 1 
+136: def $parameterListIR_of_externMethodTypeDefIR(
+137:     EXTERN_METHOD ABSTRACT _ `< _ ',' _ `> `( parameterIR* `) ':' _)
+138:   = parameterIR*
+
+D051 $parameterListIR_of_parserApplyMethodTypeIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_parserApplyMethodTypeIR
+declaration
+140: dec $parameterListIR_of_parserApplyMethodTypeIR(parserApplyMethodTypeIR)
+141:   : parameterIR*
+clause 0 
+142: def $parameterListIR_of_parserApplyMethodTypeIR(
+143:     PARSER_APPLY `( parameterIR* `))
+144:   = parameterIR*
+
+D052 $parameterListIR_of_controlApplyMethodTypeIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_controlApplyMethodTypeIR
+declaration
+146: dec $parameterListIR_of_controlApplyMethodTypeIR(controlApplyMethodTypeIR)
+147:   : parameterIR*
+clause 0 
+148: def $parameterListIR_of_controlApplyMethodTypeIR(
+149:     CONTROL_APPLY `( parameterIR* `))
+150:   = parameterIR*
+
+D053 $parameterListIR_of_tableApplyMethodTypeDefIR | spectec/specs/p4/2-static-runtime/2.3.4-type-callable-def-aux.spectec | roots=$parameterListIR_of_tableApplyMethodTypeDefIR
+declaration
+152: dec $parameterListIR_of_tableApplyMethodTypeDefIR(tableApplyMethodTypeDefIR)
+153:   : parameterIR*
+clause 0 
+154: def $parameterListIR_of_tableApplyMethodTypeDefIR(tableApplyMethodTypeIR)
+155:   = eps
+
+D054 $parameterListIR_of_constructorTypeDefIR | spectec/specs/p4/2-static-runtime/2.4.3-type-constructor-def-aux.spectec | roots=$parameterListIR_of_constructorTypeDefIR
+declaration
+5: dec $parameterListIR_of_constructorTypeDefIR(constructorTypeDefIR)
+6:   : parameterIR*
+7:   hint(prose_in "the parameters of" %0)
+clause 0 
+9: def $parameterListIR_of_constructorTypeDefIR(
+10:     CONSTRUCTOR `< _ ',' _ `> `( constructorParameterIR* `) ':' _)
+11:   = constructorParameterIR*
+
+D055 $free_typeIR | spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec | roots=$free_typeIR
+declaration
+9: dec $free_typeIR(typeIR) : bound
+10:   hint(prose_in "free type identifiers in" %0)
+clause 0 
+27: def $free_typeIR(baseTypeIR) = `{ eps `}
+clause 1 
+31: def $free_typeIR(_NAME typeId) = `{ typeId `}
+clause 2 
+35: def $free_typeIR(TYPEDEF _ typeIR) = $free_typeIR(typeIR)
+clause 3 
+37: def $free_typeIR(TYPE _ typeIR) = $free_typeIR(typeIR)
+clause 4 
+41: def $free_typeIR(LIST `< typeIR `>) = $free_typeIR(typeIR)
+clause 5 
+43: def $free_typeIR(TUPLE `< typeIR* `>)
+44:   = $unions_set<typeId>($free_typeIR(typeIR)*)
+clause 6 
+46: def $free_typeIR(typeIR `[ _ `]) = $free_typeIR(typeIR)
+clause 7 
+48: def $free_typeIR(STRUCT _ `< typeArgumentIR* `> `{ (_ typeIR_field _ ';')* `})
+49:   = $union_set<typeId>(
+50:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+51:       $unions_set<typeId>($free_typeIR(typeIR_field)*))
+clause 8 
+53: def $free_typeIR(HEADER _ `< typeArgumentIR* `> `{ (_ typeIR_field _ ';')* `})
+54:   = $union_set<typeId>(
+55:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+56:       $unions_set<typeId>($free_typeIR(typeIR_field)*))
+clause 9 
+58: def $free_typeIR(HEADER_UNION _ `< typeArgumentIR* `> `{ (_ typeIR_field _ ';')* `})
+59:   = $union_set<typeId>(
+60:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+61:       $unions_set<typeId>($free_typeIR(typeIR_field)*))
+clause 10 
+63: def $free_typeIR(ENUM _ `{ _ `}) = `{ eps `}
+clause 11 
+65: def $free_typeIR(ENUM _ `< typeIR `> `{ _ `}) = $free_typeIR(typeIR)
+clause 12 
+69: def $free_typeIR(EXTERN _ `< typeArgumentIR* `> `{ (_ ':' externMethodTypeDefIR)* `})
+70:   = $union_set<typeId>(
+71:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+72:       $unions_set<typeId>($free_callableTypeDefIR(externMethodTypeDefIR)*))
+clause 13 
+74: def $free_typeIR(PARSER _ `< typeArgumentIR* `> `( parameterIR* `))
+75:   = $union_set<typeId>(
+76:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+77:       $unions_set<typeId>($free_parameterIR(parameterIR)*))
+clause 14 
+79: def $free_typeIR(CONTROL _ `< typeArgumentIR* `> `( parameterIR* `))
+80:   = $union_set<typeId>(
+81:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+82:       $unions_set<typeId>($free_parameterIR(parameterIR)*))
+clause 15 
+84: def $free_typeIR(PACKAGE _ `< typeArgumentIR* `> `{ typeIR* `})
+85:   = $union_set<typeId>(
+86:       $unions_set<typeId>($free_typeIR(typeArgumentIR)*),
+87:       $unions_set<typeId>($free_typeIR(typeIR)*))
+clause 16 
+89: def $free_typeIR(TABLE _ `{ _ `}) = `{ eps `}
+clause 17 
+93: def $free_typeIR(DEFAULT) = `{ eps `}
+clause 18 
+95: def $free_typeIR(HEADER_INVALID) = `{ eps `}
+clause 19 
+97: def $free_typeIR(SEQ `< typeIR* `>)
+98:   = $unions_set<typeId>($free_typeIR(typeIR)*)
+clause 20 
+100: def $free_typeIR(SEQ `< typeIR* ',' '...' `>)
+101:   = $unions_set<typeId>($free_typeIR(typeIR)*)
+clause 21 
+103: def $free_typeIR(RECORD `{ (_ typeIR _ ';')* `})
+104:   = $unions_set<typeId>($free_typeIR(typeIR)*)
+clause 22 
+106: def $free_typeIR(RECORD `{ (_ typeIR _ ';')* ',' '...' `})
+107:   = $unions_set<typeId>($free_typeIR(typeIR)*)
+clause 23 
+109: def $free_typeIR(SET `< typeIR `>)
+110:   = $free_typeIR(typeIR)
+clause 24 
+112: def $free_typeIR(tableMetadataTypeIR) = `{ eps `}
+
+D056 $free_typeDefIR | spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec | roots=$free_typeDefIR
+declaration
+11: dec $free_typeDefIR(typeDefIR) : bound
+12:   hint(prose_in "free type identifiers in" %0)
+clause 0 
+118: def $free_typeDefIR(typeDefIR)
+119:   = $diff_set<typeId>(B_base, B_tparams)
+120:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+121:       = $typeParameterListIR_of_typeDefIR(typeDefIR)
+122:   -- if B_tparams = `{ typeParameterIR_expl* ++ typeParameterIR_impl* `}
+123:   -- if typeIR = $typeIR_of_typeDefIR(typeDefIR)
+124:   -- if B_base = $free_typeIR(typeIR)
+
+D057 $free_parameterIR | spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec | roots=$free_parameterIR
+declaration
+14: dec $free_parameterIR(parameterIR) : bound
+15:   hint(prose_in "free type identifiers in" %0)
+clause 0 
+130: def $free_parameterIR(_ _ typeIR _ _) = $free_typeIR(typeIR)
+
+D058 $free_callableTypeIR | spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec | roots=$free_callableTypeIR
+declaration
+16: dec $free_callableTypeIR(callableTypeIR) : bound
+17:   hint(prose_in "free type identifiers in" %0)
+clause 0 
+138: def $free_callableTypeIR(_ ACTION _ `( parameterIR* `))
+139:   = B_params
+140:   -- if B_params
+141:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+clause 1 
+145: def $free_callableTypeIR(
+146:     FUNCTION _ `( parameterIR* `) ':' typeIR)
+147:   = $union_set<typeId>(B_params, B_ret)
+148:   -- if B_params
+149:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+150:   -- if B_ret = $free_typeIR(typeIR)
+clause 2 
+152: def $free_callableTypeIR(
+153:     EXTERN_FUNCTION _ `( parameterIR* `) ':' typeIR)
+154:   = $union_set<typeId>(B_params, B_ret)
+155:   -- if B_params
+156:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+157:   -- if B_ret = $free_typeIR(typeIR)
+clause 3 
+161: def $free_callableTypeIR(
+162:     BUILTIN_METHOD _ `( parameterIR* `) ':' typeIR)
+163:   = $union_set<typeId>(B_params, B_ret)
+164:   -- if B_params
+165:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+166:   -- if B_ret = $free_typeIR(typeIR)
+clause 4 
+168: def $free_callableTypeIR(
+169:     EXTERN_METHOD _ `( parameterIR* `) ':' typeIR)
+170:   = $union_set<typeId>(B_params, B_ret)
+171:   -- if B_params
+172:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+173:   -- if B_ret = $free_typeIR(typeIR)
+clause 5 
+175: def $free_callableTypeIR(
+176:     EXTERN_METHOD ABSTRACT _ `( parameterIR* `) ':' typeIR)
+177:   = $union_set<typeId>(B_params, B_ret)
+178:   -- if B_params
+179:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+180:   -- if B_ret = $free_typeIR(typeIR)
+clause 6 
+182: def $free_callableTypeIR(PARSER_APPLY `( parameterIR* `))
+183:   = B_params
+184:   -- if B_params
+185:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+clause 7 
+187: def $free_callableTypeIR(CONTROL_APPLY `( parameterIR* `))
+188:   = B_params
+189:   -- if B_params
+190:       = $unions_set<typeId>($free_parameterIR(parameterIR)*)
+clause 8 
+192: def $free_callableTypeIR(TABLE_APPLY ':' _) = `{ eps `}
+
+D059 $free_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.5.1-type-free.spectec | roots=$free_callableTypeDefIR
+declaration
+18: dec $free_callableTypeDefIR(callableTypeDefIR) : bound
+19:   hint(prose_in "free type identifiers in" %0)
+clause 0 
+198: def $free_callableTypeDefIR(callableTypeDefIR)
+199:   = $diff_set<typeId>(B_base, B_tparams)
+200:   -- if (typeId_tparam_expl*, typeId_tparam_impl*)
+201:       = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR)
+202:   -- if B_tparams = `{ typeId_tparam_expl* ++ typeId_tparam_impl* `}
+203:   -- if callableTypeIR
+204:       = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR)
+205:   -- if B_base = $free_callableTypeIR(callableTypeIR)
+
+D060 $empty_theta | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$empty_theta
+declaration
+7: dec $empty_theta : theta
+clause 0 
+8: def $empty_theta = $empty_map<typeId, typeIR>
+
+D061 $capture_avoiding_ | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$capture_avoiding_
+declaration
+10: dec $capture_avoiding_(theta, typeParameterIR*, bound)
+11:   : (theta, typeParameterIR*)
+clause 0 
+44: def $capture_avoiding_(theta, typeParameterIR*, B)
+45:   = (theta_fresh, typeParameterIR_fresh*)
+46:   ---- ;; collect free type variables
+47:   -- if `{ typeId_free* `}
+48:       = $diff_set<typeId>(B, `{ typeParameterIR* `})
+49:   ---- ;; compute captured type variables
+50:   -- if (typeIR_free = $find_map<typeId, typeIR>(theta, typeId_free))*
+51:   -- if B_capture
+52:       = $unions_set<typeId>($free_typeIR(typeIR_free)*)
+53:   ---- ;; create fresh type variables to avoid capture
+54:   -- if typeParameterIR_fresh* = $fresh_typeIds(|typeParameterIR*|)
+55:   -- if (~$in_set<typeId>(typeParameterIR_fresh, B_capture))*
+56:   ---- ;; update substitution mapping
+57:   -- if theta_fresh
+58:       = $adds_map<typeId, typeIR>(
+59:           theta, typeParameterIR*, (_NAME typeParameterIR_fresh)*)
+
+D062 $capture_avoiding | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$capture_avoiding
+declaration
+12: dec $capture_avoiding(theta, typeId*, typeId*, bound)
+13:   : (theta, typeId*, typeId*)
+clause 0 
+61: def $capture_avoiding(theta, typeParameterIR_expl*, typeParameterIR_impl*, B)
+62:   = (theta_fresh, typeParameterIR_expl_fresh*, typeParameterIR_impl_fresh*)
+63:   ---- ;; collect free type variables
+64:   -- if `{ typeId_free* `}
+65:       = $diff_set<typeId>(B, `{ typeParameterIR_expl* ++ typeParameterIR_impl* `})
+66:   ---- ;; compute captured type variables
+67:   -- if (typeIR_free = $find_map<typeId, typeIR>(theta, typeId_free))*
+68:   -- if B_capture
+69:       = $unions_set<typeId>($free_typeIR(typeIR_free)*)
+70:   ---- ;; create fresh type variables to avoid capture
+71:   -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR_expl* ++ typeParameterIR_impl*|)
+72:   -- if (~$in_set<typeId>(typeId_fresh, B_capture))*
+73:   -- if typeParameterIR_expl_fresh* = typeId_fresh*[0 : |typeParameterIR_expl*|]
+74:   -- if typeParameterIR_impl_fresh* = typeId_fresh*[|typeParameterIR_expl*| : |typeParameterIR_impl*|]
+75:   ---- ;; update substitution mapping
+76:   -- if theta_fresh
+77:       = $adds_map<typeId, typeIR>(
+78:           theta,
+79:           typeParameterIR_expl* ++ typeParameterIR_impl*,
+80:           (_NAME typeParameterIR_expl_fresh)* ++ (_NAME typeParameterIR_impl_fresh)*)
+
+D063 $subst_typeIR | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_typeIR
+declaration
+15: dec $subst_typeIR(theta, typeIR) : typeIR
+16:   hint(prose_in %1 "substituted by" %0)
+clause 0 
+86: def $subst_typeIR(`{ eps `}, typeIR) = typeIR
+clause 1 
+87: def $subst_typeIR(theta, typeIR) = $subst_typeIR'(theta, typeIR)
+88:   -- otherwise
+
+D064 $subst_typeIR' | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_typeIR_prime
+declaration
+17: dec $subst_typeIR'(theta, typeIR) : typeIR
+18:   hint(prose_in %1 "substituted by a non-empty" %0)
+clause 0 
+92: def $subst_typeIR'(theta, baseTypeIR) = baseTypeIR
+clause 1 
+96: def $subst_typeIR'(theta, _NAME typeId) = typeIR
+97:   -- if typeIR = $find_map<typeId, typeIR>(theta, typeId)
+clause 2 
+98: def $subst_typeIR'(theta, _NAME typeId) = _NAME typeId
+99:   -- if eps = $find_map<typeId, typeIR>(theta, typeId)
+clause 3 
+103: def $subst_typeIR'(theta, TYPEDEF typeId typeIR)
+104:   = TYPEDEF typeId typeIR_subst
+105:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 4 
+107: def $subst_typeIR'(theta, TYPE typeId typeIR)
+108:   = TYPE typeId typeIR_subst
+109:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 5 
+113: def $subst_typeIR'(theta, LIST `< typeIR `>)
+114:   = LIST `< typeIR_subst `>
+115:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 6 
+117: def $subst_typeIR'(theta, TUPLE `< typeIR* `>)
+118:   = TUPLE `< typeIR_subst* `>
+119:   -- if (typeIR_subst = $subst_typeIR'(theta, typeIR))*
+clause 7 
+121: def $subst_typeIR'(theta, typeIR `[ n_size `])
+122:   = typeIR_subst `[ n_size `]
+123:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 8 
+125: def $subst_typeIR'(theta, structTypeIR)
+126:   = structTypeIR_subst
+127:   -- if STRUCT typeId `< typeArgumentIR* `>
+128:           `{ (annotationList typeIR_field nameIR_field ';')* `}
+129:       = structTypeIR
+130:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+131:   -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*
+132:   -- if structTypeIR_subst
+133:       = STRUCT typeId `< typeArgumentIR_subst* `>
+134:           `{ (annotationList typeIR_field_subst nameIR_field ';')* `}
+clause 9 
+136: def $subst_typeIR'(theta, headerTypeIR)
+137:   = headerTypeIR_subst
+138:   -- if HEADER typeId `< typeArgumentIR* `>
+139:           `{ (annotationList typeIR_field nameIR_field ';')* `}
+140:       = headerTypeIR
+141:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+142:   -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*
+143:   -- if headerTypeIR_subst
+144:       = HEADER typeId `< typeArgumentIR_subst* `>
+145:           `{ (annotationList typeIR_field_subst nameIR_field ';')* `}
+clause 10 
+147: def $subst_typeIR'(theta, headerUnionTypeIR)
+148:   = headerUnionTypeIR_subst
+149:   -- if HEADER_UNION typeId `< typeArgumentIR* `>
+150:           `{ (annotationList typeIR_field nameIR_field ';')* `}
+151:       = headerUnionTypeIR
+152:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+153:   -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*
+154:   -- if headerUnionTypeIR_subst
+155:       = HEADER_UNION typeId `< typeArgumentIR_subst* `>
+156:           `{ (annotationList typeIR_field_subst nameIR_field ';')* `}
+clause 11 
+158: def $subst_typeIR'(theta, ENUM typeId `{ id_field* `})
+159:   = ENUM typeId `{ id_field* `}
+clause 12 
+161: def $subst_typeIR'(theta, ENUM typeId `< typeIR `> `{ valueFieldIR* `})
+162:   = ENUM typeId `< typeIR_subst `> `{ valueFieldIR* `}
+163:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 13 
+167: def $subst_typeIR'(theta, externObjectTypeIR)
+168:   = externObjectTypeIR_subst
+169:   -- if EXTERN typeId `< typeArgumentIR* `>
+170:           `{ (callableId ':' externMethodTypeDefIR)* `}
+171:       = externObjectTypeIR
+172:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+173:   -- if (externMethodTypeDefIR_subst
+174:         = $subst_callableTypeDefIR(theta, externMethodTypeDefIR))*
+175:   -- if externObjectTypeIR_subst
+176:       = EXTERN typeId `< typeArgumentIR_subst* `>
+177:           `{ (callableId ':' externMethodTypeDefIR_subst)* `}
+clause 14 
+179: def $subst_typeIR'(theta, parserObjectTypeIR)
+180:   = parserObjectTypeIR_subst
+181:   -- if PARSER typeId `< typeArgumentIR* `> `( parameterIR* `)
+182:       = parserObjectTypeIR
+183:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+184:   -- if (parameterIR_subst
+185:       = $subst_parameterIR'(theta, parameterIR))*
+186:   -- if parserObjectTypeIR_subst
+187:       = PARSER typeId `< typeArgumentIR_subst* `> `( parameterIR_subst* `)
+clause 15 
+189: def $subst_typeIR'(theta, controlObjectTypeIR)
+190:   = controlObjectTypeIR_subst
+191:   -- if CONTROL typeId `< typeArgumentIR* `> `( parameterIR* `)
+192:       = controlObjectTypeIR
+193:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+194:   -- if (parameterIR_subst
+195:       = $subst_parameterIR'(theta, parameterIR))*
+196:   -- if controlObjectTypeIR_subst
+197:       = CONTROL typeId `< typeArgumentIR_subst* `> `( parameterIR_subst* `)
+clause 16 
+199: def $subst_typeIR'(theta, packageObjectTypeIR)
+200:   = packageObjectTypeIR_subst
+201:   -- if PACKAGE typeId `< typeArgumentIR* `> `{ typeIR* `}
+202:       = packageObjectTypeIR
+203:   -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*
+204:   -- if (typeIR_subst = $subst_typeIR'(theta, typeIR))*
+205:   -- if packageObjectTypeIR_subst
+206:       = PACKAGE typeId `< typeArgumentIR_subst* `> `{ typeIR_subst* `}
+clause 17 
+208: def $subst_typeIR'(theta, tableObjectTypeIR) = tableObjectTypeIR
+clause 18 
+212: def $subst_typeIR'(theta, DEFAULT) = DEFAULT
+clause 19 
+214: def $subst_typeIR'(theta, HEADER_INVALID) = HEADER_INVALID
+clause 20 
+216: def $subst_typeIR'(theta, SEQ `< typeIR* `>)
+217:   = SEQ `< typeIR_subst* `>
+218:   -- if (typeIR_subst = $subst_typeIR'(theta, typeIR))*
+clause 21 
+220: def $subst_typeIR'(theta, SEQ `< typeIR* ',' '...' `>)
+221:   = SEQ `< typeIR_subst* ',' '...' `>
+222:   -- if (typeIR_subst = $subst_typeIR'(theta, typeIR))*
+clause 22 
+224: def $subst_typeIR'(
+225:     theta, RECORD `{ (annotationList typeIR_field id_field ';')* `})
+226:   = RECORD `{ (annotationList typeIR_field_subst id_field ';')* `}
+227:   -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*
+clause 23 
+229: def $subst_typeIR'(
+230:     theta, RECORD `{ (annotationList typeIR_field id_field ';')* ',' '...' `})
+231:   = RECORD `{ (annotationList typeIR_field_subst id_field ';')* ',' '...' `}
+232:   -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*
+clause 24 
+234: def $subst_typeIR'(theta, SET `< typeIR `>)
+235:   = SET `< typeIR_subst `>
+236:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 25 
+238: def $subst_typeIR'(theta, tableMetadataTypeIR) = tableMetadataTypeIR
+
+D065 $subst_parameterIR | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_parameterIR
+declaration
+20: dec $subst_parameterIR(theta, parameterIR) : parameterIR
+21:   hint(prose_in %1 "substituted by" %0)
+clause 0 
+244: def $subst_parameterIR(`{ eps `}, parameterIR) = parameterIR
+clause 1 
+245: def $subst_parameterIR(theta, parameterIR)
+246:   = $subst_parameterIR'(theta, parameterIR)
+247:   -- otherwise
+
+D066 $subst_parameterIR' | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_parameterIR_prime
+declaration
+22: dec $subst_parameterIR'(theta, parameterIR) : parameterIR
+23:   hint(prose_in %1 "substituted by a non-empty" %0)
+clause 0 
+249: def $subst_parameterIR'(
+250:   theta, annotationList direction typeIR id parameterInitializerOptIR)
+251:   = annotationList direction typeIR_subst id parameterInitializerOptIR
+252:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+
+D067 $subst_callableTypeIR | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_callableTypeIR
+declaration
+25: dec $subst_callableTypeIR(theta, callableTypeIR) : callableTypeIR
+26:   hint(prose_in %1 "substituted by" %0)
+clause 0 
+258: def $subst_callableTypeIR(`{ eps `}, callableTypeIR) = callableTypeIR
+clause 1 
+259: def $subst_callableTypeIR(theta, callableTypeIR)
+260:   = $subst_callableTypeIR'(theta, callableTypeIR)
+261:   -- otherwise
+
+D068 $subst_callableTypeIR' | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_callableTypeIR_prime
+declaration
+27: dec $subst_callableTypeIR'(theta, callableTypeIR) : callableTypeIR
+28:   hint(prose_in %1 "substituted by a non-empty" %0)
+clause 0 
+265: def $subst_callableTypeIR'(theta, annotationList ACTION nameIR `( parameterIR* `))
+266:   = annotationList ACTION nameIR `( parameterIR_subst* `)
+267:   -- if (parameterIR_subst
+268:       = $subst_parameterIR'(theta, parameterIR))*
+clause 1 
+272: def $subst_callableTypeIR'(theta, FUNCTION nameIR `( parameterIR* `) ':' typeIR)
+273:   = FUNCTION nameIR `( parameterIR_subst* `) ':' typeIR_subst
+274:   -- if (parameterIR_subst
+275:       = $subst_parameterIR'(theta, parameterIR))*
+276:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 2 
+278: def $subst_callableTypeIR'(theta, EXTERN_FUNCTION nameIR `( parameterIR* `) ':' typeIR)
+279:   = EXTERN_FUNCTION nameIR `( parameterIR_subst* `) ':' typeIR_subst
+280:   -- if (parameterIR_subst
+281:       = $subst_parameterIR'(theta, parameterIR))*
+282:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 3 
+286: def $subst_callableTypeIR'(theta, BUILTIN_METHOD nameIR `( parameterIR* `) ':' typeIR)
+287:   = BUILTIN_METHOD nameIR `( parameterIR_subst* `) ':' typeIR_subst
+288:   -- if (parameterIR_subst
+289:       = $subst_parameterIR'(theta, parameterIR))*
+290:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 4 
+292: def $subst_callableTypeIR'(theta, EXTERN_METHOD nameIR `( parameterIR* `) ':' typeIR)
+293:   = EXTERN_METHOD nameIR `( parameterIR_subst* `) ':' typeIR_subst
+294:   -- if (parameterIR_subst
+295:       = $subst_parameterIR'(theta, parameterIR))*
+296:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 5 
+298: def $subst_callableTypeIR'(theta, EXTERN_METHOD ABSTRACT nameIR `( parameterIR* `) ':' typeIR)
+299:   = EXTERN_METHOD ABSTRACT nameIR `( parameterIR_subst* `) ':' typeIR_subst
+300:   -- if (parameterIR_subst
+301:       = $subst_parameterIR'(theta, parameterIR))*
+302:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+clause 6 
+304: def $subst_callableTypeIR'(theta, PARSER_APPLY `( parameterIR* `))
+305:   = PARSER_APPLY `( parameterIR_subst* `)
+306:   -- if (parameterIR_subst
+307:       = $subst_parameterIR'(theta, parameterIR))*
+clause 7 
+309: def $subst_callableTypeIR'(theta, CONTROL_APPLY `( parameterIR* `))
+310:   = CONTROL_APPLY `( parameterIR_subst* `)
+311:   -- if (parameterIR_subst
+312:       = $subst_parameterIR'(theta, parameterIR))*
+clause 8 
+314: def $subst_callableTypeIR'(theta, tableApplyMethodTypeIR)
+315:   = tableApplyMethodTypeIR
+
+D069 $subst_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_callableTypeDefIR
+declaration
+30: dec $subst_callableTypeDefIR(theta, callableTypeDefIR) : callableTypeDefIR
+31:   hint(prose_in %1 "substituted by" %0)
+clause 0 
+321: def $subst_callableTypeDefIR(`{ eps `}, callableTypeDefIR)
+322:   = callableTypeDefIR
+clause 1 
+323: def $subst_callableTypeDefIR(theta, callableTypeDefIR)
+324:   = $subst_callableTypeDefIR'(theta, callableTypeDefIR)
+325:   -- otherwise
+
+D070 $subst_callableTypeDefIR' | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_callableTypeDefIR_prime
+declaration
+32: dec $subst_callableTypeDefIR'(theta, callableTypeDefIR) : callableTypeDefIR
+33:   hint(prose_in %1 "substituted by a non-empty" %0)
+clause 0 
+329: def $subst_callableTypeDefIR'(theta, actionTypeDefIR)
+330:   = actionTypeDefIR_subst
+331:   -- if actionTypeDefIR_subst
+332:       = $subst_callableTypeIR'(theta, actionTypeDefIR)
+clause 1 
+336: def $subst_callableTypeDefIR'(
+337:     theta,
+338:     FUNCTION nameIR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+339:       `( parameterIR* `) ':' typeIR)
+340:   = FUNCTION nameIR `< typeParameterIR_expl_fresh* ',' typeParameterIR_impl_fresh* `>
+341:       `( parameterIR_subst* `) ':' typeIR_subst
+342:   -- if B
+343:       = $free_callableTypeIR(
+344:           FUNCTION nameIR `( parameterIR* `) ':' typeIR
+345:         )
+346:   -- if (theta_fresh, typeParameterIR_expl_fresh*, typeParameterIR_impl_fresh*)
+347:       = $capture_avoiding(theta, typeParameterIR_expl*, typeParameterIR_impl*, B)
+348:   -- if (parameterIR_subst
+349:       = $subst_parameterIR(theta_fresh, parameterIR))*
+350:   -- if typeIR_subst = $subst_typeIR(theta_fresh, typeIR)
+clause 2 
+352: def $subst_callableTypeDefIR'(
+353:     theta,
+354:     EXTERN_FUNCTION nameIR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+355:       `( parameterIR* `) ':' typeIR)
+356:   = EXTERN_FUNCTION nameIR `< typeParameterIR_expl_fresh* ',' typeParameterIR_impl_fresh* `>
+357:       `( parameterIR_subst* `) ':' typeIR_subst
+358:   -- if B
+359:       = $free_callableTypeIR(
+360:           EXTERN_FUNCTION nameIR `( parameterIR* `) ':' typeIR)
+361:   -- if (theta_fresh, typeParameterIR_expl_fresh*, typeParameterIR_impl_fresh*)
+362:       = $capture_avoiding(theta, typeParameterIR_expl*, typeParameterIR_impl*, B)
+363:   -- if (parameterIR_subst
+364:       = $subst_parameterIR(theta_fresh, parameterIR))*
+365:   -- if typeIR_subst = $subst_typeIR(theta_fresh, typeIR)
+clause 3 
+369: def $subst_callableTypeDefIR'(
+370:     theta,
+371:     EXTERN_METHOD nameIR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+372:       `( parameterIR* `) ':' typeIR)
+373:   = EXTERN_METHOD nameIR `< typeParameterIR_expl_fresh* ',' typeParameterIR_impl_fresh* `>
+374:       `( parameterIR_subst* `) ':' typeIR_subst
+375:   -- if B
+376:       = $free_callableTypeIR(
+377:           EXTERN_METHOD nameIR `( parameterIR* `) ':' typeIR)
+378:   -- if (theta_fresh, typeParameterIR_expl_fresh*, typeParameterIR_impl_fresh*)
+379:       = $capture_avoiding(theta, typeParameterIR_expl*, typeParameterIR_impl*, B)
+380:   -- if (parameterIR_subst
+381:       = $subst_parameterIR(theta_fresh, parameterIR))*
+382:   -- if typeIR_subst = $subst_typeIR(theta_fresh, typeIR)
+clause 4 
+384: def $subst_callableTypeDefIR'(
+385:     theta,
+386:     EXTERN_METHOD ABSTRACT nameIR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+387:       `( parameterIR* `) ':' typeIR)
+388:   = EXTERN_METHOD ABSTRACT nameIR `< typeParameterIR_expl_fresh* ',' typeParameterIR_impl_fresh* `>
+389:       `( parameterIR_subst* `) ':' typeIR_subst
+390:   -- if B
+391:       = $free_callableTypeIR(
+392:           EXTERN_METHOD ABSTRACT nameIR `( parameterIR* `) ':' typeIR)
+393:   -- if (theta_fresh, typeParameterIR_expl_fresh*, typeParameterIR_impl_fresh*)
+394:       = $capture_avoiding(theta, typeParameterIR_expl*, typeParameterIR_impl*, B)
+395:   -- if (parameterIR_subst
+396:       = $subst_parameterIR(theta_fresh, parameterIR))*
+397:   -- if typeIR_subst = $subst_typeIR(theta_fresh, typeIR)
+clause 5 
+399: def $subst_callableTypeDefIR'(theta, parserApplyMethodTypeDefIR)
+400:   = parserApplyMethodTypeDefIR_subst
+401:   -- if parserApplyMethodTypeDefIR_subst
+402:       = $subst_callableTypeIR'(theta, parserApplyMethodTypeDefIR)
+clause 6 
+404: def $subst_callableTypeDefIR'(theta, controlApplyMethodTypeDefIR)
+405:   = controlApplyMethodTypeDefIR_subst
+406:   -- if controlApplyMethodTypeDefIR_subst
+407:       = $subst_callableTypeIR'(theta, controlApplyMethodTypeDefIR)
+
+D071 $subst_constructorTypeIR | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_constructorTypeIR
+declaration
+35: dec $subst_constructorTypeIR(theta, constructorTypeIR) : constructorTypeIR
+36:   hint(prose_in %1 "substituted by" %0)
+clause 0 
+413: def $subst_constructorTypeIR(`{ eps `}, constructorTypeIR) = constructorTypeIR
+clause 1 
+414: def $subst_constructorTypeIR(theta, constructorTypeIR)
+415:   = $subst_constructorTypeIR'(theta, constructorTypeIR)
+416:   -- otherwise
+
+D072 $subst_constructorTypeIR' | spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec | roots=$subst_constructorTypeIR_prime
+declaration
+37: dec $subst_constructorTypeIR'(theta, constructorTypeIR) : constructorTypeIR
+38:   hint(prose_in %1 "substituted by a non-empty" %0)
+clause 0 
+418: def $subst_constructorTypeIR'(
+419:     theta,
+420:     CONSTRUCTOR `( constructorParameterIR* `) ':' typeIR)
+421:   = CONSTRUCTOR `( constructorParameterIR_subst* `) ':' typeIR_subst
+422:   -- if (constructorParameterIR_subst
+423:       = $subst_parameterIR'(theta, constructorParameterIR))*
+424:   -- if typeIR_subst = $subst_typeIR'(theta, typeIR)
+
+D073 $specialize_typeDefIR | spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec | roots=$specialize_typeDefIR
+declaration
+11: dec $specialize_typeDefIR(typeDefIR, typeIR*) : typeIR
+12:   hint(prose_in %0 "specialized by" %1)
+clause 0 
+14: def $specialize_typeDefIR(typeDefIR_base, typeArgumentIR*)
+15:   = typeIR_spec
+16:   ---- ;; retrieve type parameters
+17:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+18:       = $typeParameterListIR_of_typeDefIR(typeDefIR_base)
+19:   -- if typeParameterIR*
+20:       = typeParameterIR_expl* ++ typeParameterIR_impl*
+21:   ---- ;; check arity
+22:   -- if |typeParameterIR*| = |typeArgumentIR*|
+23:   ---- ;; specialize
+24:   -- if theta = `{ (typeParameterIR ':' typeArgumentIR)* `}
+25:   -- if typeIR_base = $typeIR_of_typeDefIR(typeDefIR_base)
+26:   -- if typeIR_spec = $subst_typeIR(theta, typeIR_base)
+
+D074 $specialize_callableTypeDefIR | spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec | roots=$specialize_callableTypeDefIR
+declaration
+32: dec $specialize_callableTypeDefIR(callableTypeDefIR, typeIR*)
+33:   : (callableTypeIR, typeId*)
+34:   hint(prose_in %0 "specialized by" %1)
+clause 0 
+36: def $specialize_callableTypeDefIR(callableTypeDefIR_base, typeArgumentIR*)
+37:   = (callableTypeIR_spec, typeId_fresh*)
+38:   ---- ;; retrieve type parameters
+39:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+40:       = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR_base)
+41:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+42:   ---- ;; if all explicit type arguments are supplied,
+43:   ---- ;; and all implicit type arguments are omitted
+44:   -- if $(|typeParameterIR_expl*| = |typeArgumentIR*|)
+45:   ---- ;; create fresh type arguments for implicit type parameters
+46:   -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR_impl*|)
+47:   -- if (typeArgumentIR_impl = _NAME typeId_fresh)*
+48:   ---- ;; specialize
+49:   -- if theta
+50:       = `{ (typeParameterIR_expl ':' typeArgumentIR)*
+51:            ++ (typeParameterIR_impl ':' typeArgumentIR_impl)* `}
+52:   -- if callableTypeIR_base
+53:       = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR_base)
+54:   -- if callableTypeIR_spec
+55:       = $subst_callableTypeIR(theta, callableTypeIR_base)
+clause 1 
+57: def $specialize_callableTypeDefIR(callableTypeDefIR_base, typeArgumentIR*)
+58:   = (callableTypeIR_spec, typeId_fresh*)
+59:   ---- ;; retrieve type parameters
+60:   -- if (typeParameterIR_expl*, typeParameterIR_impl*)
+61:       = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR_base)
+62:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+63:   ---- ;; if all type arguments are omitted
+64:   -- if $(|typeParameterIR_expl*| > 0) /\ $(|typeArgumentIR*| = 0)
+65:   ---- ;; create fresh type arguments
+66:   -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR*|)
+67:   -- if (typeArgumentIR_fresh = _NAME typeId_fresh)*
+68:   ---- ;; specialize
+69:   -- if theta = `{ (typeParameterIR ':' typeArgumentIR_fresh)* `}
+70:   -- if callableTypeIR_base
+71:       = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR_base)
+72:   -- if callableTypeIR_spec
+73:       = $subst_callableTypeIR(theta, callableTypeIR_base)
+
+D075 $specialize_constructorTypeDefIR | spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec | roots=$specialize_constructorTypeDefIR
+declaration
+79: dec $specialize_constructorTypeDefIR(constructorTypeDefIR, typeIR*)
+80:   : (constructorTypeIR, typeId*)
+81:   hint(prose_in %0 "specialized by" %1)
+clause 0 
+83: def $specialize_constructorTypeDefIR(
+84:     CONSTRUCTOR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+85:       `( constructorParameterIR* `) ':' typeIR,
+86:     typeArgumentIR*)
+87:   = (constructorTypeIR_spec, typeId_fresh*)
+88:   ---- ;; retrieve type parameters
+89:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+90:   ---- ;; if all explicit type arguments are supplied,
+91:   ---- ;; and all implicit type arguments are omitted
+92:   -- if $(|typeParameterIR_expl*| = |typeArgumentIR*|)
+93:   ---- ;; create fresh type arguments for implicit type parameters
+94:   -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR_impl*|)
+95:   -- if (typeArgumentIR_impl = _NAME typeId_fresh)*
+96:   ---- ;; specialize
+97:   -- if theta
+98:       = `{ (typeParameterIR_expl ':' typeArgumentIR)*
+99:            ++ (typeParameterIR_impl ':' typeArgumentIR_impl)* `}
+100:   -- if constructorTypeIR_spec
+101:       = $subst_constructorTypeIR(
+102:           theta,
+103:           CONSTRUCTOR `( constructorParameterIR* `) ':' typeIR)
+clause 1 
+105: def $specialize_constructorTypeDefIR(
+106:     CONSTRUCTOR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>
+107:       `( constructorParameterIR* `) ':' typeIR,
+108:     typeArgumentIR*)
+109:   = (constructorTypeIR_spec, typeId_fresh*)
+110:   ---- ;; retrieve type parameters
+111:   -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*
+112:   ---- ;; if all type arguments are omitted
+113:   -- if $(|typeParameterIR_expl*| > 0) /\ $(|typeArgumentIR*| = 0)
+114:   ---- ;; create fresh type arguments
+115:   -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR*|)
+116:   -- if (typeArgumentIR_fresh = _NAME typeId_fresh)*
+117:   ---- ;; specialize
+118:   -- if theta = `{ (typeParameterIR ':' typeArgumentIR_fresh)* `}
+119:   -- if constructorTypeIR_spec
+120:       = $subst_constructorTypeIR(
+121:           theta,
+122:           CONSTRUCTOR `( constructorParameterIR* `) ':' typeIR)
+
+D076 Type_alpha | spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec | roots=Type_alpha
+declaration
+5: relation Type_alpha:
+6:   typeIR ~~ typeIR
+7:   hint(input %0 %1)
+8:   hint(prose_true %0 "and" %1 "are the same type")
+9:   hint(prose_false %0 "and" %1 "are not the same type")
+clause 0 baseTypeIR
+35: rule Type_alpha/baseTypeIR:
+36:   baseTypeIR ~~ baseTypeIR
+clause 1 nameTypeIR
+40: rule Type_alpha/nameTypeIR:
+41:   (_NAME typeId) ~~  (_NAME typeId)
+clause 2 left
+46: rule Type_alpha/left:
+47:   (TYPEDEF _ typeIR_a) ~~ typeIR_b
+48:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 3 right
+50: rule Type_alpha/right:
+51:   typeIR_a ~~ (TYPEDEF _ typeIR_b)
+52:   -- if ~(typeIR_a <: typedefTypeIR)
+53:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 4 newTypeIR
+56: rule Type_alpha/newTypeIR:
+57:   (TYPE typeId typeIR_a) ~~ (TYPE typeId typeIR_b)
+58:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 5 listTypeIR
+62: rule Type_alpha/listTypeIR:
+63:   (LIST `< typeIR_a `>) ~~ (LIST `< typeIR_b `>)
+64:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 6 tupleTypeIR
+66: rule Type_alpha/tupleTypeIR:
+67:   (TUPLE `< typeIR_a* `>) ~~ (TUPLE `< typeIR_b* `>)
+68:   -- (Type_alpha: typeIR_a ~~ typeIR_b)*
+clause 7 headerStackTypeIR
+70: rule Type_alpha/headerStackTypeIR:
+71:   (typeIR_a `[ n_size `]) ~~ (typeIR_b `[ n_size `])
+72:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 8 structTypeIR
+74: rule Type_alpha/structTypeIR:
+75:   (STRUCT typeId `< typeArgumentIR_a* `> `{ _ `})
+76:   ~~ (STRUCT typeId `< typeArgumentIR_b* `> `{ _ `})
+77:   -- (Type_alpha: typeArgumentIR_a ~~ typeArgumentIR_b)*
+clause 9 headerTypeIR
+79: rule Type_alpha/headerTypeIR:
+80:   (HEADER typeId `< typeArgumentIR_a* `> `{ _ `})
+81:   ~~ (HEADER typeId `< typeArgumentIR_b* `> `{ _ `})
+82:   -- (Type_alpha: typeArgumentIR_a ~~ typeArgumentIR_b)*
+clause 10 headerUnionTypeIR
+84: rule Type_alpha/headerUnionTypeIR:
+85:   (HEADER_UNION typeId `< typeArgumentIR_a* `> `{ _ `})
+86:   ~~ (HEADER_UNION typeId `< typeArgumentIR_b* `> `{ _ `})
+87:   -- (Type_alpha: typeArgumentIR_a ~~ typeArgumentIR_b)*
+clause 11 non-serializable
+90: rule Type_alpha/non-serializable:
+91:   (ENUM typeId `{ nameIR_field* `}) ~~ (ENUM typeId `{ nameIR_field* `})
+clause 12 serializable
+93: rule Type_alpha/serializable:
+94:   (ENUM typeId `< typeIR_a `> `{ (nameIR_field '=' value_field ';')* `})
+95:   ~~ (ENUM typeId `< typeIR_b `> `{ (nameIR_field '=' value_field ';')* `})
+96:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 13 externObjectTypeIR
+101: rule Type_alpha/externObjectTypeIR:
+102:   (EXTERN typeId `< typeArgumentIR_a* `> _) ~~ (EXTERN typeId `< typeArgumentIR_b* `> _)
+103:   -- (Type_alpha: typeArgumentIR_a ~~ typeArgumentIR_b)*
+clause 14 parserObjectTypeIR
+105: rule Type_alpha/parserObjectTypeIR:
+106:   (PARSER _ `< _ `> `( parameterIR_a* `)) ~~ (PARSER _ `< _ `> `( parameterIR_b* `))
+107:   -- (ParameterType_alpha: parameterIR_a ~~ parameterIR_b)*
+clause 15 controlObjectTypeIR
+109: rule Type_alpha/controlObjectTypeIR:
+110:   (CONTROL _ `< _ `> `( parameterIR_a* `)) ~~ (CONTROL _ `< _ `> `( parameterIR_b* `))
+111:   -- (ParameterType_alpha: parameterIR_a ~~ parameterIR_b)*
+clause 16 packetObjectTypeIR
+113: rule Type_alpha/packetObjectTypeIR:
+114:   (PACKAGE _ `< _ `> `{ typeIR_a* `}) ~~ (PACKAGE _ `< _ `> `{ typeIR_b* `})
+115:   -- (Type_alpha: typeIR_a ~~ typeIR_b)*
+clause 17 tableObjectTypeIR
+117: rule Type_alpha/tableObjectTypeIR:
+118:   tableObjectTypeIR ~~ tableObjectTypeIR
+clause 18 defaultTypeIR
+122: rule Type_alpha/defaultTypeIR:
+123:   DEFAULT ~~ DEFAULT
+clause 19 invalidHeaderTypeIR
+125: rule Type_alpha/invalidHeaderTypeIR:
+126:   HEADER_INVALID ~~ HEADER_INVALID
+clause 20 non-default
+129: rule Type_alpha/non-default:
+130:   (SEQ `< typeIR_a* `>) ~~ (SEQ `< typeIR_b* `>)
+131:   -- (Type_alpha: typeIR_a ~~ typeIR_b)*
+clause 21 default
+133: rule Type_alpha/default:
+134:   (SEQ `< typeIR_a* ',' '...' `>) ~~ (SEQ `< typeIR_b* ',' '...' `>)
+135:   -- (Type_alpha: typeIR_a ~~ typeIR_b)*
+clause 22 non-default
+139: rule Type_alpha/non-default:
+140:   (RECORD `{ (annotationList typeIR_field_a nameIR_field ';')* `})
+141:   ~~ (RECORD `{ (annotationList typeIR_field_b nameIR_field ';')* `})
+142:   -- (Type_alpha: typeIR_field_a ~~ typeIR_field_b)*
+clause 23 default
+144: rule Type_alpha/default:
+145:   (RECORD `{ (annotationList typeIR_field_a nameIR_field ';')* ',' '...' `})
+146:   ~~ (RECORD `{ (annotationList typeIR_field_b nameIR_field ';')* ',' '...' `})
+147:   -- (Type_alpha: typeIR_field_a ~~ typeIR_field_b)*
+clause 24 setTypeIR
+150: rule Type_alpha/setTypeIR:
+151:   (SET `< typeIR_a `>) ~~ (SET `< typeIR_b `>)
+152:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 25 tableMetadataTypeIR
+154: rule Type_alpha/tableMetadataTypeIR:
+155:   tableMetadataTypeIR ~~ tableMetadataTypeIR
+
+D077 ParameterType_alpha | spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec | roots=ParameterType_alpha
+declaration
+11: relation ParameterType_alpha:
+12:   parameterIR ~~ parameterIR
+13:   hint(input %0 %1)
+14:   hint(prose_true %0 "and" %1 "are the same type")
+15:   hint(prose_false %0 "and" %1 "are not the same type")
+clause 0 
+161: rule ParameterType_alpha:
+162:   (_ direction typeIR_a _ _) ~~ (_ direction typeIR_b _ _)
+163:   -- Type_alpha: typeIR_a ~~ typeIR_b
+
+D078 ExternMethodType_alpha | spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec | roots=ExternMethodType_alpha
+declaration
+17: relation ExternMethodType_alpha:
+18:   externMethodTypeIR ~~ externMethodTypeIR
+19:   hint(input %0 %1)
+20:   hint(prose_true %0 "and" %1 "are the same type")
+21:   hint(prose_false %0 "and" %1 "are not the same type")
+clause 0 non-abstract
+170: rule ExternMethodType_alpha/non-abstract:
+171:   (EXTERN_METHOD nameIR `( parameterIR_a* `) ':' typeIR_a)
+172:   ~~ (EXTERN_METHOD nameIR `( parameterIR_b* `) ':' typeIR_b)
+173:   -- (ParameterType_alpha:
+174:         parameterIR_a ~~ parameterIR_b)*
+175:   -- Type_alpha: typeIR_a ~~ typeIR_b
+clause 1 abstract
+177: rule ExternMethodType_alpha/abstract:
+178:   (EXTERN_METHOD ABSTRACT nameIR `( parameterIR_a* `) ':' typeIR_a)
+179:   ~~ (EXTERN_METHOD ABSTRACT nameIR `( parameterIR_b* `) ':' typeIR_b)
+180:   -- (ParameterType_alpha:
+181:         parameterIR_a ~~ parameterIR_b)*
+182:   -- Type_alpha: typeIR_a ~~ typeIR_b
+
+D079 ExternMethodTypeDef_alpha | spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec | roots=ExternMethodTypeDef_alpha
+declaration
+23: relation ExternMethodTypeDef_alpha:
+24:   externMethodTypeDefIR ~~ externMethodTypeDefIR
+25:   hint(input %0 %1)
+26:   hint(prose_true %0 "and" %1 "are the same type")
+27:   hint(prose_false %0 "and" %1 "are not the same type")
+clause 0 
+189: rule ExternMethodTypeDef_alpha:
+190:   externMethodTypeDefIR_a ~~ externMethodTypeDefIR_b
+191:   ---- ;; retrieve type parameters
+192:   -- if (typeParameterIR_expl_a*, typeParameterIR_impl_a*)
+193:       = $typeParameterListIR_of_callableTypeDefIR(externMethodTypeDefIR_a)
+194:   -- if (typeParameterIR_expl_b*, typeParameterIR_impl_b*)
+195:       = $typeParameterListIR_of_callableTypeDefIR(externMethodTypeDefIR_b)
+196:   ---- ;; check type parameter arity
+197:   -- if |typeParameterIR_expl_a*| = |typeParameterIR_expl_b*|
+198:   -- if |typeParameterIR_impl_a*| = |typeParameterIR_impl_b*|
+199:   ---- ;; create fresh type variables
+200:   -- if typeParameterIR_fresh*
+201:       = $fresh_typeIds(|typeParameterIR_expl_a* ++ typeParameterIR_impl_a*|)
+202:   ---- ;; substitute the left hand side
+203:   -- if typeParameterIR_a* = typeParameterIR_expl_a* ++ typeParameterIR_impl_a*
+204:   -- if theta_a = `{ (typeParameterIR_a ':' (_NAME typeParameterIR_fresh))* `}
+205:   -- if externMethodTypeIR_a
+206:       = $callableTypeIR_of_callableTypeDefIR(externMethodTypeDefIR_a)
+207:   -- if externMethodTypeIR_a_subst
+208:       = $subst_callableTypeIR(theta_a, externMethodTypeIR_a)
+209:   ---- ;; substitute the right hand side
+210:   -- if typeParameterIR_b* = typeParameterIR_expl_b* ++ typeParameterIR_impl_b*
+211:   -- if theta_b = `{ (typeParameterIR_b ':' (_NAME typeParameterIR_fresh))* `}
+212:   -- if externMethodTypeIR_b
+213:       = $callableTypeIR_of_callableTypeDefIR(externMethodTypeDefIR_b)
+214:   -- if externMethodTypeIR_b_subst
+215:       = $subst_callableTypeIR(theta_b, externMethodTypeIR_b)
+216:   ---- ;; compare the substituted definitions
+217:   -- ExternMethodType_alpha:
+218:       externMethodTypeIR_a_subst ~~ externMethodTypeIR_b_subst
+
+D080 $join_ctk | spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec | roots=$join_ctk
+declaration
+7: dec $join_ctk(ctk, ctk) : ctk
+8:   hint(prose_in "the join of" %0 "and" %1)
+clause 0 
+10: def $join_ctk(LCTK, LCTK) = LCTK
+clause 1 
+11: def $join_ctk(LCTK, CTK) = CTK
+clause 2 
+12: def $join_ctk(CTK, LCTK) = CTK
+clause 3 
+13: def $join_ctk(CTK, CTK) = CTK
+clause 4 
+14: def $join_ctk(ctk_a, ctk_b) = DYN
+15:   -- otherwise
+
+D081 $joins_ctk | spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec | roots=$joins_ctk
+declaration
+17: dec $joins_ctk(ctk*) : ctk
+18:   hint(prose_in "the join of" %0)
+clause 0 
+20: def $joins_ctk(eps) = LCTK
+clause 1 
+21: def $joins_ctk(ctk) = ctk
+clause 2 
+22: def $joins_ctk(ctk_a :: ctk_b) = $join_ctk(ctk_a, ctk_b)
+clause 3 
+23: def $joins_ctk(ctk_a :: ctk_b :: ctk_c*) = $joins_ctk(ctk_d :: ctk_c*)
+24:   -- if ctk_c* =/= eps
+25:   -- if ctk_d = $join_ctk(ctk_a, ctk_b)
+
+D082 $prefixedNonTypeName | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$prefixedNonTypeName
+declaration
+9: dec $prefixedNonTypeName(prefixedNonTypeName) : prefixedNameIR
+10:   hint(prose_in "the prefixed name of " %0)
+clause 0 
+11: def $prefixedNonTypeName(nonTypeName) = _NAME $name(nonTypeName)
+clause 1 
+12: def $prefixedNonTypeName(_ID '.' nonTypeName) = '.' $name(nonTypeName)
+
+D083 $prefixedTypeName | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$prefixedTypeName
+declaration
+14: dec $prefixedTypeName(prefixedTypeName) : prefixedNameIR
+15:   hint(prose_in "the prefixed name of " %0)
+clause 0 
+16: def $prefixedTypeName(typeName) = _NAME $name(typeName)
+clause 1 
+17: def $prefixedTypeName(_TID '.' typeName) = '.' $name(typeName)
+
+D084 $flatten_prefixedNameIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$flatten_prefixedNameIR
+declaration
+19: dec $flatten_prefixedNameIR(prefixedNameIR) : nameIR
+20:   hint(prose_in "the string form of " %0)
+clause 0 
+21: def $flatten_prefixedNameIR(_NAME nameIR) = nameIR
+clause 1 
+22: def $flatten_prefixedNameIR('.' nameIR) = "." ++ nameIR
+
+D085 $type_of_typedExpressionIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$type_of_typedExpressionIR
+declaration
+205: dec $type_of_typedExpressionIR(typedExpressionIR) : typeIR
+206:   hint(prose_in "the type of" %0)
+clause 0 
+207: def $type_of_typedExpressionIR(typedExpressionIR) = typeIR
+208:   -- if _ '#' `( typeIR _ `) = typedExpressionIR
+
+D086 $ctk_of_typedExpressionIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$ctk_of_typedExpressionIR
+declaration
+210: dec $ctk_of_typedExpressionIR(typedExpressionIR) : ctk
+211:   hint(prose_in "the compile-time known-ness of" %0)
+clause 0 
+212: def $ctk_of_typedExpressionIR(typedExpressionIR) = ctk
+213:   -- if _ '#' `( _ ctk `) = typedExpressionIR
+
+D087 $flatten_keysetExpressionIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$flatten_keysetExpressionIR
+declaration
+234: dec $flatten_keysetExpressionIR(keysetExpressionIR)
+235:   : simpleKeysetExpressionListIR
+236:   hint(prose_in "the flattened keyset expression list of " %0)
+clause 0 
+238: def $flatten_keysetExpressionIR(simpleKeysetExpressionIR)
+239:   = [ simpleKeysetExpressionIR ]
+clause 1 
+240: def $flatten_keysetExpressionIR(`( simpleKeysetExpressionListIR `))
+241:   = simpleKeysetExpressionListIR
+
+D088 $type_of_typedLvalueIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$type_of_typedLvalueIR
+declaration
+280: dec $type_of_typedLvalueIR(typedLvalueIR) : typeIR
+281:   hint(prose_in "the type of lvalue" %0)
+clause 0 
+282: def $type_of_typedLvalueIR(typedLvalueIR) = typeIR
+283:   -- if _ '#' `( typeIR `) = typedLvalueIR
+
+D089 $typedLvalueIR_as_typedExpressionIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$typedLvalueIR_as_typedExpressionIR
+declaration
+285: dec $typedLvalueIR_as_typedExpressionIR(typedLvalueIR)
+286:   : typedExpressionIR?
+287:   hint(prose_in "the expression form of" %0)
+clause 0 
+288: def $typedLvalueIR_as_typedExpressionIR(
+289:     referenceExpressionIR '#' `( typeIR `))
+290:   = referenceExpressionIR '#' `( typeIR DYN `)
+clause 1 
+291: def $typedLvalueIR_as_typedExpressionIR(
+292:     (typedLvalueIR '.' nameIR) '#' `( typeIR `))
+293:   = (typedExpressionIR '.' nameIR) '#' `( typeIR DYN `)
+294:   -- if typedExpressionIR
+295:       = $typedLvalueIR_as_typedExpressionIR(typedLvalueIR)
+clause 2 
+296: def $typedLvalueIR_as_typedExpressionIR(
+297:     (typedLvalueIR_base `[ typedExpressionIR_index `]) '#' `( typeIR `))
+298:   = (typedExpressionIR_base `[ typedExpressionIR_index `]) '#' `( typeIR DYN `)
+299:   -- if typedExpressionIR_base
+300:       = $typedLvalueIR_as_typedExpressionIR(typedLvalueIR_base)
+clause 3 
+301: def $typedLvalueIR_as_typedExpressionIR(
+302:     (typedLvalueIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' `( typeIR `))
+303:   = (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' `( typeIR DYN `)
+304:   -- if typedExpressionIR_base
+305:       = $typedLvalueIR_as_typedExpressionIR(typedLvalueIR_base)
+clause 4 
+306: def $typedLvalueIR_as_typedExpressionIR(
+307:     (typedLvalueIR_base `[ typedExpressionIR_l '+': typedExpressionIR_w `]) '#' `( typeIR `))
+308:   = (typedExpressionIR_base `[ typedExpressionIR_l '+': typedExpressionIR_w `]) '#' `( typeIR DYN `)
+309:   -- if typedExpressionIR_base
+310:       = $typedLvalueIR_as_typedExpressionIR(typedLvalueIR_base)
+
+D090 $typedExpressionIR_as_typedLvalueIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$typedExpressionIR_as_typedLvalueIR
+declaration
+312: dec $typedExpressionIR_as_typedLvalueIR(typedExpressionIR)
+313:   : typedLvalueIR?
+314:   hint(prose_in "the l-value form of" %0)
+clause 0 
+315: def $typedExpressionIR_as_typedLvalueIR(
+316:     referenceExpressionIR '#' `( typeIR _ `))
+317:   = referenceExpressionIR '#' `( typeIR `)
+clause 1 
+318: def $typedExpressionIR_as_typedLvalueIR(
+319:     (typedExpressionIR '.' nameIR) '#' `( typeIR _ `))
+320:   = (typedLvalueIR '.' nameIR) '#' `( typeIR `)
+321:   -- if typedLvalueIR
+322:       = $typedExpressionIR_as_typedLvalueIR(typedExpressionIR)
+clause 2 
+323: def $typedExpressionIR_as_typedLvalueIR(
+324:     (typedExpressionIR_base `[ typedExpressionIR_index `]) '#' `( typeIR _ `))
+325:   = (typedLvalueIR_base `[ typedExpressionIR_index `]) '#' `( typeIR `)
+326:   -- if typedLvalueIR_base
+327:       = $typedExpressionIR_as_typedLvalueIR(typedExpressionIR_base)
+clause 3 
+328: def $typedExpressionIR_as_typedLvalueIR(
+329:     (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' `( typeIR _ `))
+330:   = (typedLvalueIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' `( typeIR `)
+331:   -- if typedLvalueIR_base
+332:       = $typedExpressionIR_as_typedLvalueIR(typedExpressionIR_base)
+clause 4 
+333: def $typedExpressionIR_as_typedLvalueIR(
+334:     (typedExpressionIR_base `[ typedExpressionIR_l '+': typedExpressionIR_w `]) '#' `( typeIR _ `))
+335:   = (typedLvalueIR_base `[ typedExpressionIR_l '+': typedExpressionIR_w `]) '#' `( typeIR `)
+336:   -- if typedLvalueIR_base
+337:       = $typedExpressionIR_as_typedLvalueIR(typedExpressionIR_base)
+clause 5 
+338: def $typedExpressionIR_as_typedLvalueIR(
+339:     (`( typedExpressionIR `)) '#' `( typeIR _ `))
+340:   = (`( typedLvalueIR `)) '#' `( typeIR `)
+341:   -- if typedLvalueIR
+342:       = $typedExpressionIR_as_typedLvalueIR(typedExpressionIR)
+
+D091 $flatten_objectInitializerOptIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$flatten_objectInitializerOptIR
+declaration
+548: dec $flatten_objectInitializerOptIR(objectInitializerOptIR)
+549:   : objectDeclarationListIR
+550:   hint(prose_in "the list of object declarations in" %0)
+clause 0 
+552: def $flatten_objectInitializerOptIR(eps) = eps
+clause 1 
+553: def $flatten_objectInitializerOptIR('=' `{ objectDeclarationListIR `})
+554:   = objectDeclarationListIR
+
+D092 $tableActionReferenceIR_of_tableActionIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$tableActionReferenceIR_of_tableActionIR
+declaration
+764: dec $tableActionReferenceIR_of_tableActionIR(tableActionIR)
+765:   : tableActionReferenceIR
+766:   hint(prose_in "the action reference of" %0)
+clause 0 
+767: def $tableActionReferenceIR_of_tableActionIR(
+768:     _ tableActionReferenceIR '#' `( _ ',' _ `) ';')
+769:   = tableActionReferenceIR
+
+D093 $tableEntryPriorityOptIR_of_tableEntryIR | spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec | roots=$tableEntryPriorityOptIR_of_tableEntryIR
+declaration
+785: dec $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR)
+786:   : tableEntryPriorityOptIR
+787:   hint(prose_in "the priority of" %0)
+clause 0 
+788: def $tableEntryPriorityOptIR_of_tableEntryIR(tableEntryIR)
+789:   = tableEntryPriorityOptIR
+790:   -- if _ tableEntryPriorityOptIR _ ':' _ _ ';' = tableEntryIR
+
+D094 $partition_parameterListIR | spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec | roots=$partition_parameterListIR
+declaration
+8: dec $partition_parameterListIR(parameterIR*, nameIR*, nameIR*)
+9:   : (parameterIR*, parameterIR*, parameterIR*)
+clause 0 
+11: def $partition_parameterListIR(eps, _, _) = (eps, eps, eps)
+clause 1 
+13: def $partition_parameterListIR(
+14:     parameterIR_h :: parameterIR_t*,
+15:     nameIR_default*,
+16:     nameIR_optional*)
+17:   = (parameterIR_given*,
+18:      parameterIR_h :: parameterIR_default*,
+19:      parameterIR_optional*)
+20:   -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)
+21:       = $partition_parameterListIR(
+22:           parameterIR_t*, nameIR_default*, nameIR_optional*)
+23:   -- if _ _ _ nameIR_h _ = parameterIR_h
+24:   -- if nameIR_h <- nameIR_default*
+clause 2 
+26: def $partition_parameterListIR(
+27:     parameterIR_h :: parameterIR_t*,
+28:     nameIR_default*,
+29:     nameIR_optional*)
+30:   = (parameterIR_given*,
+31:      parameterIR_default*,
+32:      parameterIR_h :: parameterIR_optional*)
+33:   -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)
+34:       = $partition_parameterListIR(
+35:           parameterIR_t*, nameIR_default*, nameIR_optional*)
+36:   -- if _ _ _ nameIR_h _ = parameterIR_h
+37:   -- if nameIR_h <- nameIR_optional*
+clause 3 
+39: def $partition_parameterListIR(
+40:     parameterIR_h :: parameterIR_t*,
+41:     nameIR_default*,
+42:     nameIR_optional*)
+43:   = (parameterIR_h :: parameterIR_given*,
+44:      parameterIR_default*,
+45:      parameterIR_optional*)
+46:   -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)
+47:       = $partition_parameterListIR(
+48:           parameterIR_t*, nameIR_default*, nameIR_optional*)
+49:   -- if _ _ _ nameIR_h _ = parameterIR_h
+50:   -- if ~(nameIR_h <- nameIR_default*)
+51:   -- if ~(nameIR_h <- nameIR_optional*)
+
+D095 $align_parameterListIR | spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec | roots=$align_parameterListIR
+declaration
+57: dec $align_parameterListIR(
+58:     parameterIR*, argumentIR*, nameIR*, nameIR*)
+59:   : callAlign
+60:   hint(prose_in "aligning" %0 "with" %1 "where defaults are"
+61:                 %2 "and optionals are" %3)
+clause 0 
+66: def $align_parameterListIR(
+67:     parameterIR*, argumentIR*, nameIR_default*, nameIR_optional*)
+68:   = GIVEN parameterIR_given_aligned* DEFAULT parameterIR_default*
+69:   ----
+70:   -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)
+71:       = $partition_parameterListIR(
+72:           parameterIR*, nameIR_default*, nameIR_optional*)
+73:   ----
+74:   -- if (nameIR_given = $id_of_parameterIR(parameterIR_given))*
+75:   -- if parameterIR_given_aligned*
+76:       = $align_parameterListIR_given(
+77:           `{ (nameIR_given ':' parameterIR_given)* `},
+78:           parameterIR_given*,
+79:           argumentIR*)
+
+D096 $align_parameterListIR_given | spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec | roots=$align_parameterListIR_given
+declaration
+62: dec $align_parameterListIR_given(
+63:     map<id, parameterIR>, parameterIR*, argumentIR*)
+64:   : parameterIR*
+clause 0 
+81: def $align_parameterListIR_given(
+82:     `{ (id ':' parameterIR)* `}, eps, eps) = eps
+clause 1 
+84: def $align_parameterListIR_given(
+85:     `{ (id ':' parameterIR)* `},
+86:     parameterIR_h :: parameterIR_t*,
+87:     argumentIR_h :: argumentIR_t*)
+88:   = parameterIR_h :: parameterIR_aligned*
+89:   -- if argumentIR_h = typedExpressionIR
+90:   -- if parameterIR_aligned*
+91:       = $align_parameterListIR_given(
+92:           `{ (id ':' parameterIR)* `},
+93:           parameterIR_t*, argumentIR_t*)
+clause 2 
+95: def $align_parameterListIR_given(
+96:     `{ (id ':' parameterIR)* `},
+97:     parameterIR_h :: parameterIR_t*,
+98:     argumentIR_h :: argumentIR_t*)
+99:   = parameterIR_h :: parameterIR_aligned*
+100:   -- if argumentIR_h = '_'
+101:   -- if parameterIR_aligned*
+102:       = $align_parameterListIR_given(
+103:           `{ (id ':'  parameterIR)* `},
+104:           parameterIR_t*, argumentIR_t*)
+clause 3 
+106: def $align_parameterListIR_given(
+107:     `{ (id ':' parameterIR)* `},
+108:     parameterIR_h :: parameterIR_t*,
+109:     argumentIR_h :: argumentIR_t*)
+110:   = parameterIR_match :: parameterIR_aligned*
+111:   -- if argumentIR_h = nameIR '=' _
+112:   -- if parameterIR_match
+113:       = $find_map<id, parameterIR>(`{ (id ':' parameterIR)* `}, nameIR)
+114:   -- if parameterIR_aligned*
+115:       = $align_parameterListIR_given(
+116:           `{ (id ':'  parameterIR)* `},
+117:           parameterIR_t*, argumentIR_t*)
+clause 4 
+119: def $align_parameterListIR_given(
+120:     `{ (id ':' parameterIR)* `},
+121:     parameterIR_h :: parameterIR_t*,
+122:     argumentIR_h :: argumentIR_t*)
+123:   = parameterIR_match :: parameterIR_aligned*
+124:   -- if argumentIR_h = nameIR '=' '_'
+125:   -- if parameterIR_match
+126:       = $find_map<id, parameterIR>(`{ (id ':' parameterIR)* `}, nameIR)
+127:   -- if parameterIR_aligned*
+128:       = $align_parameterListIR_given(
+129:           `{ (id ':'  parameterIR)* `},
+130:           parameterIR_t*, argumentIR_t*)
+
+D097 $callTargetKey | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$callTargetKey
+declaration
+20: dec $callTargetKey(nameIR, argumentListIR) : callTargetKey
+21:   hint(prose_in "the call target key for" %0 `( %1 `))
+clause 0 
+24: def $callTargetKey(nameIR_f, argumentIR*)
+25:   = nameIR_f `( id_arg?* `)
+26:   -- if (id_arg? = $callTargetKey'(argumentIR))*
+
+D098 $callTargetKey' | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$callTargetKey_prime
+declaration
+22: dec $callTargetKey'(argumentIR) : id?
+clause 0 
+28: def $callTargetKey'(typedExpressionIR) = eps
+clause 1 
+29: def $callTargetKey'(id_arg '=' _) = id_arg
+clause 2 
+30: def $callTargetKey'(id_arg '=' '_') = id_arg
+clause 3 
+31: def $callTargetKey'('_') = eps
+
+D099 $match_overloaded_named | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR,$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef,$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR,$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR,$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR,$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR
+declaration
+37: dec $match_overloaded_named<V>(
+38:     pair<callTargetId, V>,
+39:     namedCallTargetKey,
+40:     def $get_parameterListIR(V) : parameterListIR)
+41:   : callTargetMatch
+42:   hint(prose_in "matching" %0 "against named key" %1 "using parameter getter" %2)
+clause 0 
+47: def $match_overloaded_named<V>(
+48:     (callTargetId ':' V),
+49:     nameIR_f `( id_arg* `),
+50:     def $get_parameterListIR)
+51:   = $ite<callTargetMatch>(
+52:       $eq_set<id>(`{ id_param* `}, `{ id_arg* `}),
+53:       MATCH eps eps, NOMATCH)
+54:   ----
+55:   -- if nameIR_f `( id_param* `) = callTargetId
+56:   ----
+57:   -- if parameterIR* = $get_parameterListIR(V)
+58:   -- if (id_param = $id_of_parameterIR(parameterIR))*
+59:   ----
+60:   -- if |id_param*| = |id_arg*|
+clause 1 
+65: def $match_overloaded_named<V>(
+66:     (callTargetId ':' V),
+67:     nameIR_f `( id_arg* `),
+68:     def $get_parameterListIR)
+69:   = MATCH id_default* id_optional*
+70:   ----
+71:   -- if nameIR_f `( id_param* `) = callTargetId
+72:   ----
+73:   -- if parameterIR* = $get_parameterListIR(V)
+74:   -- if (id_param = $id_of_parameterIR(parameterIR))*
+75:   -- if (b_default = $is_default_parameterIR(parameterIR))*
+76:   -- if (b_optional = $is_optional_parameterIR(parameterIR))*
+77:   ----
+78:   -- if $(|id_param*| > |id_arg*|)
+79:   -- if `{ id_param_omitted* `}
+80:       = $diff_set<id>(`{ id_param* `}, `{ id_arg* `})
+81:   -- if id_default_param*
+82:       = $filter_<id>(id_param*, $is_default_parameterIR(parameterIR)*)
+83:   -- if id_default*
+84:       = $filter_<id>(id_param_omitted*, (id_param_omitted <- id_default_param*)*)
+85:   -- if id_optional_param*
+86:       = $filter_<id>(id_param*, $is_optional_parameterIR(parameterIR)*)
+87:   -- if id_optional*
+88:       = $filter_<id>(id_param_omitted*, (id_param_omitted <- id_optional_param*)*)
+89:   -- if $eq_set<id>(
+90:         `{ id_default* ++ id_optional* `},
+91:         `{ id_param_omitted* `})
+clause 2 
+95: def $match_overloaded_named<V>(
+96:     (callTargetId ':' V),
+97:     nameIR_f `( id_arg* `),
+98:     def $get_parameterListIR)
+99:   = NOMATCH
+100:   -- otherwise
+
+D100 $match_overloaded_unnamed | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR,$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef,$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR,$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR,$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR,$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR
+declaration
+106: dec $match_overloaded_unnamed<V>(
+107:     pair<callTargetId, V>,
+108:     unnamedCallTargetKey,
+109:     def $get_parameterListIR(V) : parameterListIR)
+110:   : callTargetMatch
+111:   hint(prose_in "matching" %0 "against unnamed key" %1 "using parameter getter" %2)
+clause 0 
+118: def $match_overloaded_unnamed<V>(
+119:     (callTargetId ':' V),
+120:     nameIR_f `( n_arg `),
+121:     def $get_parameterListIR)
+122:   = MATCH eps eps
+123:   ----
+124:   -- if nameIR_f `( id_param* `) = callTargetId
+125:   ----
+126:   -- if parameterIR* = $get_parameterListIR(V)
+127:   -- if (b_default = $is_default_parameterIR(parameterIR))*
+128:   -- if (b_optional = $is_optional_parameterIR(parameterIR))*
+129:   -- if ~($exists_(b_default*) /\ $exists_(b_optional*))
+130:   ----
+131:   -- if |id_param*| = n_arg
+clause 1 
+136: def $match_overloaded_unnamed<V>(
+137:     (callTargetId ':' V),
+138:     nameIR_f `( n_arg `),
+139:     def $get_parameterListIR)
+140:   = MATCH id_default* eps
+141:   ----
+142:   -- if nameIR_f `( id_param* `) = callTargetId
+143:   ----
+144:   -- if parameterIR* = $get_parameterListIR(V)
+145:   -- if (b_default = $is_default_parameterIR(parameterIR))*
+146:   -- if (b_optional = $is_optional_parameterIR(parameterIR))*
+147:   -- if ~($exists_(b_default*) /\ $exists_(b_optional*))
+148:   ----
+149:   -- if $(|id_param*| > n_arg)
+150:   ----
+151:   -- if (parameterIR_given*, parameterIR_omitted*)
+152:       = $partition_<parameterIR>(parameterIR*, n_arg)
+153:   -- if (~$is_optional_parameterIR(parameterIR_omitted))*
+154:   -- if $is_default_parameterIR(parameterIR_omitted)*
+155:   -- if (id_default = $id_of_parameterIR(parameterIR_omitted))*
+clause 2 
+160: def $match_overloaded_unnamed<V>(
+161:     (callTargetId ':' V),
+162:     nameIR_f `( n_arg `),
+163:     def $get_parameterListIR)
+164:   = MATCH eps id_optional*
+165:   ----
+166:   -- if nameIR_f `( id_param* `) = callTargetId
+167:   ----
+168:   -- if parameterIR* = $get_parameterListIR(V)
+169:   -- if (b_default = $is_default_parameterIR(parameterIR))*
+170:   -- if (b_optional = $is_optional_parameterIR(parameterIR))*
+171:   -- if ~($exists_(b_default*) /\ $exists_(b_optional*))
+172:   ----
+173:   -- if $(|id_param*| > n_arg)
+174:   ----
+175:   -- if (parameterIR_given*, parameterIR_omitted*)
+176:       = $partition_<parameterIR>(parameterIR*, n_arg)
+177:   -- if (~$is_default_parameterIR(parameterIR_given))*
+178:   -- if $is_optional_parameterIR(parameterIR_omitted)*
+179:   -- if (id_optional = $id_of_parameterIR(parameterIR_omitted))*
+clause 3 
+183: def $match_overloaded_unnamed<V>(
+184:     (callTargetId ':' V),
+185:     nameIR_f `( n_arg `),
+186:     def $get_parameterListIR)
+187:   = NOMATCH
+188:   -- otherwise
+
+D101 $find_overloadeds_named | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR,$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef,$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR,$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR,$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR,$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR
+declaration
+194: dec $find_overloadeds_named<V>(
+195:     map<callableId, V>,
+196:     namedCallTargetKey,
+197:     def $get_parameterListIR(V) : parameterListIR)
+198:   : callResolution<V>*
+199:   hint(prose_in "finding all items in" %0 "matching named key" %1 "using parameter getter" %2)
+clause 0 
+201: def $find_overloadeds_named<V>(
+202:     `{ eps `},
+203:     nameIR_f `( id_arg* `),
+204:     def $get_parameterListIR)
+205:   = eps
+clause 1 
+207: def $find_overloadeds_named<V>(
+208:     `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},
+209:     nameIR_f `( id_arg* `),
+210:     def $get_parameterListIR)
+211:   = $find_overloadeds_named<V>(
+212:       `{ (callTargetId_t ':' V_t)* `},
+213:       nameIR_f `( id_arg* `),
+214:       def $get_parameterListIR)
+215:   -- if NOMATCH
+216:       = $match_overloaded_named<V>(
+217:           (callTargetId_h ':' V_h),
+218:           nameIR_f `( id_arg* `),
+219:           def $get_parameterListIR)
+clause 2 
+221: def $find_overloadeds_named<V>(
+222:     `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},
+223:     nameIR_f `( id_arg* `),
+224:     def $get_parameterListIR)
+225:   =  (callTargetId_h ':' V_h '#' id_default* '#' id_optional*) ::
+226:       $find_overloadeds_named<V>(
+227:         `{ (callTargetId_t ':' V_t)* `},
+228:         nameIR_f `( id_arg* `),
+229:         def $get_parameterListIR)
+230:   -- if MATCH id_default* id_optional*
+231:       = $match_overloaded_named<V>(
+232:           (callTargetId_h ':' V_h),
+233:           nameIR_f `( id_arg* `),
+234:           def $get_parameterListIR)
+
+D102 $find_overloadeds_unnamed | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR,$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef,$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR,$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR,$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR,$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR
+declaration
+240: dec $find_overloadeds_unnamed<V>(
+241:     map<callableId, V>,
+242:     unnamedCallTargetKey,
+243:     def $get_parameterListIR(V) : parameterListIR)
+244:   : callResolution<V>*
+245:   hint(prose_in "finding all items in" %0 "matching unnamed key" %1 "using parameter getter" %2)
+clause 0 
+247: def $find_overloadeds_unnamed<V>(
+248:     `{ eps `},
+249:     nameIR_f `( nat `),
+250:     def $get_parameterListIR)
+251:   = eps
+clause 1 
+253: def $find_overloadeds_unnamed<V>(
+254:     `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},
+255:     nameIR_f `( n_arg `),
+256:     def $get_parameterListIR)
+257:   = $find_overloadeds_unnamed<V>(
+258:       `{ (callTargetId_t ':' V_t)* `},
+259:       nameIR_f `( n_arg `),
+260:       def $get_parameterListIR)
+261:   -- if NOMATCH
+262:       = $match_overloaded_unnamed<V>(
+263:           (callTargetId_h ':' V_h),
+264:           nameIR_f `( n_arg `),
+265:           def $get_parameterListIR)
+clause 2 
+267: def $find_overloadeds_unnamed<V>(
+268:     `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},
+269:     nameIR_f `( n_arg `),
+270:     def $get_parameterListIR)
+271:   = (callTargetId_h ':' V_h '#' id_default* '#' id_optional*) ::
+272:       $find_overloadeds_unnamed<V>(
+273:         `{ (callTargetId_t ':' V_t)* `},
+274:         nameIR_f `( n_arg `),
+275:         def $get_parameterListIR)
+276:   -- if MATCH id_default* id_optional*
+277:       = $match_overloaded_unnamed<V>(
+278:           (callTargetId_h ':' V_h),
+279:           nameIR_f `( n_arg `),
+280:           def $get_parameterListIR)
+
+D103 $find_overloaded | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR,$find_overloaded_parameterListIR_of_constructorDef_constructorDef,$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR,$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR,$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR,$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR
+declaration
+286: dec $find_overloaded<V>(
+287:     map<callTargetId, V>,
+288:     callTargetKey,
+289:     def $get_parameterListIR(V) : parameterListIR)
+290:   : callResolution<V>?
+291:   hint(prose_in "finding the item in" %0 "matching" %1 "using parameter getter" %2)
+clause 0 
+295: def $find_overloaded<V>(
+296:     `{ (callableId ':' V)* `},
+297:     nameIR_f `( id_arg?* `),
+298:     def $get_parameterListIR)
+299:   = eps
+300:   -- if $(|(id_arg?)*| > 0)
+301:   -- if (id_arg_inner = id_arg?)*
+302:   -- if eps
+303:       = $find_overloadeds_named<V>(
+304:           `{ (callableId ':' V)* `},
+305:           nameIR_f `( id_arg_inner* `),
+306:           def $get_parameterListIR)
+clause 1 
+308: def $find_overloaded<V>(
+309:     `{ (callableId ':' V)* `},
+310:     nameIR_f `( id_arg?* `),
+311:     def $get_parameterListIR)
+312:   = callableId_found ':' V_found '#' id_default* '#' id_optional*
+313:   -- if $(|(id_arg?)*| > 0)
+314:   -- if (id_arg_inner = id_arg?)*
+315:   -- if callableId_found ':' V_found '#' id_default* '#' id_optional*
+316:       = $find_overloadeds_named<V>(
+317:           `{ (callableId ':' V)* `},
+318:           nameIR_f `( id_arg_inner* `),
+319:           def $get_parameterListIR)
+clause 2 
+323: def $find_overloaded<V>(
+324:     `{ (callableId ':' V)* `},
+325:     nameIR_f `( id_arg?* `),
+326:     def $get_parameterListIR)
+327:   = eps
+328:   -- if (id_arg? = eps)*
+329:   -- if eps
+330:       = $find_overloadeds_unnamed<V>(
+331:           `{ (callableId ':' V)* `},
+332:           nameIR_f `( |id_arg?*| `),
+333:           def $get_parameterListIR)
+clause 3 
+335: def $find_overloaded<V>(
+336:     `{ (callableId ':' V)* `},
+337:     nameIR_f `( id_arg?* `),
+338:     def $get_parameterListIR)
+339:   = callableId_found ':' V_found '#' id_omitted* '#' id_optional*
+340:   -- if (id_arg? = eps)*
+341:   -- if callableId_found ':' V_found '#' id_omitted* '#' id_optional*
+342:       = $find_overloadeds_unnamed<V>(
+343:           `{ (callableId ':' V)* `},
+344:           nameIR_f `( |id_arg?*| `),
+345:           def $get_parameterListIR)
+
+D104 $find_non_overloaded | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$find_non_overloaded_callableDef,$find_non_overloaded_callableTypeDefIR,$find_non_overloaded_externMethodTypeDefIR
+declaration
+351: dec $find_non_overloaded<V>(map<callableId, V>, nameIR)
+352:   : (callableId, V)?
+clause 0 
+356: def $find_non_overloaded<V>(
+357:     `{ (callableId ':' V)* `}, nameIR_f)
+358:   = (callableId_found, V_found)
+359:   -- if (callableId_found, V_found)
+360:       = $find_non_overloadeds<V>(`{ (callableId ':' V)* `}, nameIR_f)
+clause 1 
+361: def $find_non_overloaded<V>(
+362:     `{ (callableId ':' V)* `}, nameIR_f)
+363:   = eps
+364:   -- otherwise
+
+D105 $find_non_overloadeds | spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec | roots=$find_non_overloadeds_callableDef,$find_non_overloadeds_callableTypeDefIR,$find_non_overloadeds_externMethodTypeDefIR
+declaration
+353: dec $find_non_overloadeds<V>(map<callableId, V>, nameIR)
+354:   : (callableId, V)*
+clause 0 
+366: def $find_non_overloadeds<V>(`{ eps `}, nameIR_f) = eps
+clause 1 
+367: def $find_non_overloadeds<V>(
+368:     `{ (callableId_h ':' V_h) :: (callableId_t ':' V_t)* `}, nameIR_f)
+369:   = (callableId_h, V_h) :: (callableId_t_found, V_t_found)*
+370:   -- if nameIR_f `( _ `) = callableId_h
+371:   -- if (callableId_t_found, V_t_found)*
+372:       = $find_non_overloadeds<V>(`{ (callableId_t ':' V_t)* `}, nameIR_f)
+clause 2 
+373: def $find_non_overloadeds<V>(
+374:     `{ (callableId_h ':' V_h) :: (callableId_t ':' V_t)* `}, nameIR_f)
+375:   = (callableId_t_found, V_t_found)*
+376:   -- if nameIR_f_h `( _ `) = callableId_h
+377:   -- if nameIR_f =/= nameIR_f_h
+378:   -- if (callableId_t_found, V_t_found)*
+379:       = $find_non_overloadeds<V>(`{ (callableId_t ':' V_t)* `}, nameIR_f)
+
+D106 $name_annotationToken | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$name_annotationToken
+declaration
+7: dec $name_annotationToken(annotationToken) : nameIR
+clause 0 
+13: def $name_annotationToken(_ID text) = text
+clause 1 
+14: def $name_annotationToken(_TID text) = text
+clause 2 
+15: def $name_annotationToken('"' text '"') = "\"" ++ text ++ "\""
+clause 3 
+16: def $name_annotationToken(D i) = $int_to_text(i)
+clause 4 
+17: def $name_annotationToken(n W i) = $int_to_text(n) ++ "w" ++ $int_to_text(i)
+clause 5 
+18: def $name_annotationToken(n S i) = $int_to_text(n) ++ "s" ++ $int_to_text(i)
+clause 6 
+19: def $name_annotationToken(UNEXPECTED_TOKEN) = "unexpected_token"
+clause 7 
+20: def $name_annotationToken(ABSTRACT) = "abstract"
+clause 8 
+21: def $name_annotationToken(ACTION) = "action"
+clause 9 
+22: def $name_annotationToken(ACTIONS) = "actions"
+clause 10 
+23: def $name_annotationToken(APPLY) = "apply"
+clause 11 
+24: def $name_annotationToken(BOOL) = "bool"
+clause 12 
+25: def $name_annotationToken(BIT) = "bit"
+clause 13 
+26: def $name_annotationToken(BREAK) = "break"
+clause 14 
+27: def $name_annotationToken(CONST) = "const"
+clause 15 
+28: def $name_annotationToken(CONTINUE) = "continue"
+clause 16 
+29: def $name_annotationToken(CONTROL) = "control"
+clause 17 
+30: def $name_annotationToken(DEFAULT) = "default"
+clause 18 
+31: def $name_annotationToken(ELSE) = "else"
+clause 19 
+32: def $name_annotationToken(ENTRIES) = "entries"
+clause 20 
+33: def $name_annotationToken(ENUM) = "enum"
+clause 21 
+34: def $name_annotationToken(ERROR) = "error"
+clause 22 
+35: def $name_annotationToken(EXIT) = "exit"
+clause 23 
+36: def $name_annotationToken(EXTERN) = "extern"
+clause 24 
+37: def $name_annotationToken(FALSE) = "false"
+clause 25 
+38: def $name_annotationToken(FOR) = "for"
+clause 26 
+39: def $name_annotationToken(HEADER) = "header"
+clause 27 
+40: def $name_annotationToken(HEADER_UNION) = "header_union"
+clause 28 
+41: def $name_annotationToken(IF) = "if"
+clause 29 
+42: def $name_annotationToken(IN) = "in"
+clause 30 
+43: def $name_annotationToken(INOUT) = "inout"
+clause 31 
+44: def $name_annotationToken(INT) = "int"
+clause 32 
+45: def $name_annotationToken(KEY) = "key"
+clause 33 
+46: def $name_annotationToken(MATCH_KIND) = "match_kind"
+clause 34 
+47: def $name_annotationToken(TYPE) = "type"
+clause 35 
+48: def $name_annotationToken(OUT) = "out"
+clause 36 
+49: def $name_annotationToken(PARSER) = "parser"
+clause 37 
+50: def $name_annotationToken(PACKAGE) = "package"
+clause 38 
+51: def $name_annotationToken(PRAGMA) = "pragma"
+clause 39 
+52: def $name_annotationToken(RETURN) = "return"
+clause 40 
+53: def $name_annotationToken(SELECT) = "select"
+clause 41 
+54: def $name_annotationToken(STATE) = "state"
+clause 42 
+55: def $name_annotationToken(STRING) = "string"
+clause 43 
+56: def $name_annotationToken(STRUCT) = "struct"
+clause 44 
+57: def $name_annotationToken(SWITCH) = "switch"
+clause 45 
+58: def $name_annotationToken(TABLE) = "table"
+clause 46 
+59: def $name_annotationToken(THIS) = "this"
+clause 47 
+60: def $name_annotationToken(TRANSITION) = "transition"
+clause 48 
+61: def $name_annotationToken(TRUE) = "true"
+clause 49 
+62: def $name_annotationToken(TUPLE) = "tuple"
+clause 50 
+63: def $name_annotationToken(TYPEDEF) = "typedef"
+clause 51 
+64: def $name_annotationToken(VARBIT) = "varbit"
+clause 52 
+65: def $name_annotationToken(VALUE_SET) = "value_set"
+clause 53 
+66: def $name_annotationToken(LIST) = "list"
+clause 54 
+67: def $name_annotationToken(VOID) = "void"
+clause 55 
+68: def $name_annotationToken('_') = "_"
+clause 56 
+69: def $name_annotationToken('&&&') = "&&&"
+clause 57 
+70: def $name_annotationToken('..') = ".."
+clause 58 
+71: def $name_annotationToken('<<') = "<<"
+clause 59 
+72: def $name_annotationToken('&&') = "&&"
+clause 60 
+73: def $name_annotationToken('||') = "||"
+clause 61 
+74: def $name_annotationToken('==') = "=="
+clause 62 
+75: def $name_annotationToken('!=') = "!="
+clause 63 
+76: def $name_annotationToken('>=') = ">="
+clause 64 
+77: def $name_annotationToken('<=') = "<="
+clause 65 
+78: def $name_annotationToken('++') = "++"
+clause 66 
+79: def $name_annotationToken('+') = "+"
+clause 67 
+80: def $name_annotationToken('|+|') = "|+|"
+clause 68 
+81: def $name_annotationToken('-') = "-"
+clause 69 
+82: def $name_annotationToken('|-|') = "|-|"
+clause 70 
+83: def $name_annotationToken('*') = "*"
+clause 71 
+84: def $name_annotationToken('/') = "/"
+clause 72 
+85: def $name_annotationToken('%') = "%"
+clause 73 
+86: def $name_annotationToken('|') = "|"
+clause 74 
+87: def $name_annotationToken('&') = "&"
+clause 75 
+88: def $name_annotationToken('^') = "^"
+clause 76 
+89: def $name_annotationToken('~') = "~"
+clause 77 
+90: def $name_annotationToken('[') = "["
+clause 78 
+91: def $name_annotationToken(']') = "]"
+clause 79 
+92: def $name_annotationToken('{') = "{"
+clause 80 
+93: def $name_annotationToken('}') = "}"
+clause 81 
+94: def $name_annotationToken('<') = "<"
+clause 82 
+95: def $name_annotationToken('>') = ">"
+clause 83 
+96: def $name_annotationToken('!') = "!"
+clause 84 
+97: def $name_annotationToken(':') = ":"
+clause 85 
+98: def $name_annotationToken(',') = ","
+clause 86 
+99: def $name_annotationToken('?') = "?"
+clause 87 
+100: def $name_annotationToken('.') = "."
+clause 88 
+101: def $name_annotationToken('=') = "="
+clause 89 
+102: def $name_annotationToken(';') = ";"
+clause 90 
+103: def $name_annotationToken('@') = "@"
+
+D107 $name_annotation | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$name_annotation
+declaration
+9: dec $name_annotation(annotationList) : nameIR*
+clause 0 
+105: def $name_annotation(annotationList)
+106:   = $concat_<nameIR>(nameIR_found**)
+107:   -- if annotation* = $flatten_annotationList(annotationList)
+108:   -- if (nameIR_opt? = $name_annotation_opt(annotation))*
+109:   -- if nameIR_found**
+110:       = $opt_as_seq_<nameIR>(nameIR_opt?)*
+
+D108 $name_annotation_opt | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$name_annotation_opt
+declaration
+10: dec $name_annotation_opt(annotation) : nameIR?
+clause 0 
+112: def $name_annotation_opt('@' name `( annotationBody `))
+113:   = $strip_prefix($strip_suffix(nameIR, "\""), "\"")
+114:   -- if "name" = $name(name)
+115:   -- if _EMPTY annotationToken = annotationBody
+116:   -- if nameIR = $name_annotationToken(annotationToken)
+clause 1 
+117: def $name_annotation_opt(annotation) = eps
+118:   -- otherwise
+
+D109 $name_annotation_default | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$name_annotation_default
+declaration
+11: dec $name_annotation_default(annotationList, nameIR) : nameIR
+clause 0 
+120: def $name_annotation_default(annotationList, nameIR) = nameIR_found
+121:   -- if nameIR_found = $name_annotation(annotationList)
+clause 1 
+122: def $name_annotation_default(annotationList, nameIR) = nameIR
+123:   -- if eps = $name_annotation(annotationList)
+
+D110 $find_name_annotation_opt | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$find_name_annotation_opt
+declaration
+127: dec $find_name_annotation_opt(annotationList) : annotation?
+clause 0 
+128: def $find_name_annotation_opt(_EMPTY) = eps
+clause 1 
+129: def $find_name_annotation_opt(annotation) = annotation
+130:   -- if '@' name `( annotationBody `) = annotation
+131:   -- if "name" = $name(name)
+clause 2 
+132: def $find_name_annotation_opt(annotation) = eps
+133:   -- if '@' name `( annotationBody `) = annotation
+134:   -- if "name" =/= $name(name)
+clause 3 
+135: def $find_name_annotation_opt(annotationListNonEmpty annotation)
+136:   = $find_name_annotation_opt(annotationListNonEmpty)
+137:   -- if eps = $find_name_annotation_opt(annotation)
+clause 4 
+138: def $find_name_annotation_opt(annotationListNonEmpty annotation)
+139:   = annotation_found
+140:   -- if annotation_found = $find_name_annotation_opt(annotation)
+clause 5 
+141: def $find_name_annotation_opt(_) = eps
+142:   -- otherwise
+
+D111 $add_annotationList | spectec/specs/p4/4-p4-ir/4.3-annotation.spectec | roots=$add_annotationList
+declaration
+146: dec $add_annotationList(annotationList, annotation?) : annotationList
+clause 0 
+148: def $add_annotationList(annotationList, eps) = annotationList
+clause 1 
+149: def $add_annotationList(_EMPTY, annotation) = annotation
+clause 2 
+150: def $add_annotationList(annotationListNonEmpty, annotation)
+151:   = annotationListNonEmpty annotation
+
+D112 $subexpressions_of_typedExpressionIR | spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec | roots=$subexpressions_of_typedExpressionIR
+declaration
+5: dec $subexpressions_of_typedExpressionIR(typedExpressionIR)
+6:   : typedExpressionListIR
+7:   hint(prose_in "the sub-expressions of" %0)
+clause 0 
+29: def $subexpressions_of_typedExpressionIR(typedExpressionIR)
+30:   = typedExpressionIR :: $subexpressions_of_expressionIR(expressionIR)
+31:   -- if expressionIR '#' _ = typedExpressionIR
+
+D113 $subexpressions_of_typedExpressionListIR | spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec | roots=$subexpressions_of_typedExpressionListIR
+declaration
+9: dec $subexpressions_of_typedExpressionListIR(typedExpressionListIR)
+10:   : typedExpressionListIR
+11:   hint(prose_in "the sub-expressions of" %0)
+clause 0 
+99: def $subexpressions_of_typedExpressionListIR(typedExpressionIR*)
+100:   = $concat_<typedExpressionIR>(
+101:       $subexpressions_of_typedExpressionIR(typedExpressionIR)*)
+
+D114 $subexpressions_of_expressionIR | spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec | roots=$subexpressions_of_expressionIR
+declaration
+13: dec $subexpressions_of_expressionIR(expressionIR)
+14:   : typedExpressionListIR
+15:   hint(prose_in "the sub-expressions of" %0)
+clause 0 
+33: def $subexpressions_of_expressionIR(unop typedExpressionIR)
+34:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 1 
+36: def $subexpressions_of_expressionIR(
+37:     typedExpressionIR_l binop typedExpressionIR_r)
+38:   = $subexpressions_of_typedExpressionIR(typedExpressionIR_l)
+39:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_r)
+clause 2 
+41: def $subexpressions_of_expressionIR(
+42:     typedExpressionIR_cond
+43:       '?' typedExpressionIR_then ':' typedExpressionIR_else)
+44:   = $subexpressions_of_typedExpressionIR(typedExpressionIR_cond)
+45:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_then)
+46:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_else)
+clause 3 
+48: def $subexpressions_of_expressionIR(
+49:     `( typeIR `) typedExpressionIR)
+50:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 4 
+52: def $subexpressions_of_expressionIR(
+53:     SEQ `{ typedExpressionListIR `})
+54:   = $subexpressions_of_typedExpressionListIR(typedExpressionListIR)
+clause 5 
+56: def $subexpressions_of_expressionIR(
+57:     SEQ `{ typedExpressionListIR ',' '...' `})
+58:   = $subexpressions_of_typedExpressionListIR(typedExpressionListIR)
+clause 6 
+60: def $subexpressions_of_expressionIR(
+61:     RECORD `{ (nameIR '=' typedExpressionIR)* `})
+62:   = $subexpressions_of_typedExpressionListIR(typedExpressionIR*)
+clause 7 
+64: def $subexpressions_of_expressionIR(
+65:     RECORD `{ (nameIR '=' typedExpressionIR)* ',' '...' `})
+66:   = $subexpressions_of_typedExpressionListIR(typedExpressionIR*)
+clause 8 
+68: def $subexpressions_of_expressionIR(
+69:     typedExpressionIR '.' nameIR)
+70:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 9 
+72: def $subexpressions_of_expressionIR(
+73:     typedExpressionIR_base `[ typedExpressionIR_index `])
+74:   = $subexpressions_of_typedExpressionIR(typedExpressionIR_base)
+75:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_index)
+clause 10 
+77: def $subexpressions_of_expressionIR(
+78:     typedExpressionIR_base
+79:       `[ typedExpressionIR_hi ':' typedExpressionIR_lo `])
+80:   = $subexpressions_of_typedExpressionIR(typedExpressionIR_base)
+81:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_hi)
+82:     ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_lo)
+clause 11 
+84: def $subexpressions_of_expressionIR(
+85:     constructorTargetIR `( argumentIR* `))
+86:   = $subexpressions_of_argumentListIR(argumentIR*)
+clause 12 
+88: def $subexpressions_of_expressionIR(
+89:     callableTargetIR `< typeArgumentIR* `> `( argumentIR* `))
+90:   = $subexpressions_of_argumentListIR(argumentIR*)
+clause 13 
+92: def $subexpressions_of_expressionIR(
+93:     `( typedExpressionIR `))
+94:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 14 
+96: def $subexpressions_of_expressionIR(_) = eps
+97:   -- otherwise
+
+D115 $subexpressions_of_argumentIR | spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec | roots=$subexpressions_of_argumentIR
+declaration
+17: dec $subexpressions_of_argumentIR(argumentIR)
+18:   : typedExpressionListIR
+19:   hint(prose_in "the sub-expressions of" %0)
+clause 0 
+107: def $subexpressions_of_argumentIR(typedExpressionIR)
+108:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 1 
+110: def $subexpressions_of_argumentIR(
+111:     nameIR '=' typedExpressionIR)
+112:   = $subexpressions_of_typedExpressionIR(typedExpressionIR)
+clause 2 
+114: def $subexpressions_of_argumentIR(_) = eps
+115:   -- otherwise
+
+D116 $subexpressions_of_argumentListIR | spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec | roots=$subexpressions_of_argumentListIR
+declaration
+21: dec $subexpressions_of_argumentListIR(argumentListIR)
+22:   : typedExpressionListIR
+23:   hint(prose_in "the sub-expressions of" %0)
+clause 0 
+117: def $subexpressions_of_argumentListIR(argumentIR*)
+118:   = $concat_<typedExpressionIR>(
+119:       $subexpressions_of_argumentIR(argumentIR)*)

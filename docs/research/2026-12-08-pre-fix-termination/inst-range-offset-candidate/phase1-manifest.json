@@ -1,0 +1,13 @@
+{
+  "phase": "8b5 source/native/ground-TRS candidate, frozen before actual-after follow-up",
+  "frozen_at_kst": "2026-12-08T19:19:13.939821+09:00",
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "artifact_hashes_sha256": "32ad6e7f7dce960ff8155dd7d36660aeab11205d8953d2e70f83549c25b2206f",
+  "files": 54,
+  "verification_checks": 10896,
+  "protected_files_unchanged": 89,
+  "ground_rewrite_steps": 5380,
+  "source_defect_classification": "pending parent review",
+  "after_results_directory_reserved": "after-835b20fd",
+  "solver_runs": 0
+}

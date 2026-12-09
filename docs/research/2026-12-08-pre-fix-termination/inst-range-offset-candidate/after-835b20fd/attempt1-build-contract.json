@@ -1,0 +1,43 @@
+{
+  "created_kst": "2026-12-08T19:21:43.938318+09:00",
+  "source_commit": "835b20fd96dbeef584710e9236ab303cd139a0b4",
+  "build_root": "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd",
+  "build_argv": [
+    "dune",
+    "build",
+    "--root",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd",
+    "-j2",
+    "spectec/replay_after/main.exe"
+  ],
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "original_source_before_sha256": "b287768e4969b82d1a50aa5a07a2c86a8e6521ee5de43e5b1c26972247c25e82",
+  "harness_files": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/replay_after/dune",
+      "sha256": "d51a4399071b98dcc8307ce1ff143750fd0e3eed7a59a942f39a5db466aa4325"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/replay_after/main.ml",
+      "sha256": "0904a0345fe9db7b74e7d3e39970826d8e1b67bf7a71f95a050a9b6714eecd48"
+    }
+  ],
+  "probe_files": [
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/range.spectec",
+      "sha256": "b7f9b149046b5845f83b3726f3d7edd1938a11583e95ade375fc782f48ee784e"
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/offset.spectec",
+      "sha256": "442b426da83c02934a80fa91a5b25181887bac182b027d196d03c7169d8980ad"
+    }
+  ],
+  "rewrite_translator_available": false,
+  "after_trs_generation": "deferred: actual commit contains no rewrite library; no translator transplant authorized",
+  "solver_runs": 0
+}

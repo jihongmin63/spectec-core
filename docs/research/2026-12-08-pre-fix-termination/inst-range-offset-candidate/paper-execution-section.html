@@ -1,0 +1,35 @@
+<section id="S4.SS2" class="ltx_subsection">
+<h3 class="ltx_title ltx_title_subsection"><span class="ltx_tag ltx_tag_subsection">4.2. </span>Executing Algorithmic Inference Rules</h3>
+
+<div id="S4.SS2.p1" class="ltx_para">
+<p id="S4.SS2.p1.1" class="ltx_p">Having validated that the inference rules are algorithmic, implementing a
+meta-interpreter for them is relatively straightforward.
+Algorithms for evaluating relations and premises are available in
+<a href="#A1" title="Appendix A Algorithms ‣ P4-SpecTec: Integrating a Language Mechanization Framework into the Real-World P4 Specification" class="ltx_ref"><span class="ltx_text ltx_ref_tag">Appendix</span> <span class="ltx_text ltx_ref_tag">A</span></a>.
+Intuitively, a relation is executed by trying to apply each of its rules in
+order.
+If a rule application fails, e.g. because its <span id="S4.SS2.p1.1.1" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#464696;">if</span> premise was not
+satisfied, we backtrack and try the next rule.
+The meta-interpreter offers two modes: a <span id="S4.SS2.p1.1.2" class="ltx_text ltx_font_typewriter">-det</span> mode that validates
+determinism by applying all rules and checking that at most one rule is
+applicable, and a default mode that applies the first applicable rule.
+<span id="S4.SS2.p1.1.3" class="ltx_text ltx_font_typewriter">-det</span> mode is a faithful execution of the algorithmic inference rules,
+while the default mode is a lightweight version of it, for performance reasons.</p>
+</div>
+<div id="S4.SS2.p2" class="ltx_para">
+<p id="S4.SS2.p2.1" class="ltx_p">Executing the mechanized P4 static and dynamic semantics yields a P4 type
+checker and interpreter backends, respectively.
+<span id="S4.SS2.p2.1.1" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#967BB6;">Pgm_ok</span> is the entry point for the P4 type system specification.
+A P4 program is parsed into a meta-value of meta-type <span id="S4.SS2.p2.1.2" class="ltx_text ltx_font_typewriter" style="font-size:90%;">pgm</span>.
+Within <span id="S4.SS2.p2.1.3" class="ltx_text ltx_font_typewriter" style="font-size:90%;">pgm</span>, a P4 <span id="S4.SS2.p2.1.4" class="ltx_text ltx_lst_keyword ltx_lst_language_p4 ltx_lst_numbers_left ltx_lstlisting ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#005CB8;--ltx-border-color:#D9D9D9;">if</span> statement appears as a meta-value of
+meta-type <span id="S4.SS2.p2.1.5" class="ltx_text ltx_font_typewriter" style="font-size:90%;">stmt</span>, of case <span id="S4.SS2.p2.1.6" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;">IfS</span>.
+Evaluating <span id="S4.SS2.p2.1.7" class="ltx_text ltx_font_typewriter ltx_font_bold" style="font-size:90%;--ltx-fg-color:#967BB6;">Pgm_ok</span> on <span id="S4.SS2.p2.1.8" class="ltx_text ltx_font_typewriter" style="font-size:90%;">pgm</span> performs type checking of the
+P4 program and produces <span id="S4.SS2.p2.1.9" class="ltx_text ltx_font_typewriter" style="font-size:90%;">pgmIR</span> if it is well-typed.
+The IL interpreter is written in OCaml and executes the
+algorithmic inference rules.
+Thus, a P4 program is type checked by running the executable semantics, which
+are in turn executed by the IL interpreter in OCaml.
+The same applies to the dynamic semantics and the P4 interpreter backend.</p>
+</div>
+</section>
+

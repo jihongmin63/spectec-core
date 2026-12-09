@@ -1,0 +1,6 @@
+P4-SpecTec, arXiv:2608.00639v1, Section 4.2
+https://arxiv.org/html/2608.00639v1#S4.SS2
+
+-det mode is a faithful execution of the algorithmic inference rules
+
+11 words; excerpt only. Full original paragraph is in paper-execution-section.html.

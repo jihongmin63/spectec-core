@@ -1,0 +1,23 @@
+{
+  "recorded_at_kst": "2026-12-08T18:59:24.954988+09:00",
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "files": {
+    "README.txt": "9e655c7c33df4031d11c9af8b359f73604fc2b4ba36ecdc3e744f075cb3a6d58",
+    "build_review.py": "7c3e456e539f63f13c696a0c7a270a0489b12775a46c928bce9ff24c51a3e9ec",
+    "call-edges.json": "168b2853798e4a1e0ba5a8f0e69770fa7d342bb4065d7e05a97888b614cadc27",
+    "clause-coverage.tsv": "2ab28af1bd4a7a4ab48be8aaea26a860bc55fddcd09caa196ed0a1826dd89cd8",
+    "coverage-summary.json": "1360364ee983528ba12e083c7861f799a96957122997e83532e70a3ad76a5d53",
+    "declaration-review.tsv": "f5e6774d700d5d89ce74d03ed249930ede8fc7d049197f34bed55d7490983d5d",
+    "declarations.json": "bb98731e724c959e5d8a641f4d473c69859f0f9620b98c8568bb07a3c4b6b21e",
+    "manual-notes.json": "7bffbd317e674783d21ecae063c190dbd6de0078754e31c80be9ccf5bb9ed684",
+    "observations.json": "70763ed7ad3e3b9f83967b3fefed7d3fbba97b8ae628bb21e727eae03c77c73e",
+    "root-coverage.json": "f6a100530520846d3bda1ccc8ea853262698653af743f6befd5a157e7ca1d512",
+    "root-coverage.tsv": "c0277ab077de13c114ce4c381082a2d4abd441a92e21a23872f4433ec7812d39",
+    "source-excerpts.txt": "fdb5828f4b21b09623d0aaec85f5a8ec7c28d4604ff6c93f9f5055e812d62348",
+    "validate_review.py": "e00fc69a3f515ff049034aeceebd56f3788b174af21241e5a678f0d73d74469b",
+    "validation.json": "e112338accaf29b07f90d5682db6397601d5c37582fd2d01a1719940cfac9986"
+  },
+  "excludes": [
+    "artifact-hashes.json"
+  ]
+}

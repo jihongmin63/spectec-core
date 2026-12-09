@@ -1,0 +1,36 @@
+기능·부분성 메모 — 미확정, 종료성/합류성 결함 집계 제외
+
+모든 경로는 역사 candidate의 spectec/specs/p4/를 기준으로 한다.
+이는 실행 증인이나 기대 기능 계약 대조 없이 발견한 source 관찰이다.
+
+1. Constructor_call의 store 전달
+7-instantiation/7.11.2-inst-constructor-call.spectec:110–117에서 일반 copy-in 결과는 STO_1인데
+기본값 copy-in은 STO_0를 받는다. parser/control도 169/222에서 STO_0,
+package는 274에서 STO_1을 받는다. 일반 인자가 객체를 생성할 경우 앞선 store 변경의
+보존 여부가 검토 대상이지만, 실제 프로그램/기능 계약/실행 증인이 없으므로 오류 확정 아님.
+
+2. TableActions_inst의 tail store
+7-instantiation/7.10.1-inst-control-table.spectec:84–90의 결론은 STO_1,
+tail 관계의 결과는 STO_2이다. 현재 TableAction_inst의 세 절이 모두 store를 보존하므로
+이 코드 차이가 관찰 가능한 오류인지 확인되지 않았다. 새 property 결함으로 세지 않는다.
+
+3. Value-set의 치환 type
+7-instantiation/7.09.3-parser-declaration.spectec:44는 typeIR_subst를 계산하나
+51의 SET type은 원래 typeIR을 쓴다. 기대 타입 계약과 입력별 영향은 확인하지 않았다.
+
+4. Instance annotation/path 정책
+7-instantiation/7.07-inst-declaration.spectec:151–152는 annotated nameIR'로 callee PATH를
+만들고,160은 원 nameIR로 objectId를 만든다. extern과 non-extern의 정책 차이 역시
+범위·이름 해석의 기능 문제이며 종료성 또는 합류성 결함 증거가 아니다.
+
+5. 부분 정의와 실패 경계
+$expression_as_lvalue의 option 반환 선언에 비-lvalue eps fallback이 없는 점,
+paired-list copy-in의 길이 불일치, 비어 있는 stack의 exit, duplicate map key,
+init_table의 actions/default singleton 요구 및 init_tableKeys의 2개 이상 key property는
+각 root 메모의 경계 조건이다. 막힘/실패를 비종료로 해석하지 않는다.
+$init_objectState는 이 79-file input에서 선언만 있다. target hook의 별도 제공 여부를
+검토하지 않고 source 종료성 결함으로 세지 않는다.
+
+별도 property 후보
+Expr_inst/range와 offset의 같은 ':' head는 단순 기능값 차이와 별도로 검토할 겹침이다.
+overlap-candidate.txt의 미확정 상태를 유지하며, 이 메모에서 confirmed defect로 격상하지 않는다.

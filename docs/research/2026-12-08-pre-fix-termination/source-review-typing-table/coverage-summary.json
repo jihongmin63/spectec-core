@@ -1,0 +1,102 @@
+{
+  "reviewed_at_kst": "2026-12-08T19:15:23.089393+09:00",
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "manual_notes_sha256": "06897abb8f268c516f6cf11cf768defa7fe6ec95b394178c2591a75386cd989d",
+  "cpu_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "roots": 31,
+  "declarations": 31,
+  "source_clauses": 115,
+  "source_files": 3,
+  "unique_source_lines": 931,
+  "selection": "any source clause in either target file; all clauses of every selected root reviewed",
+  "complete_file_lines_read": 1153,
+  "files_fully_read": [
+    "5.14.1-typing-control-table.spectec",
+    "5.14.2-typing-control-declaration.spectec"
+  ],
+  "declaration_only_files": [
+    "5.04-typing-relation.spectec"
+  ],
+  "root_kind_counts": {
+    "relation": 20,
+    "function": 11
+  },
+  "roots_by_file": {
+    "spectec/specs/p4/5-typing/5.04-typing-relation.spectec": 17,
+    "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec": 13,
+    "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec": 1
+  },
+  "grouped_specializations": [],
+  "source_integrity": [
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.04-typing-relation.spectec",
+      "sha256": "09e6ac27f7492bc9c2f7bd7819f7af9a4266169ac9eb1751daf9d6ee0522fb45"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec",
+      "sha256": "93d11d5ad100c395c539da494038eb36fe2d833047025dab6235a8f3eb12c0b7"
+    },
+    {
+      "path": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+      "repository_path": "spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec",
+      "sha256": "695c5a772f4a4b478947d523299c1ab159f729adec3085b8fbc212448222e6c3"
+    }
+  ],
+  "syntactic_recursive_sccs": [
+    [
+      "$compat_table_exact_optional_key"
+    ],
+    [
+      "$compat_table_lpm_ternary_range_key"
+    ],
+    [
+      "$insert_NoAction_tablePropertyIR"
+    ],
+    [
+      "$name_expression"
+    ],
+    [
+      "$split_dataplane_parameters"
+    ],
+    [
+      "ControlLocalDecls_ok"
+    ],
+    [
+      "TableActions_ok"
+    ],
+    [
+      "TableEntry_keysets_simple_ok"
+    ],
+    [
+      "TableKeys_ok"
+    ],
+    [
+      "TableProperties_ok"
+    ]
+  ],
+  "raw_source_clause_start_coverage_exact": true,
+  "wildcard_overlap_candidate_declarations": 2,
+  "completion": {
+    "source_declarations_and_all_clauses_read": true,
+    "root_coverage_complete": true,
+    "finite_witnesses_newly_constructed": 0,
+    "newly_proved_nontermination_or_nonconfluence": 0,
+    "solver_verdicts_consulted_for_this_review": false,
+    "final_no_yes_with_maybe_diagnosis_complete": false
+  },
+  "limitations": [
+    "Verdict-blind manual source pre-review; not final noYES+MAYBE diagnosis.",
+    "Candidate progress measures concern finite well-typed source structures, not a formal termination certificate for exported unsorted TRSs.",
+    "Syntactic overlaps require dispatch/guard analysis and finite witnesses before any new nonconfluence claim.",
+    "External helper bodies remain separate obligations.",
+    "Syntactic call edges omit elaborated guards and generated helpers and are not a full semantic graph."
+  ]
+}

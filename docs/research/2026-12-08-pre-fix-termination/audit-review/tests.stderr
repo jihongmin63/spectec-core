@@ -1,0 +1,26 @@
+test_complete_pilot_matrix_is_accepted (test_audit_run.AuditTests.test_complete_pilot_matrix_is_accepted) ... ok
+test_duplicate_final_key_is_rejected (test_audit_run.AuditTests.test_duplicate_final_key_is_rejected) ... ok
+test_duplicate_tsv_key_is_rejected (test_audit_run.AuditTests.test_duplicate_tsv_key_is_rejected) ... ok
+test_harness_timeout_requires_finite_wall_time (test_audit_run.AuditTests.test_harness_timeout_requires_finite_wall_time) ... ok
+test_harness_timeout_uses_final_record_without_dedicated_sidecar (test_audit_run.AuditTests.test_harness_timeout_uses_final_record_without_dedicated_sidecar) ... ok
+test_inputs_metadata_must_be_covered_by_manifest (test_audit_run.AuditTests.test_inputs_metadata_must_be_covered_by_manifest) ... ok
+test_known_cycle_for_different_input_is_not_joined_by_symbol_alone (test_audit_run.AuditTests.test_known_cycle_for_different_input_is_not_joined_by_symbol_alone) ... ok
+test_malformed_infrastructure_sidecar_is_rejected (test_audit_run.AuditTests.test_malformed_infrastructure_sidecar_is_rejected) ... ok
+test_manifest_claiming_3900_rows_cannot_certify_six (test_audit_run.AuditTests.test_manifest_claiming_3900_rows_cannot_certify_six) ... ok
+test_missing_final_row_is_rejected (test_audit_run.AuditTests.test_missing_final_row_is_rejected) ... ok
+test_missing_selected_invocation_is_rejected (test_audit_run.AuditTests.test_missing_selected_invocation_is_rejected) ... ok
+test_missing_tsv_row_is_rejected (test_audit_run.AuditTests.test_missing_tsv_row_is_rejected) ... ok
+test_nonzero_exit_after_yes_is_solver_error (test_audit_run.AuditTests.test_nonzero_exit_after_yes_is_solver_error) ... ok
+test_normal_timeout_with_no_verdict_is_accepted (test_audit_run.AuditTests.test_normal_timeout_with_no_verdict_is_accepted) ... ok
+test_selected_logs_cannot_be_borrowed_from_another_job (test_audit_run.AuditTests.test_selected_logs_cannot_be_borrowed_from_another_job) ... ok
+test_stdout_first_verdict_cannot_disagree_with_recorded_first_verdict (test_audit_run.AuditTests.test_stdout_first_verdict_cannot_disagree_with_recorded_first_verdict) ... ok
+test_unselected_deadline_reached_attempt_is_valid_interruption (test_audit_run.AuditTests.test_unselected_deadline_reached_attempt_is_valid_interruption) ... ok
+test_unselected_malformed_stop_evidence_is_rejected (test_audit_run.AuditTests.test_unselected_malformed_stop_evidence_is_rejected) ... ok
+test_unselected_solver_attempt_with_foreign_identity_is_rejected (test_audit_run.AuditTests.test_unselected_solver_attempt_with_foreign_identity_is_rejected) ... ok
+test_unselected_worker_freeze_failure_has_index_without_symbol (test_audit_run.AuditTests.test_unselected_worker_freeze_failure_has_index_without_symbol) ... ok
+test_yes_cannot_disagree_with_first_global_no_and_nonzero_exit (test_audit_run.AuditTests.test_yes_cannot_disagree_with_first_global_no_and_nonzero_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.138s
+
+OK

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "14,15,30,31",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_audit/source_map.exe",
+    "--spec-dir",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4",
+    "--output",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/source-map/raw-il-source-map.json"
+  ],
+  "cwd": "/root/spectec-core",
+  "started_at_kst": "2026-12-08T18:22:22.362569+09:00",
+  "scope": "Parse all 79 files, elaborate once, run historical translated_spec, read source locations; no CTRS construction or solver",
+  "exit_code": 0,
+  "finished_at_kst": "2026-12-08T18:22:22.654808+09:00"
+}

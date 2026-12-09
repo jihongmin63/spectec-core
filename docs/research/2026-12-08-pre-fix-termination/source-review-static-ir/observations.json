@@ -1,0 +1,415 @@
+[
+  {
+    "id": "O01",
+    "classification": "syntactic_overlap_candidate",
+    "title": "타입 성질 함수의 otherwise 없는 최종 wildcard",
+    "declaration_ids": [
+      "D025",
+      "D026",
+      "D027"
+    ],
+    "roots": [
+      "$is_assignable_typeIR",
+      "$is_defaultable_typeIR",
+      "$is_equalable_typeIR"
+    ],
+    "observation": "앞선 구체 패턴과 마지막 wildcard가 문법상 겹친다. defaultable은 구체 true와 최종 false, equalable/assignable은 구체 false와 최종 true를 포함한다. 최종 clause에 명시적 otherwise가 없다.",
+    "evidence": [
+      {
+        "declaration_id": "D025",
+        "original_symbol": "$is_defaultable_typeIR",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "start_line": 42,
+        "end_line": 55,
+        "text": "def $is_defaultable_typeIR(BOOL) = true\ndef $is_defaultable_typeIR(ERROR) = true\ndef $is_defaultable_typeIR(STRING) = true\ndef $is_defaultable_typeIR(integerTypeIR) = true\ndef $is_defaultable_typeIR(TYPEDEF _ typeIR) = $is_defaultable_typeIR(typeIR)\ndef $is_defaultable_typeIR(TYPE _ typeIR) = $is_defaultable_typeIR(typeIR)\ndef $is_defaultable_typeIR(TUPLE `< typeIR* `>) = $forall_($is_defaultable_typeIR(typeIR)*)\ndef $is_defaultable_typeIR(typeIR `[ _ `]) = $is_defaultable_typeIR(typeIR)\ndef $is_defaultable_typeIR(STRUCT _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)\ndef $is_defaultable_typeIR(HEADER _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)\ndef $is_defaultable_typeIR(HEADER_UNION _ `< _ `> `{ (_ typeIR _ ';')* `}) = $forall_($is_defaultable_typeIR(typeIR)*)\ndef $is_defaultable_typeIR(ENUM _ `{ _ `}) = true\ndef $is_defaultable_typeIR(ENUM _ `< typeIR `> `{ _ `}) = $is_defaultable_typeIR(typeIR)\ndef $is_defaultable_typeIR(_) = false"
+      },
+      {
+        "declaration_id": "D026",
+        "original_symbol": "$is_equalable_typeIR",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "start_line": 62,
+        "end_line": 76,
+        "text": "def $is_equalable_typeIR(VOID) = false\ndef $is_equalable_typeIR(_NAME typeId) = false\ndef $is_equalable_typeIR(TYPEDEF _ typeIR) = $is_equalable_typeIR(typeIR)\ndef $is_equalable_typeIR(externObjectTypeIR) = false\ndef $is_equalable_typeIR(parserObjectTypeIR) = false\ndef $is_equalable_typeIR(controlObjectTypeIR) = false\ndef $is_equalable_typeIR(packageObjectTypeIR) = false\ndef $is_equalable_typeIR(tableObjectTypeIR) = false\ndef $is_equalable_typeIR(DEFAULT) = false\ndef $is_equalable_typeIR(sequenceTypeIR) = false\ndef $is_equalable_typeIR(recordTypeIR) = false\ndef $is_equalable_typeIR(HEADER_INVALID) = false\ndef $is_equalable_typeIR(setTypeIR) = false\ndef $is_equalable_typeIR(tableMetadataTypeIR) = false\ndef $is_equalable_typeIR(_) = true"
+      },
+      {
+        "declaration_id": "D027",
+        "original_symbol": "$is_assignable_typeIR",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.2.3-type-aux.spectec",
+        "start_line": 83,
+        "end_line": 89,
+        "text": "def $is_assignable_typeIR(VOID) = false\ndef $is_assignable_typeIR(STRING) = false\ndef $is_assignable_typeIR(INT) = false\ndef $is_assignable_typeIR(TYPEDEF _ typeIR) = $is_assignable_typeIR(typeIR)\ndef $is_assignable_typeIR(objectTypeIR) = false\ndef $is_assignable_typeIR(synthesizedTypeIR) = false\ndef $is_assignable_typeIR(_) = true"
+      }
+    ],
+    "remaining_obligation": "원문 함수 dispatch, elaboration 및 실제 생성 guard를 확인하고, 동일 입력에서 허용되는 서로 다른 경로의 유한 증인을 확보해야 비합류 여부를 말할 수 있다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O02",
+    "classification": "syntactic_overlap_candidate",
+    "title": "default와 optional 분류의 교집합 경계",
+    "declaration_ids": [
+      "D094"
+    ],
+    "roots": [
+      "$partition_parameterListIR"
+    ],
+    "observation": "default 분기 L24와 optional 분기 L37는 각각 자기 목록의 membership만 요구한다. 같은 name이 양쪽 목록에 있을 때 두 조건은 동시에 참일 수 있다. given 분기는 양쪽 비소속을 요구한다. 모든 재귀 분기는 원래 parameter tail을 소모한다.",
+    "evidence": [
+      {
+        "declaration_id": "D094",
+        "original_symbol": "$partition_parameterListIR",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+        "start_line": 13,
+        "end_line": 51,
+        "text": "def $partition_parameterListIR(\n    parameterIR_h :: parameterIR_t*,\n    nameIR_default*,\n    nameIR_optional*)\n  = (parameterIR_given*,\n     parameterIR_h :: parameterIR_default*,\n     parameterIR_optional*)\n  -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)\n      = $partition_parameterListIR(\n          parameterIR_t*, nameIR_default*, nameIR_optional*)\n  -- if _ _ _ nameIR_h _ = parameterIR_h\n  -- if nameIR_h <- nameIR_default*\n\ndef $partition_parameterListIR(\n    parameterIR_h :: parameterIR_t*,\n    nameIR_default*,\n    nameIR_optional*)\n  = (parameterIR_given*,\n     parameterIR_default*,\n     parameterIR_h :: parameterIR_optional*)\n  -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)\n      = $partition_parameterListIR(\n          parameterIR_t*, nameIR_default*, nameIR_optional*)\n  -- if _ _ _ nameIR_h _ = parameterIR_h\n  -- if nameIR_h <- nameIR_optional*\n\ndef $partition_parameterListIR(\n    parameterIR_h :: parameterIR_t*,\n    nameIR_default*,\n    nameIR_optional*)\n  = (parameterIR_h :: parameterIR_given*,\n     parameterIR_default*,\n     parameterIR_optional*)\n  -- if (parameterIR_given*, parameterIR_default*, parameterIR_optional*)\n      = $partition_parameterListIR(\n          parameterIR_t*, nameIR_default*, nameIR_optional*)\n  -- if _ _ _ nameIR_h _ = parameterIR_h\n  -- if ~(nameIR_h <- nameIR_default*)\n  -- if ~(nameIR_h <- nameIR_optional*)"
+      }
+    ],
+    "remaining_obligation": "호출자가 두 목록을 반드시 분리하는지, 생성된 guard가 겹침을 제거하는지, 실제 입력의 유한 분기 증인이 있는지 별도 확인한다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O03",
+    "classification": "overlap_with_same_result_shape",
+    "title": "named argument wildcard와 문자 토큰 패턴",
+    "declaration_ids": [
+      "D096",
+      "D098"
+    ],
+    "roots": [
+      "$align_parameterListIR_given",
+      "$callTargetKey_prime"
+    ],
+    "observation": "name '=' _ 와 name '=' '_'가 문법상 겹칠 수 있다. align의 두 clause는 같은 조회·tail 재귀·RHS 구조이고, callTargetKey의 두 clause는 같은 id를 반환한다.",
+    "evidence": [
+      {
+        "declaration_id": "D096",
+        "original_symbol": "$align_parameterListIR_given",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+        "start_line": 106,
+        "end_line": 130,
+        "text": "def $align_parameterListIR_given(\n    `{ (id ':' parameterIR)* `},\n    parameterIR_h :: parameterIR_t*,\n    argumentIR_h :: argumentIR_t*)\n  = parameterIR_match :: parameterIR_aligned*\n  -- if argumentIR_h = nameIR '=' _\n  -- if parameterIR_match\n      = $find_map<id, parameterIR>(`{ (id ':' parameterIR)* `}, nameIR)\n  -- if parameterIR_aligned*\n      = $align_parameterListIR_given(\n          `{ (id ':'  parameterIR)* `},\n          parameterIR_t*, argumentIR_t*)\n\ndef $align_parameterListIR_given(\n    `{ (id ':' parameterIR)* `},\n    parameterIR_h :: parameterIR_t*,\n    argumentIR_h :: argumentIR_t*)\n  = parameterIR_match :: parameterIR_aligned*\n  -- if argumentIR_h = nameIR '=' '_'\n  -- if parameterIR_match\n      = $find_map<id, parameterIR>(`{ (id ':' parameterIR)* `}, nameIR)\n  -- if parameterIR_aligned*\n      = $align_parameterListIR_given(\n          `{ (id ':'  parameterIR)* `},\n          parameterIR_t*, argumentIR_t*)"
+      },
+      {
+        "declaration_id": "D098",
+        "original_symbol": "$callTargetKey'",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "start_line": 28,
+        "end_line": 31,
+        "text": "def $callTargetKey'(typedExpressionIR) = eps\ndef $callTargetKey'(id_arg '=' _) = id_arg\ndef $callTargetKey'(id_arg '=' '_') = id_arg\ndef $callTargetKey'('_') = eps"
+      }
+    ],
+    "remaining_obligation": "패턴 중복 관찰이며 서로 다른 normal form이나 비합류를 주장하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O04",
+    "classification": "progress_measure_boundary",
+    "title": "폭 0인 경우 비트 길이는 엄격 감소 측도가 아님",
+    "declaration_ids": [
+      "D017",
+      "D021"
+    ],
+    "roots": [
+      "$write_bits_from_value",
+      "$write_value_from_bits_prime"
+    ],
+    "observation": "폭 0 또는 n_var=0에서는 비트 길이 감소를 기대할 수 없다. 집합값 재귀의 후보 측도는 원래 value tree/forest와 helper 단계이다. 생성 비트나 출력 크기는 사용하지 않는다.",
+    "evidence": [
+      {
+        "declaration_id": "D017",
+        "original_symbol": "$write_value_from_bits'",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "start_line": 134,
+        "end_line": 154,
+        "text": "def $write_value_from_bits'(_B _, n_var, b_h :: b_t*) = (_B b_h, b_t*)\ndef $write_value_from_bits'(w W _, n_var, b*) = (w W i, b_t*)\n  -- if $(|b*| >= w)\n  -- if b_h* = b*[0 : w]\n  -- if n_t = $(|b*| - w)\n  -- if b_t* = b*[w : n_t]\n  -- if i = $int_to_bitstr(w, $bits_to_int_unsigned(b_h*))\ndef $write_value_from_bits'(w S _, n_var, b*) = (w S i, b_t*)\n  -- if $(|b*| >= w)\n  -- if b_h* = b*[0 : w]\n  -- if n_t = $(|b*| - w)\n  -- if b_t* = b*[w : n_t]\n  -- if i = $int_to_bitstr(w, $bits_to_int_signed(b_h*))\ndef $write_value_from_bits'(n_max '.' _ V i, 0, b*) = (n_max '.' 0 V i, b*)\ndef $write_value_from_bits'(n_max '.' _ V _, n_var, b*) = (n_max '.' n_var V i, b_t*)\n  -- if $(n_var > 0)\n  -- if $(|b*| >= n_var)\n  -- if b_h* = b*[0 : n_var]\n  -- if n_t = $(|b*| - n_var)\n  -- if b_t* = b*[n_var : n_t]\n  -- if i = $int_to_bitstr(n_var, $bits_to_int_signed(b_h*))"
+      },
+      {
+        "declaration_id": "D017",
+        "original_symbol": "$write_value_from_bits'",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "start_line": 180,
+        "end_line": 199,
+        "text": "def $write_value_from_bits'(\n    STRUCT typeId `{ fieldValue* `}, n_var, b*)\n  = (STRUCT typeId `{ fieldValue_updated* `}, b_rest*)\n  -- if (fieldValue_updated*, b_rest*)\n      = $write_value_fields_from_bits'(fieldValue*, n_var, b*)\ndef $write_value_from_bits'(\n    HEADER typeId `{ _ ';' fieldValue* `}, n_var, b*)\n  = (HEADER typeId `{ true ';' fieldValue_updated* `}, b_rest*)\n  -- if (fieldValue_updated*, b_rest*)\n      = $write_value_fields_from_bits'(fieldValue*, n_var, b*)\n\ndef $write_value_from_bits'(\n    typeId '.' nameIR '.' value, n_var, b*)\n  = (typeId '.' \"__UNSPECIFIED\" '.' value_updated, b_rest*)\n  -- if (value_updated, b_rest*) = $write_value_from_bits'(value, n_var, b*)\n\ndef $write_value_from_bits'(\n    HEADER_STACK `[ value* `( n_idx ';' n_size `) `], n_var, b*)\n  = (HEADER_STACK `[ value_updated* `( n_idx ';' n_size `) `], b_rest*)\n  -- if (value_updated*, b_rest*) = $write_values_from_bits'(value*, n_var, b*)"
+      },
+      {
+        "declaration_id": "D021",
+        "original_symbol": "$write_bits_from_value",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+        "start_line": 215,
+        "end_line": 228,
+        "text": "def $write_bits_from_value(\n    HEADER_STACK `[ value_element* `( _ ';' _ `) `])\n  = $concat_<bool>($write_bits_from_value(value_element)*)\n\ndef $write_bits_from_value(\n    STRUCT _ `{ (value_field id_field ';')* `})\n  = $concat_<bool>($write_bits_from_value(value_field)*)\ndef $write_bits_from_value(\n    HEADER _ `{ true ';' (value_field id_field ';')* `})\n  = $concat_<bool>($write_bits_from_value(value_field)*)\ndef $write_bits_from_value(HEADER _ `{ false ';' _ `}) = eps\ndef $write_bits_from_value(\n    HEADER_UNION _ `{ (value id ';')* `})\n  = $concat_<bool>($write_bits_from_value(value)*)"
+      }
+    ],
+    "remaining_obligation": "외부 숫자↔비트 helper는 별도 의무이다. 이 수동 측도는 unsorted TRS의 기계 검증된 종료성 인증서가 아니다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O05",
+    "classification": "bounded_substitution_observation",
+    "title": "NAME 치환 결과를 다시 재귀 치환하지 않음",
+    "declaration_ids": [
+      "D064"
+    ],
+    "roots": [
+      "$subst_typeIR_prime"
+    ],
+    "observation": "NAME lookup 결과는 곧바로 반환한다. theta에 X→NAME X가 있더라도 이 clause 자체는 반환값을 다시 치환하며 확장하지 않는다. 다른 형태는 원래 nested type을 순회한다.",
+    "evidence": [
+      {
+        "declaration_id": "D064",
+        "original_symbol": "$subst_typeIR'",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+        "start_line": 96,
+        "end_line": 99,
+        "text": "def $subst_typeIR'(theta, _NAME typeId) = typeIR\n  -- if typeIR = $find_map<typeId, typeIR>(theta, typeId)\ndef $subst_typeIR'(theta, _NAME typeId) = _NAME typeId\n  -- if eps = $find_map<typeId, typeIR>(theta, typeId)"
+      },
+      {
+        "declaration_id": "D064",
+        "original_symbol": "$subst_typeIR'",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.2-type-subst.spectec",
+        "start_line": 125,
+        "end_line": 145,
+        "text": "def $subst_typeIR'(theta, structTypeIR)\n  = structTypeIR_subst\n  -- if STRUCT typeId `< typeArgumentIR* `>\n          `{ (annotationList typeIR_field nameIR_field ';')* `}\n      = structTypeIR\n  -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*\n  -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*\n  -- if structTypeIR_subst\n      = STRUCT typeId `< typeArgumentIR_subst* `>\n          `{ (annotationList typeIR_field_subst nameIR_field ';')* `}\n\ndef $subst_typeIR'(theta, headerTypeIR)\n  = headerTypeIR_subst\n  -- if HEADER typeId `< typeArgumentIR* `>\n          `{ (annotationList typeIR_field nameIR_field ';')* `}\n      = headerTypeIR\n  -- if (typeArgumentIR_subst = $subst_typeIR'(theta, typeArgumentIR))*\n  -- if (typeIR_field_subst = $subst_typeIR'(theta, typeIR_field))*\n  -- if headerTypeIR_subst\n      = HEADER typeId `< typeArgumentIR_subst* `>\n          `{ (annotationList typeIR_field_subst nameIR_field ';')* `}"
+      }
+    ],
+    "remaining_obligation": "capture-avoiding binder freshening, 외부 map 연산, 생성 TRS의 전체 종료성은 각 별도 의무로 유지한다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O06",
+    "classification": "explicit_decrease_and_guard",
+    "title": "카운터와 목록 경계의 명시적 감소",
+    "declaration_ids": [
+      "D003",
+      "D081"
+    ],
+    "roots": [
+      "$fresh_typeIds",
+      "$joins_ctk"
+    ],
+    "observation": "fresh_typeIds는 nat 0에서 끝나고 n≠0 분기에서 n−1로 호출한다. joins_ctk는 길이 0/1/2를 기저로 두고, 비어 있지 않은 나머지 tail이 있을 때 처음 두 원소를 하나로 줄인다.",
+    "evidence": [
+      {
+        "declaration_id": "D003",
+        "original_symbol": "$fresh_typeIds",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+        "start_line": 54,
+        "end_line": 57,
+        "text": "def $fresh_typeIds(0) = eps\ndef $fresh_typeIds(n) = $fresh_typeId() :: $fresh_typeIds(n')\n  -- if n =/= 0\n  -- if n' = $(n - 1)"
+      },
+      {
+        "declaration_id": "D081",
+        "original_symbol": "$joins_ctk",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec",
+        "start_line": 20,
+        "end_line": 25,
+        "text": "def $joins_ctk(eps) = LCTK\ndef $joins_ctk(ctk) = ctk\ndef $joins_ctk(ctk_a :: ctk_b) = $join_ctk(ctk_a, ctk_b)\ndef $joins_ctk(ctk_a :: ctk_b :: ctk_c*) = $joins_ctk(ctk_d :: ctk_c*)\n  -- if ctk_c* =/= eps\n  -- if ctk_d = $join_ctk(ctk_a, ctk_b)"
+      }
+    ],
+    "remaining_obligation": "상태 증가와 출력 증가를 감소 측도와 혼동하지 않는다. well-typed finite source 입력에 대한 국소 관찰이다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O07",
+    "classification": "guard_separation",
+    "title": "specialization의 빈 인자 경계와 Type_alpha의 alias guard",
+    "declaration_ids": [
+      "D074",
+      "D075",
+      "D076"
+    ],
+    "roots": [
+      "$specialize_callableTypeDefIR",
+      "$specialize_constructorTypeDefIR",
+      "Type_alpha"
+    ],
+    "observation": "specialization의 explicit=arguments 분기와 explicit>0 ∧ arguments=0 분기는 분리된다. explicit=0/arguments=0이면 첫 분기만 가능하다. Type_alpha의 우측 TYPEDEF 제거는 좌측이 typedef가 아니어야 하므로 양쪽 TYPEDEF에서 좌우 규칙의 동시 적용을 제한한다.",
+    "evidence": [
+      {
+        "declaration_id": "D074",
+        "original_symbol": "$specialize_callableTypeDefIR",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+        "start_line": 36,
+        "end_line": 73,
+        "text": "def $specialize_callableTypeDefIR(callableTypeDefIR_base, typeArgumentIR*)\n  = (callableTypeIR_spec, typeId_fresh*)\n  ---- ;; retrieve type parameters\n  -- if (typeParameterIR_expl*, typeParameterIR_impl*)\n      = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR_base)\n  -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*\n  ---- ;; if all explicit type arguments are supplied,\n  ---- ;; and all implicit type arguments are omitted\n  -- if $(|typeParameterIR_expl*| = |typeArgumentIR*|)\n  ---- ;; create fresh type arguments for implicit type parameters\n  -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR_impl*|)\n  -- if (typeArgumentIR_impl = _NAME typeId_fresh)*\n  ---- ;; specialize\n  -- if theta\n      = `{ (typeParameterIR_expl ':' typeArgumentIR)*\n           ++ (typeParameterIR_impl ':' typeArgumentIR_impl)* `}\n  -- if callableTypeIR_base\n      = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR_base)\n  -- if callableTypeIR_spec\n      = $subst_callableTypeIR(theta, callableTypeIR_base)\n\ndef $specialize_callableTypeDefIR(callableTypeDefIR_base, typeArgumentIR*)\n  = (callableTypeIR_spec, typeId_fresh*)\n  ---- ;; retrieve type parameters\n  -- if (typeParameterIR_expl*, typeParameterIR_impl*)\n      = $typeParameterListIR_of_callableTypeDefIR(callableTypeDefIR_base)\n  -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*\n  ---- ;; if all type arguments are omitted\n  -- if $(|typeParameterIR_expl*| > 0) /\\ $(|typeArgumentIR*| = 0)\n  ---- ;; create fresh type arguments\n  -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR*|)\n  -- if (typeArgumentIR_fresh = _NAME typeId_fresh)*\n  ---- ;; specialize\n  -- if theta = `{ (typeParameterIR ':' typeArgumentIR_fresh)* `}\n  -- if callableTypeIR_base\n      = $callableTypeIR_of_callableTypeDefIR(callableTypeDefIR_base)\n  -- if callableTypeIR_spec\n      = $subst_callableTypeIR(theta, callableTypeIR_base)"
+      },
+      {
+        "declaration_id": "D075",
+        "original_symbol": "$specialize_constructorTypeDefIR",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.5.3-type-specialization.spectec",
+        "start_line": 83,
+        "end_line": 122,
+        "text": "def $specialize_constructorTypeDefIR(\n    CONSTRUCTOR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>\n      `( constructorParameterIR* `) ':' typeIR,\n    typeArgumentIR*)\n  = (constructorTypeIR_spec, typeId_fresh*)\n  ---- ;; retrieve type parameters\n  -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*\n  ---- ;; if all explicit type arguments are supplied,\n  ---- ;; and all implicit type arguments are omitted\n  -- if $(|typeParameterIR_expl*| = |typeArgumentIR*|)\n  ---- ;; create fresh type arguments for implicit type parameters\n  -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR_impl*|)\n  -- if (typeArgumentIR_impl = _NAME typeId_fresh)*\n  ---- ;; specialize\n  -- if theta\n      = `{ (typeParameterIR_expl ':' typeArgumentIR)*\n           ++ (typeParameterIR_impl ':' typeArgumentIR_impl)* `}\n  -- if constructorTypeIR_spec\n      = $subst_constructorTypeIR(\n          theta,\n          CONSTRUCTOR `( constructorParameterIR* `) ':' typeIR)\n\ndef $specialize_constructorTypeDefIR(\n    CONSTRUCTOR `< typeParameterIR_expl* ',' typeParameterIR_impl* `>\n      `( constructorParameterIR* `) ':' typeIR,\n    typeArgumentIR*)\n  = (constructorTypeIR_spec, typeId_fresh*)\n  ---- ;; retrieve type parameters\n  -- if typeParameterIR* = typeParameterIR_expl* ++ typeParameterIR_impl*\n  ---- ;; if all type arguments are omitted\n  -- if $(|typeParameterIR_expl*| > 0) /\\ $(|typeArgumentIR*| = 0)\n  ---- ;; create fresh type arguments\n  -- if typeId_fresh* = $fresh_typeIds(|typeParameterIR*|)\n  -- if (typeArgumentIR_fresh = _NAME typeId_fresh)*\n  ---- ;; specialize\n  -- if theta = `{ (typeParameterIR ':' typeArgumentIR_fresh)* `}\n  -- if constructorTypeIR_spec\n      = $subst_constructorTypeIR(\n          theta,\n          CONSTRUCTOR `( constructorParameterIR* `) ':' typeIR)"
+      },
+      {
+        "declaration_id": "D076",
+        "original_symbol": "Type_alpha",
+        "repository_path": "spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.6-type-alpha.spectec",
+        "start_line": 46,
+        "end_line": 53,
+        "text": "rule Type_alpha/left:\n  (TYPEDEF _ typeIR_a) ~~ typeIR_b\n  -- Type_alpha: typeIR_a ~~ typeIR_b\n\nrule Type_alpha/right:\n  typeIR_a ~~ (TYPEDEF _ typeIR_b)\n  -- if ~(typeIR_a <: typedefTypeIR)\n  -- Type_alpha: typeIR_a ~~ typeIR_b"
+      }
+    ],
+    "remaining_obligation": "명시적으로 읽은 guard에 관한 관찰이며 관계 전체의 결정성·합류성 증명은 아니다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O08",
+    "classification": "map_tail_decrease",
+    "title": "overload 후보 수집은 성공 여부와 무관하게 tail 소모",
+    "declaration_ids": [
+      "D101",
+      "D102",
+      "D103"
+    ],
+    "roots": [
+      "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+      "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+      "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+      "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+      "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+      "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+      "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+      "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+      "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+      "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+      "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+      "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+      "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+      "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+      "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+      "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+      "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+      "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ],
+    "observation": "MATCH와 NOMATCH 모두 남은 map으로 재귀한다. 최종 find_overloaded는 후보 eps 또는 singleton을 성공 규칙으로 처리한다. 다수 후보나 혼합 named/unnamed 입력의 매칭 실패 가능성은 비종료와 구분한다. 원문을 공유하는 모든 specialization root를 이 항목에 연결했다.",
+    "evidence": [
+      {
+        "declaration_id": "D101",
+        "original_symbol": "$find_overloadeds_named",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "start_line": 207,
+        "end_line": 234,
+        "text": "def $find_overloadeds_named<V>(\n    `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},\n    nameIR_f `( id_arg* `),\n    def $get_parameterListIR)\n  = $find_overloadeds_named<V>(\n      `{ (callTargetId_t ':' V_t)* `},\n      nameIR_f `( id_arg* `),\n      def $get_parameterListIR)\n  -- if NOMATCH\n      = $match_overloaded_named<V>(\n          (callTargetId_h ':' V_h),\n          nameIR_f `( id_arg* `),\n          def $get_parameterListIR)\n\ndef $find_overloadeds_named<V>(\n    `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},\n    nameIR_f `( id_arg* `),\n    def $get_parameterListIR)\n  =  (callTargetId_h ':' V_h '#' id_default* '#' id_optional*) ::\n      $find_overloadeds_named<V>(\n        `{ (callTargetId_t ':' V_t)* `},\n        nameIR_f `( id_arg* `),\n        def $get_parameterListIR)\n  -- if MATCH id_default* id_optional*\n      = $match_overloaded_named<V>(\n          (callTargetId_h ':' V_h),\n          nameIR_f `( id_arg* `),\n          def $get_parameterListIR)"
+      },
+      {
+        "declaration_id": "D102",
+        "original_symbol": "$find_overloadeds_unnamed",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "start_line": 253,
+        "end_line": 280,
+        "text": "def $find_overloadeds_unnamed<V>(\n    `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},\n    nameIR_f `( n_arg `),\n    def $get_parameterListIR)\n  = $find_overloadeds_unnamed<V>(\n      `{ (callTargetId_t ':' V_t)* `},\n      nameIR_f `( n_arg `),\n      def $get_parameterListIR)\n  -- if NOMATCH\n      = $match_overloaded_unnamed<V>(\n          (callTargetId_h ':' V_h),\n          nameIR_f `( n_arg `),\n          def $get_parameterListIR)\n\ndef $find_overloadeds_unnamed<V>(\n    `{ (callTargetId_h ':' V_h) :: (callTargetId_t ':' V_t)* `},\n    nameIR_f `( n_arg `),\n    def $get_parameterListIR)\n  = (callTargetId_h ':' V_h '#' id_default* '#' id_optional*) ::\n      $find_overloadeds_unnamed<V>(\n        `{ (callTargetId_t ':' V_t)* `},\n        nameIR_f `( n_arg `),\n        def $get_parameterListIR)\n  -- if MATCH id_default* id_optional*\n      = $match_overloaded_unnamed<V>(\n          (callTargetId_h ':' V_h),\n          nameIR_f `( n_arg `),\n          def $get_parameterListIR)"
+      },
+      {
+        "declaration_id": "D103",
+        "original_symbol": "$find_overloaded",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec",
+        "start_line": 295,
+        "end_line": 319,
+        "text": "def $find_overloaded<V>(\n    `{ (callableId ':' V)* `},\n    nameIR_f `( id_arg?* `),\n    def $get_parameterListIR)\n  = eps\n  -- if $(|(id_arg?)*| > 0)\n  -- if (id_arg_inner = id_arg?)*\n  -- if eps\n      = $find_overloadeds_named<V>(\n          `{ (callableId ':' V)* `},\n          nameIR_f `( id_arg_inner* `),\n          def $get_parameterListIR)\n\ndef $find_overloaded<V>(\n    `{ (callableId ':' V)* `},\n    nameIR_f `( id_arg?* `),\n    def $get_parameterListIR)\n  = callableId_found ':' V_found '#' id_default* '#' id_optional*\n  -- if $(|(id_arg?)*| > 0)\n  -- if (id_arg_inner = id_arg?)*\n  -- if callableId_found ':' V_found '#' id_default* '#' id_optional*\n      = $find_overloadeds_named<V>(\n          `{ (callableId ':' V)* `},\n          nameIR_f `( id_arg_inner* `),\n          def $get_parameterListIR)"
+      }
+    ],
+    "remaining_obligation": "실제 고차 getter의 범위 밖 본문과 matcher의 결정성은 별도 의무이다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O09",
+    "classification": "external_dependency",
+    "title": "annotation 이름의 범위 밖 문자열 helper 의존",
+    "declaration_ids": [
+      "D108",
+      "D110"
+    ],
+    "roots": [
+      "$find_name_annotation_opt",
+      "$name_annotation_opt"
+    ],
+    "observation": "name_annotation_opt L113은 strip_suffix 후 strip_prefix를 호출한다. 직접 자기재귀는 없다. annotation 검색은 마지막 annotation에 이름이 없으면 더 짧은 prefix로 재귀한다.",
+    "evidence": [
+      {
+        "declaration_id": "D108",
+        "original_symbol": "$name_annotation_opt",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+        "start_line": 112,
+        "end_line": 118,
+        "text": "def $name_annotation_opt('@' name `( annotationBody `))\n  = $strip_prefix($strip_suffix(nameIR, \"\\\"\"), \"\\\"\")\n  -- if \"name\" = $name(name)\n  -- if _EMPTY annotationToken = annotationBody\n  -- if nameIR = $name_annotationToken(annotationToken)\ndef $name_annotation_opt(annotation) = eps\n  -- otherwise"
+      },
+      {
+        "declaration_id": "D110",
+        "original_symbol": "$find_name_annotation_opt",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.3-annotation.spectec",
+        "start_line": 127,
+        "end_line": 142,
+        "text": "dec $find_name_annotation_opt(annotationList) : annotation?\ndef $find_name_annotation_opt(_EMPTY) = eps\ndef $find_name_annotation_opt(annotation) = annotation\n  -- if '@' name `( annotationBody `) = annotation\n  -- if \"name\" = $name(name)\ndef $find_name_annotation_opt(annotation) = eps\n  -- if '@' name `( annotationBody `) = annotation\n  -- if \"name\" =/= $name(name)\ndef $find_name_annotation_opt(annotationListNonEmpty annotation)\n  = $find_name_annotation_opt(annotationListNonEmpty)\n  -- if eps = $find_name_annotation_opt(annotation)\ndef $find_name_annotation_opt(annotationListNonEmpty annotation)\n  = annotation_found\n  -- if annotation_found = $find_name_annotation_opt(annotation)\ndef $find_name_annotation_opt(_) = eps\n  -- otherwise"
+      }
+    ],
+    "remaining_obligation": "strip helper 본문은 지정한 두 디렉터리 밖이므로 여기서 새 종료성·비종료 주장을 하지 않는다.",
+    "new_defect_claim": false
+  },
+  {
+    "id": "O10",
+    "classification": "original_ast_decrease",
+    "title": "subexpression 결과에 현재 항을 넣어도 출력은 재귀 입력이 아님",
+    "declaration_ids": [
+      "D112",
+      "D114"
+    ],
+    "roots": [
+      "$subexpressions_of_expressionIR",
+      "$subexpressions_of_typedExpressionIR"
+    ],
+    "observation": "typed helper가 현재 항을 출력에 포함한 뒤 원래 expression을 방문한다. expression helper가 방문하는 것은 원래 AST 자식이며, 만들어진 subexpression 목록을 다시 순회하지 않는다. list/argument helper와 상호호출하지만 원래 finite 구조와 helper 단계가 후보 측도이다.",
+    "evidence": [
+      {
+        "declaration_id": "D112",
+        "original_symbol": "$subexpressions_of_typedExpressionIR",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "start_line": 29,
+        "end_line": 31,
+        "text": "def $subexpressions_of_typedExpressionIR(typedExpressionIR)\n  = typedExpressionIR :: $subexpressions_of_expressionIR(expressionIR)\n  -- if expressionIR '#' _ = typedExpressionIR"
+      },
+      {
+        "declaration_id": "D114",
+        "original_symbol": "$subexpressions_of_expressionIR",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "start_line": 33,
+        "end_line": 46,
+        "text": "def $subexpressions_of_expressionIR(unop typedExpressionIR)\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR)\n\ndef $subexpressions_of_expressionIR(\n    typedExpressionIR_l binop typedExpressionIR_r)\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR_l)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_r)\n\ndef $subexpressions_of_expressionIR(\n    typedExpressionIR_cond\n      '?' typedExpressionIR_then ':' typedExpressionIR_else)\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR_cond)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_then)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_else)"
+      },
+      {
+        "declaration_id": "D114",
+        "original_symbol": "$subexpressions_of_expressionIR",
+        "repository_path": "spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "source_file": "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.4-ir-subexpression.spectec",
+        "start_line": 72,
+        "end_line": 97,
+        "text": "def $subexpressions_of_expressionIR(\n    typedExpressionIR_base `[ typedExpressionIR_index `])\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR_base)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_index)\n\ndef $subexpressions_of_expressionIR(\n    typedExpressionIR_base\n      `[ typedExpressionIR_hi ':' typedExpressionIR_lo `])\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR_base)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_hi)\n    ++ $subexpressions_of_typedExpressionIR(typedExpressionIR_lo)\n\ndef $subexpressions_of_expressionIR(\n    constructorTargetIR `( argumentIR* `))\n  = $subexpressions_of_argumentListIR(argumentIR*)\n\ndef $subexpressions_of_expressionIR(\n    callableTargetIR `< typeArgumentIR* `> `( argumentIR* `))\n  = $subexpressions_of_argumentListIR(argumentIR*)\n\ndef $subexpressions_of_expressionIR(\n    `( typedExpressionIR `))\n  = $subexpressions_of_typedExpressionIR(typedExpressionIR)\n\ndef $subexpressions_of_expressionIR(_) = eps\n  -- otherwise"
+      }
+    ],
+    "remaining_obligation": "출력 크기 증가만으로 순환을 주장할 수 없다. 전체 unsorted TRS와 외부 helper의 종료성은 별도 검증 대상이다.",
+    "new_defect_claim": false
+  }
+]

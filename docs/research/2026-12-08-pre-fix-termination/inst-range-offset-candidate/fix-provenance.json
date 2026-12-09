@@ -1,0 +1,41 @@
+{
+  "fixed_commit": "835b20fd96dbeef584710e9236ab303cd139a0b4",
+  "fixed_parent": "479cd5edb1ffec18e420467745cd53c3b3cfe88f",
+  "committed_at_kst": "2026-11-06T00:30:45+09:00",
+  "files": [
+    {
+      "label": "candidate",
+      "commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+      "repository_path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "git_blob_oid": "2bd2ddf07c261fd7f172c7895db71c65f99e5a85",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "bytes": 12804,
+      "saved_as": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/candidate-7.04-inst-expression.spectec.txt"
+    },
+    {
+      "label": "fix-parent",
+      "commit": "479cd5edb1ffec18e420467745cd53c3b3cfe88f",
+      "repository_path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "git_blob_oid": "2bd2ddf07c261fd7f172c7895db71c65f99e5a85",
+      "sha256": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+      "bytes": 12804,
+      "saved_as": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-parent-7.04-inst-expression.spectec.txt"
+    },
+    {
+      "label": "fix-after",
+      "commit": "835b20fd96dbeef584710e9236ab303cd139a0b4",
+      "repository_path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+      "git_blob_oid": "02d7b8b6a55a5a4774d533ab249cfe81b83f181f",
+      "sha256": "d7c2b7d54e7f754587b444ff471742219a1a2eb47cffe114b4d5a41282fa4bbf",
+      "bytes": 13458,
+      "saved_as": "docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/fix-after-7.04-inst-expression.spectec.txt"
+    }
+  ],
+  "actual_fix_patch_sha256": "2d88a812ae4326fee5a6cd0735c87bc332ad19f0ce4bdb4a7ba64e035f86959e",
+  "candidate_matches_frozen_source": true,
+  "after_executed": false,
+  "synthetic_patch_created": false,
+  "authored_at_kst": "2026-11-04T21:43:39+09:00",
+  "message_upstream_reference": "89a37425ebfe",
+  "upstream_reference_verified_remotely": false
+}

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/manifest.json": "ebf43d0e4207a5212ac51cb1bfd087f40f4becb52d87e16d27331fa7373136d7",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs.json": "1cf2a80a916d58642e15531887db7a0434b793ec12c44cd98e77f40012315be0",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec": "29e17ea33e3779317b2844666c8d8e37ff27ea6f664659e64b6261f3df6e4399",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec": "61badbf54dac4f3b496f88f3416ec09b39cad66ddeacc2ff0a357d3cc3823341",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.02-inst-context.spectec": "199a13eebf47bfd75f32b6132d974a4af1f4442b4e91b2ca12860a12510da36a",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/7-instantiation/7.01.2-dynamic-store.spectec": "c50ca171cbb63a617fb79a26e9f55cdca3f6c6aa0f1cedb57880a4dd81bf3822",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec": "613730ad8f5c7cb8356e07396f2a4d52ae2d207c2117bfdb609013070f1f87f9",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.0-domain.spectec": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.7-compile-time-known.spectec": "3675e27dacb7d3d14f60ac23a08885bf458b960ac7dafa32fb6bb05acb76f358",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/3-operations/3-operations.spectec": "0866b874f2b1a8d7671102b9599684ff9137139e83499d379b5115918b09c473",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec": "6c961cc71aaacf73dd199066fcef0b830769c0146e2747b2aa9b016b759f945d",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/targets/p4/builtins/numerics.ml": "41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/common/attempt.ml": "390ce868913ee805f2df634fe6deb9712ce1d5c98e204a9f48ef7c597ac299b5",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp/eval_il/interp.ml": "ea8adb28f93ae7d5e2ec0ac8583f4efc82e7ad9aa0c46aa8b3846d6919092c26",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/rewrite/translate/gensym.ml": "b09384f7c63259f93149505a4cc1b06c4a9e75829853bbc7ff343114ac711fc8",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness/main.ml": "e932db21e88b6ff448f0798d9ef40583261fd5bdf9453ce5a3f521fe7a01e9a5",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/ground-input.json": "7beaa00ab80a1fa89f936f0f1ad90a2ca463f20a12245cd5300c4fb064fd9d15",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/range-trs-replay.json": "c9f3fc1d71fc1440845af9afc5f118b7fe0708bb29e92f11f77df1dd42076fef",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/offset-trs-replay.json": "50b50e479dec6720bf085163779fb79e42af139e0b91334c295cf1d5eef5a639",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.command.json": "fb23ac61bd68b111626408cd51974ecb939059a72720dc337257039576e6e004",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.spectec": "b7f9b149046b5845f83b3726f3d7edd1938a11583e95ade375fc782f48ee784e",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.stdout": "c913c343a662d8ac7b560fc7e2f419b1b27755bdd2c04eaa63d6301b52200f42",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/first-match-v3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.command.json": "afccf8bdc071024ac6cee17aef8489333588c5ae3dffee4cc6bca0a4e564e71b",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.spectec": "07e09086457bfc1d1c7e623f2b0fd061dbc2dc7d9e5a769abae36e1183ba4fdc",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.stdout": "62430929dcec0a96366c7e39cbcd01f6217a4ad8321f9d112df1490b7b639238",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/shared-premises.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

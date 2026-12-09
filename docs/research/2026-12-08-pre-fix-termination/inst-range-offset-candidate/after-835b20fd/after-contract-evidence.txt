@@ -1,0 +1,190 @@
+sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/interp.mli
+sha256 a36f86630f74aa8e08086360dc9efb62def2ebe0fbb516de119f9a18e8ad6f17
+12: val error_to_diagnostic : error -> Diag.t
+13: 
+14: (** [with_target_state target f] runs [f] with fresh target state. The supplied
+15:     [target_state] is valid only while [f] runs. *)
+16: val with_target_state : (module Target.S) -> (target_state -> 'a) -> 'a
+17: 
+18: (** With [check_determinism=true], the interpreter rejects multiple successful
+19:     alternatives, even when their outputs agree. By default, the interpreter
+20:     returns the first successful alternative. *)
+21: 
+22: val eval_il :
+23:   ?check_determinism:bool ->
+24:   target_state ->
+25:   Lang.Il.spec ->
+26:   string ->
+27:   Lang.Il.Value.t list ->
+28:   (ctx_il * Lang.Il.Value.t list, error) result
+29: 
+30: val eval_sl :
+31:   ?check_determinism:bool ->
+
+sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/eval_il/attempt.ml
+sha256 a2aee023371e925bd8026c0a738356722d83395e91a2f1eda38e8874fe4fd43d
+1: include Common.Attempt
+2: 
+3: let error_with_failtraces (failtraces : failtrace list) =
+4:   raise (Error.BacktrackError failtraces)
+5: 
+6: let unwrap_or_error (attempt : 'a attempt) : 'a =
+7:   match attempt with Ok a -> a | Error traces -> error_with_failtraces traces
+8: 
+9: let ( let+ ) (attempt : 'a attempt) (f : 'a -> 'b) : 'b =
+10:   f (unwrap_or_error attempt)
+11: 
+12: type ('a, 'label) unique_choice =
+13:   | Unique of 'label * 'a
+14:   | Overlapping of 'label * 'label
+15:   | Unmatched of failtrace list
+16: 
+17: let choice_unique (alternatives : ('label * (unit -> 'a attempt)) list) :
+18:     ('a, 'label) unique_choice =
+19:   List.fold_left
+20:     (fun outcome (label, attempt) ->
+21:       match outcome with
+22:       | Overlapping _ -> outcome
+23:       | Unique (label_first, _) -> (
+24:           match attempt () with
+25:           | Ok _ -> Overlapping (label_first, label)
+26:           | Error _ -> outcome)
+27:       | Unmatched failtraces -> (
+28:           match attempt () with
+29:           | Ok a -> Unique (label, a)
+30:           | Error failtraces_more -> Unmatched (failtraces @ failtraces_more)))
+31:     (Unmatched []) alternatives
+32: 
+33: let choice_fallback (failtraces_ordinary : failtrace list)
+34:     (alternatives : (unit -> 'a attempt) list) : 'a attempt =
+35:   match alternatives with
+36:   | [] -> Error failtraces_ordinary
+37:   | _ -> (
+38:       match choice alternatives with
+39:       | Ok a -> Ok a
+40:       | Error failtraces_fallback ->
+41:           Error (failtraces_ordinary @ failtraces_fallback))
+
+sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/lib/interp/eval_il/interp.ml
+sha256 5a729ffaa67ed76577675451dc4f2177e7e68310777a09819aee645a89d6829e
+151:     value list attempt =
+152:   Instrumentation.Dispatcher.emit
+153:     (Events.Rel_enter { id = id.it; at = id.at; inputs = values_input });
+154:   (* Rule matching *)
+155:   let match_rule ctx reltyp rule values_input =
+156:     let { concl; prems; _ } = rule.it in
+157:     let exps_input, exps_output =
+158:       Mode.partition reltyp.it (Mixfix.args concl)
+159:     in
+160:     checkf
+161:       (List.length exps_input = List.length values_input)
+162:       rule.at "arity mismatch in rule";
+163:     let ctx =
+164:       Expressions.assign_exps ctx ~exps:exps_input ~values:values_input
+165:     in
+166:     (ctx, prems, exps_output)
+167:   in
+168:   let reltyp, rules = Ctx.find_rel_exn ctx ~id in
+169:   let attempt_of_rule rule =
+170:     let { ruleid = id_rule; _ } = rule.it in
+171:     let attempt_rule' (ctx_local : Ctx.t) (prems : prem list)
+172:         (exps_output : exp list) : value list attempt =
+173:       let* ctx_local = eval_prems ctx_local prems in
+174:       let values_output = eval_exps ctx_local exps_output in
+175:       Ok values_output
+176:     in
+177:     let attempt_rule () : value list attempt =
+178:       Instrumentation.Dispatcher.emit
+179:         (Events.Rule_enter { id = id.it; rule_id = id_rule.it; at = id.at });
+180:       (* Create a subtrace for the rule *)
+181:       let ctx_local = Ctx.for_call ctx in
+182:       (* Try to match the rule *)
+183:       let ctx_local, prems, exps_output =
+184:         match_rule ctx_local reltyp rule values_input
+185:       in
+186:       (* Try evaluating the rule *)
+187:       let result =
+188:         attempt_rule' ctx_local prems exps_output
+189:         |> nest id.at
+190:              (F.asprintf "application of rule %s/%s failed" id.it id_rule.it)
+191:       in
+192:       Instrumentation.Dispatcher.emit
+193:         (Events.Rule_exit
+194:            {
+195:              id = id.it;
+196:              rule_id = id_rule.it;
+197:              at = id.at;
+198:              success = Result.is_ok result;
+199:            });
+200:       result
+201:     in
+202:     attempt_rule
+203:   in
+204:   (* Main invocation logic *)
+205:   let invoke_rel' () =
+206:     check_warnf (rules <> []) id.at "relation has no rules";
+207:     let attempt_rules () =
+208:       let rules_fallback, rules_ordinary =
+209:         List.partition is_fallback_rule rules
+210:       in
+211:       let attempt_ordinary () =
+212:         if Ctx.has_determinism_checks ctx then
+213:           let labelled rule = (rule, attempt_of_rule rule) in
+214:           match choice_unique (List.map labelled rules_ordinary) with
+215:           | Unique (_, result) -> Ok result
+216:           | Overlapping (rule_l, rule_r) ->
+217:               error id.at
+218:                 (F.asprintf "relation %s applies through both %s and %s" id.it
+219:                    (describe_rule id rule_l) (describe_rule id rule_r))
+220:           | Unmatched failtraces -> Error failtraces
+221:         else choice (List.map attempt_of_rule rules_ordinary)
+222:       in
+223:       match attempt_ordinary () with
+224:       | Ok result -> Ok result
+225:       | Error failtraces ->
+226:           choice_fallback failtraces (List.map attempt_of_rule rules_fallback)
+227:     in
+228:     Ctx.memoize_rel ctx ~id ~values:values_input ~f:attempt_rules
+229:   in
+230:   let result = invoke_rel' () in
+231:   Instrumentation.Dispatcher.emit_on_demand (fun () ->
+
+sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec
+sha256 d7c2b7d54e7f754587b444ff471742219a1a2eb47cffe114b4d5a41282fa4bbf
+260: ;;;;;; typedExpressionIR `[ typedExpressionIR '+:' typedExpressionIR ]
+261: 
+262: 
+263: rule Expr_inst/range:
+264:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `]) '#' _
+265:               : STO_3 $bitacc_range_op(value_base, value_hi, value_lo)
+266:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+267:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_hi : STO_2 value_hi
+268:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_lo : STO_3 value_lo
+269: 
+270: rule Expr_inst/offset:
+271:   p IC STO_0 |- (typedExpressionIR_base `[ typedExpressionIR_l '+:' typedExpressionIR_w `]) '#' _
+272:               : STO_3 $bitacc_offset_op(value_base, value_l, value_w)
+273:   -- Expr_inst: p IC STO_0 |- typedExpressionIR_base : STO_1 value_base
+274:   -- Expr_inst: p IC STO_1 |- typedExpressionIR_l : STO_2 value_l
+275:   -- Expr_inst: p IC STO_2 |- typedExpressionIR_w : STO_3 value_w
+
+sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd/spectec/replay_after/main.ml
+sha256 0904a0345fe9db7b74e7d3e39970826d8e1b67bf7a71f95a050a9b6714eecd48
+1: module V = Lang.Il.Value
+2: module P4 = Targets_p4.P4
+3: let () =
+4:   let spec_dir = Sys.argv.(1) and probe = Sys.argv.(2) in
+5:   let check_determinism = Sys.argv.(3) = "det" in
+6:   let files = Spectec.collect_spec_files spec_dir @ [probe] in
+7:   let result, diagnostics = Spectec.with_diagnostics (fun () ->
+8:     Result.bind (Spectec.parse_spec_files files) Spectec.elaborate) in
+9:   match result with
+10:   | Error _ ->
+11:     prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain diagnostics); exit 1
+12:   | Ok spec ->
+13:     Printf.printf "FULL_SPEC_ELAB_OK files=%d check_determinism=%b; calling ReplayProbe(0)\n%!" (List.length files - 1) check_determinism;
+14:     Interp.with_target_state (module P4.Target) (fun target_state ->
+15:       match Interp.eval_il ~check_determinism target_state spec "ReplayProbe" [V.nat Bigint.zero] with
+16:       | Ok (_,values) -> List.iter (fun v -> Printf.printf "RESULT %s\n%!" (V.to_string v)) values
+17:       | Error e ->
+18:         prerr_endline (Spectec.Diagnostic.Render.render_bag ~ansi:Spectec.Diagnostic.Ansi.plain (Spectec.Diagnostic.Bag.singleton (Interp.error_to_diagnostic e))); exit 2)

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "rg",
+    "-n",
+    "-i",
+    "determin|\\-det|all.rules|apply.*rules|check.*rules",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/interp",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/lib/cli",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/bin",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_witness"
+  ],
+  "exit_code": 0,
+  "source_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+  "frozen_harness_options": [
+    "spec_dir argv1",
+    "probe argv2"
+  ],
+  "det_option_supported_by_frozen_harness": false,
+  "eval_il_api_has_determinism_argument": false,
+  "invoke_rel_strategy": "List.map rule attempts; Common.Attempt.choice returns first Ok; no all-success check",
+  "det_execution_performed": false,
+  "reason": "No exposed option/API in this archived implementation; adding or rebuilding harness forbidden",
+  "scan_hits_are_not_det_support": "Maude rewrite/search flags and empty-rule warning only"
+}

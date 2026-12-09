@@ -1,0 +1,13 @@
+relation ReplayProbe:
+  nat |- store value
+  hint(input %0)
+rule ReplayProbe:
+  n |- STO value
+  -- if typedExpressionIR_base = 8 W 171 '#' `( BIT `< 8 `> CTK `)
+  -- if typedExpressionIR_hi = D 3 '#' `( INT CTK `)
+  -- if typedExpressionIR_lo = D 1 '#' `( INT CTK `)
+  -- Expr_inst:
+      GLOBAL $empty_instContext $empty_store
+        |- (typedExpressionIR_base `[ typedExpressionIR_hi ':' typedExpressionIR_lo `])
+             '#' `( BIT `< 3 `> CTK `)
+        : STO value

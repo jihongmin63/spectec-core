@@ -1,0 +1,116 @@
+declaration_id	original_symbol	index	rule_label	repository_path	start_line	end_line	read	direct_self_call	calls
+B001	TableKey_ok	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	90	112	True	False	$add_key_tbl $bound $compat_table_key $find_var_value_t $name $name_annotation_default $name_expression $strip_all_whitespace $type_of_typedExpressionIR Expr_ok Type_wf
+B002	TableKeys_ok	0	nil	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	121	122	True	False	
+B002	TableKeys_ok	1	cons	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	124	128	True	True	TableKey_ok TableKeys_ok
+B003	Call_action_partial_ok	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	166	182	True	False	$forall_ $is_table_application $split_dataplane_parameters $subexpressions_of_argumentListIR Call_convention_ok
+B004	TableAction_ok	0	prefixedNonTypeName	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	191	210	True	False	$add_action_tbl $add_annotationList $find_callableDef_non_overloaded_t $find_name_annotation_opt $prefixedNonTypeName Call_action_partial_ok
+B004	TableAction_ok	1	prefixedNonTypeName-argumentList	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	214	236	True	False	$add_action_tbl $add_annotationList $find_callableDef_non_overloaded_t $find_name_annotation_opt $prefixedNonTypeName ArgumentList_ok Call_action_partial_ok
+B005	TableActions_ok	0	nil	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	246	247	True	False	
+B005	TableActions_ok	1	cons	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	249	253	True	True	TableAction_ok TableActions_ok
+B006	Call_action_default_ok	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	262	276	True	False	$forall_ $is_table_application $split_dataplane_parameters $subexpressions_of_argumentListIR Call_convention_ok
+B007	TableDefaultAction_ok	0	prefixedNonTypeName	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	282	287	True	False	$find_action $prefixedNonTypeName
+B007	TableDefaultAction_ok	1	prefixedNonTypeName-argumentList	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	289	310	True	False	$find_action $prefixedNonTypeName ArgumentList_ok Call_action_default_ok
+B008	TableEntry_keyset_ok	0	expression	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	544	552	True	False	TableEntry_keysets_simple_ok
+B008	TableEntry_keyset_ok	1	simple	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	558	566	True	False	TableEntry_keysets_simple_ok
+B008	TableEntry_keyset_ok	2	tuple	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	568	576	True	False	TableEntry_keysets_simple_ok
+B008	TableEntry_keyset_ok	3	simple	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	583	591	True	False	TableEntry_keysets_simple_ok
+B008	TableEntry_keyset_ok	4	tuple	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	593	601	True	False	TableEntry_keysets_simple_ok
+B008	TableEntry_keyset_ok	5	simple-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	608	611	True	False	
+B008	TableEntry_keyset_ok	6	simple-non-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	613	616	True	False	
+B008	TableEntry_keyset_ok	7	tuple-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	618	621	True	False	
+B008	TableEntry_keyset_ok	8	tuple-non-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	623	626	True	False	
+B008	TableEntry_keyset_ok	9	simple-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	633	636	True	False	
+B008	TableEntry_keyset_ok	10	simple-non-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	638	641	True	False	
+B008	TableEntry_keyset_ok	11	tuple-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	643	646	True	False	
+B008	TableEntry_keyset_ok	12	tuple-non-noprilpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	648	651	True	False	
+B008	TableEntry_keyset_ok	13	list	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	656	668	True	False	$flatten_simpleKeysetExpressionList TableEntry_keysets_simple_ok
+B009	TableEntry_action_ok	0	prefixedNonTypeName	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	680	684	True	False	$find_action $prefixedNonTypeName
+B009	TableEntry_action_ok	1	prefixedNonTypeName-argumentList	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	686	707	True	False	$find_action $prefixedNonTypeName ArgumentList_ok Call_action_default_ok
+B010	TableEntry_priority_ok	0	number	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	718	720	True	False	
+B010	TableEntry_priority_ok	1	expression	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	724	730	True	False	$ctk_of_typedExpressionIR $nat_of_integerValue Expr_eval_lctk Expr_ok
+B011	TableEntry_ok	0	priority	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	737	754	True	False	$flatten_constOpt TableEntry_action_ok TableEntry_keyset_ok TableEntry_priority_ok
+B011	TableEntry_ok	1	non-priority	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	756	772	True	False	$flatten_constOpt TableEntry_action_ok TableEntry_keyset_ok
+B012	TableProperty_ok	0	key	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	783	789	True	False	$flatten_tableKeyList $update_mode_tbl TableKeys_ok
+B012	TableProperty_ok	1	actions	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	793	798	True	False	$flatten_tableActionList TableActions_ok
+B012	TableProperty_ok	2	entries	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	802	817	True	False	$flatten_constOpt $flatten_tableEntryList $set_priorities_of_tableEntryListIR TableEntry_ok
+B012	TableProperty_ok	3	default-action	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	821	832	True	False	$flatten_constOpt $tableCustomName TableDefaultAction_ok
+B012	TableProperty_ok	4	largest-priority-wins	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	835	854	True	False	$ctk_of_typedExpressionIR $flatten_constOpt $tableCustomName $type_of_typedExpressionIR $unroll_typeIR Expr_eval_lctk Expr_ok
+B012	TableProperty_ok	5	priority-delta	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	856	878	True	False	$ctk_of_typedExpressionIR $flatten_constOpt $nat_of_integerValue $tableCustomName $type_of_typedExpressionIR $unroll_typeIR Expr_eval_lctk Expr_ok
+B012	TableProperty_ok	6	size	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	882	897	True	False	$flatten_constOpt $tableCustomName $type_of_typedExpressionIR $unroll_typeIR Expr_ok
+B012	TableProperty_ok	7	others	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	899	914	True	False	$flatten_constOpt $tableCustomName Expr_ok
+B013	TableProperties_ok	0	nil	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	924	925	True	False	
+B013	TableProperties_ok	1	cons	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	927	933	True	True	TableProperties_ok TableProperty_ok
+B014	Table_ok	0	zero-default-action	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	1000	1019	True	False	$empty_tableContext $filter_ $insert_NoAction_tablePropertyIR $is_tableActionsProperty $is_tableDefaultActionProperty $is_tableKeysProperty TableProperties_ok
+B014	Table_ok	1	one-default-action	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	1021	1034	True	False	$empty_tableContext $filter_ $is_tableActionsProperty $is_tableDefaultActionProperty $is_tableKeysProperty TableProperties_ok
+B015	TableType_ok	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	1037	1060	True	False	$add_vars_t $flatten_prefixedNameIR $name
+B016	ControlLocalDecl_ok	0	constantDeclaration	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	9	13	True	False	ConstDecl_ok
+B016	ControlLocalDecl_ok	1	instantiation	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	17	21	True	False	InstDecl_ok
+B016	ControlLocalDecl_ok	2	variableDeclaration	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	25	29	True	False	VarDecl_ok
+B016	ControlLocalDecl_ok	3	actionDeclaration	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	33	37	True	False	ActionDecl_ok
+B016	ControlLocalDecl_ok	4	tableDeclaration	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	43	58	True	False	$add_var_t $flatten_tablePropertyList $name TableType_ok Table_ok
+B017	ControlLocalDeclList_ok	0		spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	86	93	True	False	$flatten_controlLocalDeclarationList ControlLocalDecls_ok
+B018	$compat_table_exact_optional_key	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	8	8	True	False	
+B018	$compat_table_exact_optional_key	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	9	9	True	False	
+B018	$compat_table_exact_optional_key	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	10	10	True	False	
+B018	$compat_table_exact_optional_key	3		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	11	11	True	True	$compat_table_exact_optional_key
+B018	$compat_table_exact_optional_key	4		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	12	12	True	True	$compat_table_exact_optional_key
+B018	$compat_table_exact_optional_key	5		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	13	13	True	False	
+B018	$compat_table_exact_optional_key	6		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	14	14	True	True	$compat_table_exact_optional_key
+B018	$compat_table_exact_optional_key	7		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	15	15	True	False	
+B019	$compat_table_lpm_ternary_range_key	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	18	18	True	False	
+B019	$compat_table_lpm_ternary_range_key	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	19	19	True	False	
+B019	$compat_table_lpm_ternary_range_key	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	20	20	True	False	
+B019	$compat_table_lpm_ternary_range_key	3		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	21	21	True	True	$compat_table_lpm_ternary_range_key
+B019	$compat_table_lpm_ternary_range_key	4		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	22	22	True	True	$compat_table_lpm_ternary_range_key
+B019	$compat_table_lpm_ternary_range_key	5		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	23	23	True	True	$compat_table_lpm_ternary_range_key
+B019	$compat_table_lpm_ternary_range_key	6		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	24	24	True	False	
+B020	$compat_table_key	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	30	32	True	False	$compat_table_exact_optional_key
+B020	$compat_table_key	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	33	35	True	False	$compat_table_lpm_ternary_range_key
+B020	$compat_table_key	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	36	37	True	False	
+B021	$name_expression	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	49	49	True	False	
+B021	$name_expression	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	50	50	True	False	
+B021	$name_expression	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	51	51	True	False	$int_to_text
+B021	$name_expression	3		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	52	52	True	False	$int_to_text
+B021	$name_expression	4		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	53	53	True	False	$int_to_text
+B021	$name_expression	5		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	54	54	True	False	
+B021	$name_expression	6		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	57	57	True	False	
+B021	$name_expression	7		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	58	58	True	False	$name
+B021	$name_expression	8		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	59	59	True	False	$name
+B021	$name_expression	9		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	62	62	True	False	$name
+B021	$name_expression	10		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	63	65	True	False	$flatten_prefixedNameIR $name $prefixedTypeName
+B021	$name_expression	11		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	66	67	True	True	$name $name_expression
+B021	$name_expression	12		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	68	70	True	True	$name_expression
+B021	$name_expression	13		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	71	74	True	True	$name_expression
+B021	$name_expression	14		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	75	78	True	True	$name_expression
+B021	$name_expression	15		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	81	81	True	True	$name_expression
+B021	$name_expression	16		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	87	88	True	False	
+B022	$split_dataplane_parameters	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	143	143	True	False	
+B022	$split_dataplane_parameters	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	144	148	True	True	$split_dataplane_parameters
+B022	$split_dataplane_parameters	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	149	154	True	True	$split_dataplane_parameters
+B023	$is_table_application	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	161	164	True	False	$type_of_typedExpressionIR $unroll_typeIR
+B024	TableEntry_keyset_simple_ok	0	lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	347	361	True	False	$ctk_of_typedExpressionIR $type_of_typedExpressionIR Cast_impl Expr_ok
+B024	TableEntry_keyset_simple_ok	1	non-lpm-singleton-seq	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	363	380	True	False	$ctk_of_typedExpressionIR $is_singleton_list_expression $type_of_typedExpressionIR Cast_impl Expr_ok
+B024	TableEntry_keyset_simple_ok	2	non-lpm-non-singleton-seq	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	382	398	True	False	$ctk_of_typedExpressionIR $is_singleton_list_expression $type_of_typedExpressionIR Cast_impl Expr_ok
+B024	TableEntry_keyset_simple_ok	3	lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	404	432	True	False	$cast_unary $compat_mask $ctk_of_typedExpressionIR $int_to_bitstr $nat_of_integerValue $reduce_serenum_binary $tableEntry_lpm_prefix Expr_eval_lctk Expr_ok
+B024	TableEntry_keyset_simple_ok	4	ternary	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	434	450	True	False	$cast_unary $compat_mask $reduce_serenum_binary Expr_ok
+B024	TableEntry_keyset_simple_ok	5	range	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	455	471	True	False	$cast_unary $compat_range $reduce_serenum_binary Expr_ok
+B024	TableEntry_keyset_simple_ok	6	lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	476	480	True	False	
+B024	TableEntry_keyset_simple_ok	7	non-lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	482	487	True	False	
+B024	TableEntry_keyset_simple_ok	8	lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	493	497	True	False	
+B024	TableEntry_keyset_simple_ok	9	non-lpm	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	499	504	True	False	
+B025	$is_singleton_list_expression	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	341	342	True	False	
+B025	$is_singleton_list_expression	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	343	344	True	False	
+B026	TableEntry_keysets_simple_ok	0	nil	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	520	521	True	False	
+B026	TableEntry_keysets_simple_ok	1	cons	spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	523	533	True	True	$join_tableEntryState TableEntry_keyset_simple_ok TableEntry_keysets_simple_ok
+B027	$is_tableKeysProperty	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	943	943	True	False	
+B027	$is_tableKeysProperty	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	944	945	True	False	
+B028	$is_tableActionsProperty	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	948	948	True	False	
+B028	$is_tableActionsProperty	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	949	950	True	False	
+B029	$is_tableDefaultActionProperty	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	953	954	True	False	$tableCustomName
+B029	$is_tableDefaultActionProperty	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	955	956	True	False	
+B030	$insert_NoAction_tablePropertyIR	0		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	963	963	True	False	
+B030	$insert_NoAction_tablePropertyIR	1		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	964	979	True	False	$add_action_tbl $tableActionReferenceIR_of_tableActionIR
+B030	$insert_NoAction_tablePropertyIR	2		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	980	989	True	False	$tableActionReferenceIR_of_tableActionIR
+B030	$insert_NoAction_tablePropertyIR	3		spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec	990	997	True	True	$insert_NoAction_tablePropertyIR
+B031	ControlLocalDecls_ok	0	nil	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	74	75	True	False	
+B031	ControlLocalDecls_ok	1	cons	spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec	77	83	True	True	ControlLocalDecl_ok ControlLocalDecls_ok

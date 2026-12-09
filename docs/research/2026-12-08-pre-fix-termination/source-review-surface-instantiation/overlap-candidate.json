@@ -1,0 +1,65 @@
+{
+  "status": "unconfirmed property candidate; no new defect count",
+  "source_relation": "Expr_inst",
+  "source_rule_a": {
+    "path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+    "lines": [
+      250,
+      255
+    ],
+    "label": "range"
+  },
+  "source_rule_b": {
+    "path": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec",
+    "lines": [
+      257,
+      262
+    ],
+    "label": "offset"
+  },
+  "input": {
+    "cursor": "GLOBAL",
+    "context": "empty_instContext normal form",
+    "store": "empty_store normal form",
+    "base": "8 W 171 # (BIT<8> CTK)",
+    "second": "D 3 # (INT CTK)",
+    "third": "D 1 # (INT CTK)",
+    "operator": ":",
+    "outer_note": "(BIT<3> CTK)",
+    "typing_status": "well-sorted by source grammar; bound arithmetic checked; no parser/elaborator/typechecker execution"
+  },
+  "manual_results": {
+    "range": "3 W 5",
+    "offset": "1 W 1",
+    "range_width": 3,
+    "range_shifted": 85,
+    "range_mask": 7,
+    "offset_low": 3,
+    "offset_width": 1,
+    "offset_high": 3,
+    "offset_shifted": 21,
+    "offset_mask": 1
+  },
+  "trs": {
+    "path": "sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs",
+    "sha256": "6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f",
+    "branch_a_lines": [
+      5653,
+      5657
+    ],
+    "branch_b_lines": [
+      5658,
+      5662
+    ],
+    "lhs_alpha_equivalent": true,
+    "helper_chains": [
+      "u_1993,u_1994,u_1995,u_1996",
+      "u_1997,u_1998,u_1999,u_2000"
+    ],
+    "ground_fork_replay_executed": false
+  },
+  "native_helper_execution": false,
+  "solver_execution": false,
+  "source_changed": false,
+  "interpreter_rule_filtering": false
+}

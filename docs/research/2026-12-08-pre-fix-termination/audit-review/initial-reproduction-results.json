@@ -1,0 +1,148 @@
+[
+  {
+    "case": "baseline",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "manifest_3900_but_only_6_rows",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "wrong_first_global_and_exit",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "malformed_infra_sidecar_unhashed_logs",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "unselected_foreign_invalid_result",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 7,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "unhashed_stopped_attempt",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 7,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "missing_selected_invocation",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "logs_point_to_other_job",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "valid_harness_timeout_shape",
+    "outcome": "REJECTED",
+    "error": "AssertionError: "
+  },
+  {
+    "case": "missing_recorded_retry_attempt",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "inputs_not_in_manifest",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 0
+    }
+  },
+  {
+    "case": "duplicate_final_result",
+    "outcome": "REJECTED",
+    "error": "AssertionError: "
+  },
+  {
+    "case": "missing_final_result",
+    "outcome": "REJECTED",
+    "error": "AssertionError: "
+  },
+  {
+    "case": "duplicate_results_tsv",
+    "outcome": "REJECTED",
+    "error": "AssertionError: "
+  },
+  {
+    "case": "missing_results_tsv",
+    "outcome": "REJECTED",
+    "error": "AssertionError: "
+  },
+  {
+    "case": "known_cycle_different_input",
+    "outcome": "ACCEPTED",
+    "final_rows": 6,
+    "attempts": 6,
+    "selections": {
+      "no_yes_with_maybe": 0,
+      "any_no": 0,
+      "known_cycle_with_yes": 1
+    }
+  }
+]

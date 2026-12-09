@@ -1,0 +1,1139 @@
+
+B001 TableKey_ok | roots=TableKey_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+316: relation TableKey_ok:
+317:   typingContext tableContext |- tableKey : tableContext tableKeyIR
+318:   hint(input %0 %1 %2)
+319:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+320:   hint(prose_out "table context" %3 "and" %4)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+90: rule TableKey_ok:
+91:   TC TBLC_0 |- expression ':' name_matchkind annotationList ';'
+92:              : TBLC_1 tableKeyIR
+93:   ---- ;; check expression
+94:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+95:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+96:   ---- ;; check that the expression can be embedded in a set
+97:   -- Type_wf: $bound(LOCAL, TC) |- SET `< typeIR `>
+98:   ---- ;; create key name
+99:   -- if nameIR_default = $strip_all_whitespace($name_expression(expression))
+100:   -- if nameIR_key = $name_annotation_default(annotationList, nameIR_default)
+101:   ---- ;; check match kind
+102:   -- if nameIR_matchkind = $name(name_matchkind)
+103:   -- if MATCH_KIND '.' nameIR_matchkind
+104:       = $find_var_value_t(_NAME nameIR_matchkind, LOCAL, TC)
+105:   ---- ;; check compatibility with the match kind
+106:   -- if $compat_table_key(nameIR_matchkind, typeIR)
+107:   ---- ;; update table context
+108:   -- if TBLC_1
+109:       = $add_key_tbl(TBLC_0, nameIR_matchkind, typeIR)
+110:   ---- ;; create IR
+111:   -- if tableKeyIR
+112:       = typedExpressionIR '#' nameIR_key ':' nameIR_matchkind annotationList ';'
+
+B002 TableKeys_ok | roots=TableKeys_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+322: relation TableKeys_ok:
+323:   typingContext tableContext |- tableKey* : tableContext tableKeyListIR
+324:   hint(input %0 %1 %2)
+325:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+326:   hint(prose_out "table context" %3 "and" %4)
+clause 0 nil | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+121: rule TableKeys_ok/nil:
+122:   TC TBLC |- eps : TBLC eps
+clause 1 cons | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+124: rule TableKeys_ok/cons:
+125:   TC TBLC_0 |- (tableKey_h :: tableKey_t*)
+126:              : TBLC_2 (tableKeyIR_h :: tableKeyIR_t*)
+127:   -- TableKey_ok: TC TBLC_0 |- tableKey_h : TBLC_1 tableKeyIR_h
+128:   -- TableKeys_ok: TC TBLC_1 |- tableKey_t* : TBLC_2 tableKeyIR_t*
+
+B003 Call_action_partial_ok | roots=Call_action_partial_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+328: relation Call_action_partial_ok:
+329:   typingContext |- parameterIR* '@' argumentListIR
+330:                  : parameterIR* ',' parameterIR* '@' argumentListIR
+331:   hint(input %0 %1 %2)
+332:   hint(prose_in "typing partial action call on" %1 "with" %2#", under context" %0)
+333:   hint(prose_out "parameters" %3 "for data-plane," %4 "for control-plane,"
+334:                  "and casted" %5)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+166: rule Call_action_partial_ok:
+167:   TC |- parameterIR* '@' argumentIR*
+168:       : parameterIR_data* ',' parameterIR_control*
+169:         '@' argumentIR_cast*
+170:   ---- ;; split parameters into data- and control-planes
+171:   -- if (parameterIR_data*, parameterIR_control*)
+172:       = $split_dataplane_parameters(parameterIR*)
+173:   ---- ;; check arity
+174:   -- if $(|parameterIR_data*| = |argumentIR*|)
+175:   ---- ;; table apply expressions are not allowed as action arguments
+176:   -- if typedExpressionIR_sub*
+177:       = $subexpressions_of_argumentListIR(argumentIR*)
+178:   -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)
+179:   ---- ;; check calling convention on dataplane parameters
+180:   -- Call_convention_ok:
+181:       LOCAL TC ACTION |- parameterIR_data* '@' argumentIR*
+182:                        : argumentIR_cast*
+
+B004 TableAction_ok | roots=TableAction_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+336: relation TableAction_ok:
+337:   typingContext tableContext |- tableAction : tableContext tableActionIR
+338:   hint(input %0 %1 %2)
+339:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+340:   hint(prose_out "table context" %3 "and" %4)
+clause 0 prefixedNonTypeName | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+191: rule TableAction_ok/prefixedNonTypeName:
+192:   TC TBLC_0 |- annotationList prefixedNonTypeName ';'
+193:              : TBLC_1 tableActionIR
+194:   ---- ;; check that the action exists
+195:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+196:   -- if (_, annotationList_action ACTION _ `( parameterIR* `))
+197:       = $find_callableDef_non_overloaded_t(LOCAL, TC, prefixedNameIR)
+198:   -- if annotation_name? = $find_name_annotation_opt(annotationList_action)
+199:   -- if annotationList_update = $add_annotationList(annotationList, annotation_name?)
+200:   ---- ;; check that the action reference is a valid data-plane call
+201:   -- Call_action_partial_ok:
+202:         TC |- parameterIR* '@' eps
+203:             : parameterIR_data* ',' parameterIR_control* '@' eps
+204:   ---- ;; update the table context with the action
+205:   -- if TBLC_1
+206:       = $add_action_tbl(TBLC_0, prefixedNameIR, parameterIR*, eps)
+207:   ---- ;; create IR
+208:   -- if tableActionIR
+209:       = annotationList_update (prefixedNameIR eps `( eps `))
+210:           '#' `( parameterIR_data* ',' parameterIR_control* `) ';'
+clause 1 prefixedNonTypeName-argumentList | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+214: rule TableAction_ok/prefixedNonTypeName-argumentList:
+215:   TC TBLC_0 |- annotationList (prefixedNonTypeName `( argumentList `)) ';'
+216:              : TBLC_1 tableActionIR
+217:   ---- ;; check that the action exists
+218:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+219:   -- if (_, annotationList_action ACTION _ `( parameterIR* `))
+220:       = $find_callableDef_non_overloaded_t(LOCAL, TC, prefixedNameIR)
+221:   -- if annotation_name? = $find_name_annotation_opt(annotationList_action)
+222:   -- if annotationList_update = $add_annotationList(annotationList, annotation_name?)
+223:   ---- ;; check arguments
+224:   -- ArgumentList_ok:
+225:       LOCAL TC |- argumentList : argumentIR*
+226:   ---- ;; check that the action reference is a valid data-plane call
+227:   -- Call_action_partial_ok:
+228:       TC |- parameterIR* '@' argumentIR*
+229:           : parameterIR_data* ',' parameterIR_control* '@' argumentIR_cast*
+230:   ---- ;; update the table context with the action
+231:   -- if TBLC_1
+232:       = $add_action_tbl(TBLC_0, prefixedNameIR, parameterIR*, argumentIR_cast*)
+233:   ---- ;; create IR
+234:   -- if tableActionIR
+235:       = annotationList_update (prefixedNameIR eps `( argumentIR_cast* `))
+236:           '#' `( parameterIR_data* ',' parameterIR_control* `) ';'
+
+B005 TableActions_ok | roots=TableActions_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+342: relation TableActions_ok:
+343:   typingContext tableContext |- tableAction* : tableContext tableActionListIR
+344:   hint(input %0 %1 %2)
+345:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+346:   hint(prose_out "table context" %3 "and" %4)
+clause 0 nil | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+246: rule TableActions_ok/nil:
+247:   TC TBLC |- eps : TBLC eps
+clause 1 cons | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+249: rule TableActions_ok/cons:
+250:   TC TBLC_0 |- (tableAction_h :: tableAction_t*)
+251:              : TBLC_2 (tableActionIR_h :: tableActionIR_t*)
+252:   -- TableAction_ok: TC TBLC_0 |- tableAction_h : TBLC_1 tableActionIR_h
+253:   -- TableActions_ok: TC TBLC_1 |- tableAction_t* : TBLC_2 tableActionIR_t*
+
+B006 Call_action_default_ok | roots=Call_action_default_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+348: relation Call_action_default_ok:
+349:   typingContext |- parameterIR* '@' argumentListIR
+350:                  : parameterIR* ',' parameterIR* '@' argumentListIR
+351:   hint(input %0 %1 %2)
+352:   hint(prose_in "typing action call on" %1 "with" %2#", under context" %0)
+353:   hint(prose_out "parameters" %3 "for data-plane," %4 "for control-plane,"#
+354:                  "and casted" %5)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+262: rule Call_action_default_ok:
+263:   TC |- parameterIR* '@' argumentIR*
+264:       : parameterIR_data* ',' parameterIR_control*
+265:         '@' argumentIR_cast*
+266:   ---- ;; split parameters into data- and control-planes
+267:   -- if (parameterIR_data*, parameterIR_control*)
+268:       = $split_dataplane_parameters(parameterIR*)
+269:   ---- ;; table apply expressions are not allowed as action arguments
+270:   -- if typedExpressionIR_sub*
+271:       = $subexpressions_of_argumentListIR(argumentIR*)
+272:   -- if $forall_((~$is_table_application(typedExpressionIR_sub))*)
+273:   ---- ;; check calling convention
+274:   -- Call_convention_ok:
+275:       LOCAL TC ACTION |- parameterIR* '@' argumentIR*
+276:                        : argumentIR_cast*
+
+B007 TableDefaultAction_ok | roots=TableDefaultAction_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+356: relation TableDefaultAction_ok:
+357:   typingContext tableContext |- initializer : tableActionReferenceIR
+358:   hint(input %0 %1 %2)
+359:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+360:   hint(prose_out %3)
+clause 0 prefixedNonTypeName | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+282: rule TableDefaultAction_ok/prefixedNonTypeName:
+283:   TC TBLC |- '=' prefixedNonTypeName
+284:            : prefixedNameIR eps `( eps `)
+285:   ---- ;; find matching action
+286:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+287:   -- if (eps, eps) = $find_action(TBLC, prefixedNameIR)
+clause 1 prefixedNonTypeName-argumentList | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+289: rule TableDefaultAction_ok/prefixedNonTypeName-argumentList:
+290:   TC TBLC |- '=' (prefixedNonTypeName `( argumentList `))
+291:            : prefixedNameIR eps `( argumentIR_cast* `)
+292:   ---- ;; find matching action
+293:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+294:   -- if (parameterIR_action*, argumentIR_action*)
+295:       = $find_action(TBLC, prefixedNameIR)
+296:   ---- ;; check arguments
+297:   -- ArgumentList_ok:
+298:       LOCAL TC |- argumentList : argumentIR*
+299:   ---- ;; check calling convention
+300:   -- Call_action_default_ok:
+301:       TC |- parameterIR_action* '@' argumentIR*
+302:           : parameterIR_action_data* ',' parameterIR_action_control*
+303:             '@' argumentIR_cast*
+304:   ---- ;; arguments must be syntatcially equivalent to
+305:   ---- ;; dataplane arguments specified in the actions list property
+306:   -- if argumentIR_action_data*
+307:       = argumentIR_action*[0 : |parameterIR_action_data*|]
+308:   -- if argumentIR_cast_data*
+309:       = argumentIR_cast*[0 : |parameterIR_action_data*|]
+310:   -- if (argumentIR_action_data = argumentIR_cast_data)*
+
+B008 TableEntry_keyset_ok | roots=TableEntry_keyset_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+362: relation TableEntry_keyset_ok:
+363:   typingContext tableContext |- keysetExpression : tableEntryState keysetExpressionIR
+364:   hint(input %0 %1 %2)
+365:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+366:   hint(prose_out "table entry state" %3 "and" %4)
+clause 0 expression | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+544: rule TableEntry_keyset_ok/expression:
+545:   TC TBLC |- expression
+546:            : TBLS simpleKeysetExpressionIR
+547:   ---- ;; check arity
+548:   -- if $(|TBLC.KEYS| = 1)
+549:   ---- ;; check that the expression matches the key type
+550:   -- TableEntry_keysets_simple_ok:
+551:       TC TBLC NON_LPM |- TBLC.KEYS '@' expression
+552:                        : TBLS simpleKeysetExpressionIR
+clause 1 simple | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+558: rule TableEntry_keyset_ok/simple:
+559:   TC TBLC |- expression_l '&&&' expression_r
+560:            : TBLS simpleKeysetExpressionIR
+561:   ---- ;; check arity
+562:   -- if $(|TBLC.KEYS| = 1)
+563:   ---- ;; check that the expression matches the key type
+564:   -- TableEntry_keysets_simple_ok:
+565:       TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '&&&' expression_r)
+566:                        : TBLS simpleKeysetExpressionIR
+clause 2 tuple | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+568: rule TableEntry_keyset_ok/tuple:
+569:   TC TBLC |- `( expression_l '&&&' expression_r `)
+570:            : TBLS (`( simpleKeysetExpressionIR `))
+571:   ---- ;; check arity
+572:   -- if $(|TBLC.KEYS| = 1)
+573:   ---- ;; check that the expression matches the key type
+574:   -- TableEntry_keysets_simple_ok:
+575:       TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '&&&' expression_r)
+576:                        : TBLS simpleKeysetExpressionIR
+clause 3 simple | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+583: rule TableEntry_keyset_ok/simple:
+584:   TC TBLC |- expression_l '..' expression_r
+585:            : TBLS simpleKeysetExpressionIR
+586:   ---- ;; check arity
+587:   -- if $(|TBLC.KEYS| = 1)
+588:   ---- ;; check that the expression matches the key type
+589:   -- TableEntry_keysets_simple_ok:
+590:       TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '..' expression_r)
+591:                        : TBLS simpleKeysetExpressionIR
+clause 4 tuple | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+593: rule TableEntry_keyset_ok/tuple:
+594:   TC TBLC |- `( expression_l '..' expression_r `)
+595:            : TBLS (`( simpleKeysetExpressionIR `))
+596:   ---- ;; check arity
+597:   -- if $(|TBLC.KEYS| = 1)
+598:   ---- ;; check that the expression matches the key type
+599:   -- TableEntry_keysets_simple_ok:
+600:       TC TBLC NON_LPM |- TBLC.KEYS '@' (expression_l '..' expression_r)
+601:                        : TBLS simpleKeysetExpressionIR
+clause 5 simple-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+608: rule TableEntry_keyset_ok/simple-noprilpm:
+609:   TC TBLC |- DEFAULT : TBLS DEFAULT
+610:   -- if TBLC.MODE = LPM n
+611:   -- if TBLS = LPM n
+clause 6 simple-non-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+613: rule TableEntry_keyset_ok/simple-non-noprilpm:
+614:   TC TBLC |- DEFAULT : TBLS DEFAULT
+615:   -- if TBLC.MODE = NONE \/ TBLC.MODE = PRI
+616:   -- if TBLS = NON_LPM
+clause 7 tuple-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+618: rule TableEntry_keyset_ok/tuple-noprilpm:
+619:   TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))
+620:   -- if TBLC.MODE = LPM n
+621:   -- if TBLS = LPM n
+clause 8 tuple-non-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+623: rule TableEntry_keyset_ok/tuple-non-noprilpm:
+624:   TC TBLC |- `( DEFAULT `) : TBLS (`( DEFAULT `))
+625:   -- if TBLC.MODE = NONE \/ TBLC.MODE = PRI
+626:   -- if TBLS = NON_LPM
+clause 9 simple-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+633: rule TableEntry_keyset_ok/simple-noprilpm:
+634:   TC TBLC |- '_' : TBLS '_'
+635:   -- if TBLC.MODE = LPM n
+636:   -- if TBLS = LPM 0
+clause 10 simple-non-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+638: rule TableEntry_keyset_ok/simple-non-noprilpm:
+639:   TC TBLC |- '_' : TBLS '_'
+640:   -- if TBLC.MODE = NONE \/ TBLC.MODE = PRI
+641:   -- if TBLS = NON_LPM
+clause 11 tuple-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+643: rule TableEntry_keyset_ok/tuple-noprilpm:
+644:   TC TBLC |- `( '_' `) : TBLS (`( '_' `))
+645:   -- if TBLC.MODE = LPM n
+646:   -- if TBLS = LPM 0
+clause 12 tuple-non-noprilpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+648: rule TableEntry_keyset_ok/tuple-non-noprilpm:
+649:   TC TBLC |- `( '_' `) : TBLS (`( '_' `))
+650:   -- if TBLC.MODE = NONE \/ TBLC.MODE = PRI
+651:   -- if TBLS = NON_LPM
+clause 13 list | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+656: rule TableEntry_keyset_ok/list:
+657:   TC TBLC |- `( simpleKeysetExpression_h ',' simpleKeysetExpressionList_t `)
+658:            : TBLS (`( simpleKeysetExpressionIR* `))
+659:   ---- ;; check arity
+660:   -- if simpleKeysetExpression_t*
+661:       = $flatten_simpleKeysetExpressionList(simpleKeysetExpressionList_t)
+662:   -- if simpleKeysetExpression*
+663:       = simpleKeysetExpression_h :: simpleKeysetExpression_t*
+664:   -- if |TBLC.KEYS| = |simpleKeysetExpression*|
+665:   ---- ;; check keysets pairwise
+666:   -- TableEntry_keysets_simple_ok:
+667:       TC TBLC NON_LPM |- TBLC.KEYS '@' simpleKeysetExpression*
+668:                        : TBLS simpleKeysetExpressionIR*
+
+B009 TableEntry_action_ok | roots=TableEntry_action_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+368: relation TableEntry_action_ok:
+369:   typingContext tableContext |- tableActionReference : tableActionReferenceIR
+370:   hint(input %0 %1 %2)
+371:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+372:   hint(prose_out %3)
+clause 0 prefixedNonTypeName | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+680: rule TableEntry_action_ok/prefixedNonTypeName:
+681:   TC TBLC |- prefixedNonTypeName : prefixedNameIR eps `( eps `)
+682:   ---- ;; find matching action
+683:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+684:   -- if (eps, eps) = $find_action(TBLC, prefixedNameIR)
+clause 1 prefixedNonTypeName-argumentList | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+686: rule TableEntry_action_ok/prefixedNonTypeName-argumentList:
+687:   TC TBLC |- (prefixedNonTypeName `( argumentList `))
+688:            : prefixedNameIR eps `( argumentIR_cast* `)
+689:   ---- ;; find matching action
+690:   -- if prefixedNameIR = $prefixedNonTypeName(prefixedNonTypeName)
+691:   -- if (parameterIR_action*, argumentIR_action*)
+692:       = $find_action(TBLC, prefixedNameIR)
+693:   ---- ;; check arguments
+694:   -- ArgumentList_ok:
+695:       LOCAL TC |- argumentList : argumentIR*
+696:   ---- ;; check calling convention
+697:   -- Call_action_default_ok:
+698:       TC |- parameterIR_action* '@' argumentIR*
+699:           : parameterIR_action_data* ',' parameterIR_action_control*
+700:             '@' argumentIR_cast*
+701:   ---- ;; arguments must be syntatcially equivalent to
+702:   ---- ;; dataplane arguments specified in the actions list property
+703:   -- if argumentIR_action_data*
+704:       = argumentIR_action*[0 : |parameterIR_action_data*|]
+705:   -- if argumentIR_cast_data*
+706:       = argumentIR_cast*[0 : |parameterIR_action_data*|]
+707:   -- if (argumentIR_action_data = argumentIR_cast_data)*
+
+B010 TableEntry_priority_ok | roots=TableEntry_priority_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+374: relation TableEntry_priority_ok:
+375:   typingContext |- tableEntryPriority : tableEntryPriorityIR
+376:   hint(input %0 %1)
+377:   hint(prose_in "typing" %1#", under context" %0)
+378:   hint(prose_out %2)
+clause 0 number | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+718: rule TableEntry_priority_ok/number:
+719:   TC |- PRIORITY '=' integerLiteral ':'
+720:       : PRIORITY '=' integerLiteral ':'
+clause 1 expression | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+724: rule TableEntry_priority_ok/expression:
+725:   TC |- PRIORITY '=' `( expression `) ':'
+726:       : PRIORITY '=' (D n) ':'
+727:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+728:   -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)
+729:   -- Expr_eval_lctk: LOCAL TC |- typedExpressionIR ~> integerValue
+730:   -- if n = $nat_of_integerValue(integerValue)
+
+B011 TableEntry_ok | roots=TableEntry_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+380: relation TableEntry_ok:
+381:   typingContext tableContext |- tableEntry : tableEntryState tableEntryIR
+382:   hint(input %0 %1 %2)
+383:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+384:   hint(prose_out "table entry state" %3 "and" %4)
+clause 0 priority | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+737: rule TableEntry_ok/priority:
+738:   TC TBLC |- constOpt tableEntryPriority
+739:                 keysetExpression ':' tableActionReference annotationList ';'
+740:            : TBLS tableEntryIR
+741:   ---- ;; check entry key
+742:   -- TableEntry_keyset_ok:
+743:       TC TBLC |- keysetExpression : TBLS keysetExpressionIR
+744:   ---- ;; check entry action
+745:   -- TableEntry_action_ok:
+746:       TC TBLC |- tableActionReference : tableActionReferenceIR
+747:   ---- ;; check entry priority
+748:   -- TableEntry_priority_ok:
+749:       TC |- tableEntryPriority : tableEntryPriorityIR
+750:   ---- ;; create IR
+751:   -- if constOptIR = $flatten_constOpt(constOpt)
+752:   -- if tableEntryIR
+753:       = constOptIR tableEntryPriorityIR
+754:           keysetExpressionIR ':' tableActionReferenceIR annotationList ';'
+clause 1 non-priority | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+756: rule TableEntry_ok/non-priority:
+757:   TC TBLC |- constOpt
+758:                 keysetExpression ':' tableActionReference annotationList ';'
+759:            : TBLS tableEntryIR
+760:   ---- ;; check entry key
+761:   -- TableEntry_keyset_ok:
+762:       TC TBLC |- keysetExpression : TBLS keysetExpressionIR
+763:   ---- ;; check entry action
+764:   -- TableEntry_action_ok:
+765:       TC TBLC |- tableActionReference : tableActionReferenceIR
+766:   ---- ;; check entry priority
+767:   ---- ;; create IR
+768:   -- if constOptIR = $flatten_constOpt(constOpt)
+769:   -- if tableEntryPriorityOptIR = eps
+770:   -- if tableEntryIR
+771:       = constOptIR tableEntryPriorityOptIR
+772:           keysetExpressionIR ':' tableActionReferenceIR annotationList ';'
+
+B012 TableProperty_ok | roots=TableProperty_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+386: relation TableProperty_ok:
+387:   typingContext tableContext |- tableProperty : tableContext tablePropertyIR
+388:   hint(input %0 %1 %2)
+389:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+390:   hint(prose_out "table context" %3 "and" %4)
+clause 0 key | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+783: rule TableProperty_ok/key:
+784:   TC TBLC_0 |- KEY '=' `{ tableKeyList `}
+785:              : TBLC_2 (KEY '=' `{ tableKeyIR* `})
+786:   -- if tableKey* = $flatten_tableKeyList(tableKeyList)
+787:   -- TableKeys_ok:
+788:       TC TBLC_0 |- tableKey* : TBLC_1 tableKeyIR*
+789:   -- if TBLC_2 = $update_mode_tbl(TBLC_1, tableKeyIR*)
+clause 1 actions | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+793: rule TableProperty_ok/actions:
+794:   TC TBLC_0 |- ACTIONS '=' `{ tableActionList `}
+795:              : TBLC_1 (ACTIONS '=' `{ tableActionIR* `})
+796:   -- if tableAction* = $flatten_tableActionList(tableActionList)
+797:   -- TableActions_ok:
+798:       TC TBLC_0 |- tableAction* : TBLC_1 tableActionIR*
+clause 2 entries | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+802: rule TableProperty_ok/entries:
+803:   TC TBLC_0 |- annotationList constOpt ENTRIES '=' `{ tableEntryList `}
+804:              : TBLC_2 (annotationList constOptIR ENTRIES '=' `{ tableEntryIR_pri* `})
+805:   ---- ;; if the table key is empty, then the table entries must be empty
+806:   -- if tableEntry* = $flatten_tableEntryList(tableEntryList)
+807:   -- if $(|TBLC_0.KEYS| = 0) => $(|tableEntry*| = 0)
+808:   ---- ;; set size of table entries
+809:   -- if TBLC_1 = TBLC_0[ .ENTRIES.SIZE = |tableEntry*| ]
+810:   ---- ;; set whether the table entries is constant
+811:   -- if constOptIR = $flatten_constOpt(constOpt)
+812:   -- if TBLC_2 = TBLC_1[ .ENTRIES.CONST = (constOptIR = CONST) ]
+813:   ---- ;; check table entries
+814:   -- (TableEntry_ok: TC TBLC_2 |- tableEntry : TBLS tableEntryIR)*
+815:   ---- ;; set priorities of table entries
+816:   -- if tableEntryIR_pri*
+817:       = $set_priorities_of_tableEntryListIR(TBLC_2, TBLS*, tableEntryIR*)
+clause 3 default-action | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+821: rule TableProperty_ok/default-action:
+822:   TC TBLC |- annotationList constOpt tableCustomName initializer ';'
+823:            : TBLC tablePropertyIR
+824:   ---- ;; check that the custom property is for default action
+825:   -- if "default_action" = $tableCustomName(tableCustomName)
+826:   ---- ;; check the initializer
+827:   -- TableDefaultAction_ok:
+828:       TC TBLC |- initializer : tableActionReferenceIR
+829:   ---- ;; create IR
+830:   -- if constOptIR = $flatten_constOpt(constOpt)
+831:   -- if tablePropertyIR
+832:       = annotationList constOptIR DEFAULT_ACTION '=' tableActionReferenceIR ';'
+clause 4 largest-priority-wins | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+835: rule TableProperty_ok/largest-priority-wins:
+836:   TC TBLC_0 |- annotationList constOpt tableCustomName ('=' expression) ';'
+837:             : TBLC_1 tablePropertyIR
+838:   ---- ;; check that the custom property is for largest_priority_wins
+839:   -- if "largest_priority_wins" = $tableCustomName(tableCustomName)
+840:   ---- ;; check initializer
+841:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+842:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+843:   -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)
+844:   -- if BOOL = $unroll_typeIR(typeIR)
+845:   -- Expr_eval_lctk:
+846:       LOCAL TC |- typedExpressionIR ~> _B b_lw
+847:   ---- ;; update table context
+848:   -- if TBLC_1
+849:       = TBLC_0 [ .PRIORITIES.LARGEST_WINS = b_lw ]
+850:   ---- ;; create IR
+851:   -- if constOptIR = $flatten_constOpt(constOpt)
+852:   -- if tablePropertyIR
+853:       = annotationList constOptIR CUSTOM_CONST
+854:           "largest_priority_wins" ('=' _VALUE (_B b_lw)) ';'
+clause 5 priority-delta | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+856: rule TableProperty_ok/priority-delta:
+857:   TC TBLC_0 |- annotationList constOpt tableCustomName ('=' expression) ';'
+858:              : TBLC_1 tablePropertyIR
+859:   ---- ;; check that the custom property is for priority_delta
+860:   -- if "priority_delta" = $tableCustomName(tableCustomName)
+861:   ---- ;; check initializer
+862:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+863:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+864:   -- if LCTK = $ctk_of_typedExpressionIR(typedExpressionIR)
+865:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+866:   -- if (typeIR_unroll <: integerTypeIR)
+867:         /\ ~(typeIR_unroll <: varBitTypeIR)
+868:   -- Expr_eval_lctk:
+869:       LOCAL TC |- typedExpressionIR ~> integerValue
+870:   -- if n_delta = $nat_of_integerValue(integerValue)
+871:   -- if $(n_delta > 0)
+872:   ---- ;; update table context
+873:   -- if TBLC_1 = TBLC_0 [ .PRIORITIES.DELTA = n_delta ]
+874:   ---- ;; create IR
+875:   -- if constOptIR = $flatten_constOpt(constOpt)
+876:   -- if tablePropertyIR
+877:       = annotationList constOptIR CUSTOM_CONST
+878:           "priority_delta" ('=' _VALUE (D n_delta)) ';'
+clause 6 size | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+882: rule TableProperty_ok/size:
+883:   TC TBLC |- annotationList constOpt tableCustomName ('=' expression) ';'
+884:            : TBLC tablePropertyIR
+885:   ---- ;; check that the custom property is for size
+886:   -- if "size" = $tableCustomName(tableCustomName)
+887:   ---- ;; check initializer
+888:   -- Expr_ok:
+889:       LOCAL TC |- expression : typedExpressionIR
+890:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+891:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+892:   -- if (typeIR_unroll <: integerTypeIR)
+893:         /\ ~(typeIR_unroll <: varBitTypeIR)
+894:   ---- ;; create IR
+895:   -- if constOptIR = $flatten_constOpt(constOpt)
+896:   -- if tablePropertyIR
+897:       = annotationList constOptIR CUSTOM "size" ('=' typedExpressionIR) ';'
+clause 7 others | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+899: rule TableProperty_ok/others:
+900:   TC TBLC |- annotationList constOpt tableCustomName ('=' expression) ';'
+901:            : TBLC tablePropertyIR
+902:   ---- ;; check that the custom property is not one of the predefined ones
+903:   -- if nameIR = $tableCustomName(tableCustomName)
+904:   -- if nameIR =/= "default_action"
+905:         /\ nameIR =/= "size"
+906:         /\ nameIR =/= "largest_priority_wins"
+907:         /\ nameIR =/= "priority_delta"
+908:   ---- ;; check initializer
+909:   -- Expr_ok:
+910:       LOCAL TC |- expression : typedExpressionIR
+911:   ---- ;; create IR
+912:   -- if constOptIR = $flatten_constOpt(constOpt)
+913:   -- if tablePropertyIR
+914:       = annotationList constOptIR CUSTOM nameIR ('=' typedExpressionIR) ';'
+
+B013 TableProperties_ok | roots=TableProperties_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+392: relation TableProperties_ok:
+393:   typingContext tableContext |- tableProperty* : tableContext tablePropertyListIR
+394:   hint(input %0 %1 %2)
+395:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+396:   hint(prose_out "table context" %3 "and" %4)
+clause 0 nil | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+924: rule TableProperties_ok/nil:
+925:   TC TBLC |- eps : TBLC eps
+clause 1 cons | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+927: rule TableProperties_ok/cons:
+928:   TC TBLC_0 |- (tableProperty_h :: tableProperty_t*)
+929:              : TBLC_2 (tablePropertyIR_h :: tablePropertyIR_t*)
+930:   -- TableProperty_ok:
+931:       TC TBLC_0 |- tableProperty_h : TBLC_1 tablePropertyIR_h
+932:   -- TableProperties_ok:
+933:       TC TBLC_1 |- tableProperty_t* : TBLC_2 tablePropertyIR_t*
+
+B014 Table_ok | roots=Table_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+398: relation Table_ok:
+399:   typingContext |- tableProperty* : tableContext tablePropertyListIR
+400:   hint(input %0 %1)
+401:   hint(prose_in "typing" %1#", under context" %0)
+402:   hint(prose_out "context" %2 "and" %3)
+clause 0 zero-default-action | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+1000: rule Table_ok/zero-default-action:
+1001:   TC |- tableProperty*
+1002:       : TBLC_2 (tablePropertyIR_updated* ++ [ tablePropertyIR_default_action ])
+1003:   ---- ;; check that the table has at most one key property
+1004:   -- if $(|$filter_<tableProperty>(
+1005:             tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)
+1006:   ---- ;; check that the table has exactly one action property
+1007:   -- if |$filter_<tableProperty>(
+1008:             tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1
+1009:   ---- ;; check that the table no default action property
+1010:   -- if |$filter_<tableProperty>(
+1011:           tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 0
+1012:   ---- ;; check table properties
+1013:   -- if TBLC_0 = $empty_tableContext
+1014:   -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*
+1015:   ---- ;; insert NoAction as default_action
+1016:   -- if tablePropertyIR_default_action
+1017:       = _EMPTY eps DEFAULT_ACTION '=' ((_NAME "NoAction") eps `( eps `)) ';'
+1018:   -- if (TBLC_2, tablePropertyIR_updated*)
+1019:       = $insert_NoAction_tablePropertyIR(TBLC_1, tablePropertyIR*)
+clause 1 one-default-action | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+1021: rule Table_ok/one-default-action:
+1022:   TC |- tableProperty* : TBLC_1 tablePropertyIR*
+1023:   ---- ;; check that the table has at most one key property
+1024:   -- if $(|$filter_<tableProperty>(
+1025:             tableProperty*, $is_tableKeysProperty(tableProperty)*)| <= 1)
+1026:   ---- ;; check that the table has exactly one action property
+1027:   -- if |$filter_<tableProperty>(
+1028:           tableProperty*, $is_tableActionsProperty(tableProperty)*)| = 1
+1029:   ---- ;; check that the table has one default action property
+1030:   -- if |$filter_<tableProperty>(
+1031:           tableProperty*, $is_tableDefaultActionProperty(tableProperty)*)| = 1
+1032:   ---- ;; check table properties
+1033:   -- if TBLC_0 = $empty_tableContext
+1034:   -- TableProperties_ok: TC TBLC_0 |- tableProperty* : TBLC_1 tablePropertyIR*
+
+B015 TableType_ok | roots=TableType_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+404: relation TableType_ok:
+405:   typingContext tableContext |- name : typingContext typeIR
+406:   hint(input %0 %1 %2)
+407:   hint(prose_in "typing" %2#", under context" %0 "and table context" %1)
+408:   hint(prose_out "context" %3 "and type of table" %4)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+1037: rule TableType_ok:
+1038:   TC_0 TBLC |- name : TC_1 typeIR_table
+1039:   -- if nameIR = $name(name)
+1040:   ---- ;; create table enum type
+1041:   -- if typeId_enum = "action_list(" ++ nameIR ++ ")"
+1042:   -- if (prefixedNameIR_action `(  _ '@'  _ `))* = TBLC.ACTIONS
+1043:   -- if (nameIR_enum_field = $flatten_prefixedNameIR(prefixedNameIR_action))*
+1044:   -- if tableMetadataEnumTypeIR = TABLE_ENUM typeId_enum `{ nameIR_enum_field* `}
+1045:   ---- ;; add enum fields to context
+1046:   -- if (value_enum_field = TABLE_ENUM typeId_enum '.' nameIR_enum_field)*
+1047:   -- if (varTypeIR_enum_field
+1048:         = _EMPTY tableMetadataEnumTypeIR LCTK value_enum_field)*
+1049:   -- if TC_1
+1050:       = $add_vars_t(
+1051:           BLOCK, TC_0,
+1052:           (typeId_enum ++ "." ++ nameIR_enum_field)*,
+1053:           varTypeIR_enum_field*)
+1054:   ---- ;; create table struct type
+1055:   -- if typeId_struct = "apply_result(" ++ nameIR ++ ")"
+1056:   -- if tableMetadataStructTypeIR
+1057:       = TABLE_STRUCT typeId_struct
+1058:           `{ HIT BOOL ';' MISS BOOL ';' ACTION_RUN tableMetadataEnumTypeIR ';' `}
+1059:   ---- ;; create table type
+1060:   -- if typeIR_table = TABLE nameIR `{ tableMetadataStructTypeIR `}
+
+B016 ControlLocalDecl_ok | roots=ControlLocalDecl_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+410: relation ControlLocalDecl_ok:
+411:   typingContext |- controlLocalDeclaration
+412:                  : typingContext controlLocalDeclarationIR
+413:   hint(input %0 %1)
+414:   hint(prose_in "typing" %1#", under context" %0)
+415:   hint(prose_out "context" %2 "and" %3)
+clause 0 constantDeclaration | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+9: rule ControlLocalDecl_ok/constantDeclaration:
+10:   TC_0 |- constantDeclaration : TC_1 constantDeclarationIR
+11:   -- ConstDecl_ok:
+12:       BLOCK TC_0 |- constantDeclaration
+13:                   : TC_1 constantDeclarationIR
+clause 1 instantiation | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+17: rule ControlLocalDecl_ok/instantiation:
+18:   TC_0 |- instantiation : TC_1 instantiationIR
+19:   -- InstDecl_ok:
+20:       BLOCK TC_0 |- instantiation
+21:                   : TC_1 instantiationIR
+clause 2 variableDeclaration | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+25: rule ControlLocalDecl_ok/variableDeclaration:
+26:   TC_0 |- variableDeclaration
+27:         : TC_1 variableDeclarationIR
+28:   -- VarDecl_ok: BLOCK TC_0 |- variableDeclaration
+29:                                : TC_1 variableDeclarationIR
+clause 3 actionDeclaration | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+33: rule ControlLocalDecl_ok/actionDeclaration:
+34:   TC_0 |- actionDeclaration : TC_1 actionDeclarationIR
+35:   -- ActionDecl_ok:
+36:       BLOCK TC_0 |- actionDeclaration
+37:                   : TC_1 actionDeclarationIR
+clause 4 tableDeclaration | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+43: rule ControlLocalDecl_ok/tableDeclaration:
+44:   TC_0 |- annotationList TABLE name `{ tablePropertyList `}
+45:        : TC_3 tableDeclarationIR
+46:   ---- ;; set local context
+47:   -- if TC_1 = TC_0 [ .LOCAL.KIND = TABLE_APPLY_METHOD ]
+48:   ---- ;; check table properties
+49:   -- if tableProperty* = $flatten_tablePropertyList(tablePropertyList)
+50:   -- Table_ok: TC_1 |- tableProperty* : TBLC tablePropertyIR*
+51:   ---- ;; update the context with synthesized table
+52:   -- if nameIR = $name(name)
+53:   -- TableType_ok: TC_1 TBLC |- name : TC_2 typeIR_table
+54:   -- if varTypeIR = _EMPTY typeIR_table DYN eps
+55:   -- if TC_3 = $add_var_t(BLOCK, TC_2, nameIR, varTypeIR)
+56:   ---- ;; create IR
+57:   -- if tableDeclarationIR
+58:       = annotationList TABLE typeIR_table nameIR `{ tablePropertyIR* `}
+
+B017 ControlLocalDeclList_ok | roots=ControlLocalDeclList_ok
+declaration | spectec/specs/p4/5-typing/5.04-typing-relation.spectec
+417: relation ControlLocalDeclList_ok:
+418:   typingContext |- controlLocalDeclarationList
+419:                  : typingContext controlLocalDeclarationIR*
+420:   hint(input %0 %1)
+421:   hint(prose_in "typing" %1#", under context" %0)
+422:   hint(prose_out "context" %2 "and" %3)
+clause 0  | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+86: rule ControlLocalDeclList_ok:
+87:   TC_0 |- controlLocalDeclarationList
+88:         : TC_1 controlLocalDeclarationIR*
+89:   -- if controlLocalDeclaration*
+90:       = $flatten_controlLocalDeclarationList(controlLocalDeclarationList)
+91:   -- ControlLocalDecls_ok:
+92:       TC_0 |- controlLocalDeclaration*
+93:             : TC_1 controlLocalDeclarationIR*
+
+B018 $compat_table_exact_optional_key | roots=$compat_table_exact_optional_key
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+7: dec $compat_table_exact_optional_key(typeIR) : bool
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+8: def $compat_table_exact_optional_key(BOOL) = true
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+9: def $compat_table_exact_optional_key(ERROR) = true
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+10: def $compat_table_exact_optional_key(integerTypeIR) = true
+clause 3  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+11: def $compat_table_exact_optional_key(TYPEDEF _ typeIR) = $compat_table_exact_optional_key(typeIR)
+clause 4  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+12: def $compat_table_exact_optional_key(TYPE _ typeIR) = $compat_table_exact_optional_key(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+13: def $compat_table_exact_optional_key(ENUM _ `{ _ `}) = true
+clause 6  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+14: def $compat_table_exact_optional_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_exact_optional_key(typeIR)
+clause 7  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+15: def $compat_table_exact_optional_key(_) = false
+
+B019 $compat_table_lpm_ternary_range_key | roots=$compat_table_lpm_ternary_range_key
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+17: dec $compat_table_lpm_ternary_range_key(typeIR) : bool
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+18: def $compat_table_lpm_ternary_range_key(INT) = true
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+19: def $compat_table_lpm_ternary_range_key(INT `< _ `>) = true
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+20: def $compat_table_lpm_ternary_range_key(BIT `< _ `>) = true
+clause 3  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+21: def $compat_table_lpm_ternary_range_key(TYPEDEF _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)
+clause 4  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+22: def $compat_table_lpm_ternary_range_key(TYPE _ typeIR) = $compat_table_lpm_ternary_range_key(typeIR)
+clause 5  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+23: def $compat_table_lpm_ternary_range_key(ENUM _ `< typeIR `> `{ _ `}) = $compat_table_lpm_ternary_range_key(typeIR)
+clause 6  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+24: def $compat_table_lpm_ternary_range_key(_) = false
+
+B020 $compat_table_key | roots=$compat_table_key
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+26: dec $compat_table_key(nameIR, typeIR) : bool
+27:   hint(prose_true %1 "can be used with match kind" %0)
+28:   hint(prose_false %1 "cannot be used with match kind" %0)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+30: def $compat_table_key(nameIR, typeIR) = true
+31:   -- if nameIR = "exact" \/ nameIR = "optional" \/ nameIR = "selector"
+32:   -- if $compat_table_exact_optional_key(typeIR)
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+33: def $compat_table_key(nameIR, typeIR) = true
+34:   -- if nameIR = "lpm" \/ nameIR = "ternary" \/ nameIR = "range"
+35:   -- if $compat_table_lpm_ternary_range_key(typeIR)
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+36: def $compat_table_key(nameIR, typeIR) = false
+37:   -- otherwise
+
+B021 $name_expression | roots=$name_expression
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+46: dec $name_expression(expression) : nameIR
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+49: def $name_expression(TRUE) = "true"
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+50: def $name_expression(FALSE) = "false"
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+51: def $name_expression(D i) = $int_to_text(i)
+clause 3  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+52: def $name_expression(n W i) = $int_to_text(n) ++ "w" ++ $int_to_text(i)
+clause 4  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+53: def $name_expression(n S i) = $int_to_text(n) ++ "s" ++ $int_to_text(i)
+clause 5  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+54: def $name_expression('"' text '"') = "\"" ++ text ++ "\""
+clause 6  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+57: def $name_expression(THIS) = "this"
+clause 7  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+58: def $name_expression(nonTypeName) = $name(nonTypeName)
+clause 8  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+59: def $name_expression(_ID '.' nonTypeName) = "." ++ $name(nonTypeName)
+clause 9  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+62: def $name_expression(ERROR '.' member) = "error." ++ $name(member)
+clause 10  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+63: def $name_expression(prefixedTypeName '.' member)
+64:   = $flatten_prefixedNameIR($prefixedTypeName(prefixedTypeName))
+65:     ++ "." ++ $name(member)
+clause 11  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+66: def $name_expression(expression '.' member)
+67:   = $name_expression(expression) ++ "." ++ $name(member)
+clause 12  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+68: def $name_expression(expression_base `[ expression_index `])
+69:   = $name_expression(expression_base)
+70:     ++ "[" ++ $name_expression(expression_index) ++ "]"
+clause 13  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+71: def $name_expression(expression_base `[ expression_hi ':' expression_lo `])
+72:   = $name_expression(expression_base) ++ "["
+73:     ++ $name_expression(expression_hi) ++ ":"
+74:     ++ $name_expression(expression_lo) ++ "]"
+clause 14  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+75: def $name_expression(expression_base `[ expression_l '+': expression_w `])
+76:   = $name_expression(expression_base) ++ "["
+77:     ++ $name_expression(expression_l) ++ "+:"
+78:     ++ $name_expression(expression_w) ++ "]"
+clause 15  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+81: def $name_expression(`( expression `)) = "(" ++ $name_expression(expression) ++ ")"
+clause 16  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+87: def $name_expression(_) = ""
+88:   -- otherwise
+
+B022 $split_dataplane_parameters | roots=$split_dataplane_parameters
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+139: dec $split_dataplane_parameters(parameterIR*)
+140:   : (parameterIR*, parameterIR*)
+141:   hint(prose_in %0 "split into data-plane and control-plane parameters")
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+143: def $split_dataplane_parameters(eps) = (eps, eps)
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+144: def $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)
+145:   = (parameterIR_data*, parameterIR_h :: parameterIR_control*)
+146:   -- if _ _EMPTY _ _ _ = parameterIR_h
+147:   -- if (parameterIR_data*, parameterIR_control*)
+148:       = $split_dataplane_parameters(parameterIR_t*)
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+149: def $split_dataplane_parameters(parameterIR_h :: parameterIR_t*)
+150:   = (parameterIR_h :: parameterIR_data*, parameterIR_control*)
+151:   -- if _ direction _ _ _ = parameterIR_h
+152:   -- if direction =/= _EMPTY
+153:   -- if (parameterIR_data*, parameterIR_control*)
+154:       = $split_dataplane_parameters(parameterIR_t*)
+
+B023 $is_table_application | roots=$is_table_application
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+158: dec $is_table_application(typedExpressionIR) : bool
+159:   hint(prose_true %0 "is a table application expression")
+160:   hint(prose_false %0 "is not a table application expression")
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+161: def $is_table_application(typedExpressionIR)
+162:   = (typeIR_unroll <: tableMetadataStructTypeIR)
+163:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+164:   -- if typeIR_unroll = $unroll_typeIR(typeIR)
+
+B024 TableEntry_keyset_simple_ok | roots=TableEntry_keyset_simple_ok
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+325: relation TableEntry_keyset_simple_ok:
+326:   typingContext tableContext |- matchKey '@' simpleKeysetExpression
+327:                               : tableEntryState simpleKeysetExpressionIR
+328:   hint(input %0 %1 %2 %3)
+clause 0 lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+347: rule TableEntry_keyset_simple_ok/lpm:
+348:   TC TBLC |- (typeIR_key ':' "lpm") '@' expression
+349:            : (LPM n) typedExpressionIR_set
+350:   ---- ;; check match mode
+351:   -- if TBLC.MODE = LPM n
+352:   ---- ;; check expression
+353:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+354:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+355:   -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)
+356:   ---- ;; check compatibility with the key type
+357:   -- Cast_impl: typeIR -> typeIR_key
+358:   ---- ;; lift the expression to set type
+359:   -- if typeIR_set = SET `< typeIR_key `>
+360:   -- if typedExpressionIR_set
+361:       = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)
+clause 1 non-lpm-singleton-seq | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+363: rule TableEntry_keyset_simple_ok/non-lpm-singleton-seq:
+364:   TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression
+365:            : NON_LPM typedExpressionIR_set
+366:   ---- ;; check match mode
+367:   -- if nameIR_matchkind =/= "lpm"
+368:   ---- ;; if a singleton sequence
+369:   -- if $is_singleton_list_expression(expression)
+370:   -- if `{ expression_elem _EMPTY `} = expression
+371:   ---- ;; check expression
+372:   -- Expr_ok: LOCAL TC |- expression_elem : typedExpressionIR
+373:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+374:   -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)
+375:   ---- ;; check compatibility with the key type
+376:   -- Cast_impl: typeIR -> typeIR_key
+377:   ---- ;; lift the expression to set type
+378:   -- if typeIR_set = SET `< typeIR_key `>
+379:   -- if typedExpressionIR_set
+380:       = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)
+clause 2 non-lpm-non-singleton-seq | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+382: rule TableEntry_keyset_simple_ok/non-lpm-non-singleton-seq:
+383:   TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' expression
+384:            : NON_LPM typedExpressionIR_set
+385:   ---- ;; check match mode
+386:   -- if nameIR_matchkind =/= "lpm"
+387:   ---- ;; if not a singleton sequence
+388:   -- if ~$is_singleton_list_expression(expression)
+389:   ---- ;; check expression
+390:   -- Expr_ok: LOCAL TC |- expression : typedExpressionIR
+391:   -- if typeIR = $type_of_typedExpressionIR(typedExpressionIR)
+392:   -- if ctk = $ctk_of_typedExpressionIR(typedExpressionIR)
+393:   ---- ;; check compatibility with the key type
+394:   -- Cast_impl: typeIR -> typeIR_key
+395:   ---- ;; lift the expression to set type
+396:   -- if typeIR_set = SET `< typeIR_key `>
+397:   -- if typedExpressionIR_set
+398:       = (`( typeIR_set `) typedExpressionIR) '#' `( typeIR_set ctk `)
+clause 3 lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+404: rule TableEntry_keyset_simple_ok/lpm:
+405:   TC TBLC |- (typeIR_key ':' "lpm") '@' (expression_l '&&&' expression_r)
+406:            : (LPM n_prefix) (typedExpressionIR_l_reduced '&&&' typedExpressionIR_r_reduced)
+407:   ---- ;; check match mode
+408:   -- if TBLC.MODE = LPM n
+409:   ---- ;; check both sides
+410:   -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l
+411:   -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r
+412:   ---- ;; check that the types are compatible
+413:   ---- ;; while inserting implicit casts if necessary
+414:   -- if typedExpressionIR_l_cast
+415:       = $cast_unary(typedExpressionIR_l, typeIR_key)
+416:   -- if typedExpressionIR_r_cast
+417:       = $cast_unary(typedExpressionIR_r, typeIR_key)
+418:   -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)
+419:         = $reduce_serenum_binary(
+420:             typedExpressionIR_l_cast,
+421:             typedExpressionIR_r_cast,
+422:             def $compat_mask
+423:           )
+424:   ---- ;; fetch the type
+425:   -- if ctk_r_reduced
+426:       = $ctk_of_typedExpressionIR(typedExpressionIR_r_reduced)
+427:   ---- ;; statically evaluate the right hand side to get its width
+428:   -- if ctk_r_reduced = LCTK
+429:   -- Expr_eval_lctk: LOCAL TC |- typedExpressionIR_r_reduced ~> integerValue_r
+430:   -- if n_r = $nat_of_integerValue(integerValue_r)
+431:   ---- ;; compute the table entry state
+432:   -- if n_prefix = $tableEntry_lpm_prefix(n W $int_to_bitstr(n, n_r))
+clause 4 ternary | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+434: rule TableEntry_keyset_simple_ok/ternary:
+435:   TC TBLC |- (typeIR_key ':' "ternary") '@' (expression_l '&&&' expression_r)
+436:            : NON_LPM (typedExpressionIR_l_reduced '&&&' typedExpressionIR_r_reduced)
+437:   ---- ;; check both sides
+438:   -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l
+439:   -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r
+440:   ---- ;; check that the types are compatible
+441:   ---- ;; while inserting implicit casts if necessary
+442:   -- if typedExpressionIR_l_cast
+443:       = $cast_unary(typedExpressionIR_l, typeIR_key)
+444:   -- if typedExpressionIR_r_cast
+445:       = $cast_unary(typedExpressionIR_r, typeIR_key)
+446:   -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)
+447:         = $reduce_serenum_binary(
+448:             typedExpressionIR_l_cast,
+449:             typedExpressionIR_r_cast,
+450:             def $compat_mask)
+clause 5 range | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+455: rule TableEntry_keyset_simple_ok/range:
+456:   TC TBLC |- (typeIR_key ':' "range") '@' (expression_l '..' expression_r)
+457:            : NON_LPM (typedExpressionIR_l_reduced '..' typedExpressionIR_r_reduced)
+458:   ---- ;; check both sides
+459:   -- Expr_ok: LOCAL TC |- expression_l : typedExpressionIR_l
+460:   -- Expr_ok: LOCAL TC |- expression_r : typedExpressionIR_r
+461:   ---- ;; check that the types are compatible
+462:   ---- ;; while inserting implicit casts if necessary
+463:   -- if typedExpressionIR_l_cast
+464:       = $cast_unary(typedExpressionIR_l, typeIR_key)
+465:   -- if typedExpressionIR_r_cast
+466:       = $cast_unary(typedExpressionIR_r, typeIR_key)
+467:   -- if (typedExpressionIR_l_reduced, typedExpressionIR_r_reduced)
+468:         = $reduce_serenum_binary(
+469:             typedExpressionIR_l_cast,
+470:             typedExpressionIR_r_cast,
+471:             def $compat_range)
+clause 6 lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+476: rule TableEntry_keyset_simple_ok/lpm:
+477:   TC TBLC |- (typeIR_key ':' "lpm") '@' DEFAULT
+478:            : (LPM n) DEFAULT
+479:   ---- ;; check match mode
+480:   -- if TBLC.MODE = LPM n
+clause 7 non-lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+482: rule TableEntry_keyset_simple_ok/non-lpm:
+483:   TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' DEFAULT
+484:            : NON_LPM DEFAULT
+485:   -- if nameIR_matchkind =/= "lpm"
+486:   ---- ;; cannot use default for exact match
+487:   -- if nameIR_matchkind =/= "exact"
+clause 8 lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+493: rule TableEntry_keyset_simple_ok/lpm:
+494:   TC TBLC |- (typeIR_key ':' "lpm") '@' '_'
+495:            : (LPM 0) '_'
+496:   ---- ;; check match mode
+497:   -- if TBLC.MODE = LPM _
+clause 9 non-lpm | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+499: rule TableEntry_keyset_simple_ok/non-lpm:
+500:   TC TBLC |- (typeIR_key ':' nameIR_matchkind) '@' '_'
+501:            : NON_LPM '_'
+502:   -- if nameIR_matchkind =/= "lpm"
+503:   ---- ;; cannot use don't care for exact match
+504:   -- if nameIR_matchkind =/= "exact"
+
+B025 $is_singleton_list_expression | roots=$is_singleton_list_expression
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+337: dec $is_singleton_list_expression(expression) : bool
+338:   hint(prose_true %0 "is a singleton list expression")
+339:   hint(prose_false %0 "is not a singleton list expression")
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+341: def $is_singleton_list_expression(expression) = true
+342:   -- if expression = `{ expression_elem _EMPTY `}
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+343: def $is_singleton_list_expression(expression) = false
+344:   -- otherwise
+
+B026 TableEntry_keysets_simple_ok | roots=TableEntry_keysets_simple_ok
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+513: relation TableEntry_keysets_simple_ok:
+514:   typingContext tableContext tableEntryState
+515:   |- matchKey* '@' simpleKeysetExpression*
+516:    : tableEntryState simpleKeysetExpressionIR*
+517:   hint(input %0 %1 %2 %3 %4)
+clause 0 nil | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+520: rule TableEntry_keysets_simple_ok/nil:
+521:   TC TBLC TBLS |- eps '@' eps : TBLS eps
+clause 1 cons | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+523: rule TableEntry_keysets_simple_ok/cons:
+524:   TC TBLC TBLS_0 |- (matchKey_h :: matchKey_t*)
+525:                     '@' (simpleKeysetExpression_h :: simpleKeysetExpression_t*)
+526:                   : TBLS_3 (simpleKeysetExpressionIR_h :: simpleKeysetExpressionIR_t*)
+527:   -- TableEntry_keyset_simple_ok:
+528:       TC TBLC |- matchKey_h '@' simpleKeysetExpression_h
+529:                : TBLS_1 simpleKeysetExpressionIR_h
+530:   -- if TBLS_2 = $join_tableEntryState(TBLS_0, TBLS_1)
+531:   -- TableEntry_keysets_simple_ok:
+532:       TC TBLC TBLS_2 |- matchKey_t* '@' simpleKeysetExpression_t*
+533:                       : TBLS_3 simpleKeysetExpressionIR_t*
+
+B027 $is_tableKeysProperty | roots=$is_tableKeysProperty
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+942: dec $is_tableKeysProperty(tableProperty) : bool
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+943: def $is_tableKeysProperty(KEY '=' `{ _ `}) = true
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+944: def $is_tableKeysProperty(_) = false
+945:   -- otherwise
+
+B028 $is_tableActionsProperty | roots=$is_tableActionsProperty
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+947: dec $is_tableActionsProperty(tableProperty) : bool
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+948: def $is_tableActionsProperty(ACTIONS '=' `{ _ `}) = true
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+949: def $is_tableActionsProperty(_) = false
+950:   -- otherwise
+
+B029 $is_tableDefaultActionProperty | roots=$is_tableDefaultActionProperty
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+952: dec $is_tableDefaultActionProperty(tableProperty) : bool
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+953: def $is_tableDefaultActionProperty(_ _ tableCustomName _ ';') = true
+954:   -- if "default_action" = $tableCustomName(tableCustomName)
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+955: def $is_tableDefaultActionProperty(_) = false
+956:   -- otherwise
+
+B030 $insert_NoAction_tablePropertyIR | roots=$insert_NoAction_tablePropertyIR
+declaration | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+958: dec $insert_NoAction_tablePropertyIR(
+959:     tableContext,
+960:     tablePropertyIR*)
+961:   : (tableContext, tablePropertyIR*)
+clause 0  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+963: def $insert_NoAction_tablePropertyIR(TBLC, eps) = (TBLC, eps)
+clause 1  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+964: def $insert_NoAction_tablePropertyIR(
+965:     TBLC_0,
+966:     tablePropertyIR_h :: tablePropertyIR_t*)
+967:   = (TBLC_1, tablePropertyIR_h_updated :: tablePropertyIR_t*)
+968:   ---- ;; check that NoAction is not already present in actions
+969:   -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h
+970:   -- if (tableActionReferenceIR
+971:       = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*
+972:   -- if tableActionReferenceIR_NoAction = ('.' "NoAction") eps `( eps `)
+973:   -- if ~(tableActionReferenceIR_NoAction <- tableActionReferenceIR*)
+974:   ---- ;; insert NoAction to table context and table properties
+975:   -- if TBLC_1 = $add_action_tbl(TBLC_0, '.' "NoAction", eps, eps)
+976:   -- if tableActionIR_NoAction
+977:       = _EMPTY tableActionReferenceIR_NoAction '#' `( eps ',' eps `) ';'
+978:   -- if tablePropertyIR_h_updated
+979:       = ACTIONS '=' `{ tableActionIR* ++ [ tableActionIR_NoAction ] `}
+clause 2  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+980: def $insert_NoAction_tablePropertyIR(
+981:     TBLC_0,
+982:     tablePropertyIR_h :: tablePropertyIR_t*)
+983:   = (TBLC_0, tablePropertyIR_h :: tablePropertyIR_t*)
+984:   ---- ;; check that NoAction is already present in actions
+985:   -- if ACTIONS '=' `{ tableActionIR* `} = tablePropertyIR_h
+986:   -- if (tableActionReferenceIR
+987:       = $tableActionReferenceIR_of_tableActionIR(tableActionIR))*
+988:   -- if tableActionReferenceIR_NoAction = ('.' "NoAction") eps `( eps `)
+989:   -- if (tableActionReferenceIR_NoAction <- tableActionReferenceIR*)
+clause 3  | spectec/specs/p4/5-typing/5.14.1-typing-control-table.spectec
+990: def $insert_NoAction_tablePropertyIR(
+991:     TBLC_0,
+992:     tablePropertyIR_h :: tablePropertyIR_t*)
+993:   = (TBLC_1, tablePropertyIR_h :: tablePropertyIR_t_updated*)
+994:   -- if ~(tablePropertyIR_h <: tableActionsPropertyIR)
+995:   -- if (TBLC_1, tablePropertyIR_t_updated*)
+996:       = $insert_NoAction_tablePropertyIR(
+997:           TBLC_0, tablePropertyIR_t*)
+
+B031 ControlLocalDecls_ok | roots=ControlLocalDecls_ok
+declaration | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+66: relation ControlLocalDecls_ok:
+67:   typingContext |- controlLocalDeclaration*
+68:                  : typingContext controlLocalDeclarationIR*
+69:   hint(input %0 %1)
+70:   hint(prose_in "typing" %1#", under context" %0)
+71:   hint(prose_out "the updated context" %2 "and the typed control local declarations" %3)
+clause 0 nil | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+74: rule ControlLocalDecls_ok/nil:
+75:   TC |- eps : TC eps
+clause 1 cons | spectec/specs/p4/5-typing/5.14.2-typing-control-declaration.spectec
+77: rule ControlLocalDecls_ok/cons:
+78:   TC_0 |- controlLocalDeclaration_h :: controlLocalDeclaration_t*
+79:         : TC_2 (controlLocalDeclarationIR_h :: controlLocalDeclarationIR_t*)
+80:   -- ControlLocalDecl_ok: TC_0 |- controlLocalDeclaration_h
+81:                                 : TC_1 controlLocalDeclarationIR_h
+82:   -- ControlLocalDecls_ok: TC_1 |- controlLocalDeclaration_t*
+83:                                  : TC_2 controlLocalDeclarationIR_t*

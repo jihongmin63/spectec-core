@@ -1,0 +1,11 @@
+relation ReplayProbe:
+  nat |- store value
+  hint(input %0)
+rule ReplayProbe:
+  n |- STO value
+  -- Expr_inst:
+      GLOBAL $empty_instContext $empty_store
+        |- ((8 W 171 '#' `( BIT `< 8 `> CTK `)) `[
+             (D 3 '#' `( INT CTK `)) ':'
+             (D 1 '#' `( INT CTK `)) `]) '#' `( BIT `< 3 `> CTK `)
+        : STO value

@@ -1,0 +1,40 @@
+{
+  "verified_at_kst": "2026-12-08T18:24:33.279833+09:00",
+  "complete": true,
+  "root_count": 650,
+  "function_roots": 498,
+  "relation_roots": 152,
+  "original_source_symbols": 578,
+  "source_clause_occurrences": 2438,
+  "all_prepared_clause_regions_match_original_el": true,
+  "mapping_classes": {
+    "preparation_renamed": 89,
+    "direct": 531,
+    "sanitized": 30
+  },
+  "empty_roots": [
+    "ExternFunctionCall_eval_lctk",
+    "$init_objectState"
+  ],
+  "historical_source_files_verified": 79,
+  "export_index_order_and_population_equal": true,
+  "protected_executables_unchanged": 3,
+  "pilot_manifest_unchanged": true,
+  "harness_identity": {
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_audit/dune": "5ac57a8e2897a4f229c7fbfc8a16cede3a03e953183370fbe304389687bea8ce",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/replay_audit/source_map.ml": "76778646b0abcf45d653d7f13494cb9903bedd8efe5ce738e1f84fe2475d4655",
+    "sweeps/termination-pre-fix-20261208/candidate-8b5bb4d5/spectec/_build/default/replay_audit/source_map.exe": "b42b71ceadc3dfbf841761b6743c711c9c5ce2af9129c288e5d102367dd966ea"
+  },
+  "output_sha256": {
+    "raw-il-source-map.json": "96b7fae983ff6c63e592dc7a2e037be9500213c5ad55b0bef7752c4ef99b4a8a",
+    "source-map.json": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+    "roots.tsv": "83f366e4afc896628bd90fb99cfa613f717de30b20d8d31d2ef750f397403bfb",
+    "clauses.tsv": "30b08cbc3008b72b888779edced0fce5a9ade4334af72c32d12e78faca6f62e6",
+    "source-files.json": "0660a6d9f1c10b829362bb3f760242dceeaf727e7ded2f52a613c1e8be2af5e3"
+  },
+  "limitations": [
+    "Mapping inputs only; no manual source diagnosis or solver execution.",
+    "Specializations share the original declaration and clause locations; this does not make specialized bodies textually identical.",
+    "Source positions are historical Common.Source regions, including their original parser bounds."
+  ]
+}

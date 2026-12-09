@@ -1,0 +1,224 @@
+{
+  "verified_at_kst": "2026-12-08T18:13:17.873951+09:00",
+  "checks": {
+    "captured_hash:pr-287-metadata.json": true,
+    "captured_hash:pr-287-files.json": true,
+    "captured_hash:pr-287-commits.json": true,
+    "captured_hash:pr-292-metadata.json": true,
+    "captured_hash:pr-292-files.json": true,
+    "captured_hash:pr-292-commits.json": true,
+    "captured_hash:pr-293-metadata.json": true,
+    "captured_hash:pr-293-files.json": true,
+    "captured_hash:pr-293-commits.json": true,
+    "captured_hash:pr-287-before-numerics.ml": true,
+    "captured_hash:pr-287-after-numerics.ml": true,
+    "captured_hash:pr-292-before-0.0-stdlib.watsup": true,
+    "captured_hash:pr-292-after-0.0-stdlib.watsup": true,
+    "local_decoder_direct_parent": true,
+    "local_strip_direct_parent": true,
+    "pr287_merged": true,
+    "pr292_closed_unmerged": true,
+    "pr293_open_unmerged": true,
+    "pr292_pr293_same_head": true,
+    "pr292_pr293_same_single_commit": true,
+    "pr292_pr293_all_six_file_patches_identical": true,
+    "decoder_before_function_equal_without_comments_and_whitespace": true,
+    "decoder_after_function_equal_without_comments_and_whitespace": true,
+    "strip_before_entire_file_byte_identical": true,
+    "strip_after_entire_file_byte_identical": true,
+    "candidate_and_decoder_fix_stdlib_identical": true,
+    "decoder_local_change_only_native_and_analysis_builtin": true,
+    "strip_local_change_only_stdlib": true,
+    "pr287_separate_unsigned_negation_fix": true,
+    "analysis_builtin_has_positive_guard": true,
+    "analysis_builtin_has_nonpositive_base": true,
+    "existing_embedding_count_152_plus_1_plus_1": true,
+    "existing_embeddings_all_verified": true,
+    "pr287_initial_and_fresh_identity_status_match": true,
+    "pr292_initial_and_fresh_identity_status_match": true,
+    "pr293_initial_and_fresh_identity_status_match": true
+  },
+  "all_checks_passed": true,
+  "local_chain": [
+    "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+    "442054eeb388b11554173f4f23a9f43db15aa92f",
+    "87ec9d376ae74dd23e4cc79ac8f407e92c16a768"
+  ],
+  "pull_requests": {
+    "287": {
+      "html_url": "https://github.com/kaist-plrg/p4-spectec/pull/287",
+      "state": "closed",
+      "merged": true,
+      "merge_commit_sha": "efbb2fb2e62e32cee774ef0c307d84123dc16f37",
+      "head": "dc6b65833b78059043e2c9b78a53a4aa15497077",
+      "commit_parent": "eb628bf1417bde6f5b9382ed9014b676c03649e3",
+      "created_at_kst": "2026-08-21T10:23:45+09:00",
+      "merged_at_kst": "2026-08-22T21:08:06+09:00"
+    },
+    "292": {
+      "html_url": "https://github.com/kaist-plrg/p4-spectec/pull/292",
+      "state": "closed",
+      "merged": false,
+      "merge_commit_sha": "66a9bdbe4a6014533cb51dc29a47f1f3f63e9c71",
+      "head": "f0a19eb40b9261570d4bfe02464989247fe9350c",
+      "commit_parent": "da36ac3c434cd291940293a63da64544307730a3",
+      "created_at_kst": "2026-09-04T14:56:29+09:00",
+      "merged_at_kst": null
+    },
+    "293": {
+      "html_url": "https://github.com/kaist-plrg/p4-spectec/pull/293",
+      "state": "open",
+      "merged": false,
+      "merge_commit_sha": null,
+      "head": "f0a19eb40b9261570d4bfe02464989247fe9350c",
+      "commit_parent": "da36ac3c434cd291940293a63da64544307730a3",
+      "created_at_kst": "2026-09-05T19:11:37+09:00",
+      "merged_at_kst": null
+    }
+  },
+  "decoder_function_comparison": {
+    "before": {
+      "local_commit": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+      "local_path": "spectec/targets/p4/builtins/numerics.ml",
+      "local_file_sha256": "41e12eb3ec06fb2ed9857b8873bc3f814c35fbefa7050ad7db3e9117f182f973",
+      "remote_file": "pr-287-before-numerics.ml",
+      "remote_file_sha256": "4a2855c29e72f8aea119016e3011bf04a455a5ae59bede14e8da67bf7b0dc95f",
+      "normalized_function_sha256": "f51d836691b17a387c38c03b9e71767914a41aafc6c71a413f485b1b4af5617d"
+    },
+    "after": {
+      "local_commit": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "local_path": "spectec/targets/p4/builtins/numerics.ml",
+      "local_file_sha256": "a112847fa5f369f3c02a2c02448dd3fd28cb2ad85561b864047cecfa1d0d1f56",
+      "remote_file": "pr-287-after-numerics.ml",
+      "remote_file_sha256": "88837cbf8fe587b6c7eeea9280fa07bf6ab67cb2d4a02398f610c4f4a9348cfd",
+      "normalized_function_sha256": "ec61b8896461c89614253f7359a73962ca466ebd17777e3d9d0e653852f35059"
+    }
+  },
+  "strip_file_comparison": {
+    "before": {
+      "local_commit": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "local_path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "remote_file": "pr-292-before-0.0-stdlib.watsup",
+      "sha256": "547086fd30c3a3dc33447baaa4ca85af5bf8364292ef4bd277eb84a235702d54",
+      "git_blob_sha1": "091b26015ed63805afd3d74c9765d0ac918bd9c3"
+    },
+    "after": {
+      "local_commit": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "local_path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "remote_file": "pr-292-after-0.0-stdlib.watsup",
+      "sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48",
+      "git_blob_sha1": "e70894521bd3cd65ea5d8f628daa7de2f219319f"
+    }
+  },
+  "witness_linkage": {
+    "bitstr_to_int": {
+      "pr_numbers": [
+        287
+      ],
+      "local_fix": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "embedding_count": 152,
+      "existing_replay_evidence": {
+        "before": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/bitstr_to_int-before-trs-replay.json",
+          "sha256": "d1481a02134468aa8b691e09c7695127aaf12acc2e5534041ffa20fe9b9496af",
+          "result": "verified_nonempty_cycle",
+          "steps": 91,
+          "start": "d_bitstr_to_int(int_pos(bzero), int_pos(bzero))",
+          "target": null,
+          "limitation": null
+        },
+        "after": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/bitstr_to_int-after-trs-replay.json",
+          "sha256": "03f232c12ce31c4b5d9d1ed11dedd9cb69dc20bdf38f9dc2df3a4a659ecca3fe",
+          "result": "verified_rewrite_path",
+          "steps": 7,
+          "start": "d_bitstr_to_int(int_pos(bzero), int_pos(bzero))",
+          "target": "int_pos(bzero)",
+          "limitation": null
+        }
+      }
+    },
+    "strip_prefix_rec": {
+      "pr_numbers": [
+        292,
+        293
+      ],
+      "local_fix": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "embedding_count": 1,
+      "existing_replay_evidence": {
+        "before": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_prefix_rec-before-trs-replay.json",
+          "sha256": "fb6296f0b11bf584fc454cb44eb743620ba21d4f38b0a26caf3b77e4a4c7173c",
+          "result": "verified_nonempty_cycle",
+          "steps": 33,
+          "start": "d_strip_prefix_rec(cons(chr_120, nil), nil)",
+          "target": null,
+          "limitation": null
+        },
+        "after": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_prefix_rec-after-trs-replay.json",
+          "sha256": "0a1159b6e6ada381d192dd8a5e80385a5a0c751865bf2c0142b3a17954e91b12",
+          "result": "not_found",
+          "steps": 0,
+          "start": "d_strip_prefix_rec(cons(chr_120, nil), nil)",
+          "target": "cons(chr_120, nil)",
+          "limitation": "Historical analysis fallback contains ruleless nested isStuckHead; no target-return path found with this strategy. Full-spec interpreter repair is verified separately. Do not claim general source/TRS correspondence."
+        }
+      }
+    },
+    "strip_suffix_rec": {
+      "pr_numbers": [
+        292,
+        293
+      ],
+      "local_fix": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "embedding_count": 1,
+      "existing_replay_evidence": {
+        "before": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_suffix_rec-before-trs-replay.json",
+          "sha256": "ae74ddd0dfadeefec519dac24ff6d0675c6b15a130120ed4fcddf457f6d807cf",
+          "result": "verified_nonempty_cycle",
+          "steps": 76,
+          "start": "d_strip_suffix_rec(cons(chr_120, nil), nil)",
+          "target": null,
+          "limitation": null
+        },
+        "after": {
+          "path": "sweeps/termination-pre-fix-20261208/witnesses/strip_suffix_rec-after-trs-replay.json",
+          "sha256": "5e9ce143cbe142c24b482720dae628cc91acfa566d331b74356194ec19ceed0c",
+          "result": "not_found",
+          "steps": 0,
+          "start": "d_strip_suffix_rec(cons(chr_120, nil), nil)",
+          "target": "cons(chr_120, nil)",
+          "limitation": "Historical analysis fallback contains ruleless nested isStuckHead; no target-return path found with this strategy. Full-spec interpreter repair is verified separately. Do not claim general source/TRS correspondence."
+        }
+      }
+    }
+  },
+  "existing_embedding_artifact": {
+    "path": "sweeps/termination-pre-fix-20261208/witnesses/full-input-cycle-embeddings.json",
+    "sha256": "17ede90e5ea4e52968144bde68cbd87edc418e6065304cf798c55b874ee25793",
+    "counts": {
+      "strip_prefix_rec": 1,
+      "strip_suffix_rec": 1,
+      "bitstr_to_int": 152
+    },
+    "scope": "Whole exported TRS, not source reachability from every root; separate from all six solver verdicts."
+  },
+  "counting": {
+    "termination_defect_families": 2,
+    "affected_helpers": 3,
+    "verified_exported_trs_slices": 154,
+    "excluded": "PR 287 unsigned negation range/wrapping bug is functional correctness, not counted as a termination defect.",
+    "duplicate_reports": "PRs 292 and 293 carry the same commit and patches; not independent defects."
+  },
+  "exact_first_discovery_commit": null,
+  "limitations": [
+    "Candidate 8b5bb4d5 predates the two local fixes, but postdates public PR 287 and its upstream merge.",
+    "A local repair commit or PR creation timestamp does not establish the exact first-discovery commit.",
+    "154 exported TRS slices containing verified cycles do not establish source-level reachability from every root or 154 independent bugs.",
+    "This audit reads existing witness artifacts; it does not rerun solvers or interpreters.",
+    "Fixed strip TRS target replay is not_found due to the documented historical isStuckHead analysis fallback limitation; native full-spec interpreter repair is separately observed.",
+    "Upstream PR 292 reports three suffix call sites in its own revision; local 8b5 has no nonrecursive caller of either _rec helper. Do not transfer upstream reachability claims to the local snapshot."
+  ]
+}

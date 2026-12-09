@@ -1,0 +1,569 @@
+{
+  "$join_flow": {
+    "calls_and_recursion": "자기호출 없음. RET/RET이면 RET, otherwise이면 CONT.",
+    "progress_measure": "유한한 두 clause.",
+    "boundary_cases": "RET/RET 및 한쪽 또는 양쪽 CONT.",
+    "overlap_observation": "otherwise가 특수 분기와 fallback을 명시적으로 구분한다.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_typeFrame": {
+    "calls_and_recursion": "id→varTypeIR에 특수화한 외부 empty_map 호출 한 번. 자기재귀 없음.",
+    "progress_measure": "상수 생성이며 재귀 입력 없음.",
+    "boundary_cases": "빈 map 자체가 반환값.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_typeDefEnv": {
+    "calls_and_recursion": "typeId→typeDefIR에 특수화한 외부 empty_map 호출 한 번. 자기재귀 없음.",
+    "progress_measure": "상수 생성이며 재귀 입력 없음.",
+    "boundary_cases": "빈 map 자체가 반환값.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_callableTypeDefEnv": {
+    "calls_and_recursion": "callableId→callableTypeDefIR에 특수화한 외부 empty_map 호출 한 번. 자기재귀 없음.",
+    "progress_measure": "상수 생성이며 재귀 입력 없음.",
+    "boundary_cases": "빈 map 자체가 반환값.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_constructorTypeDefEnv": {
+    "calls_and_recursion": "constructorId→constructorTypeDefIR에 특수화한 외부 empty_map 호출 한 번. 자기재귀 없음.",
+    "progress_measure": "상수 생성이며 재귀 입력 없음.",
+    "boundary_cases": "빈 map 자체가 반환값.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_typingContext": {
+    "calls_and_recursion": "네 empty 환경 helper로 GLOBAL/BLOCK/LOCAL 레코드를 만든다.",
+    "progress_measure": "고정된 유한 record 구성.",
+    "boundary_cases": "LOCAL.FRAMES는 빈 frame 하나를 담는 singleton.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$bound": {
+    "calls_and_recursion": "LOCAL 분기에서 bound(BLOCK,TC)에 한 번 자기호출. dom_map/union_set 사용.",
+    "progress_measure": "cursor 단계 LOCAL→BLOCK; BLOCK/GLOBAL은 재귀하지 않는다.",
+    "boundary_cases": "GLOBAL은 빈 bound; 빈 block/local map의 domain.",
+    "overlap_observation": "GLOBAL/BLOCK/LOCAL constructor로 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$enter_t": {
+    "calls_and_recursion": "empty_typeFrame을 LOCAL.FRAMES 앞에 붙임.",
+    "progress_measure": "자기재귀 없음; 출력 context 크기 증가와 반복 호출은 별개.",
+    "boundary_cases": "기존 frames가 eps여도 한 항 추가.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$exit_t": {
+    "calls_and_recursion": "현재 LOCAL.FRAMES를 head/tail로 해체하여 tail 반환.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 frames에는 해체 전제가 실패; 실패를 무한 실행과 구분.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_var_t": {
+    "calls_and_recursion": "각 cursor의 map domain 검사 및 add_map. GLOBAL은 unroll_typeIR도 호출.",
+    "progress_measure": "이 함수 안의 자기재귀 없음.",
+    "boundary_cases": "중복 id, main 이름, LOCAL frames eps가 전제 경계; GLOBAL main은 package 타입 조건.",
+    "overlap_observation": "세 cursor 패턴은 분리됨.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_vars_t": {
+    "calls_and_recursion": "head 쌍에 add_var_t를 적용한 뒤 두 tail로 자기호출.",
+    "progress_measure": "입력 id/varTypeIR 목록 길이 합이 2 감소. 증가한 TC 크기는 측도가 아님.",
+    "boundary_cases": "eps/eps 기저; 한쪽만 빈 입력은 성공 clause 없음. 중복 추가 실패도 별도 부분성.",
+    "overlap_observation": "두 목록 모두 빈 경우와 모두 cons인 경우 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_parameter_t": {
+    "calls_and_recursion": "방향이 _EMPTY인지에 따라 CTK/DYN varTypeIR을 만든 뒤 add_var_t 호출.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 방향과 IN/OUT/INOUT 등 비어 있지 않은 방향.",
+    "overlap_observation": "두 번째 clause의 direction≠_EMPTY가 첫 clause와 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_constructorParameter_t": {
+    "calls_and_recursion": "CTK varTypeIR을 만든 뒤 BLOCK의 add_var_t 호출.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "원래 direction은 유지하며 BLOCK 추가의 이름/중복 경계 상속.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_constructorParameters_t": {
+    "calls_and_recursion": "head에 add_constructorParameter_t, 나머지 tail로 자기호출.",
+    "progress_measure": "원래 parameter 목록 길이가 1 감소.",
+    "boundary_cases": "eps에서 TC 그대로; TC가 커져도 입력 tail은 감소.",
+    "overlap_observation": "eps/cons 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_typeDef_t": {
+    "calls_and_recursion": "cursor별 TYPE domain에 비소속 확인 후 add_map.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "중복 typeId면 전제 실패; 새 typeDef 자체를 재귀 분석하지 않음.",
+    "overlap_observation": "세 cursor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_typeDefs_t": {
+    "calls_and_recursion": "head typeId/typeDefIR을 추가한 뒤 두 tail로 자기호출.",
+    "progress_measure": "두 원래 입력 목록 길이 합이 2 감소.",
+    "boundary_cases": "eps/eps 기저; 길이 불일치 및 중복 항은 부분성 경계.",
+    "overlap_observation": "eps/eps와 cons/cons 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_typeParameters_t": {
+    "calls_and_recursion": "유한 typeId 목록으로 _NAME 목록을 만든 뒤 add_typeDefs_t 호출.",
+    "progress_measure": "같은 길이의 finite mapping과 add_typeDefs_t의 tail 감소.",
+    "boundary_cases": "빈 typeId 목록; 중복 typeId는 adder 전제.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_callableDef_overload_t": {
+    "calls_and_recursion": "GLOBAL 또는 BLOCK callable map의 전체 callableId 비소속 검사 후 추가.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "LOCAL 분기는 없음. 같은 이름이지만 다른 전체 id는 별도 domain 원소.",
+    "overlap_observation": "GLOBAL/BLOCK 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_callableDef_non_overload_t": {
+    "calls_and_recursion": "callableId에서 이름을 분리하고 domain 이름 목록에 비소속 확인 후 추가.",
+    "progress_measure": "유한 domain mapping; 자기재귀 없음.",
+    "boundary_cases": "LOCAL 분기 없음; 같은 이름의 다른 overload가 있어도 이름 검사 경계.",
+    "overlap_observation": "GLOBAL/BLOCK 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_constructorDef_t": {
+    "calls_and_recursion": "GLOBAL constructor map에서 전체 callableId 비소속 확인 후 추가.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "중복 전체 id에서 조건 실패.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_constructorDef_non_overload_t": {
+    "calls_and_recursion": "GLOBAL constructor domain의 이름 목록으로 중복 검사 후 추가.",
+    "progress_measure": "유한 domain mapping; 자기재귀 없음.",
+    "boundary_cases": "서로 다른 signature지만 같은 이름인 경우도 이름 검사에 걸릴 수 있음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_constructorDefs_t": {
+    "calls_and_recursion": "head constructor를 추가하고 두 tail로 자기호출.",
+    "progress_measure": "callableId/constructorDef 목록 길이 합 2 감소.",
+    "boundary_cases": "eps/eps 기저; 길이 불일치, 중복 domain의 부분성.",
+    "overlap_observation": "기저/cons 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_var_t": {
+    "calls_and_recursion": "BLOCK 실패면 GLOBAL, LOCAL 실패면 BLOCK으로 자기호출. dot 접두 이름은 곧바로 GLOBAL map.",
+    "progress_measure": "cursor 순위 LOCAL=2,BLOCK=1,GLOBAL=0. 외부 find_maps는 유한 frame 목록 의무.",
+    "boundary_cases": "미존재 lookup eps; 빈 local frames. TC를 변경하거나 frame을 늘리지 않음.",
+    "overlap_observation": "prefixedName constructor 및 cursor 분리; 성공 값과 eps 조건은 option 형태로 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_var_value_t": {
+    "calls_and_recursion": "find_var_t 결과에서 실제 value를 매칭.",
+    "progress_measure": "위 finder의 유한 cursor 단계에 위임; 자기재귀 없음.",
+    "boundary_cases": "미존재 variable 또는 default value eps면 성공 패턴 없음.",
+    "overlap_observation": "단일 clause; lookup 부분성과 반복을 구분.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_typeDef_t": {
+    "calls_and_recursion": "BLOCK→GLOBAL, LOCAL→BLOCK의 자기호출. dot 접두는 GLOBAL 조회.",
+    "progress_measure": "cursor 순위가 감소; TC 불변.",
+    "boundary_cases": "local TYPE를 typeDefEnv*로 매칭하여 find_maps에 전달하는 원문을 읽음; 조회 형태의 기능 문제는 이번 검토 범위 밖.",
+    "overlap_observation": "성공 typeDefIR와 eps 조회결과 분리; 이름 constructor/cursor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_callableDef_overloaded_t": {
+    "calls_and_recursion": "LOCAL→BLOCK, BLOCK에서 find_overloaded가 eps이면 GLOBAL로 자기호출. callTargetKey/getter 사용.",
+    "progress_measure": "cursor 단계 감소; 각 단계의 finite map overload 탐색은 외부 helper 의무.",
+    "boundary_cases": "여러 후보로 find_overloaded가 성공하지 않는 경우와 eps를 반환하는 경우는 구분. dot 접두 clause는 GLOBAL에만 있음.",
+    "overlap_observation": "성공 callResolution과 eps 분리; cursor와 이름 constructor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_callableDef_non_overloaded_t": {
+    "calls_and_recursion": "LOCAL→BLOCK, BLOCK eps→GLOBAL. dot 접두는 어떤 cursor에서도 GLOBAL 직접 조회.",
+    "progress_measure": "cursor 단계 감소.",
+    "boundary_cases": "외부 find_non_overloaded의 빈/단일/다중 후보 경계.",
+    "overlap_observation": "조회 성공 pair와 eps 분리; dot/_NAME 및 cursor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_constructorDef_overloaded_t": {
+    "calls_and_recursion": "dot 및 _NAME 모두 GLOBAL constructor map의 find_overloaded에 위임.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "argument 목록이 비거나 후보가 여러 개인 외부 matcher 경계.",
+    "overlap_observation": "prefixedName constructor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_local_return_type_t": {
+    "calls_and_recursion": "LOCAL.KIND의 여섯 구체 분기와 otherwise eps.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "ACTION/CONTROL_APPLY_METHOD는 VOID, 그 외 미해당 kind는 eps.",
+    "overlap_observation": "FUNCTION/EXTERN_FUNCTION/EXTERN_METHOD/ABSTRACT 등 kind 형태와 otherwise 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$empty_tableContext": {
+    "calls_and_recursion": "빈 KEYS/ACTIONS, DELTA=1, LARGEST_WINS=true, SIZE=0, CONST=true, MODE=NONE 구성.",
+    "progress_measure": "고정 record 생성.",
+    "boundary_cases": "빈 목록과 SIZE 0 초기값.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_key_tbl": {
+    "calls_and_recursion": "KEYS 뒤에 matchKey singleton을 append.",
+    "progress_measure": "자기재귀 없음; 외부/기본 append가 유한 목록 처리.",
+    "boundary_cases": "빈 KEYS 및 같은 이름 반복; 출력 증가 자체는 재귀 증거가 아님.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$add_action_tbl": {
+    "calls_and_recursion": "ACTIONS 뒤에 matchAction singleton을 append.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 ACTIONS와 중복 이름이 있는 목록.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$is_lpm_key": {
+    "calls_and_recursion": "tableKeyIR의 match kind를 is_lpm_key'에 전달.",
+    "progress_measure": "고정 한 단계 위임; 자기재귀 없음.",
+    "boundary_cases": "key의 expression/type 내용은 이 helper가 순회하지 않음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$is_lpm_key'": {
+    "calls_and_recursion": "문자열 lpm이면 true, otherwise false.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 문자열 및 lpm 이외 이름.",
+    "overlap_observation": "otherwise 명시.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$requires_priority": {
+    "calls_and_recursion": "tableKeyIR의 match kind를 requires_priority'에 전달.",
+    "progress_measure": "고정 한 단계 위임.",
+    "boundary_cases": "key payload를 순회하지 않음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$requires_priority'": {
+    "calls_and_recursion": "range/ternary/optional은 true, otherwise false.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "빈 이름 또는 다른 match kind.",
+    "overlap_observation": "서로 다른 literal과 otherwise 명시.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$update_mode_tbl": {
+    "calls_and_recursion": "finite key mapping, exists_, filter_, unroll_aliasType, width helper 호출; 직접재귀 없음.",
+    "progress_measure": "입력 key 목록의 유한 iteration.",
+    "boundary_cases": "빈 key이면 NONE; PRI key 존재 여부; non-PRI에서 lpm key가 정확히 하나인 패턴; 둘 이상은 성공 규칙이 없을 수 있음.",
+    "overlap_observation": "PRI exists와 나머지 not-exists가 분리. LPM singleton 조건과 NONE의 no-lpm 조건도 의미상 분리하되 외부 helper 일관성이 전제.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_action": {
+    "calls_and_recursion": "ACTIONS를 find_action'에 전달.",
+    "progress_measure": "find_action'의 tail 감소에 위임.",
+    "boundary_cases": "빈 ACTIONS.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$find_action'": {
+    "calls_and_recursion": "head 이름이 맞으면 반환, 다르면 tail로 자기호출.",
+    "progress_measure": "matchAction 목록 길이 1 감소.",
+    "boundary_cases": "eps→eps; 중복 이름은 첫 일치에서 멈춤.",
+    "overlap_observation": "head 일치 패턴과 prefixedName_h≠prefixedName 조건으로 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$set_priorities_of_tableEntryListIR": {
+    "calls_and_recursion": "NONE/LPM/PRI 분기. PRI 비어 있지 않은 입력은 첫 항 처리 후 prime helper에 tail 전달.",
+    "progress_measure": "원래 entry 목록 길이와 main→prime 단계. priority 수치는 측도로 사용하지 않음.",
+    "boundary_cases": "NONE은 명시 priority 없음; LPM은 각 state가 LPM이고 entry와 iteration 정렬 필요. PRI eps 기저. SIZE=0, DELTA=0, 계산 n이 nat에 맞지 않는 경우는 조건/타입 경계.",
+    "overlap_observation": "MODE 분리. PRI 첫 priority eps와 present literal 분리; present branch는 CONST=false 추가 조건.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$set_priorities_of_tableEntryListIR'": {
+    "calls_and_recursion": "priority 없음이면 n_last±delta, 있으면 literal 변환 후 head 갱신하고 tail 자기호출.",
+    "progress_measure": "tableEntryIR 목록 길이 1 감소. n_last는 증가/불변일 수 있음.",
+    "boundary_cases": "eps 기저; DELTA=0, smallest-wins 증가, largest-wins에서 음수 계산 가능성은 nat 매칭 경계이며 반복 원인으로 보지 않음.",
+    "overlap_observation": "head priority eps와 present constructor 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$set_priority_of_tableEntryIR": {
+    "calls_and_recursion": "기존 priority 위치에 PRIORITY=(D n)을 넣어 record 항 재구성.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "n=0 및 큰 n 모두 고정 재구성.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$join_tableEntryState": {
+    "calls_and_recursion": "NON_LPM/LPM 조합 세 가지에 직접 결과.",
+    "progress_measure": "자기재귀 없음.",
+    "boundary_cases": "LPM/LPM 조합의 성공 clause가 없음; 부분성은 비종료가 아님.",
+    "overlap_observation": "세 constructor 쌍은 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$tableEntry_lpm_prefix": {
+    "calls_and_recursion": "value와 초기 prefix 0을 prime helper에 전달.",
+    "progress_measure": "prime helper의 width 감소에 위임.",
+    "boundary_cases": "W 형식 외 value에 대한 prime 성공 clause 없음.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$tableEntry_lpm_prefix'": {
+    "calls_and_recursion": "w>0일 때 w−1 W 새 n으로 자기호출. 홀수이면 prefix+1, 짝수이면 prefix=0인 패턴에서만 진행.",
+    "progress_measure": "nat bit width w가 정확히 1 감소. prefix는 증가해도 측도가 아님.",
+    "boundary_cases": "w=0은 모든 n/prefix에서 종료. prefix>0인데 n 짝수이면 규칙 없음. w>0의 odd/even 산술 경계.",
+    "overlap_observation": "w=0/w>0 분리; odd와 even 조건 분리. 유한 폭을 처리하는 부분 함수 관찰.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "Type_wf": {
+    "calls_and_recursion": "26개 rule 전부 읽음. TYPEDEF/TYPE/list/tuple/field/object/set/metadata의 원래 하위 항으로 재귀. EXTERN→CallableTypeDef_wf→CallableType_wf→Parameter/ReturnType_wf→Type_wf 상호호출.",
+    "progress_measure": "원래 finite type AST/forest 크기와 helper wrapper 단계. B 집합 크기는 감소할 필요 없음.",
+    "boundary_cases": "NAME은 B membership만 검사하고 환경을 따라 타입을 펼치지 않음. 빈 tuple/field/parameter 목록; duplicate names는 distinct_ 조건.",
+    "overlap_observation": "constructor/type category별 규칙. non-default/default라는 label이 SEQ와 RECORD에 각각 재사용되므로 label만으로 coverage를 dedup하면 안 됨. nestable fallback 결정성은 별도 후보.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "TypeDef_wf": {
+    "calls_and_recursion": "type parameter getter로 명시/암시 binder를 모아 distinct_ 확인, B 확장 후 base type에 Type_wf 호출.",
+    "progress_measure": "정의 wrapper→원래 base type의 finite 구조; B 증가는 진행측도 아님.",
+    "boundary_cases": "빈 binder 목록/중복 binder. getter가 만든 base가 원래 본문임은 외부 정의 의무.",
+    "overlap_observation": "단일 relation rule.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "ParameterType_wf": {
+    "calls_and_recursion": "두 rule 모두 원래 parameter type에 Type_wf와 unroll_typeIR. default rule은 방향 및 optional annotation 추가 검사.",
+    "progress_measure": "parameter wrapper 제거 후 원래 type subtree.",
+    "boundary_cases": "initializer eps/실제 initializer; direction=_EMPTY/IN 등. synthesized/type category guard 실패는 부분성.",
+    "overlap_observation": "eps와 typed parameterInitializerIR 형태로 분리하되 정확한 option elaboration을 전제로 함.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "ReturnType_wf": {
+    "calls_and_recursion": "동일 type에 Type_wf 후 unroll_typeIR로 반환 타입 제한.",
+    "progress_measure": "ReturnType_wf→Type_wf라는 유한 단계 후 원래 AST 감소.",
+    "boundary_cases": "INT/synthesized/object 제외 guard; alias wrapper.",
+    "overlap_observation": "단일 rule.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "CallableType_wf": {
+    "calls_and_recursion": "9개 rule. parameter 목록의 ParameterType_wf와 ReturnType_wf, 방향/nestable helpers를 호출. Type_wf의 extern method 경로와 상호호출.",
+    "progress_measure": "원래 callable payload의 parameter/return type 하위 구조; 유한 목록.",
+    "boundary_cases": "빈 params, optional/default 검사, ABSTRACT 여부. TABLE_APPLY rule은 전제 없는 기저로 읽음.",
+    "overlap_observation": "callable constructor/ABSTRACT 표기로 분리. helper nestable의 fallback 겹침은 후속 의무.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "CallableTypeDef_wf": {
+    "calls_and_recursion": "binder distinct_와 B union 후 추출한 base callable을 CallableType_wf로 검사.",
+    "progress_measure": "binder/definition wrapper 단계 후 원래 callable body 크기.",
+    "boundary_cases": "빈 또는 중복 binder; B가 커져도 body를 새로 확장하여 반복하지 않음.",
+    "overlap_observation": "단일 rule; base getter는 외부 의무.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "ConstructorParameterType_wf": {
+    "calls_and_recursion": "direction=_EMPTY인 원래 parameter를 ParameterType_wf로 전달.",
+    "progress_measure": "같은 항에서 helper 단계 감소, 이후 type child로 진행.",
+    "boundary_cases": "방향이 비어 있지 않으면 전제 실패.",
+    "overlap_observation": "단일 rule.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "ConstructorType_wf": {
+    "calls_and_recursion": "5개 rule 모두 object type에 Type_wf; table 이외는 constructor parameter 목록 검사. unroll_typeIR 결과의 객체 종류로 분기.",
+    "progress_measure": "원래 constructor의 param/type 하위 구조와 helper 단계.",
+    "boundary_cases": "TABLE branch params=eps; 다른 branch empty params 가능. alias를 unroll한 객체 형태가 경계.",
+    "overlap_observation": "lhs는 여러 rule에서 같은 CONSTRUCTOR 형태지만 extern/parser/control/table/package 결과 category guard로 분리됨; unroll 결정성/종료성은 외부 의무.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "ConstructorTypeDef_wf": {
+    "calls_and_recursion": "원문 binder/params/object를 해체하고 definable 검사, B union 후 binder가 없는 CONSTRUCTOR 항을 ConstructorType_wf로 검사.",
+    "progress_measure": "정의 binder wrapper 제거 후 같은 finite params/object payload. B의 크기는 측도 아님.",
+    "boundary_cases": "중복/빈 binder와 definable 객체 조건.",
+    "overlap_observation": "단일 rule; definable fallback의 문법상 겹침은 후속 후보.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$directionless_trailing": {
+    "calls_and_recursion": "유한 direction 목록을 rev_한 뒤 prime helper 호출.",
+    "progress_measure": "finite reverse 및 prime의 tail 감소.",
+    "boundary_cases": "빈 목록.",
+    "overlap_observation": "단일 clause.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$directionless_trailing'": {
+    "calls_and_recursion": "true/_EMPTY이면 true 유지하며 tail; false/_EMPTY면 즉시 false; nonempty 방향이면 false 상태로 tail.",
+    "progress_measure": "direction 목록 길이가 매 재귀마다 1 감소.",
+    "boundary_cases": "eps는 어떤 bool에서도 true. bool 상태는 단조 여부보다 유한 목록이 핵심.",
+    "overlap_observation": "eps/cons, true/false, direction_h≠_EMPTY 조건이 분리.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  },
+  "$nestable_typedef": {
+    "calls_and_recursion": "BOOL/ERROR/STRING/integer/name/new/data 및 네 객체 category true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "base/object category와 다른 type의 fallback",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_new": {
+    "calls_and_recursion": "BOOL/BIT/INT/name/new true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "integer 폭 0 및 name/new 형태",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_list": {
+    "calls_and_recursion": "BOOL/ERROR/MATCH_KIND/STRING/integer/name/new/data true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "유한 alias chain 및 대상 밖 타입",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_tuple": {
+    "calls_and_recursion": "BOOL/ERROR/BIT/INT/VARBIT/name/new/tuple/stack/struct/header/union/enum true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "tuple 자체 내부는 여기서 순회하지 않고 Type_wf가 별도 검사",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_headerStack": {
+    "calls_and_recursion": "name/header/union true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "stack 길이 또는 header 내부는 이 helper가 검사하지 않음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_header": {
+    "calls_and_recursion": "BOOL/INT/BIT/VARBIT/name/new/serializable enum true; TYPEDEF 자기호출; STRUCT fields에 nestable_struct_in_header.",
+    "progress_measure": "원래 type AST 하위 구조와 helper 단계가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 struct field 목록의 forall_; VARBIT은 직접 허용되지만 nested helper와 구분",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_struct_in_header": {
+    "calls_and_recursion": "BOOL/INT/BIT/name/new/serializable enum true; TYPEDEF 및 STRUCT field들로 자기호출.",
+    "progress_measure": "원래 type AST/field forest 크기가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 struct field 목록; VARBIT 구체 true clause 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_headerUnion": {
+    "calls_and_recursion": "name/new/header true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "header 내부 구조는 여기서 직접 검사하지 않음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_enum_serializable": {
+    "calls_and_recursion": "INT/BIT/name true; TYPEDEF 자기호출, TYPE 내부는 nestable_new_in_enum_serializable로 전달.",
+    "progress_measure": "원래 wrapper 하위 항 및 helper 단계가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "TYPE wrapper와 TYPEDEF wrapper를 별도로 읽음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_new_in_enum_serializable": {
+    "calls_and_recursion": "INT/BIT/name/new true; TYPEDEF 내부 자기호출.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "newTypeIR은 true 기저이며 TYPE 내부를 여기서 다시 순회하지 않음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_set": {
+    "calls_and_recursion": "BOOL/ERROR/INT/BIT/name/new/enum true; TYPEDEF 자기호출, TUPLE/SEQ 자식에 각각 tuple/sequence helper.",
+    "progress_measure": "원래 AST/forest 크기와 helper 단계가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 TUPLE/SEQ의 forall_; name은 환경 확장 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_tuple_in_set": {
+    "calls_and_recursion": "BOOL/INT/BIT/name/new/enum true; TYPEDEF와 TUPLE 자식으로 자기호출.",
+    "progress_measure": "원래 AST 및 유한 tuple 목록가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 TUPLE의 forall_; SEQ에 별도 성공 clause 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_sequence_in_set": {
+    "calls_and_recursion": "BOOL/INT/BIT/name/new/enum true; TYPEDEF, TUPLE/SEQ 자식으로 자기호출.",
+    "progress_measure": "원래 AST 및 tuple/sequence 목록가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 TUPLE/SEQ; 생성 출력은 재귀 입력이 아님",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_action": {
+    "calls_and_recursion": "INT/object/synthesized false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "INT와 BIT/INT<w> category 구분; 객체·synthesized 경계",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_definedFunction": {
+    "calls_and_recursion": "object/synthesized false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 parameter 목록일 때 이 helper 호출 iteration 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_externFunction": {
+    "calls_and_recursion": "parser/control/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "extern object는 구체 false category에 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_externMethod": {
+    "calls_and_recursion": "parser/control/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "ABSTRACT 여부는 호출 관계에서 처리",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_parserApplyMethod": {
+    "calls_and_recursion": "parser/control/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "빈 params는 호출 관계의 iteration 기저",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_controlApplyMethod": {
+    "calls_and_recursion": "parser/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "control object는 구체 false category에 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_constructor_extern": {
+    "calls_and_recursion": "parser/control/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "extern object와 finite alias chain",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_constructor_parser": {
+    "calls_and_recursion": "control/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "parser object는 구체 false category에 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_constructor_control": {
+    "calls_and_recursion": "parser/package/table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "control object는 구체 false category에 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_constructor_package": {
+    "calls_and_recursion": "table object false; TYPEDEF 내부 자기호출; 최종 wildcard true.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "다른 객체 category는 최종 true에 도달할 수 있음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$definable_constructor": {
+    "calls_and_recursion": "extern/parser/control/package object true; TYPEDEF 내부 자기호출; 최종 wildcard false.",
+    "progress_measure": "TYPEDEF wrapper 수가 재귀 단계에서 감소한다. 유한하고 타입이 맞는 원문 항에 대한 후보 측도이다.",
+    "boundary_cases": "table object는 구체 true category에 없음",
+    "overlap_observation": "마지막 (_) clause에 명시적 otherwise가 없으며 앞선 구체/재귀 패턴과 문법상 겹친다.",
+    "followup": "원문 dispatch 및 생성 guard를 확인하고 실제 두 경로의 유한 증인을 확보하기 전 비합류로 분류하지 않는다. fallback 때문에 종료성 자체가 실패한다고도 추론하지 않는다."
+  },
+  "$nestable_struct": {
+    "calls_and_recursion": "같은 typeIR을 nestable_tuple에 위임.",
+    "progress_measure": "struct helper→tuple helper 단계 감소; tuple의 alias 제거를 상속.",
+    "boundary_cases": "빈 struct field는 호출 관계에서 처리; 이 helper는 한 타입만 전달.",
+    "overlap_observation": "단일 clause이며 자기 wildcard fallback은 없음. 호출된 nestable_tuple의 후보는 별도 참조.",
+    "followup": "외부 helper와 생성 TRS의 의미는 별도 의무이다. 유한 증인 없이 새 비종료·비합류를 주장하지 않는다."
+  }
+}

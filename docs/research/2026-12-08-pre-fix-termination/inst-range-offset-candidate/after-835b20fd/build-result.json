@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/root/spectec-core/docs/research/2026-12-08-pre-fix-termination/inst-range-offset-candidate/after-835b20fd/build-time.txt",
+    "opam",
+    "exec",
+    "--switch=spectecx",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/root/spectec-core/sweeps/termination-pre-fix-20261208/supplemental-range-offset/fixed-835b20fd",
+    "-j2",
+    "spectec/replay_after/main.exe",
+    "--ignore-promoted-rules"
+  ],
+  "started_kst": "2026-12-08T19:22:32.899674+09:00",
+  "finished_kst": "2026-12-08T19:22:40.416238+09:00",
+  "elapsed_seconds": 7.516561404336244,
+  "exit_code": 0,
+  "monitor_affinity": [
+    14,
+    15,
+    30,
+    31
+  ],
+  "samples": 30,
+  "sample_interval_seconds": 0.25,
+  "peak_sampled_process_tree_rss_bytes": 386801664,
+  "minimum_system_MemAvailable_kib": 75853364,
+  "max_child_affinity_is_within_requested": true,
+  "memory_scope": "sampled aggregate build process tree RSS; shared pages may be double-counted. time -v separately gives maximum RSS."
+}

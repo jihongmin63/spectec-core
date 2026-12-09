@@ -1,0 +1,12 @@
+{
+  "frozen_at_kst": "2026-12-08T19:26:13.021886+09:00",
+  "after_manifest_sha256": "17c595ba19aef1456e5e90b08ced8dec2c2d66f78351d10475f46595a4a1c88c",
+  "phase1_manifest_sha256": "d13882dd7d7d081dab65c0008a3a23a2bf57ca61bb4f26d07e7eb8250887081d",
+  "artifact_hashes_sha256": "75c5b37a4d35e2a64e07009bdc2a9392be2abda225006e3094df607e5b4bb03f",
+  "files": 31,
+  "checks_passed": 3344,
+  "native_runs_passed": 4,
+  "after_trs_generated": false,
+  "solver_runs": 0,
+  "source_defect_classification": "pending parent review"
+}

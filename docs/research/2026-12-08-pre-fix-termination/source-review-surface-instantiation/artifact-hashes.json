@@ -1,0 +1,101 @@
+{
+  "at_kst": "2026-12-08T19:06:10.526336+09:00",
+  "status": "completed prior source review; unconfirmed overlap candidate",
+  "files": [
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/README.txt",
+      "sha256": "1ff83990caca5f258ec35247ba0d7960eb14122a445b6773a6a117152f4f171c",
+      "bytes": 5074
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/assemble_review.py",
+      "sha256": "211655dc558816c67b39da32a75dcce009ae3819d90f0a2c89548e7e87e776e5",
+      "bytes": 7994
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/candidate-evidence-excerpts.txt",
+      "sha256": "704cc4d2952de578a2737942059b4c95b92c4644d8ecf7c1947e8e9460795c50",
+      "bytes": 13130
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/candidate-evidence-files.json",
+      "sha256": "18ab3134c5e3ac380872b6ec11a4d3ce6607ca7c35851f33c5d7e2b72f7219a5",
+      "bytes": 3879
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/candidate-static-verification.json",
+      "sha256": "1b98d955a89de7ec3404cd20c57db761c2f232506894c9cce5957d2f2413255e",
+      "bytes": 2789
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/clauses.tsv",
+      "sha256": "af8110c15d36390ce88689f9e5768f8432677c0653a9f3b181513db5b7c27b77",
+      "bytes": 72025
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/coverage.tsv",
+      "sha256": "970e444974c486e7c3bdb0722125888f206371330c29ec89508ad92a4ffbcaa8",
+      "bytes": 44315
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/functional-notes.txt",
+      "sha256": "ac0295ab4f31d4459928cf0c1813ec7443a60e6c1cb70091b1cd5d7f9d451d38",
+      "bytes": 2434
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/manual-notes.json",
+      "sha256": "604ae43d024b484243c8e75bbf1e518090e9b4931ae96d6eac56a9274c6729d0",
+      "bytes": 69681
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/overlap-candidate.json",
+      "sha256": "cc8971835ced1606add9c8d7ce7bec58637cc1a0019eb2235b3fa7c959915338",
+      "bytes": 1718
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/overlap-candidate.txt",
+      "sha256": "6cfc494170ff8089c9a5de0ec1dc03f69b270c71718dc207c1835cbe61e014c1",
+      "bytes": 4027
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/overlap-trs-lines.txt",
+      "sha256": "035b21fbd9ac24d9aba552671591dae9b48aaf568b1371a3979e7801beb12478",
+      "bytes": 4029
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/protected-after.json",
+      "sha256": "19a7d3388505a81c870e281deb6a395a3142f43386ff7c2124da98e62368d61b",
+      "bytes": 7238
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/protected-before.json",
+      "sha256": "b83828c71f1691c0f5f6f8d88addc961e5b08ab45c9dd4b8f825a407a738cc49",
+      "bytes": 7294
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/review.json",
+      "sha256": "b48a616e2b219e418fd006fefe1bdd7e61d416509519e00d28ddda0ee19cdf29",
+      "bytes": 816124
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/review.txt",
+      "sha256": "26c31636c8335ba50518ea22e07bdb0b30570d43f7cd435d61f5447785f6e560",
+      "bytes": 115708
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/scope.json",
+      "sha256": "2eebbd7385fab56d6486e4191ef7f76593380b65706ca1bae032f09949268a49",
+      "bytes": 975678
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/source-excerpts.txt",
+      "sha256": "c2ce18b674715d31e3282002e8a319c7e12696cc5de11fc7bfe220a3098d3042",
+      "bytes": 168925
+    },
+    {
+      "path": "docs/research/2026-12-08-pre-fix-termination/source-review-surface-instantiation/verification.json",
+      "sha256": "52f900b033eaefd3e10c7a1772fc6b6afff0338c0bda5e22c757b90bc06f494a",
+      "bytes": 113055
+    }
+  ]
+}

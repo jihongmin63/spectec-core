@@ -1,0 +1,55 @@
+{
+  "indexed_at_kst": "2026-12-08T19:18:27.916397+09:00",
+  "roots": 650,
+  "source_clause_occurrences": 2438,
+  "unique_source_clauses": 2247,
+  "groups": [
+    {
+      "directory": "source-review-aux-operations",
+      "roots": 108,
+      "source_clause_occurrences": 316,
+      "artifact_manifest_sha256": "47a2bc1bc4d32e756b2f1af7e6d69cac762ac037f80cc6701736850b10d09b4d",
+      "verified_artifacts": 12
+    },
+    {
+      "directory": "source-review-static-ir",
+      "roots": 145,
+      "source_clause_occurrences": 619,
+      "artifact_manifest_sha256": "5728a9d3d0f64f0afe090b2a7fd9f21a43d06c6f962e52f98f4ed4552932a1e8",
+      "verified_artifacts": 14
+    },
+    {
+      "directory": "source-review-surface-instantiation",
+      "roots": 124,
+      "source_clause_occurrences": 358,
+      "artifact_manifest_sha256": "5f6294dbae8137e523a1f4e123fc0fccdeaa0eb309807e2145e5fa0dfba44ee1",
+      "verified_artifacts": 19
+    },
+    {
+      "directory": "source-review-typing-context",
+      "roots": 81,
+      "source_clause_occurrences": 328,
+      "artifact_manifest_sha256": "4c91a61586de1d15fc5b7c165701bd7c300fbd405dc558d4b5b88498104d6cae",
+      "verified_artifacts": 15
+    },
+    {
+      "directory": "source-review-typing-table",
+      "roots": 31,
+      "source_clause_occurrences": 115,
+      "artifact_manifest_sha256": "d53919e07453f5631320162d25edd723438f42db541a9d37cdd416321f4f810a",
+      "verified_artifacts": 15
+    },
+    {
+      "directory": "source-review-typing-relations",
+      "roots": 161,
+      "source_clause_occurrences": 702,
+      "artifact_manifest_sha256": "20f88cf04957d861c39ef3761c603e1d2c64aff2f6ca4c614f97ebac775fa6dc",
+      "verified_artifacts": 11
+    }
+  ],
+  "source_map_sha256": "57562f92932b21f190a69b005ecb1cba4bce8ed0c9cad462dc4fe04565136c77",
+  "root_index_sha256": "1e16e3ee235005512c7b93efa2340c12852a654958c24cc9c33b13e8d01ca7e8",
+  "scope": "Verifies recorded coverage and file identity, not absence of property defects.",
+  "final_matrix_complete": false,
+  "final_selected_population_audited": false
+}

@@ -1,0 +1,25 @@
+sweeps/termination-pre-fix-20261208/inputs/root-9c3d00340c9849d1810deafe2777d72f.trs
+SHA256 6c798a4131d11eb4e30d6b29d88c2b9eeaeee2c867aca1d53c356fd0cb84039f
+1075:   subty_typeIR(variant_intTypeIR_INT_0) -> true
+1077:   subty_typeIR(variant_fixedBitTypeIR_BIT__lt___gt_1(x0)) -> sub_nat(x0)
+1120:   subty_ctk(variant_ctk_CTK_0) -> true
+1176:   subty_expressionNoteIR(variant_expressionNoteIR_lparen___rparen_2(x0, x1)) -> and(subty_typeIR(x0), subty_ctk(x1))
+1177:   subty_typedExpressionIR(variant_typedExpressionIR_hash_2(x0, x1)) -> and(subty_expressionIR(x0), subty_expressionNoteIR(x1))
+1342:   field_globalInstLayer_CONSTRUCTOR(struct_globalInstLayer(x0, x1, x2, x3)) -> x0
+1343:   field_globalInstLayer_TYPE(struct_globalInstLayer(x0, x1, x2, x3)) -> x1
+1344:   field_globalInstLayer_CALLABLE(struct_globalInstLayer(x0, x1, x2, x3)) -> x2
+1345:   field_globalInstLayer_FRAME(struct_globalInstLayer(x0, x1, x2, x3)) -> x3
+1348:   field_blockInstLayer_TYPE(struct_blockInstLayer(x0, x1, x2, x3)) -> x0
+1349:   field_blockInstLayer_CALLABLE(struct_blockInstLayer(x0, x1, x2, x3)) -> x1
+1350:   field_blockInstLayer_STATE(struct_blockInstLayer(x0, x1, x2, x3)) -> x2
+1351:   field_blockInstLayer_FRAME(struct_blockInstLayer(x0, x1, x2, x3)) -> x3
+1356:   field_localInstLayer_TYPE(struct_localInstLayer(x0, x1)) -> x0
+1357:   field_localInstLayer_FRAMES(struct_localInstLayer(x0, x1)) -> x1
+1359:   field_instContext_PATH(struct_instContext(x0, x1, x2, x3)) -> x0
+1360:   field_instContext_GLOBAL(struct_instContext(x0, x1, x2, x3)) -> x1
+1361:   field_instContext_BLOCK(struct_instContext(x0, x1, x2, x3)) -> x2
+1362:   field_instContext_LOCAL(struct_instContext(x0, x1, x2, x3)) -> x3
+2871:   d_find_map_id(variant_set_lbrace___rbrace_1(ps), k) -> d_find_map_id_walk(k, ps)
+5520:   Expr_inst(p, IC, STO, variant_typedExpressionIR_hash_2(variant_integerLiteral_D_1(expand_0), _expressionNoteIR), St0) -> tuple(tuple(STO, variant_integerLiteral_D_1(expand_0)), St0)
+5521:   Expr_inst(p, IC, STO, variant_typedExpressionIR_hash_2(variant_integerLiteral_W_2(expand_1, expand_2), _expressionNoteIR), St0) -> u_1894(and(sub_nat(expand_1), true), p, IC, STO, expand_1, expand_2, _expressionNoteIR, St0)
+5522:   u_1894(true, p, IC, STO, expand_1, expand_2, _expressionNoteIR, St0) -> tuple(tuple(STO, variant_integerLiteral_W_2(expand_1, expand_2)), St0)
