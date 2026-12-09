@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-06T16:10:37+09:00",
+  "snapshot": "paper/data/2026-12-06-134552",
+  "run": "sweeps/termination-full-30m-20261125-153402",
+  "results_sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37",
+  "rows": 6120,
+  "definitions": 1020,
+  "matched_job_results": 6120,
+  "outcomes": {
+    "DEGENERATE": 6,
+    "YES": 3576,
+    "TIMEOUT": 1632,
+    "MAYBE": 741,
+    "RESOURCE_LIMIT": 158,
+    "ERROR": 7
+  },
+  "union_yes": 718,
+  "union_yes_by_kind": {
+    "relation": 28,
+    "function": 690
+  },
+  "nonempty_unproved_by_kind": {
+    "relation": 196,
+    "function": 105
+  },
+  "selected": 14,
+  "remaining_nonempty": 287,
+  "log_flags_by_tool_and_verdict": {
+    "aprove:missing_yices": {
+      "YES": 360,
+      "TIMEOUT": 58,
+      "MAYBE": 6
+    },
+    "aprove:java_heap_or_other_oom": {
+      "TIMEOUT": 179,
+      "YES": 20,
+      "MAYBE": 6
+    }
+  },
+  "log_flagged_runs": 573,
+  "error_records": [
+    {
+      "symbol": "$capture_avoiding",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver21734c.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0794/result.json"
+    },
+    {
+      "symbol": "$chain_casts_sequenceTypeIR",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver60cf36.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0804/result.json"
+    },
+    {
+      "symbol": "$cast_op",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solverc4fb50.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0833/result.json"
+    },
+    {
+      "symbol": "$values_of_setValue",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver73bf36.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0842/result.json"
+    },
+    {
+      "symbol": "$subst_callableTypeDefIR",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver8b735f.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0948/result.json"
+    },
+    {
+      "symbol": "$subst_parameterIR_prime",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver1bf9fa.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0952/result.json"
+    },
+    {
+      "symbol": "$specialize_callableTypeDefIR",
+      "tool": "natt",
+      "detail": "natt: process signal -8; command='/root/spectec-core/spectec/tools/natt/bin/NaTT.exe' '/root/spectec-core/sweeps/termination-full-30m-20261125-153402/tools/natt/tmp/spectec_solver64acce.xml' '-V'; timeout=1800; status=signal -8; stdout=\\\"\\\"; stderr=\\\"\\\"",
+      "result": "sweeps/termination-full-30m-20261125-153402/tools/natt/jobs/0968/result.json"
+    }
+  ],
+  "notes": [
+    "Log flags overlap and do not replace recorded checker outcomes.",
+    "No correction of coverage is inferred from a missing solver or internal OOM.",
+    "The 14 selected entries include two instances of source repeat_, hence 13 source definitions."
+  ]
+}

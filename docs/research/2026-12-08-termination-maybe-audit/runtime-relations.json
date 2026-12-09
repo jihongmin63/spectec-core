@@ -1,0 +1,2292 @@
+[
+  {
+    "symbol": "Lvalue_read",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:94",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:187",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:194",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:207",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:219",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:232",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:244",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:256",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:272",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:285",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:299",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:312",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:330",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:336"
+    ],
+    "inspected_clauses": 13,
+    "direct_recursion": "각 재귀 호출의 storageReference에서 최외곽 field/index/slice 생성자 하나가 제거된다.",
+    "dependencies": [
+      "$assoc_",
+      "$bitacc_offset_op",
+      "$bitacc_range_op",
+      "$find_map",
+      "$find_object_e",
+      "$find_var_e",
+      "$int_of_integerValue",
+      "Lvalue_read"
+    ],
+    "diagnosis": "패키지/struct/header/union 필드, 배열/stack 인덱스, bit slice 모두 저장참조의 바로 안쪽 base를 읽는다. next/last에는 경계 가드가 있고 배열/stack out-of-bounds는 첫 header를 invalid로 반환하므로 빈 배열·비header 배열에는 별도 부분성 의무가 남는다. 현재 범위에서 같은 저장참조로 재진입하는 절은 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 저장참조와 호출되는 lookup/산술/helper 종료를 가정한 소스 감소 논거이다. out-of-bounds 반환값의 전체 P4 적합성 및 빈 배열 typing 도달성은 미확인이다."
+  },
+  {
+    "symbol": "Lvalue_write",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:100",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:352",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:359",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:374",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:390",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:405",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:421",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:447",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:477",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:495",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:506",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:524",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:537",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:546"
+    ],
+    "inspected_clauses": 13,
+    "direct_recursion": "쓰기 재귀마다 storageReference의 field/index/slice 깊이가 1 감소한다.",
+    "dependencies": [
+      "$assoc_",
+      "$bitacc_offset_replace_op",
+      "$bitacc_range_replace_op",
+      "$int_of_integerValue",
+      "$update_fieldValue",
+      "$update_headerUnion",
+      "$update_var_e",
+      "Lvalue_read",
+      "Lvalue_write"
+    ],
+    "diagnosis": "각 필드/요소 갱신은 base를 Lvalue_read로 읽고 수정된 값을 더 짧은 base 저장참조에 쓴다. 범위 밖 배열/stack 쓰기는 현재 EC로 끝나고 union의 validity 변경은 유한 field list를 갱신한다. 재귀 대상은 커진 value가 아니라 더 짧은 저장참조다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_out_argument",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:395",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:7",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:26"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$find_var_e",
+      "Lvalue_write"
+    ],
+    "diagnosis": "IN/directionless 또는 OUT/INOUT dontcare는 그대로 반환한다. 실제 OUT/INOUT 참조는 callee 환경에서 매개변수 값을 읽어 Lvalue_write를 한 번 호출한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_out_inner",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:44",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:62"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "parameterIR 및 storageReference? 리스트 길이가 함께 1 감소한다.",
+    "dependencies": [
+      "Copy_out_argument",
+      "Copy_out_inner"
+    ],
+    "diagnosis": "nil은 caller를 반환하고 cons는 한 매개변수/optional 참조를 copy-out한 뒤 두 리스트의 tail로 재귀한다. callee 환경은 고정되고 caller만 순서대로 갱신된다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_out",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:406",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.3-eval-call-copyout.spectec:81"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$copy_e",
+      "Copy_out_inner"
+    ],
+    "diagnosis": "공유 layer를 callee에서 caller로 복사한 다음 Copy_out_inner 한 번으로 각 참조를 갱신한다. 자체 반복은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Var_init",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:17"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_e",
+      "$default"
+    ],
+    "diagnosis": "typeIR의 $default를 계산한 뒤 GLOBAL 변수 한 개를 추가한다. 자체 재귀가 없지만 default의 복합 타입 재귀 의무를 상속한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "EBPF_init_globals",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:43",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:47"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$find_map",
+      "$find_object_e",
+      "Var_init"
+    ],
+    "diagnosis": "main package의 theta에서 H를 읽고 headers를 Var_init한 다음 BOOL accept를 Var_init한다. 정확히 두 초기화 호출이며 목록 반복은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Argument_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:23",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.05-inst-argument.spectec:8",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.05-inst-argument.spectec:12"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Expr_inst"
+    ],
+    "diagnosis": "위치 인자와 named 인자의 두 절 모두 표현식 하나를 Expr_inst에 위임하고 값/STO를 그대로 전달한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmtList_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:59",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:267",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:270"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "원래 block element 리스트의 tail로 재귀한다.",
+    "dependencies": [
+      "BlockElementStmtList_inst",
+      "BlockElementStmt_inst"
+    ],
+    "diagnosis": "nil base와 cons head 변환 후 tail 변환 두 절이다. IC/STO를 head에서 tail로 전달하고 결과를 cons하므로 생성된 head가 다시 리스트 작업열에 삽입되지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmt_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:50",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:245",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:251",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:255"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_inst",
+      "Stmt_inst"
+    ],
+    "diagnosis": "constant는 ConstDecl_inst로 환경에 넣고 variable은 보존하며 statement는 LOCAL Stmt_inst로 한 번 변환한다. 상위 block으로 되돌아가는 직접 호출은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Block_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:68",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:288"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "BlockElementStmtList_inst"
+    ],
+    "diagnosis": "annotation과 중괄호를 분해하여 내부 BlockElementStmtList_inst를 한 번 호출하고 같은 껍질로 결과를 만든다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Constructor_call",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:333",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:86",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:144",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:198",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:252"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 재귀 없음. Constructor_call→local declaration 또는 direct application→Constructor_inst→Constructor_call의 환경 기반 경로를 검토했다.",
+    "dependencies": [
+      "$align_parameterListIR",
+      "$find_map",
+      "$id_of_parameterIR",
+      "$inherit_i",
+      "$init_objectState",
+      "Block_inst",
+      "ControlLocalDecls_inst",
+      "Copy_in_inst",
+      "Copy_in_inst_default",
+      "ExternMethods_inst",
+      "ParserLocalDecls_inst",
+      "ParserStates_inst"
+    ],
+    "diagnosis": "extern/parser/control/package 네 절 모두 type arguments를 바인딩하고 GIVEN/DEFAULT/OPTIONAL parameter 정렬 후 finite copy-in을 한다. extern은 prototype과 state 초기화, parser는 local declarations와 states, control은 locals와 body, package는 frame 조립으로 마친다. parser/control body 안에서 환경 조회로 다시 constructor를 실행할 수 있어 arbitrary constructor 환경에는 AST 감소만으로 충분하지 않다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "typing의 constructor 등록 순서·중복 금지·단일 overload resolution은 유효 프로그램 논거이다. arbitrary IC의 자기참조를 valid source defect나 비종료 증인으로 세지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecl_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:202",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:32",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:43",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:71"
+    ],
+    "inspected_clauses": 6,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_store",
+      "$add_var_i",
+      "$enter_i",
+      "$inherit_i",
+      "$init_table",
+      "$name_annotation",
+      "$name_annotation_default",
+      "ActionDecl_inst",
+      "ConstDecl_inst",
+      "InstDecl_inst",
+      "TableProperties_inst"
+    ],
+    "diagnosis": "constant/instantiation/variable/action/table의 여섯 절을 확인했다. action은 등록 후 출력에서 제거, table은 property instantiate 후 object를 store에 추가한다. annotation 유무 분기는 유한 lookup과 object 등록만 한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecls_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:211",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:109",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:112",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.2-inst-control-declaration.spectec:122"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "controlLocalDeclarationIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "ControlLocalDecl_inst",
+      "ControlLocalDecls_inst"
+    ],
+    "diagnosis": "nil과 head 출력 없음/있음 두 cons 절이다. 두 cons 모두 동일한 원래 tail로 진행하므로 action 출력 제거 여부와 상관없이 목록 길이가 감소한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in_arg_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:281",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:5"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_i",
+      "$enter_path_i",
+      "Argument_inst"
+    ],
+    "diagnosis": "caller path를 id로 확장하고 Argument_inst 한 번의 값을 callee 환경에 추가한다. path 증가 자체가 반복을 유발하는 절은 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in_arg_inst_default",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:299",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:36",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:47"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_i",
+      "$enter_path_i",
+      "Expr_inst"
+    ],
+    "diagnosis": "expression initializer는 Expr_inst 한 번 평가 후 callee에 추가하고 _VALUE initializer는 평가 없이 이미 있는 값을 추가한다. default를 반복해서 다시 찾는 호출은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:290",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:16",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:21"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "argumentIR/id 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Copy_in_arg_inst",
+      "Copy_in_inst"
+    ],
+    "diagnosis": "두 빈 리스트에서 종료하고 cons는 head 인자를 평가한 뒤 argument/id의 tail로 재귀한다. 값이 생성자를 포함하더라도 local list recursion의 길이는 줄어든다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in_inst_default",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:308",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.11.2-inst-constructor-call.spectec:61"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "default parameter 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Copy_in_arg_inst_default",
+      "Copy_in_inst_default"
+    ],
+    "diagnosis": "빈 parameter 목록이 base이며 cons는 한 default parameter를 평가하고 parameterIR_t*로 진행한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "DirectApplicationStmt_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:34",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:26"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 재귀 없음; Constructor_call→Block_inst→Stmt_inst→DirectApplicationStmt_inst 경로가 가능하다.",
+    "dependencies": [
+      "$add_store",
+      "$concat_text",
+      "$enter_path_i",
+      "$flatten_prefixedNameIR",
+      "$fresh_typeId",
+      "Constructor_call",
+      "Constructor_inst"
+    ],
+    "diagnosis": "빈 생성자 인자로 Constructor_inst/Constructor_call을 실행한 후 생성 object를 store에 넣고 constant와 apply 호출 문장으로 변환한다. fresh 이름 생성은 한 번이며 새 문장을 재귀 instantiation하지 않는다. 다만 callee 생성자가 다시 직접 적용을 포함할 수 있어 환경 기반 재진입의 종료 의무가 남는다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Expr_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:5",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:22",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:25",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:32",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:38",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:44",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:53",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:60",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:65",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:71",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:76",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:88",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:95",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:106",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:117",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:126",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:131",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:143",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:148",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:160",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:172",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:179",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:192",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:199",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:206",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:213",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:226",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:236",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:246",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:263",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:270",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:283",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:310",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:317",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:326",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:339",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:351"
+    ],
+    "inspected_clauses": 37,
+    "direct_recursion": "일반 표현식 재귀는 하위 AST로 감소한다. constructor call→Constructor_call→local declaration/default argument→Expr_inst 경로는 환경 기반이어서 별도 의무이다.",
+    "dependencies": [
+      "$add_store",
+      "$assoc_",
+      "$bin_op",
+      "$bitacc_offset_op",
+      "$bitacc_range_op",
+      "$cast_op",
+      "$find_typeDef_i",
+      "$find_var_i",
+      "$is_monomorphic_typeDefIR",
+      "$ite",
+      "$nat_of_integerValue",
+      "$sizeof",
+      "$typeIR_of_typeDefIR",
+      "$typeParameterListIR_of_typeDefIR",
+      "$type_of_typedExpressionIR",
+      "$un_op",
+      "$unroll_typeIR",
+      "Constructor_call",
+      "Constructor_inst",
+      "Expr_inst",
+      "Exprs_inst"
+    ],
+    "diagnosis": "literal/reference/default/size 결과는 직접 반환한다. unary/binary/조건/cast/sequence/record/member/index/slice는 하위 표현식 또는 요소 리스트를 평가하며 &&/||와 조건식은 선택된 분기만 평가한다. 두 parenthesized 절은 괄호를 제거한다. constructor 호출 절은 환경에서 정의를 찾아 Constructor_call 후 object를 저장하므로 모든 입력 IC에 대한 전역 AST 감소는 성립하지 않는다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유효 Program_ok 산출물의 생성자 선언순서와 overload lookup 안정성은 소스 논거가 있지만 임의 IC의 자기참조 정의까지 포괄하는 종료 증명은 하지 않았다."
+  },
+  {
+    "symbol": "Exprs_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:12",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:362",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.04-inst-expression.spectec:365"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "typedExpressionIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Expr_inst",
+      "Exprs_inst"
+    ],
+    "diagnosis": "nil은 빈 값 리스트이고 cons는 head Expr_inst 후 원래 tail로 진행한다. 전달 STO는 바뀌어도 expression tail이 새로 확장되지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "InstDecl_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:231",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:100",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:140"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 재귀는 없지만 Constructor_call의 parser/control local 선언을 통해 다시 InstDecl_inst에 들어갈 수 있다.",
+    "dependencies": [
+      "$add_store",
+      "$add_var_i",
+      "$enter_path_i",
+      "$flatten_objectInitializerOptIR",
+      "$inherit_i",
+      "$merge_externMethodDefEnvs",
+      "$merge_frames",
+      "$name_annotation_default",
+      "Constructor_call",
+      "Constructor_inst",
+      "ObjectDecls_inst"
+    ],
+    "diagnosis": "extern/non-extern 두 절은 생성자 조회·호출 후 object를 저장하고 참조 constant로 바꾼다. extern의 object initializer는 별도 context에서 유한 ObjectDecls_inst를 실행하여 frame/method 환경을 병합한다. 생성자 body의 nested instantiation에는 input IC에 대한 well-foundedness가 필요하다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유효 순차 Program_ok 입력의 생성자 순서 감소와 임의 IC의 순환 환경은 구별했다. 실제 유효 프로그램에서 생성자 무한 재귀 증인은 찾지 못했다."
+  },
+  {
+    "symbol": "ObjectDecl_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:60",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:67",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:72"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "FuncDecl_inst",
+      "InstDecl_inst"
+    ],
+    "diagnosis": "function declaration은 body를 실행하지 않고 FuncDecl_inst로 등록한다. instantiation declaration은 BLOCK InstDecl_inst에 위임한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ObjectDecls_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:80",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:90"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "objectDeclarationListIR의 tail로 재귀한다.",
+    "dependencies": [
+      "ObjectDecl_inst",
+      "ObjectDecls_inst"
+    ],
+    "diagnosis": "object initializer 내 선언 목록의 head를 처리한 후 원래 tail로 진행한다. 함수 등록과 하위 instantiation 결과만 환경에 축적한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmtList_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:113",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:121",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:124"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "parser block element 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "ParserBlockElementStmtList_inst",
+      "ParserBlockElementStmt_inst"
+    ],
+    "diagnosis": "nil/cons 두 절이며 cons는 head의 환경과 store를 전달하여 원래 tail을 변환한다. 새 head 결과를 재평가하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmt_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:104",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:99",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:105",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:109"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_inst",
+      "ParserStmt_inst"
+    ],
+    "diagnosis": "constant는 LOCAL ConstDecl_inst, variable은 identity, parser statement는 ParserStmt_inst 한 번으로 구분된다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserBlock_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:122",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:143"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ParserBlockElementStmtList_inst"
+    ],
+    "diagnosis": "annotation 블록 내부 parserBlockElementStatementListIR를 한 번 변환하여 결과 블록을 조립한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecl_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:149",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:34"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_store",
+      "$nat_of_integerValue",
+      "$subst_type_i",
+      "ConstDecl_inst",
+      "Expr_inst",
+      "InstDecl_inst"
+    ],
+    "diagnosis": "constant/instantiation/variable/valueSet 네 절이다. valueSet은 size Expr_inst 한 번과 nat 변환 후 빈 VALUE_SET object와 참조 constant를 만든다. nested instantiation의 생성자 well-foundedness는 별도이다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecls_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:158",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:62",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.3-parser-declaration.spectec:65"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "parserLocalDeclarationIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "ParserLocalDecl_inst",
+      "ParserLocalDecls_inst"
+    ],
+    "diagnosis": "nil/cons이고 head local declaration 변환 후 원래 tail을 처리한다. valueSet의 size는 이 리스트 recursion의 감소량이 아니다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserState_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:131",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.2-inst-parser-state.spectec:9"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_parserState_i",
+      "$enter_i",
+      "$exit_i",
+      "ParserBlockElementStmtList_inst"
+    ],
+    "diagnosis": "state 로컬 scope를 열고 statement list만 instantiate한 후 scope를 닫아 stateEnv에 이름으로 등록한다. transitionStatementIR는 그대로 보존하므로 state cycle을 따라가지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserStates_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:140",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.2-inst-parser-state.spectec:35",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.2-inst-parser-state.spectec:38"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "parserStateIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "ParserState_inst",
+      "ParserStates_inst"
+    ],
+    "diagnosis": "각 state를 ParserState_inst로 등록하고 원래 state 리스트 tail로 재귀한다. transition 대상 이름은 반복 대상이 아니다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserStmt_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:95",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:27",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:38",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:49",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:65",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.09.1-inst-parser-statement.spectec:72"
+    ],
+    "inspected_clauses": 7,
+    "direct_recursion": "직접 ParserStmt_inst 호출은 if의 strict substatement다; block 경로도 내부 요소로 내려간다.",
+    "dependencies": [
+      "$enter_i",
+      "$exit_i",
+      "DirectApplicationStmt_inst",
+      "ParserBlock_inst",
+      "ParserStmt_inst",
+      "Stmt_inst"
+    ],
+    "diagnosis": "empty/assignment/call은 Stmt_inst로 한 번 전달한다. direct apply는 constant+call parser block으로 바꾸고 재방문하지 않는다. block/if는 안쪽 block 요소와 가지로 내려가며 parser state transition은 실행하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Stmt_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:42",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:14",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:19",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:58",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:74",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:80",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:97",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:104",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:124",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:143",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:153",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:166",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:171",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:225"
+    ],
+    "inspected_clauses": 15,
+    "direct_recursion": "if의 가지, for의 본문, block의 요소, switch의 case 본문으로 내려간다. 반복문 조건이 true여도 instantiation 재귀를 반복하지 않는다.",
+    "dependencies": [
+      "$enter_i",
+      "$exit_i",
+      "Block_inst",
+      "DirectApplicationStmt_inst",
+      "Stmt_inst",
+      "SwitchCases_inst"
+    ],
+    "diagnosis": "empty/assignment/call/return/exit/break/continue는 보존한다. block/if/switch/두 for 형태는 본문과 가지를 한 번씩 변환하고 반복을 실행하지 않는다. direct application만 별도 생성자 실행으로 확장한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "SwitchCase_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:179",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:191",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:197"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Stmt_inst"
+    ],
+    "diagnosis": "block 있는 case는 Stmt_inst로 block을 한 번 변환하고 label만 있는 fallthrough case는 그대로 반환한다. label을 평가하거나 다음 case를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "SwitchCases_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:204",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:213",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.06-inst-statement.spectec:216"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "switchCaseIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "SwitchCase_inst",
+      "SwitchCases_inst"
+    ],
+    "diagnosis": "nil은 빈 목록을 반환하고 cons는 head SwitchCase_inst 후 원래 tail을 변환하여 cons한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableProperties_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:194",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:150",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:153"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "tablePropertyIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "TableProperties_inst",
+      "TableProperty_inst"
+    ],
+    "diagnosis": "head property의 새 store를 tail에 전달한 뒤 결과를 cons한다. custom expression이 생성한 object는 property 작업열에 추가되지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableProperty_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:186",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:101",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:106",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:115",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:120",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:127",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.10.1-inst-control-table.spectec:136"
+    ],
+    "inspected_clauses": 6,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$enter_path_i",
+      "Expr_inst",
+      "TableActions_inst"
+    ],
+    "diagnosis": "keys/default-action/entries/custom-const는 보존하고 actions는 유한 TableActions_inst, custom expression은 Expr_inst 한 번으로 상수화한다. 여기서는 table matching이나 action body를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Extern_init",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:28",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:35"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_object_e",
+      "Constructor_call",
+      "Constructor_inst"
+    ],
+    "diagnosis": "evalContext에서 IC를 만들고 이름으로 빈 인자 생성자를 찾아 한 번 Constructor_call한 뒤 object를 architecture store에 넣는다. Extern_init 자체는 재귀하지 않지만 모든 이름/임의 IC에 대한 생성자 호출 종료성이 필요하다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "EBPF_init_packet_in",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:24",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:28"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_object_e",
+      "$add_var_e",
+      "$find_object_e",
+      "Extern_init"
+    ],
+    "diagnosis": "Extern_init(packet_in) 한 번 후 global 참조를 추가하고 지정된 objectState로 해당 object state를 교체한다. architecture store 탐색이 caller를 재호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Decl_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:253",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:16",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:167",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:193",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:210",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:218",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:228",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:240",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:296",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:319",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:355",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:377",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:404",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:417",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:437",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:453",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:469",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:490",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:497",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:516",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:539",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:552",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:569",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:586"
+    ],
+    "inspected_clauses": 23,
+    "direct_recursion": "직접 재귀의 derivedTypeDeclarationIR는 원래 TYPEDEF 선언의 엄격한 부분 AST다.",
+    "dependencies": [
+      "$add_callableDef_overload_i",
+      "$add_constructorDef_i",
+      "$add_constructorDefs_i",
+      "$add_typeDef_i",
+      "$add_vars_i",
+      "$callableId_IR",
+      "$callableId_of_externConstructorPrototypeIR",
+      "$callableId_of_externMethodPrototypeIR",
+      "$concat_text",
+      "$constructor_of_externConstructorPrototypeIR",
+      "$diff_set",
+      "$dom_map",
+      "$empty_store",
+      "$find_typeDef_i",
+      "$is_monomorphic_typeDefIR",
+      "$specialize_typeDefIR",
+      "$typeIR_of_parameterIR",
+      "$typeIR_of_typeDefIR",
+      "$typeParameterListIR_of_typeDefIR",
+      "$type_of_externMethodPrototypeIR",
+      "ActionDecl_inst",
+      "ConstDecl_inst",
+      "Decl_inst",
+      "FuncDecl_inst",
+      "InstDecl_inst"
+    ],
+    "diagnosis": "constant/function/action/extern/type/constructor 선언은 환경을 유한하게 확장하고 instantiation은 InstDecl_inst에 위임한다. TYPEDEF derivedTypeDeclarationIR의 monomorphic/polymorphic 두 절만 직접 재귀하며 바깥 TYPEDEF를 제거한 하위 선언을 처리한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "Decls_inst의 순차 맥락에서 constructor 정의를 본문 검사 뒤 등록한다는 typing 가정이 필요하다. arbitrary IC와 모든 helper를 포함한 전체 종료성 증명은 아니다."
+  },
+  {
+    "symbol": "Decls_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:261",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:607",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:610"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "declarationIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Decl_inst",
+      "Decls_inst"
+    ],
+    "diagnosis": "nil은 IC/STO를 보존한다. cons는 Decl_inst로 head를 처리한 다음 원래 declarationIR_t*를 처리한다. 환경 크기는 증가할 수 있지만 반복 대상 선언 목록은 엄격히 줄어든다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "valid Program_ok에서는 생성자 본문 검사 후 생성자를 등록하고 overload 모호성은 실패하므로 선언순서 감소 논거가 가능하다. 임의 IC 종료성 및 모든 치환의 lookup key 보존은 별도 증명하지 않았다."
+  },
+  {
+    "symbol": "ActionBody_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:15",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:23",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:30",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:37"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Block_eval"
+    ],
+    "diagnosis": "Block_eval 결과 _EMPTY와 RETURN eps를 RETURN eps로, EXIT는 EXIT로 전달하는 세 절이다. body 안의 for 실행은 그대로 상속된다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Argument_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:8",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:14"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Expr_eval"
+    ],
+    "diagnosis": "positional/named 두 절은 해당 typedExpressionIR를 Expr_eval 한 번 평가하여 상태와 결과를 그대로 돌려준다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Argument_eval_lvalue",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:78",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:31",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:40",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:49",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.04-eval-argument.spectec:52"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$typedExpressionIR_as_typedLvalueIR",
+      "Lvalue_eval"
+    ],
+    "diagnosis": "positional/named expression을 typed lvalue로 변환해 Lvalue_eval에 위임하며 두 dontcare 절은 _CONT eps로 즉시 끝난다. offset 상태소실 후보를 상속할 수 있다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmtList_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:144",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1046",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1049",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1057"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "blockElementStatementIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "BlockElementStmtList_eval",
+      "BlockElementStmt_eval"
+    ],
+    "diagnosis": "nil은 _EMPTY, head 결과가 _EMPTY가 아니면 즉시 전달, _EMPTY이면 원래 tail을 실행한다. break/continue/return/abort 뒤 tail을 실행하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:135",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1020",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1026",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1033"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_eval",
+      "Stmt_eval",
+      "VarDecl_eval"
+    ],
+    "diagnosis": "constant는 ConstDecl_eval, variable은 VarDecl_eval, statement는 LOCAL Stmt_eval에 한 번 위임한다. 일반 statements의 의도된 for 실행을 상속한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Block_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:153",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:1072"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "BlockElementStmtList_eval"
+    ],
+    "diagnosis": "annotation block의 내부 BlockElementStmtList_eval 한 번을 호출한다. body에 무한 for가 있으면 이 호출도 반환하지 않을 수 있으며 wrapper 자체 감소로 전체 종료를 말할 수 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Call_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:417",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:46",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:70",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:106",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:181",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:207",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:252",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:278",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:311",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:359",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:374",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:406",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:439",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:454",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:486",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:518",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:533",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:551",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:566",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:586",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:601",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:632",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:675",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:706",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:744",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:793",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:822",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:862",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:906",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:954",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:984",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:1026",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:1072",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:1122",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:1140"
+    ],
+    "inspected_clauses": 34,
+    "direct_recursion": "직접 Call_eval 자기호출은 없다. Expr/Stmt→Call_eval→body→Expr/Stmt와 parser state transition을 통한 동적 재진입이 있다.",
+    "dependencies": [
+      "$align_parameterListIR",
+      "$copy_e",
+      "$filter_",
+      "$inherit_e",
+      "$invalidate_value",
+      "$isValid_header",
+      "$max_int",
+      "$min_nat",
+      "$nat_of_integerValue",
+      "$rev_",
+      "$sizeof",
+      "ActionBody_eval",
+      "Argument_eval",
+      "ControlBody_eval",
+      "ControlLocalDecls_eval",
+      "Copy_in",
+      "Copy_in_default",
+      "Copy_out",
+      "DefinedFunctionBody_eval",
+      "ExternFunctionCall_eval",
+      "ExternMethodCall_eval",
+      "Lvalue_read",
+      "Lvalue_write",
+      "ParserLocalDecls_eval",
+      "ParserState_trans",
+      "Table_eval"
+    ],
+    "diagnosis": "모든 action/function/extern/builtin/parser/control/table 호출 절을 읽었다. body/argument/next parser state 실행이 있어 일반 종료는 성립하지 않는다. 추가로 header-union isValid는 valid field 필터가 비었을 때 true를 반환해 의미가 반전되고, pop_front의 정상 절은 nextIndex를 현재 n_idx가 아니라 n_size-n_count로 만든다. 둘 다 frozen 원명세의 구체적인 값 계산 결함 후보다.",
+    "classification": "potential_defect",
+    "witness": "후보 A: u=HEADER_UNION \"U\"{HEADER \"H\"{false;eps} \"h\";}에서 BUILTIN_IS_VALID(u) → filter=[] → b_valid=true(8.10.4:580); all-valid 한 field면 false. 수정 후보 =/= eps. 이 u로 for(;u.isValid();) ;는 동일상태 무한 반복이나 올바른 값 false이면 즉시 끝난다. 후보 B: header stack size=3,nextIndex=0에서 pop_front(1) → nextIndex=2(8.10.4:473-480); 기대 nextIndex=0. 수정 후보 n_idx_updated=max(0,n_idx-n_count). 실측: runtime-probes/union-invalid.spectec→true; union-valid.spectec→false; pop-front.spectec(size=3,index=0,count=1)→2. 모든 Call_eval 절은 frozen bytes 그대로이며 각 10초 cap 안에 exit 0. results.json과 provenance.json 참조.",
+    "patch_status": "unpatched_candidate",
+    "limitations": "설치 IL 인터프리터와 축소 값 타입, 단일 셀 Lvalue_read/write/Argument_eval 하네스로 원문 Call_eval 절을 실행했다. full frozen spec/P4 frontend 실행이 아니며 scalar native는 해당 입력에 동등한 유한 stand-in을 썼다. 실제 스윕 MAYBE의 인과 원인이라고 단정하지 않는다. 원문 spec 패치 및 커밋은 수행하지 않았다."
+  },
+  {
+    "symbol": "Callee_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:343",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:42",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:59",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:83",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:93",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:107",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:117",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:131",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:141",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:155",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:165",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:181",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:196",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:206",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:240",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:250",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:286",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:295",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:333",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:342",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.1-eval-call-callee.spectec:366"
+    ],
+    "inspected_clauses": 23,
+    "direct_recursion": "parenthesized callableTargetIR에서 외곽 괄호 하나가 제거된다.",
+    "dependencies": [
+      "$callTargetKey",
+      "$callableId_IR",
+      "$find_callableDef_overloaded_e",
+      "$find_object_e",
+      "$find_overloaded",
+      "$typedExpressionIR_as_typedLvalueIR",
+      "Callee_eval",
+      "Lvalue_eval",
+      "Lvalue_read"
+    ],
+    "diagnosis": "action/function은 overload environment를 조회하고 builtin/extern/parser/control/table method는 lvalue/read/object lookup으로 callee를 구성한다. parenthesized 절만 직접 재귀하며 괄호 하나를 제거한다. 이 관계는 function body를 직접 실행하지 않지만 receiver index expression은 실행될 수 있다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ControlBody_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:284",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.2-eval-control-statement.spectec:8",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.2-eval-control-statement.spectec:15",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.2-eval-control-statement.spectec:22"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Block_eval"
+    ],
+    "diagnosis": "Block_eval 한 번의 _EMPTY/EXIT/RETURN eps를 호출 결과 RETURN eps/EXIT/RETURN eps로 변환한다. body가 for loop를 포함하면 종료는 그 실행에 의존한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecl_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:297",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:21",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:28"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_eval",
+      "VarDecl_eval"
+    ],
+    "diagnosis": "constant를 BLOCK 환경에 등록하거나 variable의 VarDecl_eval EXIT/_EMPTY를 전달한다. 자체 재귀가 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecls_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:305",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:49",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:52",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.3-eval-control-declaration.spectec:59"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "controlLocalDeclarationListIR tail로 재귀한다.",
+    "dependencies": [
+      "ControlLocalDecl_eval",
+      "ControlLocalDecls_eval"
+    ],
+    "diagnosis": "nil은 _EMPTY, head EXIT면 즉시 반환, head _EMPTY면 원래 declaration tail로 진행한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:373",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:101",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:109",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:121",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:139"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "parameterListIR와 argumentListIR tail로 동시 재귀한다.",
+    "dependencies": [
+      "$copy_e",
+      "Copy_in",
+      "Copy_in_arg"
+    ],
+    "diagnosis": "nil에서 shared layer를 copy하고 cons는 head 인자 하나를 평가한 뒤 parameter/argument strict tail로 진행한다. head/tail abort는 해당 상태를 반환한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Copy_in_arg",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:355",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:8",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:20",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:39",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:49",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.2-eval-call-copyin.spectec:79"
+    ],
+    "inspected_clauses": 6,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_e",
+      "$default",
+      "$subst_type_e",
+      "Argument_eval",
+      "Argument_eval_lvalue",
+      "Lvalue_read"
+    ],
+    "diagnosis": "IN/directionless는 Argument_eval, INOUT은 lvalue 평가·읽기, OUT은 lvalue 평가와 type default로 값을 준비한다. 각 abort/cont 절이 상태를 caller/callee에 분리 전달하며 자체 반복은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "DefinedFunctionBody_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:146",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:154",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:161",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:168"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Block_eval"
+    ],
+    "diagnosis": "Block_eval 한 번의 _EMPTY/EXIT/returnResult를 각각 return-void/exit/해당 return으로 옮긴다. 함수 body를 반복 생성하는 직접 재귀는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Eval_keyset",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:58",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:201"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$flatten_keysetExpressionIR",
+      "Eval_keysets_simple"
+    ],
+    "diagnosis": "keyset IR를 simple keyset 목록으로 한 번 flatten한 뒤 Eval_keysets_simple을 호출한다. 결과를 재-flatten하거나 재시도하는 절은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Eval_keyset_simple",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:47",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:57",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:63",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:82",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:89",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:99",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:114",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:121",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:131",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:145"
+    ],
+    "inspected_clauses": 10,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$find_object_e",
+      "Expr_eval"
+    ],
+    "diagnosis": "일반 keyset expression은 setValue 또는 VALUE_SET object 참조를 받으며 mask/range는 왼쪽 후 오른쪽을 평가한다. DEFAULT/_는 universal set으로 즉시 끝난다. abort 절은 각 평가 중단 상태를 보존하며 자체 재귀는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Eval_keysets_simple",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:157",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:163",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:166",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:173",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec:183"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "simpleKeysetExpressionIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Eval_keyset_simple",
+      "Eval_keysets_simple"
+    ],
+    "diagnosis": "빈 목록은 빈 set list, head-abort는 중단, head-cont 후 tail-abort/cont는 tail로 진행한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Expr_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:36",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:24",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:29",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:38",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:46",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:55",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:61",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:74",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:82",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:91",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:97",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:104",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:112",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:118",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:125",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:139",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:146",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:155",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:169",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:175",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:189",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:199",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:206",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:214",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:221",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:236",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:243",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:251",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:258",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:273",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:286",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:294",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:308",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:315",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:326",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:340",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:356",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:370",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:381",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:392",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:404",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:415",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:426",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:443",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:450",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:460",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:473",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:492",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:502",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:513",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:534",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:541",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:551",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:565"
+    ],
+    "inspected_clauses": 54,
+    "direct_recursion": "일반 직접 recursion은 하위 AST; Expr_eval→Call_eval→function/control body→Expr_eval는 별도 동적 실행이다.",
+    "dependencies": [
+      "$assoc_",
+      "$bin_op",
+      "$bitacc_offset_op",
+      "$bitacc_range_op",
+      "$cast_op",
+      "$find_typeDef_e",
+      "$find_var_e",
+      "$int_of_integerValue",
+      "$ite",
+      "$max_nat",
+      "$nat_of_integerValue",
+      "$typeIR_of_typeDefIR",
+      "$un_op",
+      "$unroll_typeIR",
+      "Call_eval",
+      "Callee_eval",
+      "Expr_eval",
+      "Exprs_eval"
+    ],
+    "diagnosis": "literal/lookup와 모든 unary/binary/short-circuit/condition/cast/aggregate/member/index/slice/parentheses 절을 확인했다. 일반 recursion은 하위 expression/list로 내려가고 short-circuit는 선택된 가지를 쓴다. call-expression은 Callee_eval→Call_eval로 환경의 body를 실행하므로 AST 크기 감소만으로 전역 종료를 보일 수 없다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유효 언어의 for/parser 실행과 잘못된 union isValid 조건 때문에 생기는 발산 후보를 구분해야 한다. out-of-bounds 배열값 선택은 독립 기능검증 대상이고 이번 종료성 결함으로 확정하지 않았다."
+  },
+  {
+    "symbol": "Exprs_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:47",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:579",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:582",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:589",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:599"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "typedExpressionIR 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "Expr_eval",
+      "Exprs_eval"
+    ],
+    "diagnosis": "nil, head-abort, tail-abort, 모두-cont 네 절이다. head부터 상태를 전달하고 non-abort 때만 원래 tail을 평가한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForCollectionExpr_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:510",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:522",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:529",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:537",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:545",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:571",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:578",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:588"
+    ],
+    "inspected_clauses": 7,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$type_of_typedExpressionIR",
+      "$values_of_setValue",
+      "Expr_eval"
+    ],
+    "diagnosis": "list/array/header-stack은 Expr_eval의 유한 요소 목록을 꺼낸다. range는 두 끝값을 순서대로 평가하고 $values_of_setValue를 한 번 호출한다. 종료 의무는 그 helper의 숫자 증가·상한 가드에도 의존한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForInStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:602",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:612",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:615",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:623",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:631",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:639"
+    ],
+    "inspected_clauses": 5,
+    "direct_recursion": "value 리스트 tail로 재귀한다. body 자체의 종료는 별도이다.",
+    "dependencies": [
+      "$update_var_e",
+      "ForInStmt_eval",
+      "Stmt_eval"
+    ],
+    "diagnosis": "nil은 _EMPTY, body abort/return/break는 중단한다. _EMPTY/CONTINUE에서는 변수에 head 값을 넣고 body를 실행한 뒤 원래 value_t*로 재귀한다. body가 loop variable을 바꿔도 남은 목록을 늘리지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForInitStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:301",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:313",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:322",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:330",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:340"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_e",
+      "$default",
+      "$subst_type_e",
+      "Expr_eval",
+      "ForUpdateStmt_eval"
+    ],
+    "diagnosis": "초기값 없는 변수는 타입치환→default→환경추가, initializer는 Expr_eval abort/cont에 따라 전달 또는 환경추가한다. update-form은 ForUpdateStmt_eval 한 번이다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForInitStmts_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:352",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:362",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:365",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:371"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "forInitStatementListIR tail로 재귀한다.",
+    "dependencies": [
+      "ForInitStmt_eval",
+      "ForInitStmts_eval"
+    ],
+    "diagnosis": "nil, head abort, head _EMPTY 후 tail의 세 절이다. initializer가 새 frame을 반환해도 작업열은 원래 tail로 줄어든다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForThreeClauseStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:384",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:394",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:401",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:408",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:418",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:428",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:438",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:453"
+    ],
+    "inspected_clauses": 7,
+    "direct_recursion": "cond-true-loop-cont-update-cont 절은 제어 AST를 그대로 유지한 채 재귀한다. 상태가 같으면 동일 호출이다.",
+    "dependencies": [
+      "Expr_eval",
+      "ForThreeClauseStmt_eval",
+      "ForUpdateStmts_eval",
+      "Stmt_eval"
+    ],
+    "diagnosis": "false/abort/return/break/EXIT 결과는 끝난다. true 조건과 body _EMPTY 또는 CONTINUE, update _EMPTY이면 같은 condition/body/update로 변경된 상태를 재호출한다. 유한 반복 측도는 언어 입력이 제공해야 하며 일반 true loop는 명세 defect가 아니다.",
+    "classification": "intentional_divergence",
+    "witness": "임의 유효 LOCAL EC/ARCH에서 condition=TRUE # (BOOL DYN), body=emptyStatementIR(;), updates=eps. Expr_eval은 true, Stmt_eval은 _EMPTY, ForUpdateStmts_eval은 _EMPTY를 같은 EC/ARCH로 반환하므로 8.06:453-469의 마지막 호출이 최초 입력과 같다.",
+    "patch_status": "not_applicable",
+    "limitations": "아래 증인은 source rule 수준의 의도된 반복이며 검사기 NO나 실행 TIMEOUT을 증거로 삼지 않았다. union isValid 반전으로 잘못 참이 되는 별도 후보는 Call_eval에 기록했다."
+  },
+  {
+    "symbol": "ForUpdateStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:242",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:255",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:262"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Stmt_eval"
+    ],
+    "diagnosis": "call과 assignment의 두 절 모두 세미콜론을 붙여 LOCAL Stmt_eval에 한 번 위임한다. 위임 대상의 statement 생성자는 for가 아니지만 called function의 body는 임의다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ForUpdateStmts_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:271",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:281",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:284",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:290"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "forUpdateStatementListIR tail로 재귀한다.",
+    "dependencies": [
+      "ForUpdateStmt_eval",
+      "ForUpdateStmts_eval"
+    ],
+    "diagnosis": "nil은 _EMPTY, head EXIT는 종료, head _EMPTY이면 원래 tail을 평가한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Lvalue_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:25",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:40",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:71",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:103",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:110",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:120",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:136",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:144",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:155",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:171"
+    ],
+    "inspected_clauses": 14,
+    "direct_recursion": "base typedLvalueIR/parenthesized inner로 내려간다. index 및 slice expression은 Expr_eval/Exprs_eval을 호출한다.",
+    "dependencies": [
+      "Expr_eval",
+      "Exprs_eval",
+      "Lvalue_eval",
+      "Lvalue_read"
+    ],
+    "diagnosis": "reference/field/index/slice/parentheses를 읽었으며 일반 자기재귀는 lvalue base로 감소한다. 그러나 cont-index 절(8.05:155-166)은 Exprs_eval의 EC_2 ARCH_2를 버리고 결론에 EC_1 ARCH_1을 반환한다. offset +:의 시작 인자는 typing에서 LCTK로 제한되지 않아 side-effectful call 결과가 사라질 후보이다.",
+    "classification": "potential_defect",
+    "witness": "후보 P4: bit<32> next(inout bit<32> c) { c = c + 1; return 0; }; c=0, x=0에서 x[next(c) +: 1] = 1; 실행 시 next의 copy-out은 EC_2(c=1)에 있으나 Lvalue_eval은 EC_1(c=0)을 반환한다. patch 후보: cont-index 결론을 EC_2 ARCH_2로 바꾼다. 실측: runtime-probes/lvalue-state.spectec에서 원문 cont-index 절을 byte 그대로 복사하고 BASE는 EC.COUNTER=0 보존, Exprs_eval stub은 EC.COUNTER=1 반환하도록 설정했다. Probe 반환은 0(기대1), exit0. 원문 rule의 상태 누락 재현이며 실제 P4 next(c) 프로그램을 실행한 것은 아니다.",
+    "patch_status": "unpatched_candidate",
+    "limitations": "원문 데이터흐름, 5.08:233-267 offset typing 가드, 원문 절을 보존한 dependency-stub 격리 실행을 확인했다. full P4 frontend/callee 실행은 하지 않았고 수정 효과도 이 agent는 실행하지 않았다. 원문 spec 패치 및 commit은 없음."
+  },
+  {
+    "symbol": "ParserBlockElementStmtList_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:188",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:354",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:357",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:365"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "parser block element 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "ParserBlockElementStmtList_eval",
+      "ParserBlockElementStmt_eval"
+    ],
+    "diagnosis": "nil은 _EMPTY, head nonempty result는 중단, head _EMPTY면 tail 실행으로 구성된다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:179",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:321",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:327",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:334",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:341"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_eval",
+      "ParserStmt_eval",
+      "VarDecl_eval"
+    ],
+    "diagnosis": "constant 등록, variable reject/empty, parser statement 위임 네 절이며 하나의 하위 평가 결과와 상태를 전달한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserBlock_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:197",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:381"
+    ],
+    "inspected_clauses": 1,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ParserBlockElementStmtList_eval"
+    ],
+    "diagnosis": "내부 parserBlockElementStatementListIR를 한 번 평가하고 결과를 그대로 돌려준다. callee parser 실행의 발산 여부는 내부 call에서 상속할 수 있다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecl_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:249",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:21",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:28"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ConstDecl_eval",
+      "VarDecl_eval"
+    ],
+    "diagnosis": "constant는 BLOCK에 등록하고 variable은 VarDecl_eval 한 번의 reject 또는 _EMPTY 결과를 전달한다. instantiation은 이미 compile-time에 constant로 변환되어 이 관계에 별도 실행 절이 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecls_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:258",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:43",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:46",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec:52"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "parserLocalDeclarationListIR tail로 재귀한다.",
+    "dependencies": [
+      "ParserLocalDecl_eval",
+      "ParserLocalDecls_eval"
+    ],
+    "diagnosis": "nil, head reject, head continueEmptyResult 후 tail의 세 절이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserSelect_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:211",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:98",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:113",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:130"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Exprs_eval",
+      "ParserTransition_eval",
+      "SelectCases_match"
+    ],
+    "diagnosis": "key expressions 평가 후 select cases 검색에서 reject/no-match이면 종료하고 match이면 ParserTransition_eval로 state 이름을 해석한다. 이 마지막 호출 자체는 state body를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserState_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:229",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.3-eval-parser-state.spectec:6",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.3-eval-parser-state.spectec:20"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$enter_e",
+      "$exit_e",
+      "ParserBlockElementStmtList_eval",
+      "ParserTransition_eval"
+    ],
+    "diagnosis": "reject/cont 두 절 모두 fresh local frame을 만들고 state statement 목록을 평가한 뒤 frame을 닫는다. cont는 transition을 해석해 STATE/ACCEPT/REJECT를 반환하고 다음 state 실행은 ParserState_trans가 담당한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserState_trans",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:238",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.3-eval-parser-state.spectec:43",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.3-eval-parser-state.spectec:51",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.3-eval-parser-state.spectec:59"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "state 절은 nameIR_next와 평가 후 EC/ARCH로 재귀; 이름이나 상태가 반드시 감소하지 않는다.",
+    "dependencies": [
+      "$find_parserState_e",
+      "ParserState_eval",
+      "ParserState_trans"
+    ],
+    "diagnosis": "환경에서 state 이름을 조회하고 ParserState_eval 결과가 ACCEPT/REJECT면 끝낸다. STATE next일 때 같은 stateEnv에서 next를 재호출하며 packet 소비나 state 순서 감소를 요구하지 않는다. 이는 parser state machine 실행이다.",
+    "classification": "intentional_divergence",
+    "witness": "BLOCK.STATE에 start ↦ (_EMPTY STATE \"start\" {eps TRANSITION (\"start\" ;)})를 넣고 TRANSITION \"start\"로 호출한다. ParserState_eval의 enter/exit와 빈 본문은 EC/ARCH를 보존하고 STATE \"start\"를 반환하므로 8.08.3:59-68이 같은 입력으로 돌아간다.",
+    "patch_status": "not_applicable",
+    "limitations": "아래는 direct semantic input의 의도된 state-machine cycle이다. well-typed P4 frontend/target의 추가 loop 허용 정책까지 실행 확인하지 않았고 버그로 집계하지 않는다."
+  },
+  {
+    "symbol": "ParserStmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:170",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:187",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:197",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:204",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:215",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:222",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:236",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:252",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:259",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:269",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:276",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:284",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:295"
+    ],
+    "inspected_clauses": 12,
+    "direct_recursion": "if 가지의 ParserStmt_eval 직접 호출은 strict substatement이고 block도 내부 요소로 내려간다.",
+    "dependencies": [
+      "$enter_e",
+      "$exit_e",
+      "Expr_eval",
+      "ParserBlock_eval",
+      "ParserStmt_eval",
+      "Stmt_eval"
+    ],
+    "diagnosis": "empty/assignment/call은 일반 Stmt_eval 결과를 전달한다. parser block은 새 local scope 내부 요소를 실행한 뒤 scope를 닫고 if는 condition과 선택된 strict substatement를 실행한다. parser transition recursion은 이 관계 밖이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "ParserTransition_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:220",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:156",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:161",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:167",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:172"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "ParserSelect_eval"
+    ],
+    "diagnosis": "name accept/reject는 terminal transition result, 다른 이름은 STATE name으로 반환한다. select는 ParserSelect_eval 한 번에 위임하며 name-state 절 자체에는 ParserState_trans 호출이 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "SelectCase_match",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:19",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:27",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:37"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$match_keysets",
+      "Eval_keyset"
+    ],
+    "diagnosis": "Eval_keyset 한 번의 reject는 그대로 전달한다. cont이면 $match_keysets의 참/거짓에 따라 state 이름 또는 eps를 반환하며 직접 state 전이를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "SelectCases_match",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:48",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:59",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:66",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.08.1-eval-parser-statement.spectec:73"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "selectCase 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "SelectCase_match",
+      "SelectCases_match"
+    ],
+    "diagnosis": "nil은 no-match이고 head reject 또는 state-name은 종료한다. head 결과 eps일 때만 원래 selectCaseIR_t*로 진행한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Stmt_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:127",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:16",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:24",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:38",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:52",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:69",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:97",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:104",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:114",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:135",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:138",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:145",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:156",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:162",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:178",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:185",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:195",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:202",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:210",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:221",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:473",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:485",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:654",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:665",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:685",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:700",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:705",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:970",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:978",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:992"
+    ],
+    "inspected_clauses": 30,
+    "direct_recursion": "if의 가지와 annotation 제거는 감소; for helper는 제어 AST를 유지하는 반복이다.",
+    "dependencies": [
+      "$add_var_e",
+      "$assignop_as_binop",
+      "$bin_op",
+      "$default",
+      "$enter_e",
+      "$exit_e",
+      "$subst_type_e",
+      "Block_eval",
+      "Call_eval",
+      "Callee_eval",
+      "Expr_eval",
+      "ForCollectionExpr_eval",
+      "ForInStmt_eval",
+      "ForInitStmts_eval",
+      "ForThreeClauseStmt_eval",
+      "Lvalue_eval",
+      "Lvalue_read",
+      "Lvalue_write",
+      "Stmt_eval",
+      "Switch_general_eval",
+      "Switch_table_eval"
+    ],
+    "diagnosis": "모든 assignment/call/return/exit/block/if/for/switch/break/continue 절을 확인했다. 일반 branch/block는 하위 AST를 실행하지만 three-clause for는 ForThreeClauseStmt_eval에 반복을 위임한다. 따라서 모든 well-typed statements의 종료를 요구하는 성질은 언어의 의도와 맞지 않는다.",
+    "classification": "intentional_divergence",
+    "witness": "LOCAL에서 annotation empty, init eps, condition TRUE #(BOOL DYN), update eps, body ;인 FOR 문장. init-cont(8.06:485)는 ForThreeClauseStmt_eval에 진입하고 그 관계의 동일상태 반복에 도달한다.",
+    "patch_status": "not_applicable",
+    "limitations": "이 분류는 아래 의도된 source loop 경로에 한정하며 실제 명세 결함의 부재나 모든 실행에 대한 판정은 아니다."
+  },
+  {
+    "symbol": "SwitchCases_general_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:861",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:872",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:875",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:886",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:900",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:916",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:932"
+    ],
+    "inspected_clauses": 6,
+    "direct_recursion": "no-match 두 절에서 switchCase 리스트 tail로 재귀한다.",
+    "dependencies": [
+      "$filter_",
+      "$is_non_fallthrough_switchCaseIR",
+      "$match_switchLabelIR_general",
+      "SwitchCases_general_eval",
+      "SwitchLabel_general_eval"
+    ],
+    "diagnosis": "nil, non-fallthrough match/no-match, fallthrough match/no-block/no-match의 여섯 절을 확인했다. no-match만 strict tail로 재귀하며 match는 현재 block 또는 filter로 찾은 다음 block을 반환한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "label expression은 Expr_eval에 의존한다. 관계 결과 타입이 abort를 포함하지 않는 점의 P4 label typing 적합성까지 일반 증명하지 않았다."
+  },
+  {
+    "symbol": "SwitchLabel_general_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:832",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:842",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:846"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Expr_eval"
+    ],
+    "diagnosis": "DEFAULT는 DEFAULT 값을 돌려주고 typed expression label은 Expr_eval 한 번으로 평가한다. 자체 반복은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Switch_general_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:823",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:948",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:956"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Stmt_eval",
+      "SwitchCases_general_eval"
+    ],
+    "diagnosis": "SwitchCases_general_eval로 매칭 block을 한 번 찾고 없으면 _EMPTY, 있으면 그 block을 Stmt_eval로 한 번 실행한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Switch_table_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:714",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:802",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.06-eval-statement.spectec:809"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Stmt_eval",
+      "SwitchCases_table_eval"
+    ],
+    "diagnosis": "action id로 유한 SwitchCases_table_eval 검색 후 없으면 그대로 종료, 있으면 LOCAL Stmt_eval로 그 block 하나만 실행한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableKey_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:19",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:26"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "Expr_eval"
+    ],
+    "diagnosis": "키 expression 하나를 LOCAL Expr_eval로 평가한다. EXIT는 전달하고 cont 값에는 match-kind 이름만 결합한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableKeys_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:39",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:47",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:50",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:66"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "tableKeyListIR tail로 재귀한다.",
+    "dependencies": [
+      "TableKey_eval",
+      "TableKeys_eval"
+    ],
+    "diagnosis": "nil, head EXIT, tail EXIT, 모두-cont 네 절이며 성공 경로는 head 평가 후 strict tail을 실행한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableMatch_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:94",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:102",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:116",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:133"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$get_tableEntryPriority",
+      "$match_keysets",
+      "Eval_keyset"
+    ],
+    "diagnosis": "entry priority를 읽고 keyset을 한 번 평가한 뒤 $match_keysets의 불일치/일치에 따라 eps 또는 priority:action 참조를 반환한다. action body는 이 단계에서 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "TableMatches_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:156",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:164",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:168",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:175",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:185"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "tableEntryListIR tail로 재귀한다.",
+    "dependencies": [
+      "$opt_as_seq_",
+      "TableMatch_eval",
+      "TableMatches_eval"
+    ],
+    "diagnosis": "head의 EXIT는 중단하고 cont일 때 strict tail의 결과와 optional match를 결합한다. matching 여부와 무관하게 다음 단계에서 entry 하나가 제거된다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "Table_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:275",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:258",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:266",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:279",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.09.1-eval-control-table.spectec:299"
+    ],
+    "inspected_clauses": 4,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$flatten_prefixedNameIR",
+      "$select_action",
+      "Stmt_eval",
+      "TableKeys_eval",
+      "TableMatches_eval"
+    ],
+    "diagnosis": "keys→entries matching→$select_action→선택 action의 Stmt_eval 순서이며 각 단계 EXIT는 즉시 전달한다. 정상 결과에는 hit/miss와 action_run metadata를 조립한다. 같은 table을 자동 재시도하는 절은 없지만 action body가 동적 호출을 할 수 있다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "VarDecl_eval",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.02-evaluation-relation.spectec:321",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.07-eval-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.07-eval-declaration.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.07-eval-declaration.spectec:26"
+    ],
+    "inspected_clauses": 3,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$add_var_e",
+      "$default",
+      "$subst_type_e",
+      "Expr_eval"
+    ],
+    "diagnosis": "초기화 없음은 type substitution/default/변수 추가, 초기화 있음은 Expr_eval abort 또는 cont를 받아 상태를 전달하거나 값을 추가한다. 자체 재귀가 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "EBPF_filter",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:184",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:189",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:206"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$eBPF_setup_filter_callee",
+      "$eBPF_setup_headers_argument",
+      "$eBPF_setup_main_callee",
+      "Stmt_eval"
+    ],
+    "diagnosis": "headers/accept 인자와 main.filt.apply callee를 구성하고 Stmt_eval 한 번을 실행한다. _EMPTY는 RETURN eps로, EXIT는 그대로 전달한다. control body의 반복을 자체적으로 제한하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  },
+  {
+    "symbol": "EBPF_parse",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:138",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:143",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:161"
+    ],
+    "inspected_clauses": 2,
+    "direct_recursion": "직접 자기재귀 없음. 위 diagnosis와 dependencies의 하위 호출에 의존한다.",
+    "dependencies": [
+      "$eBPF_setup_headers_argument",
+      "$eBPF_setup_main_callee",
+      "$eBPF_setup_packet_in_argument",
+      "$eBPF_setup_parse_callee",
+      "Stmt_eval"
+    ],
+    "diagnosis": "packet_in/headers 인자와 main.prs.apply callee를 구성하고 Stmt_eval 한 번을 실행한다. _EMPTY는 ACCEPT, reject는 해당 결과로 전달한다. parser state cycle은 이 wrapper 안의 호출에서 실행될 수 있다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "모든 담당 원문 절/가드/직접 호출을 읽은 로컬 소스 감사이다. source_descent_argument와 finite_composition은 해당 관계의 제어 구조 설명이며 호출된 관계/helper 전체의 종료성 또는 기능 정확성 증명은 아니다. solver 재실행, 패치 및 commit은 수행하지 않았다."
+  }
+]

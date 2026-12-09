@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-06T16:03:54+09:00",
+  "interpreter_identity": "../interpreter-identity.json",
+  "build_commands": [
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-c",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/strip_interp_probe.cmx",
+      "/root/spectec-core/docs/research/2026-12-06-termination-diagnosis/strip_interp_probe.ml"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-linkpkg",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/strip_interp_probe",
+      "/tmp/termination-diagnosis-20261206/strip_interp_probe.cmx"
+    ]
+  ],
+  "results": [
+    {
+      "file": "old-prefix-empty.spectec",
+      "status": "TIMEOUT",
+      "seconds": 4.017191751860082,
+      "log": "old-prefix-empty.spectec.interp.log"
+    },
+    {
+      "file": "old-prefix-nonempty.spectec",
+      "status": 0,
+      "seconds": 0.008276307955384254,
+      "log": "old-prefix-nonempty.spectec.interp.log"
+    },
+    {
+      "file": "old-suffix-empty.spectec",
+      "status": "TIMEOUT",
+      "seconds": 4.01845063874498,
+      "log": "old-suffix-empty.spectec.interp.log"
+    },
+    {
+      "file": "old-suffix-nonempty.spectec",
+      "status": 0,
+      "seconds": 0.008019247092306614,
+      "log": "old-suffix-nonempty.spectec.interp.log"
+    },
+    {
+      "file": "fixed-prefix-empty.spectec",
+      "status": 0,
+      "seconds": 0.00951337581500411,
+      "log": "fixed-prefix-empty.spectec.interp.log"
+    },
+    {
+      "file": "fixed-suffix-empty.spectec",
+      "status": 0,
+      "seconds": 0.007655114866793156,
+      "log": "fixed-suffix-empty.spectec.interp.log"
+    }
+  ]
+}

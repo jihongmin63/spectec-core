@@ -1,0 +1,46 @@
+{
+  "scope": "Original Call_eval clauses unchanged, reduced value types and one-cell read/write/argument harness. Full P4 frontend and environment not exercised. Scalar $max_int/$nat_of_integerValue stand-ins cover supplied inputs. Helpers filter/isValid/invalidate copied from frozen spec.",
+  "fixtures": [
+    {
+      "fixture": "union-invalid.spectec",
+      "source": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec",
+      "lines": [
+        566,
+        581
+      ],
+      "rule_bytes_preserved": true,
+      "rule_sha256": "3a12958b7e48a77e977261653b145c6d1ac287ceec845defbef362f464a45c83"
+    },
+    {
+      "fixture": "union-valid.spectec",
+      "source": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec",
+      "lines": [
+        566,
+        581
+      ],
+      "rule_bytes_preserved": true,
+      "rule_sha256": "3a12958b7e48a77e977261653b145c6d1ac287ceec845defbef362f464a45c83"
+    },
+    {
+      "fixture": "pop-front.spectec",
+      "source": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec",
+      "lines": [
+        454,
+        484
+      ],
+      "rule_bytes_preserved": true,
+      "rule_sha256": "5d4e5f799b998972798c319253cdbce0072e15359a4ec57acd881a27ff7b62ff"
+    },
+    {
+      "fixture": "lvalue-state.spectec",
+      "source": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec",
+      "lines": [
+        155,
+        166
+      ],
+      "rule_bytes_preserved": true,
+      "rule_sha256": "df6a5ba68be92527f4190a3cddbfdb80ba3fc8af4d9b74be086c1f5d452f83dc",
+      "scope": "Exact Lvalue_eval/cont-index; stub BASE resolution preserves state; stub Exprs_eval increments COUNTER; no full P4 frontend or callee execution."
+    }
+  ]
+}

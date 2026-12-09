@@ -1,0 +1,43 @@
+{
+  "fix_commit": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+  "old_revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+  "original_path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+  "cases": [
+    {
+      "file": "old-prefix-empty.spectec",
+      "revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "pattern": "",
+      "sha256": "f28d2d22a40272ca55739a4ccd24db1fc5ad5ffa2de83c24bee296482d371721"
+    },
+    {
+      "file": "old-prefix-nonempty.spectec",
+      "revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "pattern": "x",
+      "sha256": "02aebeb041114666aa310d705f68c7c481ea42facd2b483361e0e56d54d7086b"
+    },
+    {
+      "file": "old-suffix-empty.spectec",
+      "revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "pattern": "",
+      "sha256": "382106e38178f82d799b9ba73b09b545667b8eaf76d34c145df18aafe393cdcf"
+    },
+    {
+      "file": "old-suffix-nonempty.spectec",
+      "revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "pattern": "x",
+      "sha256": "093aa91f92fb7e8a0b5cba9d4d1303568ff20f4550fe430d29c642ebf6bc0c1d"
+    },
+    {
+      "file": "fixed-prefix-empty.spectec",
+      "revision": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "pattern": "",
+      "sha256": "a57b32b8d786059530d277127f1b360d67ad11097de2b769968b86ddd1990b61"
+    },
+    {
+      "file": "fixed-suffix-empty.spectec",
+      "revision": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "pattern": "",
+      "sha256": "29dbed8d5151aff869aefe9e7957586e1e2b8eef5276653c28e3adfb8af1783f"
+    }
+  ]
+}

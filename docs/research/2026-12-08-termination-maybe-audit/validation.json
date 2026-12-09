@@ -1,0 +1,39 @@
+{
+  "verified_at_kst": "2026-12-08T16:49:14+09:00",
+  "checks": {
+    "measurement_rows_matched": 6120,
+    "source_files_hash_matched": 103,
+    "selected_definitions_covered": 289,
+    "root_clause_instances_covered": 1324,
+    "numeric_probes": 11,
+    "runtime_probes": 4,
+    "runtime_rule_hashes_matched": 4,
+    "affected_current_source_files_identical_to_frozen": 3,
+    "latexmk_exit_code": 0,
+    "latex_undefined_references_or_citations": false,
+    "latex_overfull_boxes": false,
+    "independent_review": "No critical or important findings; unsigned arithmetic scope wording clarified."
+  },
+  "scope": "Current-measurement source audit and source-clause probes. No termination checker rerun, source fix, commit, or upstream report.",
+  "property_scope_revision": {
+    "verified_at_kst": "2026-12-08T16:55:55+09:00",
+    "latexmk_exit_code": 0,
+    "all_289_census_entries_verified": true,
+    "functional_mechanisms_excluded_from_paper": 6,
+    "property_defects_established": 0,
+    "known_defects_rediscovered": 0,
+    "solver_reruns": 0
+  },
+  "version_and_development_history_revision": {
+    "verified_at_kst": "2026-12-08T17:08:59+09:00",
+    "latexmk_exit_code": 0,
+    "measured_and_current_spec_files_matching_revision": 103,
+    "fix_file_patch_id_matches": 3,
+    "github_pr_statuses_refreshed": 4,
+    "reported_termination_mechanisms": 2,
+    "reported_termination_definitions": 3,
+    "general_functional_findings_in_paper": 0,
+    "new_property_defects_in_current_audit": 0,
+    "independent_review": "No version/attribution/status overclaims found. Added explicit d5dd138 replay-interpreter identity."
+  }
+}

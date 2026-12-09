@@ -1,0 +1,18 @@
+set include BOOL off .
+
+(mod SPEC is
+  sorts BoolV NatV Val .
+  subsorts BoolV NatV < Val .
+
+  op $identity : NatV -> NatV .
+  op $loop : NatV -> NatV .
+  op $pair : NatV -> Val .
+  op false : -> BoolV [ctor] .
+  op isStuckHead : Val -> Val .
+  op tuple : Val Val -> Val [ctor] .
+
+  eq $identity(n:NatV) = n:NatV .
+  eq $pair(n:NatV) = tuple(n:NatV, n:NatV) .
+  ceq $loop(n:NatV) = $loop(n:NatV) if isStuckHead($identity(n:NatV)) = false /\ $pair(n:NatV) = tuple(n:NatV, $identity(n:NatV)) .
+endm)
+

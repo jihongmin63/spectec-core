@@ -1,0 +1,61 @@
+{
+  "verbatim_spans": [
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:242-245",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:246-246",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:247-247",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:248-250",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:251-252",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:253-254",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:255-258",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:259-260",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:261-263",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:264-268",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:273-276",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:277-277",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:278-278",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:279-281",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:282-283",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:284-285",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:286-289",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:290-295",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:296-300",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:301-306",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:307-311",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:312-318",
+    "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:319-325"
+  ],
+  "results": [
+    {
+      "case": "shl-high",
+      "input": "$bin_shl(8 W 1, D 256)",
+      "expected": "8 w 0",
+      "returncode": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n8 w 1\n",
+      "stderr": ""
+    },
+    {
+      "case": "shl-control",
+      "input": "$bin_shl(8 W 1, D 2)",
+      "expected": "8 w 4",
+      "returncode": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n8 w 4\n",
+      "stderr": ""
+    },
+    {
+      "case": "shr-high",
+      "input": "$bin_shr(8 W 255, D 256)",
+      "expected": "8 w 0",
+      "returncode": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n8 w 255\n",
+      "stderr": ""
+    },
+    {
+      "case": "shr-control",
+      "input": "$bin_shr(8 W 255, D 2)",
+      "expected": "8 w 63",
+      "returncode": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n8 w 63\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+YES
+
+** BEGIN proof argument **
+All the DP problems were proved finite.
+As all the involved DP processors are sound,
+the TRS under analysis terminates.
+** END proof argument **
+
+** BEGIN proof description **
+## Searching for a generalized rewrite rule
+(a rule whose right-hand side contains a variable
+that does not occur in the left-hand side)...
+No generalized rewrite rule found!
+## Searching for a bounded right-spine context loop...
+No right-spine context loop found!
+## Searching for a root variant cycle...
+No root variant cycle found!
+## Searching for a bounded forward-closure ground cycle...
+No forward-closure ground cycle found!
+## Searching for a bounded ground context loop...
+No ground context loop found!
+## Searching for bounded unary counter growth...
+No unary counter growth found!
+## Searching for bounded guarded unary counter growth...
+No guarded unary counter growth found!
+## Searching for bounded guarded evaluator growth...
+No guarded evaluator growth found!
+## Searching for a bounded Owl rule [Endrullis and Zantema, RTA'15]...
+No Owl rule found!
+## Searching for bounded list growth...
+No list growth found!
+## Searching for bounded unary shuttle growth...
+No unary shuttle growth found!
+## Searching for bounded unary swap-decrement growth...
+No unary swap-decrement growth found!
+## Searching for bounded guarded context growth...
+No guarded context growth found!
+## Searching for a bounded synchronized argument loop...
+No synchronized argument loop found!
+## Searching for a bounded regular-language nontermination certificate [Endrullis and Zantema, RTA'15]...
+No regular-language nontermination certificate found!
+
+## Applying the DP framework...
+## 1 initial DP problem to solve.
+## First, we try to decompose this problem into smaller problems.
+## Round 1 [1 DP problem]:
+  ## DP problem:
+  Dependency pairs = [f_5f1_5f_24loop^#(_0) -> f_5f2_5fu_5f1^#(f_5f1_5f_24identity(_0),_0), f_5f3_5fu_5f2^#(f_5f2_5ftuple(_0,f_5f1_5f_24identity(_0)),_0,_1) -> f_5f1_5f_24loop^#(_0), f_5f2_5fu_5f1^#(_0,_1) -> f_5f3_5fu_5f2^#(f_5f1_5f_24pair(_1),_1,_0)]
+  TRS = {f_5f1_5f_24identity(_0) -> _0, f_5f1_5f_24pair(_0) -> f_5f2_5ftuple(_0,_0), f_5f1_5f_24loop(_0) -> f_5f2_5fu_5f1(f_5f1_5f_24identity(_0),_0), f_5f2_5fu_5f1(_0,_1) -> f_5f3_5fu_5f2(f_5f1_5f_24pair(_1),_1,_0), f_5f3_5fu_5f2(f_5f2_5ftuple(_0,f_5f1_5f_24identity(_0)),_0,_1) -> f_5f1_5f_24loop(_0)}
+    ## DP Processor: homeomorphic embeddings. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: subterm criterion. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: lexicographic path orders. 
+      Using argument filtering: {f_5f3_5fu_5f2:[0], f_5f1_5f_24pair:[0], f_5f1_5f_24identity:[0], f_5f1_5f_24loop^#:[0], f_5f3_5fu_5f2^#:[0], f_5f2_5fu_5f1^#:[1], f_5f1_5f_24loop:[0], f_5f2_5fu_5f1:[0], f_5f2_5ftuple:[1]}.
+      Using usable rules: [f_5f1_5f_24identity(_0) -> _0, f_5f1_5f_24pair(_0) -> f_5f2_5ftuple(_0,_0)]
+      Lexicographic path order induced by the precedence: f_5f1_5f_24pair > [f_5f2_5ftuple], f_5f1_5f_24identity > [f_5f1_5f_24pair, f_5f2_5fu_5f1^#, f_5f1_5f_24loop^#, f_5f3_5fu_5f2^#, f_5f2_5ftuple], f_5f2_5fu_5f1^# > [f_5f1_5f_24pair, f_5f3_5fu_5f2^#, f_5f2_5ftuple], f_5f1_5f_24loop^# > [f_5f1_5f_24pair, f_5f2_5fu_5f1^#, f_5f3_5fu_5f2^#, f_5f2_5ftuple]
+      Success, finiteness proved!
+  This DP problem is finite.
+## All the DP problems were proved finite.
+As all the involved DP processors are sound,
+the TRS under analysis terminates.
+* Concurrent TRS proof attempts:
+  - Unfiltered: cancelled
+    - problem 1 / processor 1 (PayetRuleUnfoldingDependencyPairProcessor): cancelled
+    - problem 1 / processor 2 (PayetRuleUnfoldingDependencyPairProcessor): cancelled
+    - problem 1 / processor 3 (PayetRuleUnfoldingDependencyPairProcessor): cancelled
+    - problem 1 / processor 4 (Iclp25PatternUnfoldingDependencyPairProcessor): cancelled
+  - Argument-filtered: successful (YES)
+
+Proof run on Linux version 6.17.0-41-generic for amd64
+using Java version 25.0.3
+** END proof description **
+Total number of generated unfolded rules = 0

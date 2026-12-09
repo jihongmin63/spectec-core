@@ -1,0 +1,416 @@
+{
+  "generated_at": "2026-12-06T16:10:37+09:00",
+  "results_sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37",
+  "maybe_definitions": 531,
+  "maybe_with_another_yes": 242,
+  "maybe_without_yes": 289,
+  "nonempty_unproved_without_maybe": 12,
+  "by_tool_and_verdict": {
+    "aprove:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "aprove:MAYBE": {
+      "count": 6,
+      "median_seconds": 1380.8135,
+      "p90_seconds_nearest_rank": 1765.325,
+      "sum_reported_seconds": 8699.215
+    },
+    "aprove:TIMEOUT": {
+      "count": 331,
+      "median_seconds": 1800.747,
+      "p90_seconds_nearest_rank": 1801.287,
+      "sum_reported_seconds": 596058.475
+    },
+    "aprove:YES": {
+      "count": 680,
+      "median_seconds": 0.886,
+      "p90_seconds_nearest_rank": 31.764,
+      "sum_reported_seconds": 24696.728
+    },
+    "mint:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "mint:MAYBE": {
+      "count": 10,
+      "median_seconds": 60.1545,
+      "p90_seconds_nearest_rank": 128.419,
+      "sum_reported_seconds": 760.934
+    },
+    "mint:TIMEOUT": {
+      "count": 425,
+      "median_seconds": 1800.029,
+      "p90_seconds_nearest_rank": 1800.063,
+      "sum_reported_seconds": 765016.091
+    },
+    "mint:YES": {
+      "count": 570,
+      "median_seconds": 0.2255,
+      "p90_seconds_nearest_rank": 296.413,
+      "sum_reported_seconds": 55764.833
+    },
+    "muterm:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "muterm:TIMEOUT": {
+      "count": 462,
+      "median_seconds": 1800.009,
+      "p90_seconds_nearest_rank": 1800.051,
+      "sum_reported_seconds": 831609.203
+    },
+    "muterm:YES": {
+      "count": 552,
+      "median_seconds": 0.033,
+      "p90_seconds_nearest_rank": 16.819,
+      "sum_reported_seconds": 5258.792
+    },
+    "natt:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "natt:ERROR": {
+      "count": 7,
+      "median_seconds": 514.622,
+      "p90_seconds_nearest_rank": 1238.587,
+      "sum_reported_seconds": 4208.441
+    },
+    "natt:MAYBE": {
+      "count": 38,
+      "median_seconds": 165.024,
+      "p90_seconds_nearest_rank": 715.599,
+      "sum_reported_seconds": 9050.667
+    },
+    "natt:TIMEOUT": {
+      "count": 362,
+      "median_seconds": 1800.0414999999998,
+      "p90_seconds_nearest_rank": 1800.111,
+      "sum_reported_seconds": 651618.567
+    },
+    "natt:YES": {
+      "count": 585,
+      "median_seconds": 0.167,
+      "p90_seconds_nearest_rank": 338.65,
+      "sum_reported_seconds": 70603.435
+    },
+    "nattpp:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "nattpp:MAYBE": {
+      "count": 191,
+      "median_seconds": 19.53,
+      "p90_seconds_nearest_rank": 717.656,
+      "sum_reported_seconds": 55892.862
+    },
+    "nattpp:TIMEOUT": {
+      "count": 1,
+      "median_seconds": 1800.103,
+      "p90_seconds_nearest_rank": 1800.103,
+      "sum_reported_seconds": 1800.103
+    },
+    "nattpp:YES": {
+      "count": 717,
+      "median_seconds": 0.698,
+      "p90_seconds_nearest_rank": 269.328,
+      "sum_reported_seconds": 42942.373
+    },
+    "nti:DEGENERATE": {
+      "count": 1,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "nti:MAYBE": {
+      "count": 496,
+      "median_seconds": 13.114,
+      "p90_seconds_nearest_rank": 329.416,
+      "sum_reported_seconds": 67560.275
+    },
+    "nti:TIMEOUT": {
+      "count": 51,
+      "median_seconds": 1800.264,
+      "p90_seconds_nearest_rank": 1800.449,
+      "sum_reported_seconds": 91815.815
+    },
+    "nti:YES": {
+      "count": 472,
+      "median_seconds": 0.143,
+      "p90_seconds_nearest_rank": 0.466,
+      "sum_reported_seconds": 187.224
+    }
+  },
+  "by_verdict": {
+    "DEGENERATE": {
+      "count": 6,
+      "median_seconds": 0.0,
+      "p90_seconds_nearest_rank": 0.0,
+      "sum_reported_seconds": 0.0
+    },
+    "ERROR": {
+      "count": 7,
+      "median_seconds": 514.622,
+      "p90_seconds_nearest_rank": 1238.587,
+      "sum_reported_seconds": 4208.441
+    },
+    "MAYBE": {
+      "count": 741,
+      "median_seconds": 23.228,
+      "p90_seconds_nearest_rank": 711.843,
+      "sum_reported_seconds": 141963.953
+    },
+    "TIMEOUT": {
+      "count": 1632,
+      "median_seconds": 1800.035,
+      "p90_seconds_nearest_rank": 1800.751,
+      "sum_reported_seconds": 2937918.254
+    },
+    "YES": {
+      "count": 3576,
+      "median_seconds": 0.519,
+      "p90_seconds_nearest_rank": 132.261,
+      "sum_reported_seconds": 199453.385
+    }
+  },
+  "call_graph_warning": "Syntactic symbol graph only, not AProVE's dependency-pair graph or a causal proof-search profile.",
+  "slices": [
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/init.trs",
+      "sha256": "9ad3d90fa9ee8785d2a7c46a6bac840ff0efba0fbc76ae33982a116cc728c110",
+      "bytes": 3180,
+      "rules": 79,
+      "defined_heads": 13,
+      "auxiliary_heads": 2,
+      "cyclic_call_graph_components": 4,
+      "largest_cyclic_component_heads": 3,
+      "largest_component_non_auxiliary_heads": [
+        "d_init_"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/strip_prefix_rec.trs",
+      "sha256": "e7abe2acb3852814ff5c68801b8d1130ec2110d55cc1c6c8fabc5fb6e0fbeb02",
+      "bytes": 2884,
+      "rules": 62,
+      "defined_heads": 28,
+      "auxiliary_heads": 7,
+      "cyclic_call_graph_components": 7,
+      "largest_cyclic_component_heads": 4,
+      "largest_component_non_auxiliary_heads": [
+        "d_strip_prefix_rec"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/cast_int.trs",
+      "sha256": "bead5862699acc6dcc6d8b32526beb0b068a6f2f0cc3b0840d1985bd64a82f82",
+      "bytes": 248351,
+      "rules": 2186,
+      "defined_heads": 618,
+      "auxiliary_heads": 392,
+      "cyclic_call_graph_components": 50,
+      "largest_cyclic_component_heads": 246,
+      "largest_component_non_auxiliary_heads": [
+        "d_cast_bool",
+        "d_cast_default",
+        "d_cast_enum",
+        "d_cast_error",
+        "d_cast_int",
+        "d_cast_invalid_header",
+        "d_cast_list",
+        "d_cast_op",
+        "d_cast_record",
+        "d_cast_record_field",
+        "d_cast_sequence",
+        "d_cast_set",
+        "d_cast_to_enum",
+        "d_cast_to_enum_prime",
+        "d_cast_tuple",
+        "d_default",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__158e69ea_list_2_f_annotationList_typeIR_field_nameIR_fiel_566c5035_b_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_1_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_2_value_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_op_l_458b62a8_list_2_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_b_value_field_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_reco_c1a0827a_list_1_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_value_field_cast",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_7131ad01_list_1_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_acea0702_list_2_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_bd78e4b0_list_2_value_given",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__5d3d7ff9_list_1_value_rest",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__d651f5fe_list_1_value_rest",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_1_value",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_2_value",
+        "d_itermap_dollar_default_lparen_typeIR_f_rparen_id_bffe218f_list_1_f_annotationList_typeIR_f_id_f_semi_fieldValue",
+        "d_itermap_dollar_default_lparen_typeIR_rparen_list_1_value"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/cast_op.trs",
+      "sha256": "bead5862699acc6dcc6d8b32526beb0b068a6f2f0cc3b0840d1985bd64a82f82",
+      "bytes": 248351,
+      "rules": 2186,
+      "defined_heads": 618,
+      "auxiliary_heads": 392,
+      "cyclic_call_graph_components": 50,
+      "largest_cyclic_component_heads": 246,
+      "largest_component_non_auxiliary_heads": [
+        "d_cast_bool",
+        "d_cast_default",
+        "d_cast_enum",
+        "d_cast_error",
+        "d_cast_int",
+        "d_cast_invalid_header",
+        "d_cast_list",
+        "d_cast_op",
+        "d_cast_record",
+        "d_cast_record_field",
+        "d_cast_sequence",
+        "d_cast_set",
+        "d_cast_to_enum",
+        "d_cast_to_enum_prime",
+        "d_cast_tuple",
+        "d_default",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__158e69ea_list_2_f_annotationList_typeIR_field_nameIR_fiel_566c5035_b_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_1_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_2_value_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_op_l_458b62a8_list_2_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_b_value_field_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_reco_c1a0827a_list_1_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_value_field_cast",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_7131ad01_list_1_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_acea0702_list_2_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_bd78e4b0_list_2_value_given",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__5d3d7ff9_list_1_value_rest",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__d651f5fe_list_1_value_rest",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_1_value",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_2_value",
+        "d_itermap_dollar_default_lparen_typeIR_f_rparen_id_bffe218f_list_1_f_annotationList_typeIR_f_id_f_semi_fieldValue",
+        "d_itermap_dollar_default_lparen_typeIR_rparen_list_1_value"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/contains.trs",
+      "sha256": "8e7433d0d9eade16d759fe2e5f9fb45e3ee15ee8de8c5032aaa1638ec5d408c9",
+      "bytes": 4259,
+      "rules": 109,
+      "defined_heads": 22,
+      "auxiliary_heads": 5,
+      "cyclic_call_graph_components": 7,
+      "largest_cyclic_component_heads": 3,
+      "largest_component_non_auxiliary_heads": [
+        "d_contains_prime"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/default.trs",
+      "sha256": "bead5862699acc6dcc6d8b32526beb0b068a6f2f0cc3b0840d1985bd64a82f82",
+      "bytes": 248351,
+      "rules": 2186,
+      "defined_heads": 618,
+      "auxiliary_heads": 392,
+      "cyclic_call_graph_components": 50,
+      "largest_cyclic_component_heads": 246,
+      "largest_component_non_auxiliary_heads": [
+        "d_cast_bool",
+        "d_cast_default",
+        "d_cast_enum",
+        "d_cast_error",
+        "d_cast_int",
+        "d_cast_invalid_header",
+        "d_cast_list",
+        "d_cast_op",
+        "d_cast_record",
+        "d_cast_record_field",
+        "d_cast_sequence",
+        "d_cast_set",
+        "d_cast_to_enum",
+        "d_cast_to_enum_prime",
+        "d_cast_tuple",
+        "d_default",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__158e69ea_list_2_f_annotationList_typeIR_field_nameIR_fiel_566c5035_b_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_1_value_cast",
+        "d_itercollect_let_value_cast_eq_dollar_cast_op_lparen__e2b29274_list_2_value_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_op_l_458b62a8_list_2_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_b_value_field_cast",
+        "d_itercollect_let_value_field_cast_eq_dollar_cast_reco_c1a0827a_list_1_f_annotationList_typeIR_t_field_id_t_fiel_cb4e7ae1_value_field_cast",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_7131ad01_list_1_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_acea0702_list_2_value_given",
+        "d_itercollect_let_value_given_eq_dollar_cast_op_lparen_bd78e4b0_list_2_value_given",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__5d3d7ff9_list_1_value_rest",
+        "d_itercollect_let_value_rest_eq_dollar_default_lparen__d651f5fe_list_1_value_rest",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_1_value",
+        "d_itermap_dollar_cast_op_lparen_typeIR_comma_value_3917554d_list_2_value",
+        "d_itermap_dollar_default_lparen_typeIR_f_rparen_id_bffe218f_list_1_f_annotationList_typeIR_f_id_f_semi_fieldValue",
+        "d_itermap_dollar_default_lparen_typeIR_rparen_list_1_value"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/lpm.trs",
+      "sha256": "c7d47919af750e92f3adcd2290bc035b6ff40c7b27400173eaeca2cb66bb2f19",
+      "bytes": 8551,
+      "rules": 185,
+      "defined_heads": 53,
+      "auxiliary_heads": 15,
+      "cyclic_call_graph_components": 8,
+      "largest_cyclic_component_heads": 14,
+      "largest_component_non_auxiliary_heads": [
+        "d_tableEntry_lpm_prefix_prime"
+      ]
+    },
+    {
+      "path": "docs/research/2026-12-06-termination-diagnosis/slices/program_ok.trs",
+      "sha256": "5286acc4f1555983e06f7bf2f1394217a89ad738bfd43a5199b05501068dfbc3",
+      "bytes": 7486091,
+      "rules": 38746,
+      "defined_heads": 11607,
+      "auxiliary_heads": 9901,
+      "cyclic_call_graph_components": 611,
+      "largest_cyclic_component_heads": 495,
+      "largest_component_non_auxiliary_heads": [
+        "ArgumentList_ok",
+        "Argument_eval_lctk",
+        "Argument_ok",
+        "Call_convention_arg_ok",
+        "Call_convention_expr_ok",
+        "Call_convention_ok",
+        "Call_ok",
+        "CallableTarget_ok",
+        "CallableType_ok",
+        "Expr_eval_lctk",
+        "Expr_ok",
+        "Inst_ok",
+        "Lvalue_ok",
+        "TypeArgumentList_ok",
+        "TypeArgument_ok",
+        "TypeArguments_ok",
+        "Type_ok",
+        "d_itercollect_rel_Argument_eval_lctk_colon_p_TC_bar_mi_a0b639d9_list_1_value_argument",
+        "d_itercollect_rel_Argument_ok_colon_p_TC_bar_minus_arg_b391c8b4_list_1_argumentIR",
+        "d_itercollect_rel_Expr_eval_lctk_colon_p_TC_bar_minus__f20e9a15_list_1_fnameIR_eq_typedExpressionIR_value",
+        "d_itercollect_rel_Expr_eval_lctk_colon_p_TC_bar_minus__f20e9a15_list_1_value",
+        "d_itercollect_rel_Expr_ok_colon_p_TC_bar_minus_express_27c7ea79_list_1_typedExpressionIR_e",
+        "d_itercollect_rel_Expr_ok_colon_p_TC_bar_minus_express_f4c29bf3_list_1_typedExpressionIR_f",
+        "d_itercollect_rel_Expr_ok_colon_p_TC_bar_minus_express_f52bc53d_list_1_typedExpressionIR_e_h"
+      ]
+    }
+  ],
+  "historical_children_20260902": {
+    "outcomes": {
+      "YES": 46,
+      "TIMEOUT": 24
+    },
+    "yes_times": {
+      "count": 46,
+      "median_seconds": 4.7,
+      "p90_seconds_nearest_rank": 19.5,
+      "sum_reported_seconds": 589.8000000000001
+    },
+    "warning": "Historical revision, not the current 1020-definition experiment."
+  }
+}

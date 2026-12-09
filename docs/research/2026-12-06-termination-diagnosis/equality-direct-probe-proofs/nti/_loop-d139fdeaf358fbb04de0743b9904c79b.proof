@@ -1,0 +1,106 @@
+
+** BEGIN proof argument **
+* Technique: [Payet, LOPSTR'18]
+* Certificate: f_5f1_5f_24loop(_0) is non-terminating
+* Description:
+The following rule R was generated while unfolding
+the dependency pairs of the analyzed TRS:
+[iteration = 2] f_5f1_5f_24loop^#(_0) -> f_5f1_5f_24loop^#(_0)
+Let l be the left-hand side and r be the right-hand side of R.
+Consider the position p = 𝜀 in r and the substitutions
+𝛳1 = {} and 𝛳2 = {_0->_0}.
+We have r|p = f_5f1_5f_24loop^#(_0)
+and 𝛳2(𝛳1(l)) = 𝛳1(r|p), i.e., l semi-unifies with r|p.
+So, the term 𝛳1(l) = f_5f1_5f_24loop(_0)
+starts an infinite rewrite sequence w.r.t. the analyzed TRS.
+** END proof argument **
+
+** BEGIN proof description **
+## Searching for a generalized rewrite rule
+(a rule whose right-hand side contains a variable
+that does not occur in the left-hand side)...
+No generalized rewrite rule found!
+## Searching for a bounded right-spine context loop...
+No right-spine context loop found!
+## Searching for a root variant cycle...
+No root variant cycle found!
+## Searching for a bounded forward-closure ground cycle...
+No forward-closure ground cycle found!
+## Searching for a bounded ground context loop...
+No ground context loop found!
+## Searching for bounded unary counter growth...
+No unary counter growth found!
+## Searching for bounded guarded unary counter growth...
+No guarded unary counter growth found!
+## Searching for bounded guarded evaluator growth...
+No guarded evaluator growth found!
+## Searching for a bounded Owl rule [Endrullis and Zantema, RTA'15]...
+No Owl rule found!
+## Searching for bounded list growth...
+No list growth found!
+## Searching for bounded unary shuttle growth...
+No unary shuttle growth found!
+## Searching for bounded unary swap-decrement growth...
+No unary swap-decrement growth found!
+## Searching for bounded guarded context growth...
+No guarded context growth found!
+## Searching for a bounded synchronized argument loop...
+No synchronized argument loop found!
+## Searching for a bounded regular-language nontermination certificate [Endrullis and Zantema, RTA'15]...
+No regular-language nontermination certificate found!
+
+## Applying the DP framework...
+## 1 initial DP problem to solve.
+## First, we try to decompose this problem into smaller problems.
+## Round 1 [1 DP problem]:
+  ## DP problem:
+  Dependency pairs = [f_5f1_5f_24loop^#(_0) -> f_5f2_5fu_5f1^#(f_5f1_5f_24pair(_0),_0), f_5f2_5fu_5f1^#(f_5f2_5ftuple(_0,_0),_0) -> f_5f1_5f_24loop^#(_0)]
+  TRS = {f_5f1_5f_24pair(_0) -> f_5f2_5ftuple(_0,_0), f_5f1_5f_24loop(_0) -> f_5f2_5fu_5f1(f_5f1_5f_24pair(_0),_0), f_5f2_5fu_5f1(f_5f2_5ftuple(_0,_0),_0) -> f_5f1_5f_24loop(_0)}
+    ## DP Processor: homeomorphic embeddings. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: subterm criterion. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: lexicographic path orders. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: polynomial interpretations. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: Knuth-Bendix orders. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+    ## DP Processor: forward instantiation. 
+      Using no argument filtering, i.e., applying the processor to the full problem only.
+      Failed!
+  All the DP processors have failed!
+  Don't know whether this DP problem is finite.
+## A DP problem could not be proved finite.
+## Now, we try to prove that this problem is infinite.
+    ## DP Processor: [Payet, LOPSTR'18 + JAR'24 + LOPSTR'25] (forward=true, backward=true, max=20). 
+      # max_depth=20, unfold_variables=false:
+        # Iteration 0: infiniteness not proved, 2 unfolded rules generated.
+        # Iteration 1: success, loop found, 1 unfolded rule generated.
+        Here is the successful unfolding. Let IR be the TRS under analysis.
+        L0 = f_5f1_5f_24loop^#(_0) -> f_5f2_5fu_5f1^#(f_5f1_5f_24pair(_0),_0) [trans] is in U_IR^0.
+        D = f_5f2_5fu_5f1^#(f_5f2_5ftuple(_0,_0),_0) -> f_5f1_5f_24loop^#(_0) is a dependency pair of IR.
+        We build a composed triple from L0 and D.
+        ==> L1 = [f_5f1_5f_24loop^#(_0) -> f_5f2_5fu_5f1^#(f_5f1_5f_24pair(_0),_0), f_5f2_5fu_5f1^#(f_5f2_5ftuple(_1,_1),_1) -> f_5f1_5f_24loop^#(_1)] [comp] is in U_IR^1.
+        Let p1 = [0].
+        We unfold the first rule of L1 forwards at position p1
+        with the rule f_5f1_5f_24pair(_0) -> f_5f2_5ftuple(_0,_0).
+        ==> L2 = f_5f1_5f_24loop^#(_0) -> f_5f1_5f_24loop^#(_0) [trans] is in U_IR^2.
+  This DP problem is infinite.
+* Concurrent TRS proof attempts:
+  - Unfiltered: successful (NO)
+    - problem 1 / processor 1 (PayetRuleUnfoldingDependencyPairProcessor): successful (INFINITE)
+    - problem 1 / processor 2 (PayetRuleUnfoldingDependencyPairProcessor): successful (INFINITE)
+    - problem 1 / processor 3 (PayetRuleUnfoldingDependencyPairProcessor): successful (INFINITE)
+    - problem 1 / processor 4 (Iclp25PatternUnfoldingDependencyPairProcessor): successful (INFINITE)
+  - Argument-filtered: cancelled
+
+Proof run on Linux version 6.17.0-41-generic for amd64
+using Java version 25.0.3
+** END proof description **
+Total number of generated unfolded rules = 26

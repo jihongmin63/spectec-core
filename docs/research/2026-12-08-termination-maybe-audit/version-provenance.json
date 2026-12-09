@@ -1,0 +1,57 @@
+{
+  "verified_at_kst": "2026-12-08T17:03:55+09:00",
+  "measured_local_revision": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "measured_revision_date_kst": "2026-11-14T15:43:44+09:00",
+  "current_checkout_revision": "569018731c6a22919237baf57bbfb4f460816421",
+  "spec_files": 103,
+  "all_files_match_measured_revision_frozen_run_and_current_tree": true,
+  "spec_tree_sha256": "3e599321e56fa561eaf3a1c6b72f3a5f20a726ed5cc92bc7de80f73303f5498d",
+  "measurement_start": "2026-11-25",
+  "result_snapshot_cutoff": "2026-12-06T13:45:52+09:00",
+  "upstream_port_base": "89a37425ebfe",
+  "port_commits": [
+    "835b20fd96dbeef584710e9236ab303cd139a0b4",
+    "98f5df2004a8dc7ddd3e73e22975001ff32ae8b7"
+  ],
+  "version_description": "Locally adapted SpecTecX P4 specification based on P4-SpecTec 89a37425ebfe, with local guards and target adaptations. Not an unmodified upstream release.",
+  "fixes": [
+    {
+      "id": "empty-pattern",
+      "replay_fix_revision": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "measured_ancestor_fix": "e3ed435bba244f448f8628571475f5a776915e5a",
+      "path": "spectec/specs/p4/0-aux/0.0-stdlib.spectec",
+      "file_patch_id": "7088cbcc2591e62d04efe2c9e28dac0ac8b0e6c6",
+      "same_file_patch": true,
+      "ancestor_of_measured_revision": true
+    },
+    {
+      "id": "width-zero",
+      "replay_fix_revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "measured_ancestor_fix": "d5022d69167d0aa51f385c3e3b1d19563c85d1d6",
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "file_patch_id": "5fe7631174485e7d82a1e6f0bef9fc02c392f0fd",
+      "same_file_patch": true,
+      "ancestor_of_measured_revision": true
+    },
+    {
+      "id": "varbit-overlap",
+      "replay_fix_revision": "cfe6ee8eec81120563d5ace10eddf070ddff4a57",
+      "measured_ancestor_fix": "8bf1551005bb43aeb62f954942703ae1d5a8c402",
+      "path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "file_patch_id": "289beeec111913abe98b3ad0248c012390f67146",
+      "same_file_patch": true,
+      "ancestor_of_measured_revision": true
+    }
+  ],
+  "upstream_status_evidence": "upstream-status-20261208.json",
+  "reported_termination_definitions": 3,
+  "reported_termination_mechanisms": 2,
+  "native_builtin_included_in_development_count": 1,
+  "new_property_defects_in_current_289": 0,
+  "general_functional_defects_in_paper": 0,
+  "notes": [
+    "Local measured version already contains the termination fixes; earlier discoveries are contributions from development, not new defects detected in the post-fix sweep.",
+    "The old replay revision IDs and measured-branch fix IDs differ; equality is verified for the relevant file patches, not the entire commits.",
+    "The common specification identity does not imply that the current translator executable equals the frozen measurement executable."
+  ]
+}

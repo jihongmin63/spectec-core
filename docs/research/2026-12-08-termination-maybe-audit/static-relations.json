@@ -1,0 +1,3281 @@
+[
+  {
+    "symbol": "ActionDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:457",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:451"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ActionDecl_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_callableDef_non_overload_t",
+      "$bound",
+      "$callableId",
+      "$has_at_most_one_name_annotation",
+      "$name",
+      "Block_ok",
+      "CallableTypeDef_wf",
+      "ParameterList_ok"
+    ],
+    "diagnosis": "ACTION local kind와 초기 control/loop flag 설정 후 parameter/body를 한 번씩 검사하고 wf를 확인한 뒤 callable definition을 TC_0에 추가한다. action 본문을 실행하거나 다시 검사하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ArgumentList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:108",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.07-typing-argument.spectec:34"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ArgumentList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$flatten_argumentList",
+      "Argument_ok"
+    ],
+    "diagnosis": "flatten_argumentList 결과의 각 원문 인자에 Argument_ok를 유한 반복한다. 생성된 IR를 다시 입력 목록으로 사용하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Argument_eval_lctk",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:20",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:378",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:382"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Argument_eval_lctk/typedExpressionIR:",
+      "rule Argument_eval_lctk/namedArgumentIR:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "Expr_eval_lctk"
+    ],
+    "diagnosis": "이름 없는 typedExpressionIR와 name=typedExpressionIR 두 규칙이며 내부 Expr_eval_lctk를 각각 한 번 부른다. 호출 cycle은 외부 typed expression의 인자 부분항을 평가하면서만 돌아온다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Argument_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:102",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.07-typing-argument.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.07-typing-argument.spectec:14",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.07-typing-argument.spectec:20",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.07-typing-argument.spectec:24"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule Argument_ok/expression:",
+      "rule Argument_ok/name-expression:",
+      "rule Argument_ok/name-dontcare:",
+      "rule Argument_ok/dontcare:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$name",
+      "Expr_ok"
+    ],
+    "diagnosis": "expression/name=expression 두 규칙은 내부 Expr_ok 1회, 이름 있는/없는 dontcare 두 규칙은 즉시 반환한다. 상위 호출로의 재진입은 하위 expression AST를 통해서만 가능하다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmtList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:142",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:927"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule BlockElementStmtList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$flatten_blockElementStatementList",
+      "BlockElementStmts_ok"
+    ],
+    "diagnosis": "flatten_blockElementStatementList 뒤 BlockElementStmts_ok 한 번이다. flatten된 목록의 원소는 원 block의 유한 하위 AST다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:135",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:884",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:890",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:896"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule BlockElementStmt_ok/constantDeclaration:",
+      "rule BlockElementStmt_ok/variableDeclaration:",
+      "rule BlockElementStmt_ok/statement:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "ConstDecl_ok",
+      "Stmt_ok",
+      "VarDecl_ok"
+    ],
+    "diagnosis": "LOCAL에서 ConstDecl_ok/VarDecl_ok/Stmt_ok 중 해당 형태 하나에 위임한다. 다음 element를 스스로 만들어 호출하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "BlockElementStmts_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:906",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:915",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:918"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule BlockElementStmts_ok/nil:",
+      "rule BlockElementStmts_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 blockElementStatement_t* strict tail.",
+    "dependencies": [
+      "BlockElementStmt_ok"
+    ],
+    "diagnosis": "nil/cons이며 head 결과 TC_1을 넘기면서 남은 blockElementStatement_t*로 strict tail recursion한다. 환경/CONTROL 증가와 남은 문장 개수 감소를 구별한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Block_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:149",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:941"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Block_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "BlockElementStmtList_ok"
+    ],
+    "diagnosis": "block의 blockElementStatementList를 검사하고 annotation을 다시 붙인다. wrapper→목록→요소→하위 block의 cycle은 원 block 내부 AST로 내려간다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_action_default_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:349",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:265"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Call_action_default_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$forall_",
+      "$is_table_application",
+      "$split_dataplane_parameters",
+      "$subexpressions_of_argumentListIR",
+      "Call_convention_ok"
+    ],
+    "diagnosis": "parameter를 dataplane/controlplane으로 분할하고 유한 argument subexpression 목록에서 table application 부재를 확인한 뒤 Call_convention_ok 한 번 호출한다. action callable 실행은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_action_partial_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:329",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:169"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Call_action_partial_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$forall_",
+      "$is_table_application",
+      "$split_dataplane_parameters",
+      "$subexpressions_of_argumentListIR",
+      "Call_convention_ok"
+    ],
+    "diagnosis": "parameter 분할 뒤 dataplane parameter 수=argument 수 가드, argument subexpression의 table application 부재 검사, dataplane 목록에 대해 Call_convention_ok 한 번이다. 나머지 controlplane parameter로 동일 관계를 다시 호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_convention_arg_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:500",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:58",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:65",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:72",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:77"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule Call_convention_arg_ok/typedExpression:",
+      "rule Call_convention_arg_ok/nameIR-typedExpression:",
+      "rule Call_convention_arg_ok/nameIR-dontcare:",
+      "rule Call_convention_arg_ok/dontcare:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "Call_convention_expr_ok"
+    ],
+    "diagnosis": "typed expression과 named expression은 Call_convention_expr_ok 1회; 두 dontcare 분기는 OUT parameter를 확인 후 반환한다. 새 인자나 default expression을 추가하여 반복하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_convention_expr_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:492",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:33",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:40"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule Call_convention_expr_ok/in:",
+      "rule Call_convention_expr_ok/out-inout:",
+      "rule Call_convention_expr_ok/action:",
+      "rule Call_convention_expr_ok/non-action:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$cast_unary",
+      "$ctk_of_typedExpressionIR",
+      "$lift_typedLvalueIR",
+      "$type_of_typedExpressionIR",
+      "$typedExpressionIR_as_typedLvalueIR",
+      "Lvalue_ok",
+      "Type_alpha"
+    ],
+    "diagnosis": "IN/action/non-action directionless는 cast_unary 1회이고 non-action은 DYN 배제 가드다. OUT/INOUT은 Type_alpha 뒤 typedExpressionIR_as_typedLvalueIR→lift_typedLvalueIR→Lvalue_ok. 재검사하는 식은 바깥 호출 인자의 lvalue이므로 함수 본문 재호출과 다르다. 이 단계 전환 때문에 단순 동일-sort 부분항 측도보다 AST 기원 및 단계 순서가 필요하다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_convention_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:508",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.1-typing-call-convention.spectec:90"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Call_convention_ok/nil:",
+      "rule Call_convention_ok/cons:"
+    ],
+    "direct_recursion": "parameterIR_t*와 argumentIR_t* 동시 tail.",
+    "dependencies": [
+      "Call_convention_arg_ok"
+    ],
+    "diagnosis": "nil과 cons만 있으며 parameter_h/argument_h 규약 검사 후 양쪽 tail로 함께 재귀한다. context와 actctxt는 고정이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Call_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:566",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:268",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:301",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:356",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:395",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:424",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:454",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:498",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:526",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:554"
+    ],
+    "inspected_clauses": 9,
+    "inspected_clause_labels": [
+      "rule Call_ok/actionTypeIR:",
+      "rule Call_ok/definedFunctionTypeIR:",
+      "rule Call_ok/externFunctionTypeIR:",
+      "rule Call_ok/builtinMethodTypeIR:",
+      "rule Call_ok/non-abstract:",
+      "rule Call_ok/abstract:",
+      "rule Call_ok/parserApplyMethodTypeIR:",
+      "rule Call_ok/controlApplyMethodTypeIR:",
+      "rule Call_ok/tableApplyMethodTypeIR:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$align_parameterListIR",
+      "$bound",
+      "$callable_action",
+      "$callable_controlApplyMethod",
+      "$callable_definedFunction",
+      "$callable_externFunction",
+      "$callable_externMethod",
+      "$callable_parserApplyMethod",
+      "$callable_tableApplyMethod",
+      "$infer",
+      "$signature_of_builtinMethodTypeIR",
+      "$subst_parameterIR",
+      "$subst_typeIR",
+      "Call_convention_ok",
+      "CallableType_wf"
+    ],
+    "diagnosis": "9개 규칙 모두 signature를 분해하여 parameter/argument를 align하고 필요한 경우 infer·subst·CallableType_wf 뒤 Call_convention_ok를 호출한다. action/parser/control/table의 callable-context 가드는 가능 여부만 검사한다. 함수/메서드 본문 또는 statement를 실행하지 않는다. lvalue 검사로 돌아가도 유한 인자 내부에서만 돌아간다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "CallableTarget_lvalue_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:546",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:50"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule CallableTarget_lvalue_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$lvalue_as_expression",
+      "CallableTarget_ok"
+    ],
+    "diagnosis": "lvalue_as_expression의 유한 변환 뒤 CallableTarget_ok를 한 번 부른다. 호출 target 전체를 다시 callStatement로 합성하는 규칙은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "CallableTarget_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:540",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:22",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:29",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:34",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:39"
+    ],
+    "inspected_clauses": 5,
+    "inspected_clause_labels": [
+      "rule CallableTarget_ok/prefixedNonTypeName:",
+      "rule CallableTarget_ok/this:",
+      "rule CallableTarget_ok/memberAccessExpression-prefixedTypeName:",
+      "rule CallableTarget_ok/memberAccessExpression-expression:",
+      "rule CallableTarget_ok/parenthesizedExpression:"
+    ],
+    "direct_recursion": "parenthesizedExpression의 괄호를 제거한 expression.",
+    "dependencies": [
+      "$name",
+      "$prefixedNonTypeName",
+      "$prefixedTypeName",
+      "Expr_ok"
+    ],
+    "diagnosis": "prefixed name/THIS/type-member는 이름 조립, expression-member는 base 하위식의 Expr_ok, 괄호는 target 괄호 한 겹을 제거한 자기호출이다. 본문/environment callable 재실행은 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "CallableType_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:552",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:64",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:72",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:85",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:97",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:111",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:126",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:135",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:148",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:163",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:173",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:193",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:212",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:231",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.4-typing-callable-call.spectec:244"
+    ],
+    "inspected_clauses": 14,
+    "inspected_clause_labels": [
+      "rule CallableType_ok/actionTypeIR:",
+      "rule CallableType_ok/functionTypeIR:",
+      "rule CallableType_ok/builtinMethodTypeIR-size:",
+      "rule CallableType_ok/builtinMethodTypeIR-header-stack-push-front:",
+      "rule CallableType_ok/builtinMethodTypeIR-header-stack-pop-front:",
+      "rule CallableType_ok/isValid:",
+      "rule CallableType_ok/setValid:",
+      "rule CallableType_ok/setInvalid:",
+      "rule CallableType_ok/isValid:",
+      "rule CallableType_ok/externMethodTypeIR:",
+      "rule CallableType_ok/parserApplyMethodTypeIR:",
+      "rule CallableType_ok/controlApplyMethodTypeIR:",
+      "rule CallableType_ok/tableApplyMethodTypeIR:",
+      "rule CallableType_ok/parenthesized:"
+    ],
+    "direct_recursion": "parenthesized callable target의 괄호 하나 제거.",
+    "dependencies": [
+      "$callTargetKey",
+      "$find_callableDef_overloaded_t",
+      "$find_overloaded",
+      "$id_of_parameterIR",
+      "$is_serializable_typeIR",
+      "$lift_typedLvalueIR",
+      "$parameterListIR_of_controlApplyMethodTypeIR",
+      "$parameterListIR_of_externMethodTypeDefIR",
+      "$parameterListIR_of_parserApplyMethodTypeIR",
+      "$specialize_callableTypeDefIR",
+      "$type_of_typedExpressionIR",
+      "$typedExpressionIR_as_typedLvalueIR",
+      "$unroll_typeIR",
+      "Lvalue_ok"
+    ],
+    "diagnosis": "14개 규칙을 확인했다. action/function/extern-method/parser/control/table는 finite signature/overload lookup와 특수화, size/isValid는 type 검사다. push/pop/setValid/setInvalid는 base typed expression을 lvalue로 변환하고 lift하여 Lvalue_ok로 재검사한다. 이것은 바깥 method-call의 base 부분식으로 내려가는 cycle이며 callable body 실행은 아니다. 유일한 직접 재귀는 target 괄호 한 겹 제거다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Cast_expl",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:70",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:54",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:60"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Cast_expl/equals:",
+      "rule Cast_expl/not-equals:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$unroll_typeIR",
+      "Cast_expl_neq",
+      "Type_alpha"
+    ],
+    "diagnosis": "두 타입의 TYPEDEF wrapper를 유한하게 unroll하고 Type_alpha를 검사한다. 같으면 OK 반환, 다르면 Cast_expl_neq 1회. 상대 관계로의 되돌아감은 SEQ/RECORD 내부 type 요소에 대해서만 일어나며 양 타입 구조의 합 크기가 감소한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Cast_expl_neq",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:74",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:72",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:76",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:79",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:82",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:90",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:93",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:98",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:101",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:104",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:107",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:112",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:116",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:123",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:127",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:134",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:139",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:142",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:146",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:153",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:160",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:168",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:176",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:183",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:192",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:203",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:212",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:222",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:233",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:246",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:260",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:276",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:299",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:324"
+    ],
+    "inspected_clauses": 34,
+    "inspected_clause_labels": [
+      "rule Cast_expl_neq/boolean-fixBit:",
+      "rule Cast_expl_neq/boolean:",
+      "rule Cast_expl_neq/fixInt:",
+      "rule Cast_expl_neq/fixBit:",
+      "rule Cast_expl_neq/arbitraryInt:",
+      "rule Cast_expl_neq/fixInt:",
+      "rule Cast_expl_neq/fixBit:",
+      "rule Cast_expl_neq/boolean:",
+      "rule Cast_expl_neq/arbitraryInt:",
+      "rule Cast_expl_neq/fixInt:",
+      "rule Cast_expl_neq/fixBit:",
+      "rule Cast_expl_neq/left:",
+      "rule Cast_expl_neq/right:",
+      "rule Cast_expl_neq/left:",
+      "rule Cast_expl_neq/right:",
+      "rule Cast_expl_neq/defaultTypeIR:",
+      "rule Cast_expl_neq/headerTypeIR:",
+      "rule Cast_expl_neq/headerUnionTypeIR:",
+      "rule Cast_expl_neq/listTypeIR:",
+      "rule Cast_expl_neq/tupleTypeIR:",
+      "rule Cast_expl_neq/arrayTypeIR:",
+      "rule Cast_expl_neq/headerStackTypeIR:",
+      "rule Cast_expl_neq/structTypeIR:",
+      "rule Cast_expl_neq/headerTypeIR:",
+      "rule Cast_expl_neq/tupleTypeIR:",
+      "rule Cast_expl_neq/arrayTypeIR:",
+      "rule Cast_expl_neq/headerStackTypeIR:",
+      "rule Cast_expl_neq/structTypeIR:",
+      "rule Cast_expl_neq/headerTypeIR:",
+      "rule Cast_expl_neq/structTypeIR:",
+      "rule Cast_expl_neq/headerTypeIR:",
+      "rule Cast_expl_neq/structTypeIR:",
+      "rule Cast_expl_neq/headerTypeIR:",
+      "rule Cast_expl_neq/fail:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$chain_casts_recordTypeIR",
+      "$chain_casts_recordTypeIR_default",
+      "$chain_casts_sequenceTypeIR",
+      "$chain_casts_sequenceTypeIR_default",
+      "$diff_set",
+      "$eq_set",
+      "$find_map",
+      "$is_defaultable_typeIR",
+      "$partition_",
+      "$sub_set",
+      "Cast_expl",
+      "Cast_impl"
+    ],
+    "diagnosis": "34개 규칙을 모두 확인했다. 숫자/BOOL/default/invalid-header는 기저 처리, TYPE/ENUM wrapper는 안쪽으로 Cast_impl, SEQ/RECORD→aggregate는 유한 요소/필드 쌍에 Cast_expl을 호출한다. default 확장은 남은 필드의 is_defaultable 검사 및 유한 cast chain 조립이다. arity/집합 일치와 partition 가드는 되돌아갈 새 타입을 합성하지 않는다. 마지막 otherwise는 FAIL이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ConstDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:436",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:54"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ConstDecl_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$bound",
+      "$cast_unary",
+      "$ctk_of_typedExpressionIR",
+      "$name",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "type/wf 뒤 기존 TC_0에서 initializer Expr_ok→LCTK 가드→cast→Expr_eval_lctk를 끝내고 value를 환경에 저장한다. 이름을 먼저 추가하지 않으므로 유효 프로그램의 self-referential constant evaluation을 만들지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다.",
+    "value_correctness_followup": {
+      "status": "source_reachability_checked_parent_validates_runtime",
+      "expressions": [
+        "8w254 / 8w2",
+        "8w254 % 8w128",
+        "8w1 << 256",
+        "8w255 >> 256"
+      ],
+      "note": "부모가 조사 중인 bin_div/bin_mod/bin_shl/bin_shr 기능결함 후보에 대한 유효 typed 식 도달 경로를 교차검토했다. 이는 새 비종료 증거가 아니며 같은 helper 결함을 각 caller의 독립 결함으로 세지 않는다.",
+      "trace": "Expr_ok/integerLiteral-fixbit:28; div/mod rhs-lctk:226 (동일 BIT8 cast eps, reduce_serenum identity, W 분모 nat>0); shift rhs-non-fixbit:334 (BIT8/INT compat, D256>=0, cast_binary 호출 없음); Expr_eval_lctk/non-short-circuit 5.06.2:54→bin_op→bin_div:219/bin_mod:233/bin_shl:251/bin_shr:282. ConstDecl_ok 5.11:54는 이 LCTK 식 평가를 직접 호출한다.",
+      "limitations": "도달성은 frozen source 모든 해당 guard와 cast/reduction 규칙을 읽어 확인했다. 실제 interpreter 출력/기대값 대조와 최종 결함 판정은 부모의 직렬 probe 결과에 따른다."
+    }
+  },
+  {
+    "symbol": "ConstructorParameterListOpt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:175",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:120"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ConstructorParameterListOpt_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_parameters_t",
+      "$flatten_constructorParameterListOpt",
+      "Parameters_ok"
+    ],
+    "diagnosis": "옵션 constructor parameter list를 flatten, BLOCK에서 Parameters_ok 1회, add_parameters_t 1회로 끝난다. 환경 증가는 결과이며 반복 제어가 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ConstructorType_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:584",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.3-typing-constructor-call.spectec:15",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.3-typing-constructor-call.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.3-typing-constructor-call.spectec:38"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule ConstructorType_ok/non-aliased-none-type:",
+      "rule ConstructorType_ok/non-aliased-some-type:",
+      "rule ConstructorType_ok/aliased:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$find_constructorDef_overloaded_t",
+      "$find_typeDef_t",
+      "$resolve_type_alias",
+      "$specialize_constructorTypeDefIR"
+    ],
+    "diagnosis": "비alias 두 규칙은 typeDef 존재 여부/typedef 배제를 나눈 뒤 overload lookup와 specialize_constructorTypeDefIR를 한 번씩 한다. aliased 규칙은 type 인자가 eps일 때 TYPEDEF payload를 resolve_type_alias로 벗겨 EXTERN/PACKAGE 이름+인자를 얻고 lookup/특수화한다. ConstructorType_ok 자기재귀나 환경 이름을 계속 추적하는 재귀는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDeclList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:418",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:88"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ControlLocalDeclList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_controlLocalDeclarationList",
+      "ControlLocalDecls_ok"
+    ],
+    "diagnosis": "flatten_controlLocalDeclarationList 후 ControlLocalDecls_ok 한 번. 원문 목록의 유한 원소만 처리한다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:411",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:25",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:33",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:43"
+    ],
+    "inspected_clauses": 5,
+    "inspected_clause_labels": [
+      "rule ControlLocalDecl_ok/constantDeclaration:",
+      "rule ControlLocalDecl_ok/instantiation:",
+      "rule ControlLocalDecl_ok/variableDeclaration:",
+      "rule ControlLocalDecl_ok/actionDeclaration:",
+      "rule ControlLocalDecl_ok/tableDeclaration:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$flatten_tablePropertyList",
+      "$has_at_most_one_name_annotation",
+      "$name",
+      "ActionDecl_ok",
+      "ConstDecl_ok",
+      "InstDecl_ok",
+      "TableType_ok",
+      "Table_ok",
+      "VarDecl_ok"
+    ],
+    "diagnosis": "constant/instance/variable/action는 BLOCK checker 위임, table은 TABLE_APPLY_METHOD context에서 원 property 목록을 검사하고 TableType_ok 뒤 table 변수를 등록한다. table action을 실행하거나 control body를 여기서 재검사하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ControlLocalDecls_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:68",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:76",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.2-typing-control-declaration.spectec:79"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ControlLocalDecls_ok/nil:",
+      "rule ControlLocalDecls_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 controlLocalDeclaration_t* strict tail.",
+    "dependencies": [
+      "ControlLocalDecl_ok"
+    ],
+    "diagnosis": "head 선언의 context를 다음으로 넘기되 controlLocalDeclaration_t*로 strict tail recursion한다. 환경 크기 증가를 종료 측도로 사용하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Decl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:464",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:76",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:391",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:440",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:474",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:484",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:500",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:519",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:592",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:654",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:707",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:765",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:848",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:880",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:906",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:932",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:964",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:981",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1004",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1031",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1052",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1077",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1102"
+    ],
+    "inspected_clauses": 22,
+    "inspected_clause_labels": [
+      "rule Decl_ok/constantDeclaration:",
+      "rule Decl_ok/instantiation:",
+      "rule Decl_ok/functionDeclaration:",
+      "rule Decl_ok/actionDeclaration:",
+      "rule Decl_ok/errorDeclaration:",
+      "rule Decl_ok/matchKindDeclaration:",
+      "rule Decl_ok/externFunctionDeclaration:",
+      "rule Decl_ok/externObjectDeclaration:",
+      "rule Decl_ok/parserDeclaration:",
+      "rule Decl_ok/controlDeclaration:",
+      "rule Decl_ok/enumTypeDeclaration-non-serializable:",
+      "rule Decl_ok/enumTypeDeclaration-serializable:",
+      "rule Decl_ok/structTypeDeclaration:",
+      "rule Decl_ok/headerTypeDeclaration:",
+      "rule Decl_ok/headerUnionTypeDeclaration:",
+      "rule Decl_ok/type:",
+      "rule Decl_ok/derivedTypeDeclaration-mono:",
+      "rule Decl_ok/derivedTypeDeclaration-poly:",
+      "rule Decl_ok/typedefDeclaration-newtype:",
+      "rule Decl_ok/parserTypeDeclaration:",
+      "rule Decl_ok/controlTypeDeclaration:",
+      "rule Decl_ok/packageTypeDeclaration:"
+    ],
+    "direct_recursion": "TYPEDEF derivedTypeDeclaration의 내부 derivedTypeDeclaration 부분항 두 규칙.",
+    "dependencies": [
+      "$add_callableDef_overload_t",
+      "$add_constructorDef_non_overload_t",
+      "$add_constructorDef_t",
+      "$add_constructorDefs_t",
+      "$add_typeDef_t",
+      "$add_typeParameters_t",
+      "$add_vars_t",
+      "$bound",
+      "$callableId",
+      "$callableId_of_externMethodPrototype",
+      "$constructorId",
+      "$constructorId_of_externConstructorPrototype",
+      "$constructorTypeDef_of_externConstructorPrototypeIR",
+      "$diff_set",
+      "$distinct_",
+      "$dom_map",
+      "$find_typeDef_t",
+      "$flatten_nameList",
+      "$flatten_typeFieldList",
+      "$is_monomorphic_typeDefIR",
+      "$name",
+      "$specialize_typeDefIR",
+      "$split_externConstructorOrMethodPrototypeList",
+      "$typeIR_of_parameterIR",
+      "$typeIR_of_typeDefIR",
+      "$typeParameterListIR_of_typeDefIR",
+      "$type_of_externMethodPrototypeIR",
+      "ActionDecl_ok",
+      "Block_ok",
+      "CallableTypeDef_wf",
+      "ConstDecl_ok",
+      "ConstructorParameterListOpt_ok",
+      "ConstructorTypeDef_wf",
+      "ControlLocalDeclList_ok",
+      "Enum_serializable_fieldList_ok",
+      "ExternConstructor_ok",
+      "ExternMethod_ok",
+      "FuncDecl_ok",
+      "InstDecl_ok",
+      "ParameterList_ok",
+      "ParserLocalDeclList_ok",
+      "ParserStateList_ok",
+      "TypeDef_wf",
+      "TypeParameterListOpt_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "22개 규칙 모두 확인했다. constants/functions/actions/instances/fields/parser/control/extern/package는 원 declaration의 유한 하위 구성요소를 검사하고 결과 definition을 환경에 넣는다. 직접 재귀 두 절은 TYPEDEF의 derivedTypeDeclaration 부분항이다. parser/control constructor는 locals/states/body 검사 뒤에 등록(654-699,707-752), alias는 이전 typeIR를 먼저 검사 후 TYPEDEF payload로 저장한다. 환경 이름을 원문 선언으로 역변환하여 반복하는 규칙은 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Decls_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:470",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1141",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1144"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Decls_ok/nil:",
+      "rule Decls_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 declaration_t* strict tail.",
+    "dependencies": [
+      "Decl_ok"
+    ],
+    "diagnosis": "Decl_ok로 head를 완료한 TC_1을 넘기되 declaration_t* strict tail로만 재귀한다. 이미 등록한 선언을 재검사하지 않으며 nil은 TC 그대로 반환한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "EBPF_init",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:5",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.B-ebpf.spectec:12"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule EBPF_init:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$init_archState",
+      "Program_init"
+    ],
+    "diagnosis": "Program_init 한 번 뒤 init_archState와 반환 store로 ARCH를 만든다. EBPF packet processing은 이 규칙에서 시작하지 않는다. 전체 종료 주장은 Program_inst의 유효 프로그램 constructor 의존성 의무에 남겨 두며 init wrapper 자체에 순환은 없다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다. 정상 Program_ok 산출 IR의 constructor 의존성 순서 불변식을 완전하게 증명하지 않았다. 임의 IC의 자가참조 환경과 유효 P4 프로그램 도메인을 동일시하지 않는다."
+  },
+  {
+    "symbol": "Enum_serializable_fieldList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:831",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:839"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Enum_serializable_fieldList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_namedExpressionList",
+      "Enum_serializable_fields_ok"
+    ],
+    "diagnosis": "namedExpressionList flatten 뒤 fields 관계 한 번으로 끝나는 wrapper다. 생성 환경을 원 목록에 재적용하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Enum_serializable_field_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:787",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:795"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Enum_serializable_field_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$cast_unary",
+      "$ctk_of_typedExpressionIR",
+      "$name",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "diagnosis": "BLOCK 기존 TC_0에서 하위 expression을 검사·cast하고 LCTK 평가를 끝낸 뒤 field name/value를 TC_1에 추가한다. field 환경 조회는 이미 평가된 값이며 식 재실행이 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Enum_serializable_fields_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:810",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:816",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:819"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Enum_serializable_fields_ok/nil:",
+      "rule Enum_serializable_fields_ok/cons:"
+    ],
+    "direct_recursion": "갱신 TC_1 아래 namedExpression_t* strict tail.",
+    "dependencies": [
+      "Enum_serializable_field_ok"
+    ],
+    "diagnosis": "nil/cons. head field의 TC_1을 다음 field에 넘기지만 재귀 대상 namedExpression_t*는 strict tail이다. 앞 필드 참조는 저장 value 조회다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Expr_eval_lctk",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:13",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:22",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:25",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:32",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:39",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:45",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:54",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:61",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:66",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:72",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:77",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:88",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:95",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:106",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:117",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:126",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:130",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:141",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:146",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:158",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:170",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:179",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:194",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:201",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:208",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:215",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:228",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:238",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:248",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:265",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:272",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:296",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:327",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:334",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:343",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:353",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:366"
+    ],
+    "inspected_clauses": 37,
+    "inspected_clause_labels": [
+      "rule Expr_eval_lctk/booleanLiteral:",
+      "rule Expr_eval_lctk/integerLiteral:",
+      "rule Expr_eval_lctk/stringLiteral:",
+      "rule Expr_eval_lctk/referenceExpressionIR:",
+      "rule Expr_eval_lctk/defaultExpressionIR:",
+      "rule Expr_eval_lctk/unaryExpressionIR:",
+      "rule Expr_eval_lctk/non-short-circuit:",
+      "rule Expr_eval_lctk/land-false:",
+      "rule Expr_eval_lctk/land-true:",
+      "rule Expr_eval_lctk/lor-true:",
+      "rule Expr_eval_lctk/lor-false:",
+      "rule Expr_eval_lctk/true:",
+      "rule Expr_eval_lctk/false:",
+      "rule Expr_eval_lctk/castExpressionIR:",
+      "rule Expr_eval_lctk/invalidHeaderExpressionIR:",
+      "rule Expr_eval_lctk/non-default:",
+      "rule Expr_eval_lctk/default:",
+      "rule Expr_eval_lctk/non-default:",
+      "rule Expr_eval_lctk/default:",
+      "rule Expr_eval_lctk/errorAccessExpressionIR:",
+      "rule Expr_eval_lctk/enum:",
+      "rule Expr_eval_lctk/serenum:",
+      "rule Expr_eval_lctk/header-stack-size:",
+      "rule Expr_eval_lctk/struct:",
+      "rule Expr_eval_lctk/header:",
+      "rule Expr_eval_lctk/header-union:",
+      "rule Expr_eval_lctk/tuple:",
+      "rule Expr_eval_lctk/array:",
+      "rule Expr_eval_lctk/stack:",
+      "rule Expr_eval_lctk/range:",
+      "rule Expr_eval_lctk/offset:",
+      "rule Expr_eval_lctk/static_assert:",
+      "rule Expr_eval_lctk/size-expression:",
+      "rule Expr_eval_lctk/size-type-monomorphic:",
+      "rule Expr_eval_lctk/size-type-polymorphic:",
+      "rule Expr_eval_lctk/callExpressionIR-parenthesized:",
+      "rule Expr_eval_lctk/parenthesizedExpressionIR:"
+    ],
+    "direct_recursion": "typed IR 하위식·collection 요소; parenthesized callable target 괄호 하나 제거.",
+    "dependencies": [
+      "$add_vars_t",
+      "$align_parameterListIR",
+      "$assoc_",
+      "$bin_op",
+      "$bitacc_offset_op",
+      "$bitacc_range_op",
+      "$cast_op",
+      "$empty_typingContext",
+      "$find_typeDef_t",
+      "$find_var_value_t",
+      "$is_monomorphic_typeDefIR",
+      "$ite",
+      "$nat_of_integerValue",
+      "$sizeof",
+      "$typeIR_of_typeDefIR",
+      "$typeParameterListIR_of_typeDefIR",
+      "$type_of_typedExpressionIR",
+      "$un_op",
+      "$unroll_typeIR",
+      "Argument_eval_lctk",
+      "CallableType_ok",
+      "ExternFunctionCall_eval_lctk"
+    ],
+    "diagnosis": "37개 규칙을 확인했다. unary/binary/short-circuit/ternary/cast/collection/member/index/slice는 typedExpressionIR의 부분항에만 재귀한다. 변수는 TC의 저장 value 반환, size는 typeIR에 대한 sizeof로 끝난다. parenthesized callable 재귀는 target 괄호 하나 제거. 유일한 call 실행 분기는 이름 static_assert와 EXTERN_FUNCTION signature를 가드로 요구하고 인자를 각각 평가한 뒤 ExternFunctionCall_eval_lctk leaf를 호출한다. 일반 P4 함수나 parser 전이는 실행하지 않는다. 이 leaf 관계는 frozen 명세에서 선언만 있고 source rule은 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다.",
+    "value_correctness_followup": {
+      "status": "source_reachability_checked_parent_validates_runtime",
+      "expressions": [
+        "8w254 / 8w2",
+        "8w254 % 8w128",
+        "8w1 << 256",
+        "8w255 >> 256"
+      ],
+      "note": "부모가 조사 중인 bin_div/bin_mod/bin_shl/bin_shr 기능결함 후보에 대한 유효 typed 식 도달 경로를 교차검토했다. 이는 새 비종료 증거가 아니며 같은 helper 결함을 각 caller의 독립 결함으로 세지 않는다.",
+      "trace": "Expr_ok/integerLiteral-fixbit:28; div/mod rhs-lctk:226 (동일 BIT8 cast eps, reduce_serenum identity, W 분모 nat>0); shift rhs-non-fixbit:334 (BIT8/INT compat, D256>=0, cast_binary 호출 없음); Expr_eval_lctk/non-short-circuit 5.06.2:54→bin_op→bin_div:219/bin_mod:233/bin_shl:251/bin_shr:282. ConstDecl_ok 5.11:54는 이 LCTK 식 평가를 직접 호출한다.",
+      "limitations": "도달성은 frozen source 모든 해당 guard와 cast/reduction 규칙을 읽어 확인했다. 실제 interpreter 출력/기대값 대조와 최종 결함 판정은 부모의 직렬 probe 결과에 따른다."
+    }
+  },
+  {
+    "symbol": "Expr_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:92",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:14",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:22",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:28",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:33",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:45",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:51",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:60",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:74",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:96",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:119",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:149",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:187",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:226",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:256",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:306",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:334",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:366",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:401",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:439",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:493",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:533",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:561",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:590",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:616",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:629",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:645",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:674",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:688",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:702",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:722",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:749",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:765",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:781",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:801",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:815",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:832",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:849",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:866",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:883",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:900",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:917",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:933",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:949",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:981",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1010",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1038",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1064",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1092",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1180",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1227",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1274",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1327",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1358",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1386",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1451",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1476",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:1509"
+    ],
+    "inspected_clauses": 58,
+    "inspected_clause_labels": [
+      "rule Expr_ok/booleanLiteral:",
+      "rule Expr_ok/integerLiteral-arbint:",
+      "rule Expr_ok/integerLiteral-fixint:",
+      "rule Expr_ok/integerLiteral-fixbit:",
+      "rule Expr_ok/stringLiteral:",
+      "rule Expr_ok/prefixedNonTypeName:",
+      "rule Expr_ok/this:",
+      "rule Expr_ok/defaultExpression:",
+      "rule Expr_ok/unaryExpression-lnot:",
+      "rule Expr_ok/unaryExpression-bnot:",
+      "rule Expr_ok/unaryExpression-uplusminus:",
+      "rule Expr_ok/binaryExpression-plusminusmult:",
+      "rule Expr_ok/binaryExpression-satplusminus:",
+      "rule Expr_ok/rhs-lctk:",
+      "rule Expr_ok/rhs-non-lctk:",
+      "rule Expr_ok/rhs-fixbit:",
+      "rule Expr_ok/rhs-non-fixbit:",
+      "rule Expr_ok/binaryExpression-equality:",
+      "rule Expr_ok/binaryExpression-comparison:",
+      "rule Expr_ok/binaryExpression-bitwise:",
+      "rule Expr_ok/binaryExpression-concat:",
+      "rule Expr_ok/binaryExpression-logical:",
+      "rule Expr_ok/ternaryExpression:",
+      "rule Expr_ok/castExpression:",
+      "rule Expr_ok/invalidHeaderExpression:",
+      "rule Expr_ok/non-default:",
+      "rule Expr_ok/default:",
+      "rule Expr_ok/single-non-default:",
+      "rule Expr_ok/single-default:",
+      "rule Expr_ok/multiple-non-default:",
+      "rule Expr_ok/multiple-default:",
+      "rule Expr_ok/errorAccessExpression:",
+      "rule Expr_ok/enum:",
+      "rule Expr_ok/serenum:",
+      "rule Expr_ok/headerStack-size:",
+      "rule Expr_ok/headerStack-lastIndex:",
+      "rule Expr_ok/headerStack-last:",
+      "rule Expr_ok/headerStack-next:",
+      "rule Expr_ok/struct:",
+      "rule Expr_ok/header:",
+      "rule Expr_ok/header-union:",
+      "rule Expr_ok/table-struct-hit:",
+      "rule Expr_ok/table-struct-miss:",
+      "rule Expr_ok/table-struct-action_run:",
+      "rule Expr_ok/tuple:",
+      "rule Expr_ok/array-lctk:",
+      "rule Expr_ok/array-non-lctk:",
+      "rule Expr_ok/headerStack-lctk:",
+      "rule Expr_ok/headerStack-non-lctk:",
+      "rule Expr_ok/range:",
+      "rule Expr_ok/offset-lo-lctk:",
+      "rule Expr_ok/offset-lo-non-lctk:",
+      "rule Expr_ok/non-typeArgumentList-static_assert:",
+      "rule Expr_ok/non-typeArgumentList:",
+      "rule Expr_ok/typeArgumentList:",
+      "rule Expr_ok/prefixedTypeName:",
+      "rule Expr_ok/specializedType:",
+      "rule Expr_ok/parenthesizedExpression:"
+    ],
+    "direct_recursion": "unary/binary/ternary/aggregate/member/index/slice/parentheses의 원 AST 하위식.",
+    "dependencies": [
+      "$apply_cast",
+      "$assoc_",
+      "$bound",
+      "$cast_binary",
+      "$compat_array_index",
+      "$compat_bitslice_base",
+      "$compat_bitslice_offset_index",
+      "$compat_bitslice_offset_width",
+      "$compat_bitslice_range_index",
+      "$compat_bitwise",
+      "$compat_bnot",
+      "$compat_compare",
+      "$compat_concat",
+      "$compat_divmod",
+      "$compat_lnot",
+      "$compat_logical",
+      "$compat_plusminusmult",
+      "$compat_satplusminus",
+      "$compat_shift",
+      "$compat_uplusminus",
+      "$ctk_of_typedExpressionIR",
+      "$distinct_",
+      "$find_typeDef_t",
+      "$find_var_t",
+      "$find_var_value_t",
+      "$flatten_expressionList",
+      "$flatten_namedExpressionList",
+      "$flatten_realTypeArgumentList",
+      "$int_of_integerValue",
+      "$int_to_bitstr",
+      "$is_castable_typeIR",
+      "$is_concrete_extern_object",
+      "$is_equalable_typeIR",
+      "$is_monomorphic_typeDefIR",
+      "$is_static_assert_callableTypeIR",
+      "$is_static_callableTypeIR",
+      "$is_valid_bitslice",
+      "$ite",
+      "$join_ctk",
+      "$joins_ctk",
+      "$name",
+      "$nat_of_integerValue",
+      "$prefixedNonTypeName",
+      "$prefixedTypeName",
+      "$reduce_serenum_binary",
+      "$reduce_serenum_unary",
+      "$result_concat",
+      "$rev_",
+      "$typeIR_of_typeDefIR",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "ArgumentList_ok",
+      "Call_ok",
+      "CallableTarget_ok",
+      "CallableType_ok",
+      "Cast_expl",
+      "ConstructorType_ok",
+      "Expr_eval_lctk",
+      "Inst_ok",
+      "TypeArgumentList_ok",
+      "TypeArguments_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "58개 규칙의 AST/가드를 모두 읽었다. unary/binary/ternary/member/index/slice/record/sequence/parentheses는 엄격한 원문 하위식으로 내려간다. 폭·인덱스·분모 등 LCTK 검사는 이미 만들어진 유한 IR만 평가한다. 호출은 target/인자/타입인자를 먼저 검사한 뒤 signature lookup·infer·cast를 하며 함수 본문을 실행하지 않는다. out/inout 및 mutating-method의 lvalue lift→Lvalue_ok 재검사는 원 호출의 엄격한 하위 lvalue/인자에 관한 단계 전환이다. static_assert는 지정된 leaf handler만 호출한다. 환경 이름 lookup은 value/type 결과를 반환하며 원문 정의를 재실행하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다.",
+    "value_correctness_followup": {
+      "status": "source_reachability_checked_parent_validates_runtime",
+      "expressions": [
+        "8w254 / 8w2",
+        "8w254 % 8w128",
+        "8w1 << 256",
+        "8w255 >> 256"
+      ],
+      "note": "부모가 조사 중인 bin_div/bin_mod/bin_shl/bin_shr 기능결함 후보에 대한 유효 typed 식 도달 경로를 교차검토했다. 이는 새 비종료 증거가 아니며 같은 helper 결함을 각 caller의 독립 결함으로 세지 않는다.",
+      "trace": "Expr_ok/integerLiteral-fixbit:28; div/mod rhs-lctk:226 (동일 BIT8 cast eps, reduce_serenum identity, W 분모 nat>0); shift rhs-non-fixbit:334 (BIT8/INT compat, D256>=0, cast_binary 호출 없음); Expr_eval_lctk/non-short-circuit 5.06.2:54→bin_op→bin_div:219/bin_mod:233/bin_shl:251/bin_shr:282. ConstDecl_ok 5.11:54는 이 LCTK 식 평가를 직접 호출한다.",
+      "limitations": "도달성은 frozen source 모든 해당 guard와 cast/reduction 규칙을 읽어 확인했다. 실제 interpreter 출력/기대값 대조와 최종 결함 판정은 부모의 직렬 probe 결과에 따른다."
+    }
+  },
+  {
+    "symbol": "ExternConstructor_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:237",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.12-typing-extern-method.spectec:80"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ExternConstructor_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$bound",
+      "$find_typeDef_t",
+      "$name",
+      "$typeIR_of_typeDefIR",
+      "$typeParameterListIR_of_typeDefIR",
+      "ConstructorParameterListOpt_ok",
+      "ConstructorTypeDef_wf"
+    ],
+    "diagnosis": "이름이 extern type과 같다는 가드 후 constructor parameter list를 검사한다. 이미 저장된 extern typeDef를 조회해 constructorTypeDef를 만들고 wf 검사한다. 자신이나 외부 생성자 본문을 호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ExternMethodTypeDef_alpha",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.6-type-alpha.spectec:23",
+      "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.6-type-alpha.spectec:195"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ExternMethodTypeDef_alpha:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$callableTypeIR_of_callableTypeDefIR",
+      "$fresh_typeIds",
+      "$subst_callableTypeIR",
+      "$typeParameterListIR_of_callableTypeDefIR",
+      "ExternMethodType_alpha"
+    ],
+    "diagnosis": "두 정의의 명시적/암시적 parameter 수 일치 검사 뒤 그 합 길이만큼 fresh type id를 만들고 양쪽 callable type에 1회 치환한 뒤 ExternMethodType_alpha를 비교한다. fresh generation은 유한 길이, subst의 _NAME은 map lookup 결과를 바로 반환하므로 순환 map도 재추적하지 않는다. alpha의 반환 타입/parameter type 비교는 하위 타입으로 내려간다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ExternMethod_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:230",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.12-typing-extern-method.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.12-typing-extern-method.spectec:41"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ExternMethod_ok/non-abstract:",
+      "rule ExternMethod_ok/abstract:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$bound",
+      "$name",
+      "CallableTypeDef_wf",
+      "ParameterList_ok",
+      "TypeParameterListOpt_ok",
+      "Type_ok"
+    ],
+    "diagnosis": "abstract 여부 두 규칙은 method name≠extern type name, 타입변수 추가, 반환 타입 검사, LOCAL.KIND 설정, parameter list 검사, CallableTypeDef_wf를 순서대로 수행한다. method body는 없고 environment method lookup 재귀도 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForCollectionExpr_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:434",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:455",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:467",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:476",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:487"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule ForCollectionExpr_ok/list:",
+      "rule ForCollectionExpr_ok/array:",
+      "rule ForCollectionExpr_ok/header-stack:",
+      "rule ForCollectionExpr_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$apply_cast",
+      "$cast_unary",
+      "$compat_range",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "Cast_impl",
+      "Expr_ok",
+      "Type_alpha"
+    ],
+    "diagnosis": "LIST는 element Cast_impl, ARRAY/HEADER_STACK은 element Type_alpha, range는 양 끝 Expr_ok/cast/compat_range이다. collection의 값들을 열거하거나 range counter로 반복하는 규칙은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForInitStmtList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:384",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:390"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ForInitStmtList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_forInitStatementList",
+      "ForInitStmts_ok"
+    ],
+    "diagnosis": "forInitStatementList flatten 후 ForInitStmts_ok 1회. 조건이나 update를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForInitStmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:318",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:328",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:340",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:358"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule ForInitStmt_ok/variableDeclaration-non-initializer:",
+      "rule ForInitStmt_ok/variableDeclaration-initializer:",
+      "rule ForInitStmt_ok/forUpdateStatement:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$bound",
+      "$cast_unary",
+      "$is_assignable_typeIR",
+      "$name",
+      "Expr_ok",
+      "ForUpdateStmt_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "type/assignable 검사 후 variable binding, initializer가 있으면 기존 context에서 Expr_ok/cast를 끝낸 뒤 binding한다. 세 번째 형태는 ForUpdateStmt_ok에 위임한다. 루프 반복은 구현하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForInitStmts_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:365",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:372",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:375"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ForInitStmts_ok/nil:",
+      "rule ForInitStmts_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 forInitStatement_t* strict tail.",
+    "dependencies": [
+      "ForInitStmt_ok"
+    ],
+    "diagnosis": "head 초기화 문장을 검사한 TC_1과 strict tail을 함께 넘긴다. 초기화가 변수를 추가해도 입력 문장 수는 감소한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForUpdateStmtList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:303",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:309"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ForUpdateStmtList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_forUpdateStatementList",
+      "ForUpdateStmt_ok"
+    ],
+    "diagnosis": "유한 update 목록을 flatten하고 각 요소의 ForUpdateStmt_ok를 한 번씩 호출한다. runtime loop update 반복과 다르다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ForUpdateStmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:267",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:278",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:285",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:293"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule ForUpdateStmt_ok/call-no-typeArgumentList:",
+      "rule ForUpdateStmt_ok/call-typeArgumentList:",
+      "rule ForUpdateStmt_ok/assign:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "Stmt_ok"
+    ],
+    "diagnosis": "call 두 형태/assignment에 세미콜론을 붙여 각각 Stmt_ok의 해당 leaf 형태로 1회 위임한다. 위임된 문장에는 FOR 생성자가 없어 같은 wrapper로 되돌아가는 제어 cycle이 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "FuncDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:450",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:404"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule FuncDecl_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_callableDef_overload_t",
+      "$bound",
+      "$callableId",
+      "$name",
+      "Block_ok",
+      "CallableTypeDef_wf",
+      "ParameterList_ok",
+      "TypeParameterListOpt_ok",
+      "Type_ok"
+    ],
+    "diagnosis": "타입변수/반환 타입/parameter를 처리하고 FUNCTION 반환타입과 CONTROL=CONT/LOOP=OUT context에서 body를 한 번 검사한다. body가 RET 또는 VOID인지 확인한 뒤에야 callable definition을 바깥 TC_0에 추가한다. 유효 프로그램의 자기 함수 호출을 환경으로 미리 등록하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "InstDecl_non_objectInitializer_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:88",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:96"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule InstDecl_non_objectInitializer_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$has_at_most_one_name_annotation",
+      "$is_concrete_extern_object",
+      "$name",
+      "$prefixedTypeName",
+      "ArgumentList_ok",
+      "ConstructorType_ok",
+      "Inst_ok",
+      "TypeArgumentList_ok"
+    ],
+    "diagnosis": "하위 타입인자/인자를 검사하고 constructor signature lookup와 Inst_ok 타입추론을 수행한다. concrete extern-object 가드 뒤에만 변수 binding을 추가한다. 실제 Constructor_call은 호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "InstDecl_objectInitializer_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:289",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:297"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule InstDecl_objectInitializer_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$add_var_t",
+      "$has_at_most_one_name_annotation",
+      "$is_concrete_extern_object",
+      "$name",
+      "$prefixedTypeName",
+      "$subst_externMethodTypeDefEnv",
+      "$unroll_typeIR",
+      "ArgumentList_ok",
+      "ConstructorType_ok",
+      "Inst_ok",
+      "ObjectDeclList_ok",
+      "TypeArgumentList_ok"
+    ],
+    "diagnosis": "하위 type/argument 검사와 Inst_ok 뒤 EXTERN type 구조를 분해한다. LOCAL this binding을 추가해 원 declaration 내부 objectDeclarationList를 검사하고 method-env 치환/구체성 검사 후 바깥 object 이름을 추가한다. nested object instantiation cycle은 object initializer의 엄격한 하위 AST로 내려간다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "InstDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:443",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:352",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:360",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:369",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:379"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule InstDecl_ok/non-objectInitializer-prefixedTypeName:",
+      "rule InstDecl_ok/non-objectInitializer-specializedType:",
+      "rule InstDecl_ok/objectInitializer-prefixedTypeName:",
+      "rule InstDecl_ok/objectInitializer-specializedType:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "InstDecl_non_objectInitializer_ok",
+      "InstDecl_objectInitializer_ok"
+    ],
+    "diagnosis": "initializer 여부와 specialized type 여부 네 경우를 각각 두 전용 관계로 한 번 정규화한다. 빈 type argument list 삽입은 고정 단계이며 자신으로 돌아오지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Inst_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:600",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.3-typing-constructor-call.spectec:124",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.15.3-typing-constructor-call.spectec:159"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Inst_ok/package:",
+      "rule Inst_ok/non-package:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$align_parameterListIR",
+      "$bound",
+      "$infer",
+      "$instantiable",
+      "$subst_parameterIR",
+      "$subst_typeIR",
+      "$unroll_typeIR",
+      "Call_convention_ok",
+      "ConstructorType_wf"
+    ],
+    "diagnosis": "package/non-package 두 규칙은 align→infer→subst→ConstructorType_wf→instantiable→Call_convention_ok의 유한 합성이다. package는 GLOBAL 입력과 BLOCK call convention을 요구한다. 이 관계는 타입 검사이며 Constructor_call로 객체를 실제 생성하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Lvalue_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:118",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:14",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:23",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:40",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:55",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:70",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:89",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:115",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:138",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:164",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:191",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:233",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:272"
+    ],
+    "inspected_clauses": 12,
+    "inspected_clause_labels": [
+      "rule Lvalue_ok/referenceExpression:",
+      "rule Lvalue_ok/headerStackTypeIR-next-last:",
+      "rule Lvalue_ok/structTypeIR:",
+      "rule Lvalue_ok/headerTypeIR:",
+      "rule Lvalue_ok/headerUnionTypeIR:",
+      "rule Lvalue_ok/array-lctk:",
+      "rule Lvalue_ok/array-non-lctk:",
+      "rule Lvalue_ok/headerStack-lctk:",
+      "rule Lvalue_ok/headerStack-non-lctk:",
+      "rule Lvalue_ok/range:",
+      "rule Lvalue_ok/offset:",
+      "rule Lvalue_ok/parenthesized:"
+    ],
+    "direct_recursion": "member/index/slice/괄호의 base lvalue 부분항.",
+    "dependencies": [
+      "$assoc_",
+      "$compat_array_index",
+      "$compat_bitslice_base",
+      "$compat_bitslice_offset_index",
+      "$compat_bitslice_offset_width",
+      "$compat_bitslice_range_index",
+      "$find_var_t",
+      "$is_valid_bitslice",
+      "$name",
+      "$nat_of_integerValue",
+      "$prefixedNonTypeName",
+      "$reduce_serenum_unary",
+      "$unroll_typeIR",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "diagnosis": "12개 규칙 모두 확인했다. reference는 OUT/INOUT DYN binding 검사, field/index/slice/괄호는 base lvalue 부분항으로 재귀한다. index·slice bound는 원 lvalue 안 expression을 Expr_ok로 처리하고 LCTK일 때만 평가한다. 호출 규약의 lvalue 재검사 cycle에서 Expr_ok로 돌아가는 지점은 더 작은 index/bound 하위식이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ObjectDeclList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:233",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:242"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ObjectDeclList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$flatten_objectDeclarationList",
+      "ObjectDecls_ok"
+    ],
+    "diagnosis": "원 objectDeclarationList를 flatten한 뒤 빈 typeFrame/method-env에서 ObjectDecls_ok 1회 시작한다. initializer 내부 AST에 대한 유한 traversal이다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ObjectDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:133",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:148",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:162"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ObjectDecl_ok/instantiation:",
+      "rule ObjectDecl_ok/functionDeclaration:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$bound",
+      "$callableId",
+      "$dom_map",
+      "$find_var_t",
+      "$in_set",
+      "$name",
+      "$update_map",
+      "Block_ok",
+      "CallableTypeDef_wf",
+      "InstDecl_ok",
+      "ParameterList_ok",
+      "TypeParameterListOpt_ok",
+      "Type_ok"
+    ],
+    "diagnosis": "instantiation 경우 InstDecl_ok 후 결과 var를 finite typeFrame에 추가하고 중복 name을 막는다. function 경우 typeFrame을 BLOCK에 넣어 parameter/return/body를 한 번 검사하고 method signature를 출력 env에 추가한다. 이미 완료된 object declaration을 재호출하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ObjectDecls_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:204",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:215",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:219"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ObjectDecls_ok/nil:",
+      "rule ObjectDecls_ok/cons:"
+    ],
+    "direct_recursion": "typeFrame/method-env 갱신 아래 objectDeclaration_t* strict tail.",
+    "dependencies": [
+      "ObjectDecl_ok"
+    ],
+    "diagnosis": "typeFrame/method-env를 head 처리 결과로 갱신하되 TC는 고정하고 objectDeclaration_t* strict tail로 재귀한다. nil은 그대로 반환한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParameterList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:168",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:105"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParameterList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_parameters_t",
+      "$flatten_parameterList",
+      "Parameters_ok"
+    ],
+    "diagnosis": "원 parameterList를 flatten하여 Parameters_ok에 한 번 전달한 뒤 완성된 parameterIR 목록을 add_parameters_t로 환경에 추가한다. 증가한 TC를 동일 목록 재검사에 사용하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Parameter_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:161",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:14",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:48"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule Parameter_ok/non-initializer:",
+      "rule Parameter_ok/initializer-ctk:",
+      "rule Parameter_ok/initializer-lctk:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$bound",
+      "$cast_unary",
+      "$ctk_of_typedExpressionIR",
+      "$name",
+      "$type_of_typedExpressionIR",
+      "$union_set",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "초기값 없음/CTK/LCTK 세 분기다. Type_ok·Type_wf는 parameter의 type을 검사하고 initializer는 하위 expression의 Expr_ok와 cast를 처리한다. LCTK만 유한 typed expression을 평가해 _VALUE로 저장한다. parameter 자체를 환경에 미리 추가하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Parameters_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:79",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.09-typing-parameter.spectec:90"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Parameters_ok/nil:",
+      "rule Parameters_ok/cons:"
+    ],
+    "direct_recursion": "parameter_t* strict tail.",
+    "dependencies": [
+      "Parameter_ok"
+    ],
+    "diagnosis": "parameter head 검사 후 strict tail로 재귀한다. 동일 TC를 사용하고 fresh type-id 출력만 연결한다. 기본값을 재검사하는 반복은 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmtList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:273",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:465"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserBlockElementStmtList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$flatten_parserBlockElementStatementList",
+      "ParserBlockElementStmts_ok"
+    ],
+    "diagnosis": "flatten_parserBlockElementStatementList 뒤 ParserBlockElementStmts_ok 한 번. 원 입력의 유한 원소를 검사한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:266",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:420",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:426",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:432"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule ParserBlockElementStmt_ok/constantDeclaration:",
+      "rule ParserBlockElementStmt_ok/variableDeclaration:",
+      "rule ParserBlockElementStmt_ok/parserStatement:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "ConstDecl_ok",
+      "ParserStmt_ok",
+      "VarDecl_ok"
+    ],
+    "diagnosis": "LOCAL constant/variable declaration 또는 ParserStmt_ok 하나에 위임한다. 입력 AST의 형태를 분기하며 상태 이름을 찾아 실행하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserBlockElementStmts_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:442",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:451",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:454"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ParserBlockElementStmts_ok/nil:",
+      "rule ParserBlockElementStmts_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 parserBlockElementStatement_t* strict tail.",
+    "dependencies": [
+      "ParserBlockElementStmt_ok"
+    ],
+    "diagnosis": "head 검사로 갱신한 TC를 넘기되 parserBlockElementStatement_t* strict tail로 재귀한다. 환경 증가와 무관하게 남은 목록이 감소한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserBlock_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:280",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:480"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserBlock_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "ParserBlockElementStmtList_ok"
+    ],
+    "diagnosis": "유한 parserBlockElementStatementList 검사 후 같은 annotation으로 block IR를 조립한다. 내부 parser block cycle은 원 AST 하위 block을 소비한다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDeclList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:306",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:80"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserLocalDeclList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_parserLocalDeclarationList",
+      "ParserLocalDecls_ok"
+    ],
+    "diagnosis": "flatten_parserLocalDeclarationList 후 ParserLocalDecls_ok 1회. 생성된 선언을 다시 원문 목록에 append하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:299",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:17",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:25",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:35"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule ParserLocalDecl_ok/constantDeclaration:",
+      "rule ParserLocalDecl_ok/instantiation:",
+      "rule ParserLocalDecl_ok/variableDeclaration:",
+      "rule ParserLocalDecl_ok/valueSetDeclaration:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$bound",
+      "$ctk_of_typedExpressionIR",
+      "$name",
+      "ConstDecl_ok",
+      "Expr_ok",
+      "InstDecl_ok",
+      "Type_ok",
+      "Type_wf",
+      "VarDecl_ok"
+    ],
+    "diagnosis": "constant/instance/variable는 BLOCK 전용 checker 위임, VALUE_SET는 type의 SET wf와 하위 expression/CTK 검사 후 var binding을 추가한다. local declaration을 환경에서 재호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserLocalDecls_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:60",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:68",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.3-typing-parser-declaration.spectec:71"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule ParserLocalDecls_ok/nil:",
+      "rule ParserLocalDecls_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 parserLocalDeclaration_t* strict tail.",
+    "dependencies": [
+      "ParserLocalDecl_ok"
+    ],
+    "diagnosis": "head의 context 결과를 tail 검사에 넘기는 strict tail recursion이다. nil이 기저이며 새 context가 원 목록 길이를 늘리지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserSelect_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:248",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:275"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserSelect_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$bound",
+      "$flatten_expressionList",
+      "$flatten_selectCaseList",
+      "$reduce_serenum",
+      "$type_of_typedExpressionIR",
+      "Expr_ok",
+      "SelectCase_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "유한 key expression과 selectCase 목록을 flatten하여 각각 Expr_ok/reduce_serenum/SET Type_wf와 SelectCase_ok를 유한 반복한다. 선택 결과 state를 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserStateList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:293",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.2-typing-parser-state.spectec:35"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserStateList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$distinct_",
+      "$flatten_parserStateList",
+      "$name",
+      "$name_of_parserState",
+      "ParserState_ok"
+    ],
+    "diagnosis": "flatten한 모든 state에 distinct name/start 존재/accept·reject 중복금지를 검사하고, accept/reject를 보강한 name 목록 아래 각 state를 한 번 검사한다. state graph cycle은 typing traversal을 늘리지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserState_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:287",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.2-typing-parser-state.spectec:8"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule ParserState_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$enter_t",
+      "$exit_t",
+      "$name",
+      "ParserBlockElementStmtList_ok",
+      "ParserTransition_ok"
+    ],
+    "diagnosis": "state를 분해하여 enter_t 후 유한 body-list와 transition을 검사하고 exit_t한다. transition의 target state를 이 관계로 다시 호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserStmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:260",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:332",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:339",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:347",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:355",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:364",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:380",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:393"
+    ],
+    "inspected_clauses": 7,
+    "inspected_clause_labels": [
+      "rule ParserStmt_ok/emptyStatement:",
+      "rule ParserStmt_ok/assignmentStatement:",
+      "rule ParserStmt_ok/callStatement:",
+      "rule ParserStmt_ok/directApplicationStatement:",
+      "rule ParserStmt_ok/parserBlockStatement:",
+      "rule ParserStmt_ok/non-else:",
+      "rule ParserStmt_ok/else:"
+    ],
+    "direct_recursion": "IF then/else parserStatement 부분항.",
+    "dependencies": [
+      "$enter_t",
+      "$exit_t",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "Expr_ok",
+      "ParserBlock_ok",
+      "Stmt_ok"
+    ],
+    "diagnosis": "empty/assignment/call/direct-application은 Stmt_ok 해당 형태 위임; block은 enter→ParserBlock_ok→exit; IF는 condition Expr_ok와 하위 parserStatement branch 검사다. parser state transition을 따라가는 재귀는 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "ParserTransition_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:254",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:300",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:306",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:315"
+    ],
+    "inspected_clauses": 3,
+    "inspected_clause_labels": [
+      "rule ParserTransition_ok/empty:",
+      "rule ParserTransition_ok/name:",
+      "rule ParserTransition_ok/select:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$name",
+      "ParserSelect_ok"
+    ],
+    "diagnosis": "empty는 reject IR 생성, name은 허용 state-name 목록에 속하는지만 검사, select는 ParserSelect_ok를 한 번 호출한다. TRANSITION start 자기 간선도 이름 검사 후 반환하며 runtime state loop가 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Program_init",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:58",
+      "sweeps/termination-full-30m-20261125-153402/spec/9-arch/9.0-eval-arch.spectec:64"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Program_init:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$empty_callableDefEnv",
+      "$empty_frame",
+      "$empty_stateEnv",
+      "$empty_theta",
+      "Program_inst"
+    ],
+    "diagnosis": "Program_inst 한 번 뒤 global layer를 재사용하고 빈 BLOCK/LOCAL frame을 조립한다. 초기화 규칙 자체는 유한 합성이다. 전체 root의 종료 여부는 Program_inst의 constructor-environment 불변식 의무를 그대로 상속하므로 미결이며 packet/parser 실행 divergence의 증거는 아니다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다. 정상 Program_ok 산출 IR의 constructor 의존성 순서 불변식을 완전하게 증명하지 않았다. 임의 IC의 자가참조 환경과 유효 P4 프로그램 도메인을 동일시하지 않는다."
+  },
+  {
+    "symbol": "Program_inst",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.03-inst-relation.spectec:269",
+      "sweeps/termination-full-30m-20261125-153402/spec/7-instantiation/7.07-inst-declaration.spectec:621"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Program_inst:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$empty_instContext",
+      "$empty_store",
+      "Decls_inst",
+      "Program_ok"
+    ],
+    "diagnosis": "Program_ok로 원문을 먼저 typecheck한 뒤 empty instContext/store에서 Decls_inst를 한 번 실행한다. 직접 반복은 없으나 Constructor_call에서 환경에 저장된 body를 다시 꺼내 생성하므로 임의 IR/IC의 단순 syntax 감소 주장을 이 root 전체에 바로 적용할 수 없다. 정상 선언 순서에서는 parser/control constructor가 body 검사 후 추가되고 exact constructor id 중복이 금지되어 이전 정의 참조 감소 논증이 유력하다. 후속 overload·기본인자·별칭·type substitution을 포함한 연결 불변식까지 기계적으로 닫지 않았으므로 전체 source 종료는 미결로 둔다.",
+    "classification": "unresolved",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다. 정상 Program_ok 산출 IR의 constructor 의존성 순서 불변식을 완전하게 증명하지 않았다. 임의 IC의 자가참조 환경과 유효 P4 프로그램 도메인을 동일시하지 않는다."
+  },
+  {
+    "symbol": "Program_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:476",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:1157"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Program_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$empty_typingContext",
+      "$flatten_p4program",
+      "Decls_ok"
+    ],
+    "diagnosis": "flatten_p4program으로 유한 declaration 목록을 만들고 empty_typingContext에서 Decls_ok를 한 번 시작한다. 큰 dependency closure는 원 프로그램 실행을 뜻하지 않는다. 타입 checker는 parser transition graph를 따라 실행하지 않고 이름 존재만 검사한다. 다만 공통 helper의 종료성 가정은 별도이며 여기의 논증은 방출 TRS 전체 증명이 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SelectCase_keyset_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:135",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:151",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:156",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:163",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:168",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:173",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:176",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:181",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:187",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:192",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:209",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:214",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:219",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:224",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:230",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:235",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:241"
+    ],
+    "inspected_clauses": 16,
+    "inspected_clause_labels": [
+      "rule SelectCase_keyset_ok/expression:",
+      "rule SelectCase_keyset_ok/expression-list:",
+      "rule SelectCase_keyset_ok/mask:",
+      "rule SelectCase_keyset_ok/range:",
+      "rule SelectCase_keyset_ok/default-zero-to-one:",
+      "rule SelectCase_keyset_ok/default-one-to-one:",
+      "rule SelectCase_keyset_ok/default-many-to-one:",
+      "rule SelectCase_keyset_ok/dontcare-one-to-one:",
+      "rule SelectCase_keyset_ok/dontcare-many-to-one:",
+      "rule SelectCase_keyset_ok/mask:",
+      "rule SelectCase_keyset_ok/range:",
+      "rule SelectCase_keyset_ok/default-one-to-one:",
+      "rule SelectCase_keyset_ok/default-many-to-one:",
+      "rule SelectCase_keyset_ok/dontcare-one-to-one:",
+      "rule SelectCase_keyset_ok/dontcare-many-to-one:",
+      "rule SelectCase_keyset_ok/list:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_simpleKeysetExpressionList",
+      "SelectCase_keyset_simple_ok"
+    ],
+    "diagnosis": "16개 규칙 모두 확인했다. singleton/multiple key arity와 괄호 형태에 따라 simple checker 1회 또는 flatten한 각 simple keyset에 유한 반복한다. 여러 key의 TUPLE/SEQ wrapper 합성은 타입 검사 단계이며 자기호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SelectCase_keyset_simple_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:9",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:27",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:41",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:71",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:97",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:125",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:130"
+    ],
+    "inspected_clauses": 7,
+    "inspected_clause_labels": [
+      "rule SelectCase_keyset_simple_ok/set-alpha:",
+      "rule SelectCase_keyset_simple_ok/set-subtype:",
+      "rule SelectCase_keyset_simple_ok/non-set:",
+      "rule SelectCase_keyset_simple_ok/mask:",
+      "rule SelectCase_keyset_simple_ok/range:",
+      "rule SelectCase_keyset_simple_ok/default:",
+      "rule SelectCase_keyset_simple_ok/dontcare:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$cast_binary",
+      "$cast_unary",
+      "$compat_mask",
+      "$compat_range",
+      "$reduce_serenum_binary",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "Cast_impl",
+      "Expr_ok",
+      "Type_alpha"
+    ],
+    "diagnosis": "set-alpha/set-subtype/non-set는 Expr_ok와 Type_alpha/Cast_impl, mask/range는 양쪽 하위식 검사·cast·reduce, DEFAULT/dontcare는 기저 반환이다. matcher 실행이나 새 keyset 재검사는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SelectCase_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:257",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.13.1-typing-parser-statement.spectec:263"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule SelectCase_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$name",
+      "SelectCase_keyset_ok"
+    ],
+    "diagnosis": "하위 keyset을 검사하고 name이 전달된 finite state-name 목록에 있는지 확인한다. parser state body lookup이나 재귀 전이는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Stmt_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:128",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:10",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:32",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:59",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:87",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:111",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:141",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:177",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:185",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:204",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:209",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:223",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:240",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:395",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:503",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:532",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:546",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:553",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:829",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:852"
+    ],
+    "inspected_clauses": 20,
+    "inspected_clause_labels": [
+      "rule Stmt_ok/emptyStatement:",
+      "rule Stmt_ok/eq:",
+      "rule Stmt_ok/compound:",
+      "rule Stmt_ok/callStatement-no-typeArgumentList-static_assert:",
+      "rule Stmt_ok/callStatement-no-typeArgumentList:",
+      "rule Stmt_ok/callStatement-typeArgumentList:",
+      "rule Stmt_ok/directApplicationStatement:",
+      "rule Stmt_ok/non-expression:",
+      "rule Stmt_ok/expression:",
+      "rule Stmt_ok/exitStatement:",
+      "rule Stmt_ok/blockStatement:",
+      "rule Stmt_ok/non-else:",
+      "rule Stmt_ok/else:",
+      "rule Stmt_ok/forStatement-three-clause:",
+      "rule Stmt_ok/no-annotations:",
+      "rule Stmt_ok/annotations:",
+      "rule Stmt_ok/breakStatement:",
+      "rule Stmt_ok/continueStatement:",
+      "rule Stmt_ok/table:",
+      "rule Stmt_ok/general:"
+    ],
+    "direct_recursion": "IF branch/for body 하위문장; annotation wrapper 제거; directApplication→일반 callStatement 1회 단계 전환.",
+    "dependencies": [
+      "$add_var_t",
+      "$assignop_as_binop",
+      "$bound",
+      "$cast_unary",
+      "$check_switchLabelIR_default",
+      "$distinct_",
+      "$enter_loop_t",
+      "$enter_t",
+      "$exit_t",
+      "$find_local_return_type_t",
+      "$is_assignable_typeIR",
+      "$is_static_assert_callableTypeIR",
+      "$join_control_t",
+      "$lvalue_as_expression",
+      "$name",
+      "$set_control_t",
+      "$set_loop_t",
+      "$switchLabelIR_of_switchCaseIR",
+      "$type_of_typedExpressionIR",
+      "$type_of_typedLvalueIR",
+      "$unroll_typeIR",
+      "ArgumentList_ok",
+      "Block_ok",
+      "Call_ok",
+      "CallableTarget_lvalue_ok",
+      "CallableType_ok",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "ForCollectionExpr_ok",
+      "ForInitStmtList_ok",
+      "ForUpdateStmtList_ok",
+      "Lvalue_ok",
+      "Switch_general_ok",
+      "Switch_table_ok",
+      "TypeArgumentList_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "20개 규칙을 모두 읽었다. IF/block/for/switch는 유한 하위 AST를 검사하며 for 본문을 반복 실행하지 않는다. compound assignment는 유한 binary Expr_ok로 1회 변환. 직접 적용은 __direct_application binding을 추가한 뒤 일반 callStatement로 단 한 번 전환(141-168); annotation for는 nonempty annotation 한 겹 제거(532-540). 나머지 직접 재귀는 branch/body 하위문장이다. enter/exit/control/loop flag 변경은 AST 감소를 방해하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCaseList_general_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:784",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:791"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule SwitchCaseList_general_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_switchCaseList",
+      "SwitchCases_general_ok"
+    ],
+    "diagnosis": "flatten_switchCaseList 뒤 SwitchCases_general_ok 한 번. 목록 결과를 다시 검사하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCaseList_table_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:661",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:668"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule SwitchCaseList_table_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_switchCaseList",
+      "SwitchCases_table_ok"
+    ],
+    "diagnosis": "flatten_switchCaseList 뒤 SwitchCases_table_ok 한 번. 목록 결과를 다시 검사하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCase_general_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:727",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:738",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:750"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule SwitchCase_general_ok/blockStatement:",
+      "rule SwitchCase_general_ok/non-blockStatement:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "Block_ok",
+      "SwitchLabel_general_ok"
+    ],
+    "diagnosis": "general case의 label 검사 뒤 block이 있을 때 Block_ok 한 번, 없으면 TC 그대로 반환한다. block은 원 case의 엄격한 하위 AST이며 switch 실행의 다음 label로 jump하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCase_table_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:607",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:617",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:629"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule SwitchCase_table_ok/blockStatement:",
+      "rule SwitchCase_table_ok/non-blockStatement:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "Block_ok",
+      "SwitchLabel_table_ok"
+    ],
+    "diagnosis": "table case의 label 검사 뒤 block이 있을 때 Block_ok 한 번, 없으면 TC 그대로 반환한다. block은 원 case의 엄격한 하위 AST이며 switch 실행의 다음 label로 jump하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCases_general_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:762",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:770",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:773"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule SwitchCases_general_ok/nil:",
+      "rule SwitchCases_general_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 switchCase_t* strict tail.",
+    "dependencies": [
+      "SwitchCase_general_ok"
+    ],
+    "diagnosis": "general case head를 검사한 TC_1을 넘기고 switchCase_t* strict tail로 재귀한다. nil이 기저이며 label 결과에 따라 입력 목록을 재시작하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchCases_table_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:641",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:649",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:652"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule SwitchCases_table_ok/nil:",
+      "rule SwitchCases_table_ok/cons:"
+    ],
+    "direct_recursion": "TC_1 아래 switchCase_t* strict tail.",
+    "dependencies": [
+      "SwitchCase_table_ok"
+    ],
+    "diagnosis": "table case head를 검사한 TC_1을 넘기고 switchCase_t* strict tail로 재귀한다. nil이 기저이며 label 결과에 따라 입력 목록을 재시작하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "SwitchLabel_general_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:699",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:709",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:712"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule SwitchLabel_general_ok/default:",
+      "rule SwitchLabel_general_ok/expressionNonBrace:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$cast_unary",
+      "$expressionNonBrace_as_expression",
+      "Expr_ok"
+    ],
+    "diagnosis": "DEFAULT는 반환, expressionNonBrace는 유한 expression 변환→Expr_ok→cast 후 LCTK note를 확인한다. switch 실행이나 branch 재귀는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Switch_general_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:810",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:817"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Switch_general_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$compat_switch",
+      "$type_of_typedExpressionIR",
+      "SwitchCaseList_general_ok"
+    ],
+    "diagnosis": "typed switch expression의 type 추출과 compat_switch 검사 후 SwitchCaseList_general_ok에 유한 case list를 전달한다. 조건 값에 의존하는 반복은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Switch_table_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:677",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.10-typing-statement.spectec:684"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule Switch_table_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$strip_prefix",
+      "$strip_suffix",
+      "SwitchCaseList_table_ok"
+    ],
+    "diagnosis": "table enum id에서 suffix/prefix를 제거하여 table id를 얻고 SwitchCaseList_table_ok를 한 번 호출한다. 텍스트 helper의 반복 감소는 별도 helper 논증이며 여기에는 자기재귀가 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableAction_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:337",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:194",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:217"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableAction_ok/prefixedNonTypeName:",
+      "rule TableAction_ok/prefixedNonTypeName-argumentList:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_action_tbl",
+      "$add_annotationList",
+      "$find_callableDef_non_overloaded_t",
+      "$find_name_annotation_opt",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_partial_ok"
+    ],
+    "diagnosis": "이름만 있으면 action signature lookup와 empty 인자 partial-check; 인자 있으면 ArgumentList_ok와 partial-check를 한 번씩 한다. annotation 이름 복사 뒤 TBLC에 action을 추가한다. action body는 실행하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableActions_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:343",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:249",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:252"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableActions_ok/nil:",
+      "rule TableActions_ok/cons:"
+    ],
+    "direct_recursion": "TBLC_1 아래 tableAction_t* strict tail.",
+    "dependencies": [
+      "TableAction_ok"
+    ],
+    "diagnosis": "nil/cons. head action의 갱신 TBLC를 넘기면서 strict tableAction tail로 재귀한다. 추가된 TBLC action을 입력으로 재사용하지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableDefaultAction_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:357",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:285",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:292"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableDefaultAction_ok/prefixedNonTypeName:",
+      "rule TableDefaultAction_ok/prefixedNonTypeName-argumentList:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$find_action",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_default_ok"
+    ],
+    "diagnosis": "bare name은 TBLC lookup 결과가 두 empty 목록인지 확인; call 형태는 유한 원 인자 검사 후 Call_action_default_ok, dataplane prefix slice 일치 확인이다. action 실행을 하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_action_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:369",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:689",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:695"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableEntry_action_ok/prefixedNonTypeName:",
+      "rule TableEntry_action_ok/prefixedNonTypeName-argumentList:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$find_action",
+      "$prefixedNonTypeName",
+      "ArgumentList_ok",
+      "Call_action_default_ok"
+    ],
+    "diagnosis": "bare/call 두 규칙. TBLC action lookup 뒤 call의 argument를 검사하고 default-call convention 및 dataplane prefix 동일성을 확인한다. table lookup 재시작이나 action 실행은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_keyset_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:363",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:553",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:567",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:577",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:592",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:602",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:617",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:622",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:627",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:632",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:642",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:647",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:652",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:657",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:665"
+    ],
+    "inspected_clauses": 14,
+    "inspected_clause_labels": [
+      "rule TableEntry_keyset_ok/expression:",
+      "rule TableEntry_keyset_ok/simple:",
+      "rule TableEntry_keyset_ok/tuple:",
+      "rule TableEntry_keyset_ok/simple:",
+      "rule TableEntry_keyset_ok/tuple:",
+      "rule TableEntry_keyset_ok/simple-noprilpm:",
+      "rule TableEntry_keyset_ok/simple-non-noprilpm:",
+      "rule TableEntry_keyset_ok/tuple-noprilpm:",
+      "rule TableEntry_keyset_ok/tuple-non-noprilpm:",
+      "rule TableEntry_keyset_ok/simple-noprilpm:",
+      "rule TableEntry_keyset_ok/simple-non-noprilpm:",
+      "rule TableEntry_keyset_ok/tuple-noprilpm:",
+      "rule TableEntry_keyset_ok/tuple-non-noprilpm:",
+      "rule TableEntry_keyset_ok/tuple:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_simpleKeysetExpressionList",
+      "TableEntry_keysets_simple_ok"
+    ],
+    "diagnosis": "14개 규칙을 확인했다. expression/mask/range는 key 개수 1 가드 후 singleton 목록 checker, DEFAULT/dontcare는 TBLC.MODE에 따른 기저값, tuple은 flatten 후 길이 일치 가드와 keysets checker 1회다. 이 관계 자체는 재귀하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_keyset_simple_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:328",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:353",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:369",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:388",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:410",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:440",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:461",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:482",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:488",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:499",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:505"
+    ],
+    "inspected_clauses": 10,
+    "inspected_clause_labels": [
+      "rule TableEntry_keyset_simple_ok/lpm:",
+      "rule TableEntry_keyset_simple_ok/non-lpm-singleton-seq:",
+      "rule TableEntry_keyset_simple_ok/non-lpm-non-singleton-seq:",
+      "rule TableEntry_keyset_simple_ok/lpm:",
+      "rule TableEntry_keyset_simple_ok/ternary:",
+      "rule TableEntry_keyset_simple_ok/range:",
+      "rule TableEntry_keyset_simple_ok/lpm:",
+      "rule TableEntry_keyset_simple_ok/non-lpm:",
+      "rule TableEntry_keyset_simple_ok/lpm:",
+      "rule TableEntry_keyset_simple_ok/non-lpm:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$cast_unary",
+      "$compat_mask",
+      "$compat_range",
+      "$ctk_of_typedExpressionIR",
+      "$int_to_bitstr",
+      "$is_singleton_list_expression",
+      "$nat_of_integerValue",
+      "$reduce_serenum_binary",
+      "$tableEntry_lpm_prefix",
+      "$type_of_typedExpressionIR",
+      "Cast_impl",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "diagnosis": "10개 규칙에서 exact/ternary/range/lpm 종류별 가드와 원 expression 하위식 검사·cast를 확인했다. LPM mask 분기만 오른쪽 LCTK 값을 평가하고 tableEntry_lpm_prefix에 유한 width-bit 값을 준다. DEFAULT/dontcare는 mode에 따른 기저 결과이며 keyset 자기재귀는 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_keysets_simple_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:519",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:529",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:532"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableEntry_keysets_simple_ok/nil:",
+      "rule TableEntry_keysets_simple_ok/cons:"
+    ],
+    "direct_recursion": "join한 state 아래 matchKey_t*/simpleKeysetExpression_t* strict tail.",
+    "dependencies": [
+      "$join_tableEntryState",
+      "TableEntry_keyset_simple_ok"
+    ],
+    "diagnosis": "matchKey와 simpleKeysetExpression 두 목록에서 head 한 쌍을 검사하고 tableEntryState를 join한 뒤 양쪽 strict tail로 재귀한다. nil/eps가 기저다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:381",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:747",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:766"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableEntry_ok/priority:",
+      "rule TableEntry_ok/non-priority:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$flatten_constOpt",
+      "TableEntry_action_ok",
+      "TableEntry_keyset_ok",
+      "TableEntry_priority_ok"
+    ],
+    "diagnosis": "priority 유무 두 규칙 모두 하위 keyset/action을 각각 1회 검사하고 priority가 있으면 priority checker 1회 추가한다. 새 entry를 만들어 같은 관계를 재호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableEntry_priority_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:375",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:729",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:733"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableEntry_priority_ok/number:",
+      "rule TableEntry_priority_ok/expression:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$ctk_of_typedExpressionIR",
+      "$nat_of_integerValue",
+      "Expr_eval_lctk",
+      "Expr_ok"
+    ],
+    "diagnosis": "literal은 그대로 반환, 괄호 expression은 Expr_ok→LCTK 가드→Expr_eval_lctk→nat 변환 1회. 우선순위 값을 조정하며 반복하는 규칙이 아니다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableKey_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:317",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:93"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule TableKey_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_key_tbl",
+      "$bound",
+      "$compat_table_key",
+      "$find_var_value_t",
+      "$name",
+      "$name_annotation_default",
+      "$name_expression",
+      "$strip_all_whitespace",
+      "$type_of_typedExpressionIR",
+      "Expr_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "하위 expression Expr_ok, SET type wf, 이름 annotation/whitespace 처리, match-kind value lookup와 compat_table_key 후 tableContext에 key 하나를 추가한다. 새 key 목록을 다시 검사하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableKeys_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:323",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:124",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:127"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableKeys_ok/nil:",
+      "rule TableKeys_ok/cons:"
+    ],
+    "direct_recursion": "TBLC_1 아래 tableKey_t* strict tail.",
+    "dependencies": [
+      "TableKey_ok"
+    ],
+    "diagnosis": "head key를 검사한 TBLC_1을 전달하며 tableKey_t* strict tail로 재귀한다. TBLC.KEYS 증가와 남은 입력 key 감소는 별개다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableProperties_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:393",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:935",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:938"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TableProperties_ok/nil:",
+      "rule TableProperties_ok/cons:"
+    ],
+    "direct_recursion": "TBLC_1 아래 tableProperty_t* strict tail.",
+    "dependencies": [
+      "TableProperty_ok"
+    ],
+    "diagnosis": "head property의 TBLC 결과를 넘기며 tableProperty_t* strict tail로 재귀한다. KEYS/ACTIONS 등 환경이 커져도 입력 목록은 한 항씩 소모된다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TableProperty_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:387",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:793",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:803",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:812",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:831",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:845",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:866",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:892",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:910"
+    ],
+    "inspected_clauses": 8,
+    "inspected_clause_labels": [
+      "rule TableProperty_ok/key:",
+      "rule TableProperty_ok/actions:",
+      "rule TableProperty_ok/entries:",
+      "rule TableProperty_ok/default-action:",
+      "rule TableProperty_ok/largest-priority-wins:",
+      "rule TableProperty_ok/priority-delta:",
+      "rule TableProperty_ok/size:",
+      "rule TableProperty_ok/others:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$ctk_of_typedExpressionIR",
+      "$flatten_constOpt",
+      "$flatten_tableActionList",
+      "$flatten_tableEntryList",
+      "$flatten_tableKeyList",
+      "$nat_of_integerValue",
+      "$set_priorities_of_tableEntryListIR",
+      "$tableCustomName",
+      "$type_of_typedExpressionIR",
+      "$unroll_typeIR",
+      "$update_mode_tbl",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "TableActions_ok",
+      "TableDefaultAction_ok",
+      "TableEntry_ok",
+      "TableKeys_ok"
+    ],
+    "diagnosis": "8개 분기 전부 확인. KEY/ACTIONS/ENTRIES는 유한 내부 목록을 검사하며 mode/entry-count/const를 갱신한다. entry priority 지정은 유한 output list 후처리다. default action은 전용 checker, largest-priority-wins/priority-delta는 BOOL/positive nat 및 LCTK 평가, size는 integer/비DYN, 기타는 하위 Expr_ok다. property 자체 재호출은 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Table_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:399",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:1017",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.14.1-typing-control-table.spectec:1043"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule Table_ok/zero-default-action:",
+      "rule Table_ok/one-default-action:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$empty_tableContext",
+      "$filter_",
+      "$find_callableDef_non_overloaded_t",
+      "$insert_NoAction_tablePropertyIR",
+      "$is_tableActionsProperty",
+      "$is_tableDefaultActionProperty",
+      "$is_tableKeysProperty",
+      "$is_tableLargestPriorityWinsProperty",
+      "TableProperties_ok"
+    ],
+    "diagnosis": "default action 개수 0/1 두 분기가 key≤1/actions=1/largest-priority-wins≤1 개수 가드를 검사하고 empty TBLC에서 TableProperties_ok를 한 번 호출한다. 0인 경우 NoAction을 결과 IR에 삽입할 뿐 입력을 확장해 Table_ok를 재호출하지 않는다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TypeArgumentList_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:56",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:48"
+    ],
+    "inspected_clauses": 1,
+    "inspected_clause_labels": [
+      "rule TypeArgumentList_ok:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$flatten_typeArgumentList",
+      "TypeArguments_ok"
+    ],
+    "diagnosis": "flatten_typeArgumentList로 유한 원문 목록을 펴고 TypeArguments_ok를 한 번 부른다. 결과를 다시 타입 인자로 넣지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TypeArgument_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:44",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:15",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:18",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:22"
+    ],
+    "inspected_clauses": 4,
+    "inspected_clause_labels": [
+      "rule TypeArgument_ok/type:",
+      "rule TypeArgument_ok/void:",
+      "rule TypeArgument_ok/dontcare:",
+      "rule TypeArgument_ok/nonTypeName:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 상호 호출은 원 입력의 하위 AST/IR 또는 단계 전환을 따른다.",
+    "dependencies": [
+      "$bound",
+      "$fresh_typeId",
+      "$name",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "type/VOID/dontcare/nonTypeName 네 규칙을 확인했다. type만 Type_ok로 위임하며 dontcare는 fresh_typeId 1회, nonTypeName은 bound 집합의 Type_wf 검사다. 환경 변경과 같은 인자의 재호출이 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "TypeArguments_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:50",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:35",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.3-typing-type-argument.spectec:38"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule TypeArguments_ok/nil:",
+      "rule TypeArguments_ok/cons:"
+    ],
+    "direct_recursion": "cons에서 typeArgument_t* strict tail.",
+    "dependencies": [
+      "TypeArgument_ok"
+    ],
+    "diagnosis": "nil/cons. head TypeArgument_ok를 끝낸 뒤 반드시 typeArgument_t*로 재귀하며 fresh type-id 출력 목록만 연결한다. context는 바꾸지 않는다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "Type_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:32",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:11",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:16",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:21",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:26",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:31",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:36",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:43",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:47",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:61",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:64",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:67",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:79",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:82",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:98",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:102",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:109",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:120",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:133",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:148",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:166",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.1-typing-type.spectec:175"
+    ],
+    "inspected_clauses": 21,
+    "inspected_clause_labels": [
+      "rule Type_ok/void:",
+      "rule Type_ok/boolean:",
+      "rule Type_ok/error:",
+      "rule Type_ok/matchKind:",
+      "rule Type_ok/string:",
+      "rule Type_ok/arbitraryInt:",
+      "rule Type_ok/integer:",
+      "rule Type_ok/expression:",
+      "rule Type_ok/none:",
+      "rule Type_ok/integer:",
+      "rule Type_ok/expression:",
+      "rule Type_ok/integer:",
+      "rule Type_ok/expression:",
+      "rule Type_ok/identifier:",
+      "rule Type_ok/monomorphic:",
+      "rule Type_ok/polymorphic:",
+      "rule Type_ok/specializedType:",
+      "rule Type_ok/headerStackType:",
+      "rule Type_ok/arrayType:",
+      "rule Type_ok/listType:",
+      "rule Type_ok/tupleType:"
+    ],
+    "direct_recursion": "base type/내부 type argument로의 상호 재귀와 _ID→_TID 1회 정규화. 직접 호출은 array base type 및 identifier.",
+    "dependencies": [
+      "$ctk_of_typedExpressionIR",
+      "$find_typeDef_t",
+      "$is_monomorphic_typeDefIR",
+      "$is_polymorphic_typeDefIR",
+      "$nat_of_integerValue",
+      "$prefixedTypeName",
+      "$specialize_typeDefIR",
+      "$typeIR_of_typeDefIR",
+      "$unroll_typeIR",
+      "Expr_eval_lctk",
+      "Expr_ok",
+      "TypeArgumentList_ok",
+      "TypeArgument_ok"
+    ],
+    "diagnosis": "21개 규칙을 모두 확인했다. primitive는 즉시 반환, INT/BIT/VARBIT 폭과 배열 크기는 원 타입 안의 expression을 Expr_ok→Expr_eval_lctk로 처리한다. ARRAY/HEADER_STACK의 base type, LIST/TUPLE/specializedType의 인자만 재귀한다. _ID→_TID는 1회 표기 변환이다. 이름 조회는 Type_ok를 다시 호출하지 않고 저장된 typeIR 또는 한 번 특수화한 typeIR를 반환한다. find_typeDef_t의 재귀는 LOCAL→BLOCK→GLOBAL이며 unroll_typeIR/resolve_type_alias도 TYPEDEF 안쪽 유한 부분항을 벗긴다. 따라서 임의 이름 alias cycle을 이 규칙의 무한재귀 증거로 삼을 수 없다.",
+    "classification": "source_descent_argument",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  },
+  {
+    "symbol": "VarDecl_ok",
+    "source_locations": [
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:429",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:7",
+      "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:22"
+    ],
+    "inspected_clauses": 2,
+    "inspected_clause_labels": [
+      "rule VarDecl_ok/non-initializer:",
+      "rule VarDecl_ok/initializer:"
+    ],
+    "direct_recursion": "직접 자기호출은 없다. 규칙별 유한 호출 합성이다.",
+    "dependencies": [
+      "$add_var_t",
+      "$bound",
+      "$cast_unary",
+      "$is_assignable_typeIR",
+      "$name",
+      "Expr_ok",
+      "Type_ok",
+      "Type_wf"
+    ],
+    "diagnosis": "initializer 유무 두 분기 모두 먼저 type/wf/assignable 확인; 초기값 있으면 기존 TC_0에서 expression 검사 및 cast를 끝내고 나서 이름을 TC_1에 추가한다. 자기 변수 초기화 표현식의 재평가 루프가 없다.",
+    "classification": "finite_composition",
+    "witness": null,
+    "patch_status": "not_applicable",
+    "limitations": "유한 원명세 AST/값과 정의된 primitive의 반환 또는 오류 종료를 전제로 한 소스 수준 논증이다. 공유 helper의 별도 조사와 함께 해석해야 하며 무sort 방출 TRS의 모든 시작항 종료성 증명은 아니다. MAYBE/TIMEOUT으로부터 버그를 추론하지 않았다."
+  }
+]

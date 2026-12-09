@@ -1,0 +1,1 @@
+$loop	nattpp	YES	eqs=3 rules=5 u=2 vars=2 owise=0	0.014	

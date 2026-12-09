@@ -1,0 +1,38 @@
+ELAB_OK; calling Probe(0)
+Uncaught exception:
+  
+  "Assert_failure spectec/lib/lang/xl/num.ml:88:15"
+
+Raised at Xl__Num.bin in file "spectec/lib/lang/xl/num.ml", line 88, characters 15-27
+Called from Eval_il__Interp.eval_bin_exp.eval_bin_num in file "spectec/lib/interp/eval_il/interp.ml", line 370, characters 4-29
+Called from Eval_il__Interp.eval_args.(fun) in file "spectec/lib/interp/eval_il/interp.ml", line 892, characters 23-39
+Called from Stdlib__List.fold_left in file "list.ml", line 123, characters 24-34
+Called from Eval_il__Interp.invoke_func in file "spectec/lib/interp/eval_il/interp.ml", line 1267, characters 26-44
+Called from Eval_il__Interp.eval_call_exp in file "spectec/lib/interp/eval_il/interp.ml", line 845, characters 24-53
+Called from Eval_il__Interp.eval_prem.eval_let_prem in file "spectec/lib/interp/eval_il/interp.ml", line 927, characters 21-39
+Called from Stdlib__List.fold_left in file "list.ml", line 123, characters 24-34
+Called from Eval_il__Interp.invoke_func.invoke_func_def.attempt_of_clause.attempt_clause' in file "spectec/lib/interp/eval_il/interp.ml", line 1316, characters 25-51
+Called from Eval_il__Interp.invoke_func.invoke_func_def.attempt_of_clause.attempt_clause in file "spectec/lib/interp/eval_il/interp.ml", line 1342, characters 10-52
+Called from Common__Attempt.choice in file "spectec/lib/common/attempt.ml", line 41, characters 12-16
+Called from Common__Attempt.choice in file "spectec/lib/common/attempt.ml", line 44, characters 16-25
+Called from Eval_il__Interp.invoke_func.invoke_func_def.attempt_clauses.attempt_ordinary in file "spectec/lib/interp/eval_il/interp.ml", line 1380, characters 13-66
+Called from Eval_il__Interp.invoke_func.invoke_func' in file "spectec/lib/interp/eval_il/interp.ml", line 1404, characters 12-43
+Called from Cache.with_cache_guarded in file "spectec/lib/interp/cache/cache.ml", line 65, characters 19-29
+Called from Eval_il__Interp.invoke_func in file "spectec/lib/interp/eval_il/interp.ml", line 1430, characters 11-80
+Called from Eval_il__Interp.eval_call_exp in file "spectec/lib/interp/eval_il/interp.ml", line 845, characters 24-53
+Called from Eval_il__Interp.eval_exps.(fun) in file "spectec/lib/interp/eval_il/interp.ml", line 325, characters 25-41
+Called from Stdlib__List.fold_left in file "list.ml", line 123, characters 24-34
+Called from Eval_il__Interp.eval_exps in file "spectec/lib/interp/eval_il/interp.ml", line 323, characters 4-156
+Called from Eval_il__Interp.invoke_rel.attempt_of_rule.attempt_rule' in file "spectec/lib/interp/eval_il/interp.ml", line 1188, characters 29-60
+Called from Eval_il__Interp.invoke_rel.attempt_of_rule.attempt_rule in file "spectec/lib/interp/eval_il/interp.ml", line 1202, characters 8-49
+Called from Common__Attempt.choice in file "spectec/lib/common/attempt.ml", line 41, characters 12-16
+Called from Eval_il__Interp.invoke_rel.invoke_rel'.attempt_rules.attempt_ordinary in file "spectec/lib/interp/eval_il/interp.ml", line 1235, characters 13-61
+Called from Eval_il__Interp.invoke_rel.invoke_rel'.invoke in file "spectec/lib/interp/eval_il/interp.ml", line 1243, characters 30-46
+Called from Cache.with_cache_guarded in file "spectec/lib/interp/cache/cache.ml", line 65, characters 19-29
+Called from Eval_il__Interp.invoke_rel.invoke_rel' in file "spectec/lib/interp/eval_il/interp.ml", line 1247, characters 6-68
+Called from Eval_il.run_relation in file "spectec/lib/interp/eval_il/eval_il.ml", line 10, characters 21-67
+Called from Eval_il.run_relation_fresh in file "spectec/lib/interp/eval_il/eval_il.ml" (inlined), line 17, characters 2-73
+Called from Eval_il.run in file "spectec/lib/interp/eval_il/eval_il.ml", line 30, characters 4-87
+Called from Interp.eval_il.(fun) in file "spectec/lib/interp/interp.ml", line 26, characters 2-62
+Called from Numeric_interp_probe.(fun) in file "numeric_interp_probe.ml", line 19, characters 10-72
+Called from Numeric_interp_probe in file "numeric_interp_probe.ml", line 18, characters 3-398

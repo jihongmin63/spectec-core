@@ -1,0 +1,126 @@
+;; Isolated original-rule fixture. No P4 frontend or full evalContext.
+;; Lvalue_read/write access one cell; Argument_eval returns its supplied integer.
+var n : nat
+var i : int
+var b : bool
+syntax nameIR = text
+syntax typeId = text
+syntax value
+syntax boolValue = _B bool
+syntax integerValue = D int
+syntax fieldValue = value nameIR ';'
+syntax headerValue = HEADER typeId `{ bool ';' fieldValue* `}
+syntax headerUnionValue = HEADER_UNION typeId `{ fieldValue* `}
+syntax headerStackValue = HEADER_STACK `[ value* `( nat `) `]
+syntax value = boolValue | integerValue | headerValue | headerUnionValue | headerStackValue
+syntax cursor = LOCAL
+var p : cursor
+syntax evalContext = { CELL value }
+var EC : evalContext
+syntax arch = UNIT
+var ARCH : arch
+syntax storageReference = LOC
+syntax builtinIsValidMethodCallee = BUILTIN_IS_VALID storageReference
+syntax builtinPopFrontMethodCallee = BUILTIN_POP_FRONT storageReference
+syntax callee = builtinIsValidMethodCallee | builtinPopFrontMethodCallee
+syntax typeArgumentIR = TYPE
+syntax argumentIR = integerValue
+syntax returnResult = RETURN value?
+syntax callResult = returnResult
+syntax expressionResult = _CONT value
+relation Call_eval:
+  cursor evalContext arch |- callee '@' `< typeArgumentIR* `> `( argumentIR* `)
+    : evalContext arch callResult
+  hint(input %0 %1 %2 %3 %4 %5)
+relation Lvalue_read:
+  cursor evalContext arch |- storageReference : value
+  hint(input %0 %1 %2 %3)
+rule Lvalue_read:
+  p EC ARCH |- LOC : EC.CELL
+relation Lvalue_write:
+  cursor evalContext arch |- storageReference := value : evalContext
+  hint(input %0 %1 %2 %3 %4)
+rule Lvalue_write:
+  p EC ARCH |- LOC := value : EC[.CELL = value]
+relation Argument_eval:
+  cursor evalContext arch |- argumentIR : evalContext arch expressionResult
+  hint(input %0 %1 %2 %3)
+rule Argument_eval:
+  p EC ARCH |- integerValue : EC ARCH (_CONT integerValue)
+;; Finite scalar stand-ins for native operations, on the cases used below.
+dec $max_int(int*) : int
+def $max_int([i_l, i_r]) = i_r -- if $(i_l <= i_r)
+def $max_int([i_l, i_r]) = i_l -- if $(i_l > i_r)
+dec $nat_of_integerValue(integerValue) : nat?
+def $nat_of_integerValue(D i) = n -- if n = i
+def $nat_of_integerValue(D i) = eps -- otherwise
+dec $filter_<X>(X*, bool*) : X*
+  hint(prose_in %0 "filtered by" %1)
+def $filter_<X>(eps, eps) = eps
+def $filter_<X>(X_h :: X_t*, b_h :: b_t*)
+  = X_h :: $filter_<X>(X_t*, b_t*)
+  -- if b_h
+def $filter_<X>(X_h :: X_t*, b_h :: b_t*)
+  = $filter_<X>(X_t*, b_t*)
+  -- if ~b_h
+dec $isValid_header(value) : bool
+def $isValid_header(headerValue) = b_valid
+  -- if HEADER _ `{ b_valid ';' _ `} = headerValue
+dec $invalidate_value(value) : value
+dec $invalidate_header(headerValue) : headerValue
+dec $invalidate_headerUnion(headerUnionValue) : headerUnionValue
+
+def $invalidate_header(HEADER typeId `{ _ ';' fieldValue* `})
+  = HEADER typeId `{ false ';' fieldValue* `}
+def $invalidate_headerUnion(HEADER_UNION typeId `{ (value_field nameIR_field ';')* `})
+  = HEADER_UNION typeId `{ (value_field_invalidated nameIR_field ';')* `}
+  -- if (value_field_invalidated = $invalidate_value(value_field))*
+
+def $invalidate_value(headerValue)
+  = $invalidate_header(headerValue)
+def $invalidate_value(headerUnionValue)
+  = $invalidate_headerUnion(headerUnionValue)
+rule Call_eval/cont:
+  p EC_0 ARCH_0 |- builtinPopFrontMethodCallee '@' `< eps `> `( argumentIR `)
+                 : EC_2 ARCH_1 (RETURN eps)
+  ---- ;; unpack the builtin method callee
+  -- if BUILTIN_POP_FRONT storageReference
+      = builtinPopFrontMethodCallee
+  ---- ;; read the value
+  -- Lvalue_read:
+      p EC_0 ARCH_0 |- storageReference : headerStackValue
+  -- if HEADER_STACK `[ value_element* `(n_idx`) `]
+      = headerStackValue
+  -- if n_size = |value_element*|
+  ---- ;; evaluate argument
+  -- Argument_eval:
+      p EC_0 ARCH_0 |- argumentIR
+                    : EC_1 ARCH_1 (_CONT integerValue_count)
+  -- if n_count = $nat_of_integerValue(integerValue_count)
+  -- if $(n_count < n_size)
+  ---- ;; pop front operation
+  -- if n_front = $max_int([ 0, $(n_size - n_count) ])
+  -- if value_front* = value_element*[n_count : n_front]
+  -- if value_back* = value_element*[0 : n_count]
+  -- if (value_back_invalidated = $invalidate_value(value_back))*
+  -- if value_element_updated* = value_front* ++ value_back_invalidated*
+  -- if n_idx_updated = n_front
+  -- if headerStackValue_updated
+      = HEADER_STACK `[ value_element_updated* `(n_idx_updated`) `]
+  ---- ;; write back the updated header stack
+  -- Lvalue_write:
+      p EC_1 ARCH_1 |- storageReference := headerStackValue_updated
+                     : EC_2
+
+relation Probe:
+  nat |- nat
+  hint(input %0)
+rule Probe:
+  n |- n_result
+  -- if ARCH = UNIT
+  -- if value_header = HEADER "H" `{ false ';' eps `}
+  -- if EC_0 = { CELL (HEADER_STACK `[ [value_header, value_header, value_header] `( 0 `) `]) }
+  -- Call_eval:
+    LOCAL EC_0 ARCH |- (BUILTIN_POP_FRONT LOC) '@' `< eps `> `( D 1 `)
+      : EC_1 ARCH (RETURN eps)
+  -- if HEADER_STACK `[ _ `( n_result `) `] = EC_1.CELL

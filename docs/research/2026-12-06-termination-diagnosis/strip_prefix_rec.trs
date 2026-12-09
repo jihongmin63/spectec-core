@@ -1,0 +1,65 @@
+(VAR crcv1 i n p q r t t_prefix x xs y)
+(RULES
+  not(true) -> false
+  not(false) -> true
+  and(true, y) -> y
+  and(false, y) -> false
+  leq(x, y) -> bleq(x, y)
+  bsucc(bzero) -> bone
+  bsucc(bone) -> bd0(bone)
+  bsucc(bd0(p)) -> bd1(p)
+  bsucc(bd1(p)) -> bd0(bsucc(p))
+  bis_zero(bzero) -> true
+  bis_zero(bone) -> false
+  bis_zero(bd0(p)) -> false
+  bis_zero(bd1(p)) -> false
+  bpred_double(bone) -> bone
+  bpred_double(bd0(p)) -> bd1(bpred_double(p))
+  bpred_double(bd1(p)) -> bd1(bd0(p))
+  bpred(bone) -> bzero
+  bpred(bd0(p)) -> bpred_double(p)
+  bpred(bd1(p)) -> bd0(p)
+  bcompare(x, y) -> bcompare_cont(beq_kind, x, y)
+  bcompare_cont(r, bzero, bzero) -> r
+  bcompare_cont(r, bzero, bone) -> blt_kind
+  bcompare_cont(r, bzero, bd0(q)) -> blt_kind
+  bcompare_cont(r, bzero, bd1(q)) -> blt_kind
+  bcompare_cont(r, bone, bzero) -> bgt_kind
+  bcompare_cont(r, bd0(p), bzero) -> bgt_kind
+  bcompare_cont(r, bd1(p), bzero) -> bgt_kind
+  bcompare_cont(r, bone, bone) -> r
+  bcompare_cont(r, bone, bd0(q)) -> blt_kind
+  bcompare_cont(r, bone, bd1(q)) -> blt_kind
+  bcompare_cont(r, bd0(p), bone) -> bgt_kind
+  bcompare_cont(r, bd1(p), bone) -> bgt_kind
+  bcompare_cont(r, bd0(p), bd0(q)) -> bcompare_cont(r, p, q)
+  bcompare_cont(r, bd0(p), bd1(q)) -> bcompare_cont(blt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd0(q)) -> bcompare_cont(bgt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd1(q)) -> bcompare_cont(r, p, q)
+  ble_of_cmp(blt_kind) -> true
+  ble_of_cmp(beq_kind) -> true
+  ble_of_cmp(bgt_kind) -> false
+  bleq(x, y) -> ble_of_cmp(bcompare(x, y))
+  len(nil) -> bzero
+  len(cons(x, xs)) -> bsucc(len(xs))
+  take(xs, i) -> take_aux(bis_zero(i), xs, i)
+  take_aux(true, xs, i) -> nil
+  take_aux(false, cons(x, xs), i) -> cons(x, take(xs, bpred(i)))
+  drop(xs, i) -> drop_aux(bis_zero(i), xs, i)
+  drop_aux(true, xs, i) -> xs
+  drop_aux(false, cons(x, xs), i) -> drop(xs, bpred(i))
+  slice(xs, i, n) -> take(drop(xs, i), n)
+  d_strip_prefix(t, p) -> drop(t, len(p))
+  d_starts_with(t, t_prefix) -> u_1(leq(len(t_prefix), len(t)), t, t_prefix)
+  u_1(true, t, t_prefix) -> u_2(slice(t, bzero, len(t_prefix)), t, t_prefix)
+  u_2(t_prefix, t, t_prefix) -> true
+  d_starts_with(t, t_prefix) -> u_3(and(leq(len(t_prefix), len(t)), eqg(slice(t, bzero, len(t_prefix)), t_prefix)), t, t_prefix)
+  u_3(false, t, t_prefix) -> false
+  d_strip_prefix_rec(t, t_prefix) -> u_4(d_strip_prefix(t, t_prefix), t, t_prefix)
+  u_4(crcv1, t, t_prefix) -> u_5(leq(len(t_prefix), bzero), t, t_prefix, crcv1)
+  u_5(false, t, t_prefix, crcv1) -> u_6(d_starts_with(t, t_prefix), t, t_prefix, crcv1)
+  u_6(true, t, t_prefix, crcv1) -> d_strip_prefix_rec(d_strip_prefix(t, t_prefix), t_prefix)
+  d_strip_prefix_rec(t, t_prefix) -> u_7(and(and(not(isStuckHead(d_strip_prefix(t, t_prefix))), not(leq(len(t_prefix), bzero))), d_starts_with(t, t_prefix)), t, t_prefix)
+  u_7(false, t, t_prefix) -> t
+  eqg(x, x) -> true
+)

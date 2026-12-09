@@ -1,0 +1,13 @@
+var n : nat
+var w : nat
+var i : int
+syntax value = nat W int | nat S int | D int
+builtin dec $pow2(nat) : int
+builtin dec $int_to_bitstr(int, int) : int
+builtin dec $bitstr_to_int(int, int) : int
+
+relation Probe:
+  nat |- int
+  hint(input %0)
+rule Probe:
+  n |- $bitstr_to_int(0, 0)

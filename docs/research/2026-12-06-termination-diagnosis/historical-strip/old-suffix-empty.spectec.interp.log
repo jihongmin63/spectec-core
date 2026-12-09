@@ -1,0 +1,2 @@
+ELAB_OK; calling Probe(0)
+BUILTIN strip_suffix("x", "")

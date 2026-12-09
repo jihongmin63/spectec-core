@@ -1,0 +1,23 @@
+var n : nat
+var w : nat
+var i : int
+syntax value = nat W int | nat S int | D int
+builtin dec $pow2(nat) : int
+builtin dec $int_to_bitstr(int, int) : int
+builtin dec $bitstr_to_int(int, int) : int
+dec $un_minus(value) : value
+  hint(prose_in '-' %0)
+  hint(testgen_ignore)
+
+def $un_minus(D i) = D $(-i)
+def $un_minus(w W i) = w W i'
+  -- if i' = $($pow2(w) - i)
+def $un_minus(w S i) = w S i'
+  -- if i' = $int_to_bitstr(w, $bitstr_to_int(w, $(-i)))
+
+
+relation Probe:
+  nat |- value
+  hint(input %0)
+rule Probe:
+  n |- $un_minus(8 W 0)
