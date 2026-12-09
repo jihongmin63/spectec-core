@@ -25,6 +25,10 @@ verdict alone did not identify the overlap as its cause.
 % SOURCE: local correction cfe6ee8e; verification-notes.md's write_value
 % remeasurement; diagnosis/upstream-reports.json for author and merge evidence.
 
+The analysis CTRS and the unsorted TRS are difficult to execute directly
+in several respects, so execution validation does not cover analysis
+adaptation.
+
 \paragraph{Why proofs remain difficult.}
 Even small slices require more than direct subterm descent.
 In \texttt{init\_}, a guard excludes zero and an auxiliary rule binds
