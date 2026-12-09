@@ -1,0 +1,114 @@
+{
+  "name": "binder-negative",
+  "sigs": {
+    "b": [
+      [],
+      "Val"
+    ],
+    "c": [
+      [],
+      "A"
+    ],
+    "d": [
+      [],
+      "Val"
+    ],
+    "start": [
+      [],
+      "Val"
+    ],
+    "ok": [
+      [],
+      "Val"
+    ],
+    "h": [
+      [
+        "A"
+      ],
+      "Val"
+    ],
+    "bad": [
+      [],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "b"
+      ],
+      "rhs": [
+        "d"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "c"
+      ],
+      "rhs": [
+        "d"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "h",
+        [
+          "c"
+        ]
+      ],
+      "rhs": [
+        "ok"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": "?x",
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "b"
+          ],
+          "?x"
+        ],
+        [
+          [
+            "h",
+            "?x"
+          ],
+          [
+            "ok"
+          ]
+        ]
+      ]
+    },
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": [
+        "bad"
+      ],
+      "vars": {},
+      "conds": []
+    }
+  ],
+  "expected": "NO",
+  "notes": "One additional start -> bad branch conflicts with d."
+}

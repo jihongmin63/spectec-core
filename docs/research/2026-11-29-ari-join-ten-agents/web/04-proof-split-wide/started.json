@@ -1,0 +1,14 @@
+{
+  "case": "proof-split-wide-positive",
+  "source_path": "B/proof-split-wide-positive.cops",
+  "label": "04-proof-split-wide",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:45:53.651787+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "77da6eebde05c72faa6da576e1efb2c6874c41368f2f6451b27698c2f56aa4c0",
+  "ari_sha256": "28a1380f7b1ece14f7618c92324e339e8b23c94ec4261e9ce6a7ff3e850fb896"
+}

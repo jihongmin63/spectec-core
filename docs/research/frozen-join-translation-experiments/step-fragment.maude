@@ -1,0 +1,145 @@
+set show timing off .
+fmod POPENPOSITIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qc :  -> T .
+op qd :  -> T .
+op qp : T -> T .
+op varA : T -> T .
+op varB : T -> T .
+op varVal : T -> T .
+op isA : T -> T .
+op isB : T -> T .
+op isVal : T -> T .
+vars new u0 x z : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isA(varA(x)) = tt if idok(x) = tt .
+ceq kind(varA(x)) = tt if idok(x) = tt .
+ceq isB(varB(x)) = tt if idok(x) = tt .
+ceq kind(varB(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+ceq isVal(x) = tt if isA(x) = tt .
+ceq isVal(x) = tt if isB(x) = tt .
+eq isA(qc) = tt .
+eq kind(qc) = tt .
+eq isB(qd) = tt .
+eq kind(qd) = tt .
+ceq isB(qp(u0)) = tt if isB(u0) = tt .
+ceq kind(qp(u0)) = tt if kind(u0) = tt .
+ceq step(qp(z),z) = tt if isB(z) = tt .
+ceq step(qp(u0),qp(new)) = tt if step(u0,new) = tt .
+endfm
+red in POPENPOSITIVE : step(qp(qc),qc) .
+red in POPENPOSITIVE : step(qp(qd),qd) .
+red in POPENPOSITIVE : step(qp(varB(iz)),varB(iz)) .
+red in POPENPOSITIVE : step(qp(varA(iz)),varA(iz)) .
+red in POPENPOSITIVE : step(qp(tt),tt) .
+red in POPENPOSITIVE : step(qp(isB(qd)),isB(qd)) .
+red in POPENPOSITIVE : step(qp(run(qd)),run(qd)) .
+red in POPENPOSITIVE : step(qp(varB(iz)),varB(isu(iz))) .
+fmod KINDPOSITIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qnil :  -> T .
+op qa :  -> T .
+op qb :  -> T .
+op qcat : T T -> T .
+op qcons : T T -> T .
+op varList : T -> T .
+op varText : T -> T .
+op varVal : T -> T .
+op isList : T -> T .
+op isText : T -> T .
+op isVal : T -> T .
+vars new u0 u1 x xs ys : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isList(varList(x)) = tt if idok(x) = tt .
+ceq kind(varList(x)) = tt if idok(x) = tt .
+ceq isText(varText(x)) = tt if idok(x) = tt .
+ceq kind(varText(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+ceq isText(x) = tt if isList(x) = tt .
+ceq isVal(x) = tt if isText(x) = tt .
+eq isList(qnil) = tt .
+eq kind(qnil) = tt .
+eq isText(qa) = tt .
+eq kind(qa) = tt .
+eq isText(qb) = tt .
+eq kind(qb) = tt .
+ceq isText(qcat(u0,u1)) = tt if isText(u0) = tt /\ isText(u1) = tt .
+ceq kind(qcat(u0,u1)) = tt if kind(u0) = tt /\ kind(u1) = tt .
+ceq isList(qcons(u0,u1)) = tt if isVal(u0) = tt /\ isList(u1) = tt .
+ceq kind(qcons(u0,u1)) = tt if kind(u0) = tt /\ kind(u1) = tt .
+ceq step(qcat(qnil,ys),ys) = tt if isText(ys) = tt .
+ceq step(qcat(qcons(x,xs),ys),qcons(x,qcat(xs,ys))) = tt if isVal(x) = tt /\ isList(xs) = tt /\ isText(ys) = tt .
+ceq step(qcat(u0,u1),qcat(new,u1)) = tt if step(u0,new) = tt /\ kind(u1) = tt .
+ceq step(qcat(u0,u1),qcat(u0,new)) = tt if step(u1,new) = tt /\ kind(u0) = tt .
+ceq step(qcons(u0,u1),qcons(new,u1)) = tt if step(u0,new) = tt /\ kind(u1) = tt .
+ceq step(qcons(u0,u1),qcons(u0,new)) = tt if step(u1,new) = tt /\ kind(u0) = tt .
+endfm
+red in KINDPOSITIVE : step(qcons(qa,qcat(qcons(qb,qnil),qnil)),qcons(qa,qcons(qb,qcat(qnil,qnil)))) .
+red in KINDPOSITIVE : step(qcons(qa,qcons(qb,qcat(qnil,qnil))),qcons(qa,qcons(qb,qnil))) .
+red in KINDPOSITIVE : step(qcat(qa,qnil),qa) .
+red in KINDPOSITIVE : step(qcat(qcons(qcat(qcons(qa,qnil),qb),qnil),qnil),qcons(qcat(qcons(qa,qnil),qb),qcat(qnil,qnil))) .
+red in KINDPOSITIVE : step(qcat(qcons(qcat(qcons(qa,qnil),qb),qnil),qnil),qcat(qcons(qcons(qa,qcat(qnil,qb)),qnil),qnil)) .
+red in KINDPOSITIVE : step(qcat(qcons(qcons(qa,qb),qnil),qnil),qcons(qcons(qa,qb),qcat(qnil,qnil))) .
+fmod BRANCHESNEGATIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qa :  -> T .
+op qb :  -> T .
+op qp :  -> T .
+op qq :  -> T .
+op qf : T -> T .
+op qg : T -> T .
+op varVal : T -> T .
+op isVal : T -> T .
+vars new u0 x : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+eq isVal(qa) = tt .
+eq kind(qa) = tt .
+eq isVal(qb) = tt .
+eq kind(qb) = tt .
+eq isVal(qp) = tt .
+eq kind(qp) = tt .
+eq isVal(qq) = tt .
+eq kind(qq) = tt .
+ceq isVal(qf(u0)) = tt if isVal(u0) = tt .
+ceq kind(qf(u0)) = tt if kind(u0) = tt .
+ceq isVal(qg(u0)) = tt if isVal(u0) = tt .
+ceq kind(qg(u0)) = tt if kind(u0) = tt .
+eq step(qg(qa),qb) = tt .
+eq step(qf(qg(qa)),qp) = tt .
+eq step(qf(qb),qq) = tt .
+ceq step(qf(u0),qf(new)) = tt if step(u0,new) = tt .
+ceq step(qg(u0),qg(new)) = tt if step(u0,new) = tt .
+endfm
+red in BRANCHESNEGATIVE : step(qf(qg(qa)),qp) .
+red in BRANCHESNEGATIVE : step(qf(qg(qa)),qf(qb)) .
+red in BRANCHESNEGATIVE : step(qf(qb),qq) .
+quit

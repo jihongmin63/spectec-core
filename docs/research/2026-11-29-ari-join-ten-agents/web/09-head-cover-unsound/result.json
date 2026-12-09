@@ -1,0 +1,30 @@
+{
+  "case": "head-cover-negative",
+  "source_path": "C/head-cover-negative.cops",
+  "label": "09-head-cover-unsound",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:54:14.203677+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "b61a3adcd90f911303ac50f79aaac6bf500a65ad176b4f33116362ef5fc6f444",
+  "ari_sha256": "e77008e4c1ca1fe58a3c53b779bfd6701903c9e46c92ccb2e6d3900f59f2886d",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 06:54:14 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Content-Length": "5",
+    "Connection": "close",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "MAYBE",
+  "verdict": "MAYBE",
+  "join_echo": false,
+  "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+  "raw_bytes": 5,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T15:56:20.318156+09:00",
+  "wall_s": 126.114
+}

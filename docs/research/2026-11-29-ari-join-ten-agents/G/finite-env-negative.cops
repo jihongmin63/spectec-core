@@ -1,0 +1,14 @@
+(CONDITIONTYPE JOIN)
+(VAR e)
+(RULES
+  b -> d
+  c -> d
+  h(c) -> ok
+  h(d) -> ok
+  proj(ec) -> c
+  proj(ed) -> d
+  valid(ec) -> tt
+  valid(ed) -> tt
+  start -> proj(e) | valid(e) == tt, b == proj(e), h(proj(e)) == ok
+  start -> bad
+)

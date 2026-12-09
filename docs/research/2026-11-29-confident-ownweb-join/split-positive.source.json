@@ -1,0 +1,76 @@
+{
+  "name": "split-positive",
+  "sigs": {
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "c": [
+      [],
+      "A"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "b"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "b"
+          ],
+          "?x"
+        ]
+      ]
+    },
+    {
+      "lhs": [
+        "b"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {},
+      "conds": []
+    }
+  ],
+  "expected": "YES",
+  "notes": "Exactly one added unconditional bridge b -> c."
+}

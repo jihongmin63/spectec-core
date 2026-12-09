@@ -1,0 +1,5 @@
+{
+  "expected": "YES",
+  "scope": "finite narrow-sort head cover with fixture-specific impossible open branch proof",
+  "lemma": "A terms d,e and typed variables are irreducible. pair(d,e) cannot join pair(x,x); pair(d,d) can with x=d. The open-variable branch is impossible by inert head/argument distinction."
+}

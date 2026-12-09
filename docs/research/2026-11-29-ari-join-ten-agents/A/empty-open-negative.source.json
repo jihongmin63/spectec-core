@@ -1,0 +1,15 @@
+{
+  "name": "empty-open-negative",
+  "source_declarations_and_rules": "S < Val; a,b:Val; f:S -> Val; f(x:S) -> a; f(x:S) -> b",
+  "source_expected": "NO",
+  "target_mathematical_expected": "NO",
+  "external_verdict": "NOT-RUN",
+  "rule_count": 12,
+  "variables": [
+    "i",
+    "u0",
+    "x",
+    "y"
+  ],
+  "scope": "single kind; no overloading; exact relational interpreter; code/ID/aux symbols disjoint"
+}

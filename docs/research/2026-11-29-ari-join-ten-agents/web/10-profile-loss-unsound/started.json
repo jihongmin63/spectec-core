@@ -1,0 +1,14 @@
+{
+  "case": "profile-loss-negative",
+  "source_path": "C/profile-loss-negative.cops",
+  "label": "10-profile-loss-unsound",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:56:20.319031+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "a76b1d4435e152f4d86b3d17517d62bbb44bf01385da68ecb9fa2fd861322b34",
+  "ari_sha256": "79019794670a0d675d0668e49f16fdf4570fa45e9c85430dec84cddc8542302f"
+}

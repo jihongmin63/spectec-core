@@ -1,0 +1,5 @@
+{
+  "expected": "YES",
+  "scope": "finite narrow-sort head cover with fixture-specific impossible open branch proof",
+  "lemma": "A terms are c or typed variables. b descendants are b,c only, so b JOIN any open A variable is impossible at every finite derivation height. Retain b JOIN c without orientation."
+}

@@ -1,0 +1,178 @@
+MAYBE
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-242.ari".
+    (CONDITIONTYPE JOIN)
+    (VAR x u0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isVal(qp) -> tt
+      kind(qp) -> tt
+      isVal(qq) -> tt
+      kind(qq) -> tt
+      isVal(qf(u0)) -> tt | isVal(u0) == tt
+      kind(qf(u0)) -> tt | kind(u0) == tt
+      isVal(qg(u0)) -> tt | isVal(u0) == tt
+      kind(qg(u0)) -> tt | kind(u0) == tt
+      step(qg(qa),qb) -> tt
+      step(qf(qg(qa)),qp) -> tt
+      step(qf(qb),qq) -> tt
+      step(qp,qq) -> tt
+      step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+      step(qg(u0),qg(new)) -> tt | step(u0,new) == tt
+      run(qg(qa)) -> run(qb)
+      run(qf(qg(qa))) -> run(qp)
+      run(qf(qb)) -> run(qq)
+      run(qp) -> run(qq)
+      run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+      run(qg(u0)) -> run(qg(new)) | step(u0,new) == tt
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == x1, tt == x1
+      isVal(varVal(x)) -> tt | idok(x) == x2, tt == x2
+      kind(varVal(x)) -> tt | idok(x) == x3, tt == x3
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isVal(qp) -> tt
+      kind(qp) -> tt
+      isVal(qq) -> tt
+      kind(qq) -> tt
+      isVal(qf(u0)) -> tt | isVal(u0) == x4, tt == x4
+      kind(qf(u0)) -> tt | kind(u0) == x5, tt == x5
+      isVal(qg(u0)) -> tt | isVal(u0) == x6, tt == x6
+      kind(qg(u0)) -> tt | kind(u0) == x7, tt == x7
+      step(qg(qa),qb) -> tt
+      step(qf(qg(qa)),qp) -> tt
+      step(qf(qb),qq) -> tt
+      step(qp,qq) -> tt
+      step(qf(u0),qf(new)) -> tt | step(u0,new) == x8, tt == x8
+      step(qg(u0),qg(new)) -> tt | step(u0,new) == x9, tt == x9
+      run(qg(qa)) -> run(qb)
+      run(qf(qg(qa))) -> run(qp)
+      run(qf(qb)) -> run(qq)
+      run(qp) -> run(qq)
+      run(qf(u0)) -> run(qf(new)) | step(u0,new) == x10, tt == x10
+      run(qg(u0)) -> run(qg(new)) | step(u0,new) == x11, tt == x11
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isVal(qp) -> tt
+      kind(qp) -> tt
+      isVal(qq) -> tt
+      kind(qq) -> tt
+      isVal(qf(u0)) -> tt | isVal(u0) == tt
+      kind(qf(u0)) -> tt | kind(u0) == tt
+      isVal(qg(u0)) -> tt | isVal(u0) == tt
+      kind(qg(u0)) -> tt | kind(u0) == tt
+      step(qg(qa),qb) -> tt
+      step(qf(qg(qa)),qp) -> tt
+      step(qf(qb),qq) -> tt
+      step(qp,qq) -> tt
+      step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+      step(qg(u0),qg(new)) -> tt | step(u0,new) == tt
+      run(qg(qa)) -> run(qb)
+      run(qf(qg(qa))) -> run(qp)
+      run(qf(qb)) -> run(qq)
+      run(qp) -> run(qq)
+      run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+      run(qg(u0)) -> run(qg(new)) | step(u0,new) == tt
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isVal(qp) -> tt
+      kind(qp) -> tt
+      isVal(qq) -> tt
+      kind(qq) -> tt
+      isVal(qf(u0)) -> tt | isVal(u0) == tt
+      kind(qf(u0)) -> tt | kind(u0) == tt
+      isVal(qg(u0)) -> tt | isVal(u0) == tt
+      kind(qg(u0)) -> tt | kind(u0) == tt
+      step(qg(qa),qb) -> tt
+      step(qf(qg(qa)),qp) -> tt
+      step(qf(qb),qq) -> tt
+      step(qp,qq) -> tt
+      step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+      step(qg(u0),qg(new)) -> tt | step(u0,new) == tt
+      run(qg(qa)) -> run(qb)
+      run(qf(qg(qa))) -> run(qp)
+      run(qf(qb)) -> run(qq)
+      run(qp) -> run(qq)
+      run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+      run(qg(u0)) -> run(qg(new)) | step(u0,new) == tt
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isVal(qp) -> tt
+      kind(qp) -> tt
+      isVal(qq) -> tt
+      kind(qq) -> tt
+      isVal(qf(u0)) -> tt | isVal(u0) == tt
+      kind(qf(u0)) -> tt | kind(u0) == tt
+      isVal(qg(u0)) -> tt | isVal(u0) == tt
+      kind(qg(u0)) -> tt | kind(u0) == tt
+      step(qg(qa),qb) -> tt
+      step(qf(qg(qa)),qp) -> tt
+      step(qf(qb),qq) -> tt
+      step(qp,qq) -> tt
+      step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+      step(qg(u0),qg(new)) -> tt | step(u0,new) == tt
+      run(qg(qa)) -> run(qb)
+      run(qf(qg(qa))) -> run(qp)
+      run(qf(qb)) -> run(qq)
+      run(qp) -> run(qq)
+      run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+      run(qg(u0)) -> run(qg(new)) | step(u0,new) == tt
+    )
+
+Failed either to apply SR and U for normal 1CTRSs to the above CTRS or to prove confluence of any converted TRSs.
+
+Try to apply SR and U for 3DCTRSs to the above CTRS.

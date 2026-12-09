@@ -1,0 +1,8 @@
+(format CTRS join)
+(fun a 0)
+(fun b 0)
+(fun c 0)
+(rule a b)
+(rule a c)
+(rule b c (= b c))
+(rule b c)

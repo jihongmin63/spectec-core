@@ -17,6 +17,13 @@ type result = { church_rosser : verdict; coherence : verdict }
 
 val string_of_verdict : verdict -> string
 
+(** Classify one module's raw MFE output. A variable-used-before-bound warning
+    invalidates both verdicts, even if CRC prints a success afterward: core
+    Maude can omit that equation during the checker's feasibility test. Returned
+    [Error] is not a non-confluence witness. Whitespace wrapping in the tool's
+    warnings and verdicts is normalized. *)
+val result_of_output : timed_out:bool -> string -> result
+
 (** [batch_checks_done raw]: in a batched session where [raw] accumulates only
     the current symbols output, its CRC+ChC block is complete once the coherence
     check output is followed by the next [MFE>] prompt. Serves as the per-symbol

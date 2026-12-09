@@ -1,0 +1,1693 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 identity0 x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+(varA 1)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 identity0 x v0 x)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+(varA 1)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+)
+
+
+]
+
+Infeasibility Conditions:
+idok(x) -&gt;*&lt;- tt
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4169823 was started by www-data on zenon,
+Sun Nov 29 05:34:07 2026
+The command was "./prover9 -f /tmp/prover94169814-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94169814-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(idok(x1),idok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(run(x1),run(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(isu(x1),isu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(varA(x1),varA(y)) # label(congruence).
+-&gt;*&lt;-_s0(idok(x2),tt) -&gt; -&gt;_s0(idok(isu(x2)),tt) # label(replacement).
+-&gt;_s0(idok(iz),tt) # label(replacement).
+-&gt;_s0(run(qa),run(qb)) # label(replacement).
+-&gt;_s0(run(qa),run(qc)) # label(replacement).
+-&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-_s0(run(qb),run(qc)) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-_s0(run(qb),run(varA(x1))) & -&gt;*&lt;-_s0(idok(x1),tt) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x4 -&gt;*&lt;-_s0(idok(x4),tt)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(idok(x1),idok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(isu(x1),isu(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x1,y) -&gt; -&gt;_s0(varA(x1),varA(y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;*&lt;-_s0(idok(x2),tt) -&gt; -&gt;_s0(idok(isu(x2)),tt) # label(replacement) # label(non_clause).  [assumption].
+6 -&gt;*&lt;-_s0(run(qb),run(qc)) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+7 -&gt;*&lt;-_s0(run(qb),run(varA(x1))) & -&gt;*&lt;-_s0(idok(x1),tt) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+8 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+9 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+10 (exists x4 -&gt;*&lt;-_s0(idok(x4),tt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+--&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+-&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+-&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+-&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+-&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(run(qb),run(qc)) | -&gt;_s0(run(qb),run(qc)) # label(replacement).  [clausify(6)].
+--&gt;*&lt;-_s0(run(qb),run(varA(x))) | --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(run(qb),run(qc)) # label(replacement).  [clausify(7)].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+--&gt;*&lt;-_s0(idok(x),tt) # label(goal).  [deny(10)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+No predicates eliminated.
+
+============================== end predicate elimination =============
+
+Auto_denials:
+  % copying label goal to answer in negative clause
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0, -&gt;*&lt;-_s0 ]).
+Function symbol precedence:  function_order([ qb, qc, tt, qa, iz, run, idok, varA, isu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-4)
+  % clear(ordered_res).  % (HNE depth_diff=-4)
+  % set(ur_resolution).  % (HNE depth_diff=-4)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:  (no changes).
+
+kept:      11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+kept:      12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+kept:      13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+kept:      14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+kept:      15 --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+kept:      16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+kept:      17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+kept:      18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+kept:      19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+kept:      20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+kept:      22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+kept:      23 --&gt;*&lt;-_s0(idok(x),tt) # label(goal) # answer(goal).  [deny(10)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+23 --&gt;*&lt;-_s0(idok(x),tt) # label(goal) # answer(goal).  [deny(10)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.01 seconds.
+
+given #1 (I,wt=8): 11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=8): 13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=8): 14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=4): 16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+
+given #6 (I,wt=5): 17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+
+given #7 (I,wt=5): 18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+
+given #8 (I,wt=5): 19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+
+given #9 (I,wt=3): 20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #10 (I,wt=9): 21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+
+given #11 (I,wt=9): 22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+
+given #12 (I,wt=4): 23 --&gt;*&lt;-_s0(idok(x),tt) # label(goal) # answer(goal).  [deny(10)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds: goal.
+% Length of proof is 11.
+% Level of proof is 3.
+% Maximum clause weight is 9.000.
+% Given clauses 12.
+
+8 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+9 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+10 (exists x4 -&gt;*&lt;-_s0(idok(x4),tt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+23 --&gt;*&lt;-_s0(idok(x),tt) # label(goal) # answer(goal).  [deny(10)].
+43 -&gt;*_s0(idok(iz),tt).  [ur(21,a,16,a,b,20,a)].
+46 --&gt;*_s0(idok(x),tt) # answer(goal).  [ur(22,b,20,a,c,23,a)].
+47 $F # answer(goal).  [resolve(46,a,43,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=12. Generated=38. Kept=36. proofs=1.
+Usable=12. Sos=21. Demods=0. Limbo=1, Disabled=16. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=2. Back_subsumed=1.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=0. Nonunit_bsub_feature_tests=10.
+Megabytes=0.10.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4169823 exit (max_proofs) Sun Nov 29 05:34:07 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+idok(iz) -&gt; tt
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+run(qa) -&gt; run(qb)
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+run(qa) -&gt; run(qc)
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+run(qb) -&gt; run(qc)
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 identity0 x v0)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+(varA 1)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+)
+
+
+]
+
+Infeasibility Conditions:
+run(qb) -&gt;*&lt;- run(qc)
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4169847 was started by www-data on zenon,
+Sun Nov 29 05:34:07 2026
+The command was "./prover9 -f /tmp/prover94169836-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94169836-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(idok(x1),idok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(run(x1),run(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(isu(x1),isu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(varA(x1),varA(y)) # label(congruence).
+-&gt;*&lt;-_s0(idok(x2),tt) -&gt; -&gt;_s0(idok(isu(x2)),tt) # label(replacement).
+-&gt;_s0(idok(iz),tt) # label(replacement).
+-&gt;_s0(run(qa),run(qb)) # label(replacement).
+-&gt;_s0(run(qa),run(qc)) # label(replacement).
+-&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-_s0(run(qb),run(qc)) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-_s0(run(qb),run(varA(x1))) & -&gt;*&lt;-_s0(idok(x1),tt) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(idok(x1),idok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(isu(x1),isu(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x1,y) -&gt; -&gt;_s0(varA(x1),varA(y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;*&lt;-_s0(idok(x2),tt) -&gt; -&gt;_s0(idok(isu(x2)),tt) # label(replacement) # label(non_clause).  [assumption].
+6 -&gt;*&lt;-_s0(run(qb),run(qc)) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+7 -&gt;*&lt;-_s0(run(qb),run(varA(x1))) & -&gt;*&lt;-_s0(idok(x1),tt) -&gt; -&gt;_s0(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+8 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+9 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+--&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+-&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+-&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+-&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+-&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(run(qb),run(qc)) | -&gt;_s0(run(qb),run(qc)) # label(replacement).  [clausify(6)].
+--&gt;*&lt;-_s0(run(qb),run(varA(x))) | --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(run(qb),run(qc)) # label(replacement).  [clausify(7)].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+--&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal).  [deny(10)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+No predicates eliminated.
+
+============================== end predicate elimination =============
+
+Auto_denials:
+  % copying label goal to answer in negative clause
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0, -&gt;*&lt;-_s0 ]).
+Function symbol precedence:  function_order([ qb, qc, tt, qa, iz, run, idok, varA, isu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-4)
+  % clear(ordered_res).  % (HNE depth_diff=-4)
+  % set(ur_resolution).  % (HNE depth_diff=-4)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:  (no changes).
+
+kept:      11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+kept:      12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+kept:      13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+kept:      14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+kept:      15 --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+kept:      16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+kept:      17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+kept:      18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+kept:      19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+kept:      20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+kept:      22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+kept:      23 --&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # answer(goal).  [deny(10)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+15 --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+23 --&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # answer(goal).  [deny(10)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 11 --&gt;_s0(x,y) | -&gt;_s0(idok(x),idok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 12 --&gt;_s0(x,y) | -&gt;_s0(run(x),run(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=8): 13 --&gt;_s0(x,y) | -&gt;_s0(isu(x),isu(y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=8): 14 --&gt;_s0(x,y) | -&gt;_s0(varA(x),varA(y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=9): 15 --&gt;*&lt;-_s0(idok(x),tt) | -&gt;_s0(idok(isu(x)),tt) # label(replacement).  [clausify(5)].
+
+given #6 (I,wt=4): 16 -&gt;_s0(idok(iz),tt) # label(replacement).  [assumption].
+
+given #7 (I,wt=5): 17 -&gt;_s0(run(qa),run(qb)) # label(replacement).  [assumption].
+
+given #8 (I,wt=5): 18 -&gt;_s0(run(qa),run(qc)) # label(replacement).  [assumption].
+
+given #9 (I,wt=5): 19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+
+given #10 (I,wt=3): 20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #11 (I,wt=9): 21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+
+given #12 (I,wt=9): 22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+
+given #13 (I,wt=5): 23 --&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # answer(goal).  [deny(10)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds: goal.
+% Length of proof is 11.
+% Level of proof is 3.
+% Maximum clause weight is 9.000.
+% Given clauses 13.
+
+8 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+9 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # label(non_clause) # label(goal).  [goal].
+19 -&gt;_s0(run(qb),run(qc)) # label(replacement).  [assumption].
+20 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+21 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(8)].
+22 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(9)].
+23 --&gt;*&lt;-_s0(run(qb),run(qc)) # label(goal) # answer(goal).  [deny(10)].
+40 -&gt;*_s0(run(qb),run(qc)).  [ur(21,a,19,a,b,20,a)].
+46 --&gt;*_s0(run(qb),run(qc)) # answer(goal).  [ur(22,b,20,a,c,23,a)].
+47 $F # answer(goal).  [resolve(46,a,40,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=13. Generated=38. Kept=36. proofs=1.
+Usable=13. Sos=21. Demods=0. Limbo=1, Disabled=15. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=2. Back_subsumed=0.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=0. Nonunit_bsub_feature_tests=9.
+Megabytes=0.10.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4169847 exit (max_proofs) Sun Nov 29 05:34:07 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 identity0 x v0 identity0)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+(varA 1)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+)
+
+
+]
+
+Infeasibility Conditions:
+idok(identity0) -&gt;*&lt;- tt, run(qb) -&gt;*&lt;- run(varA(identity0))
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(varA(identity0)), idok(identity0) -&gt;*&lt;- tt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4169875 was started by www-data on zenon,
+Sun Nov 29 05:34:07 2026
+The command was "./mace4 -c -f /tmp/mace44169860-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44169860-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(varA(x1),varA(y)) # label(congruence).
+-&gt;*&lt;-(idok(x2),tt) -&gt; -&gt;(idok(isu(x2)),tt) # label(replacement).
+-&gt;(idok(iz),tt) # label(replacement).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-(run(qb),run(varA(x1))) & -&gt;*&lt;-(idok(x1),tt) -&gt; -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x4 (-&gt;*&lt;-(idok(x4),tt) & -&gt;*&lt;-(run(qb),run(varA(x4))))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x1,y) -&gt; -&gt;(varA(x1),varA(y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;*&lt;-(idok(x2),tt) -&gt; -&gt;(idok(isu(x2)),tt) # label(replacement) # label(non_clause).  [assumption].
+6 -&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+7 -&gt;*&lt;-(run(qb),run(varA(x1))) & -&gt;*&lt;-(idok(x1),tt) -&gt; -&gt;(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+8 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+9 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+10 (exists x4 (-&gt;*&lt;-(idok(x4),tt) & -&gt;*&lt;-(run(qb),run(varA(x4))))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(idok(x),idok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(run(x),run(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(isu(x),isu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(varA(x),varA(y)) # label(congruence).
+--&gt;*&lt;-(idok(x),tt) | -&gt;(idok(isu(x)),tt) # label(replacement).
+-&gt;(idok(iz),tt) # label(replacement).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+--&gt;*&lt;-(run(qb),run(qc)) | -&gt;(run(qb),run(qc)) # label(replacement).
+--&gt;*&lt;-(run(qb),run(varA(x))) | --&gt;*&lt;-(idok(x),tt) | -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(idok(x),tt) | --&gt;*&lt;-(run(qb),run(varA(x))) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(tt, [ 0 ]),
+
+        function(iz, [ 0 ]),
+
+        function(qa, [ 0 ]),
+
+        function(qb, [ 0 ]),
+
+        function(qc, [ 0 ]),
+
+        function(varA(_), [ 1, 0 ]),
+
+        function(idok(_), [ 0, 1 ]),
+
+        function(run(_), [ 0, 1 ]),
+
+        function(isu(_), [ 0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=45, kept=40.
+Selections=14, assignments=18, propagations=22, current_models=1.
+Rewrite_terms=187, rewrite_bools=113, indexes=40.
+Rules_from_neg_clauses=2, cross_offs=2.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4169875 exit (max_models) Sun Nov 29 05:34:07 2026
+The process finished Sun Nov 29 05:34:07 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+tt = 0.
+
+iz = 0.
+
+qa = 0.
+
+qb = 0.
+
+qc = 0.
+
+varA(0) = 1.
+varA(1) = 0.
+
+idok(0) = 0.
+idok(1) = 1.
+
+run(0) = 0.
+run(1) = 1.
+
+isu(0) = 0.
+isu(1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs CProcedure:
+-&gt; Rules:
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+-&gt; Vars:
+"x"
+
+-&gt; Rlps:
+crule: idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt, id: 1, possubterms: idok(isu(x))-&gt; [], isu(x)-&gt; [1]
+crule: idok(iz) -&gt; tt, id: 2, possubterms: idok(iz)-&gt; [], iz-&gt; [1]
+crule: run(qa) -&gt; run(qb), id: 3, possubterms: run(qa)-&gt; [], qa-&gt; [1]
+crule: run(qa) -&gt; run(qc), id: 4, possubterms: run(qa)-&gt; [], qa-&gt; [1]
+crule: run(qb) -&gt; run(qc), id: 5, possubterms: run(qb)-&gt; [], qb-&gt; [1]
+crule: run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc), id: 6, possubterms: run(qb)-&gt; [], qb-&gt; [1]
+
+-&gt; Unifications:
+R4 unifies with  R3 at  p: [], l: run(qa), lp: run(qa), conds: {}, sig: {}, l': run(qa), r: run(qc), r': run(qb)
+R6 unifies with  R5 at  p: [], l: run(qb), lp: run(qb), conds: {run(qb) -&gt;*&lt;- run(qc)}, sig: {}, l': run(qb), r: run(qc), r': run(qc)
+
+-&gt; Critical pairs info:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+&lt;run(qc),run(qc)&gt; | run(qb) -&gt;*&lt;- run(qc)  =&gt;  Trivial, Overlay, Proper, NW0, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+
+Problem 1: 
+Clean Infeasible CCPs Procedure:
+Num of CPIs: 1
+Timeout: 60
+Timeout for each infeasibility problem: 60 s
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+
+Proof:
+NO_CONDS
+
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Resulting CCPs:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+Critical Pairs:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Right Stable Procedure:
+Right-stable CTRS
+Justification:
+
+-&gt; Term right-stability conditions:
+ Term: tt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+
+-&gt; Term right-stability conditions:
+ Term: run(qc) 
+ Right-stable term 
+ Not a linear constructor form 
+ Ground normal form 
+ Right-stability condition achieved 
+ InfChecker proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 z)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+]
+
+Infeasibility Conditions:
+run(qc) -&gt; z
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4170057 was started by www-data on zenon,
+Sun Nov 29 05:34:49 2026
+The command was "./mace4 -c -f /tmp/mace44170044-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44170044-2.in
+
+assign(max_seconds,13).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 -&gt;(run(qc),x3)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 -&gt;(run(qc),x3)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(idok(x),idok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(run(x),run(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(isu(x),isu(y)) # label(congruence).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+--&gt;*&lt;-(run(qb),run(qc)) | -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;(run(qc),x) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(qa, [ 0 ]),
+
+        function(qb, [ 0 ]),
+
+        function(qc, [ 1 ]),
+
+        function(idok(_), [ 0, 0 ]),
+
+        function(run(_), [ 0, 1 ]),
+
+        function(isu(_), [ 0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 1,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 1,
+			   0, 0 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 1,
+			   1, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=36, kept=31.
+Selections=12, assignments=16, propagations=20, current_models=1.
+Rewrite_terms=94, rewrite_bools=44, indexes=34.
+Rules_from_neg_clauses=1, cross_offs=1.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4170057 exit (max_models) Sun Nov 29 05:34:49 2026
+The process finished Sun Nov 29 05:34:49 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+qa = 0.
+
+qb = 0.
+
+qc = 1.
+
+idok(0) = 0.
+idok(1) = 0.
+
+run(0) = 0.
+run(1) = 1.
+
+isu(0) = 0.
+isu(1) = 0.
+
+  -&gt;*(0,0).
+  -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+  -&gt;(0,1).
+- -&gt;(1,0).
+- -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+  -&gt;*&lt;-(0,1).
+  -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+Critical Pairs:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Normal RConds Procedure:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 z0 z01)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(fSNonEmpty)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+]
+
+Infeasibility Conditions:
+run(qc) -&gt; z0, tt -&gt; z01
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4170012 was started by www-data on zenon,
+Sun Nov 29 05:34:28 2026
+The command was "./mace4 -c -f /tmp/mace44169992-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44169992-2.in
+
+assign(max_seconds,13).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 exists x4 (-&gt;(run(qc),x3) & -&gt;(tt,x4))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(idok(x1),idok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(isu(x1),isu(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-(run(qb),run(qc)) -&gt; -&gt;(run(qb),run(qc)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 exists x4 (-&gt;(run(qc),x3) & -&gt;(tt,x4))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(idok(x),idok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(run(x),run(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(isu(x),isu(y)) # label(congruence).
+-&gt;(run(qa),run(qb)) # label(replacement).
+-&gt;(run(qa),run(qc)) # label(replacement).
+-&gt;(run(qb),run(qc)) # label(replacement).
+--&gt;*&lt;-(run(qb),run(qc)) | -&gt;(run(qb),run(qc)) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;(run(qc),x) | --&gt;(tt,y) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(tt, [ 0 ]),
+
+        function(qa, [ 0 ]),
+
+        function(qb, [ 0 ]),
+
+        function(qc, [ 0 ]),
+
+        function(idok(_), [ 0, 1 ]),
+
+        function(run(_), [ 1, 1 ]),
+
+        function(isu(_), [ 0, 1 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   0, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=38, kept=33.
+Selections=14, assignments=18, propagations=10, current_models=1.
+Rewrite_terms=80, rewrite_bools=56, indexes=31.
+Rules_from_neg_clauses=0, cross_offs=0.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4170012 exit (max_models) Sun Nov 29 05:34:28 2026
+The process finished Sun Nov 29 05:34:28 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+tt = 0.
+
+qa = 0.
+
+qb = 0.
+
+qc = 0.
+
+idok(0) = 0.
+idok(1) = 1.
+
+run(0) = 1.
+run(1) = 1.
+
+isu(0) = 0.
+isu(1) = 1.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+- -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+Underlying TRS Termination Procedure:
+
+Resulting Underlying TRS:
+(VAR x)
+(STRATEGY CONTEXTSENSITIVE
+(idok 1)
+(run 1)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+)
+
+
+
+Underlying TRS terminating?
+YES
+
+Problem 1: 
+
+(VAR vu95NonEmpty x)
+(RULES
+idok(isu(x)) -&gt; tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+)
+
+
+Problem 1: 
+
+Dependency Pairs Processor:
+-&gt; Pairs:
+ RUN(qa) -&gt; RUN(qb)
+-&gt; Rules:
+ idok(isu(x)) -&gt; tt
+ idok(iz) -&gt; tt
+ run(qa) -&gt; run(qb)
+ run(qa) -&gt; run(qc)
+ run(qb) -&gt; run(qc)
+
+Problem 1: 
+
+SCC Processor:
+-&gt; Pairs:
+ RUN(qa) -&gt; RUN(qb)
+-&gt; Rules:
+ idok(isu(x)) -&gt; tt
+ idok(iz) -&gt; tt
+ run(qa) -&gt; run(qb)
+ run(qa) -&gt; run(qc)
+ run(qb) -&gt; run(qc)
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+Critical Pairs:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Critical Pairs Distributor Procedure
+Problem 1.1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(idok 1)
+(run 1)
+(isu 1)
+(iz)
+(qa)
+(qb)
+(qc)
+(tt)
+)
+(RULES
+idok(isu(x)) -&gt; tt | idok(x) -&gt;*&lt;- tt
+idok(iz) -&gt; tt
+run(qa) -&gt; run(qb)
+run(qa) -&gt; run(qc)
+run(qb) -&gt; run(qc)
+run(qb) -&gt; run(qc) | run(qb) -&gt;*&lt;- run(qc)
+)
+
+
+
+Critical Pairs:
+&lt;run(qb),run(qc)&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Weakly left-Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Graphs CCP Convergence Checker Procedure:
+-&gt; Rewritings:
+s: run(qb)
+Nodes: [0,1]
+Edges: [(0,1)]
+ID: 0 =&gt; ('run(qb)', D0)
+ID: 1 =&gt; ('run(qc)', D1, R4, P[], S{}), NR: 'run(qc)'
+t: run(qc)
+Nodes: [0]
+Edges: []
+ID: 0 =&gt; ('run(qc)', D0)
+SNodesPath: run(qb) -&gt; run(qc)
+TNodesPath: run(qc)
+run(qb) -&gt;* run(qc) *&lt;- run(qc)
+Joinable
+
+The problem is confluent.

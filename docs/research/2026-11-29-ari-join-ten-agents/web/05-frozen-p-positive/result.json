@@ -1,0 +1,30 @@
+{
+  "case": "p-relational-positive",
+  "source_path": "A/p-relational-positive.cops",
+  "label": "05-frozen-p-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:48:34.078971+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "f0c88f03ac9b0f154208f5933d1bd215e9c0b2c4fc3a668ad7835fc5e7b73d73",
+  "ari_sha256": "5168bf73e114e49de4edb15f0c869c97bc9b29b873813b9e0ee1d0ad1ae4c085",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 06:48:34 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Content-Length": "5",
+    "Connection": "close",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "MAYBE",
+  "verdict": "MAYBE",
+  "join_echo": false,
+  "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+  "raw_bytes": 5,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T15:50:49.971113+09:00",
+  "wall_s": 135.892
+}

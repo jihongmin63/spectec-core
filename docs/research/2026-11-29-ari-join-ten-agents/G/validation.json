@@ -1,0 +1,123 @@
+{
+  "created_kst": "2026-11-29T15:58:32.789316+09:00",
+  "head": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "independent_report_sha256_before_D": "18233910e265c5454e5f9eed4a750a02abd68070bcb666b91894570d8a3e916e",
+  "external_submissions": 0,
+  "new_semantic_checker": false,
+  "input_pairs": [
+    {
+      "name": "finite-env-positive",
+      "rules": 9,
+      "mathematical_expected": "YES",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "fb21d832669790ceaa2c92f0febbabdf1aa095c8ac685f9c670790c4590ae7ef",
+      "cops_sha256": "9a6a10fc43b2c0c3149c24900cc95572aee1ae5bc9926e08316dde85c8dd5a22"
+    },
+    {
+      "name": "finite-env-negative",
+      "rules": 10,
+      "mathematical_expected": "NO",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "8c16feb6d0bba5105d59d8d7c0601893a1179dfebe1b4123a00f029e838219c6",
+      "cops_sha256": "d43ca30139a2b36832aa3a26c5f896254af7a443ef8f89bb1c64a45d0360ebac"
+    },
+    {
+      "name": "effective-compute-positive",
+      "rules": 8,
+      "mathematical_expected": "YES",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "4fab19eecb1dbc346284f288deea1d6f82c8e734715a22d24e3c9a704024d715",
+      "cops_sha256": "4bb1353543405f1c161cceb3f851f56b5adf56a657397f532af1a9daee874586"
+    },
+    {
+      "name": "effective-compute-negative",
+      "rules": 9,
+      "mathematical_expected": "NO",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "cd733d840bef71761b6cf13675abb4ec3e851a8e52879efe63753af819a28ef7",
+      "cops_sha256": "23d2bab56f5983744b318876aeec9a6cf01617d488ed5d653844969bda77c596"
+    },
+    {
+      "name": "compute-alone-negative",
+      "rules": 8,
+      "mathematical_expected": "YES",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "7b94b19502de53142987459c4aafc0872b6c6ca37ae8ea48ee49a91a228a3b62",
+      "cops_sha256": "73e842f26ac4797a7f9be2651cc932d09724598b3d06e21898bfd3f0ef09f527"
+    },
+    {
+      "name": "static-alone",
+      "rules": 2,
+      "mathematical_expected": "YES",
+      "external_verdict": "NOT-RUN",
+      "ari_sha256": "cc200d8c7fbf63d2ebe4f9b70cc8236f741981ba9df0abf46c0d9c17bdb47cfc",
+      "cops_sha256": "92f9c77615e1e538ac2ab51d8894eb7d3c3de6ceed849808845a1bfedeb461da"
+    }
+  ],
+  "syntax_conversion": "existing confident-ownweb-join/probe.py convert; second AST equality audit pending",
+  "syntax_checked_kst": "2026-11-29T15:59:50.229672+09:00",
+  "syntax_audit": {
+    "existing_functions": "probe.py parse_ari/convert and audit.py parse_term; audit.py top-level not executed",
+    "pairs": [
+      {
+        "name": "compute-alone-negative",
+        "rules": 8,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": [
+          "e"
+        ]
+      },
+      {
+        "name": "effective-compute-negative",
+        "rules": 9,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": []
+      },
+      {
+        "name": "effective-compute-positive",
+        "rules": 8,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": []
+      },
+      {
+        "name": "finite-env-negative",
+        "rules": 10,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": [
+          "e"
+        ]
+      },
+      {
+        "name": "finite-env-positive",
+        "rules": 9,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": [
+          "e"
+        ]
+      },
+      {
+        "name": "static-alone",
+        "rules": 2,
+        "ast_equal": true,
+        "used_signature_equal": true,
+        "variables": []
+      }
+    ],
+    "finite_pair_single_added_rule": [
+      "rule",
+      "start",
+      "bad"
+    ],
+    "status": "PASS; no semantic or confluence evaluator executed"
+  },
+  "review_D_created_kst": "2026-11-29T16:01:45.063745+09:00",
+  "independent_report_preserved_as_prefix": true,
+  "current_report_sha256": "e98b057c7d1a0cb8fd898842dfddacb016e1458b4d2d199213abe5ed47d4ec70",
+  "review_D_sha256": "3409510d92189a4ba2896b826b0568157aa87317265743105137d4c2e5d48754",
+  "duplicate_family": "G finite-env +/- is alpha-renaming and rule-order equivalent to D env-binder +/-; no duplicate submission needed"
+}

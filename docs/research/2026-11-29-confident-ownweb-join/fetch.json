@@ -1,0 +1,18 @@
+{
+  "url": "http://zenon.dsic.upv.es/confident/",
+  "final_url": "http://zenon.dsic.upv.es/confident/",
+  "status": 200,
+  "start_kst": "2026-11-29T14:26:59.480729+09:00",
+  "end_kst": "2026-11-29T14:27:00.638466+09:00",
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 05:27:00 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Last-Modified": "Mon, 04 May 2026 15:25:35 GMT",
+    "ETag": "\"3725-650ff8ac1eea7\"",
+    "Accept-Ranges": "bytes",
+    "Content-Length": "14117",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Content-Type": "text/html"
+  }
+}

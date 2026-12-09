@@ -1,0 +1,51 @@
+{
+  "audited_kst": "2026-11-29T15:44:00.405718+09:00",
+  "scope": "Syntax/serialization only. No relation search, semantic evaluator, confluence checker, web request or product test.",
+  "inputs": [
+    {
+      "name": "empty-open-negative",
+      "rules": 12,
+      "ari_cops_rules_equal": true,
+      "signature_arity_equal": true,
+      "variable_set_equal": true,
+      "all_rhs_heads_tt_or_run": true,
+      "ari_sha256": "07910452af82fa9e906aedcb083bc670d0bcb0af68713254fc378a7fbfccd1cd",
+      "cops_sha256": "8ad4582e48181c23dfd1ea8de281908c3b7868beff9b1d2b6e5fa841b9afb2f2",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "name": "empty-open-positive",
+      "rules": 13,
+      "ari_cops_rules_equal": true,
+      "signature_arity_equal": true,
+      "variable_set_equal": true,
+      "all_rhs_heads_tt_or_run": true,
+      "ari_sha256": "4f961a19fce242d787f419ff9f89036eb52212acf779be9d66f5414c6ac03b22",
+      "cops_sha256": "06d4bb47d1b7d1dc17224c701f6b4f63301d9f3d0d0aca89a601088311f20cc4",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "name": "p-relational-negative",
+      "rules": 17,
+      "ari_cops_rules_equal": true,
+      "signature_arity_equal": true,
+      "variable_set_equal": true,
+      "all_rhs_heads_tt_or_run": true,
+      "ari_sha256": "29e70ca7968ddc0794feffac383c94085122057773357b63ec08c82ca995165e",
+      "cops_sha256": "2709b21adfcaf47b5665789091d80a4791ed434cb7d3a9101b76b431ee79c188",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "name": "p-relational-positive",
+      "rules": 16,
+      "ari_cops_rules_equal": true,
+      "signature_arity_equal": true,
+      "variable_set_equal": true,
+      "all_rhs_heads_tt_or_run": true,
+      "ari_sha256": "5168bf73e114e49de4edb15f0c869c97bc9b29b873813b9e0ee1d0ad1ae4c085",
+      "cops_sha256": "f0c88f03ac9b0f154208f5933d1bd215e9c0b2c4fc3a668ad7835fc5e7b73d73",
+      "external_verdict": "NOT-RUN"
+    }
+  ],
+  "pairs_differ_by_exactly_one_step_rule": true
+}

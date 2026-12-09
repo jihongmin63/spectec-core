@@ -1,0 +1,91 @@
+{
+  "name": "repeated-negative",
+  "sigs": {
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "c": [
+      [],
+      "A"
+    ],
+    "pair": [
+      [
+        "Val",
+        "Val"
+      ],
+      "Val"
+    ],
+    "start": [
+      [],
+      "Val"
+    ],
+    "ok": [
+      [],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": [
+        "ok"
+      ],
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "pair",
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          [
+            "pair",
+            "?x",
+            "?x"
+          ]
+        ]
+      ]
+    }
+  ],
+  "expected": "NO",
+  "notes": "x=a must not activate start; original a fork remains."
+}

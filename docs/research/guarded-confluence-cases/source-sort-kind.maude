@@ -1,0 +1,39 @@
+set show timing off .
+mod P-GUARD is
+  sorts A B Val .
+  subsorts A B < Val .
+  op c : -> A .
+  op d : -> B .
+  op p : B -> B .
+  var Z : B .
+  rl p(Z) => Z .
+endm
+search in P-GUARD : p(c) =>! X:[Val] .
+search in P-GUARD : p(d) =>! X:[Val] .
+mod CAT-KIND is
+  sorts List Text Val .
+  subsorts List < Text < Val .
+  ops a b : -> Text .
+  op nil : -> List .
+  op cons : Val List -> List .
+  op cat : Text Text -> Text .
+  var X : Val .
+  var XS : List .
+  var YS : Text .
+  rl cat(nil, YS) => YS .
+  rl cat(cons(X, XS), YS) => cons(X, cat(XS, YS)) .
+endm
+parse in CAT-KIND : cons(a, cat(cons(b, nil), nil)) .
+rewrite in CAT-KIND : cons(a, cat(cons(b, nil), nil)) .
+parse in CAT-KIND : cons(a, cat(a, nil)) .
+rewrite in CAT-KIND : cons(a, cat(a, nil)) .
+mod BOTH-BRANCHES is
+  sort S .
+  ops a b p q : -> S .
+  ops f g : S -> S .
+  rl g(a) => b .
+  rl f(g(a)) => p .
+  rl f(b) => q .
+endm
+search in BOTH-BRANCHES : f(g(a)) =>! X:S .
+quit

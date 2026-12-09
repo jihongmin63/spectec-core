@@ -1,0 +1,31 @@
+{
+  "case": "tensor-split-v2-positive",
+  "source_path": "H/tensor-split-v2-positive.cops",
+  "label": "22-tensor-split-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:09:23.791767+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "2983840edfccb2455e235f03162ad9b27227015e5716e65b4bd5c6a4b1dab38a",
+  "ari_sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:09:24 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "YES",
+  "verdict": "YES",
+  "join_echo": true,
+  "raw_sha256": "5c968dcfda4998ab786b9e6f54c8c243a1b4016aa89302235254b59fb40714a3",
+  "raw_bytes": 30410,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:09:44.549639+09:00",
+  "wall_s": 20.757
+}

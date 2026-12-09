@@ -1,0 +1,15 @@
+{
+  "name": "p-relational-positive",
+  "source_declarations_and_rules": "A,B < Val; c:A; d,e:B; p:B -> B; p(z:B) -> z",
+  "source_expected": "YES",
+  "target_mathematical_expected": "YES",
+  "external_verdict": "NOT-RUN",
+  "rule_count": 16,
+  "variables": [
+    "i",
+    "u0",
+    "x",
+    "y"
+  ],
+  "scope": "single kind; no overloading; exact relational interpreter; code/ID/aux symbols disjoint"
+}

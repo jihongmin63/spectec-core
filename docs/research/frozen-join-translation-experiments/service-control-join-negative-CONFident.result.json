@@ -1,0 +1,23 @@
+{
+  "case": "service-control-join-negative",
+  "tool": "CR/2025/CTRS/CONFident",
+  "budget_s": 5,
+  "started_kst": "2026-11-28T23:59:49.840778+09:00",
+  "input_sha256": "b5beb236d15266fd3360e2b0f97c86a4575d37352c4347d5f745e93fe5efd16f",
+  "policy": "UNVERIFIED-TOOL; target only; no source YES promotion",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sat, 28 Nov 2026 14:59:51 GMT",
+    "Server": "Warp/3.4.7",
+    "Strict-Transport-Security": "max-age=31556926",
+    "Content-Length": "37635",
+    "Content-Type": "text/html; charset=utf-8",
+    "Vary": "Accept-Encoding",
+    "Connection": "close"
+  },
+  "verdict": "NO",
+  "service_time": "0.06s",
+  "raw_nonempty": true,
+  "wall_s": 1.682,
+  "ended_kst": "2026-11-28T23:59:51.522588+09:00"
+}

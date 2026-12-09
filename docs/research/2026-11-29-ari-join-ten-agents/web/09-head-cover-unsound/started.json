@@ -1,0 +1,14 @@
+{
+  "case": "head-cover-negative",
+  "source_path": "C/head-cover-negative.cops",
+  "label": "09-head-cover-unsound",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:54:14.203677+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "b61a3adcd90f911303ac50f79aaac6bf500a65ad176b4f33116362ef5fc6f444",
+  "ari_sha256": "e77008e4c1ca1fe58a3c53b779bfd6701903c9e46c92ccb2e6d3900f59f2886d"
+}

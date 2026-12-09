@@ -1,0 +1,80 @@
+{
+  "agents": {
+    "A": {
+      "task": "a_frozen",
+      "report": "A/report.md",
+      "reviewers": [
+        "D/review-A.md",
+        "I/review-A-B.md"
+      ]
+    },
+    "B": {
+      "task": "b_evidence",
+      "report": "B/report.md",
+      "reviewers": [
+        "E/review-B.md",
+        "I/review-A-B.md"
+      ]
+    },
+    "C": {
+      "task": "c_specialize",
+      "report": "C/report.md",
+      "reviewers": [
+        "F/review-C.md"
+      ]
+    },
+    "D": {
+      "task": "d_environment",
+      "report": "D/report.md",
+      "reviewers": [
+        "G/review-D.md"
+      ]
+    },
+    "E": {
+      "task": "e_context",
+      "report": "E/report.md",
+      "reviewers": [
+        "H/review-E.md"
+      ]
+    },
+    "F": {
+      "task": "f_open_variables",
+      "report": "F/report.md",
+      "reviewers": [
+        "I/review-F.md"
+      ]
+    },
+    "G": {
+      "task": "g_composition",
+      "report": "G/report.md",
+      "reviewers": [
+        "J/review-GHI.md"
+      ]
+    },
+    "H": {
+      "task": "h_alternatives_literature",
+      "report": "H/report.md",
+      "reviewers": [
+        "J/review-GHI.md"
+      ]
+    },
+    "I": {
+      "task": "i_adversarial",
+      "report": "I/report.md",
+      "reviewers": [
+        "J/review-GHI.md"
+      ]
+    },
+    "J": {
+      "task": "j_limits",
+      "report": "J/report.md",
+      "reviewers": [
+        "A/review-J.md"
+      ]
+    }
+  },
+  "count": 10,
+  "context": "fresh fork; same COMMON criteria; own report before reading other new reports",
+  "independence_caveat": "J received a follow-up message summarizing A proof direction before independent report was saved; not claimed as blind independent reproduction",
+  "main_session_exclusive_web": true
+}

@@ -1,0 +1,75 @@
+{
+  "name": "alpha-u",
+  "sigs": {
+    "c": [
+      [],
+      "A"
+    ],
+    "d": [
+      [],
+      "B"
+    ],
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "f": [
+      [
+        "B"
+      ],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ],
+    [
+      "B",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "f",
+        "?u"
+      ],
+      "rhs": [
+        "a"
+      ],
+      "vars": {
+        "u": "B",
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "c"
+          ],
+          "?x"
+        ]
+      ]
+    },
+    {
+      "lhs": [
+        "f",
+        "?z"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {
+        "z": "B"
+      },
+      "conds": []
+    }
+  ],
+  "expected": "NO",
+  "notes": "Alpha-equivalent source: f(d) forks to a and b via x=c."
+}

@@ -1,0 +1,71 @@
+(CONDITIONTYPE JOIN)
+(VAR new u0 u1 x xs ys z)
+(RULES
+  Pidok(Piz) -> Ptt
+  Pidok(Pisu(x)) -> Ptt | Pidok(x) == Ptt
+  PisA(PvarA(x)) -> Ptt | Pidok(x) == Ptt
+  Pkind(PvarA(x)) -> Ptt | Pidok(x) == Ptt
+  PisB(PvarB(x)) -> Ptt | Pidok(x) == Ptt
+  Pkind(PvarB(x)) -> Ptt | Pidok(x) == Ptt
+  PisVal(PvarVal(x)) -> Ptt | Pidok(x) == Ptt
+  Pkind(PvarVal(x)) -> Ptt | Pidok(x) == Ptt
+  PisVal(x) -> Ptt | PisA(x) == Ptt
+  PisVal(x) -> Ptt | PisB(x) == Ptt
+  PisA(Pqc) -> Ptt
+  Pkind(Pqc) -> Ptt
+  PisB(Pqd) -> Ptt
+  Pkind(Pqd) -> Ptt
+  PisB(Pqp(u0)) -> Ptt | PisB(u0) == Ptt
+  Pkind(Pqp(u0)) -> Ptt | Pkind(u0) == Ptt
+  Pstep(Pqp(z),z) -> Ptt | PisB(z) == Ptt
+  Pstep(Pqp(u0),Pqp(new)) -> Ptt | Pstep(u0,new) == Ptt
+  Kidok(Kiz) -> Ktt
+  Kidok(Kisu(x)) -> Ktt | Kidok(x) == Ktt
+  KisList(KvarList(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarList(x)) -> Ktt | Kidok(x) == Ktt
+  KisText(KvarText(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarText(x)) -> Ktt | Kidok(x) == Ktt
+  KisVal(KvarVal(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarVal(x)) -> Ktt | Kidok(x) == Ktt
+  KisText(x) -> Ktt | KisList(x) == Ktt
+  KisVal(x) -> Ktt | KisText(x) == Ktt
+  KisList(Kqnil) -> Ktt
+  Kkind(Kqnil) -> Ktt
+  KisText(Kqa) -> Ktt
+  Kkind(Kqa) -> Ktt
+  KisText(Kqb) -> Ktt
+  Kkind(Kqb) -> Ktt
+  KisText(Kqcat(u0,u1)) -> Ktt | KisText(u0) == Ktt, KisText(u1) == Ktt
+  Kkind(Kqcat(u0,u1)) -> Ktt | Kkind(u0) == Ktt, Kkind(u1) == Ktt
+  KisList(Kqcons(u0,u1)) -> Ktt | KisVal(u0) == Ktt, KisList(u1) == Ktt
+  Kkind(Kqcons(u0,u1)) -> Ktt | Kkind(u0) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcat(Kqnil,ys),ys) -> Ktt | KisText(ys) == Ktt
+  Kstep(Kqcat(Kqcons(x,xs),ys),Kqcons(x,Kqcat(xs,ys))) -> Ktt | KisVal(x) == Ktt, KisList(xs) == Ktt, KisText(ys) == Ktt
+  Kstep(Kqcat(u0,u1),Kqcat(new,u1)) -> Ktt | Kstep(u0,new) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcat(u0,u1),Kqcat(u0,new)) -> Ktt | Kstep(u1,new) == Ktt, Kkind(u0) == Ktt
+  Kstep(Kqcons(u0,u1),Kqcons(new,u1)) -> Ktt | Kstep(u0,new) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcons(u0,u1),Kqcons(u0,new)) -> Ktt | Kstep(u1,new) == Ktt, Kkind(u0) == Ktt
+  Bidok(Biz) -> Btt
+  Bidok(Bisu(x)) -> Btt | Bidok(x) == Btt
+  BisVal(BvarVal(x)) -> Btt | Bidok(x) == Btt
+  Bkind(BvarVal(x)) -> Btt | Bidok(x) == Btt
+  BisVal(Bqa) -> Btt
+  Bkind(Bqa) -> Btt
+  BisVal(Bqb) -> Btt
+  Bkind(Bqb) -> Btt
+  BisVal(Bqp) -> Btt
+  Bkind(Bqp) -> Btt
+  BisVal(Bqq) -> Btt
+  Bkind(Bqq) -> Btt
+  BisVal(Bqf(u0)) -> Btt | BisVal(u0) == Btt
+  Bkind(Bqf(u0)) -> Btt | Bkind(u0) == Btt
+  BisVal(Bqg(u0)) -> Btt | BisVal(u0) == Btt
+  Bkind(Bqg(u0)) -> Btt | Bkind(u0) == Btt
+  Bstep(Bqg(Bqa),Bqb) -> Btt
+  Bstep(Bqf(Bqg(Bqa)),Bqp) -> Btt
+  Bstep(Bqf(Bqb),Bqq) -> Btt
+  Bstep(Bqf(u0),Bqf(new)) -> Btt | Bstep(u0,new) == Btt
+  Bstep(Bqg(u0),Bqg(new)) -> Btt | Bstep(u0,new) == Btt
+  probe -> good
+  probe -> bad | Pstep(Pqp(Pqd),Pqd) == Ptt, Pstep(Pqp(PvarB(Piz)),PvarB(Piz)) == Ptt, Kstep(Kqcons(Kqa,Kqcat(Kqcons(Kqb,Kqnil),Kqnil)),Kqcons(Kqa,Kqcons(Kqb,Kqcat(Kqnil,Kqnil)))) == Ktt, Kstep(Kqcons(Kqa,Kqcons(Kqb,Kqcat(Kqnil,Kqnil))),Kqcons(Kqa,Kqcons(Kqb,Kqnil))) == Ktt, KisList(Kqcons(Kqa,Kqcons(Kqb,Kqnil))) == Ktt, Kkind(Kqcons(Kqa,Kqcat(Kqa,Kqnil))) == Ktt, Bstep(Bqf(Bqg(Bqa)),Bqp) == Btt, Bstep(Bqf(Bqg(Bqa)),Bqf(Bqb)) == Btt
+)

@@ -1,0 +1,18 @@
+{
+  "kind-positive": {
+    "original_expected": "YES",
+    "corrected_expected": "NO",
+    "witness": "source-boundaries.stdout; two normal forms of cat(cons(cat(cons(a,nil),b),nil),nil)"
+  },
+  "binder-positive": {
+    "original_expected": "YES",
+    "corrected_expected": "NO",
+    "witness": "h(c) -> ok vs h(c) -> h(d); both irreducible because d:Val and only h(c) rule exists",
+    "replacement_positive": "binder-control-positive",
+    "replacement_negative": "binder-control-negative",
+    "changes": [
+      "d:Val becomes d:A in this new distinct fixture",
+      "add h(d)->ok to close the independent context peak"
+    ]
+  }
+}

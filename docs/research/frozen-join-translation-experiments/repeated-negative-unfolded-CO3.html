@@ -1,0 +1,471 @@
+<h2 class="text-2xl font-semibold mb-2">Results</h2><div class="border border-gray-200 divide-y divide-gray-200 rounded"><div><button onclick="toggleAccordion(1)" class="w-full flex justify-between items-center px-4 py-3 hover:bg-indigo-50 rounded transition"><div class="flex items-baseline space-x-2"><span class="text-md font-semibold">CO3</span><span class="text-xs tracking-wide text-gray-700">CR/2025/CTRS/CO3</span></div><div class="flex"><span class="font-semibold text-red-600">NO</span><div class="min-w-16">0.02s</div></div></button><div id="accord-1" class="border-t border-gray-200 hidden"><div class="flex items-end justify-between mx-4 my-2"><span class="font-semibold">Output</span><button type="button" onclick="downloadButtonPress('result-content-1', 'CO3.txt', 'text/plain')" class="py-2 px-4 bg-gray-600 text-white font-semibold rounded transition hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Download raw output</button></div><script id="result-content-1" type="text/plain">NO
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-266.ari".
+    (CONDITIONTYPE JOIN)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -> tt
+      kind(qstart) -> tt
+      isVal(qok) -> tt
+      kind(qok) -> tt
+      step(qa,qb) -> tt
+      step(qa,qc) -> tt
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == run(qpair(qc,qc))
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -> run(qb)
+      run(qa) -> run(qc)
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == run(qpair(qc,qc))
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+      run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == x1, tt == x1
+      isA(varA(x)) -> tt | idok(x) == x2, tt == x2
+      kind(varA(x)) -> tt | idok(x) == x3, tt == x3
+      isVal(varVal(x)) -> tt | idok(x) == x4, tt == x4
+      kind(varVal(x)) -> tt | idok(x) == x5, tt == x5
+      isVal(x) -> tt | isA(x) == x6, tt == x6
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isVal(qpair(u0,u1)) -> tt | isVal(u0) == x7, tt == x7, isVal(u1) == x8, tt == x8
+      kind(qpair(u0,u1)) -> tt | kind(u0) == x9, tt == x9, kind(u1) == x10, tt == x10
+      isVal(qstart) -> tt
+      kind(qstart) -> tt
+      isVal(qok) -> tt
+      kind(qok) -> tt
+      step(qa,qb) -> tt
+      step(qa,qc) -> tt
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == x13, tt == x13
+      step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == x14, tt == x14, kind(u1) == x15, tt == x15
+      step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == x16, tt == x16, kind(u0) == x17, tt == x17
+      run(qa) -> run(qb)
+      run(qa) -> run(qc)
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == x20, tt == x20
+      run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == x21, tt == x21, kind(u1) == x22, tt == x22
+      run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == x23, tt == x23, kind(u0) == x24, tt == x24
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -> tt
+      kind(qstart) -> tt
+      isVal(qok) -> tt
+      kind(qok) -> tt
+      step(qa,qb) -> tt
+      step(qa,qc) -> tt
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -> run(qb)
+      run(qa) -> run(qc)
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -> tt
+      kind(qstart) -> tt
+      isVal(qok) -> tt
+      kind(qok) -> tt
+      step(qa,qb) -> tt
+      step(qa,qc) -> tt
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -> run(qb)
+      run(qa) -> run(qc)
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(qa) -> tt
+      kind(qa) -> tt
+      isVal(qb) -> tt
+      kind(qb) -> tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -> tt
+      kind(qstart) -> tt
+      isVal(qok) -> tt
+      kind(qok) -> tt
+      step(qa,qb) -> tt
+      step(qa,qc) -> tt
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -> tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -> run(qb)
+      run(qa) -> run(qc)
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -> run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Succeeded in disproving confluence.
+
+Disproved via the following (C)TRS:
+(CONDITIONTYPE ORIENTED)
+(VAR x u1 u0 identity0 new)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  isA(varA(x)) -> tt | idok(x) == tt
+  kind(varA(x)) -> tt | idok(x) == tt
+  isVal(varVal(x)) -> tt | idok(x) == tt
+  kind(varVal(x)) -> tt | idok(x) == tt
+  isVal(x) -> tt | isA(x) == tt
+  isVal(qa) -> tt
+  kind(qa) -> tt
+  isVal(qb) -> tt
+  kind(qb) -> tt
+  isA(qc) -> tt
+  kind(qc) -> tt
+  isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+  kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+  isVal(qstart) -> tt
+  kind(qstart) -> tt
+  isVal(qok) -> tt
+  kind(qok) -> tt
+  step(qa,qb) -> tt
+  step(qa,qc) -> tt
+  step(qstart,qok) -> tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+  step(qstart,qok) -> tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+  step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+  step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+  run(qa) -> run(qb)
+  run(qa) -> run(qc)
+  run(qstart) -> run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+  run(qstart) -> run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+  run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+  run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+)
+
+Disproof Witness:
+
+Unconditional critical pair (run(qc), run(qb)) is not joinable because run(qc) and run(qb) are strongly irreducible but they are not equivalent.
+
+
+NO
+</script><pre class="result-content text-sm min-h-12 max-h-80 overflow-auto border border-gray-600 rounded m-2 p-2">NO
+
+
+Succeeded in reading &quot;/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-266.ari&quot;.
+    (CONDITIONTYPE JOIN)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -&gt; tt
+      idok(isu(x)) -&gt; tt | idok(x) == tt
+      isA(varA(x)) -&gt; tt | idok(x) == tt
+      kind(varA(x)) -&gt; tt | idok(x) == tt
+      isVal(varVal(x)) -&gt; tt | idok(x) == tt
+      kind(varVal(x)) -&gt; tt | idok(x) == tt
+      isVal(x) -&gt; tt | isA(x) == tt
+      isVal(qa) -&gt; tt
+      kind(qa) -&gt; tt
+      isVal(qb) -&gt; tt
+      kind(qb) -&gt; tt
+      isA(qc) -&gt; tt
+      kind(qc) -&gt; tt
+      isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -&gt; tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -&gt; tt
+      kind(qstart) -&gt; tt
+      isVal(qok) -&gt; tt
+      kind(qok) -&gt; tt
+      step(qa,qb) -&gt; tt
+      step(qa,qc) -&gt; tt
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == run(qpair(qc,qc))
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -&gt; run(qb)
+      run(qa) -&gt; run(qc)
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == run(qpair(qc,qc))
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -&gt; tt
+      idok(isu(x)) -&gt; tt | idok(x) == x1, tt == x1
+      isA(varA(x)) -&gt; tt | idok(x) == x2, tt == x2
+      kind(varA(x)) -&gt; tt | idok(x) == x3, tt == x3
+      isVal(varVal(x)) -&gt; tt | idok(x) == x4, tt == x4
+      kind(varVal(x)) -&gt; tt | idok(x) == x5, tt == x5
+      isVal(x) -&gt; tt | isA(x) == x6, tt == x6
+      isVal(qa) -&gt; tt
+      kind(qa) -&gt; tt
+      isVal(qb) -&gt; tt
+      kind(qb) -&gt; tt
+      isA(qc) -&gt; tt
+      kind(qc) -&gt; tt
+      isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == x7, tt == x7, isVal(u1) == x8, tt == x8
+      kind(qpair(u0,u1)) -&gt; tt | kind(u0) == x9, tt == x9, kind(u1) == x10, tt == x10
+      isVal(qstart) -&gt; tt
+      kind(qstart) -&gt; tt
+      isVal(qok) -&gt; tt
+      kind(qok) -&gt; tt
+      step(qa,qb) -&gt; tt
+      step(qa,qc) -&gt; tt
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == x13, tt == x13
+      step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == x14, tt == x14, kind(u1) == x15, tt == x15
+      step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == x16, tt == x16, kind(u0) == x17, tt == x17
+      run(qa) -&gt; run(qb)
+      run(qa) -&gt; run(qc)
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == x20, tt == x20
+      run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == x21, tt == x21, kind(u1) == x22, tt == x22
+      run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == x23, tt == x23, kind(u0) == x24, tt == x24
+    )
+
+No &quot;-&gt;=&quot;-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -&gt; tt
+      idok(isu(x)) -&gt; tt | idok(x) == tt
+      isA(varA(x)) -&gt; tt | idok(x) == tt
+      kind(varA(x)) -&gt; tt | idok(x) == tt
+      isVal(varVal(x)) -&gt; tt | idok(x) == tt
+      kind(varVal(x)) -&gt; tt | idok(x) == tt
+      isVal(x) -&gt; tt | isA(x) == tt
+      isVal(qa) -&gt; tt
+      kind(qa) -&gt; tt
+      isVal(qb) -&gt; tt
+      kind(qb) -&gt; tt
+      isA(qc) -&gt; tt
+      kind(qc) -&gt; tt
+      isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -&gt; tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -&gt; tt
+      kind(qstart) -&gt; tt
+      isVal(qok) -&gt; tt
+      kind(qok) -&gt; tt
+      step(qa,qb) -&gt; tt
+      step(qa,qc) -&gt; tt
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -&gt; run(qb)
+      run(qa) -&gt; run(qc)
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -&gt; tt
+      idok(isu(x)) -&gt; tt | idok(x) == tt
+      isA(varA(x)) -&gt; tt | idok(x) == tt
+      kind(varA(x)) -&gt; tt | idok(x) == tt
+      isVal(varVal(x)) -&gt; tt | idok(x) == tt
+      kind(varVal(x)) -&gt; tt | idok(x) == tt
+      isVal(x) -&gt; tt | isA(x) == tt
+      isVal(qa) -&gt; tt
+      kind(qa) -&gt; tt
+      isVal(qb) -&gt; tt
+      kind(qb) -&gt; tt
+      isA(qc) -&gt; tt
+      kind(qc) -&gt; tt
+      isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -&gt; tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -&gt; tt
+      kind(qstart) -&gt; tt
+      isVal(qok) -&gt; tt
+      kind(qok) -&gt; tt
+      step(qa,qb) -&gt; tt
+      step(qa,qc) -&gt; tt
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -&gt; run(qb)
+      run(qa) -&gt; run(qc)
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u1 u0 identity0 new)
+    (RULES
+      idok(iz) -&gt; tt
+      idok(isu(x)) -&gt; tt | idok(x) == tt
+      isA(varA(x)) -&gt; tt | idok(x) == tt
+      kind(varA(x)) -&gt; tt | idok(x) == tt
+      isVal(varVal(x)) -&gt; tt | idok(x) == tt
+      kind(varVal(x)) -&gt; tt | idok(x) == tt
+      isVal(x) -&gt; tt | isA(x) == tt
+      isVal(qa) -&gt; tt
+      kind(qa) -&gt; tt
+      isVal(qb) -&gt; tt
+      kind(qb) -&gt; tt
+      isA(qc) -&gt; tt
+      kind(qc) -&gt; tt
+      isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == tt, isVal(u1) == tt
+      kind(qpair(u0,u1)) -&gt; tt | kind(u0) == tt, kind(u1) == tt
+      isVal(qstart) -&gt; tt
+      kind(qstart) -&gt; tt
+      isVal(qok) -&gt; tt
+      kind(qok) -&gt; tt
+      step(qa,qb) -&gt; tt
+      step(qa,qc) -&gt; tt
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+      step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+      step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == tt, kind(u1) == tt
+      step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == tt, kind(u0) == tt
+      run(qa) -&gt; run(qb)
+      run(qa) -&gt; run(qc)
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+      run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+      run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+    )
+
+Succeeded in disproving confluence.
+
+Disproved via the following (C)TRS:
+(CONDITIONTYPE ORIENTED)
+(VAR x u1 u0 identity0 new)
+(RULES
+  idok(iz) -&gt; tt
+  idok(isu(x)) -&gt; tt | idok(x) == tt
+  isA(varA(x)) -&gt; tt | idok(x) == tt
+  kind(varA(x)) -&gt; tt | idok(x) == tt
+  isVal(varVal(x)) -&gt; tt | idok(x) == tt
+  kind(varVal(x)) -&gt; tt | idok(x) == tt
+  isVal(x) -&gt; tt | isA(x) == tt
+  isVal(qa) -&gt; tt
+  kind(qa) -&gt; tt
+  isVal(qb) -&gt; tt
+  kind(qb) -&gt; tt
+  isA(qc) -&gt; tt
+  kind(qc) -&gt; tt
+  isVal(qpair(u0,u1)) -&gt; tt | isVal(u0) == tt, isVal(u1) == tt
+  kind(qpair(u0,u1)) -&gt; tt | kind(u0) == tt, kind(u1) == tt
+  isVal(qstart) -&gt; tt
+  kind(qstart) -&gt; tt
+  isVal(qok) -&gt; tt
+  kind(qok) -&gt; tt
+  step(qa,qb) -&gt; tt
+  step(qa,qc) -&gt; tt
+  step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x11, run(qpair(qc,qc)) == x11
+  step(qstart,qok) -&gt; tt | run(qpair(qb,qc)) == x12, run(qpair(varA(identity0),varA(identity0))) == x12, idok(identity0) == tt
+  step(qpair(u0,u1),qpair(new,u1)) -&gt; tt | step(u0,new) == tt, kind(u1) == tt
+  step(qpair(u0,u1),qpair(u0,new)) -&gt; tt | step(u1,new) == tt, kind(u0) == tt
+  run(qa) -&gt; run(qb)
+  run(qa) -&gt; run(qc)
+  run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x18, run(qpair(qc,qc)) == x18
+  run(qstart) -&gt; run(qok) | run(qpair(qb,qc)) == x19, run(qpair(varA(identity0),varA(identity0))) == x19, idok(identity0) == tt
+  run(qpair(u0,u1)) -&gt; run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+  run(qpair(u0,u1)) -&gt; run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+)
+
+Disproof Witness:
+
+Unconditional critical pair (run(qc), run(qb)) is not joinable because run(qc) and run(qb) are strongly irreducible but they are not equivalent.
+
+
+NO
+</pre></div></div></div>

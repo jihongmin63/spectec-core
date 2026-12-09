@@ -1,0 +1,14 @@
+(CONDITIONTYPE JOIN)
+(VAR rho)
+(RULES
+  accept(envc) -> tt
+  accept(envd) -> tt
+  value(envc) -> c
+  value(envd) -> d
+  b -> d
+  c -> d
+  h(c) -> ok
+  h(d) -> ok
+  start -> value(rho) | accept(rho) == tt, b == value(rho), h(value(rho)) == ok
+  start -> bad
+)

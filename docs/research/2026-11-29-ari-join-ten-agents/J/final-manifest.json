@@ -1,0 +1,18 @@
+{
+  "time_kst": "2026-11-29T16:16:24.946736+09:00",
+  "independent_files_unchanged": {
+    "frozen-split-negative.ari": true,
+    "frozen-split-negative.cops": true,
+    "frozen-split-negative.source.txt": true,
+    "frozen-split-positive.ari": true,
+    "frozen-split-positive.cops": true,
+    "frozen-split-positive.source.txt": true,
+    "report.md": true
+  },
+  "all_independent_unchanged": true,
+  "new_files": {
+    "independent-sha256.json": "10a577c1b3a5cd308aa8ac8650e50c9c05d10c81c06a5eb37a608963b19500a9",
+    "review-GHI.md": "b34deee147a93a3339fec3cf27506b420391d43f0b163244d084868916be3122",
+    "syntax-validation.json": "3bb364cef0df9713f08587f1ddbf5cc1e259d1315344b3815d764ae18f1d07a7"
+  }
+}

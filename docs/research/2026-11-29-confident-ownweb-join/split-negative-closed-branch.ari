@@ -1,0 +1,8 @@
+(format CTRS join)
+(fun run 1)
+(fun qa 0)
+(fun qb 0)
+(fun qc 0)
+(rule (run qa) (run qb))
+(rule (run qa) (run qc))
+(rule (run qb) (run qc) (= (run qb) (run qc)))

@@ -1,0 +1,31 @@
+{
+  "case": "id-same-enabled",
+  "source_path": "F/id-same-enabled.cops",
+  "label": "18-id-same-probe",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:07:54.162402+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "dee6505900d7ac716b63c078cb2b77dc56667cf3f10f2a89afe3b910459e5da7",
+  "ari_sha256": "bf5bfa9f6a039b9a296bb17112f6ddafa4926cda6019a7041e20c328c3e19d77",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:07:54 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "NO",
+  "verdict": "NO",
+  "join_echo": true,
+  "raw_sha256": "b2fbdf505d2c1ebe03b33cffa136fb99f20d75a4ff7ab5425fba425a0c8adddb",
+  "raw_bytes": 46995,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:08:14.928235+09:00",
+  "wall_s": 20.765
+}

@@ -1,0 +1,30 @@
+{
+  "case": "env-binder-positive",
+  "source_path": "D/env-binder-positive.cops",
+  "label": "11-env-binder-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:56:21.443446+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "769e5a78a9c88567b4d6ba34adb4102b3337b6a39f668970b57ae0b213c9264d",
+  "ari_sha256": "5b4feb33d40289a42ad5302fc852d9783a84ad9495c73587940e73ba06dd7bb2",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 06:56:21 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Content-Length": "6",
+    "Connection": "close",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "MAYBE",
+  "verdict": "MAYBE",
+  "join_echo": false,
+  "raw_sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+  "raw_bytes": 6,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T15:58:01.264441+09:00",
+  "wall_s": 99.821
+}

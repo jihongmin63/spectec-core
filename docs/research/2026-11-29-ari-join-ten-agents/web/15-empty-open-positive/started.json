@@ -1,0 +1,14 @@
+{
+  "case": "empty-open-positive",
+  "source_path": "F/empty-open-positive.cops",
+  "label": "15-empty-open-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:03:00.780365+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "1096d288c9542de7c28b94c8eae16e82318de35be56772fcd77ce9d7ff37e8c6",
+  "ari_sha256": "507dd405b89c23b11f00e42b57694bc0000831465f175bdfce3acc390061e0d4"
+}

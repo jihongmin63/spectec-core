@@ -23,3 +23,13 @@
  (name test_termination_results)
  (modules test_termination_results)
  (libraries spectec.rewrite spectec.rewrite_cli unix))
+
+(test
+ (name test_sorted_confluence)
+ (modules test_sorted_confluence)
+ (libraries spectec.rewrite))
+
+(executable
+ (name mfe_integration)
+ (modules mfe_integration)
+ (libraries spectec.rewrite))

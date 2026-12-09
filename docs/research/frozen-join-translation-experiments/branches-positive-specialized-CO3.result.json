@@ -1,0 +1,23 @@
+{
+  "case": "branches-positive-specialized",
+  "tool": "CR/2025/CTRS/CO3",
+  "budget_s": 5,
+  "started_kst": "2026-11-28T23:57:07.003068+09:00",
+  "input_sha256": "ab694bb8ddf60f6d52a08ab458588f4c87a0b098a1accb3584fde74d41db2d3d",
+  "policy": "UNVERIFIED-TOOL; target only; no source YES promotion",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sat, 28 Nov 2026 14:57:08 GMT",
+    "Server": "Warp/3.4.7",
+    "Strict-Transport-Security": "max-age=31556926",
+    "Content-Length": "12822",
+    "Content-Type": "text/html; charset=utf-8",
+    "Vary": "Accept-Encoding",
+    "Connection": "close"
+  },
+  "verdict": "MAYBE",
+  "service_time": "0.02s",
+  "raw_nonempty": true,
+  "wall_s": 1.331,
+  "ended_kst": "2026-11-28T23:57:08.333833+09:00"
+}

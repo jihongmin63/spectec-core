@@ -230,6 +230,25 @@ let chc_verdict ~(timed_out : bool) (norm : string) : verdict =
   else if timed_out then Timeout
   else Error "could not find a coherence verdict in the MFE output"
 
+(* CRC can discard a feasible JOIN critical pair as unfeasible when core
+   Maude skips a condition equation with unbound variables. Its success text
+   is then not evidence about the submitted JOIN system. See the witnessed
+   counterexample in docs/research/2026-11-28-mfe-binder-soundness.md. *)
+let result_of_output ~timed_out output : result =
+  let norm = Subproc.normalize_ws output in
+  if Subproc.contains norm "is used before it is bound" then
+    let error =
+      Error
+        "MFE variable is used before it is bound; non-executable equations \
+         invalidate the JOIN confluence check"
+    in
+    { church_rosser = error; coherence = error }
+  else
+    {
+      church_rosser = crc_verdict ~timed_out norm;
+      coherence = chc_verdict ~timed_out norm;
+    }
+
 let check ?(timeout = 60) ?maude_bin ?mfe_dir ?(prune_signature = false)
     ?sig_rules (orig : Lang.Il.spec) (system : Rewrite_system.t) : result =
   match resolve_mfe_dir mfe_dir with
@@ -267,11 +286,7 @@ let check ?(timeout = 60) ?maude_bin ?mfe_dir ?(prune_signature = false)
           (String.concat "\n" check_commands)
       in
       let output, timed_out = run_mfe ~bin ~timeout feed in
-      let norm = Subproc.normalize_ws output in
-      {
-        church_rosser = crc_verdict ~timed_out norm;
-        coherence = chc_verdict ~timed_out norm;
-      }
+      result_of_output ~timed_out output
 
 (* -------------------------------------------------------------------------- *)
 (* Upgrade-only normalization retry. *)
@@ -403,12 +418,7 @@ let check_batch ?(timeout = 60) ?maude_bin ?mfe_dir ?(prune_signature = false)
                 Subproc.session_kill s;
                 session := None;
                 { church_rosser = Timeout; coherence = Timeout })
-              else
-                let norm = Subproc.normalize_ws block in
-                {
-                  church_rosser = crc_verdict ~timed_out:false norm;
-                  coherence = chc_verdict ~timed_out:false norm;
-                }
+              else result_of_output ~timed_out:false block
             in
             on_result label r elapsed;
             (label, r)

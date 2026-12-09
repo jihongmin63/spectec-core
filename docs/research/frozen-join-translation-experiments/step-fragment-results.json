@@ -1,0 +1,112 @@
+{
+  "started_kst": "2026-11-29T00:03:52.894425+09:00",
+  "wall_s": 0.031401545740664005,
+  "budget_s": 10,
+  "binary": "/root/spectec-core/spectec/tools/maude/maude",
+  "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+  "scope": "step fragment of unconditional-source fixtures; full run/JOIN target not executed by Maude",
+  "queries": [
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(qc),qc)",
+      "expected_tt": false,
+      "actual": "step(qp(qc), qc)"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(qd),qd)",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(varB(iz)),varB(iz))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(varA(iz)),varA(iz))",
+      "expected_tt": false,
+      "actual": "step(qp(varA(iz)), varA(iz))"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(tt),tt)",
+      "expected_tt": false,
+      "actual": "step(qp(tt), tt)"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(isB(qd)),isB(qd))",
+      "expected_tt": false,
+      "actual": "step(qp(tt), tt)"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(run(qd)),run(qd))",
+      "expected_tt": false,
+      "actual": "step(qp(run(qd)), run(qd))"
+    },
+    {
+      "case": "p-open-positive",
+      "query": "step(qp(varB(iz)),varB(isu(iz)))",
+      "expected_tt": false,
+      "actual": "step(qp(varB(iz)), varB(isu(iz)))"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcons(qa,qcat(qcons(qb,qnil),qnil)),qcons(qa,qcons(qb,qcat(qnil,qnil))))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcons(qa,qcons(qb,qcat(qnil,qnil))),qcons(qa,qcons(qb,qnil)))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcat(qa,qnil),qa)",
+      "expected_tt": false,
+      "actual": "step(qcat(qa, qnil), qa)"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcat(qcons(qcat(qcons(qa,qnil),qb),qnil),qnil),qcons(qcat(qcons(qa,qnil),qb),qcat(qnil,qnil)))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcat(qcons(qcat(qcons(qa,qnil),qb),qnil),qnil),qcat(qcons(qcons(qa,qcat(qnil,qb)),qnil),qnil))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "kind-positive",
+      "query": "step(qcat(qcons(qcons(qa,qb),qnil),qnil),qcons(qcons(qa,qb),qcat(qnil,qnil)))",
+      "expected_tt": false,
+      "actual": "step(qcat(qcons(qcons(qa, qb), qnil), qnil), qcons(qcons(qa, qb), qcat(qnil, qnil)))"
+    },
+    {
+      "case": "branches-negative",
+      "query": "step(qf(qg(qa)),qp)",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "branches-negative",
+      "query": "step(qf(qg(qa)),qf(qb))",
+      "expected_tt": true,
+      "actual": "tt"
+    },
+    {
+      "case": "branches-negative",
+      "query": "step(qf(qb),qq)",
+      "expected_tt": true,
+      "actual": "tt"
+    }
+  ]
+}

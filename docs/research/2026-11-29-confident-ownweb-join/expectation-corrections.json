@@ -1,0 +1,12 @@
+{
+  "case": "kind-positive",
+  "original_source_json_expected": "YES",
+  "effective_expected": "NO",
+  "reason": "Preserved historical JSON has stale expectation. Prior frozen experiment README already established two distinct kind-level normal forms; this research uses NO, as documented in README. No source rule or submitted input changes.",
+  "witness_start": "cat(cons(cat(cons(a,nil),b),nil),nil)",
+  "normal_forms": [
+    "cat(cons(cons(a,b),nil),nil)",
+    "cons(cons(a,b),nil)"
+  ],
+  "external_verdict_this_run": "MAYBE"
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "case": "split-witness-target",
+    "tool": "CR/2025/CTRS/CO3",
+    "started_kst": "2026-11-28T23:06:32.376638+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.452,
+    "http_status": 200,
+    "verdict": "MAYBE",
+    "service_time": "0.04s",
+    "headers": {
+      "Date": "Sat, 28 Nov 2026 14:06:33 GMT",
+      "Server": "Warp/3.4.7",
+      "Strict-Transport-Security": "max-age=31556926",
+      "Content-Length": "4509",
+      "Content-Type": "text/html; charset=utf-8",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    }
+  },
+  {
+    "case": "split-witness-target",
+    "tool": "CR/2025/CTRS/CONFident",
+    "started_kst": "2026-11-28T23:06:33.829005+09:00",
+    "timeout_s": 5,
+    "wall_s": 7.444,
+    "http_status": 200,
+    "verdict": "Unknown",
+    "service_time": "6.00s",
+    "headers": {
+      "Date": "Sat, 28 Nov 2026 14:06:41 GMT",
+      "Server": "Warp/3.4.7",
+      "Strict-Transport-Security": "max-age=31556926",
+      "Content-Length": "1253",
+      "Content-Type": "text/html; charset=utf-8",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    }
+  },
+  {
+    "case": "split-witness-source-effective",
+    "tool": "CR/2025/CTRS/CO3",
+    "started_kst": "2026-11-28T23:06:41.273194+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.399,
+    "http_status": 200,
+    "verdict": "NO",
+    "service_time": "0.02s",
+    "headers": {
+      "Date": "Sat, 28 Nov 2026 14:06:42 GMT",
+      "Server": "Warp/3.4.7",
+      "Strict-Transport-Security": "max-age=31556926",
+      "Content-Length": "2760",
+      "Content-Type": "text/html; charset=utf-8",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    }
+  },
+  {
+    "case": "split-witness-source-effective",
+    "tool": "CR/2025/CTRS/CONFident",
+    "started_kst": "2026-11-28T23:06:42.672556+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.082,
+    "http_status": 200,
+    "verdict": "NO",
+    "service_time": "0.02s",
+    "headers": {
+      "Date": "Sat, 28 Nov 2026 14:06:43 GMT",
+      "Server": "Warp/3.4.7",
+      "Strict-Transport-Security": "max-age=31556926",
+      "Content-Length": "4614",
+      "Content-Type": "text/html; charset=utf-8",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    }
+  }
+]

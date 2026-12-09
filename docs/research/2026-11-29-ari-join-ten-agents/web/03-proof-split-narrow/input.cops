@@ -1,0 +1,20 @@
+(CONDITIONTYPE JOIN)
+(VAR i j p q x y z)
+(RULES
+  idok(iz) -> tt
+  idok(isu(i)) -> tt | idok(i) == tt
+  wf(qa) -> tt
+  wf(qb) -> tt
+  wf(qc) -> tt
+  wf(varA(i)) -> tt | idok(i) == tt
+  wf(varV(i)) -> tt | idok(i) == tt
+  isA(qc) -> tt
+  isA(varA(i)) -> tt | idok(i) == tt
+  step(rab,qa,qb) -> tt
+  step(rac,qa,qc) -> tt
+  step(rbc(x,j),qb,qc) -> tt | isA(x) == tt, jcheck(j,qb,x) == tt
+  reach(rfl,x,x) -> tt | wf(x) == tt
+  reach(sn(p,q,z),x,y) -> tt | step(p,x,z) == tt, reach(q,z,y) == tt
+  jcheck(jp(p,q,z),x,y) -> tt | reach(p,x,z) == tt, reach(q,y,z) == tt
+  run(x) -> run(y) | step(p,x,y) == tt
+)

@@ -1,0 +1,9 @@
+(CONDITIONTYPE JOIN)
+(VAR )
+(RULES
+  run(qstart) -> run(qa)
+  run(qstart) -> run(qb)
+  run(qa) -> run(qb) | run(qc) == run(qd)
+  run(qc) -> run(qd) | run(qa) == run(qb)
+  run(qc) -> run(qd)
+)

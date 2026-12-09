@@ -1,0 +1,22 @@
+[
+  {
+    "case": "static-only",
+    "started_kst": "2026-11-28T23:59:26.010173+09:00",
+    "budget_s": 10,
+    "wall_s": 0.023,
+    "exit_code": 0,
+    "binary": "/root/spectec-core/spectec/tools/maude/maude",
+    "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+    "purpose": "static fragment only"
+  },
+  {
+    "case": "source-boundaries",
+    "started_kst": "2026-11-28T23:59:26.040993+09:00",
+    "budget_s": 10,
+    "wall_s": 0.023,
+    "exit_code": 0,
+    "binary": "/root/spectec-core/spectec/tools/maude/maude",
+    "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+    "purpose": "original unconditional source rules; no general JOIN execution"
+  }
+]

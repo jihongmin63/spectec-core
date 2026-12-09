@@ -1,0 +1,46 @@
+==========================================
+erewrite in MFE : init .
+
+    Full Maude 3.5.1a Nov 12 2025
+
+    The Maude Formal Environment 3.0
+      Church-Rosser Checker 3t - Feb 14 2026
+      Coherence Checker 3t - Feb 14 2026
+      Sufficient Completeness Checker 2b - Feb 14 2026
+
+MFE> set include BOOL off
+MFE> > > > > > > > Introduced module SPEC
+MFE> The CRC has been set as current tool.
+MFE> Church-Rosser check for SPEC
+The following critical pairs must be proved joinable:
+  ccp SPEC1
+    q
+    = p
+    if b = d .
+The module is sort-decreasing.
+MFE> These are all the critical pairs:
+  cp SPEC0
+ joined
+    q
+    = q .
+  ccp SPEC1
+ pending
+    q
+    = p
+    if b = d .
+  ccp SPEC2
+ non-maximal
+    p
+    = q
+    if b = d .
+  ccp SPEC3
+ joined
+    p
+    = p
+    if b = d /\ b = d .
+  ccp SPEC4
+ joined
+    d
+    = d
+    if Y:V := c /\ #Y#:V := c .
+MFE> 

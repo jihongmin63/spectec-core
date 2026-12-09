@@ -1,0 +1,13 @@
+{
+  "verified_kst": "2026-11-29T16:15:16.001849+09:00",
+  "preserved_original_A_files": 15,
+  "original_A_changed": [],
+  "preserved_J_independent_files": 7,
+  "J_independent_changed": [],
+  "new_A_review_hashes": {
+    "review-response.md": "e093816d724b4d07d8c56259d774a58e965c8b19037924c9260564c7d8c0c4a3",
+    "review-J.md": "1314cb22d1447990ca4feea7c0cea8e2fc1b734958651131c6888449c453a13b",
+    "review-J-validation.json": "d5f85faa5c343c911958e79513480ae672a44236d0a3ef9e3896a94121f21632"
+  },
+  "scope": "Preservation and artifact presence only; no semantic or checker certification"
+}

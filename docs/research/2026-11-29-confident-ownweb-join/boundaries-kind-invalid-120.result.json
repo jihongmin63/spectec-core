@@ -1,0 +1,24 @@
+{
+  "case": "boundaries-kind-invalid",
+  "tool": "CONFident own web (form label v1.0; executable version unknown)",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T14:45:54.512901+09:00",
+  "input_sha256": "0eea8da9aaa99b32f2eec94b09b3e1571abe6268b6e461bd36bffbb7e8039b59",
+  "policy": "UNVERIFIED-TOOL; target only",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 05:45:55 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "verdict": "YES",
+  "first_line": "YES",
+  "join_echo": true,
+  "raw_sha256": "370e3efc7cd607a1f64bbb95186e8367d8c83180caf35988666200670c79b058",
+  "end_kst": "2026-11-29T14:47:32.415096+09:00",
+  "wall_s": 97.902
+}

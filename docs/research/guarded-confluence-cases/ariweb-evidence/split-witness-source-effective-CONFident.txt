@@ -1,0 +1,102 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(a)
+(b)
+(c)
+(fSNonEmpty)
+)
+(RULES
+a -> b
+a -> c
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(a)
+(b)
+(c)
+)
+(RULES
+a -> b
+a -> c
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ a -> b
+ a -> c
+-> Vars:
+
+
+-> Rlps:
+ (rule: a -> b, id: 1, possubterms: a->[])
+ (rule: a -> c, id: 2, possubterms: a->[])
+
+-> Unifications:
+(R2 unifies with R1 at p: [], l: a, lp: a, sig: {}, l': a, r: c, r': b)
+
+-> Critical pairs info:
+<b,c>   =>  Not trivial, Overlay, Proper, NW0, N1
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ Not Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Maybe confluent
+
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(a)
+(b)
+(c)
+)
+(RULES
+a -> b
+a -> c
+)
+
+
+
+Critical Pairs:
+<b,c>   =>  Not trivial, Overlay, Proper, NW0, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs Distributor Processor:
+
+
+Problem 1: 
+Different Normal CP Terms Procedure:
+<b,c>   =>  Not trivial, Overlay, Proper, NW0, N1, Normal and not trivial cp
+
+The problem is not confluent.

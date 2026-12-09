@@ -1,0 +1,41 @@
+[
+  {
+    "file": "iwc2026.pdf",
+    "url": "https://iwc2026.github.io/documents/iwc2026_proceedings.pdf",
+    "kst": "2026-11-29T14:02:00.869541+09:00",
+    "status": 200,
+    "final_url": "https://iwc2026.github.io/documents/iwc2026_proceedings.pdf",
+    "bytes": 1924946,
+    "sha256": "5f50952f7fdd8f9de7a5d0a3ffe32407999b96dcb55df45d94a4e9893cca4ecf"
+  },
+  {
+    "file": "crest-usage.txt",
+    "url": "https://jonas.schoepf.me/crest/sources/crest-cr-usage.txt",
+    "kst": "2026-11-29T14:02:00.870735+09:00",
+    "status": 200,
+    "final_url": "https://jonas.schoepf.me/crest/sources/crest-cr-usage.txt",
+    "bytes": 2700,
+    "sha256": "379110606a832e1b449ed33df8f40014e5f717416212a7c6e0b15a6c89b46e0b"
+  },
+  {
+    "file": "confident-benchmarks.html",
+    "url": "http://zenon.dsic.upv.es/confident/benchmarks.html",
+    "kst": "2026-11-29T14:02:00.871186+09:00",
+    "status": 200,
+    "final_url": "http://zenon.dsic.upv.es/confident/benchmarks.html",
+    "bytes": 8878,
+    "sha256": "8bc7f2f109a1fdade9c110ce143a710c648b24d35af776c3f6691f7bd2aa68b2"
+  },
+  {
+    "file": "concon.html",
+    "url": "https://cl-informatik.uibk.ac.at/software/concon",
+    "kst": "2026-11-29T14:02:01.396767+09:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "crc3.pdf",
+    "url": "https://maude.lcc.uma.es/CRChC/files/crc3.pdf",
+    "kst": "2026-11-29T14:02:01.437565+09:00",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+  }
+]

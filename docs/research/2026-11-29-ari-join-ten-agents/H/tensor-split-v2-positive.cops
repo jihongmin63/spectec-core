@@ -1,0 +1,9 @@
+(CONDITIONTYPE JOIN)
+(VAR x)
+(RULES
+  a -> b
+  a -> c
+  isA(c) -> tt
+  b -> c | pair(isA(x),b) == pair(tt,x)
+  b -> c
+)

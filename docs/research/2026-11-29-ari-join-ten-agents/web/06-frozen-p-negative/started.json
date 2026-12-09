@@ -1,0 +1,14 @@
+{
+  "case": "p-relational-negative",
+  "source_path": "A/p-relational-negative.cops",
+  "label": "06-frozen-p-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:51:56.552048+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "2709b21adfcaf47b5665789091d80a4791ed434cb7d3a9101b76b431ee79c188",
+  "ari_sha256": "29e70ca7968ddc0794feffac383c94085122057773357b63ec08c82ca995165e"
+}

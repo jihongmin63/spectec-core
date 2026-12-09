@@ -1,0 +1,62 @@
+[
+  {
+    "case": "join-positive",
+    "tool": "CR/2025/CTRS/CO3",
+    "started_kst": "2026-11-28T22:25:57.303011+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.393,
+    "status": 200,
+    "verdict": "YES",
+    "service_time": "0.02s"
+  },
+  {
+    "case": "join-positive",
+    "tool": "CR/2025/CTRS/CONFident",
+    "started_kst": "2026-11-28T22:25:58.696326+09:00",
+    "timeout_s": 5,
+    "wall_s": 3.708,
+    "status": 200,
+    "verdict": "YES",
+    "service_time": "2.10s"
+  },
+  {
+    "case": "join-negative",
+    "tool": "CR/2025/CTRS/CO3",
+    "started_kst": "2026-11-28T22:26:02.404531+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.071,
+    "status": 200,
+    "verdict": "MAYBE",
+    "service_time": "0.02s"
+  },
+  {
+    "case": "join-negative",
+    "tool": "CR/2025/CTRS/CONFident",
+    "started_kst": "2026-11-28T22:26:03.475261+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.383,
+    "status": 200,
+    "verdict": "NO",
+    "service_time": "0.06s"
+  },
+  {
+    "case": "extra-variable-negative",
+    "tool": "CR/2025/CTRS/CO3",
+    "started_kst": "2026-11-28T22:26:04.858578+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.383,
+    "status": 200,
+    "verdict": "NO",
+    "service_time": "0.02s"
+  },
+  {
+    "case": "extra-variable-negative",
+    "tool": "CR/2025/CTRS/CONFident",
+    "started_kst": "2026-11-28T22:26:06.242154+09:00",
+    "timeout_s": 5,
+    "wall_s": 1.951,
+    "status": 200,
+    "verdict": "NO",
+    "service_time": "0.09s"
+  }
+]

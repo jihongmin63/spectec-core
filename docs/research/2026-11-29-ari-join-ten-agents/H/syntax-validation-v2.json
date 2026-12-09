@@ -1,0 +1,33 @@
+{
+  "recorded_kst": "2026-11-29T16:05:12.366746+09:00",
+  "scope": "existing syntax_audit.verify only, not a semantic checker",
+  "original_files_preserved": true,
+  "correction": "original positive ARI appended b->c; COPS prepended same rule. v2 uses exact common sequence.",
+  "checks": [
+    {
+      "case": "negative",
+      "audit": {
+        "ari": "H/tensor-split-v2-negative.ari",
+        "cops": "H/tensor-split-v2-negative.cops",
+        "rules": 4,
+        "ari_sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc",
+        "cops_sha256": "2c540a5579513915b2e44dee87f46bf07e67c138430216645db3935510367419"
+      },
+      "ari_sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc",
+      "cops_sha256": "2c540a5579513915b2e44dee87f46bf07e67c138430216645db3935510367419"
+    },
+    {
+      "case": "positive",
+      "audit": {
+        "ari": "H/tensor-split-v2-positive.ari",
+        "cops": "H/tensor-split-v2-positive.cops",
+        "rules": 5,
+        "ari_sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4",
+        "cops_sha256": "2983840edfccb2455e235f03162ad9b27227015e5716e65b4bd5c6a4b1dab38a"
+      },
+      "ari_sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4",
+      "cops_sha256": "2983840edfccb2455e235f03162ad9b27227015e5716e65b4bd5c6a4b1dab38a"
+    }
+  ],
+  "external_runs": 0
+}

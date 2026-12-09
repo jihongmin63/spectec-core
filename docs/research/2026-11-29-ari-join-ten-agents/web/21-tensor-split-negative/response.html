@@ -1,0 +1,786 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(fSNonEmpty)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+a -&gt; b
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+a -&gt; c
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 x)
+(STRATEGY CONTEXTSENSITIVE
+(a)
+(b)
+(isA 1)
+(c)
+(fSNonEmpty)
+(pair 1 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+]
+
+Infeasibility Conditions:
+pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4186540 was started by www-data on zenon,
+Sun Nov 29 07:09:03 2026
+The command was "./prover9 -f /tmp/prover94186531-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94186531-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(isA(x1),isA(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence).
+-&gt;_s0(a,b) # label(replacement).
+-&gt;_s0(a,c) # label(replacement).
+-&gt;*&lt;-_s0(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;_s0(b,c) # label(replacement).
+-&gt;_s0(isA(c),tt) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(isA(x1),isA(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-_s0(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;_s0(b,c) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+-&gt;_s0(a,b) # label(replacement).  [assumption].
+-&gt;_s0(a,c) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) | -&gt;_s0(b,c) # label(replacement).  [clausify(4)].
+-&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+--&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+8 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+9 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) | -&gt;_s0(b,c) # label(replacement).  [clausify(4)].
+Derived: --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y) | -&gt;_s0(b,c).  [resolve(8,c,9,a)].
+10 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+Derived: --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ b, c, a, tt, pair, isA ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-1)
+  % clear(ordered_res).  % (HNE depth_diff=-1)
+  % set(ur_resolution).  % (HNE depth_diff=-1)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+kept:      12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+kept:      13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+kept:      14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+kept:      15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+kept:      16 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+kept:      17 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      18 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+kept:      19 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y) | -&gt;_s0(b,c).  [resolve(8,c,9,a)].
+kept:      20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+16 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+17 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+18 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=10): 12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=3): 14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+
+given #5 (I,wt=3): 15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+
+given #6 (I,wt=4): 16 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+
+given #7 (I,wt=3): 17 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #8 (I,wt=9): 18 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+
+given #9 (I,wt=11): 20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+given #10 (A,wt=7): 21 -&gt;_s0(pair(x,a),pair(x,b)).  [ur(13,a,14,a)].
+
+given #11 (F,wt=8): 34 --&gt;*_s0(pair(tt,x),pair(isA(x),b)).  [resolve(20,a,17,a)].
+
+given #12 (F,wt=8): 36 --&gt;*_s0(pair(isA(x),b),pair(tt,x)).  [resolve(20,b,17,a)].
+
+given #13 (F,wt=8): 42 --&gt;_s0(pair(tt,x),pair(isA(x),b)).  [ur(18,b,17,a,c,34,a)].
+
+given #14 (F,wt=4): 46 --&gt;_s0(tt,isA(b)).  [resolve(42,a,12,b)].
+
+given #15 (T,wt=3): 31 -&gt;*_s0(a,c).  [ur(18,a,15,a,b,17,a)].
+
+given #16 (T,wt=3): 32 -&gt;*_s0(a,b).  [ur(18,a,14,a,b,17,a)].
+
+given #17 (T,wt=4): 30 -&gt;*_s0(isA(c),tt).  [ur(18,a,16,a,b,17,a)].
+
+given #18 (T,wt=5): 23 -&gt;_s0(isA(a),isA(b)).  [ur(11,a,14,a)].
+
+given #19 (A,wt=7): 22 -&gt;_s0(pair(a,x),pair(b,x)).  [ur(12,a,14,a)].
+
+given #20 (F,wt=8): 43 --&gt;*_s0(pair(tt,b),pair(isA(a),b)).  [ur(18,a,21,a,c,34,a)].
+
+given #21 (F,wt=8): 45 --&gt;_s0(pair(isA(x),b),pair(tt,x)).  [ur(18,b,17,a,c,36,a)].
+
+given #22 (F,wt=4): 57 --&gt;_s0(isA(b),tt).  [resolve(45,a,12,b)].
+
+given #23 (F,wt=8): 56 --&gt;_s0(pair(tt,b),pair(isA(a),b)).  [ur(18,b,17,a,c,43,a)].
+
+given #24 (T,wt=5): 26 -&gt;_s0(isA(a),isA(c)).  [ur(11,a,15,a)].
+
+given #25 (T,wt=4): 59 -&gt;*_s0(isA(a),tt).  [ur(18,a,26,a,b,30,a)].
+
+given #26 (T,wt=5): 47 -&gt;*_s0(isA(a),isA(b)).  [ur(18,a,23,a,b,17,a)].
+
+given #27 (T,wt=5): 60 -&gt;*_s0(isA(a),isA(c)).  [ur(18,a,26,a,b,17,a)].
+
+given #28 (A,wt=7): 24 -&gt;_s0(pair(x,a),pair(x,c)).  [ur(13,a,15,a)].
+
+given #29 (F,wt=4): 58 --&gt;_s0(tt,isA(a)).  [resolve(56,a,12,b)].
+
+given #30 (F,wt=8): 68 --&gt;*_s0(pair(tt,c),pair(isA(a),b)).  [ur(18,a,24,a,c,34,a)].
+
+given #31 (F,wt=8): 70 --&gt;_s0(pair(tt,c),pair(isA(a),b)).  [ur(18,b,17,a,c,68,a)].
+
+given #32 (F,wt=11): 41 --&gt;_s0(pair(tt,x),y) | --&gt;*_s0(y,pair(isA(x),b)).  [resolve(34,a,18,c)].
+
+given #33 (T,wt=6): 29 -&gt;_s0(isA(isA(c)),isA(tt)).  [ur(11,a,16,a)].
+
+given #34 (T,wt=6): 74 -&gt;*_s0(isA(isA(c)),isA(tt)).  [ur(18,a,29,a,b,17,a)].
+
+given #35 (T,wt=7): 25 -&gt;_s0(pair(a,x),pair(c,x)).  [ur(12,a,15,a)].
+
+given #36 (T,wt=7): 37 -&gt;*_s0(pair(x,a),pair(x,b)).  [ur(18,a,21,a,b,17,a)].
+
+given #37 (A,wt=8): 27 -&gt;_s0(pair(x,isA(c)),pair(x,tt)).  [ur(13,a,16,a)].
+
+given #38 (F,wt=8): 82 --&gt;_s0(pair(tt,x),pair(isA(x),a)).  [resolve(37,a,41,b)].
+
+given #39 (F,wt=8): 83 --&gt;*_s0(pair(isA(a),b),pair(tt,b)).  [resolve(37,a,20,b)].
+
+given #40 (F,wt=8): 86 --&gt;_s0(pair(tt,c),pair(isA(a),a)).  [ur(18,b,37,a,c,68,a)].
+
+given #41 (F,wt=8): 87 --&gt;_s0(pair(tt,b),pair(isA(a),a)).  [ur(18,b,37,a,c,43,a)].
+
+given #42 (T,wt=7): 50 -&gt;_s0(isA(isA(a)),isA(isA(b))).  [ur(11,a,23,a)].
+
+given #43 (T,wt=7): 51 -&gt;*_s0(pair(a,x),pair(b,x)).  [ur(18,a,22,a,b,17,a)].
+
+given #44 (T,wt=7): 63 -&gt;_s0(isA(isA(a)),isA(isA(c))).  [ur(11,a,26,a)].
+
+given #45 (T,wt=6): 102 -&gt;*_s0(isA(isA(a)),isA(tt)).  [ur(18,a,63,a,b,74,a)].
+
+given #46 (A,wt=8): 28 -&gt;_s0(pair(isA(c),x),pair(tt,x)).  [ur(12,a,16,a)].
+
+given #47 (F,wt=7): 112 --&gt;*_s0(pair(tt,b),pair(tt,c)).  [ur(18,a,28,a,c,36,a)].
+
+given #48 (F,wt=7): 114 --&gt;_s0(pair(tt,b),pair(tt,c)).  [ur(18,b,17,a,c,112,a)].
+
+given #49 (F,wt=3): 115 --&gt;_s0(b,c).  [resolve(114,a,13,b)].
+
+given #50 (F,wt=8): 88 --&gt;_s0(pair(isA(b),b),pair(tt,a)).  [ur(18,b,37,a,c,36,a)].
+
+given #51 (T,wt=7): 64 -&gt;*_s0(pair(x,a),pair(x,c)).  [ur(18,a,24,a,b,17,a)].
+
+given #52 (T,wt=7): 78 -&gt;*_s0(pair(a,x),pair(c,x)).  [ur(18,a,25,a,b,17,a)].
+
+given #53 (T,wt=7): 84 -&gt;*_s0(pair(a,a),pair(c,b)).  [ur(18,a,25,a,b,37,a)].
+
+given #54 (T,wt=7): 85 -&gt;*_s0(pair(a,a),pair(b,b)).  [ur(18,a,22,a,b,37,a)].
+
+given #55 (A,wt=14): 33 --&gt;*_s0(pair(tt,x),y) | --&gt;_s0(pair(isA(x),b),z) | --&gt;*_s0(z,y).  [resolve(20,a,18,c)].
+
+given #56 (F,wt=7): 119 --&gt;_s0(pair(tt,b),pair(tt,a)).  [ur(18,b,64,a,c,112,a)].
+
+given #57 (F,wt=3): 145 --&gt;_s0(b,a).  [resolve(119,a,13,b)].
+
+given #58 (F,wt=7): 143 --&gt;*_s0(pair(tt,c),pair(tt,b)).  [ur(33,b,28,a,c,17,a)].
+
+given #59 (F,wt=7): 147 --&gt;_s0(pair(tt,c),pair(tt,a)).  [ur(18,b,37,a,c,143,a)].
+
+given #60 (T,wt=7): 96 -&gt;*_s0(isA(isA(a)),isA(isA(b))).  [ur(18,a,50,a,b,17,a)].
+
+given #61 (T,wt=7): 101 -&gt;*_s0(pair(a,a),pair(b,c)).  [ur(18,a,24,a,b,51,a)].
+
+given #62 (T,wt=7): 103 -&gt;*_s0(isA(isA(a)),isA(isA(c))).  [ur(18,a,63,a,b,17,a)].
+
+given #63 (T,wt=7): 118 -&gt;*_s0(pair(a,a),pair(c,c)).  [ur(18,a,25,a,b,64,a)].
+
+given #64 (A,wt=14): 35 --&gt;*_s0(pair(isA(x),b),y) | --&gt;_s0(pair(tt,x),z) | --&gt;*_s0(z,y).  [resolve(20,b,18,c)].
+
+given #65 (F,wt=3): 149 --&gt;_s0(c,a).  [resolve(147,a,13,b)].
+
+given #66 (F,wt=7): 148 --&gt;_s0(pair(tt,c),pair(tt,b)).  [ur(18,b,17,a,c,143,a)].
+
+given #67 (F,wt=3): 180 --&gt;_s0(c,b).  [resolve(148,a,13,b)].
+
+given #68 (F,wt=8): 95 --&gt;_s0(pair(isA(a),b),pair(tt,b)).  [ur(18,b,17,a,c,83,a)].
+
+given #69 (T,wt=8): 77 -&gt;_s0(isA(isA(isA(c))),isA(isA(tt))).  [ur(11,a,29,a)].
+
+given #70 (T,wt=8): 90 -&gt;*_s0(pair(x,isA(c)),pair(x,tt)).  [ur(18,a,27,a,b,17,a)].
+
+given #71 (T,wt=8): 100 -&gt;*_s0(pair(a,isA(c)),pair(b,tt)).  [ur(18,a,27,a,b,51,a)].
+
+given #72 (T,wt=8): 107 -&gt;*_s0(pair(isA(c),a),pair(tt,b)).  [ur(18,a,28,a,b,37,a)].
+
+given #73 (A,wt=11): 38 -&gt;_s0(pair(x,pair(y,a)),pair(x,pair(y,b))).  [ur(13,a,21,a)].
+
+given #74 (F,wt=4): 181 --&gt;_s0(isA(a),tt).  [resolve(95,a,12,b)].
+
+given #75 (F,wt=8): 116 --&gt;*_s0(pair(isA(a),b),pair(tt,c)).  [resolve(64,a,20,b)].
+
+given #76 (F,wt=8): 120 --&gt;_s0(pair(isA(c),b),pair(tt,a)).  [ur(18,b,64,a,c,36,a)].
+
+given #77 (F,wt=8): 144 --&gt;_s0(pair(isA(a),b),pair(tt,c)).  [ur(33,a,64,a,c,17,a)].
+
+given #78 (T,wt=8): 108 -&gt;*_s0(pair(isA(c),x),pair(tt,x)).  [ur(18,a,28,a,b,17,a)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds.
+% Length of proof is 25.
+% Level of proof is 4.
+% Maximum clause weight is 14.000.
+% Given clauses 78.
+
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(isA(x1),isA(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal) # label(non_clause) # label(goal).  [goal].
+8 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+10 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+16 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+17 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+18 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+21 -&gt;_s0(pair(x,a),pair(x,b)).  [ur(13,a,14,a)].
+26 -&gt;_s0(isA(a),isA(c)).  [ur(11,a,15,a)].
+28 -&gt;_s0(pair(isA(c),x),pair(tt,x)).  [ur(12,a,16,a)].
+33 --&gt;*_s0(pair(tt,x),y) | --&gt;_s0(pair(isA(x),b),z) | --&gt;*_s0(z,y).  [resolve(20,a,18,c)].
+37 -&gt;*_s0(pair(x,a),pair(x,b)).  [ur(18,a,21,a,b,17,a)].
+62 -&gt;_s0(pair(isA(a),x),pair(isA(c),x)).  [ur(12,a,26,a)].
+108 -&gt;*_s0(pair(isA(c),x),pair(tt,x)).  [ur(18,a,28,a,b,17,a)].
+212 $F.  [ur(33,a,37,a,c,108,a),unit_del(a,62)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=78. Generated=275. Kept=201. proofs=1.
+Usable=78. Sos=117. Demods=0. Limbo=5, Disabled=14. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=73. Back_subsumed=1.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=541. Nonunit_bsub_feature_tests=464.
+Megabytes=0.31.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4186540 exit (max_proofs) Sun Nov 29 07:09:03 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+isA(c) -&gt; tt
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs CProcedure:
+-&gt; Rules:
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+-&gt; Vars:
+"x"
+
+-&gt; Rlps:
+crule: a -&gt; b, id: 1, possubterms: a-&gt; []
+crule: a -&gt; c, id: 2, possubterms: a-&gt; []
+crule: b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x), id: 3, possubterms: b-&gt; []
+crule: isA(c) -&gt; tt, id: 4, possubterms: isA(c)-&gt; [], c-&gt; [1]
+
+-&gt; Unifications:
+R2 unifies with  R1 at  p: [], l: a, lp: a, conds: {}, sig: {}, l': a, r: c, r': b
+
+-&gt; Critical pairs info:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N1
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Critical Pairs Distributor Procedure
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Infeasible Convergence No Conditions CCP Procedure:
+Infeasible convergence?
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 x z0)
+(STRATEGY CONTEXTSENSITIVE
+(a)
+(b)
+(isA 1)
+(c)
+(fSNonEmpty)
+(pair 1 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+]
+
+Infeasibility Conditions:
+b -&gt;* z0, c -&gt;* z0
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4186583 was started by www-data on zenon,
+Sun Nov 29 07:09:03 2026
+The command was "./mace4 -c -f /tmp/mace44186559-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44186559-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(isA(x1),isA(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence).
+-&gt;*&lt;-(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;(b,c) # label(replacement).
+-&gt;(isA(c),tt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x4 (-&gt;*(b,x4) & -&gt;*(c,x4))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(isA(x1),isA(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;(b,c) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x4 (-&gt;*(b,x4) & -&gt;*(c,x4))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(isA(x),isA(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(pair(x,z),pair(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(pair(z,x),pair(z,y)) # label(congruence).
+--&gt;*&lt;-(pair(isA(x),b),pair(tt,x)) | -&gt;(b,c) # label(replacement).
+-&gt;(isA(c),tt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*(b,x) | --&gt;*(c,x) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(b, [ 0 ]),
+
+        function(c, [ 1 ]),
+
+        function(tt, [ 0 ]),
+
+        function(isA(_), [ 1, 0 ]),
+
+        function(pair(_,_), [
+			   0, 1,
+			   1, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=43, kept=38.
+Selections=6, assignments=8, propagations=16, current_models=1.
+Rewrite_terms=72, rewrite_bools=58, indexes=14.
+Rules_from_neg_clauses=4, cross_offs=4.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4186583 exit (max_models) Sun Nov 29 07:09:03 2026
+The process finished Sun Nov 29 07:09:03 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+b = 0.
+
+c = 1.
+
+tt = 0.
+
+isA(0) = 1.
+isA(1) = 0.
+
+pair(0,0) = 0.
+pair(0,1) = 1.
+pair(1,0) = 1.
+pair(1,1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+The problem is not confluent.

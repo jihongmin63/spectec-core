@@ -1,0 +1,23 @@
+{
+  "case": "binder-control-positive-unfolded",
+  "tool": "CR/2025/CTRS/CONFident",
+  "budget_s": 5,
+  "started_kst": "2026-11-29T00:01:30.161314+09:00",
+  "input_sha256": "ca8a4af22702bff927950489fe4db39c97faf38d9e1b58630af993e2cbffb072",
+  "policy": "UNVERIFIED-TOOL; target only; no source YES promotion",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sat, 28 Nov 2026 15:01:37 GMT",
+    "Server": "Warp/3.4.7",
+    "Strict-Transport-Security": "max-age=31556926",
+    "Content-Length": "1253",
+    "Content-Type": "text/html; charset=utf-8",
+    "Vary": "Accept-Encoding",
+    "Connection": "close"
+  },
+  "verdict": "Unknown",
+  "service_time": "6.00s",
+  "raw_nonempty": false,
+  "wall_s": 7.086,
+  "ended_kst": "2026-11-29T00:01:37.246916+09:00"
+}

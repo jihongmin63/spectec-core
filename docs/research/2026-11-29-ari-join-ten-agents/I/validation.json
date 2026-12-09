@@ -1,0 +1,42 @@
+{
+  "created_kst": "2026-11-29T16:06:23.483032+09:00",
+  "purpose": "Syntax/arity and existing converter equality only; no semantic checker or network execution",
+  "pairs": [
+    {
+      "case": "alpha-identity0",
+      "rules": 28,
+      "ari_sha256": "38755320a431b6a00f44926c6eff5a50bfd52488e4274b074c03e2a5778e7f8b",
+      "cops_sha256": "be68b2ff08590cf9ff2003ab81e4eacf94753d8c93327c5ac853343965fef609",
+      "arity_and_syntax_conversion": "PASS",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "case": "alpha-u",
+      "rules": 28,
+      "ari_sha256": "89cb06c31a15b33f24b3addff38d0f6a412984920663a66981226eaffde0d5dd",
+      "cops_sha256": "a83f95354caa35dc2e2b44225f774e4edd393166394182fd5d648299daaa31fe",
+      "arity_and_syntax_conversion": "PASS",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "case": "mutual-cycle-negative",
+      "rules": 4,
+      "ari_sha256": "6987e6d373fbbee126625e187c5567cbb4a6a34783a9d6e69b9db8394ec971c4",
+      "cops_sha256": "87cd76de9f99092eb854f25f25436814780df22ce1a9c42abb63f68ecd4182f7",
+      "arity_and_syntax_conversion": "PASS",
+      "external_verdict": "NOT-RUN"
+    },
+    {
+      "case": "mutual-cycle-positive",
+      "rules": 5,
+      "ari_sha256": "1f7329a55981ee9ea56494f525d8b60d9f590477171d6236fb09421a23cc7aeb",
+      "cops_sha256": "32e16cce8fb19c7a8a913175ad7ee0f4f89d3d8f9738f5d15570d9aef03a9cf2",
+      "arity_and_syntax_conversion": "PASS",
+      "external_verdict": "NOT-RUN"
+    }
+  ],
+  "mutual_cycle_single_added_rule": true,
+  "new_checker_implemented": false,
+  "external_requests": 0,
+  "head": "2b913d6c032afd066f09c42a76ef9a21396b4b58"
+}

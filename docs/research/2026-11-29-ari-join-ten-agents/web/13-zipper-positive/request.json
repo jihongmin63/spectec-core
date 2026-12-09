@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR C X)\n(RULES\n  at(C,qf(X)) -> at(ff(C),X)\n  at(ff(C),X) -> at(C,qf(X))\n  at(C,qg(X)) -> at(fg(C),X)\n  at(fg(C),X) -> at(C,qg(X))\n  at(C,qh(X)) -> at(fh(C),X)\n  at(fh(C),X) -> at(C,qh(X))\n  at(C,qk(X)) -> at(fk(C),X)\n  at(fk(C),X) -> at(C,qk(X))\n  at(C,qg(qa)) -> at(C,qb)\n  at(C,qh(qb)) -> at(C,qa)\n  at(C,qf(qg(qa))) -> at(C,qp)\n  at(C,qf(qb)) -> at(C,qq)\n  at(hole,qg(qa)) -> at(hole,qb)\n  at(C,qp) -> at(C,qq)\n)\n",
+  "txtTimeout": "120"
+}

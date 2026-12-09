@@ -1,0 +1,53 @@
+{
+  "step_fragment_queries_passed": 17,
+  "audited_kst": "2026-11-29T00:06:46.242902+09:00",
+  "preserved_existing_files": 97,
+  "changed_existing_files": [],
+  "remote_requests": 54,
+  "remote_runs_serial": true,
+  "tool_counts": {
+    "CR/2025/CTRS/CO3": 27,
+    "CR/2025/CTRS/CONFident": 27
+  },
+  "all_result_counts": {
+    "MAYBE": 24,
+    "Unknown": 25,
+    "NO": 3,
+    "YES": 2
+  },
+  "translation_result_counts": {
+    "MAYBE": 23,
+    "Unknown": 25,
+    "NO": 2
+  },
+  "static_fragment_queries_passed": 20,
+  "parse_corrections": [
+    {
+      "file": "binder-negative-relational-CONFident.result.json",
+      "recorded": "UNPARSED",
+      "html_verdict": "Unknown",
+      "reason": "initial parser did not allow the service Timeout annotation span"
+    },
+    {
+      "file": "binder-positive-relational-CONFident.result.json",
+      "recorded": "UNPARSED",
+      "html_verdict": "Unknown",
+      "reason": "initial parser did not allow the service Timeout annotation span"
+    },
+    {
+      "file": "split-negative-relational-CONFident.result.json",
+      "recorded": "UNPARSED",
+      "html_verdict": "Unknown",
+      "reason": "initial parser did not allow the service Timeout annotation span"
+    },
+    {
+      "file": "split-positive-relational-CONFident.result.json",
+      "recorded": "UNPARSED",
+      "html_verdict": "Unknown",
+      "reason": "initial parser did not allow the service Timeout annotation span"
+    }
+  ],
+  "first_started_kst": "2026-11-28T23:54:28.383791+09:00",
+  "last_ended_kst": "2026-11-29T00:01:45.699086+09:00",
+  "qualified_success_candidates": 0
+}

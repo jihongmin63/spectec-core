@@ -1,0 +1,3438 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 new u0 x z)
+(REPLACEMENT-MAP
+(Pidok 1)
+(PisB 1)
+(Pstep 1, 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR new u0 x z)
+(REPLACEMENT-MAP
+(Pidok 1)
+(PisB 1)
+(Pstep 1, 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0 x)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pidok(x) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4175653 was started by www-data on zenon,
+Sun Nov 29 05:56:14 2026
+The command was "./prover9 -f /tmp/prover94175644-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94175644-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;_s0(probe,good) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x6 -&gt;*&lt;-_s0(Pidok(x6),Ptt)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+17 -&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(Pidok(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+--&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+--&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+--&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+--&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+--&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+-&gt;_s0(probe,good) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) # label(goal).  [deny(20)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+22 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+23 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+24 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+25 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+26 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+27 --&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+28 --&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+29 --&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+30 --&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+Derived: --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+31 --&gt;*&lt;-_s0(Pidok(x),Ptt) # label(goal).  [deny(20)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ Ptt, probe, Pqd, bad, good, Piz, Pstep, Pqp, PisB, Pidok, PvarB, Prun, Pisu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+kept:      33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+kept:      34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+kept:      35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+kept:      36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+kept:      37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+kept:      38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+kept:      39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+kept:      40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+kept:      41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+kept:      42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+kept:      43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+kept:      45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+kept:      46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+kept:      47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+kept:      48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+kept:      49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+kept:      50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+kept:      51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+kept:      52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+kept:      53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+kept:      54 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+54 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=10): 35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=8): 36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+
+given #6 (I,wt=8): 37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+
+given #7 (I,wt=8): 38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+
+given #8 (I,wt=8): 39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+
+given #9 (I,wt=4): 40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+
+given #10 (I,wt=4): 41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+
+given #11 (I,wt=3): 42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+
+given #12 (I,wt=3): 43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #13 (I,wt=9): 44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+
+given #14 (I,wt=12): 46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+
+given #15 (I,wt=15): 48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+
+given #16 (I,wt=13): 49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+
+given #17 (I,wt=14): 50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+
+given #18 (I,wt=14): 51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+
+given #19 (I,wt=12): 52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+
+given #20 (I,wt=14): 53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+
+given #21 (I,wt=7): 54 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.00 (+ 0.00) seconds.
+% Length of proof is 12.
+% Level of proof is 4.
+% Maximum clause weight is 9.000.
+% Given clauses 21.
+
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(Pidok(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+31 --&gt;*&lt;-_s0(Pidok(x),Ptt) # label(goal).  [deny(20)].
+40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+54 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+81 -&gt;*_s0(Pidok(Piz),Ptt).  [ur(44,a,40,a,b,43,a)].
+85 --&gt;*_s0(Pidok(x),Ptt).  [resolve(54,b,43,a)].
+86 $F.  [resolve(85,a,81,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=21. Generated=54. Kept=54. proofs=1.
+Usable=21. Sos=27. Demods=0. Limbo=3, Disabled=36. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=0. Back_subsumed=2.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=5. Nonunit_bsub_feature_tests=25.
+Megabytes=0.17.
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4175653 exit (max_proofs) Sun Nov 29 05:56:14 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+Pidok(Piz) -&gt; Ptt
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+PisB(Pqd) -&gt; Ptt
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0 u0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+PisB(u0) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4175675 was started by www-data on zenon,
+Sun Nov 29 05:56:14 2026
+The command was "./prover9 -f /tmp/prover94175666-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94175666-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;_s0(probe,good) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+17 -&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+--&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+--&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+--&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+--&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+--&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+-&gt;_s0(probe,good) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+22 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+23 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+24 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+25 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+26 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+27 --&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+28 --&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+29 --&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+30 --&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+Derived: --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+31 --&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ Ptt, probe, Pqd, bad, good, Piz, Pstep, Pqp, PisB, Pidok, PvarB, Prun, Pisu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+kept:      33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+kept:      34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+kept:      35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+kept:      36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+kept:      37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+kept:      38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+kept:      39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+kept:      40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+kept:      41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+kept:      42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+kept:      43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+kept:      45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+kept:      46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+kept:      47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+kept:      48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+kept:      49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+kept:      50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+kept:      51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+kept:      52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+kept:      53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+kept:      54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=10): 35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=8): 36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+
+given #6 (I,wt=8): 37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+
+given #7 (I,wt=8): 38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+
+given #8 (I,wt=8): 39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+
+given #9 (I,wt=4): 40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+
+given #10 (I,wt=4): 41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+
+given #11 (I,wt=3): 42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+
+given #12 (I,wt=3): 43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #13 (I,wt=9): 44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+
+given #14 (I,wt=12): 45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+
+given #15 (I,wt=12): 47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+
+given #16 (I,wt=15): 48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+
+given #17 (I,wt=14): 50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+
+given #18 (I,wt=14): 51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+
+given #19 (I,wt=12): 52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+
+given #20 (I,wt=14): 53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+
+given #21 (I,wt=7): 54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.00 (+ 0.01) seconds.
+% Length of proof is 12.
+% Level of proof is 4.
+% Maximum clause weight is 9.000.
+% Given clauses 21.
+
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+31 --&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+80 -&gt;*_s0(PisB(Pqd),Ptt).  [ur(44,a,41,a,b,43,a)].
+85 --&gt;*_s0(PisB(x),Ptt).  [resolve(54,b,43,a)].
+86 $F.  [resolve(85,a,80,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=21. Generated=54. Kept=54. proofs=1.
+Usable=21. Sos=27. Demods=0. Limbo=3, Disabled=36. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=0. Back_subsumed=2.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=5. Nonunit_bsub_feature_tests=26.
+Megabytes=0.17.
+User_CPU=0.01, System_CPU=0.01, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4175675 exit (max_proofs) Sun Nov 29 05:56:14 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Rule remains
+Proof:
+ALREADY_CHECKED_FEASIBLE_CONDS
+
+CRule InfChecker Info:
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0 new u0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pstep(u0,new) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4175699 was started by www-data on zenon,
+Sun Nov 29 05:56:14 2026
+The command was "./prover9 -f /tmp/prover94175690-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94175690-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;_s0(probe,good) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x6 exists x7 -&gt;*&lt;-_s0(Pstep(x7,x6),Ptt)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+17 -&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 exists x7 -&gt;*&lt;-_s0(Pstep(x7,x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+--&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+--&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+--&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+--&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+--&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+-&gt;_s0(probe,good) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+--&gt;*&lt;-_s0(Pstep(x,y),Ptt) # label(goal).  [deny(20)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+22 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+23 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+24 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+25 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+26 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+27 --&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+28 --&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+29 --&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+30 --&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+Derived: --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+31 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) # label(goal).  [deny(20)].
+Derived: --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z).  [resolve(31,a,21,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ Ptt, probe, Pqd, bad, good, Piz, Pstep, Pqp, PisB, Pidok, PvarB, Prun, Pisu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+kept:      33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+kept:      34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+kept:      35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+kept:      36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+kept:      37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+kept:      38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+kept:      39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+kept:      40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+kept:      41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+kept:      42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+kept:      43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+kept:      45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+kept:      46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+kept:      47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+kept:      48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+kept:      49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+kept:      50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+kept:      51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+kept:      52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+kept:      53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+kept:      54 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z).  [resolve(31,a,21,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+54 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z).  [resolve(31,a,21,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.01 seconds.
+
+given #1 (I,wt=8): 32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=10): 35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=8): 36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+
+given #6 (I,wt=8): 37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+
+given #7 (I,wt=8): 38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+
+given #8 (I,wt=8): 39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+
+given #9 (I,wt=4): 40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+
+given #10 (I,wt=4): 41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+
+given #11 (I,wt=3): 42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+
+given #12 (I,wt=3): 43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #13 (I,wt=9): 44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+
+given #14 (I,wt=12): 45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+
+given #15 (I,wt=12): 46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+
+given #16 (I,wt=12): 47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+
+given #17 (I,wt=13): 49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+
+given #18 (I,wt=8): 54 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z).  [resolve(31,a,21,c)].
+
+given #19 (A,wt=6): 55 -&gt;_s0(PvarB(Pidok(Piz)),PvarB(Ptt)).  [ur(39,a,40,a)].
+
+given #20 (F,wt=5): 83 --&gt;*_s0(Ptt,Pstep(x,y)).  [resolve(54,a,43,a)].
+
+given #21 (F,wt=5): 85 --&gt;*_s0(Pstep(x,y),Ptt).  [resolve(54,b,43,a)].
+
+given #22 (F,wt=5): 96 --&gt;_s0(Ptt,Pstep(x,y)).  [ur(44,b,43,a,c,83,a)].
+
+given #23 (F,wt=5): 98 --&gt;_s0(Pstep(x,y),Ptt).  [ur(44,b,43,a,c,85,a)].
+
+given #24 (T,wt=3): 79 -&gt;*_s0(probe,good).  [ur(44,a,42,a,b,43,a)].
+
+given #25 (T,wt=4): 80 -&gt;*_s0(PisB(Pqd),Ptt).  [ur(44,a,41,a,b,43,a)].
+
+given #26 (T,wt=4): 81 -&gt;*_s0(Pidok(Piz),Ptt).  [ur(44,a,40,a,b,43,a)].
+
+given #27 (T,wt=5): 71 -&gt;_s0(PvarB(probe),PvarB(good)).  [ur(39,a,42,a)].
+
+given #28 (A,wt=6): 56 -&gt;_s0(Prun(Pidok(Piz)),Prun(Ptt)).  [ur(38,a,40,a)].
+
+given #29 (F,wt=6): 100 --&gt;_s0(Pstep(x,y),PisB(Pqd)).  [ur(44,b,80,a,c,85,a)].
+
+given #30 (F,wt=6): 103 --&gt;_s0(Pstep(x,y),Pidok(Piz)).  [ur(44,b,81,a,c,85,a)].
+
+given #31 (F,wt=7): 99 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [back_unit_del(49),unit_del(c,98)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds.
+% Length of proof is 17.
+% Level of proof is 6.
+% Maximum clause weight is 13.000.
+% Given clauses 31.
+
+13 -&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 exists x7 -&gt;*&lt;-_s0(Pstep(x7,x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+26 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+31 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) # label(goal).  [deny(20)].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+54 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z).  [resolve(31,a,21,c)].
+80 -&gt;*_s0(PisB(Pqd),Ptt).  [ur(44,a,41,a,b,43,a)].
+85 --&gt;*_s0(Pstep(x,y),Ptt).  [resolve(54,b,43,a)].
+98 --&gt;_s0(Pstep(x,y),Ptt).  [ur(44,b,43,a,c,85,a)].
+99 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [back_unit_del(49),unit_del(c,98)].
+122 $F.  [resolve(99,a,80,a),unit_del(a,43)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=31. Generated=93. Kept=90. proofs=1.
+Usable=29. Sos=54. Demods=0. Limbo=0, Disabled=41. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=2. Back_subsumed=6.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=1.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=6. Nonunit_bsub_feature_tests=54.
+Megabytes=0.22.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4175699 exit (max_proofs) Sun Nov 29 05:56:14 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0 z)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+PisB(z) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4175725 was started by www-data on zenon,
+Sun Nov 29 05:56:14 2026
+The command was "./prover9 -f /tmp/prover94175712-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94175712-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement).
+-&gt;_s0(probe,good) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;_s0(x2,y) -&gt; -&gt;_s0(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;_s0(x1,y) -&gt; -&gt;_s0(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;_s0(x1,y) -&gt; -&gt;_s0(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-_s0(PisB(x2),Ptt) -&gt; -&gt;_s0(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-_s0(Pidok(x3),Ptt) -&gt; -&gt;_s0(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-_s0(Pstep(x2,x1),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-_s0(PisB(x4),Ptt) -&gt; -&gt;_s0(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+17 -&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) -&gt; -&gt;_s0(probe,bad) # label(replacement) # label(non_clause).  [assumption].
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+--&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+--&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+--&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+--&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+--&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+-&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+-&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+--&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+--&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+--&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+--&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+-&gt;_s0(probe,good) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+--&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+22 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(Pidok(Pisu(x)),Ptt) # label(replacement).  [clausify(9)].
+23 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(PisB(Pqp(x)),Ptt) # label(replacement).  [clausify(10)].
+24 --&gt;*&lt;-_s0(Pidok(x),Ptt) | -&gt;_s0(PisB(PvarB(x)),Ptt) # label(replacement).  [clausify(11)].
+25 --&gt;*&lt;-_s0(Pstep(x,y),Ptt) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).  [clausify(12)].
+26 --&gt;*&lt;-_s0(PisB(x),Ptt) | -&gt;_s0(Pstep(Pqp(x),x),Ptt) # label(replacement).  [clausify(13)].
+27 --&gt;*&lt;-_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(14)].
+28 --&gt;*&lt;-_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(15)].
+29 --&gt;*&lt;-_s0(Pstep(Pqp(Ptt),Ptt),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(16)].
+30 --&gt;*&lt;-_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) | -&gt;_s0(probe,bad) # label(replacement).  [clausify(17)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+Derived: --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+Derived: --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+Derived: --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+31 --&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+Derived: --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ Ptt, probe, Pqd, bad, good, Piz, Pstep, Pqp, PisB, Pidok, PvarB, Prun, Pisu ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+kept:      33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+kept:      34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+kept:      35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+kept:      36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+kept:      37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+kept:      38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+kept:      39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+kept:      40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+kept:      41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+kept:      42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+kept:      43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+kept:      45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+kept:      46 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(Pqp(x)),Ptt).  [resolve(21,c,23,a)].
+kept:      47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+kept:      48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+kept:      49 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pstep(Pqp(x),x),Ptt).  [resolve(21,c,26,a)].
+kept:      50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+kept:      51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+kept:      52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+kept:      53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+kept:      54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.01 seconds.
+
+given #1 (I,wt=8): 32 --&gt;_s0(x,y) | -&gt;_s0(Pidok(x),Pidok(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 33 --&gt;_s0(x,y) | -&gt;_s0(PisB(x),PisB(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 34 --&gt;_s0(x,y) | -&gt;_s0(Pstep(x,z),Pstep(y,z)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=10): 35 --&gt;_s0(x,y) | -&gt;_s0(Pstep(z,x),Pstep(z,y)) # label(congruence).  [clausify(4)].
+
+given #5 (I,wt=8): 36 --&gt;_s0(x,y) | -&gt;_s0(Pisu(x),Pisu(y)) # label(congruence).  [clausify(5)].
+
+given #6 (I,wt=8): 37 --&gt;_s0(x,y) | -&gt;_s0(Pqp(x),Pqp(y)) # label(congruence).  [clausify(6)].
+
+given #7 (I,wt=8): 38 --&gt;_s0(x,y) | -&gt;_s0(Prun(x),Prun(y)) # label(congruence).  [clausify(7)].
+
+given #8 (I,wt=8): 39 --&gt;_s0(x,y) | -&gt;_s0(PvarB(x),PvarB(y)) # label(congruence).  [clausify(8)].
+
+given #9 (I,wt=4): 40 -&gt;_s0(Pidok(Piz),Ptt) # label(replacement).  [assumption].
+
+given #10 (I,wt=4): 41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+
+given #11 (I,wt=3): 42 -&gt;_s0(probe,good) # label(replacement).  [assumption].
+
+given #12 (I,wt=3): 43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #13 (I,wt=9): 44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+
+given #14 (I,wt=12): 45 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(Pidok(Pisu(x)),Ptt).  [resolve(21,c,22,a)].
+
+given #15 (I,wt=12): 47 --&gt;*_s0(Pidok(x),y) | --&gt;*_s0(Ptt,y) | -&gt;_s0(PisB(PvarB(x)),Ptt).  [resolve(21,c,24,a)].
+
+given #16 (I,wt=15): 48 --&gt;*_s0(Pstep(x,y),z) | --&gt;*_s0(Ptt,z) | -&gt;_s0(Pstep(Pqp(x),Pqp(y)),Ptt).  [resolve(21,c,25,a)].
+
+given #17 (I,wt=14): 50 --&gt;*_s0(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,27,a)].
+
+given #18 (I,wt=14): 51 --&gt;*_s0(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,28,a)].
+
+given #19 (I,wt=12): 52 --&gt;*_s0(Pstep(Pqp(Ptt),Ptt),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,29,a)].
+
+given #20 (I,wt=14): 53 --&gt;*_s0(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),x) | --&gt;*_s0(Ptt,x) | -&gt;_s0(probe,bad).  [resolve(21,c,30,a)].
+
+given #21 (I,wt=7): 54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds.
+% Length of proof is 12.
+% Level of proof is 4.
+% Maximum clause weight is 9.000.
+% Given clauses 21.
+
+18 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+19 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+20 (exists x6 -&gt;*&lt;-_s0(PisB(x6),Ptt)) # label(goal) # label(non_clause) # label(goal).  [goal].
+21 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(19)].
+31 --&gt;*&lt;-_s0(PisB(x),Ptt) # label(goal).  [deny(20)].
+41 -&gt;_s0(PisB(Pqd),Ptt) # label(replacement).  [assumption].
+43 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+44 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(18)].
+54 --&gt;*_s0(PisB(x),y) | --&gt;*_s0(Ptt,y).  [resolve(31,a,21,c)].
+80 -&gt;*_s0(PisB(Pqd),Ptt).  [ur(44,a,41,a,b,43,a)].
+85 --&gt;*_s0(PisB(x),Ptt).  [resolve(54,b,43,a)].
+86 $F.  [resolve(85,a,80,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=21. Generated=54. Kept=54. proofs=1.
+Usable=21. Sos=27. Demods=0. Limbo=3, Disabled=36. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=0. Back_subsumed=2.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=5. Nonunit_bsub_feature_tests=26.
+Megabytes=0.17.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4175725 exit (max_proofs) Sun Nov 29 05:56:14 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pstep(Pqp(PisB(Pqd)),PisB(Pqd)) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4175750 was started by www-data on zenon,
+Sun Nov 29 05:56:14 2026
+The command was "./mace4 -c -f /tmp/mace44175736-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44175736-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Prun(x1),Prun(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;(x1,y) -&gt; -&gt;(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+15 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(Pidok(x),Pidok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PisB(x),PisB(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(x,z),Pstep(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(z,x),Pstep(z,y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pisu(x),Pisu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pqp(x),Pqp(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Prun(x),Prun(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PvarB(x),PvarB(y)) # label(congruence).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(Pidok(Pisu(x)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(PisB(Pqp(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(PisB(PvarB(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pstep(x,y),Ptt) | -&gt;(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(Pstep(Pqp(x),x),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(Pstep(Pqp(PisB(Pqd)),PisB(Pqd)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(Ptt, [ 0 ]),
+
+        function(Piz, [ 0 ]),
+
+        function(Pqd, [ 1 ]),
+
+        function(Prun(_), [ 0, 0 ]),
+
+        function(PvarB(_), [ 1, 0 ]),
+
+        function(Pidok(_), [ 0, 1 ]),
+
+        function(PisB(_), [ 1, 0 ]),
+
+        function(Pisu(_), [ 0, 0 ]),
+
+        function(Pqp(_), [ 0, 1 ]),
+
+        function(Pstep(_,_), [
+			   1, 0,
+			   0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.03 seconds).
+Ground clauses: seen=73, kept=68.
+Selections=5873, assignments=11733, propagations=8718, current_models=1.
+Rewrite_terms=114125, rewrite_bools=70721, indexes=25868.
+Rules_from_neg_clauses=5769, cross_offs=5769.
+
+============================== end of statistics =====================
+
+User_CPU=0.03, System_CPU=0.01, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4175750 exit (max_models) Sun Nov 29 05:56:14 2026
+The process finished Sun Nov 29 05:56:14 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+Ptt = 0.
+
+Piz = 0.
+
+Pqd = 1.
+
+Prun(0) = 0.
+Prun(1) = 0.
+
+PvarB(0) = 1.
+PvarB(1) = 0.
+
+Pidok(0) = 0.
+Pidok(1) = 1.
+
+PisB(0) = 1.
+PisB(1) = 0.
+
+Pisu(0) = 0.
+Pisu(1) = 0.
+
+Pqp(0) = 0.
+Pqp(1) = 1.
+
+Pstep(0,0) = 1.
+Pstep(0,1) = 0.
+Pstep(1,0) = 0.
+Pstep(1,1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Prun 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pstep(Pqp(Prun(Pqd)),Prun(Pqd)) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4175785 was started by www-data on zenon,
+Sun Nov 29 05:56:35 2026
+The command was "./mace4 -c -f /tmp/mace44175772-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44175772-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Prun(x1),Prun(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;(x1,y) -&gt; -&gt;(Prun(x1),Prun(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+14 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+15 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+16 -&gt;*&lt;-(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(Pidok(x),Pidok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PisB(x),PisB(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(x,z),Pstep(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(z,x),Pstep(z,y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pisu(x),Pisu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pqp(x),Pqp(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Prun(x),Prun(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PvarB(x),PvarB(y)) # label(congruence).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(Pidok(Pisu(x)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(PisB(Pqp(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(PisB(PvarB(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pstep(x,y),Ptt) | -&gt;(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(Pstep(Pqp(x),x),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(Pstep(Pqp(Prun(Pqd)),Prun(Pqd)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(Ptt, [ 0 ]),
+
+        function(Piz, [ 0 ]),
+
+        function(Pqd, [ 0 ]),
+
+        function(Prun(_), [ 1, 0 ]),
+
+        function(PvarB(_), [ 0, 0 ]),
+
+        function(Pidok(_), [ 0, 0 ]),
+
+        function(PisB(_), [ 0, 1 ]),
+
+        function(Pisu(_), [ 0, 0 ]),
+
+        function(Pqp(_), [ 0, 0 ]),
+
+        function(Pstep(_,_), [
+			   0, 1,
+			   0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=73, kept=68.
+Selections=53, assignments=89, propagations=123, current_models=1.
+Rewrite_terms=927, rewrite_bools=567, indexes=237.
+Rules_from_neg_clauses=37, cross_offs=37.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4175785 exit (max_models) Sun Nov 29 05:56:35 2026
+The process finished Sun Nov 29 05:56:35 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+Ptt = 0.
+
+Piz = 0.
+
+Pqd = 0.
+
+Prun(0) = 1.
+Prun(1) = 0.
+
+PvarB(0) = 0.
+PvarB(1) = 0.
+
+Pidok(0) = 0.
+Pidok(1) = 0.
+
+PisB(0) = 0.
+PisB(1) = 1.
+
+Pisu(0) = 0.
+Pisu(1) = 0.
+
+Pqp(0) = 0.
+Pqp(1) = 0.
+
+Pstep(0,0) = 0.
+Pstep(0,1) = 1.
+Pstep(1,0) = 0.
+Pstep(1,1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pstep(Pqp(Ptt),Ptt) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4175817 was started by www-data on zenon,
+Sun Nov 29 05:56:56 2026
+The command was "./mace4 -c -f /tmp/mace44175803-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44175803-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-(Pstep(Pqp(Ptt),Ptt),Ptt) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+14 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-(Pstep(Pqp(Ptt),Ptt),Ptt) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(Pidok(x),Pidok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PisB(x),PisB(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(x,z),Pstep(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(z,x),Pstep(z,y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pisu(x),Pisu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pqp(x),Pqp(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PvarB(x),PvarB(y)) # label(congruence).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(Pidok(Pisu(x)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(PisB(Pqp(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(PisB(PvarB(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pstep(x,y),Ptt) | -&gt;(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(Pstep(Pqp(x),x),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(Pstep(Pqp(Ptt),Ptt),Ptt) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(Ptt, [ 0 ]),
+
+        function(Piz, [ 0 ]),
+
+        function(Pqd, [ 1 ]),
+
+        function(PvarB(_), [ 1, 0 ]),
+
+        function(Pidok(_), [ 0, 1 ]),
+
+        function(PisB(_), [ 1, 0 ]),
+
+        function(Pisu(_), [ 0, 0 ]),
+
+        function(Pqp(_), [ 0, 1 ]),
+
+        function(Pstep(_,_), [
+			   1, 0,
+			   0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=69, kept=64.
+Selections=63, assignments=116, propagations=173, current_models=1.
+Rewrite_terms=1234, rewrite_bools=730, indexes=319.
+Rules_from_neg_clauses=56, cross_offs=56.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4175817 exit (max_models) Sun Nov 29 05:56:56 2026
+The process finished Sun Nov 29 05:56:56 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+Ptt = 0.
+
+Piz = 0.
+
+Pqd = 1.
+
+PvarB(0) = 1.
+PvarB(1) = 0.
+
+Pidok(0) = 0.
+Pidok(1) = 1.
+
+PisB(0) = 1.
+PisB(1) = 0.
+
+Pisu(0) = 0.
+Pisu(1) = 0.
+
+Pqp(0) = 0.
+Pqp(1) = 1.
+
+Pstep(0,0) = 1.
+Pstep(0,1) = 0.
+Pstep(1,0) = 0.
+Pstep(1,1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(bad)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; bad | Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)) -&gt;*&lt;- Ptt
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4175849 was started by www-data on zenon,
+Sun Nov 29 05:57:17 2026
+The command was "./mace4 -c -f /tmp/mace44175835-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44175835-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement).
+-&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement).
+-&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+8 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(Pidok(Pisu(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+9 -&gt;*&lt;-(PisB(x2),Ptt) -&gt; -&gt;(PisB(Pqp(x2)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+10 -&gt;*&lt;-(Pidok(x3),Ptt) -&gt; -&gt;(PisB(PvarB(x3)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+11 -&gt;*&lt;-(Pstep(x2,x1),Ptt) -&gt; -&gt;(Pstep(Pqp(x2),Pqp(x1)),Ptt) # label(replacement) # label(non_clause).  [assumption].
+12 -&gt;*&lt;-(PisB(x4),Ptt) -&gt; -&gt;(Pstep(Pqp(x4),x4),Ptt) # label(replacement) # label(non_clause).  [assumption].
+13 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+14 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+15 -&gt;*&lt;-(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(Pidok(x),Pidok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PisB(x),PisB(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(x,z),Pstep(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(z,x),Pstep(z,y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pisu(x),Pisu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pqp(x),Pqp(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PvarB(x),PvarB(y)) # label(congruence).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(Pidok(Pisu(x)),Ptt) # label(replacement).
+-&gt;(Pidok(Piz),Ptt) # label(replacement).
+-&gt;(PisB(Pqd),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(PisB(Pqp(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pidok(x),Ptt) | -&gt;(PisB(PvarB(x)),Ptt) # label(replacement).
+--&gt;*&lt;-(Pstep(x,y),Ptt) | -&gt;(Pstep(Pqp(x),Pqp(y)),Ptt) # label(replacement).
+--&gt;*&lt;-(PisB(x),Ptt) | -&gt;(Pstep(Pqp(x),x),Ptt) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(Pstep(Pqp(PvarB(Ptt)),PvarB(Ptt)),Ptt) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(Ptt, [ 0 ]),
+
+        function(Piz, [ 1 ]),
+
+        function(Pqd, [ 0 ]),
+
+        function(PvarB(_), [ 1, 0 ]),
+
+        function(Pidok(_), [ 1, 0 ]),
+
+        function(PisB(_), [ 0, 1 ]),
+
+        function(Pisu(_), [ 0, 1 ]),
+
+        function(Pqp(_), [ 0, 0 ]),
+
+        function(Pstep(_,_), [
+			   0, 1,
+			   0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.02 seconds).
+Ground clauses: seen=69, kept=64.
+Selections=2687, assignments=5362, propagations=5235, current_models=1.
+Rewrite_terms=56171, rewrite_bools=36353, indexes=13591.
+Rules_from_neg_clauses=2698, cross_offs=2698.
+
+============================== end of statistics =====================
+
+User_CPU=0.02, System_CPU=0.01, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4175849 exit (max_models) Sun Nov 29 05:57:17 2026
+The process finished Sun Nov 29 05:57:17 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+Ptt = 0.
+
+Piz = 1.
+
+Pqd = 0.
+
+PvarB(0) = 1.
+PvarB(1) = 0.
+
+Pidok(0) = 1.
+Pidok(1) = 0.
+
+PisB(0) = 0.
+PisB(1) = 1.
+
+Pisu(0) = 0.
+Pisu(1) = 1.
+
+Pqp(0) = 0.
+Pqp(1) = 0.
+
+Pstep(0,0) = 0.
+Pstep(0,1) = 1.
+Pstep(1,0) = 0.
+Pstep(1,1) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+probe -&gt; good
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR new u0 x z)
+(REPLACEMENT-MAP
+(Pidok 1)
+(PisB 1)
+(Pstep 1, 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs CProcedure:
+-&gt; Rules:
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+-&gt; Vars:
+"new", "u0", "x", "z"
+
+-&gt; Rlps:
+crule: Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt, id: 1, possubterms: Pidok(Pisu(x))-&gt; [], Pisu(x)-&gt; [1]
+crule: Pidok(Piz) -&gt; Ptt, id: 2, possubterms: Pidok(Piz)-&gt; [], Piz-&gt; [1]
+crule: PisB(Pqd) -&gt; Ptt, id: 3, possubterms: PisB(Pqd)-&gt; [], Pqd-&gt; [1]
+crule: PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt, id: 4, possubterms: PisB(Pqp(u0))-&gt; [], Pqp(u0)-&gt; [1]
+crule: PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt, id: 5, possubterms: PisB(PvarB(x))-&gt; [], PvarB(x)-&gt; [1]
+crule: Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt, id: 6, possubterms: Pstep(Pqp(u0),Pqp(new))-&gt; [], Pqp(u0)-&gt; [1], Pqp(new)-&gt; [2]
+crule: Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt, id: 7, possubterms: Pstep(Pqp(z),z)-&gt; [], Pqp(z)-&gt; [1]
+crule: probe -&gt; good, id: 8, possubterms: probe-&gt; []
+
+-&gt; Unifications:
+R7 unifies with  R6 at  p: [], l: Pstep(Pqp(z),z), lp: Pstep(Pqp(z),z), conds: {PisB(z) -&gt;*&lt;- Ptt, Pstep(u0,new) -&gt;*&lt;- Ptt}, sig: {z -&gt; Pqp(new),u0 -&gt; Pqp(new)}, l': Pstep(Pqp(u0),Pqp(new)), r: Ptt, r': Ptt
+
+-&gt; Critical pairs info:
+&lt;Ptt,Ptt&gt; | PisB(Pqp(new)) -&gt;*&lt;- Ptt, Pstep(Pqp(new),new) -&gt;*&lt;- Ptt  =&gt;  Trivial, Overlay, Proper, NW2, N1
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+
+Problem 1: 
+Clean Infeasible CCPs Procedure:
+
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Resulting CCPs:
+No CCPs left
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR new u0 x z)
+(REPLACEMENT-MAP
+(Pidok 1)
+(PisB 1)
+(Pstep 1, 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+
+Critical Pairs:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Right Stable Procedure:
+Right-stable CTRS
+Justification:
+
+-&gt; Term right-stability conditions:
+ Term: Ptt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+
+-&gt; Term right-stability conditions:
+ Term: Ptt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+
+-&gt; Term right-stability conditions:
+ Term: Ptt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+
+-&gt; Term right-stability conditions:
+ Term: Ptt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+
+-&gt; Term right-stability conditions:
+ Term: Ptt 
+ Right-stable term 
+ Linear constructor form 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition achieved 
+ A call to InfChecker wasn't needed
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR new u0 x z)
+(REPLACEMENT-MAP
+(Pidok 1)
+(PisB 1)
+(Pstep 1, 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+
+Critical Pairs:
+
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Normal RConds Procedure:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 new u0 x z v0 z0)
+(STRATEGY CONTEXTSENSITIVE
+(Pidok 1)
+(PisB 1)
+(Pstep 1 2)
+(probe)
+(Pisu 1)
+(Piz)
+(Pqd)
+(Pqp 1)
+(Ptt)
+(PvarB 1)
+(fSNonEmpty)
+(good)
+)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;*&lt;- Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;*&lt;- Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;*&lt;- Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;*&lt;- Ptt
+probe -&gt; good
+)
+
+
+]
+
+Infeasibility Conditions:
+Ptt -&gt; z0
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Empty
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4175886 was started by www-data on zenon,
+Sun Nov 29 05:57:37 2026
+The command was "./mace4 -c -f /tmp/mace44175868-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44175868-2.in
+
+assign(max_seconds,13).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence).
+end_of_list.
+
+formulas(goals).
+(exists x6 -&gt;(Ptt,x6)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(Pidok(x1),Pidok(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(PisB(x1),PisB(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;(x2,y) -&gt; -&gt;(Pstep(x1,x2),Pstep(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;(x1,y) -&gt; -&gt;(Pisu(x1),Pisu(y)) # label(congruence) # label(non_clause).  [assumption].
+6 -&gt;(x1,y) -&gt; -&gt;(Pqp(x1),Pqp(y)) # label(congruence) # label(non_clause).  [assumption].
+7 -&gt;(x1,y) -&gt; -&gt;(PvarB(x1),PvarB(y)) # label(congruence) # label(non_clause).  [assumption].
+8 (exists x6 -&gt;(Ptt,x6)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(Pidok(x),Pidok(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PisB(x),PisB(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(x,z),Pstep(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pstep(z,x),Pstep(z,y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pisu(x),Pisu(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(Pqp(x),Pqp(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(PvarB(x),PvarB(y)) # label(congruence).
+--&gt;(Ptt,x) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(Ptt, [ 0 ]),
+
+        function(PvarB(_), [ 0, 0 ]),
+
+        function(Pidok(_), [ 0, 0 ]),
+
+        function(PisB(_), [ 0, 0 ]),
+
+        function(Pisu(_), [ 0, 0 ]),
+
+        function(Pqp(_), [ 0, 0 ]),
+
+        function(Pstep(_,_), [
+			   0, 0,
+			   0, 0 ]),
+
+        relation(-&gt;(_,_), [
+			   0, 0,
+			   0, 0 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=38, kept=38.
+Selections=15, assignments=15, propagations=4, current_models=1.
+Rewrite_terms=74, rewrite_bools=40, indexes=2.
+Rules_from_neg_clauses=0, cross_offs=0.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4175886 exit (max_models) Sun Nov 29 05:57:37 2026
+The process finished Sun Nov 29 05:57:37 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+Ptt = 0.
+
+PvarB(0) = 0.
+PvarB(1) = 0.
+
+Pidok(0) = 0.
+Pidok(1) = 0.
+
+PisB(0) = 0.
+PisB(1) = 0.
+
+Pisu(0) = 0.
+Pisu(1) = 0.
+
+Pqp(0) = 0.
+Pqp(1) = 0.
+
+Pstep(0,0) = 0.
+Pstep(0,1) = 0.
+Pstep(1,0) = 0.
+Pstep(1,1) = 0.
+
+- -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+- -&gt;(1,1).
+
+
+The problem is infeasible.
+
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+Operational Termination Procedure:
+Operational terminating?
+YES
+
+Problem 1: 
+
+(VAR vu95NonEmpty new u0 x z)
+(RULES
+Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+Pidok(Piz) -&gt; Ptt
+PisB(Pqd) -&gt; Ptt
+PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+probe -&gt; good
+)
+
+
+Problem 1: 
+Valid CTRS Processor:
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt; The system is a 2-CTRS.
+
+Problem 1: 
+
+2D Dependency Pair Processor:
+
+Conditional Termination Problem 1:
+-&gt; Pairs:
+ Empty
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+
+Conditional Termination Problem 2:
+-&gt; Pairs:
+ PIDOK(Pisu(x)) -&gt; PIDOK(x)
+ PISB(Pqp(u0)) -&gt; PISB(u0)
+ PISB(PvarB(x)) -&gt; PIDOK(x)
+ PSTEP(Pqp(u0),Pqp(new)) -&gt; PSTEP(u0,new)
+ PSTEP(Pqp(z),z) -&gt; PISB(z)
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+
+
+The problem is decomposed in 2 subproblems.
+
+Problem 1.1: 
+
+SCC Processor:
+-&gt; Pairs:
+ Empty
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+Problem 1.2: 
+
+SCC Processor:
+-&gt; Pairs:
+ PIDOK(Pisu(x)) -&gt; PIDOK(x)
+ PISB(Pqp(u0)) -&gt; PISB(u0)
+ PISB(PvarB(x)) -&gt; PIDOK(x)
+ PSTEP(Pqp(u0),Pqp(new)) -&gt; PSTEP(u0,new)
+ PSTEP(Pqp(z),z) -&gt; PISB(z)
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Strongly Connected Components:
+-&gt;-&gt;Cycle:
+-&gt;-&gt;-&gt; Pairs:
+ PIDOK(Pisu(x)) -&gt; PIDOK(x)
+-&gt; QPairs:
+ Empty
+-&gt;-&gt;-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;-&gt;Cycle:
+-&gt;-&gt;-&gt; Pairs:
+ PISB(Pqp(u0)) -&gt; PISB(u0)
+-&gt; QPairs:
+ Empty
+-&gt;-&gt;-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;-&gt;Cycle:
+-&gt;-&gt;-&gt; Pairs:
+ PSTEP(Pqp(u0),Pqp(new)) -&gt; PSTEP(u0,new)
+-&gt; QPairs:
+ Empty
+-&gt;-&gt;-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+
+
+The problem is decomposed in 3 subproblems.
+
+Problem 1.2.1: 
+
+Subterm Processor:
+-&gt; Pairs:
+ PIDOK(Pisu(x)) -&gt; PIDOK(x)
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Projection:
+ pi(PIDOK) = 1
+
+Problem 1.2.1: 
+
+SCC Processor:
+-&gt; Pairs:
+ Empty
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+Problem 1.2.2: 
+
+Subterm Processor:
+-&gt; Pairs:
+ PISB(Pqp(u0)) -&gt; PISB(u0)
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Projection:
+ pi(PISB) = 1
+
+Problem 1.2.2: 
+
+SCC Processor:
+-&gt; Pairs:
+ Empty
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+Problem 1.2.3: 
+
+Subterm Processor:
+-&gt; Pairs:
+ PSTEP(Pqp(u0),Pqp(new)) -&gt; PSTEP(u0,new)
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Projection:
+ pi(PSTEP) = 1
+
+Problem 1.2.3: 
+
+SCC Processor:
+-&gt; Pairs:
+ Empty
+-&gt; QPairs:
+ Empty
+-&gt; Rules:
+ Pidok(Pisu(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pidok(Piz) -&gt; Ptt
+ PisB(Pqd) -&gt; Ptt
+ PisB(Pqp(u0)) -&gt; Ptt | PisB(u0) -&gt;* Ptt
+ PisB(PvarB(x)) -&gt; Ptt | Pidok(x) -&gt;* Ptt
+ Pstep(Pqp(u0),Pqp(new)) -&gt; Ptt | Pstep(u0,new) -&gt;* Ptt
+ Pstep(Pqp(z),z) -&gt; Ptt | PisB(z) -&gt;* Ptt
+ probe -&gt; good
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+
+-&gt; Problem conclusions:
+ Not left linear, Right linear, Not linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Weakly V-orthogonal
+ CTRS Type: 1
+ Deterministic, Strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Right-stable CTRS, Overlay CTRS
+ Normal CTRS, Almost normal CTRS
+ ECCPs not considered
+ Terminating CTRS, Operational terminating CTRS
+ Joinable CCPs
+ Maybe level confluent, Confluent
+
+The problem is confluent.

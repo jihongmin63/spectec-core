@@ -1,0 +1,6 @@
+(CONDITIONTYPE JOIN)
+(VAR x)
+(RULES
+  ca -> db
+  pa(x) -> x | db == db, pb(db) == pb(db), pv(vv) == pv(vv), pk(pb(db)) == pk(pb(db))
+)

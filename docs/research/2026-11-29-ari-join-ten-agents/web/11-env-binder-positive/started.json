@@ -1,0 +1,14 @@
+{
+  "case": "env-binder-positive",
+  "source_path": "D/env-binder-positive.cops",
+  "label": "11-env-binder-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:56:21.443446+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "769e5a78a9c88567b4d6ba34adb4102b3337b6a39f668970b57ae0b213c9264d",
+  "ari_sha256": "5b4feb33d40289a42ad5302fc852d9783a84ad9495c73587940e73ba06dd7bb2"
+}

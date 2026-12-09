@@ -1,0 +1,115 @@
+[
+  {
+    "name": "boundaries-any-invalid",
+    "removed_unused_declarations": [
+      "Brun",
+      "Krun"
+    ],
+    "before_sha256": "58d026c7cedaade32b1c68bd927e4208ff63fba8f1d794066094bf592d93dc47",
+    "after_sha256": "cf88575b090e3be338afa9a84c9b39c44693a0a8bb446026ad5269771bd9d1ce",
+    "cops_unchanged": true
+  },
+  {
+    "name": "split-negative-closed-branch",
+    "removed_unused_declarations": [
+      "idok",
+      "isA",
+      "isVal",
+      "isu",
+      "iz",
+      "kind",
+      "step",
+      "tt",
+      "varA",
+      "varVal"
+    ],
+    "before_sha256": "de3e4eee68a895e4f1304777c23742d86ff541da200f1b385d192db7053fe2b6",
+    "after_sha256": "db9bb797d55b0bcf923af50a3ab561fdbffdee1ebb29beb0d1d6437a860478e2",
+    "cops_unchanged": true
+  },
+  {
+    "name": "split-positive-closed-branch",
+    "removed_unused_declarations": [
+      "idok",
+      "isA",
+      "isVal",
+      "isu",
+      "iz",
+      "kind",
+      "step",
+      "tt",
+      "varA",
+      "varVal"
+    ],
+    "before_sha256": "e1a6d6f9f7afc6c3c6616ec06c61e9dde2ac80ec28439f237b93b1b48a68639e",
+    "after_sha256": "70485c9d52b0f3385870dd378127566a05215c8da28a6c7233444f0331e6c97e",
+    "cops_unchanged": true
+  },
+  {
+    "name": "split-negative-unfolded-pruned",
+    "removed_unused_declarations": [
+      "isA",
+      "isVal",
+      "kind",
+      "step",
+      "varVal"
+    ],
+    "before_sha256": "4309a7a22b8f12b6f1371cf2e069525e6e1fc08772dd2758dfdfa030bd0f8b98",
+    "after_sha256": "f06fca99f0416708ff425f1ad3676fe37face4480ecbe360e4e1deb8e40b3bd2",
+    "cops_unchanged": true
+  },
+  {
+    "name": "boundaries-all-valid",
+    "removed_unused_declarations": [
+      "Brun",
+      "Krun",
+      "Prun"
+    ],
+    "before_sha256": "6d5ff9f3f260079e90f7d10e92c4ff903258ceab7dabdafe993adfa2db90da02",
+    "after_sha256": "addb4c32e2bf9d3aa1d30e63da1057793ef5e3a5fd2d41079e6c0919399e3a08",
+    "cops_unchanged": true
+  },
+  {
+    "name": "boundaries-kind-invalid",
+    "removed_unused_declarations": [
+      "Krun"
+    ],
+    "before_sha256": "c551c1907c92a6d3ce0cdeeb76b85f63f5a376ec4423c6881aa13257080d18f4",
+    "after_sha256": "920115a005b09d0ebcba20dd9d5517cdbf2c1eb943f4cc2b979ad802e4fb7b9c",
+    "cops_unchanged": true
+  },
+  {
+    "name": "boundaries-p-invalid-pruned",
+    "removed_unused_declarations": [
+      "PisA",
+      "PisVal",
+      "Pkind",
+      "PvarVal"
+    ],
+    "before_sha256": "6b8907fa049b73076e1b99ec0f4018e908baf5d816f46b8e4b9ba19c75e7b412",
+    "after_sha256": "5c3a5d804027629826a36128aa7f326725eccbd16939c5fc5d77a1b567667a9e",
+    "cops_unchanged": true
+  },
+  {
+    "name": "finite-binder-positive",
+    "removed_unused_declarations": [
+      "bad"
+    ],
+    "before_sha256": "69bf1e4fa4db035e5637a6d024fd6ac116c580142006f88cba3eed42835136fc",
+    "after_sha256": "def15530081e703b97677c7f55fc00d07631326c4aede30a745860f1a267cc84",
+    "cops_unchanged": true
+  },
+  {
+    "name": "split-positive-unfolded-pruned",
+    "removed_unused_declarations": [
+      "isA",
+      "isVal",
+      "kind",
+      "step",
+      "varVal"
+    ],
+    "before_sha256": "cb47ae3b0fdb996bd7434f06b9af0b1d0a4c14ca6211282d01869457d3a17d65",
+    "after_sha256": "38253d03c78ab8d17eede3058e0f8ce1de6937062da84ed576ce271e59d0854e",
+    "cops_unchanged": true
+  }
+]

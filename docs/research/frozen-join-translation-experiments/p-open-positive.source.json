@@ -1,0 +1,44 @@
+{
+  "name": "p-open-positive",
+  "sigs": {
+    "c": [
+      [],
+      "A"
+    ],
+    "d": [
+      [],
+      "B"
+    ],
+    "p": [
+      [
+        "B"
+      ],
+      "B"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ],
+    [
+      "B",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "p",
+        "?z"
+      ],
+      "rhs": "?z",
+      "vars": {
+        "z": "B"
+      },
+      "conds": []
+    }
+  ],
+  "expected": "YES",
+  "notes": "p(c) blocked; p(d)->d; p(Z:B)->Z; all finite p nests and every variable identity encoded."
+}

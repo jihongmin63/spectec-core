@@ -1,0 +1,31 @@
+{
+  "case": "mutual-cycle-positive",
+  "source_path": "I/mutual-cycle-positive.cops",
+  "label": "24-mutual-cycle-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:10:26.590625+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "32e16cce8fb19c7a8a913175ad7ee0f4f89d3d8f9738f5d15570d9aef03a9cf2",
+  "ari_sha256": "1f7329a55981ee9ea56494f525d8b60d9f590477171d6236fb09421a23cc7aeb",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:10:27 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "NO",
+  "verdict": "NO",
+  "join_echo": true,
+  "raw_sha256": "65fef5e5ca139015ece181d0ca785c6a93b4c1bcbc03ed35a7b821c8722b063c",
+  "raw_bytes": 39868,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:10:47.957103+09:00",
+  "wall_s": 21.366
+}

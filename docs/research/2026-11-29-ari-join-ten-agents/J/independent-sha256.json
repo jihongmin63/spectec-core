@@ -1,0 +1,13 @@
+{
+  "phase": "independent-before-reading-other-agents",
+  "created_kst": "2026-11-29T16:11:28.309858+09:00",
+  "files": {
+    "frozen-split-negative.ari": "be86e0e86115c43e2f855cf43f80aa6967b2bf4e0df091b22ff7c50d8255a288",
+    "frozen-split-negative.cops": "8efa16aa35b7537b0534f90881e73bb53ba714e7d2ab06435fc5b3b5c7b263ae",
+    "frozen-split-negative.source.txt": "7b0730710f8c40b3bb144127c0ccf4d0fe34061c24c2649e08b5a518761047e6",
+    "frozen-split-positive.ari": "af94e7767bbc2fef78735522539a683c489b8979fc15b73a7e09d17f565e8923",
+    "frozen-split-positive.cops": "3e630faf246556259cbc6c3424214844c4d63215a7a354caf8456a910bf7655a",
+    "frozen-split-positive.source.txt": "c031b38c10b74b8972903e5e47b8b0dd83b7e9a9212eed4bc5d9a561b9a6c9a7",
+    "report.md": "6a0760b64af9ca2663af3e801df0d63c89e9b21eb55c4e495349d229f5aa5014"
+  }
+}

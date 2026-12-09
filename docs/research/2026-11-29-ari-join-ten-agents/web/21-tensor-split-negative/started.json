@@ -1,0 +1,14 @@
+{
+  "case": "tensor-split-v2-negative",
+  "source_path": "H/tensor-split-v2-negative.cops",
+  "label": "21-tensor-split-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:09:02.589045+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "2c540a5579513915b2e44dee87f46bf07e67c138430216645db3935510367419",
+  "ari_sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc"
+}

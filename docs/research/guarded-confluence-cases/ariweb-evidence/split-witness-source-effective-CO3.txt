@@ -1,0 +1,52 @@
+NO
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-190.ari".
+    (CONDITIONTYPE JOIN)
+    (RULES
+      a -> b
+      a -> c
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      a -> b
+      a -> c
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      a -> b
+      a -> c
+    )
+
+Removed infeasible rules as much as possible.
+    (RULES
+      a -> b
+      a -> c
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (RULES
+      a -> b
+      a -> c
+    )
+
+Succeeded in disproving confluence.
+
+Disproved via the following (C)TRS:
+(RULES
+  a -> b
+  a -> c
+)
+
+Disproof Witness:
+
+Unconditional critical pair (c, b) is not joinable.
+
+
+NO

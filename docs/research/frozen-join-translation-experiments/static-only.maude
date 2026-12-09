@@ -1,0 +1,131 @@
+set show timing off .
+fmod SPLITNEGATIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qa :  -> T .
+op qb :  -> T .
+op qc :  -> T .
+op varA : T -> T .
+op varVal : T -> T .
+op isA : T -> T .
+op isVal : T -> T .
+vars x : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isA(varA(x)) = tt if idok(x) = tt .
+ceq kind(varA(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+ceq isVal(x) = tt if isA(x) = tt .
+eq isVal(qa) = tt .
+eq kind(qa) = tt .
+eq isVal(qb) = tt .
+eq kind(qb) = tt .
+eq isA(qc) = tt .
+eq kind(qc) = tt .
+endfm
+red in SPLITNEGATIVE : isA(qa) .
+red in SPLITNEGATIVE : isA(qc) .
+red in SPLITNEGATIVE : isA(tt) .
+red in SPLITNEGATIVE : isA(run(qc)) .
+red in SPLITNEGATIVE : isA(isA(qc)) .
+red in SPLITNEGATIVE : isA(varA(iz)) .
+red in SPLITNEGATIVE : isA(varA(isu(iz))) .
+red in SPLITNEGATIVE : isA(varA(tt)) .
+fmod POPENPOSITIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qc :  -> T .
+op qd :  -> T .
+op qp : T -> T .
+op varA : T -> T .
+op varB : T -> T .
+op varVal : T -> T .
+op isA : T -> T .
+op isB : T -> T .
+op isVal : T -> T .
+vars u0 x : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isA(varA(x)) = tt if idok(x) = tt .
+ceq kind(varA(x)) = tt if idok(x) = tt .
+ceq isB(varB(x)) = tt if idok(x) = tt .
+ceq kind(varB(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+ceq isVal(x) = tt if isA(x) = tt .
+ceq isVal(x) = tt if isB(x) = tt .
+eq isA(qc) = tt .
+eq kind(qc) = tt .
+eq isB(qd) = tt .
+eq kind(qd) = tt .
+ceq isB(qp(u0)) = tt if isB(u0) = tt .
+ceq kind(qp(u0)) = tt if kind(u0) = tt .
+endfm
+red in POPENPOSITIVE : isB(qc) .
+red in POPENPOSITIVE : isB(qd) .
+red in POPENPOSITIVE : isB(varB(iz)) .
+red in POPENPOSITIVE : isB(varA(iz)) .
+red in POPENPOSITIVE : isB(qp(qd)) .
+red in POPENPOSITIVE : isB(qp(qc)) .
+red in POPENPOSITIVE : isB(qp(tt)) .
+fmod KINDPOSITIVE is
+sort T .
+op tt :  -> T .
+op iz :  -> T .
+op isu : T -> T .
+op idok : T -> T .
+op kind : T -> T .
+op run : T -> T .
+op step : T T -> T .
+op qnil :  -> T .
+op qa :  -> T .
+op qb :  -> T .
+op qcat : T T -> T .
+op qcons : T T -> T .
+op varList : T -> T .
+op varText : T -> T .
+op varVal : T -> T .
+op isList : T -> T .
+op isText : T -> T .
+op isVal : T -> T .
+vars u0 u1 x : T .
+eq idok(iz) = tt .
+ceq idok(isu(x)) = tt if idok(x) = tt .
+ceq isList(varList(x)) = tt if idok(x) = tt .
+ceq kind(varList(x)) = tt if idok(x) = tt .
+ceq isText(varText(x)) = tt if idok(x) = tt .
+ceq kind(varText(x)) = tt if idok(x) = tt .
+ceq isVal(varVal(x)) = tt if idok(x) = tt .
+ceq kind(varVal(x)) = tt if idok(x) = tt .
+ceq isText(x) = tt if isList(x) = tt .
+ceq isVal(x) = tt if isText(x) = tt .
+eq isList(qnil) = tt .
+eq kind(qnil) = tt .
+eq isText(qa) = tt .
+eq kind(qa) = tt .
+eq isText(qb) = tt .
+eq kind(qb) = tt .
+ceq isText(qcat(u0,u1)) = tt if isText(u0) = tt /\ isText(u1) = tt .
+ceq kind(qcat(u0,u1)) = tt if kind(u0) = tt /\ kind(u1) = tt .
+ceq isList(qcons(u0,u1)) = tt if isVal(u0) = tt /\ isList(u1) = tt .
+ceq kind(qcons(u0,u1)) = tt if kind(u0) = tt /\ kind(u1) = tt .
+endfm
+red in KINDPOSITIVE : kind(qcons(qa,qcat(qcons(qb,qnil),qnil))) .
+red in KINDPOSITIVE : isList(qcons(qa,qcat(qcons(qb,qnil),qnil))) .
+red in KINDPOSITIVE : isList(qcons(qa,qcons(qb,qnil))) .
+red in KINDPOSITIVE : kind(qcons(qa,qcat(qa,qnil))) .
+red in KINDPOSITIVE : isList(qcons(qa,qcat(qa,qnil))) .
+quit

@@ -1,0 +1,8 @@
+(CONDITIONTYPE JOIN)
+(VAR n)
+(RULES
+  idok(iz) -> tt
+  idok(isu(n)) -> tt | idok(n) == tt
+  probe -> good
+  probe -> bad | idok(n) == tt, run(qpair(varS(iz),varS(isu(iz)))) == run(qpair(varS(n),varS(n)))
+)

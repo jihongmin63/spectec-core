@@ -1,0 +1,6 @@
+(CONDITIONTYPE JOIN)
+(VAR )
+(RULES
+  valid(ec) -> tt
+  valid(ed) -> tt
+)

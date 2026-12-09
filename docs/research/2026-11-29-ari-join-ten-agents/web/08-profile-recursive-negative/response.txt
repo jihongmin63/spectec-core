@@ -1,0 +1,180 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 x)
+(REPLACEMENT-MAP
+(pb 1)
+(ca)
+(db)
+(fSNonEmpty)
+(pa 1)
+(pk 1)
+(pv 1)
+(vv)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x | ca ->*<- ca, db ->*<- db, pa(ca) ->*<- pa(ca), pv(vv) ->*<- pv(vv), pk(pa(ca)) ->*<- pk(pa(ca))
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+(db)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+pb(x) -> db
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+pb(x) -> x
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+(db)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+(db)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+(db)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ pb(x) -> db
+ pb(x) -> x
+-> Vars:
+ x, x
+
+-> Rlps:
+ (rule: pb(x) -> db, id: 1, possubterms: pb(x)->[])
+ (rule: pb(x) -> x, id: 2, possubterms: pb(x)->[])
+
+-> Unifications:
+(R2 unifies with R1 at p: [], l: pb(x), lp: pb(x), sig: {x -> x'}, l': pb(x'), r: x, r': db)
+
+-> Critical pairs info:
+<db,x'>   =>  Not trivial, Overlay, Proper, NW0, N1
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ Not Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Maybe confluent
+
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x x')
+(REPLACEMENT-MAP
+(pb 1)
+(db)
+)
+(RULES
+pb(x) -> db
+pb(x) -> x
+)
+
+
+
+Critical Pairs:
+<db,x'>   =>  Not trivial, Overlay, Proper, NW0, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs Distributor Processor:
+
+
+Problem 1: 
+Different Normal CP Terms Procedure:
+<db,x'>   =>  Not trivial, Overlay, Proper, NW0, N1, Normal and not trivial cp
+
+The problem is not confluent.

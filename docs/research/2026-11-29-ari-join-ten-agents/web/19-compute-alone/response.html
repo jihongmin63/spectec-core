@@ -1,0 +1,880 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 e)
+(REPLACEMENT-MAP
+(b)
+(c)
+(h 1)
+(proj 1)
+(start)
+(bad)
+(d)
+(ec)
+(ed)
+(fSNonEmpty)
+(ok)
+(tt)
+(valid 1)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; proj(e) | valid(e) -&gt;*&lt;- tt, b -&gt;*&lt;- proj(e), h(proj(e)) -&gt;*&lt;- ok
+start -&gt; bad
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(c)
+(h 1)
+(proj 1)
+(start)
+(bad)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; bad
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+b -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+c -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+h(c) -&gt; ok
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+h(d) -&gt; ok
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+proj(ec) -&gt; c
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+proj(ed) -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+start -&gt; proj(e) | valid(e) -&gt;*&lt;- tt, b -&gt;*&lt;- proj(e), h(proj(e)) -&gt;*&lt;- ok
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 e v0 e)
+(STRATEGY CONTEXTSENSITIVE
+(b)
+(c)
+(h 1)
+(proj 1)
+(start)
+(bad)
+(d)
+(ec)
+(ed)
+(fSNonEmpty)
+(ok)
+(tt)
+(valid 1)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; proj(e) | valid(e) -&gt;*&lt;- tt, b -&gt;*&lt;- proj(e), h(proj(e)) -&gt;*&lt;- ok
+start -&gt; bad
+)
+
+
+]
+
+Infeasibility Conditions:
+b -&gt;*&lt;- proj(e), h(proj(e)) -&gt;*&lt;- ok, valid(e) -&gt;*&lt;- tt
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; proj(e) | valid(e) -&gt;*&lt;- tt, b -&gt;*&lt;- proj(e), h(proj(e)) -&gt;*&lt;- ok
+start -&gt; bad
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4186443 was started by www-data on zenon,
+Sun Nov 29 07:08:41 2026
+The command was "./mace4 -c -f /tmp/mace44186431-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44186431-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(h(x1),h(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(proj(x1),proj(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(valid(x1),valid(y)) # label(congruence).
+-&gt;(b,d) # label(replacement).
+-&gt;(c,d) # label(replacement).
+-&gt;(h(c),ok) # label(replacement).
+-&gt;(h(d),ok) # label(replacement).
+-&gt;(proj(ec),c) # label(replacement).
+-&gt;(proj(ed),d) # label(replacement).
+-&gt;*&lt;-(valid(x1),tt) & -&gt;*&lt;-(b,proj(x1)) & -&gt;*&lt;-(h(proj(x1)),ok) -&gt; -&gt;(start,proj(x1)) # label(replacement).
+-&gt;(start,bad) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 (-&gt;*&lt;-(b,proj(x3)) & -&gt;*&lt;-(h(proj(x3)),ok) & -&gt;*&lt;-(valid(x3),tt))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(proj(x1),proj(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(valid(x1),valid(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-(valid(x1),tt) & -&gt;*&lt;-(b,proj(x1)) & -&gt;*&lt;-(h(proj(x1)),ok) -&gt; -&gt;(start,proj(x1)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 (-&gt;*&lt;-(b,proj(x3)) & -&gt;*&lt;-(h(proj(x3)),ok) & -&gt;*&lt;-(valid(x3),tt))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(h(x),h(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(proj(x),proj(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(valid(x),valid(y)) # label(congruence).
+-&gt;(b,d) # label(replacement).
+-&gt;(c,d) # label(replacement).
+-&gt;(h(c),ok) # label(replacement).
+-&gt;(h(d),ok) # label(replacement).
+-&gt;(proj(ec),c) # label(replacement).
+-&gt;(proj(ed),d) # label(replacement).
+--&gt;*&lt;-(valid(x),tt) | --&gt;*&lt;-(b,proj(x)) | --&gt;*&lt;-(h(proj(x)),ok) | -&gt;(start,proj(x)) # label(replacement).
+-&gt;(start,bad) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(b,proj(x)) | --&gt;*&lt;-(h(proj(x)),ok) | --&gt;*&lt;-(valid(x),tt) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(ed, [ 0 ]),
+
+        function(ok, [ 0 ]),
+
+        function(tt, [ 0 ]),
+
+        function(b, [ 0 ]),
+
+        function(c, [ 0 ]),
+
+        function(start, [ 0 ]),
+
+        function(bad, [ 0 ]),
+
+        function(d, [ 0 ]),
+
+        function(ec, [ 0 ]),
+
+        function(valid(_), [ 1, 0 ]),
+
+        function(h(_), [ 0, 0 ]),
+
+        function(proj(_), [ 0, 1 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=41, kept=36.
+Selections=18, assignments=23, propagations=24, current_models=1.
+Rewrite_terms=127, rewrite_bools=116, indexes=21.
+Rules_from_neg_clauses=2, cross_offs=2.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4186443 exit (max_models) Sun Nov 29 07:08:41 2026
+The process finished Sun Nov 29 07:08:41 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+ed = 0.
+
+ok = 0.
+
+tt = 0.
+
+b = 0.
+
+c = 0.
+
+start = 0.
+
+bad = 0.
+
+d = 0.
+
+ec = 0.
+
+valid(0) = 1.
+valid(1) = 0.
+
+h(0) = 0.
+h(1) = 0.
+
+proj(0) = 0.
+proj(1) = 1.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+  -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+start -&gt; bad
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(c)
+(h 1)
+(proj 1)
+(start)
+(bad)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; bad
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(c)
+(h 1)
+(proj 1)
+(start)
+(bad)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+start -&gt; bad
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+
+Modular Confluence Combinations Decomposition Procedure:
+TRS combination:
+{b -&gt; d
+ c -&gt; d
+ h(c) -&gt; ok
+ h(d) -&gt; ok
+ proj(ec) -&gt; c
+ proj(ed) -&gt; d}
+{start -&gt; bad}
+Disjoint
+Constructor-sharing
+Not composable
+Left linear
+Layer-preserving
+TRS1
+(STRATEGY CONTEXTSENSITIVE
+(b)
+(c)
+(h 1)
+(proj 1)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+
+TRS2
+(STRATEGY CONTEXTSENSITIVE
+(start)
+(bad)
+)
+(RULES
+start -&gt; bad
+)
+
+
+
+
+
+The problem is decomposed in 2 subproblems.
+
+Problem 1.1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(c)
+(h 1)
+(proj 1)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.1: 
+
+Problem 1.1: 
+
+Problem 1.1: 
+
+Modular Confluence Combinations Decomposition Procedure:
+TRS combination:
+{b -&gt; d}
+{c -&gt; d
+ h(c) -&gt; ok
+ h(d) -&gt; ok
+ proj(ec) -&gt; c
+ proj(ed) -&gt; d}
+Not disjoint
+Constructor-sharing
+Not composable
+Left linear
+Not layer-preserving
+TRS1
+(STRATEGY CONTEXTSENSITIVE
+(b)
+(d)
+)
+(RULES
+b -&gt; d
+)
+
+
+
+
+TRS2
+(STRATEGY CONTEXTSENSITIVE
+(c)
+(h 1)
+(proj 1)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+
+
+The problem is decomposed in 2 subproblems.
+
+Problem 1.1.1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(d)
+)
+(RULES
+b -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.1.1: 
+
+Problem 1.1.1: 
+
+Problem 1.1.1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1.1.1: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1.1.1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(b)
+(d)
+)
+(RULES
+b -&gt; d
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-&gt; Rules:
+ b -&gt; d
+-&gt; Vars:
+
+
+-&gt; Rlps:
+ (rule: b -&gt; d, id: 1, possubterms: b-&gt;[])
+
+-&gt; Unifications:
+
+
+-&gt; Critical pairs info:
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.
+
+Problem 1.1.2: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(c)
+(h 1)
+(proj 1)
+(d)
+(ec)
+(ed)
+(ok)
+)
+(RULES
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.1.2: 
+
+Problem 1.1.2: 
+
+Problem 1.1.2: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1.1.2: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1.1.2: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(c)
+(h 1)
+(proj 1)
+(d)
+(ok)
+)
+(RULES
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-&gt; Rules:
+ c -&gt; d
+ h(c) -&gt; ok
+ h(d) -&gt; ok
+ proj(ec) -&gt; c
+ proj(ed) -&gt; d
+-&gt; Vars:
+
+
+-&gt; Rlps:
+ (rule: c -&gt; d, id: 1, possubterms: c-&gt;[])
+ (rule: h(c) -&gt; ok, id: 2, possubterms: h(c)-&gt;[], c-&gt;[1])
+ (rule: h(d) -&gt; ok, id: 3, possubterms: h(d)-&gt;[], d-&gt;[1])
+ (rule: proj(ec) -&gt; c, id: 4, possubterms: proj(ec)-&gt;[], ec-&gt;[1])
+ (rule: proj(ed) -&gt; d, id: 5, possubterms: proj(ed)-&gt;[], ed-&gt;[1])
+
+-&gt; Unifications:
+(R2 unifies with R1 at p: [1], l: h(c), lp: c, sig: {}, l': c, r: ok, r': d)
+
+-&gt; Critical pairs info:
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW0, N1
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ Not Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Maybe confluent
+
+
+Problem 1.1.2: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(c)
+(h 1)
+(proj 1)
+(d)
+(ok)
+)
+(RULES
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW0, N1
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs Distributor Processor:
+
+Problem 1.1.2.1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(c)
+(h 1)
+(proj 1)
+(d)
+(ok)
+)
+(RULES
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+proj(ec) -&gt; c
+proj(ed) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW0, N1
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Strong Confluence Procedure:
+-&gt; Rewritings:
+s: h(d)
+Nodes: [0,1]
+Edges: [(0,1)]
+ID: 0 =&gt; ('h(d)', D0)
+ID: 1 =&gt; ('ok', D1, R3, P[], S{}), NR: 'ok'
+t: ok
+Nodes: [0]
+Edges: []
+ID: 0 =&gt; ('ok', D0)
+SNodesPath1: h(d) -&gt; ok
+TNodesPath1: ok
+SNodesPath2: h(d) -&gt; ok
+TNodesPath2: ok
+h(d) -&gt;= ok *&lt;- ok
+ok -&gt;= ok *&lt;- h(d)
+"Strongly closed critical pair"
+
+The problem is confluent.
+
+Problem 1.2: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+)
+(RULES
+start -&gt; bad
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.2: 
+
+Problem 1.2: 
+
+Problem 1.2: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1.2: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1.2: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+)
+(RULES
+start -&gt; bad
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-&gt; Rules:
+ start -&gt; bad
+-&gt; Vars:
+
+
+-&gt; Rlps:
+ (rule: start -&gt; bad, id: 1, possubterms: start-&gt;[])
+
+-&gt; Unifications:
+
+
+-&gt; Critical pairs info:
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.

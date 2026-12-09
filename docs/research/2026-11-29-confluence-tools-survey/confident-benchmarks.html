@@ -1,0 +1,202 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>CONFident - Confluence Checker for Conditional Rewrite Systems</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <style>
+            body {
+                padding-top: 50px;
+                padding-bottom: 20px;
+            }
+        </style>
+        <link rel="stylesheet" href="css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="css/main.css">
+
+        <script src="js/vendor/modernizr-2.8.3.min.js"></script>
+    </head>
+    <body>
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">CONFident v1.0</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="benchmarks.html">Benchmarks</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="index.html#contact">Team/Contact</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="index.html#financial">Financial Support</a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+
+        </div><!--/.navbar-collapse -->
+      </div>
+    </nav>
+
+    <div class="container">
+
+<!-- header //-->
+
+    <div class="jumbotron">
+      <div class="container">
+        <h1>CONFident</h1>
+        <p>Confluence Checker for Conditional Rewrite Systems</p>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <h2>Benchmarks</h2>
+
+      <h3>GTRSs Benchmarks - Timeout 120s</h3>
+
+      <br />
+
+      <table border="0" cellspacing="1" cellpadding="1" align="center">
+        <tbody>
+        <tr>
+        <td class="d-lg-table-cell bg-primary" width="400">Category</td>
+        <td class="d-lg-table-cell bg-primary" width="120">CONFident</td>
+        </tr>
+        <tr>
+        <td class="d-lg-table-cell bg-info"><a title="Join CTRSs" href="benchmarks/results-gtrs-20250504/results.html">GTRSs</a></td>
+        <td class="d-lg-table-cell bg-info">19/24</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <h3>COPS Benchmarks - Timeout 120s</h3>
+
+      <br />
+
+      <table border="0" cellspacing="1" cellpadding="1" align="center">
+        <tbody>
+        <tr>
+        <td class="d-lg-table-cell bg-primary" width="400">Category</td>
+        <td class="d-lg-table-cell bg-primary" width="120">CONFident 1.4.6</td>
+        </tr>
+        <tr>
+        <td class="d-lg-table-cell bg-info"><a title="Join CTRSs" href="benchmarks/results-ctrs-join220309/results.html">Join CTRSs</a></td>
+        <td class="d-lg-table-cell bg-info">13/21</td>
+        </tr>
+        <tr>
+        <td class="d-lg-table-cell bg-info"><a title="Oriented CTRSs" href="benchmarks/results-ctrs-oriented220309/results.html">Oriented CTRSs</a></td>
+        <td class="d-lg-table-cell bg-info">106/139</td>
+        </tr>
+        <tr>
+        <td class="d-lg-table-cell bg-info"><a title="Semi-Equational CTRSs" href="benchmarks/results-ctrs-semieq220309/results.html">Semi-Equational CTRSs</a></td>
+        <td class="d-lg-table-cell bg-info">7/10</td>
+        </tr>   
+        </tbody>
+      </table>
+
+      <h3>CoCo 2021 CTRS category simulation using CoCo 2020 full run examples - Timeout 60s</h3>
+
+      <br />
+        
+        <table border="0" cellspacing="1" cellpadding="1" align="center">
+          <tbody>
+          <tr>
+          <td class="d-lg-table-cell bg-primary" width="400">Category</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CONFident 1.0</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CO3</td>
+          <td class="d-lg-table-cell bg-primary" width="120">ACP</td>
+          </tr>
+          <tr>
+          <td class="d-lg-table-cell bg-info"><a title="TRS Conditional" href="benchmarks/results-coco-like-ctrs-210716/results.html">TRS Conditional</a></td>
+          <td class="d-lg-table-cell bg-info">95/148</td>
+          <td class="d-lg-table-cell bg-info">85/148</td>
+          <td class="d-lg-table-cell bg-info">80/148</td>
+          </tr>
+          </tbody>
+        </table>
+  
+        <br />
+
+        <h3>CONFident 1.0 vs. CO3 (2020) vs. ACP (2020) - Timeout 120s</h3>
+
+        <br />
+        
+        <table border="0" cellspacing="1" cellpadding="1" align="center">
+          <tbody>
+          <tr>
+          <td class="d-lg-table-cell bg-primary" width="400">Category</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CONFident 1.0</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CO3</td>
+          <td class="d-lg-table-cell bg-primary" width="120">ACP</td>
+          </tr>
+          <tr>
+          <td class="d-lg-table-cell bg-info"><a title="TRS Conditional" href="benchmarks/results-ctrs210714/results.html">TRS Conditional</a></td>
+          <td class="d-lg-table-cell bg-info">112/163</td>
+          <td class="d-lg-table-cell bg-info">86/163</td>
+          <td class="d-lg-table-cell bg-info">83/163</td>
+          </tr>
+          </tbody>
+        </table>
+  
+        <br />
+
+        <h3>CONFident with ECPs vs. CONFident with CPs - Timeout 120s</h3>
+
+        <br />
+
+        <table border="0" cellspacing="1" cellpadding="1" align="center">
+          <tbody>
+          <tr>
+          <td class="d-lg-table-cell bg-primary" width="400">Category</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CONFident ECPs</td>
+          <td class="d-lg-table-cell bg-primary" width="120">CONFident CPs</td>
+          </tr>
+          <tr>
+          <td class="d-lg-table-cell bg-info"><a title="Context-Sensitive TRS" href="benchmarks/results-cstrs211111/resu
+lts.html">Context-Sensitive TRS</a></td>
+          <td class="d-lg-table-cell bg-info">106/108</td>
+          <td class="d-lg-table-cell bg-info">55/108</td>
+          </tr>
+          <tr>
+          <td class="d-lg-table-cell bg-info"><a title="Canonical Context-Sensitive TRS" href="benchmarks/results-cstrs2
+11111/results.html">Context-Sensitive TRS (using the canonical replacement map)</a></td>
+          <td class="d-lg-table-cell bg-info">102/108</td>
+          <td class="d-lg-table-cell bg-info">&nbsp;</td>
+          </tr>
+          </tbody>
+        </table>
+
+        <br />
+      </div>
+
+    <!-- /header //-->
+
+      <footer>
+        <hr />
+        <center><img class="alignnone size-full wp-image-6" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2016/12/2011-Web-EconomiaC-63px.jpg" alt="Ministerio de Econom&iacute;a, Industria y Competitividad" /><img class="alignnone size-full wp-image-7" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2016/12/logo_SEIDI.jpg" alt="Secretar&iacute;a de Estado de Investigaci&oacute;n, Desarrollo e Innovaci&oacute;n" /></center>
+       <br />
+       <center><img class="alignnone size-full wp-image-8" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/logo_CEducacio.gif" alt="Generalitat Valenciana" width="112" height="48" />&nbsp;&nbsp;&nbsp;<img class="alignnone size-full wp-image-9" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/logo_upv.jpg" alt="Universitat Polit&egrave;cnica de Val&egrave;ncia" width="112" height="48" />&nbsp;&nbsp;&nbsp;<img class="alignnone size-full wp-image-10" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/dsic.gif" alt="DSIC" width="112" height="48" /></center>
+      </footer>
+
+<script src="js/vendor/jquery-1.11.2.min.js"></script>
+
+<script src="js/vendor/bootstrap.min.js"></script>
+
+<script src="js/plugins.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
+<script>
+    (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
+    function(){(b[l].q=b[l].q||[]).push(arguments)});b[l].l=+new Date;
+    e=o.createElement(i);r=o.getElementsByTagName(i)[0];
+    e.src='//www.google-analytics.com/analytics.js';
+    r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
+    ga('create','UA-XXXXX-X','auto');ga('send','pageview');
+</script>
+
+</html>

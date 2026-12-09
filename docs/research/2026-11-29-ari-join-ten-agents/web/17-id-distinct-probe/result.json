@@ -1,0 +1,31 @@
+{
+  "case": "id-distinct-blocked",
+  "source_path": "F/id-distinct-blocked.cops",
+  "label": "17-id-distinct-probe",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:07:32.306716+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "17c56f7117f201729ee512fef1dbbb1e8390bd6b203ca5203fe0ec882f9870ac",
+  "ari_sha256": "4c4d8d3917a6865ccd7da77f00297896187fcb6f3b0980d3949315cba017dbfa",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:07:32 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "YES",
+  "verdict": "YES",
+  "join_echo": true,
+  "raw_sha256": "13158ef1df85b52ad5fb0b137401ff26cca947301563dbed9abb7fdff69e6f48",
+  "raw_bytes": 28103,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:07:54.161512+09:00",
+  "wall_s": 21.855
+}

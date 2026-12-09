@@ -1,0 +1,81 @@
+{
+  "name": "repeated-isolated-blocked",
+  "sigs": {
+    "d": [
+      [],
+      "A"
+    ],
+    "e": [
+      [],
+      "A"
+    ],
+    "pair": [
+      [
+        "Val",
+        "Val"
+      ],
+      "Val"
+    ],
+    "start": [
+      [],
+      "Val"
+    ],
+    "good": [
+      [],
+      "Val"
+    ],
+    "bad": [
+      [],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": [
+        "bad"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": [
+        "good"
+      ],
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "pair",
+            [
+              "d"
+            ],
+            [
+              "e"
+            ]
+          ],
+          [
+            "pair",
+            "?x",
+            "?x"
+          ]
+        ]
+      ]
+    }
+  ],
+  "expected": "YES",
+  "notes": "Only one constant changes in the first JOIN side. No independent a fork masks the test."
+}

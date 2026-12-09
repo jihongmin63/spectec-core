@@ -1,0 +1,20 @@
+{
+  "checked_kst": "2026-11-28T23:38:46.530494+09:00",
+  "source_cases": 9,
+  "serialized_certificates_replayed": 30,
+  "invalid_dynamic_steps_rejected": 3,
+  "injection_regression": "PASS (freshly built and executed earlier in this experiment)",
+  "injection_binary_sha256": "896554e830befb3e9cd7f7d3d46b9d6c8b1e78652973d058c4ee7216df24aea5",
+  "maude_rerun": {
+    "exit_code": 0,
+    "stdout_matches_previous_source_oracle": true,
+    "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655"
+  },
+  "existing_files_checked": 86,
+  "existing_files_changed": [],
+  "head": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "new_paths_confined_to": "docs/research/binder-kind-ideas-experiments",
+  "git_diff_check": "PASS",
+  "network_submissions": 0,
+  "product_code_changes": 0
+}

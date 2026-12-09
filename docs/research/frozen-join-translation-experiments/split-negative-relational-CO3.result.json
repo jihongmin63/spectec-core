@@ -1,0 +1,23 @@
+{
+  "case": "split-negative-relational",
+  "tool": "CR/2025/CTRS/CO3",
+  "budget_s": 5,
+  "started_kst": "2026-11-28T23:54:37.559650+09:00",
+  "input_sha256": "705dae3d79a364aa7df538b38df431c6b0ac3190fffc37a591ed772ee001fa75",
+  "policy": "UNVERIFIED-TOOL; target only; no source YES promotion",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sat, 28 Nov 2026 14:54:38 GMT",
+    "Server": "Warp/3.4.7",
+    "Strict-Transport-Security": "max-age=31556926",
+    "Content-Length": "8649",
+    "Content-Type": "text/html; charset=utf-8",
+    "Vary": "Accept-Encoding",
+    "Connection": "close"
+  },
+  "verdict": "MAYBE",
+  "service_time": "0.02s",
+  "raw_nonempty": true,
+  "wall_s": 1.075,
+  "ended_kst": "2026-11-28T23:54:38.635181+09:00"
+}

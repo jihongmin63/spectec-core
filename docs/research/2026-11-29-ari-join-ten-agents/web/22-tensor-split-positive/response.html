@@ -1,0 +1,1059 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(fSNonEmpty)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+a -&gt; b
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+a -&gt; c
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+b -&gt; c
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 x)
+(STRATEGY CONTEXTSENSITIVE
+(a)
+(b)
+(isA 1)
+(c)
+(fSNonEmpty)
+(pair 1 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+]
+
+Infeasibility Conditions:
+pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4186630 was started by www-data on zenon,
+Sun Nov 29 07:09:24 2026
+The command was "./prover9 -f /tmp/prover94186621-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94186621-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(isA(x1),isA(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence).
+-&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence).
+-&gt;_s0(a,b) # label(replacement).
+-&gt;_s0(a,c) # label(replacement).
+-&gt;_s0(b,c) # label(replacement).
+-&gt;*&lt;-_s0(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;_s0(b,c) # label(replacement).
+-&gt;_s0(isA(c),tt) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(isA(x1),isA(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-_s0(pair(isA(x1),b),pair(tt,x1)) -&gt; -&gt;_s0(b,c) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+-&gt;_s0(a,b) # label(replacement).  [assumption].
+-&gt;_s0(a,c) # label(replacement).  [assumption].
+-&gt;_s0(b,c) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) | -&gt;_s0(b,c) # label(replacement).  [clausify(4)].
+-&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+--&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+Eliminating -&gt;*&lt;-_s0/2
+8 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+9 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) | -&gt;_s0(b,c) # label(replacement).  [clausify(4)].
+Derived: --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y) | -&gt;_s0(b,c).  [resolve(8,c,9,a)].
+10 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+Derived: --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+============================== end predicate elimination =============
+
+Auto_denials:  (no changes).
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0 ]).
+Function symbol precedence:  function_order([ b, c, a, tt, pair, isA ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-1)
+  % clear(ordered_res).  % (HNE depth_diff=-1)
+  % set(ur_resolution).  % (HNE depth_diff=-1)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+kept:      12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+kept:      13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+kept:      14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+kept:      15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+kept:      16 -&gt;_s0(b,c) # label(replacement).  [assumption].
+kept:      17 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+kept:      18 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      19 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+kept:      20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+16 -&gt;_s0(b,c) # label(replacement).  [assumption].
+17 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+18 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+19 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 11 --&gt;_s0(x,y) | -&gt;_s0(isA(x),isA(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=10): 12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=10): 13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=3): 14 -&gt;_s0(a,b) # label(replacement).  [assumption].
+
+given #5 (I,wt=3): 15 -&gt;_s0(a,c) # label(replacement).  [assumption].
+
+given #6 (I,wt=3): 16 -&gt;_s0(b,c) # label(replacement).  [assumption].
+
+given #7 (I,wt=4): 17 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+
+given #8 (I,wt=3): 18 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #9 (I,wt=9): 19 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+
+given #10 (I,wt=11): 20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+
+given #11 (A,wt=7): 21 -&gt;_s0(pair(x,a),pair(x,b)).  [ur(13,a,14,a)].
+
+given #12 (F,wt=8): 38 --&gt;*_s0(pair(tt,x),pair(isA(x),b)).  [resolve(20,a,18,a)].
+
+given #13 (F,wt=8): 40 --&gt;*_s0(pair(isA(x),b),pair(tt,x)).  [resolve(20,b,18,a)].
+
+given #14 (F,wt=8): 46 --&gt;_s0(pair(tt,x),pair(isA(x),b)).  [ur(19,b,18,a,c,38,a)].
+
+given #15 (F,wt=4): 50 --&gt;_s0(tt,isA(b)).  [resolve(46,a,12,b)].
+
+given #16 (T,wt=3): 34 -&gt;*_s0(b,c).  [ur(19,a,16,a,b,18,a)].
+
+given #17 (T,wt=3): 35 -&gt;*_s0(a,c).  [ur(19,a,15,a,b,18,a)].
+
+given #18 (T,wt=3): 36 -&gt;*_s0(a,b).  [ur(19,a,14,a,b,18,a)].
+
+given #19 (T,wt=4): 33 -&gt;*_s0(isA(c),tt).  [ur(19,a,17,a,b,18,a)].
+
+given #20 (A,wt=7): 22 -&gt;_s0(pair(a,x),pair(b,x)).  [ur(12,a,14,a)].
+
+given #21 (F,wt=8): 47 --&gt;*_s0(pair(tt,b),pair(isA(a),b)).  [ur(19,a,21,a,c,38,a)].
+
+given #22 (F,wt=8): 49 --&gt;_s0(pair(isA(x),b),pair(tt,x)).  [ur(19,b,18,a,c,40,a)].
+
+given #23 (F,wt=4): 57 --&gt;_s0(isA(b),tt).  [resolve(49,a,12,b)].
+
+given #24 (F,wt=8): 56 --&gt;_s0(pair(tt,b),pair(isA(a),b)).  [ur(19,b,18,a,c,47,a)].
+
+given #25 (T,wt=5): 23 -&gt;_s0(isA(a),isA(b)).  [ur(11,a,14,a)].
+
+given #26 (T,wt=5): 26 -&gt;_s0(isA(a),isA(c)).  [ur(11,a,15,a)].
+
+given #27 (T,wt=4): 63 -&gt;*_s0(isA(a),tt).  [ur(19,a,26,a,b,33,a)].
+
+given #28 (T,wt=5): 29 -&gt;_s0(isA(b),isA(c)).  [ur(11,a,16,a)].
+
+given #29 (A,wt=7): 24 -&gt;_s0(pair(x,a),pair(x,c)).  [ur(13,a,15,a)].
+
+given #30 (F,wt=4): 58 --&gt;_s0(tt,isA(a)).  [resolve(56,a,12,b)].
+
+given #31 (F,wt=8): 77 --&gt;*_s0(pair(tt,c),pair(isA(a),b)).  [ur(19,a,24,a,c,38,a)].
+
+given #32 (F,wt=8): 79 --&gt;_s0(pair(tt,c),pair(isA(a),b)).  [ur(19,b,18,a,c,77,a)].
+
+given #33 (F,wt=11): 45 --&gt;_s0(pair(tt,x),y) | --&gt;*_s0(y,pair(isA(x),b)).  [resolve(38,a,19,c)].
+
+given #34 (T,wt=4): 68 -&gt;*_s0(isA(b),tt).  [ur(19,a,29,a,b,33,a)].
+
+given #35 (T,wt=5): 59 -&gt;*_s0(isA(a),isA(b)).  [ur(19,a,23,a,b,18,a)].
+
+given #36 (T,wt=5): 64 -&gt;*_s0(isA(a),isA(c)).  [ur(19,a,26,a,b,18,a)].
+
+given #37 (T,wt=5): 69 -&gt;*_s0(isA(b),isA(c)).  [ur(19,a,29,a,b,18,a)].
+
+given #38 (A,wt=7): 25 -&gt;_s0(pair(a,x),pair(c,x)).  [ur(12,a,15,a)].
+
+given #39 (F,wt=11): 48 --&gt;_s0(pair(isA(x),b),y) | --&gt;*_s0(y,pair(tt,x)).  [resolve(40,a,19,c)].
+
+given #40 (F,wt=11): 55 --&gt;_s0(pair(tt,b),x) | --&gt;*_s0(x,pair(isA(a),b)).  [resolve(47,a,19,c)].
+
+given #41 (F,wt=11): 78 --&gt;_s0(pair(tt,c),x) | --&gt;*_s0(x,pair(isA(a),b)).  [resolve(77,a,19,c)].
+
+given #42 (F,wt=11): 80 --&gt;*_s0(pair(tt,x),pair(isA(y),b)) | --&gt;_s0(y,x).  [resolve(45,a,13,b)].
+
+given #43 (T,wt=6): 32 -&gt;_s0(isA(isA(c)),isA(tt)).  [ur(11,a,17,a)].
+
+given #44 (T,wt=6): 110 -&gt;*_s0(isA(isA(c)),isA(tt)).  [ur(19,a,32,a,b,18,a)].
+
+given #45 (T,wt=7): 27 -&gt;_s0(pair(x,b),pair(x,c)).  [ur(13,a,16,a)].
+
+given #46 (T,wt=7): 28 -&gt;_s0(pair(b,x),pair(c,x)).  [ur(12,a,16,a)].
+
+given #47 (A,wt=8): 30 -&gt;_s0(pair(x,isA(c)),pair(x,tt)).  [ur(13,a,17,a)].
+
+given #48 (F,wt=8): 105 --&gt;*_s0(pair(tt,c),pair(isA(b),b)).  [resolve(80,b,16,a)].
+
+given #49 (F,wt=8): 115 --&gt;*_s0(pair(isA(x),c),pair(tt,x)).  [resolve(27,a,48,a)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds.
+% Length of proof is 21.
+% Level of proof is 7.
+% Maximum clause weight is 11.000.
+% Given clauses 49.
+
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x2,y) -&gt; -&gt;_s0(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 -&gt;*&lt;-_s0(pair(isA(x3),b),pair(tt,x3))) # label(goal) # label(non_clause) # label(goal).  [goal].
+8 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+10 --&gt;*&lt;-_s0(pair(isA(x),b),pair(tt,x)) # label(goal).  [deny(7)].
+12 --&gt;_s0(x,y) | -&gt;_s0(pair(x,z),pair(y,z)) # label(congruence).  [clausify(2)].
+13 --&gt;_s0(x,y) | -&gt;_s0(pair(z,x),pair(z,y)) # label(congruence).  [clausify(3)].
+16 -&gt;_s0(b,c) # label(replacement).  [assumption].
+17 -&gt;_s0(isA(c),tt) # label(replacement).  [assumption].
+18 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+19 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+20 --&gt;*_s0(pair(isA(x),b),y) | --&gt;*_s0(pair(tt,x),y).  [resolve(10,a,8,c)].
+27 -&gt;_s0(pair(x,b),pair(x,c)).  [ur(13,a,16,a)].
+31 -&gt;_s0(pair(isA(c),x),pair(tt,x)).  [ur(12,a,17,a)].
+40 --&gt;*_s0(pair(isA(x),b),pair(tt,x)).  [resolve(20,b,18,a)].
+48 --&gt;_s0(pair(isA(x),b),y) | --&gt;*_s0(y,pair(tt,x)).  [resolve(40,a,19,c)].
+115 --&gt;*_s0(pair(isA(x),c),pair(tt,x)).  [resolve(27,a,48,a)].
+133 --&gt;_s0(pair(isA(x),c),pair(tt,x)).  [ur(19,b,18,a,c,115,a)].
+134 $F.  [resolve(133,a,31,a)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=49. Generated=172. Kept=123. proofs=1.
+Usable=49. Sos=72. Demods=0. Limbo=1, Disabled=14. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=49. Back_subsumed=0.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=0.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=92. Nonunit_bsub_feature_tests=115.
+Megabytes=0.21.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4186630 exit (max_proofs) Sun Nov 29 07:09:24 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+isA(c) -&gt; tt
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs CProcedure:
+-&gt; Rules:
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+-&gt; Vars:
+"x"
+
+-&gt; Rlps:
+crule: a -&gt; b, id: 1, possubterms: a-&gt; []
+crule: a -&gt; c, id: 2, possubterms: a-&gt; []
+crule: b -&gt; c, id: 3, possubterms: b-&gt; []
+crule: b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x), id: 4, possubterms: b-&gt; []
+crule: isA(c) -&gt; tt, id: 5, possubterms: isA(c)-&gt; [], c-&gt; [1]
+
+-&gt; Unifications:
+R2 unifies with  R1 at  p: [], l: a, lp: a, conds: {}, sig: {}, l': a, r: c, r': b
+R4 unifies with  R3 at  p: [], l: b, lp: b, conds: {pair(isA(x),b) -&gt;*&lt;- pair(tt,x)}, sig: {}, l': b, r: c, r': c
+
+-&gt; Critical pairs info:
+&lt;c,c&gt; | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)  =&gt;  Trivial, Overlay, Proper, NW2, N1
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Improper Critical Pairs Procedure:
+No iCCPs found
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Variable Pairs Procedure:
+No CVPs found
+
+All CVPs join by definition
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+
+Problem 1: 
+Clean Infeasible CCPs Procedure:
+Num of CPIs: 1
+Timeout: 60
+Timeout for each infeasibility problem: 60 s
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+
+Proof:
+NO_CONDS
+
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Resulting CCPs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+
+Problem 1: 
+Underlying TRS Termination Procedure:
+
+Resulting Underlying TRS:
+(VAR x)
+(STRATEGY CONTEXTSENSITIVE
+(a)
+(b)
+(isA 1)
+(c)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+isA(c) -&gt; tt
+)
+
+
+
+Underlying TRS terminating?
+YES
+
+Problem 1: 
+
+(VAR vu95NonEmpty x)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+isA(c) -&gt; tt
+)
+
+
+Problem 1: 
+
+Dependency Pairs Processor:
+-&gt; Pairs:
+ A -&gt; B
+-&gt; Rules:
+ a -&gt; b
+ a -&gt; c
+ b -&gt; c
+ isA(c) -&gt; tt
+
+Problem 1: 
+
+SCC Processor:
+-&gt; Pairs:
+ A -&gt; B
+-&gt; Rules:
+ a -&gt; b
+ a -&gt; c
+ b -&gt; c
+ isA(c) -&gt; tt
+-&gt;Strongly Connected Components:
+ There is no strongly connected component
+
+The problem is finite.
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Right Stable Procedure:
+Not right-stable CTRS
+Justification:
+
+-&gt; Term right-stability conditions:
+ Term: pair(tt,c_x) 
+ Right-stability not checked (not needed) 
+ Don't know if term is a linear constructor form (not needed) 
+ Don't know if term is a ground normal form (not needed) 
+ Right-stability condition not achieved 
+ A call to InfChecker wasn't needed
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Not right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Not right-stable CTRS, Overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Normal RConds Procedure:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 x v0 z0)
+(STRATEGY CONTEXTSENSITIVE
+(a)
+(b)
+(isA 1)
+(c)
+(c_x0)
+(fSNonEmpty)
+(pair 1 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+]
+
+Infeasibility Conditions:
+pair(tt,c_x0) -&gt; z0
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Empty
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4186827 was started by www-data on zenon,
+Sun Nov 29 07:09:26 2026
+The command was "./mace4 -c -f /tmp/mace44186813-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44186813-2.in
+
+assign(max_seconds,6).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(isA(x1),isA(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence).
+end_of_list.
+
+formulas(goals).
+(exists x3 -&gt;(pair(tt,c_x0),x3)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(isA(x1),isA(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+4 (exists x3 -&gt;(pair(tt,c_x0),x3)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(isA(x),isA(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(pair(x,z),pair(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(pair(z,x),pair(z,y)) # label(congruence).
+--&gt;(pair(tt,c_x0),x) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(c_x0, [ 0 ]),
+
+        function(tt, [ 0 ]),
+
+        function(isA(_), [ 0, 0 ]),
+
+        function(pair(_,_), [
+			   0, 0,
+			   0, 0 ]),
+
+        relation(-&gt;(_,_), [
+			   0, 0,
+			   0, 0 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=22, kept=22.
+Selections=8, assignments=8, propagations=4, current_models=1.
+Rewrite_terms=46, rewrite_bools=27, indexes=5.
+Rules_from_neg_clauses=0, cross_offs=0.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4186827 exit (max_models) Sun Nov 29 07:09:26 2026
+The process finished Sun Nov 29 07:09:26 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+c_x0 = 0.
+
+tt = 0.
+
+isA(0) = 0.
+isA(1) = 0.
+
+pair(0,0) = 0.
+pair(0,1) = 0.
+pair(1,0) = 0.
+pair(1,1) = 0.
+
+- -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+- -&gt;(1,1).
+
+
+The problem is infeasible.
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Not strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Not right-stable CTRS, Overlay CTRS
+ Not normal CTRS, Not almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Not strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Not right-stable CTRS, Overlay CTRS
+ Not normal CTRS, Not almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Critical Pairs Distributor Procedure
+Problem 1.1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(a)
+(b)
+(isA 1)
+(c)
+(pair 1, 2)
+(tt)
+)
+(RULES
+a -&gt; b
+a -&gt; c
+b -&gt; c
+b -&gt; c | pair(isA(x),b) -&gt;*&lt;- pair(tt,x)
+isA(c) -&gt; tt
+)
+
+
+
+Critical Pairs:
+&lt;b,c&gt;   =&gt;  Not trivial, Overlay, Proper, NW1, N2
+Terminating:YES
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 2
+ Not deterministic, Not strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Not right-stable CTRS, Overlay CTRS
+ Not normal CTRS, Not almost normal CTRS
+ ECCPs considered
+ Terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Graphs CCP Convergence Checker Procedure:
+-&gt; Rewritings:
+s: b
+Nodes: [0,1]
+Edges: [(0,1)]
+ID: 0 =&gt; ('b', D0)
+ID: 1 =&gt; ('c', D1, R3, P[], S{}), NR: 'c'
+t: c
+Nodes: [0]
+Edges: []
+ID: 0 =&gt; ('c', D0)
+SNodesPath: b -&gt; c
+TNodesPath: c
+b -&gt;* c *&lt;- c
+Joinable
+
+The problem is confluent.

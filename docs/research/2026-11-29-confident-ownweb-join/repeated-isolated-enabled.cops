@@ -1,0 +1,35 @@
+(CONDITIONTYPE JOIN)
+(VAR identity0 new u0 u1 x)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  isA(varA(x)) -> tt | idok(x) == tt
+  kind(varA(x)) -> tt | idok(x) == tt
+  isVal(varVal(x)) -> tt | idok(x) == tt
+  kind(varVal(x)) -> tt | idok(x) == tt
+  isVal(x) -> tt | isA(x) == tt
+  isA(qd) -> tt
+  kind(qd) -> tt
+  isA(qe) -> tt
+  kind(qe) -> tt
+  isVal(qpair(u0,u1)) -> tt | isVal(u0) == tt, isVal(u1) == tt
+  kind(qpair(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+  isVal(qstart) -> tt
+  kind(qstart) -> tt
+  isVal(qgood) -> tt
+  kind(qgood) -> tt
+  isVal(qbad) -> tt
+  kind(qbad) -> tt
+  step(qstart,qbad) -> tt
+  step(qstart,qgood) -> tt | run(qpair(qd,qd)) == run(qpair(qd,qd))
+  step(qstart,qgood) -> tt | run(qpair(qd,qd)) == run(qpair(qe,qe))
+  step(qstart,qgood) -> tt | run(qpair(qd,qd)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+  step(qpair(u0,u1),qpair(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+  step(qpair(u0,u1),qpair(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+  run(qstart) -> run(qbad)
+  run(qstart) -> run(qgood) | run(qpair(qd,qd)) == run(qpair(qd,qd))
+  run(qstart) -> run(qgood) | run(qpair(qd,qd)) == run(qpair(qe,qe))
+  run(qstart) -> run(qgood) | run(qpair(qd,qd)) == run(qpair(varA(identity0),varA(identity0))), idok(identity0) == tt
+  run(qpair(u0,u1)) -> run(qpair(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+  run(qpair(u0,u1)) -> run(qpair(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+)

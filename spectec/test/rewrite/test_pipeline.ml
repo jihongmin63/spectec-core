@@ -57,6 +57,24 @@ let () =
     (List.mem "badd" (R.defined_heads analysis.system));
   check "MFE analysis reflects every impty owise rule"
     (not (List.exists (fun (r : R.rule) -> r.owise) analysis.system.rules));
+  let full_view = Rewrite.Sorted_view.of_system analysis.spec analysis.system in
+  let slice = R.slice analysis.system ~roots:[ "$lookup_id_type" ] in
+  let slice_view =
+    Rewrite.Sorted_view.of_system ~sig_rules:analysis.system.rules analysis.spec
+      slice
+  in
+  check "slice must retain a separate record of global subsort edges"
+    (full_view.emitted_subsorts = slice_view.global_subsorts);
+  List.iter
+    (fun r ->
+      check "whole-system and slice rule typing must agree"
+        (full_view.var_sorts r = slice_view.var_sorts r))
+    slice.rules;
+  Hashtbl.iter
+    (fun sym sig_ ->
+      check "whole-system and slice signatures must agree"
+        (Hashtbl.find_opt slice_view.signatures sym = Some sig_))
+    full_view.signatures;
   check "termination exports the analysis surface with every rhs variable bound"
     (Result.is_ok (Rewrite.Termination.trs_of_slice analysis.system));
   check "execution must delegate native arithmetic"

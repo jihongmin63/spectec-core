@@ -1,0 +1,9 @@
+{
+  "source": "docs/research/2026-11-29-confident-ownweb-join",
+  "purpose": "same-service paired control; p\u2192q is sole difference",
+  "expected": {
+    "service-control-join-positive": "YES",
+    "service-control-join-negative": "NO"
+  },
+  "previous_runs_not_reused": true
+}

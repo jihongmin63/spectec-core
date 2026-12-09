@@ -1,0 +1,5 @@
+{
+  "expected": "YES",
+  "scope": "finite narrow-sort head cover with fixture-specific impossible open branch proof",
+  "lemma": "A terms are c,d or typed variables. b descendants b,d cannot join any typed variable. Simultaneously substitute x in both JOINs and RHS. c JOIN b at d although b does not reach c."
+}

@@ -1,0 +1,10 @@
+(CONDITIONTYPE JOIN)
+(VAR )
+(RULES
+  b -> d
+  c -> d
+  h(c) -> ok
+  h(d) -> ok
+  start -> c | b == c, h(c) == ok
+  start -> d | b == d, h(d) == ok
+)

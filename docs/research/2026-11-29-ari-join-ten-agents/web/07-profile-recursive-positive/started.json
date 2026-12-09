@@ -1,0 +1,14 @@
+{
+  "case": "stable-recursive-positive",
+  "source_path": "C/stable-recursive-positive.cops",
+  "label": "07-profile-recursive-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:54:12.463628+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "674249224cec972d380e95088fb1868da9996f3238e0750f1a98b3a09f86998a",
+  "ari_sha256": "b11dd10a33fb971eedb160dedd9cbf66fa0f50611f5ab5603a5d7e147f3797aa"
+}

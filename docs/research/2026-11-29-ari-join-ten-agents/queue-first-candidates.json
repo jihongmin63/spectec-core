@@ -1,0 +1,65 @@
+[
+  {
+    "label": "06-frozen-p-negative",
+    "input": "A/p-relational-negative.cops",
+    "target_expected": "NO",
+    "comparison": "A/p-relational-positive.cops + one step rule",
+    "budget_s": 120
+  },
+  {
+    "label": "07-profile-recursive-positive",
+    "input": "C/stable-recursive-positive.cops",
+    "target_expected": "YES",
+    "comparison": "limited no-extra stable-profile fragment",
+    "budget_s": 120
+  },
+  {
+    "label": "08-profile-recursive-negative",
+    "input": "C/stable-recursive-negative.cops",
+    "target_expected": "NO",
+    "comparison": "positive + one rule; open variable witness",
+    "budget_s": 120
+  },
+  {
+    "label": "09-head-cover-unsound",
+    "input": "C/head-cover-negative.cops",
+    "target_expected": "YES",
+    "comparison": "source NO; unsound candidate, target expected YES",
+    "budget_s": 120
+  },
+  {
+    "label": "10-profile-loss-unsound",
+    "input": "C/profile-loss-negative.cops",
+    "target_expected": "YES",
+    "comparison": "source NO; stale profile candidate, target expected YES",
+    "budget_s": 120
+  },
+  {
+    "label": "11-env-binder-positive",
+    "input": "D/env-binder-positive.cops",
+    "target_expected": "YES",
+    "comparison": "finite environment token fragment",
+    "budget_s": 120
+  },
+  {
+    "label": "12-env-binder-negative",
+    "input": "D/env-binder-negative.cops",
+    "target_expected": "NO",
+    "comparison": "positive + start→bad",
+    "budget_s": 120
+  },
+  {
+    "label": "13-zipper-positive",
+    "input": "E/zipper-positive.cops",
+    "target_expected": "YES candidate",
+    "comparison": "source YES; arbitrary mixed target proof incomplete",
+    "budget_s": 120
+  },
+  {
+    "label": "14-zipper-negative",
+    "input": "E/zipper-negative.cops",
+    "target_expected": "NO",
+    "comparison": "positive minus p→q",
+    "budget_s": 120
+  }
+]

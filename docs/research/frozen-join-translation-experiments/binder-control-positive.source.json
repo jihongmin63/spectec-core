@@ -1,0 +1,113 @@
+{
+  "name": "binder-control-positive",
+  "sigs": {
+    "b": [
+      [],
+      "Val"
+    ],
+    "c": [
+      [],
+      "A"
+    ],
+    "d": [
+      [],
+      "A"
+    ],
+    "start": [
+      [],
+      "Val"
+    ],
+    "ok": [
+      [],
+      "Val"
+    ],
+    "h": [
+      [
+        "A"
+      ],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "b"
+      ],
+      "rhs": [
+        "d"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "c"
+      ],
+      "rhs": [
+        "d"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "h",
+        [
+          "c"
+        ]
+      ],
+      "rhs": [
+        "ok"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "start"
+      ],
+      "rhs": "?x",
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "b"
+          ],
+          "?x"
+        ],
+        [
+          [
+            "h",
+            "?x"
+          ],
+          [
+            "ok"
+          ]
+        ]
+      ]
+    },
+    {
+      "lhs": [
+        "h",
+        [
+          "d"
+        ]
+      ],
+      "rhs": [
+        "ok"
+      ],
+      "vars": {},
+      "conds": []
+    }
+  ],
+  "expected": "YES",
+  "notes": "Corrected whole-system positive: b and c join d:A; h(c) and h(d) both reduce ok; start chooses c or d, which join."
+}

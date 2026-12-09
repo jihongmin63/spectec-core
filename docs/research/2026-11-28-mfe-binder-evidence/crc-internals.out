@@ -1,0 +1,25 @@
+Warning: <standard input>, line 8 (fmod WITNESS): variable Y is used before it
+    is bound in equation:
+ceq b = d if c = Y .
+==========================================
+reduce in CONFLUENCE-CHECK : crcCritPairs(upModule('WITNESS, true)) .
+rewrites: 9039 in 3ms cpu (2ms real) (3013000 rewrites/second)
+result NeSet{CritPair}: cp("WITNESS0", 'no-label, 'no-label, 'q.V, 'q.V,
+    pending) ccp("WITNESS1", 'no-label, 'no-label, 'q.V, 'p.V, 'b.V = 'd.V,
+    pending) ccp("WITNESS2", 'no-label, 'no-label, 'p.V, 'q.V, 'b.V = 'd.V,
+    pending) ccp("WITNESS3", 'no-label, 'no-label, 'p.V, 'p.V, 'b.V = 'd.V /\
+    'b.V = 'd.V, pending)
+==========================================
+reduce in CONFLUENCE-CHECK : preunfeasible(upModule('WITNESS, true), 'b.V =
+    'd.V) .
+rewrites: 22 in 0ms cpu (0ms real) (~ rewrites/second)
+result Bool: true
+==========================================
+reduce in CONFLUENCE-CHECK : confluenceCheck(upModule('WITNESS, true)) .
+rewrites: 6345 in 1ms cpu (0ms real) (6345000 rewrites/second)
+result NeSet{CritPair}: cp("WITNESS0", 'no-label, 'no-label, 'q.V, 'q.V,
+    joined) ccp("WITNESS1", 'no-label, 'no-label, 'q.V, 'p.V, 'b.V = 'd.V,
+    unfeasible) ccp("WITNESS2", 'no-label, 'no-label, 'p.V, 'q.V, 'b.V = 'd.V,
+    non-maximal) ccp("WITNESS3", 'no-label, 'no-label, 'p.V, 'p.V, 'b.V = 'd.V
+    /\ 'b.V = 'd.V, joined)
+Bye.

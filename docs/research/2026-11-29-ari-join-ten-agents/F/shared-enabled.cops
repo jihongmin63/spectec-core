@@ -1,0 +1,18 @@
+(CONDITIONTYPE JOIN)
+(VAR n x)
+(RULES
+  idok(iz) -> tt
+  idok(isu(n)) -> tt | idok(n) == tt
+  isS(varS(n)) -> tt | idok(n) == tt
+  isS(qc) -> tt
+  isS(qd) -> tt
+  kind(varS(n)) -> tt | idok(n) == tt
+  kind(varV(n)) -> tt | idok(n) == tt
+  kind(qc) -> tt
+  kind(qd) -> tt
+  kind(qstart) -> tt
+  kind(qgood) -> tt
+  kind(qbad) -> tt
+  run(qstart) -> run(qbad)
+  run(qstart) -> run(qgood) | isS(x) == tt, run(qc) == run(x), run(qc) == run(x)
+)

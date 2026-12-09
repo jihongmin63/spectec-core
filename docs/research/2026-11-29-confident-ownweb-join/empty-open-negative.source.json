@@ -1,0 +1,55 @@
+{
+  "name": "empty-open-negative",
+  "sigs": {
+    "f": [
+      [
+        "S"
+      ],
+      "Val"
+    ],
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "S",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "f",
+        "?x"
+      ],
+      "rhs": [
+        "a"
+      ],
+      "vars": {
+        "x": "S"
+      },
+      "conds": []
+    },
+    {
+      "lhs": [
+        "f",
+        "?x"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {
+        "x": "S"
+      },
+      "conds": []
+    }
+  ],
+  "expected": "NO",
+  "notes": "No ground S terms; f(Z:S) -> a,b is preserved using an inert typed variable code."
+}

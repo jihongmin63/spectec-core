@@ -1,0 +1,81 @@
+==========================================
+reduce in SPLITNEGATIVE : isA(qa) .
+rewrites: 0
+result T: isA(qa)
+==========================================
+reduce in SPLITNEGATIVE : isA(qc) .
+rewrites: 1
+result T: tt
+==========================================
+reduce in SPLITNEGATIVE : isA(tt) .
+rewrites: 0
+result T: isA(tt)
+==========================================
+reduce in SPLITNEGATIVE : isA(run(qc)) .
+rewrites: 0
+result T: isA(run(qc))
+==========================================
+reduce in SPLITNEGATIVE : isA(isA(qc)) .
+rewrites: 1
+result T: isA(tt)
+==========================================
+reduce in SPLITNEGATIVE : isA(varA(iz)) .
+rewrites: 2
+result T: tt
+==========================================
+reduce in SPLITNEGATIVE : isA(varA(isu(iz))) .
+rewrites: 3
+result T: tt
+==========================================
+reduce in SPLITNEGATIVE : isA(varA(tt)) .
+rewrites: 0
+result T: isA(varA(tt))
+==========================================
+reduce in POPENPOSITIVE : isB(qc) .
+rewrites: 0
+result T: isB(qc)
+==========================================
+reduce in POPENPOSITIVE : isB(qd) .
+rewrites: 1
+result T: tt
+==========================================
+reduce in POPENPOSITIVE : isB(varB(iz)) .
+rewrites: 2
+result T: tt
+==========================================
+reduce in POPENPOSITIVE : isB(varA(iz)) .
+rewrites: 0
+result T: isB(varA(iz))
+==========================================
+reduce in POPENPOSITIVE : isB(qp(qd)) .
+rewrites: 2
+result T: tt
+==========================================
+reduce in POPENPOSITIVE : isB(qp(qc)) .
+rewrites: 0
+result T: isB(qp(qc))
+==========================================
+reduce in POPENPOSITIVE : isB(qp(tt)) .
+rewrites: 0
+result T: isB(qp(tt))
+==========================================
+reduce in KINDPOSITIVE : kind(qcons(qa, qcat(qcons(qb, qnil), qnil))) .
+rewrites: 7
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : isList(qcons(qa, qcat(qcons(qb, qnil), qnil))) .
+rewrites: 2
+result T: isList(qcons(qa, qcat(qcons(qb, qnil), qnil)))
+==========================================
+reduce in KINDPOSITIVE : isList(qcons(qa, qcons(qb, qnil))) .
+rewrites: 7
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : kind(qcons(qa, qcat(qa, qnil))) .
+rewrites: 5
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : isList(qcons(qa, qcat(qa, qnil))) .
+rewrites: 2
+result T: isList(qcons(qa, qcat(qa, qnil)))
+Bye.

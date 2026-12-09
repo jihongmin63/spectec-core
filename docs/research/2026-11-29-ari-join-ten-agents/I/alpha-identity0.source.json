@@ -1,0 +1,75 @@
+{
+  "name": "alpha-identity0",
+  "sigs": {
+    "c": [
+      [],
+      "A"
+    ],
+    "d": [
+      [],
+      "B"
+    ],
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "f": [
+      [
+        "B"
+      ],
+      "Val"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ],
+    [
+      "B",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "f",
+        "?identity0"
+      ],
+      "rhs": [
+        "a"
+      ],
+      "vars": {
+        "identity0": "B",
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "c"
+          ],
+          "?x"
+        ]
+      ]
+    },
+    {
+      "lhs": [
+        "f",
+        "?z"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {
+        "z": "B"
+      },
+      "conds": []
+    }
+  ],
+  "expected": "NO",
+  "notes": "Alpha-equivalent source: f(d) forks to a and b via x=c."
+}

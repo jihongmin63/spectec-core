@@ -1,0 +1,31 @@
+{
+  "created_kst": "2026-11-29T16:05:50.957510+09:00",
+  "budget_s": 120,
+  "cases": [
+    [
+      "G/compute-alone-negative.cops",
+      "19-compute-alone"
+    ],
+    [
+      "G/static-alone.cops",
+      "20-static-alone"
+    ],
+    [
+      "H/tensor-split-v2-negative.cops",
+      "21-tensor-split-negative"
+    ],
+    [
+      "H/tensor-split-v2-positive.cops",
+      "22-tensor-split-positive"
+    ],
+    [
+      "I/mutual-cycle-negative.cops",
+      "23-mutual-cycle-negative"
+    ],
+    [
+      "I/mutual-cycle-positive.cops",
+      "24-mutual-cycle-positive"
+    ]
+  ],
+  "purpose": "module activation counterexample; product JOIN refutation; finite mutual-condition derivation control"
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "label": "01-control-positive",
+    "category": "서비스 대조",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "controls",
+    "scope_note": "새 번역 검증 아님"
+  },
+  {
+    "label": "02-control-negative",
+    "category": "서비스 대조",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "controls",
+    "scope_note": "새 번역 검증 아님"
+  },
+  {
+    "label": "03-proof-split-narrow",
+    "category": "증거 데이터 분리",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "B",
+    "scope_note": "좁은 바인더"
+  },
+  {
+    "label": "04-proof-split-wide",
+    "category": "증거 데이터 분리",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "B",
+    "scope_note": "바인더 sort만 Val로 완화"
+  },
+  {
+    "label": "05-frozen-p-positive",
+    "category": "불변 코드 relational run",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "A",
+    "scope_note": "재귀 B와 p 삭제"
+  },
+  {
+    "label": "06-frozen-p-negative",
+    "category": "불변 코드 relational run",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "A",
+    "scope_note": "p(d)→e 한 규칙 추가"
+  },
+  {
+    "label": "07-profile-recursive-positive",
+    "category": "profile 안정 fragment",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "C",
+    "scope_note": "모든 변수 LHS-bound"
+  },
+  {
+    "label": "08-profile-recursive-negative",
+    "category": "profile 안정 fragment",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "C",
+    "scope_note": "열린 pb(Z_B) 포크"
+  },
+  {
+    "label": "09-head-cover-unsound",
+    "category": "유한 머리 전개 반례",
+    "source_expected": "NO",
+    "target_expected": "YES",
+    "agent": "C",
+    "scope_note": "추가변수 재귀 내부의 잘못된 sort 허용"
+  },
+  {
+    "label": "10-profile-loss-unsound",
+    "category": "고정 라벨 반례",
+    "source_expected": "NO",
+    "target_expected": "YES",
+    "agent": "C",
+    "scope_note": "원본 p(db) 막힘; 타깃 pa(db) 축약"
+  },
+  {
+    "label": "11-env-binder-positive",
+    "category": "유한 환경 토큰",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "D",
+    "scope_note": "하나의 환경을 두 JOIN과 RHS가 공유"
+  },
+  {
+    "label": "12-env-binder-negative",
+    "category": "유한 환경 토큰",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "D",
+    "scope_note": "start→bad 한 규칙 추가"
+  },
+  {
+    "label": "13-zipper-positive",
+    "category": "단항 ground zipper",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "E",
+    "scope_note": "양쪽 문맥 및 kind 회복/소실"
+  },
+  {
+    "label": "14-zipper-negative",
+    "category": "단항 ground zipper",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "E",
+    "scope_note": "p→q 연결 제거"
+  },
+  {
+    "label": "15-empty-open-positive",
+    "category": "빈 sort 열린 변수",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "F",
+    "scope_note": "a→b로 열린 포크 연결"
+  },
+  {
+    "label": "16-empty-open-negative",
+    "category": "빈 sort 열린 변수",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "F",
+    "scope_note": "f(Z:S)→a,b"
+  },
+  {
+    "label": "17-id-distinct-probe",
+    "category": "변수 ID 속성 probe",
+    "source_expected": "N/A",
+    "target_expected": "YES",
+    "agent": "F",
+    "scope_note": "원본 전체 CR의 검증 아님"
+  },
+  {
+    "label": "18-id-same-probe",
+    "category": "변수 ID 속성 probe",
+    "source_expected": "N/A",
+    "target_expected": "NO",
+    "agent": "F",
+    "scope_note": "한 ID만 바꿈; 원본 전체 CR의 검증 아님"
+  },
+  {
+    "label": "19-compute-alone",
+    "category": "모듈 단독 대조",
+    "source_expected": "N/A",
+    "target_expected": "YES",
+    "agent": "G",
+    "scope_note": "정적 규칙 없는 자체 JOIN 의미"
+  },
+  {
+    "label": "20-static-alone",
+    "category": "모듈 단독 대조",
+    "source_expected": "N/A",
+    "target_expected": "YES",
+    "agent": "G",
+    "scope_note": "합집합은 D 음성과 기호 치환 동형"
+  },
+  {
+    "label": "21-tensor-split-negative",
+    "category": "product JOIN 반례",
+    "source_expected": "NO",
+    "target_expected": "YES",
+    "agent": "H",
+    "scope_note": "한 JOIN으로 묶어도 split witness 가능"
+  },
+  {
+    "label": "22-tensor-split-positive",
+    "category": "product JOIN 대조",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "H",
+    "scope_note": "b→c 한 규칙 추가"
+  },
+  {
+    "label": "23-mutual-cycle-negative",
+    "category": "유한 조건 유도 대조",
+    "source_expected": "NO",
+    "target_expected": "NO",
+    "agent": "I",
+    "scope_note": "상호 조건 순환으로는 최초 발화 불가"
+  },
+  {
+    "label": "24-mutual-cycle-positive",
+    "category": "유한 조건 유도 대조",
+    "source_expected": "YES",
+    "target_expected": "YES",
+    "agent": "I",
+    "scope_note": "c→d 한 규칙 추가"
+  }
+]

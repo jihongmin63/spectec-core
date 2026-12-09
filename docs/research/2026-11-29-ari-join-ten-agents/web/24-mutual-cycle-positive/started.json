@@ -1,0 +1,14 @@
+{
+  "case": "mutual-cycle-positive",
+  "source_path": "I/mutual-cycle-positive.cops",
+  "label": "24-mutual-cycle-positive",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:10:26.590625+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "32e16cce8fb19c7a8a913175ad7ee0f4f89d3d8f9738f5d15570d9aef03a9cf2",
+  "ari_sha256": "1f7329a55981ee9ea56494f525d8b60d9f590477171d6236fb09421a23cc7aeb"
+}

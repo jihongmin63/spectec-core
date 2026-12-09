@@ -1,0 +1,6 @@
+{
+  "property": "CR",
+  "tool": "CR/2025/CTRS/CO3",
+  "problem": "(format CTRS join)\n(fun tt 0)\n(fun iz 0)\n(fun isu 1)\n(fun idok 1)\n(fun kind 1)\n(fun run 1)\n(fun step 2)\n(fun qa 0)\n(fun qb 0)\n(fun qp 0)\n(fun qq 0)\n(fun qf 1)\n(fun qg 1)\n(fun varVal 1)\n(fun isVal 1)\n(rule (idok iz) tt)\n(rule (idok (isu x)) tt (= (idok x) tt))\n(rule (isVal (varVal x)) tt (= (idok x) tt))\n(rule (kind (varVal x)) tt (= (idok x) tt))\n(rule (isVal qa) tt)\n(rule (kind qa) tt)\n(rule (isVal qb) tt)\n(rule (kind qb) tt)\n(rule (isVal qp) tt)\n(rule (kind qp) tt)\n(rule (isVal qq) tt)\n(rule (kind qq) tt)\n(rule (isVal (qf u0)) tt (= (isVal u0) tt))\n(rule (kind (qf u0)) tt (= (kind u0) tt))\n(rule (isVal (qg u0)) tt (= (isVal u0) tt))\n(rule (kind (qg u0)) tt (= (kind u0) tt))\n(rule (step (qg qa) qb) tt)\n(rule (step (qf (qg qa)) qp) tt)\n(rule (step (qf qb) qq) tt)\n(rule (step (qf u0) (qf new)) tt (= (step u0 new) tt))\n(rule (step (qg u0) (qg new)) tt (= (step u0 new) tt))\n(rule (run (qg qa)) (run qb))\n(rule (run (qf (qg qa))) (run qp))\n(rule (run (qf qb)) (run qq))\n(rule (run (qf u0)) (run (qf new)) (= (step u0 new) tt))\n(rule (run (qg u0)) (run (qg new)) (= (step u0 new) tt))\n",
+  "timeout": "5"
+}

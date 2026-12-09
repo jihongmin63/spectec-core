@@ -1,0 +1,14 @@
+{
+  "case": "zipper-v2-negative",
+  "source_path": "E/zipper-v2-negative.cops",
+  "label": "14-zipper-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:01:45.702178+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "e3d722445e0348e7d36e67db480212158c4552fe8e540d5bccb4e2eee8b86987",
+  "ari_sha256": "5e67da1283d29db3990049bfbcc86bd76222a416c27e38424195dd9bef4328ec"
+}

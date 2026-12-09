@@ -279,3 +279,62 @@ CoCo 2026 CTRS 부문의 참가 도구는 CO3와 CONFident 둘이었다(100문�
 
 문헌: Gmeiner–Nishida–Gramlich, IWC 2013; Aoto–Toyama, "Persistency of confluence", J.UCS
 1997; Durán–Meseguer, WRLA 2010.
+
+## 2026-11-25 후속 확인 (기존 11-08 측정과 구분)
+
+- `a→Y:A if c↓Y`, `p:B→B`, `p(Z:B)→Z`에서 `Y=p(c)`를 고르면
+  무정렬 계의 잘 정렬된 항 폐쇄성이 깨진다. 이는 *거짓 합류 YES의 직접
+  반례는 아니다*. 조건부 정렬 번역에는 별도 반영/시뮬레이션 논증이 필요하다.
+  실제 구현은 전역 `Val` 인자·규칙 변수 범위에서만 일반 추가 바인더를
+  새로 허용한다. 유한 JOIN 검사에서 `b→d←c`를 사용하는 후속 조건과 RHS,
+  생성자 패턴을 확인했다.
+- [Ganzinger 1991 원문](https://pure.mpg.de/rest/items/item_2052402_3/component/file_3557065/content)의
+  정리 3.15는 유한·pre-regular·coherent order-sorted 서명을 실제
+  *many-sorted* 서명과 주입/lowest-parse 공리로 옮긴 결과다. 무정렬 ARI
+  CTRS와 동일시할 수 없다.
+- P4 `$join_text`의 실제 MFE 분석은 `List<Text`, `cat:Text Text→Text`,
+  `cons:Val List→List`와 sort가 없는 kind 수준 RHS를 포함한다. 작은
+  Maude 3.5.1 모듈에서 이 항은 축약 후 `List`로 회복되거나 `[Val]`로
+  남는다. `cat:List List→List` overload를 추가하면 축약되지 않는 항의
+  정렬도 `[Val]`에서 `List`로 변하므로 분석 의미를 바꾼다. 근거는
+  [Maude 매뉴얼 §3.5](https://maude.lcc.uma.es/maude31-manual-html/maude-manualch3.html).
+- 공식 [CONFident HTTP 홈페이지](http://zenon.dsic.upv.es/confident/)는
+  HTTP 200이며 현재 확인한 링크에는 로컬 바이너리/소스 아카이브가 없다.
+  공식 [CO3 홈페이지](https://www.lctrs.jp/tools/co3/)는 2.0 소개,
+  [CoCo 2024 논문](https://project-coco.uibk.ac.at/2024/participants/papers/CO3.pdf)은
+  2.2부터 JOIN 지원을 명시한다. 저자 공개 GitHub 14개 저장소,
+  연구실 공개 GitLab의 `co3` 검색, 공개 컨테이너 검색에서 식별 가능한
+  배포본을 찾지 못했다. [CoCo 2026 안내](https://project-coco.uibk.ac.at/2026/)의
+  ARIWeb 제공 문구는 현 [ARIWeb](https://ari-web.uibk.ac.at/)의 웹 실행
+  목록으로만 확인됐고, 프런트엔드의 다운로드 함수는 결과 텍스트용이다.
+  배포본이 없다는 일반적 증명은 아니며 **이 환경에서 실제 로컬 실행은
+  미검증**이다. ACP v0.74의 ORIENTED 전용 파서를 JOIN 대체로 쓰지 않는다.
+
+## 2026-11-25 추가 확인: MFE 조건과 배포 경계
+
+- 기존 `To_mfe`는 모든 조건을 Maude `=`로 인쇄한다. [Maude 3.5
+  매뉴얼 §4.3](https://maude.cs.illinois.edu/w/images/8/8e/Maude35manual.pdf)은
+  `=`가 양쪽 정규형 비교이고, 새 조건 변수는 `:=` 매칭 방정식으로
+  도입해야 한다고 명시한다. 작은 Maude 3.5.1 모듈에서
+  `ceq a = Y if b = Y`는 `Y is used before it is bound` 경고와 함께
+  적용되지 않았고, `ceq a = Y if Y := b`는 적용됐다. 실제 impty
+  `$lookup_id_type` 분석 모듈을 핵심 Maude 파서로 읽히면 `V-h:Type`과
+  `K-h:Id`가 `=` 조건에서 미바인딩이라는 경고가 나온다. 기존 MFE
+  `YES YES`가 일반 추가 변수 JOIN 의미를 확인했다는 주장은 성립하지
+  않는다. 같은 모듈을 MFE에 직접 넣은 원시 출력에도 미바인딩 경고가
+  반복되며 CRC는 `All critical pairs have been joined`와
+  `The specification is locally-confluent`를 출력했다. 경고가 CRC 내부
+  계산에 미친 영향은 별도 조사해야 한다.
+  이 조사에서 기본 MFE 출력·경로는 수정하지 않았다.
+- [StarExec Miami 공식 웹 인터페이스 문서](https://starexec.ccs.miami.edu/starexec/public/WebInterface.pdf)는
+  solver archive의 `download` API를 설명하지만 ID와 접근 권한이
+  필요하다. [CoCo 2026 안내](https://project-coco.uibk.ac.at/2026/)의
+  "ARIWeb을 통해 바이너리 접근"은 현 공개 [ARIWeb](https://ari-web.uibk.ac.at/)의
+  원격 실행 목록까지 확인됐다. 공개 다운로드 가능한 solver ID/아카이브는
+  찾지 못했다. 이는 배포 경로의 한계이며 조건 바인더·kind의 수학적
+  의무와 별개다. 웹 서비스로 사양을 보내지는 않았다.
+- 저자의 공개 [GitLab `repius` 저장소](https://git.trs.css.i.nagoya-u.ac.jp/nishida/repius/-/blob/master/src/co3.ml)의
+  `src/co3.ml`은 CO3 진입점이지만 소스가 `Some Oriented`만 허용하고
+  `2014` CoCo 조정이라고 명시한다. 공개 브랜치는 `master`,
+  `version-1.2a`, `version-1.3`이며 최신 활동은 2022년이다. 이를
+  JOIN 지원 2.2+ 배포본으로 오인해 연결하지 않았다.

@@ -1,0 +1,6 @@
+{
+  "property": "CR",
+  "tool": "CR/2025/CTRS/CONFident",
+  "problem": "(format CTRS join)\n(fun a 0)\n(fun b 0)\n(fun c 0)\n(rule a b)\n(rule a c)\n",
+  "timeout": "5"
+}

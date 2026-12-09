@@ -1,0 +1,75 @@
+{
+  "negative": {
+    "sorts": [
+      "A",
+      "Val"
+    ],
+    "subsorts": [
+      [
+        "A",
+        "Val"
+      ]
+    ],
+    "operators": {
+      "a": {
+        "args": [],
+        "result": "Val"
+      },
+      "b": {
+        "args": [],
+        "result": "Val"
+      },
+      "c": {
+        "args": [],
+        "result": "A"
+      }
+    },
+    "variables": {
+      "x": "A"
+    },
+    "rules": [
+      {
+        "lhs": "a",
+        "rhs": "b",
+        "conditions": []
+      },
+      {
+        "lhs": "a",
+        "rhs": "c",
+        "conditions": []
+      },
+      {
+        "lhs": "b",
+        "rhs": "c",
+        "conditions": [
+          [
+            "b",
+            "x"
+          ]
+        ]
+      }
+    ],
+    "expected_source": "NO",
+    "expected_target": "YES",
+    "external_run": false
+  },
+  "positive_delta": {
+    "add_rule": {
+      "lhs": "b",
+      "rhs": "c",
+      "conditions": []
+    },
+    "expected_source": "YES",
+    "expected_target": "YES",
+    "external_run": false
+  },
+  "scope": {
+    "single_kind": true,
+    "fixed_arity": true,
+    "overloading": false,
+    "join": "symmetric common descendant",
+    "condition_derivation": "least finite derivation",
+    "source_terms": "open and kind-correct",
+    "purpose": "rejected synchronized product JOIN variant, not proposed successful encoding"
+  }
+}

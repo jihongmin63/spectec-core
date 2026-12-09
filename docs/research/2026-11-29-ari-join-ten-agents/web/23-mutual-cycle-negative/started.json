@@ -1,0 +1,14 @@
+{
+  "case": "mutual-cycle-negative",
+  "source_path": "I/mutual-cycle-negative.cops",
+  "label": "23-mutual-cycle-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:09:44.550365+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "87cd76de9f99092eb854f25f25436814780df22ce1a9c42abb63f68ecd4182f7",
+  "ari_sha256": "6987e6d373fbbee126625e187c5567cbb4a6a34783a9d6e69b9db8394ec971c4"
+}

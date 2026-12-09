@@ -1,0 +1,66 @@
+{
+  "created_kst": "2026-11-29T15:58:32.789316+09:00",
+  "scope": "single kind; finite signature; no overloading/AC/owise; all kind contexts and open source terms; A-returning original symbols only c,d",
+  "sorts": [
+    "A",
+    "Val"
+  ],
+  "subsorts": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "signature": {
+    "b": {
+      "args": [],
+      "result": "Val"
+    },
+    "start": {
+      "args": [],
+      "result": "Val"
+    },
+    "ok": {
+      "args": [],
+      "result": "Val"
+    },
+    "c": {
+      "args": [],
+      "result": "A"
+    },
+    "d": {
+      "args": [],
+      "result": "A"
+    },
+    "h": {
+      "args": [
+        "A"
+      ],
+      "result": "Val"
+    }
+  },
+  "positive_rules": [
+    "b -> d",
+    "c -> d",
+    "h(c) -> ok",
+    "h(d) -> ok",
+    "start -> x:A if b JOIN x AND h(x) JOIN ok"
+  ],
+  "negative_added_rule": "start -> bad:Val",
+  "variable_sharing": "one source x:A; one target e in valid(e), both proj(e) conditions and RHS",
+  "open_A_elimination": "Every static A term is c, d, or one open variable Z:A. b descendants are b,d; Z:A is irreducible and cannot be joined with b. No ground-only restriction.",
+  "source_expected": {
+    "positive": "YES",
+    "negative": "NO"
+  },
+  "target_expected": {
+    "positive": "YES",
+    "negative": "NO"
+  },
+  "not_generalized_to": [
+    "recursive A constructors",
+    "p:B->B",
+    "all frozen shared environments",
+    "multiple kinds or overloading"
+  ]
+}

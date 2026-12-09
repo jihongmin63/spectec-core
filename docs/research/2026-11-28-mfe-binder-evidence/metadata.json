@@ -1,0 +1,44 @@
+{
+  "started_kst": "2026-11-28T21:42:00.964042+09:00",
+  "timeout_per_process": 20,
+  "files_sha256": {
+    "/root/spectec-core/spectec/tools/maude/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+    "/root/spectec-core/spectec/tools/mfe/src/mfe.maude": "f8275bce286c878b99ad5a79a03cbead40efd34cadaea3336954d6d62b33ba2e",
+    "/root/spectec-core/spectec/tools/mfe/src/CRChC/crchc3u.maude": "02b42f666f3b356cf3f7d12df9ce485bc63941864ddc9b0876edda28132b971f",
+    "/root/spectec-core/spectec/tools/mfe/src/FM/full-maude351.maude": "b2881abc252c2aabd51f18f081061d4c83749b5176d61978b78b71804e100b76"
+  },
+  "cases": {
+    "extra-equality": {
+      "complete": true,
+      "seconds": 1.0802303883247077,
+      "warning": true,
+      "local_confluence_claim": true,
+      "pending_pairs": false,
+      "reproduced": true
+    },
+    "match-control": {
+      "complete": true,
+      "seconds": 1.046279705595225,
+      "warning": false,
+      "local_confluence_claim": false,
+      "pending_pairs": true,
+      "reproduced": true
+    },
+    "unconditional-control": {
+      "complete": true,
+      "seconds": 1.1748900492675602,
+      "warning": false,
+      "local_confluence_claim": false,
+      "pending_pairs": true,
+      "reproduced": true
+    },
+    "deleted-control": {
+      "complete": true,
+      "seconds": 1.0800009262748063,
+      "warning": false,
+      "local_confluence_claim": true,
+      "pending_pairs": false,
+      "reproduced": true
+    }
+  }
+}

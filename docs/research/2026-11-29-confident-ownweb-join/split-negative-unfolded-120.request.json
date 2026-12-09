@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR identity0 x)\n(RULES\n  idok(iz) -> tt\n  idok(isu(x)) -> tt | idok(x) == tt\n  isA(varA(x)) -> tt | idok(x) == tt\n  kind(varA(x)) -> tt | idok(x) == tt\n  isVal(varVal(x)) -> tt | idok(x) == tt\n  kind(varVal(x)) -> tt | idok(x) == tt\n  isVal(x) -> tt | isA(x) == tt\n  isVal(qa) -> tt\n  kind(qa) -> tt\n  isVal(qb) -> tt\n  kind(qb) -> tt\n  isA(qc) -> tt\n  kind(qc) -> tt\n  step(qa,qb) -> tt\n  step(qa,qc) -> tt\n  step(qb,qc) -> tt | run(qb) == run(qc)\n  step(qb,qc) -> tt | run(qb) == run(varA(identity0)), idok(identity0) == tt\n  run(qa) -> run(qb)\n  run(qa) -> run(qc)\n  run(qb) -> run(qc) | run(qb) == run(qc)\n  run(qb) -> run(qc) | run(qb) == run(varA(identity0)), idok(identity0) == tt\n)\n",
+  "txtTimeout": "120"
+}

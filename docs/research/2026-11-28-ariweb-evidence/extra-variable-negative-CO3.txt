@@ -1,0 +1,67 @@
+NO
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-182.ari".
+    (CONDITIONTYPE JOIN)
+    (VAR Y)
+    (RULES
+      b -> d | c == Y
+      a -> p | b == d
+      a -> q
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR Y)
+    (RULES
+      b -> d | c == x1, Y == x1
+      a -> p | b == x2, d == x2
+      a -> q
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR Y)
+    (RULES
+      b -> d
+      a -> p | b == d
+      a -> q
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR Y)
+    (RULES
+      b -> d
+      a -> p | b == d
+      a -> q
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR Y)
+    (RULES
+      b -> d
+      a -> p | b == d
+      a -> q
+    )
+
+Succeeded in disproving confluence.
+
+Disproved via the following (C)TRS:
+(CONDITIONTYPE ORIENTED)
+(VAR Y)
+(RULES
+  b -> d
+  a -> p | b == d
+  a -> q
+)
+
+Disproof Witness:
+
+Critical pair (q, p)<= b -> d are not joinable.
+
+
+NO

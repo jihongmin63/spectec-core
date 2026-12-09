@@ -1,0 +1,78 @@
+{
+  "recorded_kst": "2026-11-29T16:06:53.210187+09:00",
+  "independent_report_file": "report.md",
+  "review_after_independent_report": "review-E.md",
+  "files": [
+    {
+      "name": "artifact-manifest.json",
+      "bytes": 1100,
+      "sha256": "fff6ca2044b8501d876da25a04a715013e6bce2d818f60efa66c76cd279631c1"
+    },
+    {
+      "name": "report-submission-correction.md",
+      "bytes": 1185,
+      "sha256": "c948488fc30b0692c57fc00118d0dbb828de891829895bdd66b97450846354f6"
+    },
+    {
+      "name": "report.md",
+      "bytes": 10194,
+      "sha256": "6946112f6046bee7eb18b5b1af73f5f275b219ed4c5965d8365cae4db18d07cc"
+    },
+    {
+      "name": "review-E.md",
+      "bytes": 11413,
+      "sha256": "a45ada3f2fd3ca1bff6b1cf5cf372f06043166aa8d9aea8a937c41d31e29a994"
+    },
+    {
+      "name": "syntax-validation-v2.json",
+      "bytes": 1400,
+      "sha256": "e66a055366dda2ad43582c848ccdc8936cdd7d91c345cacced0129434f4e7360"
+    },
+    {
+      "name": "tensor-split-negative.ari",
+      "bytes": 169,
+      "sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc"
+    },
+    {
+      "name": "tensor-split-negative.cops",
+      "bytes": 111,
+      "sha256": "e993cfcbea5befd1318b710e6b680f91459fbb97cfb0b67368166e499dd5f9ee"
+    },
+    {
+      "name": "tensor-split-positive.ari",
+      "bytes": 180,
+      "sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4"
+    },
+    {
+      "name": "tensor-split-positive.cops",
+      "bytes": 120,
+      "sha256": "18759299cdbddd96d8d554b16de5f753ecf89e1c92d16905f1af9ed99ded441a"
+    },
+    {
+      "name": "tensor-split-v2-negative.ari",
+      "bytes": 169,
+      "sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc"
+    },
+    {
+      "name": "tensor-split-v2-negative.cops",
+      "bytes": 111,
+      "sha256": "2c540a5579513915b2e44dee87f46bf07e67c138430216645db3935510367419"
+    },
+    {
+      "name": "tensor-split-v2-positive.ari",
+      "bytes": 180,
+      "sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4"
+    },
+    {
+      "name": "tensor-split-v2-positive.cops",
+      "bytes": 120,
+      "sha256": "2983840edfccb2455e235f03162ad9b27227015e5716e65b4bd5c6a4b1dab38a"
+    },
+    {
+      "name": "tensor-split.source.json",
+      "bytes": 1345,
+      "sha256": "605302c31c8a1ff3c2244cb7ea8e086e319043f3583e110b73ba5cd860fcbebf"
+    }
+  ],
+  "external_runs": []
+}

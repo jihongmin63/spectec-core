@@ -1,0 +1,138 @@
+MAYBE
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-226.ari".
+    (CONDITIONTYPE JOIN)
+    (VAR x u0 z new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isB(varB(x)) -> tt | idok(x) == tt
+      kind(varB(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(x) -> tt | isB(x) == tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isB(qd) -> tt
+      kind(qd) -> tt
+      isB(qp(u0)) -> tt | isB(u0) == tt
+      kind(qp(u0)) -> tt | kind(u0) == tt
+      step(qp(z),z) -> tt | isB(z) == tt
+      step(qp(u0),qp(new)) -> tt | step(u0,new) == tt
+      run(qp(z)) -> run(z) | isB(z) == tt
+      run(qp(u0)) -> run(qp(new)) | step(u0,new) == tt
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 z new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == x1, tt == x1
+      isA(varA(x)) -> tt | idok(x) == x2, tt == x2
+      kind(varA(x)) -> tt | idok(x) == x3, tt == x3
+      isB(varB(x)) -> tt | idok(x) == x4, tt == x4
+      kind(varB(x)) -> tt | idok(x) == x5, tt == x5
+      isVal(varVal(x)) -> tt | idok(x) == x6, tt == x6
+      kind(varVal(x)) -> tt | idok(x) == x7, tt == x7
+      isVal(x) -> tt | isA(x) == x8, tt == x8
+      isVal(x) -> tt | isB(x) == x9, tt == x9
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isB(qd) -> tt
+      kind(qd) -> tt
+      isB(qp(u0)) -> tt | isB(u0) == x10, tt == x10
+      kind(qp(u0)) -> tt | kind(u0) == x11, tt == x11
+      step(qp(z),z) -> tt | isB(z) == x12, tt == x12
+      step(qp(u0),qp(new)) -> tt | step(u0,new) == x13, tt == x13
+      run(qp(z)) -> run(z) | isB(z) == x14, tt == x14
+      run(qp(u0)) -> run(qp(new)) | step(u0,new) == x15, tt == x15
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 z new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isB(varB(x)) -> tt | idok(x) == tt
+      kind(varB(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(x) -> tt | isB(x) == tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isB(qd) -> tt
+      kind(qd) -> tt
+      isB(qp(u0)) -> tt | isB(u0) == tt
+      kind(qp(u0)) -> tt | kind(u0) == tt
+      step(qp(z),z) -> tt | isB(z) == tt
+      step(qp(u0),qp(new)) -> tt | step(u0,new) == tt
+      run(qp(z)) -> run(z) | isB(z) == tt
+      run(qp(u0)) -> run(qp(new)) | step(u0,new) == tt
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 z new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isB(varB(x)) -> tt | idok(x) == tt
+      kind(varB(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(x) -> tt | isB(x) == tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isB(qd) -> tt
+      kind(qd) -> tt
+      isB(qp(u0)) -> tt | isB(u0) == tt
+      kind(qp(u0)) -> tt | kind(u0) == tt
+      step(qp(z),z) -> tt | isB(z) == tt
+      step(qp(u0),qp(new)) -> tt | step(u0,new) == tt
+      run(qp(z)) -> run(z) | isB(z) == tt
+      run(qp(u0)) -> run(qp(new)) | step(u0,new) == tt
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (VAR x u0 z new)
+    (RULES
+      idok(iz) -> tt
+      idok(isu(x)) -> tt | idok(x) == tt
+      isA(varA(x)) -> tt | idok(x) == tt
+      kind(varA(x)) -> tt | idok(x) == tt
+      isB(varB(x)) -> tt | idok(x) == tt
+      kind(varB(x)) -> tt | idok(x) == tt
+      isVal(varVal(x)) -> tt | idok(x) == tt
+      kind(varVal(x)) -> tt | idok(x) == tt
+      isVal(x) -> tt | isA(x) == tt
+      isVal(x) -> tt | isB(x) == tt
+      isA(qc) -> tt
+      kind(qc) -> tt
+      isB(qd) -> tt
+      kind(qd) -> tt
+      isB(qp(u0)) -> tt | isB(u0) == tt
+      kind(qp(u0)) -> tt | kind(u0) == tt
+      step(qp(z),z) -> tt | isB(z) == tt
+      step(qp(u0),qp(new)) -> tt | step(u0,new) == tt
+      run(qp(z)) -> run(z) | isB(z) == tt
+      run(qp(u0)) -> run(qp(new)) | step(u0,new) == tt
+    )
+
+Failed either to apply SR and U for normal 1CTRSs to the above CTRS or to prove confluence of any converted TRSs.
+
+Try to apply SR and U for 3DCTRSs to the above CTRS.

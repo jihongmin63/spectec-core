@@ -1,0 +1,102 @@
+[
+  {
+    "case": "split-negative",
+    "query": "isA(qa)",
+    "answer": "isA(qa)"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(qc)",
+    "answer": "tt"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(tt)",
+    "answer": "isA(tt)"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(run(qc))",
+    "answer": "isA(run(qc))"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(isA(qc))",
+    "answer": "isA(tt)"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(varA(iz))",
+    "answer": "tt"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(varA(isu(iz)))",
+    "answer": "tt"
+  },
+  {
+    "case": "split-negative",
+    "query": "isA(varA(tt))",
+    "answer": "isA(varA(tt))"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(qc)",
+    "answer": "isB(qc)"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(qd)",
+    "answer": "tt"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(varB(iz))",
+    "answer": "tt"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(varA(iz))",
+    "answer": "isB(varA(iz))"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(qp(qd))",
+    "answer": "tt"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(qp(qc))",
+    "answer": "isB(qp(qc))"
+  },
+  {
+    "case": "p-open-positive",
+    "query": "isB(qp(tt))",
+    "answer": "isB(qp(tt))"
+  },
+  {
+    "case": "kind-positive",
+    "query": "kind(qcons(qa,qcat(qcons(qb,qnil),qnil)))",
+    "answer": "tt"
+  },
+  {
+    "case": "kind-positive",
+    "query": "isList(qcons(qa,qcat(qcons(qb,qnil),qnil)))",
+    "answer": "isList(qcons(qa,qcat(qcons(qb,qnil),qnil)))"
+  },
+  {
+    "case": "kind-positive",
+    "query": "isList(qcons(qa,qcons(qb,qnil)))",
+    "answer": "tt"
+  },
+  {
+    "case": "kind-positive",
+    "query": "kind(qcons(qa,qcat(qa,qnil)))",
+    "answer": "tt"
+  },
+  {
+    "case": "kind-positive",
+    "query": "isList(qcons(qa,qcat(qa,qnil)))",
+    "answer": "isList(qcons(qa,qcat(qa,qnil)))"
+  }
+]

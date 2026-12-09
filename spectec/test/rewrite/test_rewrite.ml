@@ -678,6 +678,42 @@ let () =
         (List.assoc_opt "u_1" e.U.origins = Some "$f")
 
 let () =
+  let success =
+    "All critical pairs have been joined.\n\
+     The specification is locally-confluent.\n\
+     Coherence checking of SPEC\n\
+     no rewrite with rules can happen at non-overlapping positions of \
+     equations left-hand sides\n"
+  in
+  let warning =
+    "Warning: <automatic>: variable Y:V is used before it\n\
+     is bound in equation:\n\
+     ceq b = d if c = Y:V .\n"
+  in
+  let parse = Mfe.result_of_output ~timed_out:false in
+  let clean = parse success in
+  check "mfe/clean-success"
+    (clean.church_rosser = Mfe.Yes && clean.coherence = Mfe.Yes);
+  List.iter
+    (fun (name, output) ->
+      let result = parse output in
+      check
+        ("mfe/unbound-invalidates-both/" ^ name)
+        (match (result.church_rosser, result.coherence) with
+        | Mfe.Error _, Mfe.Error _ -> true
+        | _ -> false))
+    [ ("before", warning ^ success); ("after", success ^ warning) ];
+  check "mfe/unrelated-warning-retains-success"
+    ((parse ("Warning: unrelated diagnostic\n" ^ success)).church_rosser
+   = Mfe.Yes);
+  check "mfe/pending-remains-inconclusive"
+    ((parse "The following critical pairs must be proved joinable:")
+       .church_rosser = Mfe.Maybe);
+  let timeout = Mfe.result_of_output ~timed_out:true "MFE>" in
+  check "mfe/missing-verdict-remains-timeout"
+    (timeout.church_rosser = Mfe.Timeout && timeout.coherence = Mfe.Timeout)
+
+let () =
   if !failures > 0 then (
     Printf.eprintf "%d test failure(s)\n" !failures;
     exit 1)

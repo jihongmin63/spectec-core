@@ -1,0 +1,16 @@
+(CONDITIONTYPE JOIN)
+(VAR i u0 x y)
+(RULES
+  idok(iz) -> tt
+  idok(isu(i)) -> tt | idok(i) == tt
+  isS(varS(i)) -> tt | idok(i) == tt
+  kind(qa) -> tt
+  kind(qb) -> tt
+  kind(varS(i)) -> tt | idok(i) == tt
+  kind(varVal(i)) -> tt | idok(i) == tt
+  kind(qf(u0)) -> tt | kind(u0) == tt
+  step(qf(x),qa) -> tt | isS(x) == tt
+  step(qf(x),qb) -> tt | isS(x) == tt
+  step(qf(x),qf(y)) -> tt | step(x,y) == tt
+  run(x) -> run(y) | step(x,y) == tt
+)

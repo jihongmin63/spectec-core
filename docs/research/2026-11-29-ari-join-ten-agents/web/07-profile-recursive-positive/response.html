@@ -1,0 +1,143 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 x)
+(REPLACEMENT-MAP
+(pb 1)
+(ca)
+(db)
+(fSNonEmpty)
+(pa 1)
+(pk 1)
+(pv 1)
+(vv)
+)
+(RULES
+pb(x) -&gt; x | ca -&gt;*&lt;- ca, db -&gt;*&lt;- db, pa(ca) -&gt;*&lt;- pa(ca), pv(vv) -&gt;*&lt;- pv(vv), pk(pa(ca)) -&gt;*&lt;- pk(pa(ca))
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+)
+(RULES
+pb(x) -&gt; x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+pb(x) -&gt; x
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+)
+(RULES
+pb(x) -&gt; x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+)
+(RULES
+pb(x) -&gt; x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pb 1)
+)
+(RULES
+pb(x) -&gt; x
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-&gt; Rules:
+ pb(x) -&gt; x
+-&gt; Vars:
+ x
+
+-&gt; Rlps:
+ (rule: pb(x) -&gt; x, id: 1, possubterms: pb(x)-&gt;[])
+
+-&gt; Unifications:
+
+
+-&gt; Critical pairs info:
+
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.

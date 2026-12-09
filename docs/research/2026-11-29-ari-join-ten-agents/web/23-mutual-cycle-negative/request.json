@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR )\n(RULES\n  run(qstart) -> run(qa)\n  run(qstart) -> run(qb)\n  run(qa) -> run(qb) | run(qc) == run(qd)\n  run(qc) -> run(qd) | run(qa) == run(qb)\n)\n",
+  "txtTimeout": "120"
+}

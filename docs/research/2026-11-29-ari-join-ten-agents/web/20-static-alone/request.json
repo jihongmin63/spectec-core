@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR )\n(RULES\n  valid(ec) -> tt\n  valid(ed) -> tt\n)\n",
+  "txtTimeout": "120"
+}

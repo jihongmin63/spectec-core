@@ -1,0 +1,69 @@
+==========================================
+reduce in POPENPOSITIVE : step(qp(qc), qc) .
+rewrites: 0
+result T: step(qp(qc), qc)
+==========================================
+reduce in POPENPOSITIVE : step(qp(qd), qd) .
+rewrites: 2
+result T: tt
+==========================================
+reduce in POPENPOSITIVE : step(qp(varB(iz)), varB(iz)) .
+rewrites: 3
+result T: tt
+==========================================
+reduce in POPENPOSITIVE : step(qp(varA(iz)), varA(iz)) .
+rewrites: 0
+result T: step(qp(varA(iz)), varA(iz))
+==========================================
+reduce in POPENPOSITIVE : step(qp(tt), tt) .
+rewrites: 0
+result T: step(qp(tt), tt)
+==========================================
+reduce in POPENPOSITIVE : step(qp(isB(qd)), isB(qd)) .
+rewrites: 1
+result T: step(qp(tt), tt)
+==========================================
+reduce in POPENPOSITIVE : step(qp(run(qd)), run(qd)) .
+rewrites: 0
+result T: step(qp(run(qd)), run(qd))
+==========================================
+reduce in POPENPOSITIVE : step(qp(varB(iz)), varB(isu(iz))) .
+rewrites: 0
+result T: step(qp(varB(iz)), varB(isu(iz)))
+==========================================
+reduce in KINDPOSITIVE : step(qcons(qa, qcat(qcons(qb, qnil), qnil)), qcons(qa, qcons(qb, qcat(qnil, qnil)))) .
+rewrites: 8
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : step(qcons(qa, qcons(qb, qcat(qnil, qnil))), qcons(qa, qcons(qb, qnil))) .
+rewrites: 7
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : step(qcat(qa, qnil), qa) .
+rewrites: 0
+result T: step(qcat(qa, qnil), qa)
+==========================================
+reduce in KINDPOSITIVE : step(qcat(qcons(qcat(qcons(qa, qnil), qb), qnil), qnil), qcons(qcat(qcons(qa, qnil), qb), qcat(qnil, qnil))) .
+rewrites: 12
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : step(qcat(qcons(qcat(qcons(qa, qnil), qb), qnil), qnil), qcat(qcons(qcons(qa, qcat(qnil, qb)), qnil), qnil)) .
+rewrites: 9
+result T: tt
+==========================================
+reduce in KINDPOSITIVE : step(qcat(qcons(qcons(qa, qb), qnil), qnil), qcons(qcons(qa, qb), qcat(qnil, qnil))) .
+rewrites: 2
+result T: step(qcat(qcons(qcons(qa, qb), qnil), qnil), qcons(qcons(qa, qb), qcat(qnil, qnil)))
+==========================================
+reduce in BRANCHESNEGATIVE : step(qf(qg(qa)), qp) .
+rewrites: 1
+result T: tt
+==========================================
+reduce in BRANCHESNEGATIVE : step(qf(qg(qa)), qf(qb)) .
+rewrites: 2
+result T: tt
+==========================================
+reduce in BRANCHESNEGATIVE : step(qf(qb), qq) .
+rewrites: 1
+result T: tt
+Bye.

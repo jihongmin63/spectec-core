@@ -1,0 +1,641 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(run 1)
+(fSNonEmpty)
+(qa)
+(qb)
+(qc)
+(qd)
+(qstart)
+)
+(RULES
+run(qa) -> run(qb) | run(qc) ->*<- run(qd)
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(run 1)
+(qa)
+(qb)
+(qstart)
+)
+(RULES
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+run(qa) -> run(qb) | run(qc) ->*<- run(qd)
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 v0)
+(STRATEGY CONTEXTSENSITIVE
+(run 1)
+(fSNonEmpty)
+(qa)
+(qb)
+(qc)
+(qd)
+(qstart)
+)
+(RULES
+run(qa) -> run(qb) | run(qc) ->*<- run(qd)
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+]
+
+Infeasibility Conditions:
+run(qc) ->*<- run(qd)
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -> Usable Rules:
+run(qa) -> run(qb) | run(qc) ->*<- run(qd)
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+
+ -> Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4186866 was started by www-data on zenon,
+Sun Nov 29 07:09:45 2026
+The command was "./mace4 -c -f /tmp/mace44186852-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44186852-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+->(x1,y) -> ->(run(x1),run(y)) # label(congruence).
+->*<-(run(qc),run(qd)) -> ->(run(qa),run(qb)) # label(replacement).
+->*<-(run(qa),run(qb)) -> ->(run(qc),run(qd)) # label(replacement).
+->(run(qstart),run(qa)) # label(replacement).
+->(run(qstart),run(qb)) # label(replacement).
+->*(x,x) # label(reflexivity).
+->(x,y) & ->*(y,z) -> ->*(x,z) # label(transitivity).
+->*(x,y) & ->*(z,y) -> ->*<-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+->*<-(run(qc),run(qd)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 ->(x1,y) -> ->(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+2 ->*<-(run(qc),run(qd)) -> ->(run(qa),run(qb)) # label(replacement) # label(non_clause).  [assumption].
+3 ->*<-(run(qa),run(qb)) -> ->(run(qc),run(qd)) # label(replacement) # label(non_clause).  [assumption].
+4 ->(x,y) & ->*(y,z) -> ->*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+5 ->*(x,y) & ->*(z,y) -> ->*<-(x,z) # label(joinability) # label(non_clause).  [assumption].
+6 ->*<-(run(qc),run(qd)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+-->(x,y) | ->(run(x),run(y)) # label(congruence).
+-->*<-(run(qc),run(qd)) | ->(run(qa),run(qb)) # label(replacement).
+-->*<-(run(qa),run(qb)) | ->(run(qc),run(qd)) # label(replacement).
+->(run(qstart),run(qa)) # label(replacement).
+->(run(qstart),run(qb)) # label(replacement).
+->*(x,x) # label(reflexivity).
+-->(x,y) | -->*(y,z) | ->*(x,z) # label(transitivity).
+-->*(x,y) | -->*(z,y) | ->*<-(x,z) # label(joinability).
+-->*<-(run(qc),run(qd)) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=27, kept=22.
+Selections=50, assignments=99, propagations=132, current_models=0.
+Rewrite_terms=741, rewrite_bools=383, indexes=228.
+Rules_from_neg_clauses=18, cross_offs=18.
+
+============================== end of statistics =====================
+
+============================== DOMAIN SIZE 3 =========================
+
+============================== MODEL =================================
+
+interpretation( 3, [number=1, seconds=0], [
+
+        function(qa, [ 0 ]),
+
+        function(qb, [ 1 ]),
+
+        function(qc, [ 0 ]),
+
+        function(qd, [ 1 ]),
+
+        function(qstart, [ 2 ]),
+
+        function(run(_), [ 0, 1, 2 ]),
+
+        relation(->*(_,_), [
+			   1, 0, 0,
+			   0, 1, 0,
+			   1, 1, 1 ]),
+
+        relation(->(_,_), [
+			   0, 0, 0,
+			   0, 0, 0,
+			   1, 1, 0 ]),
+
+        relation(->*<-(_,_), [
+			   1, 0, 1,
+			   0, 1, 1,
+			   1, 1, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 3.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=71, kept=59.
+Selections=150, assignments=409, propagations=923, current_models=1.
+Rewrite_terms=3117, rewrite_bools=3563, indexes=1031.
+Rules_from_neg_clauses=17, cross_offs=99.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4186866 exit (max_models) Sun Nov 29 07:09:45 2026
+The process finished Sun Nov 29 07:09:45 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 3
+
+qa = 0.
+
+qb = 1.
+
+qc = 0.
+
+qd = 1.
+
+qstart = 2.
+
+run(0) = 0.
+run(1) = 1.
+run(2) = 2.
+
+  ->*(0,0).
+- ->*(0,1).
+- ->*(0,2).
+- ->*(1,0).
+  ->*(1,1).
+- ->*(1,2).
+  ->*(2,0).
+  ->*(2,1).
+  ->*(2,2).
+
+- ->(0,0).
+- ->(0,1).
+- ->(0,2).
+- ->(1,0).
+- ->(1,1).
+- ->(1,2).
+  ->(2,0).
+  ->(2,1).
+- ->(2,2).
+
+  ->*<-(0,0).
+- ->*<-(0,1).
+  ->*<-(0,2).
+- ->*<-(1,0).
+  ->*<-(1,1).
+  ->*<-(1,2).
+  ->*<-(2,0).
+  ->*<-(2,1).
+  ->*<-(2,2).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 v0)
+(STRATEGY CONTEXTSENSITIVE
+(run 1)
+(fSNonEmpty)
+(qa)
+(qb)
+(qc)
+(qd)
+(qstart)
+)
+(RULES
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+]
+
+Infeasibility Conditions:
+run(qa) ->*<- run(qb)
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -> Usable Rules:
+run(qc) -> run(qd) | run(qa) ->*<- run(qb)
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+
+ -> Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4186896 was started by www-data on zenon,
+Sun Nov 29 07:10:05 2026
+The command was "./mace4 -c -f /tmp/mace44186883-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44186883-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+->(x1,y) -> ->(run(x1),run(y)) # label(congruence).
+->*<-(run(qa),run(qb)) -> ->(run(qc),run(qd)) # label(replacement).
+->(run(qstart),run(qa)) # label(replacement).
+->(run(qstart),run(qb)) # label(replacement).
+->*(x,x) # label(reflexivity).
+->(x,y) & ->*(y,z) -> ->*(x,z) # label(transitivity).
+->*(x,y) & ->*(z,y) -> ->*<-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+->*<-(run(qa),run(qb)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 ->(x1,y) -> ->(run(x1),run(y)) # label(congruence) # label(non_clause).  [assumption].
+2 ->*<-(run(qa),run(qb)) -> ->(run(qc),run(qd)) # label(replacement) # label(non_clause).  [assumption].
+3 ->(x,y) & ->*(y,z) -> ->*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+4 ->*(x,y) & ->*(z,y) -> ->*<-(x,z) # label(joinability) # label(non_clause).  [assumption].
+5 ->*<-(run(qa),run(qb)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+-->(x,y) | ->(run(x),run(y)) # label(congruence).
+-->*<-(run(qa),run(qb)) | ->(run(qc),run(qd)) # label(replacement).
+->(run(qstart),run(qa)) # label(replacement).
+->(run(qstart),run(qb)) # label(replacement).
+->*(x,x) # label(reflexivity).
+-->(x,y) | -->*(y,z) | ->*(x,z) # label(transitivity).
+-->*(x,y) | -->*(z,y) | ->*<-(x,z) # label(joinability).
+-->*<-(run(qa),run(qb)) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=26, kept=21.
+Selections=32, assignments=63, propagations=118, current_models=0.
+Rewrite_terms=469, rewrite_bools=249, indexes=175.
+Rules_from_neg_clauses=16, cross_offs=16.
+
+============================== end of statistics =====================
+
+============================== DOMAIN SIZE 3 =========================
+
+============================== MODEL =================================
+
+interpretation( 3, [number=1, seconds=0], [
+
+        function(qa, [ 0 ]),
+
+        function(qb, [ 1 ]),
+
+        function(qc, [ 0 ]),
+
+        function(qd, [ 0 ]),
+
+        function(qstart, [ 2 ]),
+
+        function(run(_), [ 0, 1, 2 ]),
+
+        relation(->*(_,_), [
+			   1, 0, 0,
+			   0, 1, 0,
+			   1, 1, 1 ]),
+
+        relation(->(_,_), [
+			   0, 0, 0,
+			   0, 0, 0,
+			   1, 1, 0 ]),
+
+        relation(->*<-(_,_), [
+			   1, 0, 1,
+			   0, 1, 1,
+			   1, 1, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 3.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=70, kept=58.
+Selections=43, assignments=103, propagations=112, current_models=1.
+Rewrite_terms=601, rewrite_bools=455, indexes=158.
+Rules_from_neg_clauses=1, cross_offs=9.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4186896 exit (max_models) Sun Nov 29 07:10:05 2026
+The process finished Sun Nov 29 07:10:05 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 3
+
+qa = 0.
+
+qb = 1.
+
+qc = 0.
+
+qd = 0.
+
+qstart = 2.
+
+run(0) = 0.
+run(1) = 1.
+run(2) = 2.
+
+  ->*(0,0).
+- ->*(0,1).
+- ->*(0,2).
+- ->*(1,0).
+  ->*(1,1).
+- ->*(1,2).
+  ->*(2,0).
+  ->*(2,1).
+  ->*(2,2).
+
+- ->(0,0).
+- ->(0,1).
+- ->(0,2).
+- ->(1,0).
+- ->(1,1).
+- ->(1,2).
+  ->(2,0).
+  ->(2,1).
+- ->(2,2).
+
+  ->*<-(0,0).
+- ->*<-(0,1).
+  ->*<-(0,2).
+- ->*<-(1,0).
+  ->*<-(1,1).
+  ->*<-(1,2).
+  ->*<-(2,0).
+  ->*<-(2,1).
+  ->*<-(2,2).
+
+
+The problem is infeasible.
+
+
+CRule InfChecker Info:
+run(qstart) -> run(qa)
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+run(qstart) -> run(qb)
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(run 1)
+(qa)
+(qb)
+(qstart)
+)
+(RULES
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(run 1)
+(qa)
+(qb)
+(qstart)
+)
+(RULES
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(run 1)
+)
+(RULES
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ run(qstart) -> run(qa)
+ run(qstart) -> run(qb)
+-> Vars:
+
+
+-> Rlps:
+ (rule: run(qstart) -> run(qa), id: 1, possubterms: run(qstart)->[], qstart->[1])
+ (rule: run(qstart) -> run(qb), id: 2, possubterms: run(qstart)->[], qstart->[1])
+
+-> Unifications:
+(R2 unifies with R1 at p: [], l: run(qstart), lp: run(qstart), sig: {}, l': run(qstart), r: run(qb), r': run(qa))
+
+-> Critical pairs info:
+<run(qa),run(qb)>   =>  Not trivial, Overlay, Proper, NW0, N1
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ Not Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Maybe confluent
+
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(run 1)
+)
+(RULES
+run(qstart) -> run(qa)
+run(qstart) -> run(qb)
+)
+
+
+
+Critical Pairs:
+<run(qa),run(qb)>   =>  Not trivial, Overlay, Proper, NW0, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs Distributor Processor:
+
+
+Problem 1: 
+No Convergence Brute Force Procedure:
+-> Rewritings:
+s: run(qa)
+Nodes: [0]
+Edges: []
+ID: 0 => ('run(qa)', D0)
+t: run(qb)
+Nodes: [0]
+Edges: []
+ID: 0 => ('run(qb)', D0)
+run(qa) ->* no union *<- run(qb)
+"Not joinable"
+
+The problem is not confluent.

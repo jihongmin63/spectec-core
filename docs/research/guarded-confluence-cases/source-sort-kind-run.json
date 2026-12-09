@@ -1,0 +1,8 @@
+{
+  "started_kst": "2026-11-28T23:08:28.256538+09:00",
+  "wall_s": 0.038,
+  "exit_code": 0,
+  "binary": "/root/spectec-core/spectec/tools/maude/maude",
+  "binary_sha256": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+  "note": "Standalone unconditional rewrite-rule probes; not MFE JOIN validation."
+}

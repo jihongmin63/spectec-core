@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR x)\n(RULES\n  a -> b\n  a -> c\n  isA(c) -> tt\n  b -> c | pair(isA(x),b) == pair(tt,x)\n  b -> c\n)\n",
+  "txtTimeout": "120"
+}

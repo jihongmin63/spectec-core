@@ -1,4 +1,12 @@
+> 2026-11-28: MFE 미바인딩 조건 경고가 있는 결과는 성공 문자열이 있어도
+> `ERROR`로 기록한다. JOIN 의미에서 비합류인 계가 CRC의 `preunfeasible`에서
+> 잘못 제거되는 증인이 있다. [근거와 재현](../../../docs/research/2026-11-28-mfe-binder-soundness.md).
+
 # `rewrite` 라이브러리 핵심 로직
+
+분석 정렬을 ARI JOIN으로 옮기는 선택적 출력은
+[SORTED_CONFLUENCE.md](SORTED_CONFLUENCE.md)에 별도로 기술한다. 아래 MFE
+설명은 기본 `confluence` 경로에 그대로 적용된다.
 
 현재 번역·분석·실행 경로는 구현되어 있다. 이 문서의 알고리즘 설명에는 옛
 `rewrite` 브랜치의 설계 메모도 포함되어 있으며, 날짜가 붙은 측정은 해당 시점의

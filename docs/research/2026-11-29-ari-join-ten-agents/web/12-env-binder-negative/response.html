@@ -1,0 +1,1554 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 rho)
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(fSNonEmpty)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho)
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+accept(envc) -&gt; tt
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+accept(envd) -&gt; tt
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+b -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+c -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+h(c) -&gt; ok
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+h(d) -&gt; ok
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+Rule remains
+Proof:
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 rho v0 rho)
+(STRATEGY CONTEXTSENSITIVE
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(fSNonEmpty)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+]
+
+Infeasibility Conditions:
+accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4179611 was started by www-data on zenon,
+Sun Nov 29 06:58:01 2026
+The command was "./prover9 -f /tmp/prover94179603-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94179603-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(accept(x1),accept(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(value(x1),value(y)) # label(congruence).
+-&gt;_s0(accept(envc),tt) # label(replacement).
+-&gt;_s0(accept(envd),tt) # label(replacement).
+-&gt;_s0(b,d) # label(replacement).
+-&gt;_s0(c,d) # label(replacement).
+-&gt;_s0(h(c),ok) # label(replacement).
+-&gt;_s0(h(d),ok) # label(replacement).
+-&gt;*&lt;-_s0(accept(x1),tt) & -&gt;*&lt;-_s0(b,value(x1)) & -&gt;*&lt;-_s0(h(value(x1)),ok) -&gt; -&gt;_s0(start,value(x1)) # label(replacement).
+-&gt;_s0(start,bad) # label(replacement).
+-&gt;_s0(value(envc),c) # label(replacement).
+-&gt;_s0(value(envd),d) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x3 (-&gt;*&lt;-_s0(accept(x3),tt) & -&gt;*&lt;-_s0(b,value(x3)) & -&gt;*&lt;-_s0(h(value(x3)),ok))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(accept(x1),accept(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(value(x1),value(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-_s0(accept(x1),tt) & -&gt;*&lt;-_s0(b,value(x1)) & -&gt;*&lt;-_s0(h(value(x1)),ok) -&gt; -&gt;_s0(start,value(x1)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 (-&gt;*&lt;-_s0(accept(x3),tt) & -&gt;*&lt;-_s0(b,value(x3)) & -&gt;*&lt;-_s0(h(value(x3)),ok))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+-&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+-&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+-&gt;_s0(b,d) # label(replacement).  [assumption].
+-&gt;_s0(c,d) # label(replacement).  [assumption].
+-&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+-&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | -&gt;_s0(start,value(x)) # label(replacement).  [clausify(4)].
+-&gt;_s0(start,bad) # label(replacement).  [assumption].
+-&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+-&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+--&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+No predicates eliminated.
+
+============================== end predicate elimination =============
+
+Auto_denials:
+  % copying label goal to answer in negative clause
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0, -&gt;*&lt;-_s0 ]).
+Function symbol precedence:  function_order([ d, ok, tt, c, envc, envd, b, start, bad, value, accept, h ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+kept:      9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+kept:      10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+kept:      11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+kept:      12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+kept:      13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+kept:      14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+kept:      15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+kept:      16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+kept:      17 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | -&gt;_s0(start,value(x)) # label(replacement).  [clausify(4)].
+kept:      18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+kept:      19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+kept:      20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+kept:      21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+kept:      23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+kept:      24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=8): 10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=4): 11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+
+given #5 (I,wt=4): 12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+
+given #6 (I,wt=3): 13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+
+given #7 (I,wt=3): 14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+
+given #8 (I,wt=4): 15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+
+given #9 (I,wt=4): 16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+
+given #10 (I,wt=3): 18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+
+given #11 (I,wt=4): 19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+
+given #12 (I,wt=4): 20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+
+given #13 (I,wt=3): 21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #14 (I,wt=9): 22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+
+given #15 (I,wt=9): 23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+
+given #16 (I,wt=13): 24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+
+given #17 (A,wt=6): 25 -&gt;_s0(value(accept(envc)),value(tt)).  [ur(10,a,11,a)].
+
+given #18 (F,wt=16): 62 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(accept(x),y) | --&gt;*_s0(tt,y) # answer(goal).  [resolve(24,a,23,c)].
+
+given #19 (F,wt=13): 72 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) # answer(goal).  [resolve(62,c,21,a)].
+
+given #20 (F,wt=13): 74 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(accept(x),tt) # answer(goal).  [resolve(62,d,21,a)].
+
+given #21 (F,wt=16): 63 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(b,y) | --&gt;*_s0(value(x),y) # answer(goal).  [resolve(24,b,23,c)].
+
+given #22 (T,wt=3): 54 -&gt;*_s0(start,bad).  [ur(22,a,18,a,b,21,a)].
+
+given #23 (T,wt=3): 57 -&gt;*_s0(c,d).  [ur(22,a,14,a,b,21,a)].
+
+given #24 (T,wt=3): 58 -&gt;*_s0(b,d).  [ur(22,a,13,a,b,21,a)].
+
+given #25 (T,wt=3): 61 -&gt;*&lt;-_s0(x,x).  [ur(23,a,21,a,b,21,a)].
+
+given #26 (A,wt=6): 26 -&gt;_s0(h(accept(envc)),h(tt)).  [ur(9,a,11,a)].
+
+given #27 (F,wt=13): 83 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(value(x),b) # answer(goal).  [resolve(63,c,21,a)].
+
+given #28 (F,wt=13): 85 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(b,value(x)) # answer(goal).  [resolve(63,d,21,a)].
+
+given #29 (F,wt=13): 91 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(value(x),d) # answer(goal).  [resolve(58,a,63,c)].
+
+given #30 (F,wt=16): 64 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(24,c,23,c)].
+
+given #31 (T,wt=3): 86 -&gt;*&lt;-_s0(bad,start).  [ur(23,a,21,a,b,54,a)].
+
+given #32 (T,wt=3): 87 -&gt;*&lt;-_s0(start,bad).  [ur(23,a,54,a,b,21,a)].
+
+given #33 (T,wt=3): 88 -&gt;*&lt;-_s0(d,c).  [ur(23,a,21,a,b,57,a)].
+
+given #34 (T,wt=3): 89 -&gt;*&lt;-_s0(c,d).  [ur(23,a,57,a,b,21,a)].
+
+given #35 (A,wt=6): 27 -&gt;_s0(accept(accept(envc)),accept(tt)).  [ur(8,a,11,a)].
+
+given #36 (F,wt=13): 110 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(ok,h(value(x))) # answer(goal).  [resolve(64,c,21,a)].
+
+given #37 (F,wt=13): 112 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),ok) # answer(goal).  [resolve(64,d,21,a)].
+
+given #38 (F,wt=16): 75 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(b,y) | --&gt;*_s0(value(x),y) # answer(goal).  [resolve(72,a,23,c)].
+
+given #39 (F,wt=13): 125 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(value(x),d) # answer(goal).  [resolve(75,c,58,a)].
+
+given #40 (T,wt=3): 92 -&gt;*&lt;-_s0(c,b).  [ur(23,a,57,a,b,58,a)].
+
+given #41 (T,wt=3): 93 -&gt;*&lt;-_s0(d,b).  [ur(23,a,21,a,b,58,a)].
+
+given #42 (T,wt=3): 94 -&gt;*&lt;-_s0(b,c).  [ur(23,a,58,a,b,57,a)].
+
+given #43 (T,wt=3): 95 -&gt;*&lt;-_s0(b,d).  [ur(23,a,58,a,b,21,a)].
+
+given #44 (A,wt=6): 28 -&gt;_s0(value(accept(envd)),value(tt)).  [ur(10,a,12,a)].
+
+given #45 (F,wt=13): 127 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(value(x),b) # answer(goal).  [resolve(75,c,21,a)].
+
+given #46 (F,wt=13): 129 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(b,value(x)) # answer(goal).  [resolve(75,d,21,a)].
+
+given #47 (F,wt=16): 76 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(72,b,23,c)].
+
+given #48 (F,wt=13): 145 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(ok,h(value(x))) # answer(goal).  [resolve(76,c,21,a)].
+
+given #49 (T,wt=4): 52 -&gt;*_s0(value(envd),d).  [ur(22,a,20,a,b,21,a)].
+
+given #50 (T,wt=4): 53 -&gt;*_s0(value(envc),c).  [ur(22,a,19,a,b,21,a)].
+
+given #51 (T,wt=4): 55 -&gt;*_s0(h(d),ok).  [ur(22,a,16,a,b,21,a)].
+
+given #52 (T,wt=4): 56 -&gt;*_s0(h(c),ok).  [ur(22,a,15,a,b,21,a)].
+
+given #53 (A,wt=6): 29 -&gt;_s0(h(accept(envd)),h(tt)).  [ur(9,a,12,a)].
+
+given #54 (F,wt=9): 151 --&gt;*&lt;-_s0(h(value(envd)),ok) | --&gt;*_s0(tt,accept(envd)) # answer(goal).  [resolve(52,a,125,c)].
+
+given #55 (F,wt=9): 152 --&gt;*&lt;-_s0(accept(envd),tt) | --&gt;*&lt;-_s0(h(value(envd)),ok) # answer(goal).  [resolve(52,a,91,c)].
+
+given #56 (F,wt=12): 159 --&gt;*&lt;-_s0(h(value(envc)),ok) | --&gt;*_s0(tt,accept(envc)) | --&gt;*_s0(b,c) # answer(goal).  [resolve(53,a,75,d)].
+
+given #57 (F,wt=12): 160 --&gt;*&lt;-_s0(accept(envc),tt) | --&gt;*&lt;-_s0(h(value(envc)),ok) | --&gt;*_s0(b,c) # answer(goal).  [resolve(53,a,63,d)].
+
+given #58 (T,wt=4): 59 -&gt;*_s0(accept(envd),tt).  [ur(22,a,12,a,b,21,a)].
+
+given #59 (T,wt=4): 60 -&gt;*_s0(accept(envc),tt).  [ur(22,a,11,a,b,21,a)].
+
+given #60 (T,wt=4): 90 -&gt;*_s0(value(envc),d).  [ur(22,a,19,a,b,57,a)].
+
+given #61 (T,wt=4): 153 -&gt;*&lt;-_s0(b,value(envd)).  [ur(23,a,58,a,b,52,a)].
+
+given #62 (A,wt=6): 30 -&gt;_s0(accept(accept(envd)),accept(tt)).  [ur(8,a,12,a)].
+
+given #63 (F,wt=5): 183 --&gt;*&lt;-_s0(h(value(envd)),ok) # answer(goal).  [resolve(59,a,74,c),unit_del(a,153)].
+
+given #64 (F,wt=5): 196 --&gt;*&lt;-_s0(h(value(envc)),ok) # answer(goal).  [resolve(90,a,91,c),unit_del(a,191)].
+
+given #65 (F,wt=5): 204 --&gt;*_s0(h(value(envd)),ok) # answer(goal).  [resolve(153,a,112,b),unit_del(a,185)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds: goal.
+% Length of proof is 24.
+% Level of proof is 5.
+% Maximum clause weight is 16.000.
+% Given clauses 65.
+
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x3 (-&gt;*&lt;-_s0(accept(x3),tt) & -&gt;*&lt;-_s0(b,value(x3)) & -&gt;*&lt;-_s0(h(value(x3)),ok))) # label(goal) # label(non_clause) # label(goal).  [goal].
+9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+50 -&gt;_s0(h(value(envd)),h(d)).  [ur(9,a,20,a)].
+52 -&gt;*_s0(value(envd),d).  [ur(22,a,20,a,b,21,a)].
+55 -&gt;*_s0(h(d),ok).  [ur(22,a,16,a,b,21,a)].
+58 -&gt;*_s0(b,d).  [ur(22,a,13,a,b,21,a)].
+59 -&gt;*_s0(accept(envd),tt).  [ur(22,a,12,a,b,21,a)].
+64 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(24,c,23,c)].
+112 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),ok) # answer(goal).  [resolve(64,d,21,a)].
+153 -&gt;*&lt;-_s0(b,value(envd)).  [ur(23,a,58,a,b,52,a)].
+185 -&gt;*&lt;-_s0(accept(envd),tt).  [ur(23,a,59,a,b,21,a)].
+204 --&gt;*_s0(h(value(envd)),ok) # answer(goal).  [resolve(153,a,112,b),unit_del(a,185)].
+215 $F # answer(goal).  [ur(22,b,55,a,c,204,a),unit_del(a,50)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=65. Generated=251. Kept=207. proofs=1.
+Usable=61. Sos=123. Demods=0. Limbo=2, Disabled=38. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=43. Back_subsumed=17.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=4.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=388. Nonunit_bsub_feature_tests=620.
+Megabytes=0.31.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4179611 exit (max_proofs) Sun Nov 29 06:58:01 2026
+
+
+The problem is feasible.
+
+
+CRule InfChecker Info:
+start -&gt; bad
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+value(envc) -&gt; c
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+value(envd) -&gt; d
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho)
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs CProcedure:
+-&gt; Rules:
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+-&gt; Vars:
+"rho"
+
+-&gt; Rlps:
+crule: accept(envc) -&gt; tt, id: 1, possubterms: accept(envc)-&gt; [], envc-&gt; [1]
+crule: accept(envd) -&gt; tt, id: 2, possubterms: accept(envd)-&gt; [], envd-&gt; [1]
+crule: b -&gt; d, id: 3, possubterms: b-&gt; []
+crule: c -&gt; d, id: 4, possubterms: c-&gt; []
+crule: h(c) -&gt; ok, id: 5, possubterms: h(c)-&gt; [], c-&gt; [1]
+crule: h(d) -&gt; ok, id: 6, possubterms: h(d)-&gt; [], d-&gt; [1]
+crule: start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok, id: 7, possubterms: start-&gt; []
+crule: start -&gt; bad, id: 8, possubterms: start-&gt; []
+crule: value(envc) -&gt; c, id: 9, possubterms: value(envc)-&gt; [], envc-&gt; [1]
+crule: value(envd) -&gt; d, id: 10, possubterms: value(envd)-&gt; [], envd-&gt; [1]
+
+-&gt; Unifications:
+R5 unifies with  R4 at  p: [1], l: h(c), lp: c, conds: {}, sig: {}, l': c, r: ok, r': d
+R8 unifies with  R7 at  p: [], l: start, lp: start, conds: {accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok}, sig: {}, l': start, r: bad, r': value(rho)
+
+-&gt; Critical pairs info:
+&lt;value(rho),bad&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Proper, NW1, N1
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW1, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 3
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Not overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs not considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho)
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;value(rho),bad&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Proper, NW1, N1
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW1, N2
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Improper Critical Pairs Procedure:
+&lt;value(rho),value(rho')&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok, accept(rho') -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho'), h(value(rho')) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Improper, NW0, N3
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho rho')
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;value(rho),value(rho')&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok, accept(rho') -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho'), h(value(rho')) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Improper, NW0, N3
+&lt;value(rho),bad&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Proper, NW1, N1
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW1, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 3
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Not overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Variable Pairs Procedure:
+No CVPs found
+
+All CVPs join by definition
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 3
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Not overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho rho')
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;value(rho),value(rho')&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok, accept(rho') -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho'), h(value(rho')) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Improper, NW0, N3
+&lt;value(rho),bad&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Proper, NW1, N1
+&lt;h(d),ok&gt;   =&gt;  Not trivial, Not overlay, Proper, NW1, N2
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 3
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Not overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Conditional Critical Pairs Distributor Procedure
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR rho rho')
+(REPLACEMENT-MAP
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+
+Critical Pairs:
+&lt;value(rho),bad&gt; | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok  =&gt;  Not trivial, Overlay, Proper, NW1, N1
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear, Not weakly left-linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ CTRS Type: 3
+ Not deterministic, Maybe strongly deterministic
+ Not oriented CTRS, Not properly oriented CTRS, Join CTRS, Not semiequational CTRS
+ Maybe right-stable CTRS, Not overlay CTRS
+ Maybe normal CTRS, Maybe almost normal CTRS
+ ECCPs considered
+ Maybe terminating CTRS, Maybe operational terminating CTRS
+ Maybe joinable CCPs
+ Maybe level confluent, Maybe confluent
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Infeasible Convergence Empty Substitution ECCP Procedure:
+
+Infeasible conditions?
+NO
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 rho rhoap v0 rho rhoap)
+(STRATEGY CONTEXTSENSITIVE
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(fSNonEmpty)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+]
+
+Infeasibility Conditions:
+accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+
+Problem 1: 
+
+Obtaining a model using Prover9:
+
+ -&gt; Usable Rules:
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+
+ -&gt; Prover9 Output:
+============================== Prover9 ===============================
+Prover9 (64) version 2009-11A, November 2009.
+Process 4179956 was started by www-data on zenon,
+Sun Nov 29 06:59:12 2026
+The command was "./prover9 -f /tmp/prover94179932-0.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/prover94179932-0.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(accept(x1),accept(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence).
+-&gt;_s0(x1,y) -&gt; -&gt;_s0(value(x1),value(y)) # label(congruence).
+-&gt;_s0(accept(envc),tt) # label(replacement).
+-&gt;_s0(accept(envd),tt) # label(replacement).
+-&gt;_s0(b,d) # label(replacement).
+-&gt;_s0(c,d) # label(replacement).
+-&gt;_s0(h(c),ok) # label(replacement).
+-&gt;_s0(h(d),ok) # label(replacement).
+-&gt;*&lt;-_s0(accept(x1),tt) & -&gt;*&lt;-_s0(b,value(x1)) & -&gt;*&lt;-_s0(h(value(x1)),ok) -&gt; -&gt;_s0(start,value(x1)) # label(replacement).
+-&gt;_s0(start,bad) # label(replacement).
+-&gt;_s0(value(envc),c) # label(replacement).
+-&gt;_s0(value(envd),d) # label(replacement).
+-&gt;*_s0(x,x) # label(reflexivity).
+-&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity).
+-&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x4 (-&gt;*&lt;-_s0(accept(x4),tt) & -&gt;*&lt;-_s0(b,value(x4)) & -&gt;*&lt;-_s0(h(value(x4)),ok))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;_s0(x1,y) -&gt; -&gt;_s0(accept(x1),accept(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;_s0(x1,y) -&gt; -&gt;_s0(value(x1),value(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-_s0(accept(x1),tt) & -&gt;*&lt;-_s0(b,value(x1)) & -&gt;*&lt;-_s0(h(value(x1)),ok) -&gt; -&gt;_s0(start,value(x1)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x4 (-&gt;*&lt;-_s0(accept(x4),tt) & -&gt;*&lt;-_s0(b,value(x4)) & -&gt;*&lt;-_s0(h(value(x4)),ok))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== PROCESS INITIAL CLAUSES ===============
+
+% Clauses before input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+--&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+--&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+--&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+-&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+-&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+-&gt;_s0(b,d) # label(replacement).  [assumption].
+-&gt;_s0(c,d) # label(replacement).  [assumption].
+-&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+-&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+--&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | -&gt;_s0(start,value(x)) # label(replacement).  [clausify(4)].
+-&gt;_s0(start,bad) # label(replacement).  [assumption].
+-&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+-&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+-&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+--&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+--&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+--&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== PREDICATE ELIMINATION =================
+
+No predicates eliminated.
+
+============================== end predicate elimination =============
+
+Auto_denials:
+  % copying label goal to answer in negative clause
+
+Term ordering decisions:
+Predicate symbol precedence:  predicate_order([ -&gt;_s0, -&gt;*_s0, -&gt;*&lt;-_s0 ]).
+Function symbol precedence:  function_order([ d, ok, tt, c, envc, envd, b, start, bad, value, accept, h ]).
+After inverse_order:  (no changes).
+Unfolding symbols: (none).
+
+Auto_inference settings:
+  % set(neg_binary_resolution).  % (HNE depth_diff=-2)
+  % clear(ordered_res).  % (HNE depth_diff=-2)
+  % set(ur_resolution).  % (HNE depth_diff=-2)
+    % set(ur_resolution) -&gt; set(pos_ur_resolution).
+    % set(ur_resolution) -&gt; set(neg_ur_resolution).
+
+Auto_process settings:
+  % set(unit_deletion).  % (Horn set with negative nonunits)
+
+kept:      8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+kept:      9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+kept:      10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+kept:      11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+kept:      12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+kept:      13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+kept:      14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+kept:      15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+kept:      16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+kept:      17 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | -&gt;_s0(start,value(x)) # label(replacement).  [clausify(4)].
+kept:      18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+kept:      19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+kept:      20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+kept:      21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+kept:      22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+kept:      23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+kept:      24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+
+============================== end of process initial clauses ========
+
+============================== CLAUSES FOR SEARCH ====================
+
+% Clauses after input processing:
+
+formulas(usable).
+end_of_list.
+
+formulas(sos).
+8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+end_of_list.
+
+formulas(demodulators).
+end_of_list.
+
+============================== end of clauses for search =============
+
+============================== SEARCH ================================
+
+% Starting search at 0.00 seconds.
+
+given #1 (I,wt=8): 8 --&gt;_s0(x,y) | -&gt;_s0(accept(x),accept(y)) # label(congruence).  [clausify(1)].
+
+given #2 (I,wt=8): 9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+
+given #3 (I,wt=8): 10 --&gt;_s0(x,y) | -&gt;_s0(value(x),value(y)) # label(congruence).  [clausify(3)].
+
+given #4 (I,wt=4): 11 -&gt;_s0(accept(envc),tt) # label(replacement).  [assumption].
+
+given #5 (I,wt=4): 12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+
+given #6 (I,wt=3): 13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+
+given #7 (I,wt=3): 14 -&gt;_s0(c,d) # label(replacement).  [assumption].
+
+given #8 (I,wt=4): 15 -&gt;_s0(h(c),ok) # label(replacement).  [assumption].
+
+given #9 (I,wt=4): 16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+
+given #10 (I,wt=3): 18 -&gt;_s0(start,bad) # label(replacement).  [assumption].
+
+given #11 (I,wt=4): 19 -&gt;_s0(value(envc),c) # label(replacement).  [assumption].
+
+given #12 (I,wt=4): 20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+
+given #13 (I,wt=3): 21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+
+given #14 (I,wt=9): 22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+
+given #15 (I,wt=9): 23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+
+given #16 (I,wt=13): 24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+
+given #17 (A,wt=6): 25 -&gt;_s0(value(accept(envc)),value(tt)).  [ur(10,a,11,a)].
+
+given #18 (F,wt=16): 62 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(accept(x),y) | --&gt;*_s0(tt,y) # answer(goal).  [resolve(24,a,23,c)].
+
+given #19 (F,wt=13): 72 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) # answer(goal).  [resolve(62,c,21,a)].
+
+given #20 (F,wt=13): 74 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(accept(x),tt) # answer(goal).  [resolve(62,d,21,a)].
+
+given #21 (F,wt=16): 63 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(b,y) | --&gt;*_s0(value(x),y) # answer(goal).  [resolve(24,b,23,c)].
+
+given #22 (T,wt=3): 54 -&gt;*_s0(start,bad).  [ur(22,a,18,a,b,21,a)].
+
+given #23 (T,wt=3): 57 -&gt;*_s0(c,d).  [ur(22,a,14,a,b,21,a)].
+
+given #24 (T,wt=3): 58 -&gt;*_s0(b,d).  [ur(22,a,13,a,b,21,a)].
+
+given #25 (T,wt=3): 61 -&gt;*&lt;-_s0(x,x).  [ur(23,a,21,a,b,21,a)].
+
+given #26 (A,wt=6): 26 -&gt;_s0(h(accept(envc)),h(tt)).  [ur(9,a,11,a)].
+
+given #27 (F,wt=13): 83 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(value(x),b) # answer(goal).  [resolve(63,c,21,a)].
+
+given #28 (F,wt=13): 85 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(b,value(x)) # answer(goal).  [resolve(63,d,21,a)].
+
+given #29 (F,wt=13): 91 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(value(x),d) # answer(goal).  [resolve(58,a,63,c)].
+
+given #30 (F,wt=16): 64 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(24,c,23,c)].
+
+given #31 (T,wt=3): 86 -&gt;*&lt;-_s0(bad,start).  [ur(23,a,21,a,b,54,a)].
+
+given #32 (T,wt=3): 87 -&gt;*&lt;-_s0(start,bad).  [ur(23,a,54,a,b,21,a)].
+
+given #33 (T,wt=3): 88 -&gt;*&lt;-_s0(d,c).  [ur(23,a,21,a,b,57,a)].
+
+given #34 (T,wt=3): 89 -&gt;*&lt;-_s0(c,d).  [ur(23,a,57,a,b,21,a)].
+
+given #35 (A,wt=6): 27 -&gt;_s0(accept(accept(envc)),accept(tt)).  [ur(8,a,11,a)].
+
+given #36 (F,wt=13): 110 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(ok,h(value(x))) # answer(goal).  [resolve(64,c,21,a)].
+
+given #37 (F,wt=13): 112 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),ok) # answer(goal).  [resolve(64,d,21,a)].
+
+given #38 (F,wt=16): 75 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(b,y) | --&gt;*_s0(value(x),y) # answer(goal).  [resolve(72,a,23,c)].
+
+given #39 (F,wt=13): 125 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(value(x),d) # answer(goal).  [resolve(75,c,58,a)].
+
+given #40 (T,wt=3): 92 -&gt;*&lt;-_s0(c,b).  [ur(23,a,57,a,b,58,a)].
+
+given #41 (T,wt=3): 93 -&gt;*&lt;-_s0(d,b).  [ur(23,a,21,a,b,58,a)].
+
+given #42 (T,wt=3): 94 -&gt;*&lt;-_s0(b,c).  [ur(23,a,58,a,b,57,a)].
+
+given #43 (T,wt=3): 95 -&gt;*&lt;-_s0(b,d).  [ur(23,a,58,a,b,21,a)].
+
+given #44 (A,wt=6): 28 -&gt;_s0(value(accept(envd)),value(tt)).  [ur(10,a,12,a)].
+
+given #45 (F,wt=13): 127 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(value(x),b) # answer(goal).  [resolve(75,c,21,a)].
+
+given #46 (F,wt=13): 129 --&gt;*&lt;-_s0(h(value(x)),ok) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(b,value(x)) # answer(goal).  [resolve(75,d,21,a)].
+
+given #47 (F,wt=16): 76 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(72,b,23,c)].
+
+given #48 (F,wt=13): 145 --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(tt,accept(x)) | --&gt;*_s0(ok,h(value(x))) # answer(goal).  [resolve(76,c,21,a)].
+
+given #49 (T,wt=4): 52 -&gt;*_s0(value(envd),d).  [ur(22,a,20,a,b,21,a)].
+
+given #50 (T,wt=4): 53 -&gt;*_s0(value(envc),c).  [ur(22,a,19,a,b,21,a)].
+
+given #51 (T,wt=4): 55 -&gt;*_s0(h(d),ok).  [ur(22,a,16,a,b,21,a)].
+
+given #52 (T,wt=4): 56 -&gt;*_s0(h(c),ok).  [ur(22,a,15,a,b,21,a)].
+
+given #53 (A,wt=6): 29 -&gt;_s0(h(accept(envd)),h(tt)).  [ur(9,a,12,a)].
+
+given #54 (F,wt=9): 151 --&gt;*&lt;-_s0(h(value(envd)),ok) | --&gt;*_s0(tt,accept(envd)) # answer(goal).  [resolve(52,a,125,c)].
+
+given #55 (F,wt=9): 152 --&gt;*&lt;-_s0(accept(envd),tt) | --&gt;*&lt;-_s0(h(value(envd)),ok) # answer(goal).  [resolve(52,a,91,c)].
+
+given #56 (F,wt=12): 159 --&gt;*&lt;-_s0(h(value(envc)),ok) | --&gt;*_s0(tt,accept(envc)) | --&gt;*_s0(b,c) # answer(goal).  [resolve(53,a,75,d)].
+
+given #57 (F,wt=12): 160 --&gt;*&lt;-_s0(accept(envc),tt) | --&gt;*&lt;-_s0(h(value(envc)),ok) | --&gt;*_s0(b,c) # answer(goal).  [resolve(53,a,63,d)].
+
+given #58 (T,wt=4): 59 -&gt;*_s0(accept(envd),tt).  [ur(22,a,12,a,b,21,a)].
+
+given #59 (T,wt=4): 60 -&gt;*_s0(accept(envc),tt).  [ur(22,a,11,a,b,21,a)].
+
+given #60 (T,wt=4): 90 -&gt;*_s0(value(envc),d).  [ur(22,a,19,a,b,57,a)].
+
+given #61 (T,wt=4): 153 -&gt;*&lt;-_s0(b,value(envd)).  [ur(23,a,58,a,b,52,a)].
+
+given #62 (A,wt=6): 30 -&gt;_s0(accept(accept(envd)),accept(tt)).  [ur(8,a,12,a)].
+
+given #63 (F,wt=5): 183 --&gt;*&lt;-_s0(h(value(envd)),ok) # answer(goal).  [resolve(59,a,74,c),unit_del(a,153)].
+
+given #64 (F,wt=5): 196 --&gt;*&lt;-_s0(h(value(envc)),ok) # answer(goal).  [resolve(90,a,91,c),unit_del(a,191)].
+
+given #65 (F,wt=5): 204 --&gt;*_s0(h(value(envd)),ok) # answer(goal).  [resolve(153,a,112,b),unit_del(a,185)].
+
+============================== PROOF =================================
+
+% Proof 1 at 0.01 (+ 0.00) seconds: goal.
+% Length of proof is 24.
+% Level of proof is 5.
+% Maximum clause weight is 16.000.
+% Given clauses 65.
+
+2 -&gt;_s0(x1,y) -&gt; -&gt;_s0(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+5 -&gt;_s0(x,y) & -&gt;*_s0(y,z) -&gt; -&gt;*_s0(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*_s0(x,y) & -&gt;*_s0(z,y) -&gt; -&gt;*&lt;-_s0(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x4 (-&gt;*&lt;-_s0(accept(x4),tt) & -&gt;*&lt;-_s0(b,value(x4)) & -&gt;*&lt;-_s0(h(value(x4)),ok))) # label(goal) # label(non_clause) # label(goal).  [goal].
+9 --&gt;_s0(x,y) | -&gt;_s0(h(x),h(y)) # label(congruence).  [clausify(2)].
+12 -&gt;_s0(accept(envd),tt) # label(replacement).  [assumption].
+13 -&gt;_s0(b,d) # label(replacement).  [assumption].
+16 -&gt;_s0(h(d),ok) # label(replacement).  [assumption].
+20 -&gt;_s0(value(envd),d) # label(replacement).  [assumption].
+21 -&gt;*_s0(x,x) # label(reflexivity).  [assumption].
+22 --&gt;_s0(x,y) | --&gt;*_s0(y,z) | -&gt;*_s0(x,z) # label(transitivity).  [clausify(5)].
+23 --&gt;*_s0(x,y) | --&gt;*_s0(z,y) | -&gt;*&lt;-_s0(x,z) # label(joinability).  [clausify(6)].
+24 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*&lt;-_s0(h(value(x)),ok) # label(goal) # answer(goal).  [deny(7)].
+50 -&gt;_s0(h(value(envd)),h(d)).  [ur(9,a,20,a)].
+52 -&gt;*_s0(value(envd),d).  [ur(22,a,20,a,b,21,a)].
+55 -&gt;*_s0(h(d),ok).  [ur(22,a,16,a,b,21,a)].
+58 -&gt;*_s0(b,d).  [ur(22,a,13,a,b,21,a)].
+59 -&gt;*_s0(accept(envd),tt).  [ur(22,a,12,a,b,21,a)].
+64 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),y) | --&gt;*_s0(ok,y) # answer(goal).  [resolve(24,c,23,c)].
+112 --&gt;*&lt;-_s0(accept(x),tt) | --&gt;*&lt;-_s0(b,value(x)) | --&gt;*_s0(h(value(x)),ok) # answer(goal).  [resolve(64,d,21,a)].
+153 -&gt;*&lt;-_s0(b,value(envd)).  [ur(23,a,58,a,b,52,a)].
+185 -&gt;*&lt;-_s0(accept(envd),tt).  [ur(23,a,59,a,b,21,a)].
+204 --&gt;*_s0(h(value(envd)),ok) # answer(goal).  [resolve(153,a,112,b),unit_del(a,185)].
+215 $F # answer(goal).  [ur(22,b,55,a,c,204,a),unit_del(a,50)].
+
+============================== end of proof ==========================
+
+============================== STATISTICS ============================
+
+Given=65. Generated=251. Kept=207. proofs=1.
+Usable=61. Sos=123. Demods=0. Limbo=2, Disabled=38. Hints=0.
+Kept_by_rule=0, Deleted_by_rule=0.
+Forward_subsumed=43. Back_subsumed=17.
+Sos_limit_deleted=0. Sos_displaced=0. Sos_removed=0.
+New_demodulators=0 (0 lex), Back_demodulated=0. Back_unit_deleted=4.
+Demod_attempts=0. Demod_rewrites=0.
+Res_instance_prunes=0. Para_instance_prunes=0. Basic_paramod_prunes=0.
+Nonunit_fsub_feature_tests=388. Nonunit_bsub_feature_tests=620.
+Megabytes=0.31.
+User_CPU=0.01, System_CPU=0.00, Wall_clock=0.
+
+============================== end of statistics =====================
+
+============================== end of search =========================
+
+THEOREM PROVED
+
+Exiting with 1 proof.
+
+Process 4179956 exit (max_proofs) Sun Nov 29 06:59:12 2026
+
+
+The problem is feasible.
+
+Infeasible ECCP convergence?
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 rho rhoap v0 rho rhoap z0)
+(STRATEGY CONTEXTSENSITIVE
+(accept 1)
+(b)
+(c)
+(h 1)
+(start)
+(value 1)
+(bad)
+(d)
+(envc)
+(envd)
+(fSNonEmpty)
+(ok)
+(tt)
+)
+(RULES
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+)
+
+
+]
+
+Infeasibility Conditions:
+accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok, value(rho) -&gt;* z0, bad -&gt;* z0
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+accept(envc) -&gt; tt
+accept(envd) -&gt; tt
+b -&gt; d
+c -&gt; d
+h(c) -&gt; ok
+h(d) -&gt; ok
+start -&gt; value(rho) | accept(rho) -&gt;*&lt;- tt, b -&gt;*&lt;- value(rho), h(value(rho)) -&gt;*&lt;- ok
+start -&gt; bad
+value(envc) -&gt; c
+value(envd) -&gt; d
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4180037 was started by www-data on zenon,
+Sun Nov 29 06:59:12 2026
+The command was "./mace4 -c -f /tmp/mace44180011-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44180011-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(accept(x1),accept(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(h(x1),h(y)) # label(congruence).
+-&gt;(x1,y) -&gt; -&gt;(value(x1),value(y)) # label(congruence).
+-&gt;(accept(envc),tt) # label(replacement).
+-&gt;(accept(envd),tt) # label(replacement).
+-&gt;(b,d) # label(replacement).
+-&gt;(c,d) # label(replacement).
+-&gt;(h(c),ok) # label(replacement).
+-&gt;(h(d),ok) # label(replacement).
+-&gt;*&lt;-(accept(x1),tt) & -&gt;*&lt;-(b,value(x1)) & -&gt;*&lt;-(h(value(x1)),ok) -&gt; -&gt;(start,value(x1)) # label(replacement).
+-&gt;(start,bad) # label(replacement).
+-&gt;(value(envc),c) # label(replacement).
+-&gt;(value(envd),d) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+(exists x4 exists x6 (-&gt;*&lt;-(accept(x4),tt) & -&gt;*&lt;-(b,value(x4)) & -&gt;*&lt;-(h(value(x4)),ok) & -&gt;*(value(x4),x6) & -&gt;*(bad,x6))) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(accept(x1),accept(y)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x1,y) -&gt; -&gt;(h(x1),h(y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x1,y) -&gt; -&gt;(value(x1),value(y)) # label(congruence) # label(non_clause).  [assumption].
+4 -&gt;*&lt;-(accept(x1),tt) & -&gt;*&lt;-(b,value(x1)) & -&gt;*&lt;-(h(value(x1)),ok) -&gt; -&gt;(start,value(x1)) # label(replacement) # label(non_clause).  [assumption].
+5 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+6 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+7 (exists x4 exists x6 (-&gt;*&lt;-(accept(x4),tt) & -&gt;*&lt;-(b,value(x4)) & -&gt;*&lt;-(h(value(x4)),ok) & -&gt;*(value(x4),x6) & -&gt;*(bad,x6))) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(accept(x),accept(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(h(x),h(y)) # label(congruence).
+--&gt;(x,y) | -&gt;(value(x),value(y)) # label(congruence).
+-&gt;(accept(envc),tt) # label(replacement).
+-&gt;(accept(envd),tt) # label(replacement).
+-&gt;(b,d) # label(replacement).
+-&gt;(c,d) # label(replacement).
+-&gt;(h(c),ok) # label(replacement).
+-&gt;(h(d),ok) # label(replacement).
+--&gt;*&lt;-(accept(x),tt) | --&gt;*&lt;-(b,value(x)) | --&gt;*&lt;-(h(value(x)),ok) | -&gt;(start,value(x)) # label(replacement).
+-&gt;(start,bad) # label(replacement).
+-&gt;(value(envc),c) # label(replacement).
+-&gt;(value(envd),d) # label(replacement).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(accept(x),tt) | --&gt;*&lt;-(b,value(x)) | --&gt;*&lt;-(h(value(x)),ok) | --&gt;*(value(x),y) | --&gt;*(bad,y) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.01 seconds).
+Ground clauses: seen=45, kept=40.
+Selections=2088, assignments=4175, propagations=4055, current_models=0.
+Rewrite_terms=34478, rewrite_bools=25761, indexes=6762.
+Rules_from_neg_clauses=1022, cross_offs=1022.
+
+============================== end of statistics =====================
+
+============================== DOMAIN SIZE 3 =========================
+
+============================== MODEL =================================
+
+interpretation( 3, [number=1, seconds=0], [
+
+        function(envc, [ 0 ]),
+
+        function(envd, [ 0 ]),
+
+        function(ok, [ 0 ]),
+
+        function(tt, [ 0 ]),
+
+        function(b, [ 0 ]),
+
+        function(c, [ 0 ]),
+
+        function(start, [ 1 ]),
+
+        function(bad, [ 2 ]),
+
+        function(d, [ 0 ]),
+
+        function(accept(_), [ 0, 0, 0 ]),
+
+        function(h(_), [ 0, 0, 0 ]),
+
+        function(value(_), [ 0, 0, 0 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0, 0,
+			   1, 1, 1,
+			   0, 0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   1, 0, 0,
+			   1, 0, 1,
+			   0, 0, 0 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 1, 0,
+			   1, 1, 1,
+			   0, 1, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 3.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.02 seconds).
+Ground clauses: seen=105, kept=93.
+Selections=678, assignments=1785, propagations=4264, current_models=1.
+Rewrite_terms=19032, rewrite_bools=22145, indexes=4959.
+Rules_from_neg_clauses=432, cross_offs=1272.
+
+============================== end of statistics =====================
+
+User_CPU=0.02, System_CPU=0.01, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4180037 exit (max_models) Sun Nov 29 06:59:12 2026
+The process finished Sun Nov 29 06:59:12 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 3
+
+envc = 0.
+
+envd = 0.
+
+ok = 0.
+
+tt = 0.
+
+b = 0.
+
+c = 0.
+
+start = 1.
+
+bad = 2.
+
+d = 0.
+
+accept(0) = 0.
+accept(1) = 0.
+accept(2) = 0.
+
+h(0) = 0.
+h(1) = 0.
+h(2) = 0.
+
+value(0) = 0.
+value(1) = 0.
+value(2) = 0.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(0,2).
+  -&gt;*(1,0).
+  -&gt;*(1,1).
+  -&gt;*(1,2).
+- -&gt;*(2,0).
+- -&gt;*(2,1).
+  -&gt;*(2,2).
+
+  -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(0,2).
+  -&gt;(1,0).
+- -&gt;(1,1).
+  -&gt;(1,2).
+- -&gt;(2,0).
+- -&gt;(2,1).
+- -&gt;(2,2).
+
+  -&gt;*&lt;-(0,0).
+  -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(0,2).
+  -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+  -&gt;*&lt;-(1,2).
+- -&gt;*&lt;-(2,0).
+  -&gt;*&lt;-(2,1).
+  -&gt;*&lt;-(2,2).
+
+
+The problem is infeasible.
+
+
+The problem is not confluent.

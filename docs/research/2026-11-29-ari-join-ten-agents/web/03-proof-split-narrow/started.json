@@ -1,0 +1,14 @@
+{
+  "case": "proof-split-narrow-negative",
+  "source_path": "B/proof-split-narrow-negative.cops",
+  "label": "03-proof-split-narrow",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:43:25.258290+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "3be5c44d0ddd3d701c04f83dd3bdc0215990de981c9c934918338d26a8175651",
+  "ari_sha256": "ba44dea33985ebe111da88326c80e76a6afb290bf8bea8912e11b44261dba2b8"
+}

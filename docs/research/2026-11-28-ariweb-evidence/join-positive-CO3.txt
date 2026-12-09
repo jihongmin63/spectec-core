@@ -1,0 +1,77 @@
+YES
+
+
+Succeeded in reading "/mnt/qt-cl-ariweb/ari-web/env/tempdir/input1146-174.ari".
+    (CONDITIONTYPE JOIN)
+    (RULES
+      b -> d
+      c -> d
+      a -> p | b == c
+      a -> q
+      p -> q
+    )
+
+Translate into an equivalent oriented CTRS:
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      b -> d
+      c -> d
+      a -> p | b == x1, c == x1
+      a -> q
+      p -> q
+    )
+
+No "->="-rules.
+
+Decomposed conditions if possible.
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      b -> d
+      c -> d
+      a -> p | b == x1, c == x1
+      a -> q
+      p -> q
+    )
+
+Removed infeasible rules as much as possible.
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      b -> d
+      c -> d
+      a -> p | b == x1, c == x1
+      a -> q
+      p -> q
+    )
+
+Try to disprove confluence of the following (C)TRS:
+    (CONDITIONTYPE ORIENTED)
+    (RULES
+      b -> d
+      c -> d
+      a -> p | b == x1, c == x1
+      a -> q
+      p -> q
+    )
+
+Failed either to apply SR and U for normal 1CTRSs to the above CTRS or to prove confluence of any converted TRSs.
+
+Try to apply SR and U for 3DCTRSs to the above CTRS.
+
+Succeeded in applying U for 3DCTRSs to the above CTRS.
+U(R) =
+    (VAR x1)
+    (RULES
+      b -> d
+      c -> d
+      a -> q
+      a -> u1(b)
+      u1(x1) -> u2(c,x1)
+      u2(x1,x1) -> p
+      p -> q
+    )
+
+U for 3DCTRSs is sound for the above CTRS.
+
+U(R) is confluent.
+
+YES

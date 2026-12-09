@@ -1,5 +1,24 @@
 # `rewrite` 재구현 TODO (new-rewrite)
 
+> **2026-11-28 MFE 판정 보정:** 조건 변수 미바인딩 경고가 있는 CRC 성공을
+> 단일·배치 모두 `ERROR`로 처리한다. `b -> d if c↓Y; a -> p if b↓d;
+> a -> q`의 실제 비합류를 CRC가 `locally-confluent`로 잘못 보고하는
+> 반례와 원인(`preunfeasible`)을 확보했다. 경고 없는 YES/MAYBE는 유지.
+> [재현과 증거](../../../docs/research/2026-11-28-mfe-binder-soundness.md).
+> 기존 측정 TSV는 갱신하지 않았으며 새 측정은 기존 행을 이어 쓰지 말 것.
+> 외부 JOIN 도구 확보, 좁은 조건 바인더와 kind 번역은 여전히 미완료.
+
+> **2026-11-25 정렬 JOIN 내보내기 작업:** 기본 MFE 출력은 유지하고
+> `confluence --external-out`의 검사된 injection/ARI JOIN 내보내기를 추가했다.
+> 실제 JOIN 지원 로컬 도구는 미확보. 전역 Val 인자·Val 변수 범위에서는
+> RHS·후속 JOIN 조건으로 흐르는 바인더를 허용하며, 좁은 바인더와 Maude
+> kind 수준 Text/List 항은 명시적으로 거부한다. 지원 범위와 증거는
+> [SORTED_CONFLUENCE.md](SORTED_CONFLUENCE.md)에 기록했다.
+> 추가 실측: impty `$lookup_id_type`의 기존 MFE 입력에서 조건 `=`의
+> `V-h:Type`/`K-h:Id` 미바인딩 경고가 원시 출력에 반복되지만 CRC는
+> locally-confluent라고 출력한다. 이 `YES`를 일반 JOIN 바인더의 증거로
+> 해석하지 말고, MFE 내부 처리와 바인더 의미를 별도 조사해야 한다.
+
 > **현재 표면 (2026-11-04):** rewrite 관련 명령은 `rewrite`, `run`,
 > `confluence`, `termination` 네 개다. SCC 명령/전용 코드는 제거됐다.
 > `run`은 raw `--start`와 P4만 받는다. 종료성은 공통 실행기와 도구별 어댑터를

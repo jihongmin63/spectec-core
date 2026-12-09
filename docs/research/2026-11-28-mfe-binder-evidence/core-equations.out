@@ -1,0 +1,9 @@
+Warning: <standard input>, line 8 (fmod WITNESS): variable Y is used before it
+    is bound in equation:
+ceq b = d if c = Y .
+==========================================
+reduce in CONFLUENCE-CHECK : getEqs(upModule('WITNESS, true)) .
+rewrites: 2 in 0ms cpu (0ms real) (~ rewrites/second)
+result EquationSet: eq 'a.V = 'q.V [none] .
+ceq 'a.V = 'p.V if 'b.V = 'd.V [none] .
+Bye.

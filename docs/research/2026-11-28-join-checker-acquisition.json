@@ -1,0 +1,131 @@
+{
+  "recorded_at": "2026-11-28T22:09:31.761695+09:00",
+  "scope": "public local JOIN checker acquisition only",
+  "acquired": false,
+  "installed": false,
+  "executed_local_join_checker": false,
+  "source_uploaded": false,
+  "external_messages_sent": false,
+  "note": "This log records responses inspected in this session, not an exhaustive proof that no public distribution exists. Status 200 may contain a login page. Retrieval timestamps were not logged individually.",
+  "responses": [
+    {
+      "url": "https://www.lctrs.jp/tools/co3/",
+      "http_status": 200,
+      "bytes": 18157,
+      "sha256": "168a5e746f6ec984a4952ec0e3b1a2baf92c530914daa9e2858a258fd03fa4c1",
+      "observation": "Homepage advertises version 2.0; extracted links contain no local archive."
+    },
+    {
+      "url": "http://zenon.dsic.upv.es/confident/",
+      "http_status": 200,
+      "bytes": 14117,
+      "sha256": "5c4022d1721e7b69ec98e3fb8008c0e975ef74e375607a401ee4bff41dd9715b",
+      "observation": "Homepage reachable over HTTP; extracted links contain no local archive."
+    },
+    {
+      "url": "https://project-coco.uibk.ac.at/2026/participants/papers/CO3.pdf",
+      "http_status": 200,
+      "bytes": 218277,
+      "sha256": "c2870a97b0150f0ee7397c7da4d2c40fb5cd69cf02542b89fd6d10c2612e133f",
+      "observation": "Version 2.7 description; JOIN support since 2.2; no external tools."
+    },
+    {
+      "url": "https://project-coco.uibk.ac.at/2026/instructions.txt",
+      "http_status": 200,
+      "bytes": 2546,
+      "sha256": "32a7c4d521112a52cf9a9a7a8bcc5e886819716a7febf3c8d3aeb32c41a8ec33",
+      "observation": "2026 submissions supplied as archives to steering committee; author accounts unavailable under revised university policy."
+    },
+    {
+      "url": "https://ari-web.uibk.ac.at/",
+      "http_status": 200,
+      "bytes": 90119,
+      "sha256": "a7c34aa6274595dcfb361a7f81db43b9dd61e92097c5fa92faf3dad132f8e47c",
+      "observation": "Public remote execution form; no local binary download link identified."
+    },
+    {
+      "url": "https://ari-web.uibk.ac.at/static/script.js",
+      "http_status": 200,
+      "bytes": 3058,
+      "sha256": "1019a0050cc3825c5600d6bab6773c600027c96a29133c99ea87de8d510315e9",
+      "observation": "download() builds a Blob from supplied text; does not download a solver archive."
+    },
+    {
+      "url": "https://starexec.acorn.miami.edu/starexec/secure/index.jsp",
+      "http_status": 200,
+      "bytes": 4002,
+      "sha256": "449441376f2ae393ba94a09dfae5e871a534fcf5fed0dbe35171a0b3384775fc",
+      "observation": "Returned Login - StarExec; no authenticated download performed."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects/nishida%2Frepius",
+      "http_status": 200,
+      "bytes": 966,
+      "sha256": "b8421ee16756433e6e405980efa4588dafd9e7f6efebdedb124873607fec7d62",
+      "observation": "Public project ID 94, last activity 2022-03-31."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects/94/repository/files/src%2Fco3.ml/raw?ref=master",
+      "http_status": 200,
+      "bytes": 1303,
+      "sha256": "d8e13aba9f07529699d3d042526b06ee33fb7c7beca8c3b0697cd37b6c24c437",
+      "observation": "Entry point tests Some Oriented; CoCo 2014 comment."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects/94/repository/tags?per_page=100",
+      "http_status": 200,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observation": "Empty tag list."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects/94/releases",
+      "http_status": 200,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observation": "Empty release list."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects/94/repository/branches?per_page=100",
+      "http_status": 200,
+      "bytes": 2604,
+      "sha256": "4ce106dceb35f54300a5a6376abb0aa1ae3d7dc320539c36b98590ba73bff896",
+      "observation": "master, version-1.2a, version-1.3."
+    },
+    {
+      "url": "https://api.github.com/users/raulgut/repos?per_page=100",
+      "http_status": 200,
+      "bytes": 74298,
+      "sha256": "3aa55c6af528391e3b9b330f2d2f5e8d538930153bc53d49d11ef85b3645a627",
+      "observation": "14 public repositories; no CONFident distribution identified."
+    },
+    {
+      "url": "https://git.trs.css.i.nagoya-u.ac.jp/api/v4/projects?simple=true&per_page=100",
+      "http_status": 200,
+      "bytes": 27701,
+      "sha256": "27f52118b73baa968b79e32d5fe810a66e61e8389f29cad762a8ea14dddbf929",
+      "observation": "28 public projects, no newer CO3 project identified."
+    },
+    {
+      "url": "https://zenodo.org/api/records?size=20&q=%22CO3%22%20AND%20%22confluence%22",
+      "http_status": 200,
+      "bytes": 456,
+      "sha256": "521a2271321b83f8dd464aa83acc212424d83755bccbd0564623753482436380",
+      "observation": "Zero results for this query."
+    },
+    {
+      "url": "https://hub.docker.com/v2/search/repositories/?query=co3&page_size=25",
+      "http_status": 200,
+      "bytes": 3914,
+      "sha256": "bad2d8511bd4753616902c3efc42947d4602f7583a3f6cb806d32f51abc613e5",
+      "observation": "Inspected first 25 results; no identifiable CO3 rewrite checker."
+    },
+    {
+      "url": "https://hub.docker.com/v2/search/repositories/?query=confident&page_size=25",
+      "http_status": 200,
+      "bytes": 4423,
+      "sha256": "9ccd0ca9cb7faf385ddeb0f3e9f9f7e1da11f951c144e5d85ba3d60973f7c43b",
+      "observation": "Inspected first 25 results; no identifiable CONFident rewrite checker."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "kind-positive",
+  "sigs": {
+    "nil": [
+      [],
+      "List"
+    ],
+    "a": [
+      [],
+      "Text"
+    ],
+    "b": [
+      [],
+      "Text"
+    ],
+    "cat": [
+      [
+        "Text",
+        "Text"
+      ],
+      "Text"
+    ],
+    "cons": [
+      [
+        "Val",
+        "List"
+      ],
+      "List"
+    ]
+  },
+  "edges": [
+    [
+      "List",
+      "Text"
+    ],
+    [
+      "Text",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "cat",
+        [
+          "nil"
+        ],
+        "?ys"
+      ],
+      "rhs": "?ys",
+      "vars": {
+        "ys": "Text"
+      },
+      "conds": []
+    },
+    {
+      "lhs": [
+        "cat",
+        [
+          "cons",
+          "?x",
+          "?xs"
+        ],
+        "?ys"
+      ],
+      "rhs": [
+        "cons",
+        "?x",
+        [
+          "cat",
+          "?xs",
+          "?ys"
+        ]
+      ],
+      "vars": {
+        "x": "Val",
+        "xs": "List",
+        "ys": "Text"
+      },
+      "conds": []
+    }
+  ],
+  "expected": "YES",
+  "notes": "kind-only cons(a,cat(cons(b,nil),nil)) recovers List; cons(a,cat(a,nil)) stays stuck; RHS cat may be Text so cons is kind-only."
+}

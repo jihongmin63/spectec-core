@@ -1,0 +1,24 @@
+{
+  "time_kst": "2026-11-29T16:13:58.759185+09:00",
+  "scope": "Existing syntax converter only; no semantic checker; no web submission",
+  "existing_converter": "/root/.codex/worktrees/fcd5/spectec-core/docs/research/2026-11-29-confident-ownweb-join/probe.py",
+  "independent_report_unchanged": true,
+  "pairs": [
+    {
+      "label": "negative",
+      "existing_converter_exact_equal": true,
+      "whitespace_normalized_equal": true,
+      "ari_sha256": "be86e0e86115c43e2f855cf43f80aa6967b2bf4e0df091b22ff7c50d8255a288",
+      "cops_sha256": "8efa16aa35b7537b0534f90881e73bb53ba714e7d2ab06435fc5b3b5c7b263ae",
+      "ari_rule_count": 17
+    },
+    {
+      "label": "positive",
+      "existing_converter_exact_equal": true,
+      "whitespace_normalized_equal": true,
+      "ari_sha256": "af94e7767bbc2fef78735522539a683c489b8979fc15b73a7e09d17f565e8923",
+      "cops_sha256": "3e630faf246556259cbc6c3424214844c4d63215a7a354caf8456a910bf7655a",
+      "ari_rule_count": 18
+    }
+  ]
+}

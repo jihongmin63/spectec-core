@@ -1,0 +1,59 @@
+==========================================
+search in KIND-BRANCH : cat(cons(cat(cons(a, nil), b), nil), nil) =>! N:[Val] .
+
+Solution 1 (state 5)
+states: 8  rewrites: 8
+N:[Val] --> cat(cons(cons(a, b), nil), nil)
+
+Solution 2 (state 8)
+states: 9  rewrites: 10
+N:[Val] --> cons(cons(a, b), nil)
+
+No more solutions.
+states: 9  rewrites: 10
+==========================================
+search in KIND-BRANCH : cons(a, cat(cons(b, nil), nil)) =>! N:[Val] .
+
+Solution 1 (state 2)
+states: 3  rewrites: 2
+N:[Val] --> cons(a, cons(b, nil))
+
+No more solutions.
+states: 3  rewrites: 2
+==========================================
+search in KIND-BRANCH : cons(a, cat(a, nil)) =>! N:[Val] .
+
+Solution 1 (state 0)
+states: 1  rewrites: 0
+N:[Val] --> cons(a, cat(a, nil))
+
+No more solutions.
+states: 1  rewrites: 0
+==========================================
+search in OPEN-P : p(c) =>! N:[Val] .
+
+Solution 1 (state 0)
+states: 1  rewrites: 0
+N:[Val] --> p(c)
+
+No more solutions.
+states: 1  rewrites: 0
+==========================================
+search in OPEN-P : p(d) =>! N:[Val] .
+
+Solution 1 (state 1)
+states: 2  rewrites: 1
+N:[Val] --> d
+
+No more solutions.
+states: 2  rewrites: 1
+==========================================
+search in OPEN-P : p(Z) =>! N:[Val] .
+
+Solution 1 (state 1)
+states: 2  rewrites: 1
+N:[Val] --> Z
+
+No more solutions.
+states: 2  rewrites: 1
+Bye.

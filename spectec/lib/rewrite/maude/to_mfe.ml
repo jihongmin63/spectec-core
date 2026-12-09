@@ -118,18 +118,18 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
   (* [sys] is built from the defunctionalized spec ({!Pipeline}), so signature
      recovery and variable hints must read the same form. *)
   let orig = Defunctionalize.defunctionalize orig in
-  let tenv = MS.type_env orig in
   (* Signatures are recovered from [sig_rules] -- the WHOLE system, even when
      [sys] is a slice: a predicate's domain is the join of its call sites
      ({!Maude_sorts.predicate_domains}), and a slice keeps only the callees, so
      recovering it from the slice would declare a narrower domain than the
      system it is a slice OF. *)
   let sig_rules = Option.value sig_rules ~default:sys.R.rules in
-  let tbl, inj_subsorts = MS.recover ~rules:sig_rules Structural orig tenv in
-  let edges = MS.inference_edges inj_subsorts in
-  let var_hints = Var_hints.of_spec orig in
-  let hint = MS.var_hint_fn tenv var_hints in
-  MS.predicate_domains ~edges ~hint tbl sig_rules;
+  let view = Sorted_view.of_system ~sig_rules orig sys in
+  let tbl = view.signatures in
+  let inj_subsorts = view.subsorts in
+  let edges = view.inference_edges in
+  let tenv = MS.type_env orig in
+  let hint = MS.var_hint_fn tenv (Var_hints.of_spec orig) in
   let sg0 sym arity = MS.signature tbl sym arity in
   (* CRC normalization introduces the chain operators [crcu<id>]/[crck<id>] that
      {!Crc_surface.crc_unravel} builds. They are not IL symbols, so [tbl] has

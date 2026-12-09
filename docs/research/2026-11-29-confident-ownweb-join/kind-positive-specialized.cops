@@ -1,0 +1,36 @@
+(CONDITIONTYPE JOIN)
+(VAR new u0 u1 x xs ys)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  isList(varList(x)) -> tt | idok(x) == tt
+  kind(varList(x)) -> tt | idok(x) == tt
+  isText(varText(x)) -> tt | idok(x) == tt
+  kind(varText(x)) -> tt | idok(x) == tt
+  isVal(varVal(x)) -> tt | idok(x) == tt
+  kind(varVal(x)) -> tt | idok(x) == tt
+  isText(x) -> tt | isList(x) == tt
+  isVal(x) -> tt | isText(x) == tt
+  isList(qnil) -> tt
+  kind(qnil) -> tt
+  isText(qa) -> tt
+  kind(qa) -> tt
+  isText(qb) -> tt
+  kind(qb) -> tt
+  isText(qcat(u0,u1)) -> tt | isText(u0) == tt, isText(u1) == tt
+  kind(qcat(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+  isList(qcons(u0,u1)) -> tt | isVal(u0) == tt, isList(u1) == tt
+  kind(qcons(u0,u1)) -> tt | kind(u0) == tt, kind(u1) == tt
+  step(qcat(qnil,ys),ys) -> tt | isText(ys) == tt
+  step(qcat(qcons(x,xs),ys),qcons(x,qcat(xs,ys))) -> tt | isVal(x) == tt, isList(xs) == tt, isText(ys) == tt
+  step(qcat(u0,u1),qcat(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+  step(qcat(u0,u1),qcat(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+  step(qcons(u0,u1),qcons(new,u1)) -> tt | step(u0,new) == tt, kind(u1) == tt
+  step(qcons(u0,u1),qcons(u0,new)) -> tt | step(u1,new) == tt, kind(u0) == tt
+  run(qcat(qnil,ys)) -> run(ys) | isText(ys) == tt
+  run(qcat(qcons(x,xs),ys)) -> run(qcons(x,qcat(xs,ys))) | isVal(x) == tt, isList(xs) == tt, isText(ys) == tt
+  run(qcat(u0,u1)) -> run(qcat(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+  run(qcat(u0,u1)) -> run(qcat(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+  run(qcons(u0,u1)) -> run(qcons(new,u1)) | step(u0,new) == tt, kind(u1) == tt
+  run(qcons(u0,u1)) -> run(qcons(u0,new)) | step(u1,new) == tt, kind(u0) == tt
+)

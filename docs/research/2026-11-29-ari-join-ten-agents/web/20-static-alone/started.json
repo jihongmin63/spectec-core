@@ -1,0 +1,14 @@
+{
+  "case": "static-alone",
+  "source_path": "G/static-alone.cops",
+  "label": "20-static-alone",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:09:01.998769+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "92f9c77615e1e538ac2ab51d8894eb7d3c3de6ceed849808845a1bfedeb461da",
+  "ari_sha256": "cc200d8c7fbf63d2ebe4f9b70cc8236f741981ba9df0abf46c0d9c17bdb47cfc"
+}

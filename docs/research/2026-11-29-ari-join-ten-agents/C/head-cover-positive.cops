@@ -1,0 +1,13 @@
+(CONDITIONTYPE JOIN)
+(VAR i y z)
+(RULES
+  pb(z) -> z | d == d, pa(c) == pa(c), pv(v) == pv(v), pk(pa(c)) == pk(pa(c))
+  a -> b
+  a -> c
+  b -> c | c == d
+  b -> c | c == pb(y)
+  b -> c | c == vb(i), idok(i) == tt
+  idok(idz) -> tt
+  idok(ids(i)) -> tt | idok(i) == tt
+  b -> c
+)

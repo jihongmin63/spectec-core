@@ -1,0 +1,31 @@
+{
+  "case": "compute-alone-negative",
+  "source_path": "G/compute-alone-negative.cops",
+  "label": "19-compute-alone",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:08:40.839018+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "73e842f26ac4797a7f9be2651cc932d09724598b3d06e21898bfd3f0ef09f527",
+  "ari_sha256": "7b94b19502de53142987459c4aafc0872b6c6ca37ae8ea48ee49a91a228a3b62",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:08:41 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "YES",
+  "verdict": "YES",
+  "join_echo": true,
+  "raw_sha256": "399d26622a98314b2e779e50a235ec895b8783fbc3b15c7e7a8decc59bb0622b",
+  "raw_bytes": 15104,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:09:01.998018+09:00",
+  "wall_s": 21.158
+}

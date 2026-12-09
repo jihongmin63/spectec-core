@@ -1,0 +1,66 @@
+{
+  "name": "split-negative",
+  "sigs": {
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "c": [
+      [],
+      "A"
+    ]
+  },
+  "edges": [
+    [
+      "A",
+      "Val"
+    ]
+  ],
+  "rules": [
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "a"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "b"
+      ],
+      "rhs": [
+        "c"
+      ],
+      "vars": {
+        "x": "A"
+      },
+      "conds": [
+        [
+          [
+            "b"
+          ],
+          "?x"
+        ]
+      ]
+    }
+  ],
+  "expected": "NO",
+  "notes": "Original split-witness counterexample; b and c remain distinct normal forms."
+}

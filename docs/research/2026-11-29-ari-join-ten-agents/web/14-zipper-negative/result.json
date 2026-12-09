@@ -1,0 +1,30 @@
+{
+  "case": "zipper-v2-negative",
+  "source_path": "E/zipper-v2-negative.cops",
+  "label": "14-zipper-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T16:01:45.702178+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "e3d722445e0348e7d36e67db480212158c4552fe8e540d5bccb4e2eee8b86987",
+  "ari_sha256": "5e67da1283d29db3990049bfbcc86bd76222a416c27e38424195dd9bef4328ec",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 07:01:46 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Content-Length": "6",
+    "Connection": "close",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "MAYBE",
+  "verdict": "MAYBE",
+  "join_echo": false,
+  "raw_sha256": "e7b2bdfb8d212b8eb337b45fb888b5abc149de106e39621dd99e3cf68743ec83",
+  "raw_bytes": 6,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T16:03:00.779713+09:00",
+  "wall_s": 75.077
+}

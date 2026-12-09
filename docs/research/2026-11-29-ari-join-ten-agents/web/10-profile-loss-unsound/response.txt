@@ -1,0 +1,291 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0 x)
+(REPLACEMENT-MAP
+(ca)
+(pa 1)
+(db)
+(fSNonEmpty)
+(pb 1)
+(pk 1)
+(pv 1)
+(vv)
+)
+(RULES
+ca -> db
+pa(x) -> x | db ->*<- db, pb(db) ->*<- pb(db), pv(vv) ->*<- pv(vv), pk(pb(db)) ->*<- pk(pb(db))
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(ca)
+(pa 1)
+(db)
+)
+(RULES
+ca -> db
+pa(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+ca -> db
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+pa(x) -> x
+Rule remains
+Proof:
+NO_CONDS
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(ca)
+(pa 1)
+(db)
+)
+(RULES
+ca -> db
+pa(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(ca)
+(pa 1)
+(db)
+)
+(RULES
+ca -> db
+pa(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+
+Modular Confluence Combinations Decomposition Procedure:
+TRS combination:
+{ca -> db}
+{pa(x) -> x}
+Disjoint
+Constructor-sharing
+Not composable
+Left linear
+Not layer-preserving
+TRS1
+(STRATEGY CONTEXTSENSITIVE
+(ca)
+(db)
+)
+(RULES
+ca -> db
+)
+
+
+
+
+TRS2
+(VAR x)
+(STRATEGY CONTEXTSENSITIVE
+(pa 1)
+)
+(RULES
+pa(x) -> x
+)
+
+
+
+
+
+The problem is decomposed in 2 subproblems.
+
+Problem 1.1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(ca)
+(db)
+)
+(RULES
+ca -> db
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.1: 
+
+Problem 1.1: 
+
+Problem 1.1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1.1: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1.1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(ca)
+(db)
+)
+(RULES
+ca -> db
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ ca -> db
+-> Vars:
+
+
+-> Rlps:
+ (rule: ca -> db, id: 1, possubterms: ca->[])
+
+-> Unifications:
+
+
+-> Critical pairs info:
+
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.
+
+Problem 1.2: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pa 1)
+)
+(RULES
+pa(x) -> x
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1.2: 
+
+Problem 1.2: 
+
+Problem 1.2: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1.2: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1.2: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR x)
+(REPLACEMENT-MAP
+(pa 1)
+)
+(RULES
+pa(x) -> x
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ pa(x) -> x
+-> Vars:
+ x
+
+-> Rlps:
+ (rule: pa(x) -> x, id: 1, possubterms: pa(x)->[])
+
+-> Unifications:
+
+
+-> Critical pairs info:
+
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.

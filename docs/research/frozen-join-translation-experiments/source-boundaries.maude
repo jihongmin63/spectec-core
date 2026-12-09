@@ -1,0 +1,30 @@
+set show timing off .
+mod KIND-BRANCH is
+ sorts List Text Val .
+ subsorts List < Text < Val .
+ ops a b : -> Text .
+ op nil : -> List .
+ op cons : Val List -> List .
+ op cat : Text Text -> Text .
+ var X : Val .
+ var XS : List .
+ var YS : Text .
+ rl cat(nil, YS) => YS .
+ rl cat(cons(X, XS), YS) => cons(X, cat(XS, YS)) .
+endm
+search in KIND-BRANCH : cat(cons(cat(cons(a,nil),b),nil),nil) =>! N:[Val] .
+search in KIND-BRANCH : cons(a,cat(cons(b,nil),nil)) =>! N:[Val] .
+search in KIND-BRANCH : cons(a,cat(a,nil)) =>! N:[Val] .
+mod OPEN-P is
+ sorts A B Val .
+ subsorts A B < Val .
+ op c : -> A .
+ op d : -> B .
+ op p : B -> B .
+ var Z : B .
+ rl p(Z) => Z .
+endm
+search in OPEN-P : p(c) =>! N:[Val] .
+search in OPEN-P : p(d) =>! N:[Val] .
+search in OPEN-P : p(Z:B) =>! N:[Val] .
+quit

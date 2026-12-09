@@ -1,0 +1,783 @@
+{
+  "input_pairs_verified": [
+    {
+      "name": "binder-control-negative-unfolded",
+      "rules": 39,
+      "ari_sha256": "a1756926013163742999ee8f9662374d2cb29d69e5c6cc9ff83905e0de75667a",
+      "cops_sha256": "3dce8f6f22e3a9401910f8a28f3ec54667759637a1c0b356d46bfd588d1a284b"
+    },
+    {
+      "name": "binder-control-positive-unfolded",
+      "rules": 35,
+      "ari_sha256": "ca8a4af22702bff927950489fe4db39c97faf38d9e1b58630af993e2cbffb072",
+      "cops_sha256": "93a2662de6eb2767ed78f525e78ac726f32019e54dfbb4dd8e80a04eb126cbc4"
+    },
+    {
+      "name": "boundaries-all-valid",
+      "rules": 67,
+      "ari_sha256": "addb4c32e2bf9d3aa1d30e63da1057793ef5e3a5fd2d41079e6c0919399e3a08",
+      "cops_sha256": "1a0fc609cae16b16df415526c1990941bf4bb7aaefa0a40d873ffdf12deae011"
+    },
+    {
+      "name": "boundaries-any-invalid",
+      "rules": 76,
+      "ari_sha256": "cf88575b090e3be338afa9a84c9b39c44693a0a8bb446026ad5269771bd9d1ce",
+      "cops_sha256": "c2a44e4be4dda94164f245a332308adbd00f9c926b6f911f1b3eccf8629360ff"
+    },
+    {
+      "name": "boundaries-kind-invalid",
+      "rules": 30,
+      "ari_sha256": "920115a005b09d0ebcba20dd9d5517cdbf2c1eb943f4cc2b979ad802e4fb7b9c",
+      "cops_sha256": "0eea8da9aaa99b32f2eec94b09b3e1571abe6268b6e461bd36bffbb7e8039b59"
+    },
+    {
+      "name": "boundaries-p-aux-invalid",
+      "rules": 12,
+      "ari_sha256": "74839594f326ded541a4222cc6bac78bd9693215c450e3ff071da0e49042f32c",
+      "cops_sha256": "112d0cdaee7724b5dc4ffe85e287dd82976158c67f026402550eac5dffeb18aa"
+    },
+    {
+      "name": "boundaries-p-invalid-pruned",
+      "rules": 15,
+      "ari_sha256": "5c3a5d804027629826a36128aa7f326725eccbd16939c5fc5d77a1b567667a9e",
+      "cops_sha256": "3faa573515f464e65f83b069b92fce198343510b7f3a7aee1bceb8869140c961"
+    },
+    {
+      "name": "boundaries-p-invalid",
+      "rules": 26,
+      "ari_sha256": "743b2766b8eb0ddb1e538a7f91122b8e4694967135620e1a7b044766a9638b6f",
+      "cops_sha256": "fb7c8f51a8395aef569a6b08f2db8fbe3e0194e95ddddb99d8f29b59e59e1392"
+    },
+    {
+      "name": "boundaries-p-sort-id-invalid",
+      "rules": 11,
+      "ari_sha256": "fb85aa9a87eb75ee43e8a5d0a0e61a4bc11fa45bcd11e11a0beb648b121e4072",
+      "cops_sha256": "bf469eefd48aec2436a921f5340e16c855fd4ed3964ce1918b3fee9b32946107"
+    },
+    {
+      "name": "branches-negative-specialized",
+      "rules": 26,
+      "ari_sha256": "244d8681916dd11529a3773ed30cd051ca6d0c6e680ce5e331b9a9c4801c0fee",
+      "cops_sha256": "4052a27c291fb6a2fd8509c55b23bf18c212faad0d10c4927c445ace817e5d7e"
+    },
+    {
+      "name": "branches-positive-specialized",
+      "rules": 28,
+      "ari_sha256": "ab694bb8ddf60f6d52a08ab458588f4c87a0b098a1accb3584fde74d41db2d3d",
+      "cops_sha256": "759e5ba8c2714037ebb1e3372dca03eee36ae7ea47a5a24c6dd02751762ddb0b"
+    },
+    {
+      "name": "empty-open-negative-specialized",
+      "rules": 19,
+      "ari_sha256": "a3f4bf7ea1ed663ef4aff4003fec70372253ab1b8867bb22ea46e76bca9e14f3",
+      "cops_sha256": "e168c7d0d4419999d26ca62d55889bae2e12d83025fabe3e0c12b364ad8b54b7"
+    },
+    {
+      "name": "finite-binder-negative",
+      "rules": 7,
+      "ari_sha256": "05348707c5e92c071c450f8f7c39fb904f58ca5a271dd3687b7e9048d0d6d501",
+      "cops_sha256": "b222cd428c592d276c18445f6029b44e14e28c139febfcf1f2c0f6d9fd6217b8"
+    },
+    {
+      "name": "finite-binder-positive",
+      "rules": 6,
+      "ari_sha256": "def15530081e703b97677c7f55fc00d07631326c4aede30a745860f1a267cc84",
+      "cops_sha256": "2e10c6eee640eab724a77835a4f2f4035b645e950decedae295c2e557f21c046"
+    },
+    {
+      "name": "finite-repeated-blocked",
+      "rules": 3,
+      "ari_sha256": "56c2411f6d3d436584d653432b15a98c702516f461296f0cbf690683fa86ff4f",
+      "cops_sha256": "97099b93a65cdc2a4874a0fd15e06d144748e89c6bbd7ea0f9295cd4c5066ee2"
+    },
+    {
+      "name": "finite-repeated-enabled",
+      "rules": 3,
+      "ari_sha256": "ae12f723da48be74d16e186568aa295a7494067f8f1b719985b0acfc6d499f48",
+      "cops_sha256": "931af0c523a186227287cc8c22d0edc730044f9e65b9c3ee3e99db2746aa7091"
+    },
+    {
+      "name": "finite-split-negative",
+      "rules": 3,
+      "ari_sha256": "8e99b854be0822bc4c85ac5da180d095f0d09f80158fad4d435cdceecfc9b524",
+      "cops_sha256": "dc3904aab682e0eb465c1aa2e0263bb6f406672cd2bc03c99607c8c682d08947"
+    },
+    {
+      "name": "finite-split-positive",
+      "rules": 4,
+      "ari_sha256": "1d2308edec299f47e57c1a1d20a83a9cd633234ca7a1c4f65b3d324fe92cad18",
+      "cops_sha256": "9a0cb4ae0ad1763e83b969f5148f1715623984b1a17aaae57c12e0068d587309"
+    },
+    {
+      "name": "kind-positive-specialized",
+      "rules": 32,
+      "ari_sha256": "439a83c1ce0b5409a51a6083c21fd32c4f028dd06eb9c1b032b7a74c64a79448",
+      "cops_sha256": "4ac3c8c6165216579b6008cf08c51425caf386a8e45aedd675c618f0b25d22a6"
+    },
+    {
+      "name": "p-open-positive-specialized",
+      "rules": 20,
+      "ari_sha256": "83230ceb234c5b075e35cc16410746e3e3d8013a1bc432527edc55a9ccb8bd0e",
+      "cops_sha256": "d1b03b2e14ac5bd249b8ae2c34175de8d9fbad7a73ae617482cdd1f4378111e7"
+    },
+    {
+      "name": "repeated-isolated-blocked",
+      "rules": 31,
+      "ari_sha256": "50826e1440053cc2a54b86be9c693015cc6663182dc29c75a4351fba82b23b84",
+      "cops_sha256": "287b32d829d4900a51693f0d06bb68af4789963f4c1bb13735396423ee22d9e9"
+    },
+    {
+      "name": "repeated-isolated-enabled",
+      "rules": 31,
+      "ari_sha256": "1627d6ce0f5b77467e78236f02b9a185ca19ae3307b3e89d018556cf0fde3016",
+      "cops_sha256": "065b4ee7888439813c1ea7f2b003791cca6aa38c43e6b6f6e85e5b32ee2f673e"
+    },
+    {
+      "name": "repeated-negative-unfolded",
+      "rules": 31,
+      "ari_sha256": "7d9c266446ccc29f8a23996e703680e99ea0b1dda28985b394c114543a5f9ba7",
+      "cops_sha256": "10dc36c247d830cb051652f95ef6cc4bea23ba50c3d671eb2ee675aa67c8eafa"
+    },
+    {
+      "name": "service-control-join-negative",
+      "rules": 4,
+      "ari_sha256": "b5beb236d15266fd3360e2b0f97c86a4575d37352c4347d5f745e93fe5efd16f",
+      "cops_sha256": "2a34e6156b91411b421e90ccdee39e1ad70b80a61ae37e02d2d0d8bd4674819e"
+    },
+    {
+      "name": "service-control-join-positive",
+      "rules": 5,
+      "ari_sha256": "8be18ffd19148648a4202ab39743c7ba6dcefe6567dbd88ad6be557a2be08112",
+      "cops_sha256": "0600bfc98413880c7ee2a8d89fe43c3ab489f2957035be797f929944861d2174"
+    },
+    {
+      "name": "split-negative-closed-branch",
+      "rules": 3,
+      "ari_sha256": "db9bb797d55b0bcf923af50a3ab561fdbffdee1ebb29beb0d1d6437a860478e2",
+      "cops_sha256": "9135fed5ded610e6e27622d1f138cf77d6dffe97cd9472e1ac217bbb2c8387fc"
+    },
+    {
+      "name": "split-negative-unfolded-pruned",
+      "rules": 6,
+      "ari_sha256": "f06fca99f0416708ff425f1ad3676fe37face4480ecbe360e4e1deb8e40b3bd2",
+      "cops_sha256": "4fd69f8731b988efa71453c3ebd5280518b8d2941fa0cf5d73e2b8e498655c62"
+    },
+    {
+      "name": "split-negative-unfolded",
+      "rules": 21,
+      "ari_sha256": "010f6261007f2dc13cfaf0a06ef80fb6d7520be9e3d22e6e617ffc5c282232cd",
+      "cops_sha256": "63a43fc219c1004b4f915ff59dbbbc44a63d558ba87413baac2bf85ac816875c"
+    },
+    {
+      "name": "split-positive-closed-branch",
+      "rules": 4,
+      "ari_sha256": "70485c9d52b0f3385870dd378127566a05215c8da28a6c7233444f0331e6c97e",
+      "cops_sha256": "6da679d57e4733b16a6cb25c2af8d4c3f558b703ec234d1fb64466ae4aa3d11d"
+    },
+    {
+      "name": "split-positive-unfolded-pruned",
+      "rules": 7,
+      "ari_sha256": "38253d03c78ab8d17eede3058e0f8ce1de6937062da84ed576ce271e59d0854e",
+      "cops_sha256": "f0d2085cd4ca04c959868ef644afa326e567de1185dd6a58fbcab9570b02a8f7"
+    },
+    {
+      "name": "split-positive-unfolded",
+      "rules": 23,
+      "ari_sha256": "a4a97fed63a1354f307da7e88b975030aec0e87650f6032ed15b142d98fc36c3",
+      "cops_sha256": "0728df64e2f444123f76c947d51af316fbf1416d972fb5fd3b3661fea6e9f45c"
+    }
+  ],
+  "runs": [
+    {
+      "case": "service-control-join-positive",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:28:07.113078+09:00",
+      "input_sha256": "0600bfc98413880c7ee2a8d89fe43c3ab489f2957035be797f929944861d2174",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:28:07 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "UNPARSED",
+      "raw_sha256": "e299c964d11b996be996b4162108606e33fd43cc003ad7bcd521e1ed52ed858c",
+      "end_kst": "2026-11-29T14:28:29.576795+09:00",
+      "wall_s": 22.463,
+      "audited_verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_bytes": 34932,
+      "timeout_explicit": true
+    },
+    {
+      "case": "service-control-join-negative",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:28:29.577553+09:00",
+      "input_sha256": "2a34e6156b91411b421e90ccdee39e1ad70b80a61ae37e02d2d0d8bd4674819e",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:28:30 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "UNPARSED",
+      "raw_sha256": "dfb29a9e26d8c1139daf0e84346fbe6310f1232c91707562b241f58b50be26ac",
+      "end_kst": "2026-11-29T14:28:50.809561+09:00",
+      "wall_s": 21.23,
+      "audited_verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_bytes": 18733,
+      "timeout_explicit": true
+    },
+    {
+      "case": "split-negative-unfolded",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:29:09.967272+09:00",
+      "input_sha256": "63a43fc219c1004b4f915ff59dbbbc44a63d558ba87413baac2bf85ac816875c",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:29:10 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:31:18.695385+09:00",
+      "wall_s": 128.727,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "split-positive-unfolded",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:31:18.695959+09:00",
+      "input_sha256": "0728df64e2f444123f76c947d51af316fbf1416d972fb5fd3b3661fea6e9f45c",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:31:19 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "2b6ec3535b28f9134f6a994c8e944a0c707bb01eafd2a332ebf6602c4776faf0",
+      "end_kst": "2026-11-29T14:32:53.654076+09:00",
+      "wall_s": 94.958,
+      "audited_verdict": "YES",
+      "raw_bytes": 119708,
+      "timeout_explicit": true
+    },
+    {
+      "case": "split-negative-unfolded-pruned",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:33:02.484315+09:00",
+      "input_sha256": "4fd69f8731b988efa71453c3ebd5280518b8d2941fa0cf5d73e2b8e498655c62",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:33:03 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "c9ba01a5e9e1b4ee74727c1da8988a6944000790a5e9331b3820721ab6ca967a",
+      "end_kst": "2026-11-29T14:34:06.297262+09:00",
+      "wall_s": 63.812,
+      "audited_verdict": "NO",
+      "raw_bytes": 34888,
+      "timeout_explicit": false
+    },
+    {
+      "case": "split-positive-unfolded-pruned",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:34:06.298032+09:00",
+      "input_sha256": "f0d2085cd4ca04c959868ef644afa326e567de1185dd6a58fbcab9570b02a8f7",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:34:07 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "04f894756746b7f30c1657cee4a61919dee0769e48aca99b7cafe404dfc87ca0",
+      "end_kst": "2026-11-29T14:35:10.636123+09:00",
+      "wall_s": 64.337,
+      "audited_verdict": "YES",
+      "raw_bytes": 53002,
+      "timeout_explicit": true
+    },
+    {
+      "case": "boundaries-all-valid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:35:10.637215+09:00",
+      "input_sha256": "1a0fc609cae16b16df415526c1990941bf4bb7aaefa0a40d873ffdf12deae011",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:35:11 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "33879dbfeb0b2fe22c9e3317a421558ac0e431c682bb46b2a6afdc26eb820195",
+      "end_kst": "2026-11-29T14:35:39.911674+09:00",
+      "wall_s": 29.274,
+      "audited_verdict": "NO",
+      "raw_bytes": 2421068,
+      "timeout_explicit": true
+    },
+    {
+      "case": "boundaries-any-invalid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:35:39.913286+09:00",
+      "input_sha256": "c2a44e4be4dda94164f245a332308adbd00f9c926b6f911f1b3eccf8629360ff",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:35:40 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:37:54.867807+09:00",
+      "wall_s": 134.954,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "binder-control-positive-unfolded",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:37:54.868630+09:00",
+      "input_sha256": "93a2662de6eb2767ed78f525e78ac726f32019e54dfbb4dd8e80a04eb126cbc4",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:37:55 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:40:01.319602+09:00",
+      "wall_s": 126.451,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "binder-control-negative-unfolded",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:40:01.320250+09:00",
+      "input_sha256": "3dce8f6f22e3a9401910f8a28f3ec54667759637a1c0b356d46bfd588d1a284b",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:40:02 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "149caf557bce976533ba50c110a361b84974a0f6040c9cacb580dae864b9c751",
+      "end_kst": "2026-11-29T14:41:46.996143+09:00",
+      "wall_s": 105.676,
+      "audited_verdict": "NO",
+      "raw_bytes": 448371,
+      "timeout_explicit": true
+    },
+    {
+      "case": "finite-binder-positive",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:42:02.174435+09:00",
+      "input_sha256": "2e10c6eee640eab724a77835a4f2f4035b645e950decedae295c2e557f21c046",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:42:02 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "33c863f6ad0443208d2abd92dd8864f01db402dc2bc05c929ec49f8fd229f20f",
+      "end_kst": "2026-11-29T14:42:23.054409+09:00",
+      "wall_s": 20.879,
+      "audited_verdict": "YES",
+      "raw_bytes": 52061,
+      "timeout_explicit": true
+    },
+    {
+      "case": "finite-binder-negative",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:42:23.055254+09:00",
+      "input_sha256": "b222cd428c592d276c18445f6029b44e14e28c139febfcf1f2c0f6d9fd6217b8",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:42:23 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "9a40b07c9b0bfa57f1ca63bcc9420d40590ff23c82092442ac59ec0448c5a2a1",
+      "end_kst": "2026-11-29T14:42:44.243830+09:00",
+      "wall_s": 21.187,
+      "audited_verdict": "NO",
+      "raw_bytes": 55901,
+      "timeout_explicit": true
+    },
+    {
+      "case": "finite-repeated-blocked",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:42:44.244497+09:00",
+      "input_sha256": "97099b93a65cdc2a4874a0fd15e06d144748e89c6bbd7ea0f9295cd4c5066ee2",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:42:44 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "8dfbdc898501d2f965a99f5e08f64e0ffa0d0c56f84fd6905c09179413daeb69",
+      "end_kst": "2026-11-29T14:43:26.271647+09:00",
+      "wall_s": 42.027,
+      "audited_verdict": "YES",
+      "raw_bytes": 10642,
+      "timeout_explicit": false
+    },
+    {
+      "case": "finite-repeated-enabled",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:43:26.272617+09:00",
+      "input_sha256": "931af0c523a186227287cc8c22d0edc730044f9e65b9c3ee3e99db2746aa7091",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:43:26 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "4ffc5b8626e18a7c5ffc67be0630620b0cabc8954f304e68a9310ed8afc6418a",
+      "end_kst": "2026-11-29T14:43:47.562736+09:00",
+      "wall_s": 21.29,
+      "audited_verdict": "NO",
+      "raw_bytes": 7266,
+      "timeout_explicit": false
+    },
+    {
+      "case": "boundaries-p-invalid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:43:47.563559+09:00",
+      "input_sha256": "fb7c8f51a8395aef569a6b08f2db8fbe3e0194e95ddddb99d8f29b59e59e1392",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:43:47 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:45:54.512345+09:00",
+      "wall_s": 126.947,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "boundaries-kind-invalid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:45:54.512901+09:00",
+      "input_sha256": "0eea8da9aaa99b32f2eec94b09b3e1571abe6268b6e461bd36bffbb7e8039b59",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:45:55 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "370e3efc7cd607a1f64bbb95186e8367d8c83180caf35988666200670c79b058",
+      "end_kst": "2026-11-29T14:47:32.415096+09:00",
+      "wall_s": 97.902,
+      "audited_verdict": "YES",
+      "raw_bytes": 531429,
+      "timeout_explicit": false
+    },
+    {
+      "case": "boundaries-p-invalid-pruned",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:47:41.656591+09:00",
+      "input_sha256": "3faa573515f464e65f83b069b92fce198343510b7f3a7aee1bceb8869140c961",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:47:42 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:49:47.673435+09:00",
+      "wall_s": 126.016,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "p-open-positive-specialized",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:49:47.674311+09:00",
+      "input_sha256": "d1b03b2e14ac5bd249b8ae2c34175de8d9fbad7a73ae617482cdd1f4378111e7",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:49:48 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:52:04.323242+09:00",
+      "wall_s": 136.649,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "empty-open-negative-specialized",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:52:04.323949+09:00",
+      "input_sha256": "e168c7d0d4419999d26ca62d55889bae2e12d83025fabe3e0c12b364ad8b54b7",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:52:05 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "NO",
+      "first_line": "NO",
+      "join_echo": true,
+      "raw_sha256": "bab81c60986fce78675ccbade1afdf206a11661c2382bf26b7d75783fbc9677f",
+      "end_kst": "2026-11-29T14:52:48.437777+09:00",
+      "wall_s": 44.112,
+      "audited_verdict": "NO",
+      "raw_bytes": 211665,
+      "timeout_explicit": true
+    },
+    {
+      "case": "kind-positive-specialized",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:52:48.438451+09:00",
+      "input_sha256": "4ac3c8c6165216579b6008cf08c51425caf386a8e45aedd675c618f0b25d22a6",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:52:49 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Content-Length": "5",
+        "Connection": "close",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "MAYBE",
+      "first_line": "MAYBE",
+      "join_echo": false,
+      "raw_sha256": "6c4fe922ddbb3bd39d22de494b149cdff8f11473c10dc0b680780a3ad1630af1",
+      "end_kst": "2026-11-29T14:54:51.332407+09:00",
+      "wall_s": 122.894,
+      "audited_verdict": "MAYBE",
+      "raw_bytes": 5,
+      "timeout_explicit": false
+    },
+    {
+      "case": "boundaries-p-sort-id-invalid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:55:05.427642+09:00",
+      "input_sha256": "bf469eefd48aec2436a921f5340e16c855fd4ed3964ce1918b3fee9b32946107",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:55:06 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "5077b6d4a68f64ec7e9ad4c6d514b0a2d29e94412645135a2b89ef7979c8dd99",
+      "end_kst": "2026-11-29T14:56:14.154312+09:00",
+      "wall_s": 68.726,
+      "audited_verdict": "YES",
+      "raw_bytes": 128462,
+      "timeout_explicit": false
+    },
+    {
+      "case": "boundaries-p-aux-invalid",
+      "tool": "CONFident own web (form label v1.0; executable version unknown)",
+      "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+      "budget_s": 120,
+      "start_kst": "2026-11-29T14:56:14.155037+09:00",
+      "input_sha256": "112d0cdaee7724b5dc4ffe85e287dd82976158c67f026402550eac5dffeb18aa",
+      "policy": "UNVERIFIED-TOOL; target only",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 05:56:14 GMT",
+        "Server": "Apache/2.4.58 (Ubuntu)",
+        "Vary": "Accept-Encoding",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html; charset=ISO-8859-1"
+      },
+      "verdict": "YES",
+      "first_line": "YES",
+      "join_echo": true,
+      "raw_sha256": "fbc89128bf243d3a0a5095b35cab33ec94840a19c58acf2eb87dd87005fdf4c9",
+      "end_kst": "2026-11-29T14:57:42.421855+09:00",
+      "wall_s": 88.267,
+      "audited_verdict": "YES",
+      "raw_bytes": 140471,
+      "timeout_explicit": false
+    }
+  ],
+  "preserved_existing_files": 411,
+  "changed_existing_files": [],
+  "serial": true,
+  "note": "Initial two result JSON files have UNPARSED; audited_verdict reads only the first top-level response line. Raw files unchanged."
+}

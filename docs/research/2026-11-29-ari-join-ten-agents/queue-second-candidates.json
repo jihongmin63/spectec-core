@@ -1,0 +1,44 @@
+[
+  {
+    "label": "13-zipper-positive",
+    "input": "E/zipper-v2-positive.cops",
+    "target_expected": "YES candidate",
+    "source_expected": "YES",
+    "budget_s": 120
+  },
+  {
+    "label": "14-zipper-negative",
+    "input": "E/zipper-v2-negative.cops",
+    "target_expected": "NO",
+    "source_expected": "NO",
+    "budget_s": 120
+  },
+  {
+    "label": "15-empty-open-positive",
+    "input": "F/empty-open-positive.cops",
+    "target_expected": "YES",
+    "source_expected": "YES",
+    "budget_s": 120
+  },
+  {
+    "label": "16-empty-open-negative",
+    "input": "F/empty-open-negative.cops",
+    "target_expected": "NO",
+    "source_expected": "NO",
+    "budget_s": 120
+  },
+  {
+    "label": "17-id-distinct-probe",
+    "input": "F/id-distinct-blocked.cops",
+    "target_expected": "YES",
+    "source_expected": "property probe only; full source always NO",
+    "budget_s": 120
+  },
+  {
+    "label": "18-id-same-probe",
+    "input": "F/id-same-enabled.cops",
+    "target_expected": "NO",
+    "source_expected": "property probe only; full source always NO",
+    "budget_s": 120
+  }
+]

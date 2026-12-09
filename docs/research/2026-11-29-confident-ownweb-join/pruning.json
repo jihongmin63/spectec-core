@@ -1,0 +1,44 @@
+[
+  {
+    "input": "split-negative-unfolded",
+    "output": "split-negative-unfolded-pruned",
+    "before_rules": 21,
+    "after_rules": 6,
+    "reachable": [
+      "=",
+      "identity0",
+      "idok",
+      "isu",
+      "iz",
+      "qa",
+      "qb",
+      "qc",
+      "run",
+      "tt",
+      "varA",
+      "x"
+    ],
+    "scope": "split fixtures only; all accepted extra variables are guarded finite IDs"
+  },
+  {
+    "input": "split-positive-unfolded",
+    "output": "split-positive-unfolded-pruned",
+    "before_rules": 23,
+    "after_rules": 7,
+    "reachable": [
+      "=",
+      "identity0",
+      "idok",
+      "isu",
+      "iz",
+      "qa",
+      "qb",
+      "qc",
+      "run",
+      "tt",
+      "varA",
+      "x"
+    ],
+    "scope": "split fixtures only; all accepted extra variables are guarded finite IDs"
+  }
+]

@@ -1,0 +1,32 @@
+(CONDITIONTYPE JOIN)
+(VAR identity0 new u0 x z)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  isA(varA(x)) -> tt | idok(x) == tt
+  kind(varA(x)) -> tt | idok(x) == tt
+  isB(varB(x)) -> tt | idok(x) == tt
+  kind(varB(x)) -> tt | idok(x) == tt
+  isVal(varVal(x)) -> tt | idok(x) == tt
+  kind(varVal(x)) -> tt | idok(x) == tt
+  isVal(x) -> tt | isA(x) == tt
+  isVal(x) -> tt | isB(x) == tt
+  isA(qc) -> tt
+  kind(qc) -> tt
+  isB(qd) -> tt
+  kind(qd) -> tt
+  isVal(qa) -> tt
+  kind(qa) -> tt
+  isVal(qb) -> tt
+  kind(qb) -> tt
+  isVal(qf(u0)) -> tt | isB(u0) == tt
+  kind(qf(u0)) -> tt | kind(u0) == tt
+  step(qf(identity0),qa) -> tt | isB(identity0) == tt, run(qc) == run(qc), idok(identity0) == tt
+  step(qf(identity0),qa) -> tt | isB(identity0) == tt, run(qc) == run(varA(identity0)), idok(identity0) == tt
+  step(qf(z),qb) -> tt | isB(z) == tt
+  step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+  run(qf(identity0)) -> run(qa) | isB(identity0) == tt, run(qc) == run(qc), idok(identity0) == tt
+  run(qf(identity0)) -> run(qa) | isB(identity0) == tt, run(qc) == run(varA(identity0)), idok(identity0) == tt
+  run(qf(z)) -> run(qb) | isB(z) == tt
+  run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+)

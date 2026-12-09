@@ -1,0 +1,22 @@
+{
+  "recorded_kst": "2026-11-28T23:11:22.836841+09:00",
+  "source": {
+    "universe": 3,
+    "edges": 2,
+    "layers": 1,
+    "b_c_join": false
+  },
+  "target": {
+    "universe": 28,
+    "edges": 33,
+    "layers": 5,
+    "matches_effective_trs_on_universe": true,
+    "finite_confluence": true
+  },
+  "correlated_join_and_repeated_occurrences": "PASS",
+  "global_p_guard_control": "PASS",
+  "incomparable_type_branches": "PASS",
+  "diamond_membership": "PASS",
+  "helper_rejection_in_finite_universe": "PASS",
+  "scope": "Finite probes only; general arguments are separate in the report."
+}

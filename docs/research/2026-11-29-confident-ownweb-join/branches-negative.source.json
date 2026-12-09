@@ -1,0 +1,80 @@
+{
+  "name": "branches-negative",
+  "sigs": {
+    "a": [
+      [],
+      "Val"
+    ],
+    "b": [
+      [],
+      "Val"
+    ],
+    "p": [
+      [],
+      "Val"
+    ],
+    "q": [
+      [],
+      "Val"
+    ],
+    "f": [
+      [
+        "Val"
+      ],
+      "Val"
+    ],
+    "g": [
+      [
+        "Val"
+      ],
+      "Val"
+    ]
+  },
+  "edges": [],
+  "rules": [
+    {
+      "lhs": [
+        "g",
+        [
+          "a"
+        ]
+      ],
+      "rhs": [
+        "b"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "f",
+        [
+          "g",
+          [
+            "a"
+          ]
+        ]
+      ],
+      "rhs": [
+        "p"
+      ],
+      "vars": {},
+      "conds": []
+    },
+    {
+      "lhs": [
+        "f",
+        [
+          "b"
+        ]
+      ],
+      "rhs": [
+        "q"
+      ],
+      "vars": {},
+      "conds": []
+    }
+  ],
+  "expected": "NO",
+  "notes": "f(g(a)) -> p and f(g(a)) -> f(b) -> q; both positions must remain."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "prole-handle.html",
+    "url": "https://hdl.handle.net/11705/PROLE/2026/10",
+    "kst": "2026-11-29T14:02:42.149447+09:00",
+    "status": 200,
+    "final_url": "https://biblioteca.sistedes.es/entities/paper/ed02f903-c120-4943-b357-99dfc924a497",
+    "bytes": 643986,
+    "sha256": "30d9a2db9f95a4429a0a9b4999759ba3bf0ee9ae532f1253d59382a9b0b21dbd"
+  },
+  {
+    "file": "confident-gtrs-results.html",
+    "url": "http://zenon.dsic.upv.es/confident/benchmarks/results-gtrs-20250504/results.html",
+    "kst": "2026-11-29T14:02:49.338967+09:00",
+    "status": 200,
+    "final_url": "http://zenon.dsic.upv.es/confident/benchmarks/results-gtrs-20250504/results.html",
+    "bytes": 6456,
+    "sha256": "96719ece56e4f1eeeb78c9d55526bf916c5e586e80fe42683d7470b07bca02b7"
+  }
+]

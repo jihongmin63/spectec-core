@@ -1,0 +1,42 @@
+==========================================
+search in P-GUARD : p(c) =>! X:[Val] .
+
+Solution 1 (state 0)
+states: 1  rewrites: 0
+X:[Val] --> p(c)
+
+No more solutions.
+states: 1  rewrites: 0
+==========================================
+search in P-GUARD : p(d) =>! X:[Val] .
+
+Solution 1 (state 1)
+states: 2  rewrites: 1
+X:[Val] --> d
+
+No more solutions.
+states: 2  rewrites: 1
+[Val]: cons(a, cat(cons(b, nil), nil))
+==========================================
+rewrite in CAT-KIND : cons(a, cat(cons(b, nil), nil)) .
+rewrites: 2
+result List: cons(a, cons(b, nil))
+[Val]: cons(a, cat(a, nil))
+==========================================
+rewrite in CAT-KIND : cons(a, cat(a, nil)) .
+rewrites: 0
+result [Val]: cons(a, cat(a, nil))
+==========================================
+search in BOTH-BRANCHES : f(g(a)) =>! X:S .
+
+Solution 1 (state 1)
+states: 3  rewrites: 2
+X:S --> p
+
+Solution 2 (state 3)
+states: 4  rewrites: 3
+X:S --> q
+
+No more solutions.
+states: 4  rewrites: 3
+Bye.

@@ -1,0 +1,1609 @@
+{
+  "recorded_kst": "2026-11-28T23:36:21.477846+09:00",
+  "cases": [
+    {
+      "case": "split_witness",
+      "terms": 3,
+      "source_edges": 2,
+      "quoted_proofs_accepted": 2,
+      "rounds": 1,
+      "wall_s": 0.000443
+    },
+    {
+      "case": "narrow_rhs_later_join",
+      "terms": 8,
+      "source_edges": 6,
+      "quoted_proofs_accepted": 6,
+      "rounds": 4,
+      "wall_s": 0.001084
+    },
+    {
+      "case": "repeated_pattern",
+      "terms": 6,
+      "source_edges": 2,
+      "quoted_proofs_accepted": 2,
+      "rounds": 1,
+      "wall_s": 0.000204
+    },
+    {
+      "case": "narrow_p_and_open_variable",
+      "terms": 6,
+      "source_edges": 2,
+      "quoted_proofs_accepted": 2,
+      "rounds": 1,
+      "wall_s": 0.000256
+    },
+    {
+      "case": "kind_recovery_and_failure",
+      "terms": 12,
+      "source_edges": 5,
+      "quoted_proofs_accepted": 5,
+      "rounds": 2,
+      "wall_s": 0.001627
+    },
+    {
+      "case": "outer_inner",
+      "terms": 7,
+      "source_edges": 4,
+      "quoted_proofs_accepted": 4,
+      "rounds": 2,
+      "wall_s": 0.000428
+    },
+    {
+      "case": "diamond",
+      "terms": 2,
+      "source_edges": 1,
+      "quoted_proofs_accepted": 1,
+      "rounds": 1,
+      "wall_s": 0.000219
+    },
+    {
+      "case": "uninhabited_sort_open_peak",
+      "terms": 4,
+      "source_edges": 2,
+      "quoted_proofs_accepted": 2,
+      "rounds": 1,
+      "wall_s": 0.000201
+    },
+    {
+      "case": "variable_hidden_condition",
+      "terms": 6,
+      "source_edges": 6,
+      "quoted_proofs_accepted": 6,
+      "rounds": 2,
+      "wall_s": 0.000758
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "split_witness",
+      "common_domain_terms": 3,
+      "dynamic_added_edges": 1,
+      "quoted_rejected": 1,
+      "weak_gates": {
+        "explicit_condition_head_acyclic": false,
+        "condition_left_is_proper_lhs_subterm": false
+      }
+    },
+    {
+      "case": "repeated_pattern",
+      "common_domain_terms": 14,
+      "dynamic_added_edges": 1,
+      "quoted_rejected": 1,
+      "weak_gates": {
+        "explicit_condition_head_acyclic": true,
+        "condition_left_is_proper_lhs_subterm": false
+      }
+    },
+    {
+      "case": "variable_hidden_condition",
+      "common_domain_terms": 6,
+      "dynamic_added_edges": 1,
+      "quoted_rejected": 1,
+      "weak_gates": {
+        "explicit_condition_head_acyclic": true,
+        "condition_left_is_proper_lhs_subterm": true
+      }
+    }
+  ],
+  "forged_join_rejected": true,
+  "auxiliary_code_rejected": true,
+  "inconsistent_repeat_rejected": true,
+  "scope": "Finite source exploration and quoted proof replay; no general confluence theorem or ARI exporter.",
+  "proof_samples": {
+    "split_witness": {
+      "before": [
+        "Q",
+        "a",
+        []
+      ],
+      "after": [
+        "Q",
+        "b",
+        []
+      ],
+      "proof": {
+        "rule": 0,
+        "position": [],
+        "substitution": {},
+        "joins": []
+      }
+    },
+    "narrow_rhs_later_join": {
+      "before": [
+        "Q",
+        "start",
+        []
+      ],
+      "after": [
+        "Q",
+        "c",
+        []
+      ],
+      "proof": {
+        "rule": 3,
+        "position": [],
+        "substitution": {
+          "?x": [
+            "Q",
+            "c",
+            []
+          ]
+        },
+        "joins": [
+          [
+            [
+              [
+                [
+                  "Q",
+                  "d",
+                  []
+                ],
+                {
+                  "rule": 0,
+                  "position": [],
+                  "substitution": {},
+                  "joins": []
+                }
+              ]
+            ],
+            [
+              [
+                [
+                  "Q",
+                  "d",
+                  []
+                ],
+                {
+                  "rule": 1,
+                  "position": [],
+                  "substitution": {},
+                  "joins": []
+                }
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                [
+                  "Q",
+                  "ok",
+                  []
+                ],
+                {
+                  "rule": 2,
+                  "position": [],
+                  "substitution": {},
+                  "joins": []
+                }
+              ]
+            ],
+            []
+          ]
+        ]
+      }
+    },
+    "repeated_pattern": {
+      "before": [
+        "Q",
+        "a",
+        []
+      ],
+      "after": [
+        "Q",
+        "b",
+        []
+      ],
+      "proof": {
+        "rule": 0,
+        "position": [],
+        "substitution": {},
+        "joins": []
+      }
+    },
+    "narrow_p_and_open_variable": {
+      "before": [
+        "Q",
+        "p",
+        [
+          [
+            "V",
+            "Z",
+            "B"
+          ]
+        ]
+      ],
+      "after": [
+        "V",
+        "Z",
+        "B"
+      ],
+      "proof": {
+        "rule": 0,
+        "position": [],
+        "substitution": {
+          "?x": [
+            "V",
+            "Z",
+            "B"
+          ]
+        },
+        "joins": []
+      }
+    },
+    "kind_recovery_and_failure": {
+      "before": [
+        "Q",
+        "cons",
+        [
+          [
+            "Q",
+            "a",
+            []
+          ],
+          [
+            "Q",
+            "cat",
+            [
+              [
+                "Q",
+                "cons",
+                [
+                  [
+                    "Q",
+                    "b",
+                    []
+                  ],
+                  [
+                    "Q",
+                    "nil",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "Q",
+                "nil",
+                []
+              ]
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        "Q",
+        "cons",
+        [
+          [
+            "Q",
+            "a",
+            []
+          ],
+          [
+            "Q",
+            "cons",
+            [
+              [
+                "Q",
+                "b",
+                []
+              ],
+              [
+                "Q",
+                "cat",
+                [
+                  [
+                    "Q",
+                    "nil",
+                    []
+                  ],
+                  [
+                    "Q",
+                    "nil",
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "proof": {
+        "rule": 1,
+        "position": [
+          1
+        ],
+        "substitution": {
+          "?x": [
+            "Q",
+            "b",
+            []
+          ],
+          "?xs": [
+            "Q",
+            "nil",
+            []
+          ],
+          "?ys": [
+            "Q",
+            "nil",
+            []
+          ]
+        },
+        "joins": []
+      }
+    },
+    "outer_inner": {
+      "before": [
+        "Q",
+        "f",
+        [
+          [
+            "Q",
+            "g",
+            [
+              [
+                "Q",
+                "a",
+                []
+              ]
+            ]
+          ]
+        ]
+      ],
+      "after": [
+        "Q",
+        "p",
+        []
+      ],
+      "proof": {
+        "rule": 1,
+        "position": [],
+        "substitution": {},
+        "joins": []
+      }
+    },
+    "diamond": {
+      "before": [
+        "Q",
+        "f",
+        [
+          [
+            "Q",
+            "low",
+            []
+          ]
+        ]
+      ],
+      "after": [
+        "Q",
+        "low",
+        []
+      ],
+      "proof": {
+        "rule": 0,
+        "position": [],
+        "substitution": {
+          "?x": [
+            "Q",
+            "low",
+            []
+          ]
+        },
+        "joins": []
+      }
+    },
+    "uninhabited_sort_open_peak": {
+      "before": [
+        "Q",
+        "f",
+        [
+          [
+            "V",
+            "Z",
+            "S"
+          ]
+        ]
+      ],
+      "after": [
+        "Q",
+        "a",
+        []
+      ],
+      "proof": {
+        "rule": 0,
+        "position": [],
+        "substitution": {
+          "?x": [
+            "V",
+            "Z",
+            "S"
+          ]
+        },
+        "joins": []
+      }
+    },
+    "variable_hidden_condition": {
+      "before": [
+        "Q",
+        "f",
+        [
+          [
+            "Q",
+            "a",
+            []
+          ]
+        ]
+      ],
+      "after": [
+        "Q",
+        "c",
+        []
+      ],
+      "proof": {
+        "rule": 2,
+        "position": [],
+        "substitution": {
+          "?x": [
+            "Q",
+            "a",
+            []
+          ],
+          "?y": [
+            "Q",
+            "c",
+            []
+          ]
+        },
+        "joins": [
+          [
+            [
+              [
+                [
+                  "Q",
+                  "c",
+                  []
+                ],
+                {
+                  "rule": 1,
+                  "position": [],
+                  "substitution": {},
+                  "joins": []
+                }
+              ]
+            ],
+            []
+          ]
+        ]
+      }
+    }
+  },
+  "certificates": {
+    "split_witness": [
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "b",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      }
+    ],
+    "narrow_rhs_later_join": [
+      {
+        "before": [
+          "Q",
+          "b",
+          []
+        ],
+        "after": [
+          "Q",
+          "d",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "c",
+          []
+        ],
+        "after": [
+          "Q",
+          "d",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "h",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "h",
+          [
+            [
+              "Q",
+              "d",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [
+            0
+          ],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "h",
+          [
+            [
+              "Q",
+              "c",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "ok",
+          []
+        ],
+        "proof": {
+          "rule": 2,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "h",
+          [
+            [
+              "Q",
+              "c",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "h",
+          [
+            [
+              "Q",
+              "d",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [
+            0
+          ],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "start",
+          []
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 3,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "c",
+              []
+            ]
+          },
+          "joins": [
+            [
+              [
+                [
+                  [
+                    "Q",
+                    "d",
+                    []
+                  ],
+                  {
+                    "rule": 0,
+                    "position": [],
+                    "substitution": {},
+                    "joins": []
+                  }
+                ]
+              ],
+              [
+                [
+                  [
+                    "Q",
+                    "d",
+                    []
+                  ],
+                  {
+                    "rule": 1,
+                    "position": [],
+                    "substitution": {},
+                    "joins": []
+                  }
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  [
+                    "Q",
+                    "ok",
+                    []
+                  ],
+                  {
+                    "rule": 2,
+                    "position": [],
+                    "substitution": {},
+                    "joins": []
+                  }
+                ]
+              ],
+              []
+            ]
+          ]
+        }
+      }
+    ],
+    "repeated_pattern": [
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "b",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      }
+    ],
+    "narrow_p_and_open_variable": [
+      {
+        "before": [
+          "Q",
+          "p",
+          [
+            [
+              "V",
+              "Z",
+              "B"
+            ]
+          ]
+        ],
+        "after": [
+          "V",
+          "Z",
+          "B"
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "V",
+              "Z",
+              "B"
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "p",
+          [
+            [
+              "Q",
+              "d",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "d",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "d",
+              []
+            ]
+          },
+          "joins": []
+        }
+      }
+    ],
+    "kind_recovery_and_failure": [
+      {
+        "before": [
+          "Q",
+          "cat",
+          [
+            [
+              "Q",
+              "cons",
+              [
+                [
+                  "Q",
+                  "b",
+                  []
+                ],
+                [
+                  "Q",
+                  "nil",
+                  []
+                ]
+              ]
+            ],
+            [
+              "Q",
+              "nil",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ],
+            [
+              "Q",
+              "cat",
+              [
+                [
+                  "Q",
+                  "nil",
+                  []
+                ],
+                [
+                  "Q",
+                  "nil",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "b",
+              []
+            ],
+            "?xs": [
+              "Q",
+              "nil",
+              []
+            ],
+            "?ys": [
+              "Q",
+              "nil",
+              []
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ],
+            [
+              "Q",
+              "cat",
+              [
+                [
+                  "Q",
+                  "cons",
+                  [
+                    [
+                      "Q",
+                      "b",
+                      []
+                    ],
+                    [
+                      "Q",
+                      "nil",
+                      []
+                    ]
+                  ]
+                ],
+                [
+                  "Q",
+                  "nil",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ],
+            [
+              "Q",
+              "cons",
+              [
+                [
+                  "Q",
+                  "b",
+                  []
+                ],
+                [
+                  "Q",
+                  "cat",
+                  [
+                    [
+                      "Q",
+                      "nil",
+                      []
+                    ],
+                    [
+                      "Q",
+                      "nil",
+                      []
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [
+            1
+          ],
+          "substitution": {
+            "?x": [
+              "Q",
+              "b",
+              []
+            ],
+            "?xs": [
+              "Q",
+              "nil",
+              []
+            ],
+            "?ys": [
+              "Q",
+              "nil",
+              []
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "cat",
+          [
+            [
+              "Q",
+              "nil",
+              []
+            ],
+            [
+              "Q",
+              "nil",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "nil",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {
+            "?ys": [
+              "Q",
+              "nil",
+              []
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ],
+            [
+              "Q",
+              "cons",
+              [
+                [
+                  "Q",
+                  "b",
+                  []
+                ],
+                [
+                  "Q",
+                  "cat",
+                  [
+                    [
+                      "Q",
+                      "nil",
+                      []
+                    ],
+                    [
+                      "Q",
+                      "nil",
+                      []
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ],
+            [
+              "Q",
+              "cons",
+              [
+                [
+                  "Q",
+                  "b",
+                  []
+                ],
+                [
+                  "Q",
+                  "nil",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [
+            1,
+            1
+          ],
+          "substitution": {
+            "?ys": [
+              "Q",
+              "nil",
+              []
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ],
+            [
+              "Q",
+              "cat",
+              [
+                [
+                  "Q",
+                  "nil",
+                  []
+                ],
+                [
+                  "Q",
+                  "nil",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "cons",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ],
+            [
+              "Q",
+              "nil",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [
+            1
+          ],
+          "substitution": {
+            "?ys": [
+              "Q",
+              "nil",
+              []
+            ]
+          },
+          "joins": []
+        }
+      }
+    ],
+    "outer_inner": [
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "g",
+              [
+                [
+                  "Q",
+                  "a",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "p",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "g",
+              [
+                [
+                  "Q",
+                  "a",
+                  []
+                ]
+              ]
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [
+            0
+          ],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "g",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "b",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "q",
+          []
+        ],
+        "proof": {
+          "rule": 2,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      }
+    ],
+    "diamond": [
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "low",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "low",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "low",
+              []
+            ]
+          },
+          "joins": []
+        }
+      }
+    ],
+    "uninhabited_sort_open_peak": [
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "V",
+              "Z",
+              "S"
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "a",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "V",
+              "Z",
+              "S"
+            ]
+          },
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "V",
+              "Z",
+              "S"
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "b",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "V",
+              "Z",
+              "S"
+            ]
+          },
+          "joins": []
+        }
+      }
+    ],
+    "variable_hidden_condition": [
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "b",
+          []
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "a",
+          []
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "b",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 0,
+          "position": [
+            0
+          ],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "c",
+              []
+            ]
+          ]
+        ],
+        "proof": {
+          "rule": 1,
+          "position": [
+            0
+          ],
+          "substitution": {},
+          "joins": []
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "a",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 2,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "a",
+              []
+            ],
+            "?y": [
+              "Q",
+              "c",
+              []
+            ]
+          },
+          "joins": [
+            [
+              [
+                [
+                  [
+                    "Q",
+                    "c",
+                    []
+                  ],
+                  {
+                    "rule": 1,
+                    "position": [],
+                    "substitution": {},
+                    "joins": []
+                  }
+                ]
+              ],
+              []
+            ]
+          ]
+        }
+      },
+      {
+        "before": [
+          "Q",
+          "f",
+          [
+            [
+              "Q",
+              "c",
+              []
+            ]
+          ]
+        ],
+        "after": [
+          "Q",
+          "c",
+          []
+        ],
+        "proof": {
+          "rule": 2,
+          "position": [],
+          "substitution": {
+            "?x": [
+              "Q",
+              "c",
+              []
+            ],
+            "?y": [
+              "Q",
+              "c",
+              []
+            ]
+          },
+          "joins": [
+            [
+              [],
+              []
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "property": "CR",
+  "tool": "CR/2025/CTRS/CO3",
+  "problem": "(format CTRS join)\n(fun a 0)\n(fun b 0)\n(fun c 0)\n(fun tt 0)\n(fun isA 1)\n(fun isVal 1)\n(rule a b)\n(rule a c)\n(rule b c (= (isA x) tt) (= b x))\n(rule (isVal a) tt)\n(rule (isVal b) tt)\n(rule (isA c) tt)\n(rule (isVal x) tt (= (isA x) tt))\n",
+  "timeout": "5"
+}

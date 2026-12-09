@@ -1,0 +1,4 @@
+{
+  "txtTrs": "(CONDITIONTYPE JOIN)\n(VAR e)\n(RULES\n  b -> d\n  c -> d\n  h(c) -> ok\n  h(d) -> ok\n  proj(ec) -> c\n  proj(ed) -> d\n  start -> proj(e) | valid(e) == tt, b == proj(e), h(proj(e)) == ok\n  start -> bad\n)\n",
+  "txtTimeout": "120"
+}

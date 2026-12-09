@@ -1,0 +1,13 @@
+load /root/spectec-core/spectec/tools/mfe/src/mfe.maude
+set include BOOL off .
+(mod SPEC is
+sort V .
+ops a b c d p q : -> V .
+var Y : V .
+
+ceq a = p if b = d .
+eq a = q .
+endm)
+(select tool CRC .)
+(check Church-Rosser SPEC .)
+(show all critical pairs .)

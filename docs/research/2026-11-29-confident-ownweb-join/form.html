@@ -1,0 +1,240 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <title>CONFident - Confluence Checker for Conditional Rewrite Systems</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <style>
+            body {
+                padding-top: 50px;
+                padding-bottom: 20px;
+            }
+        </style>
+        <link rel="stylesheet" href="css/bootstrap-theme.min.css">
+        <link rel="stylesheet" href="css/main.css">
+
+        <script src="js/vendor/modernizr-2.8.3.min.js"></script>
+    </head>
+    <body>
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">CONFident v1.0</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="benchmarks.html">Benchmarks</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="index.html#contact">Team/Contact</a> <span class="navbar-brand">|</span> <a class="navbar-brand" href="index.html#financial">Financial Support</a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+
+        </div><!--/.navbar-collapse -->
+      </div>
+    </nav>
+
+    <div class="container">
+
+<!-- header //-->
+
+    <div class="jumbotron">
+      <div class="container">
+        <h1>CONFident</h1>
+        <p>Confluence Checker for Conditional Rewrite Systems</p>
+      </div>
+    </div>
+
+
+    <div class="row">
+      <h2>Description</h2>
+      <ul>
+      <li><strong>CONFident</strong> is a tool for checking the confluence or
+      non-confluence of systems based on rewriting by means of its logical
+      representation.</li>
+      <li><strong>CONFident</strong> is able to deal with <a title="Join CTRSs" href="benchmarks/results-ctrs-join220309/results.html">join</a>, <a title="Oriented CTRSs" href="benchmarks/results-ctrs-oriented220309/results.html">oriented</a>, and <a title="Semi-equational CTRSs" href="benchmarks/results-ctrs-semieq220309/results.html">semi-equational</a> CTRSs.</li>
+      <li><strong>CONFident</strong> is powered by <strong><a
+      href="https://zenon.dsic.upv.es/muterm/">MU-TERM</a></strong>,
+      <strong><a
+      href="https://zenon.dsic.upv.es/infChecker/">infChecker</a></strong>, <strong><a href="https://www.cs.unm.edu/~mccune/mace4/">Prover9</a></strong> and <a href="http://cl-informatik.uibk.ac.at/software/FORT">FORT</a>.
+      <li><strong>CONFident</strong>
+      participated in the <a
+      href="http://project-coco.uibk.ac.at/2021/">2021 confluence competition
+      (CoCo)</a> in the <a
+      href="http://project-coco.uibk.ac.at/2019/categories/ctrs.php">CTRS</a>
+      category, winning the first place in the CTRS subcategory (see <a href="http://project-coco.uibk.ac.at/2021/results.php">results</a>).</li>
+      <li><strong>CONFident</strong>
+        participated in the <a
+        href="http://project-coco.uibk.ac.at/2022/">2022 confluence competition
+        (CoCo)</a> in the <a
+        href="http://project-coco.uibk.ac.at/2019/categories/ctrs.php">CTRS</a>
+        category, winning the first place in the CTRS subcategory (see <a href="http://project-coco.uibk.ac.at/2022/results.php">results</a>).</li>
+          <li>FLoC Olympic Games: 
+                <p><table><tr><td style="vertical-align:middle;">2022:&nbsp;&nbsp;</td><td><img src="img/gold_floc.png" alt="Gold" width="25px" height="25px"/></td></tr></table></p></li>
+        </ul>
+
+      <h2>Web Interface</h2>
+        <ul>
+        <li><strong>CONFident</strong> can be used online through its own web interface.</li>
+        <li><strong>CONFident</strong> accepts the <a href="http://project-coco.uibk.ac.at/2019/categories/ctrs.php" target="_blank">COPS format for CTRS problems</a>.</li>
+        </ul>
+
+        <div class="col-md-12">
+            <h3>Input Program</h3>
+            <p>Select a file to upload, try 
+              <select name="inputExample" id="inputExample">
+                <option value="0">a TRS example</option>
+                <option value="1">a CS-TRS example</option>
+                <option value="2">an oriented CTRS example</option>
+                <option value="3">a join CTRS example</option>
+                <option value="4">a semi-equational CTRS example</option>
+                <option value="5">a GTRS example</option>
+                <option value="6" hidden selected disabled>an example</option>
+              </select> 
+              or paste your code in the following text area:</p>
+            <form enctype="multipart/form-data"  id="frmArchivo" method="post" name="frmArchivo" action="">
+            <p><input type="file" name="archMaude" id="archMaude"/></p>
+            </form>
+            <form id="frmProceso" method="post" action="/cgi-bin/confident.cgi">
+            <p><textarea name="txtTrs" id="txtTrs" class="form-control" style="height: 400px;"></textarea></p>
+
+            <p>Select timeout in seconds (1 <= timeout <= 300): <input type="text" id="txtTimeout" name="txtTimeout" value="120" class="form-control"> </p>
+
+            <p><input type="submit" value="Prove automatically" name="btnSubmit" id="btnSubmit" class="btn btn-lg btn-primary"/></p>
+          </form>
+        </div>                                                                                                              </div>                                                                                                                <div class="row">
+        <div class="col-md-12">
+          <h3>Results</h3>
+          <pre id="divResult"></pre>
+        </div>
+    </div>
+    <div class="row">
+      <h2>Related Publications</h2>
+
+      <ul>
+      <li>S. Lucas, M. V&iacute;tores and R. Guti&eacute;rrez. <strong><a href="https://doi.org/10.1016/j.jlamp.2022.100749">Proving and disproving confluence of context-sensitive rewriting</a></strong>. <it>Journal of Logical and Algebraic Methods in Programming</it>, 126, 100749. Elsevier, 2022.</li>
+      <li>R. Guti&eacute;rrez, S.Lucas and M. V&iacute;tores. <strong><a href="https://drops.dagstuhl.de/opus/volltexte/2021/15555/pdf/LIPIcs-FSTTCS-2021-44.pdf">Confluence of Conditional Rewriting in Logic Form</a></strong>. In: Boja&nacute;czyk, M. and Chekuri, C. (eds.) <it>41st IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science, FST&amp;TCS 2021</it>. LIPIcs, art. 44, 44:1-44:18. Schloss Dagstuhl-Leibniz-Zentrum f&uuml;r Informatik, 2022.</li>
+      <li>R. Guti&eacute;rrez, S.Lucas and M. V&iacute;tores. <strong><a href="http://cl-informatik.uibk.ac.at/iwc/iwc2021.pdf#page=71">CONFident at the 2021 Confluence Competition</a></strong>. In: Mimram S., Rocha C. (eds) <it>10th International Workshop on Confluence, IWC 2021</it>. 2021.</li>
+      <li>R. Guti&eacute;rrez and S. Lucas. <strong><a href="https://doi.org/10.1007/978-3-030-51054-1_27">Automatically Proving and Disproving Feasibility Conditions</a></strong>. In: Peltier N., Sofronie-Stokkermans V. (eds) <it>Automated Reasoning, IJCAR 2020</it>. LNCS, vol. 12167, 416-435. Springer, 2020.</li>
+      <li>S.Lucas. <strong><a href="https://doi.org/10.1016/j.artint.2019.103174">Proving semantic properties as first-order satisfiability</a></strong>. <it>Artificial Intelligence</it> 277, 103174. Elsevier, 2019.</li>
+        </ul>
+    </div>
+
+<!-- /header //-->
+
+
+      <hr>
+
+      <footer>
+        <h2 id="contact">Team/Contact</h2>
+        <p>Members:
+        <ul>
+        <li><a href="http://www.dsic.upv.es/~slucas">Salvador Lucas</a> (coordinator)</li>
+        <li>Miguel V&iacute;tores</li>
+        <li><a href="http://raulgut.github.io">Ra&uacute;l Guti&eacute;rrez</a></li>
+        </ul>
+        <p>
+        <h2 id="financial">Financial Support</h2>
+        <p>Projects:
+        <ul>
+	<li>DeepTrust (PROMETEO/2019/098),</li>
+        <li>Herramientas formales para la verificación de programas (SP20180225),</li>
+        <li>LoBaSS (TIN 2015-69175-C4-1-R),</li>
+        </ul>
+        </p>
+        <hr />
+        <center><img class="alignnone size-full wp-image-6" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2016/12/2011-Web-EconomiaC-63px.jpg" alt="Ministerio de Econom&iacute;a, Industria y Competitividad" /><img class="alignnone size-full wp-image-7" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2016/12/logo_SEIDI.jpg" alt="Secretar&iacute;a de Estado de Investigaci&oacute;n, Desarrollo e Innovaci&oacute;n" /></center>
+       <br />
+       <center><img class="alignnone size-full wp-image-8" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/logo_CEducacio.gif" alt="Generalitat Valenciana" width="112" height="48" />&nbsp;&nbsp;&nbsp;<img class="alignnone size-full wp-image-9" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/logo_upv.jpg" alt="Universitat Polit&egrave;cnica de Val&egrave;ncia" width="112" height="48" />&nbsp;&nbsp;&nbsp;<img class="alignnone size-full wp-image-10" src="http://zenon.dsic.upv.es/muterm/wp-content/uploads/2014/11/dsic.gif" alt="DSIC" width="112" height="48" /></center>
+      </footer>
+
+<script src="js/vendor/jquery-1.11.2.min.js"></script>
+
+<script src="js/vendor/bootstrap.min.js"></script>
+
+<script src="js/plugins.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
+<script>
+    (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
+    function(){(b[l].q=b[l].q||[]).push(arguments)});b[l].l=+new Date;
+    e=o.createElement(i);r=o.getElementsByTagName(i)[0];
+    e.src='//www.google-analytics.com/analytics.js';
+    r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
+    ga('create','UA-XXXXX-X','auto');ga('send','pageview');
+</script>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    var arrEjemplos = Array()
+    arrEjemplos[0] = "(VAR x)\n(RULES\n  a(b(x)) -> b(c(x))\n  c(b(x)) -> b(c(x))\n  c(b(x)) -> c(c(x))\n  b(b(x)) -> a(c(x))\n  a(b(x)) -> a(b(x))\n  c(c(x)) -> c(b(x))\n  a(c(x)) -> c(a(x))\n)\n(COMMENT\nsubmitted by: Johannes Waldmann\n)";
+    arrEjemplos[1] = "(VAR L X)\n(REPLACEMENT-MAP\n  (cons 1)\n)\n(RULES\n  incr(nil) -> nil\n  incr(cons(X,L)) -> cons(s(X),incr(L))\n  adx(nil) -> nil\n  adx(cons(X,L)) -> incr(cons(X,adx(L)))\n  nats -> adx(zeros)\n  zeros -> cons(0,zeros)\n  head(cons(X,L)) -> X\n  tail(cons(X,L)) -> L\n)";
+    arrEjemplos[2] = "(CONDITIONTYPE ORIENTED)\n(RULES\n  f(x) -> x | x == a, b == x\n  a -> b\n  b -> c\n  c -> b\n)\n(COMMENT\nderived from Cops #293\nsubmitted by: Christian Sternagel)";
+    arrEjemplos[3] = "(CONDITIONTYPE JOIN)\n(RULES\n  a -> b\n  a -> c\n  b -> c | b == c\n)\n(COMMENT\nExample 1.2 in [MiddeldorpIC93] and Example 1.1 in [MiddeldorpCTRS90])";
+    arrEjemplos[4] = "(CONDITIONTYPE SEMI-EQUATIONAL)\n(RULES\n  a -> b\n  a -> c\n  b -> c | b == c\n)\n(COMMENT\nExample 1.2 in [MiddeldorpIC93] and Example 1.1 in [MiddeldorpCTRS90])";
+    arrEjemplos[5] = "(VAR m n x xs y)\n(REPLACEMENT-MAP\n  (from )\n  (rm 2)\n  (cons 2)\n)\n(HORN-CLAUSES\n  Neq(0,s(n))\n  Neq(s(n),0)\n  Neq(s(m),s(n)) | Neq(m,n)\n)\n(RULES\n  from(n) -> cons(n,from(s(n)))\n  rm(x,nil) -> nil\n  rm(x,cons(x,xs)) -> rm(x,xs)\n  rm(x,cons(y,xs)) -> cons(y,rm(x,xs)) | Neq(x,y)\n  edups(nil) -> nil\n  edups(cons(x,nil)) -> cons(x,nil)\n  edups(cons(x,cons(x,xs))) -> edups(cons(x,xs))\n  edups(cons(x,cons(y,xs))) -> cons(x,rm(x,edups(cons(y,xs)))) | Neq(x,y)\n)\n(COMMENT\n  Figure 1, Lucas CADE'25\n  https://doi.org/10.1007/978-3-031-99984-0\_11\n)";
+      $('#inputExample').change(function () {
+        var a=document.getElementById('inputExample').value;
+        $('#txtTrs').val(arrEjemplos[a]);
+        $('#divResult').html("");
+      })
+      $('#COPS903').click(function () {
+        var a=0
+        $('#txtTrs').val(arrEjemplos[a]);
+        $('#divResult').html("");
+      })
+      // autocargado del programa
+      $('#archMaude').change(function(event) {
+        var fileToLoad = event.target.files[0];
+
+        if (fileToLoad !== undefined) {
+            var reader = new FileReader();
+            reader.onload = function(fileLoadedEvent) {
+                var textFromFileLoaded = fileLoadedEvent.target.result;
+                document.getElementById('txtTrs').value = textFromFileLoaded;
+            };
+            reader.readAsText(fileToLoad, "UTF-8");
+        }
+
+      });
+
+
+
+      $('#frmProceso').submit(function(event) {
+        $('#divResult').html("Processing......");
+        var myData = $( this ).serialize();
+        console.log(myData);
+        $.ajax({
+              type: "POST",
+              //contentType:"enctype/multipart/form-data",
+              url: "/cgi-bin/confident.cgi",
+              data: myData,
+              //timeout: $('#txtTimeout').val()*1000,
+              success: function( data )
+              {
+                  $('#divResult').html(data);
+              },
+              error: function (e, status, data) {
+
+                  //if (e.status == 500 || status === "timeout") {
+                      //$('#divResult').html("Error: Unable to solve the problem \n");
+                      $('#divResult').html(e.responseText);
+                  //}
+              }
+
+        });
+        return false;
+
+      });
+
+  })
+</script>
+</html>

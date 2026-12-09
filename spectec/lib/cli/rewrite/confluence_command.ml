@@ -164,6 +164,91 @@ let check ~filenames ~all ~symbols ~timeout ~out =
         held);
   Ok !failed
 
+let check_external ~filenames ~all ~symbols ~timeout ~dir ~tool ~max_rules =
+  let* { Rewrite.spec = spec_tr; system } =
+    load ~target:Rewrite.Analysis filenames
+  in
+  if Sys.file_exists dir then
+    require
+      (Sys.is_directory dir && Sys.readdir dir = [||])
+      "--external-out requires an empty directory for complete per-run logs"
+  else Unix.mkdir dir 0o755;
+  let sig_rules = system.Rewrite.Rewrite_system.rules in
+  let slicer = Rewrite.Rewrite_system.make_slicer system in
+  let roots =
+    Cli.Analysis_sweep.roots ~all ~symbols
+      ~all_roots:(Rewrite.To_ctrs.def_symbols spec_tr)
+      ~slice_size:(slice_size slicer)
+  in
+  let write path data =
+    let oc = open_out_bin path in
+    Fun.protect
+      ~finally:(fun () -> close_out oc)
+      (fun () -> output_string oc data)
+  in
+  let failed = ref false in
+  List.iter
+    (fun sym ->
+      let slice = Rewrite.Rewrite_system.slice_with slicer ~roots:[ sym ] in
+      let stem =
+        Rewrite.Rewrite_system.sanitize sym
+        ^ "-"
+        ^ (Digest.string sym |> Digest.to_hex)
+      in
+      let file ext = Filename.concat dir (stem ^ ext) in
+      match
+        Rewrite.Sorted_confluence.of_system ~max_rules ~sig_rules spec_tr slice
+      with
+      | Error why ->
+          write (file ".error") (why ^ "\n");
+          Printf.printf "%s\tUNSUPPORTED\t%s\n%!" sym why;
+          failed := true
+      | Ok export -> (
+          write (file ".ari") export.ari;
+          match tool with
+          | None -> Printf.printf "%s\tEXPORTED\t%s\n%!" sym (file ".ari")
+          | Some path -> (
+              match
+                Rewrite.Join_checker.run ~cmd:[ path ] ~input:export.ari
+                  ~timeout
+              with
+              | Error why ->
+                  write (file ".error") (why ^ "\n");
+                  Printf.printf "%s\tERROR\t%s\n%!" sym why;
+                  failed := true
+              | Ok result ->
+                  write (file ".stdout") result.stdout;
+                  write (file ".stderr") result.stderr;
+                  let status =
+                    match result.status with
+                    | Unix.WEXITED n -> "exit " ^ string_of_int n
+                    | Unix.WSIGNALED n -> "signal " ^ string_of_int n
+                    | Unix.WSTOPPED n -> "stopped " ^ string_of_int n
+                  in
+                  write (file ".meta")
+                    (Printf.sprintf
+                       "command: %s\n\
+                        version: unverified (generic stdin protocol)\n\
+                        executable-md5: %s\n\
+                        timeout-seconds: %d\n\
+                        elapsed-seconds: %.3f\n\
+                        status: %s\n\
+                        verdict: %s\n"
+                       (String.concat " " result.command)
+                       result.executable_digest timeout result.seconds status
+                       (Rewrite.Join_checker.string_of_verdict result.verdict));
+                  let verdict =
+                    Rewrite.Join_checker.string_of_verdict result.verdict
+                  in
+                  Printf.printf "%s\tUNVERIFIED-TOOL-%s\t%.3f\n%!" sym verdict
+                    result.seconds;
+                  (* No known local checker distribution has passed a real
+                     JOIN capability check yet. The generic stdin protocol
+                     is diagnostic only, even if a command prints YES. *)
+                  failed := true)))
+    roots;
+  Ok !failed
+
 let command =
   Core.Command.basic
     ~summary:
@@ -179,9 +264,34 @@ let command =
   and timeout =
     flag "--timeout"
       (optional_with_default 60 int)
-      ~doc:"S kill Maude after S seconds per symbol (default 60, 0 disables)"
-  and out = out_flag in
+      ~doc:
+        "S kill the checker after S seconds per symbol (default 60, 0 disables)"
+  and out = out_flag
+  and external_out =
+    flag "--external-out" (optional string)
+      ~doc:"DIR export checked ARI JOIN problems and tool logs to DIR"
+  and external_tool =
+    flag "--external-tool" (optional string)
+      ~doc:
+        "PATH local checker accepting ARI JOIN on stdin and final verdict on \
+         stdout"
+  and max_external_rules =
+    flag "--max-external-rules"
+      (optional_with_default 10000 int)
+      ~doc:"N reject an injection expansion above N rules (default 10000)"
+  in
   fun () ->
     Cli.Analysis_sweep.require_roots ~cmd:"confluence" ~all ~symbols;
+    require
+      (external_out <> None || external_tool = None)
+      "--external-tool requires --external-out";
+    require
+      (external_out = None || out = None)
+      "--external-out cannot share the MFE --out TSV";
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
-    @@ fun () -> check ~filenames ~all ~symbols ~timeout ~out
+    @@ fun () ->
+    match external_out with
+    | None -> check ~filenames ~all ~symbols ~timeout ~out
+    | Some dir ->
+        check_external ~filenames ~all ~symbols ~timeout ~dir
+          ~tool:external_tool ~max_rules:max_external_rules

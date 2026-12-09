@@ -1,0 +1,11 @@
+(CONDITIONTYPE JOIN)
+(VAR identity0 x)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  run(qa) -> run(qb)
+  run(qa) -> run(qc)
+  run(qb) -> run(qc) | run(qb) == run(qc)
+  run(qb) -> run(qc) | run(qb) == run(varA(identity0)), idok(identity0) == tt
+  run(qb) -> run(qc)
+)

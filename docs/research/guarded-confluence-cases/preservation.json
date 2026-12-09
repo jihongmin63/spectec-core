@@ -1,0 +1,16 @@
+{
+  "checked_kst": "2026-11-28T23:15:53.693648+09:00",
+  "head": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "existing_changed_or_untracked_files_checked": 61,
+  "existing_files_changed": [],
+  "new_files_scope": [
+    "docs/research/2026-11-28-guarded-confluence-soundness.md",
+    "docs/research/guarded-confluence-cases/"
+  ],
+  "finite_probe_rerun": "PASS",
+  "maude_stdout_byte_identical": "PASS",
+  "maude_stderr_empty": true,
+  "git_diff_check": "PASS",
+  "product_tests": "not rerun; no product code changed",
+  "note": "No commit, push, merge, sweep, source upload, or baseline checkout modification performed."
+}

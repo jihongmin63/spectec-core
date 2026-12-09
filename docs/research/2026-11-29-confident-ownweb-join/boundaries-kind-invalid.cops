@@ -1,0 +1,34 @@
+(CONDITIONTYPE JOIN)
+(VAR new u0 u1 x xs ys)
+(RULES
+  Kidok(Kiz) -> Ktt
+  Kidok(Kisu(x)) -> Ktt | Kidok(x) == Ktt
+  KisList(KvarList(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarList(x)) -> Ktt | Kidok(x) == Ktt
+  KisText(KvarText(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarText(x)) -> Ktt | Kidok(x) == Ktt
+  KisVal(KvarVal(x)) -> Ktt | Kidok(x) == Ktt
+  Kkind(KvarVal(x)) -> Ktt | Kidok(x) == Ktt
+  KisText(x) -> Ktt | KisList(x) == Ktt
+  KisVal(x) -> Ktt | KisText(x) == Ktt
+  KisList(Kqnil) -> Ktt
+  Kkind(Kqnil) -> Ktt
+  KisText(Kqa) -> Ktt
+  Kkind(Kqa) -> Ktt
+  KisText(Kqb) -> Ktt
+  Kkind(Kqb) -> Ktt
+  KisText(Kqcat(u0,u1)) -> Ktt | KisText(u0) == Ktt, KisText(u1) == Ktt
+  Kkind(Kqcat(u0,u1)) -> Ktt | Kkind(u0) == Ktt, Kkind(u1) == Ktt
+  KisList(Kqcons(u0,u1)) -> Ktt | KisVal(u0) == Ktt, KisList(u1) == Ktt
+  Kkind(Kqcons(u0,u1)) -> Ktt | Kkind(u0) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcat(Kqnil,ys),ys) -> Ktt | KisText(ys) == Ktt
+  Kstep(Kqcat(Kqcons(x,xs),ys),Kqcons(x,Kqcat(xs,ys))) -> Ktt | KisVal(x) == Ktt, KisList(xs) == Ktt, KisText(ys) == Ktt
+  Kstep(Kqcat(u0,u1),Kqcat(new,u1)) -> Ktt | Kstep(u0,new) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcat(u0,u1),Kqcat(u0,new)) -> Ktt | Kstep(u1,new) == Ktt, Kkind(u0) == Ktt
+  Kstep(Kqcons(u0,u1),Kqcons(new,u1)) -> Ktt | Kstep(u0,new) == Ktt, Kkind(u1) == Ktt
+  Kstep(Kqcons(u0,u1),Kqcons(u0,new)) -> Ktt | Kstep(u1,new) == Ktt, Kkind(u0) == Ktt
+  probe -> good
+  probe -> bad | KisList(Kqcons(Kqa,Kqcat(Kqcons(Kqb,Kqnil),Kqnil))) == Ktt
+  probe -> bad | KisList(Kqcons(Kqa,Kqcat(Kqa,Kqnil))) == Ktt
+  probe -> bad | Kstep(Kqcat(Kqa,Kqnil),Kqa) == Ktt
+)

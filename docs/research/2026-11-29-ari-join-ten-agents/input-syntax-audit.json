@@ -1,0 +1,352 @@
+{
+  "audit_kst": "2026-11-29T16:18:58.747107+09:00",
+  "scope": "syntax/serialization only; original E unused declaration and original H reordered serialization are preserved, v2 was submitted",
+  "pairs": [
+    {
+      "status": "PASS",
+      "ari": "A/empty-open-negative.ari",
+      "cops": "A/empty-open-negative.cops",
+      "rules": 12,
+      "ari_sha256": "07910452af82fa9e906aedcb083bc670d0bcb0af68713254fc378a7fbfccd1cd",
+      "cops_sha256": "8ad4582e48181c23dfd1ea8de281908c3b7868beff9b1d2b6e5fa841b9afb2f2"
+    },
+    {
+      "status": "PASS",
+      "ari": "A/empty-open-positive.ari",
+      "cops": "A/empty-open-positive.cops",
+      "rules": 13,
+      "ari_sha256": "4f961a19fce242d787f419ff9f89036eb52212acf779be9d66f5414c6ac03b22",
+      "cops_sha256": "06d4bb47d1b7d1dc17224c701f6b4f63301d9f3d0d0aca89a601088311f20cc4"
+    },
+    {
+      "status": "PASS",
+      "ari": "A/p-relational-negative.ari",
+      "cops": "A/p-relational-negative.cops",
+      "rules": 17,
+      "ari_sha256": "29e70ca7968ddc0794feffac383c94085122057773357b63ec08c82ca995165e",
+      "cops_sha256": "2709b21adfcaf47b5665789091d80a4791ed434cb7d3a9101b76b431ee79c188"
+    },
+    {
+      "status": "PASS",
+      "ari": "A/p-relational-positive.ari",
+      "cops": "A/p-relational-positive.cops",
+      "rules": 16,
+      "ari_sha256": "5168bf73e114e49de4edb15f0c869c97bc9b29b873813b9e0ee1d0ad1ae4c085",
+      "cops_sha256": "f0c88f03ac9b0f154208f5933d1bd215e9c0b2c4fc3a668ad7835fc5e7b73d73"
+    },
+    {
+      "status": "PASS",
+      "ari": "B/proof-split-narrow-negative.ari",
+      "cops": "B/proof-split-narrow-negative.cops",
+      "rules": 16,
+      "ari_sha256": "ba44dea33985ebe111da88326c80e76a6afb290bf8bea8912e11b44261dba2b8",
+      "cops_sha256": "3be5c44d0ddd3d701c04f83dd3bdc0215990de981c9c934918338d26a8175651"
+    },
+    {
+      "status": "PASS",
+      "ari": "B/proof-split-wide-positive.ari",
+      "cops": "B/proof-split-wide-positive.cops",
+      "rules": 16,
+      "ari_sha256": "28a1380f7b1ece14f7618c92324e339e8b23c94ec4261e9ce6a7ff3e850fb896",
+      "cops_sha256": "77da6eebde05c72faa6da576e1efb2c6874c41368f2f6451b27698c2f56aa4c0"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/head-cover-negative.ari",
+      "cops": "C/head-cover-negative.cops",
+      "rules": 8,
+      "ari_sha256": "e77008e4c1ca1fe58a3c53b779bfd6701903c9e46c92ccb2e6d3900f59f2886d",
+      "cops_sha256": "b61a3adcd90f911303ac50f79aaac6bf500a65ad176b4f33116362ef5fc6f444"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/head-cover-positive.ari",
+      "cops": "C/head-cover-positive.cops",
+      "rules": 9,
+      "ari_sha256": "a25fc71d4324bb9a36d4138c5effdcad52c6df736d29dcbc75ccdfabc897a53b",
+      "cops_sha256": "b6ceb04cb90d1305a1f3852e25418a24ba916ac5b876db7483b5735596cb8063"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/profile-loss-negative.ari",
+      "cops": "C/profile-loss-negative.cops",
+      "rules": 2,
+      "ari_sha256": "79019794670a0d675d0668e49f16fdf4570fa45e9c85430dec84cddc8542302f",
+      "cops_sha256": "a76b1d4435e152f4d86b3d17517d62bbb44bf01385da68ecb9fa2fd861322b34"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/profile-loss-positive.ari",
+      "cops": "C/profile-loss-positive.cops",
+      "rules": 3,
+      "ari_sha256": "15a2ef87c9b8681105473b4c0c5463f66edaffa2f67f9edaae6391b451a8fac3",
+      "cops_sha256": "7b3a5802d9ef2097c0f78199b4effcebdf43855f91dad480004a5c94fbc54d15"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/stable-recursive-negative.ari",
+      "cops": "C/stable-recursive-negative.cops",
+      "rules": 2,
+      "ari_sha256": "7023e090c6faf474d7237bf1f9e93aec82e0bd08e496c88d601a79007f136e49",
+      "cops_sha256": "712048ab06be4e3f19fd0e46a6fecc815ec46030031db7d1ae2385415ca07df0"
+    },
+    {
+      "status": "PASS",
+      "ari": "C/stable-recursive-positive.ari",
+      "cops": "C/stable-recursive-positive.cops",
+      "rules": 1,
+      "ari_sha256": "b11dd10a33fb971eedb160dedd9cbf66fa0f50611f5ab5603a5d7e147f3797aa",
+      "cops_sha256": "674249224cec972d380e95088fb1868da9996f3238e0750f1a98b3a09f86998a"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-binder-negative.ari",
+      "cops": "D/env-binder-negative.cops",
+      "rules": 10,
+      "ari_sha256": "02cef7a7a663b3b9c195d8a50f729a68630d0c8af6c60a49ed1aef1f0d671eaf",
+      "cops_sha256": "1b69499d70625121f9846250c61a37f763a86b3a2a373d3accbe574477006764"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-binder-positive.ari",
+      "cops": "D/env-binder-positive.cops",
+      "rules": 9,
+      "ari_sha256": "5b4feb33d40289a42ad5302fc852d9783a84ad9495c73587940e73ba06dd7bb2",
+      "cops_sha256": "769e5a78a9c88567b4d6ba34adb4102b3337b6a39f668970b57ae0b213c9264d"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-repeated-blocked.ari",
+      "cops": "D/env-repeated-blocked.cops",
+      "rules": 6,
+      "ari_sha256": "ffd03033412838e393b9e9a4f7ca8117829e6546e14c664ba7970476980f42e0",
+      "cops_sha256": "3ec1464e1239414f309d70b8fb904d70896185d0d113f7f8b4b268d901d5f2b4"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-repeated-enabled.ari",
+      "cops": "D/env-repeated-enabled.cops",
+      "rules": 6,
+      "ari_sha256": "ba60deb25091cb57130519247c6821895235bc3ab783bec51727539071e2b65b",
+      "cops_sha256": "b6f30ad1a2169480ef90bbab3cb7b2a16af11daa9cc47c45070a2e5c7b38455a"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-split-negative.ari",
+      "cops": "D/env-split-negative.cops",
+      "rules": 5,
+      "ari_sha256": "d331aeb86331c7043fbcc0cb1412136d21a020e272361479a1f421398046d919",
+      "cops_sha256": "b93b0ef17b0e52aded8e5ec9a56d1a997d47a432162327dc821aff3d12046e25"
+    },
+    {
+      "status": "PASS",
+      "ari": "D/env-split-positive.ari",
+      "cops": "D/env-split-positive.cops",
+      "rules": 6,
+      "ari_sha256": "002e5b4d864f5fbf30eefa8c894de3ccf0d3095b11ca10912c0015971bfc5db0",
+      "cops_sha256": "b20ef53e74d6afb35570bd2fff358b064e7102ee47399b942a7d771b1f91a959"
+    },
+    {
+      "status": "PRESERVED-NONCANONICAL",
+      "ari": "E/zipper-negative.ari",
+      "detail": "('/root/.codex/worktrees/fcd5/spectec-core/docs/research/2026-11-29-ari-join-ten-agents/E/zipper-negative.ari', 'unused/missing signature', {'hole'})",
+      "submitted_source_path": false
+    },
+    {
+      "status": "PRESERVED-NONCANONICAL",
+      "ari": "E/zipper-positive.ari",
+      "detail": "('/root/.codex/worktrees/fcd5/spectec-core/docs/research/2026-11-29-ari-join-ten-agents/E/zipper-positive.ari', 'unused/missing signature', {'hole'})",
+      "submitted_source_path": false
+    },
+    {
+      "status": "PASS",
+      "ari": "E/zipper-v2-negative.ari",
+      "cops": "E/zipper-v2-negative.cops",
+      "rules": 13,
+      "ari_sha256": "5e67da1283d29db3990049bfbcc86bd76222a416c27e38424195dd9bef4328ec",
+      "cops_sha256": "e3d722445e0348e7d36e67db480212158c4552fe8e540d5bccb4e2eee8b86987"
+    },
+    {
+      "status": "PASS",
+      "ari": "E/zipper-v2-positive.ari",
+      "cops": "E/zipper-v2-positive.cops",
+      "rules": 14,
+      "ari_sha256": "61b0eab647d808eadc2fde54d3441c36f558c551c0718f6890f02a2423ce1781",
+      "cops_sha256": "a2f7de66c475ea08bcbf03834cc1c7cd389495672399094a0ece7f2312f46039"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/empty-open-negative.ari",
+      "cops": "F/empty-open-negative.cops",
+      "rules": 11,
+      "ari_sha256": "aa14274b152f98077ba9efb3034c7d2a5255596775b422e25cfd9ab233417192",
+      "cops_sha256": "a24a09509e88967e3fc4e9e107f88625aacebdfd6def12d1f6965f7ed17323ed"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/empty-open-positive.ari",
+      "cops": "F/empty-open-positive.cops",
+      "rules": 12,
+      "ari_sha256": "507dd405b89c23b11f00e42b57694bc0000831465f175bdfce3acc390061e0d4",
+      "cops_sha256": "1096d288c9542de7c28b94c8eae16e82318de35be56772fcd77ce9d7ff37e8c6"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/id-distinct-blocked.ari",
+      "cops": "F/id-distinct-blocked.cops",
+      "rules": 4,
+      "ari_sha256": "4c4d8d3917a6865ccd7da77f00297896187fcb6f3b0980d3949315cba017dbfa",
+      "cops_sha256": "17c56f7117f201729ee512fef1dbbb1e8390bd6b203ca5203fe0ec882f9870ac"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/id-same-enabled.ari",
+      "cops": "F/id-same-enabled.cops",
+      "rules": 4,
+      "ari_sha256": "bf5bfa9f6a039b9a296bb17112f6ddafa4926cda6019a7041e20c328c3e19d77",
+      "cops_sha256": "dee6505900d7ac716b63c078cb2b77dc56667cf3f10f2a89afe3b910459e5da7"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/shared-blocked.ari",
+      "cops": "F/shared-blocked.cops",
+      "rules": 14,
+      "ari_sha256": "9da36376be6c58b164b4ad50e870b23fead258a5788fb01fa9fa07f54b39b435",
+      "cops_sha256": "1b7e7804221e17e5f5aa0a239ce9f51905012f12b33a4b5c86f3477e96e128ac"
+    },
+    {
+      "status": "PASS",
+      "ari": "F/shared-enabled.ari",
+      "cops": "F/shared-enabled.cops",
+      "rules": 14,
+      "ari_sha256": "1fcbdc2f951808e65d5c0b07e072a3abe0ecf3f8c461c093e71e5f5b662cdc60",
+      "cops_sha256": "6244f0e775e64862a975204fab4ed5629c18ef787a4ba5bcaa15ab55097709e2"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/compute-alone-negative.ari",
+      "cops": "G/compute-alone-negative.cops",
+      "rules": 8,
+      "ari_sha256": "7b94b19502de53142987459c4aafc0872b6c6ca37ae8ea48ee49a91a228a3b62",
+      "cops_sha256": "73e842f26ac4797a7f9be2651cc932d09724598b3d06e21898bfd3f0ef09f527"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/effective-compute-negative.ari",
+      "cops": "G/effective-compute-negative.cops",
+      "rules": 9,
+      "ari_sha256": "cd733d840bef71761b6cf13675abb4ec3e851a8e52879efe63753af819a28ef7",
+      "cops_sha256": "23d2bab56f5983744b318876aeec9a6cf01617d488ed5d653844969bda77c596"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/effective-compute-positive.ari",
+      "cops": "G/effective-compute-positive.cops",
+      "rules": 8,
+      "ari_sha256": "4fab19eecb1dbc346284f288deea1d6f82c8e734715a22d24e3c9a704024d715",
+      "cops_sha256": "4bb1353543405f1c161cceb3f851f56b5adf56a657397f532af1a9daee874586"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/finite-env-negative.ari",
+      "cops": "G/finite-env-negative.cops",
+      "rules": 10,
+      "ari_sha256": "8c16feb6d0bba5105d59d8d7c0601893a1179dfebe1b4123a00f029e838219c6",
+      "cops_sha256": "d43ca30139a2b36832aa3a26c5f896254af7a443ef8f89bb1c64a45d0360ebac"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/finite-env-positive.ari",
+      "cops": "G/finite-env-positive.cops",
+      "rules": 9,
+      "ari_sha256": "fb21d832669790ceaa2c92f0febbabdf1aa095c8ac685f9c670790c4590ae7ef",
+      "cops_sha256": "9a6a10fc43b2c0c3149c24900cc95572aee1ae5bc9926e08316dde85c8dd5a22"
+    },
+    {
+      "status": "PASS",
+      "ari": "G/static-alone.ari",
+      "cops": "G/static-alone.cops",
+      "rules": 2,
+      "ari_sha256": "cc200d8c7fbf63d2ebe4f9b70cc8236f741981ba9df0abf46c0d9c17bdb47cfc",
+      "cops_sha256": "92f9c77615e1e538ac2ab51d8894eb7d3c3de6ceed849808845a1bfedeb461da"
+    },
+    {
+      "status": "PASS",
+      "ari": "H/tensor-split-negative.ari",
+      "cops": "H/tensor-split-negative.cops",
+      "rules": 4,
+      "ari_sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc",
+      "cops_sha256": "e993cfcbea5befd1318b710e6b680f91459fbb97cfb0b67368166e499dd5f9ee"
+    },
+    {
+      "status": "PRESERVED-NONCANONICAL",
+      "ari": "H/tensor-split-positive.ari",
+      "detail": "('/root/.codex/worktrees/fcd5/spectec-core/docs/research/2026-11-29-ari-join-ten-agents/H/tensor-split-positive.ari', 'rule AST mismatch')",
+      "submitted_source_path": false
+    },
+    {
+      "status": "PASS",
+      "ari": "H/tensor-split-v2-negative.ari",
+      "cops": "H/tensor-split-v2-negative.cops",
+      "rules": 4,
+      "ari_sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc",
+      "cops_sha256": "2c540a5579513915b2e44dee87f46bf07e67c138430216645db3935510367419"
+    },
+    {
+      "status": "PASS",
+      "ari": "H/tensor-split-v2-positive.ari",
+      "cops": "H/tensor-split-v2-positive.cops",
+      "rules": 5,
+      "ari_sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4",
+      "cops_sha256": "2983840edfccb2455e235f03162ad9b27227015e5716e65b4bd5c6a4b1dab38a"
+    },
+    {
+      "status": "PASS",
+      "ari": "I/alpha-identity0.ari",
+      "cops": "I/alpha-identity0.cops",
+      "rules": 28,
+      "ari_sha256": "38755320a431b6a00f44926c6eff5a50bfd52488e4274b074c03e2a5778e7f8b",
+      "cops_sha256": "be68b2ff08590cf9ff2003ab81e4eacf94753d8c93327c5ac853343965fef609"
+    },
+    {
+      "status": "PASS",
+      "ari": "I/alpha-u.ari",
+      "cops": "I/alpha-u.cops",
+      "rules": 28,
+      "ari_sha256": "89cb06c31a15b33f24b3addff38d0f6a412984920663a66981226eaffde0d5dd",
+      "cops_sha256": "a83f95354caa35dc2e2b44225f774e4edd393166394182fd5d648299daaa31fe"
+    },
+    {
+      "status": "PASS",
+      "ari": "I/mutual-cycle-negative.ari",
+      "cops": "I/mutual-cycle-negative.cops",
+      "rules": 4,
+      "ari_sha256": "6987e6d373fbbee126625e187c5567cbb4a6a34783a9d6e69b9db8394ec971c4",
+      "cops_sha256": "87cd76de9f99092eb854f25f25436814780df22ce1a9c42abb63f68ecd4182f7"
+    },
+    {
+      "status": "PASS",
+      "ari": "I/mutual-cycle-positive.ari",
+      "cops": "I/mutual-cycle-positive.cops",
+      "rules": 5,
+      "ari_sha256": "1f7329a55981ee9ea56494f525d8b60d9f590477171d6236fb09421a23cc7aeb",
+      "cops_sha256": "32e16cce8fb19c7a8a913175ad7ee0f4f89d3d8f9738f5d15570d9aef03a9cf2"
+    },
+    {
+      "status": "PASS",
+      "ari": "J/frozen-split-negative.ari",
+      "cops": "J/frozen-split-negative.cops",
+      "rules": 17,
+      "ari_sha256": "be86e0e86115c43e2f855cf43f80aa6967b2bf4e0df091b22ff7c50d8255a288",
+      "cops_sha256": "8efa16aa35b7537b0534f90881e73bb53ba714e7d2ab06435fc5b3b5c7b263ae"
+    },
+    {
+      "status": "PASS",
+      "ari": "J/frozen-split-positive.ari",
+      "cops": "J/frozen-split-positive.cops",
+      "rules": 18,
+      "ari_sha256": "af94e7767bbc2fef78735522539a683c489b8979fc15b73a7e09d17f565e8923",
+      "cops_sha256": "3e630faf246556259cbc6c3424214844c4d63215a7a354caf8456a910bf7655a"
+    }
+  ]
+}

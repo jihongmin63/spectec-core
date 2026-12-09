@@ -1,0 +1,17 @@
+{
+  "verified_kst": "2026-11-29T14:59:45.019812+09:00",
+  "head": "2b913d6c032afd066f09c42a76ef9a21396b4b58",
+  "verdict_counts": {
+    "YES": 8,
+    "NO": 7,
+    "MAYBE": 7
+  },
+  "runs": 22,
+  "pairs": 31,
+  "preserved_files": 411,
+  "changed_existing_files": [],
+  "serial": true,
+  "active_research_requests": 0,
+  "source_kind_expectation_original": "YES",
+  "source_kind_expectation_effective": "NO"
+}

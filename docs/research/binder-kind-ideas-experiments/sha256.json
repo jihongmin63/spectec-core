@@ -1,0 +1,12 @@
+{
+  "README.md": "aa14ec42b27709ade7ede886478627e813b09a6104f139bd9ca6f62d38959691",
+  "initial-preservation.json": "561f6c49f1ec7af0cf83c22983070e65372490d54d6dac8781a3625991d20537",
+  "injection.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "injection.stdout": "047281996bb04c0f329a9e83f77dc3aeb0a7f63cb266ede9a75dc1c51f02b668",
+  "maude.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "maude.stdout": "d837b7d8345a7b2e2e581ef6647eec77cca87b5ed9dc4a7bd3f886fa783f2dab",
+  "probe.py": "e3d6da68eed42fb46bfad23f48ce321c1e7be28801508a4c834790927c9aa149",
+  "results.json": "543f92d1cff9bbb7e956a6cdc6bcbffba0c34da5fa07953f3d6048964772cfa2",
+  "validation.json": "e9c8c8df50da317d3304620c3b452dca4265d8db4e1f84a941ee06be1081751d",
+  "weak-gate-target.ari": "633e1aee8273c38cf57059890dfdf57bcfdee20f4401bad9a37a930045105472"
+}

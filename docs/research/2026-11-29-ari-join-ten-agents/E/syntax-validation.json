@@ -1,0 +1,31 @@
+{
+  "recorded_kst": "2026-11-29T15:52:54.434596+09:00",
+  "scope": "syntax and arity audit only; no semantic checker",
+  "existing_converter": "../2026-11-29-confident-ownweb-join/probe.py:parse_ari,convert",
+  "pairs": [
+    {
+      "name": "zipper-v2-negative",
+      "rule_count": 13,
+      "variables": [
+        "C",
+        "X"
+      ],
+      "ari_sha256": "5e67da1283d29db3990049bfbcc86bd76222a416c27e38424195dd9bef4328ec",
+      "cops_sha256": "e3d722445e0348e7d36e67db480212158c4552fe8e540d5bccb4e2eee8b86987"
+    },
+    {
+      "name": "zipper-v2-positive",
+      "rule_count": 14,
+      "variables": [
+        "C",
+        "X"
+      ],
+      "ari_sha256": "61b0eab647d808eadc2fde54d3441c36f558c551c0718f6890f02a2423ce1781",
+      "cops_sha256": "a2f7de66c475ea08bcbf03834cc1c7cd389495672399094a0ece7f2312f46039"
+    }
+  ],
+  "pair_delta": "positive adds at(C,qp)->at(C,qq) only",
+  "external_runs": 0,
+  "obsolete_initial_pair": "ARI-only unused hole declaration; preserved and excluded from submissions",
+  "v2_relation_change": "none; added ground instance of existing at(C,qg(qa))->at(C,qb) only"
+}

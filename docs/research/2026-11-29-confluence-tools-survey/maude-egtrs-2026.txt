@@ -1,0 +1,1047 @@
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                                  Maude Specifications as Equational Generalized
+                                                                                                                                                                                  Term Rewriting Systems: Functional Modules?
+
+                                                                                                                                                                                                                 Salvador Lucas
+
+                                                                                                                                                                                           DSIC & VRAIN, Universitat Politècnica de València, Spain
+                                                                                                                                                                                                          slucas@dsic.upv.es
+
+
+
+                                                                                                                                                                                     Abstract. Generalized Term Rewriting Systems (GTRSs) extend Con-
+                                                                                                                                                                                     ditional Term Rewriting Systems by considering replacement restrictions
+                                                                                                                                                                                     on selected arguments of function symbols and conditional rules whose
+                                                                                                                                                                                     conditional part may include not only a mix of the usual (reachabil-
+                                                                                                                                                                                     ity, joinability,...) conditions, but also atoms defined by a set of Horn
+                                                                                                                                                                                     clauses. Conditional equations can also be included as particular Horn
+                                                                                                                                                                                     clauses in GTRSs. However, in order to give them an appropriate treat-
+                                                                                                                                                                                     ment as specifications of equational theories which can be used to define
+                                                                                                                                                                                     rewriting modulo computations, we have recently introduced Equational
+                                                                                                                                                                                     GTRSs (EGTRSs). This paper shows that EGTRSs can often be used to
+                                                                                                                                                                                     simulate computations described by Maude functional modules. In this
+                                                                                                                                                                                     way, existing confluence and termination results (modulo) for GTRSs
+                                                                                                                                                                                     and EGTRSs can be used to prove computational properties of Maude
+                                                                                                                                                                                     programs.
+
+                                                                                                                                                                                     Keywords: Equational GTRSs · Maude · Program analysis · Rewrite
+                                                                                                                                                                                     theories
+
+
+                                                                                                                                                                              1     Introduction
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              Maude is a powerful logical, specification, and verification framework, and also
+                                                                                                                                                                              a powerful rewriting-based programming language [7,10]. Maude is based on
+                                                                                                                                                                              Rewriting Logic [45,47], where sets of equations E and rules R are used together
+                                                                                                                                                                              to define computational states (equivalence classes [t]E containing terms t, t0 , . . . ,
+                                                                                                                                                                              which are equivalent according to E, written t =E t0 ) which are then rewritten
+                                                                                                                                                                              using the rules in R. Overall, the main computational mechanism of rewriting
+                                                                                                                                                                              logic is rewriting modulo, usually written →R/E and defined as the composition
+                                                                                                                                                                              =E ◦ →R ◦ =E of the equivalence =E defined by the set of equations E and the
+                                                                                                                                                                              usual one-step rewriting relation →R [28, Definition 7].
+                                                                                                                                                                                  We have recently introduced Equational Generalized Term Rewriting Sys-
+                                                                                                                                                                              tem (EGTRS [31,36]), enabling the use of conditional equations and rules whose
+                                                                                                                                                                              conditional part is a sequence of atoms possibly defined by Horn clauses. More
+                                                                                                                                                                              ?
+                                                                                                                                                                                  Supported       by   project     PID2024-162030OB-100       funded   by
+                                                                                                                                                                                  MCIN/AEI/10.13039/501100011033 and by “ERDF A way of making Europe” and
+                                                                                                                                                                                  by the grant CIPROM/2022/6 funded by Generalitat Valenciana
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              2        Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              mod Example is                               mod ExampleBis is
+                                                                                                                                                                                sort S .                                     sort S .
+                                                                                                                                                                                ops a b c d : -> S .                         ops a b c d : -> S .
+                                                                                                                                                                                op f : S -> S .                              op f : S -> S .
+                                                                                                                                                                                eq a = f(b) .                                eq f(b) = a .
+                                                                                                                                                                                rl b => d .                                  rl b => d .
+                                                                                                                                                                                rl c => a .                                  rl c => a .
+                                                                                                                                                                                rl c => f(d) .                               rl c => f(d) .
+                                                                                                                                                                              endm                                         endm
+                                                                                                                                                                                          Fig. 1. Two Maude modules with the same equations and rules
+
+
+                                                                                                                                                                              precisely, an EGTRS is a tuple R = (F, Π, µ, E, H, R), where F (resp. Π) is a
+                                                                                                                                                                              signature of function (resp. predicate) symbols; µ is a replacement map selecting
+                                                                                                                                                                              active arguments of function symbols (i.e., they can be rewritten [30]); E is a set
+                                                                                                                                                                              of (possibly conditional) equations, H is a set of definite Horn clauses, and R is
+                                                                                                                                                                              a set of (possibly conditional) rewrite rules. Confluence and termination modulo
+                                                                                                                                                                              of EGTRSs have been investigated in [31,36]. The purpose of this paper is to
+                                                                                                                                                                              investigate how to apply such results to Maude. The trivial approach (taking E
+                                                                                                                                                                              and R in the EGTRS to be the equations and rules of a Maude specification)
+                                                                                                                                                                              does not need to work, as briefly motivated in the following example.
+
+                                                                                                                                                                              Example 1. For E = {a = f(b)} and R = {b → d, c → a, c → f(d)}, as in
+                                                                                                                                                                              [36, Example 4.14], the Maude modules Example and ExampleBis in Figure 1
+                                                                                                                                                                              only differ in the orientation of the equational component introduced with the
+                                                                                                                                                                              header eq. It is perhaps surprising that the normalizations of c in Example and
+                                                                                                                                                                              ExampleBis differ :
+
+                                                                                                                                                                                  – search in Example : c =>! Y:S . produces a single answer: f(d).
+                                                                                                                                                                                  – search in ExampleBis : c =>! Y:S . produces a and f(d).
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              Here, the use of Maude command search c =>! Y:S permits to to explore all
+                                                                                                                                                                              normalization possibilities. The different normal forms obtained for ExampleBis
+                                                                                                                                                                              in Example 1 show that rewritings with ExampleBis are not confluent. However,
+                                                                                                                                                                              in [36, Proposition 4.15] the Equational TRS (E, R) is proved E-confluent. Thus,
+                                                                                                                                                                              we need to carefully consider the translation from Maude programs into EGTRSs.
+                                                                                                                                                                                  The purpose of this paper is developing a faithful encoding of Maude pro-
+                                                                                                                                                                              grams as EGTRSs which permits to investigate computational properties of
+                                                                                                                                                                              Maude programs using the results for EGTRSs.
+                                                                                                                                                                                  The idea of mapping Maude programs into existing rewriting-based systems
+                                                                                                                                                                              and then using results and tools for such systems to prove confluence or termina-
+                                                                                                                                                                              tion of the original Maude program is not new. Starting from [15], in [11,13,14,38]
+                                                                                                                                                                              sequences of transformations of Maude programs into increasingly simpler kinds
+                                                                                                                                                                              of rewriting-based systems, finally leading to (unsorted and/or unconditional)
+                                                                                                                                                                              Term Rewriting Systems have been investigated. Actually, many of the ideas
+                                                                                                                                                                              in this paper have already been considered in these works. Here, we focus on
+                                                                                                                                                                              Functional Modules [7, Chapter 4].
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                                                      2. PRELIMINARIES             3
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                                 The paper is organized as follows. After some preliminaries in Section 2,
+                                                                                                                                                                              Section 3 provides additional information about EGTRSs. Section 4 considers
+                                                                                                                                                                              Maude Functional Modules. Section 5 investigates their translation into EGTRSs.
+                                                                                                                                                                              Section 6 discusses some related work. Section 7 concludes.
+
+
+                                                                                                                                                                              2    Preliminaries
+
+                                                                                                                                                                              In the following, s.t. means such that and iff means if and only if. We assume
+                                                                                                                                                                              some familiarity with the basic notions of term rewriting [3,48] and first-order
+                                                                                                                                                                              logic [16,44]. For the sake of readability, though, here we summarize the main
+                                                                                                                                                                              notions and notations we use.
+
+                                                                                                                                                                              Abstract Reduction Relations. Given a binary relation R ⊆ A × A on a set A,
+                                                                                                                                                                              we often write a R b or b R−1 a instead of (a, b) ∈ R (and call R−1 the inverse
+                                                                                                                                                                              relation of R). The composition of two relations R and R0 is written R ◦ R0 and
+                                                                                                                                                                              defined as follows: for all a, b ∈ A, aR ◦ R0 b iff there is c ∈ A such that aRc and
+                                                                                                                                                                              cR0 b. The reflexive closure of R is denoted by R= ; the transitive closure of R is
+                                                                                                                                                                              denoted by R+ ; and the reflexive and transitive closure by R∗ . An element a ∈ A
+                                                                                                                                                                              is R-irreducible or an R-normal form, if there is no b such that a R b; we often
+                                                                                                                                                                              drop “R-” if no confusion arises. We say that b is an R-normal form of a (written
+                                                                                                                                                                              a R! b), if aR∗ b and b is an R-normal form; we also say that a is R-normalizing,
+                                                                                                                                                                              i.e., a has an R-normal form. Furthermore, R is normalizing if every a ∈ A is
+                                                                                                                                                                              R-normalizing. We say that b ∈ A is R-reachable from a ∈ A if aR∗ b. We say
+                                                                                                                                                                              that a, b ∈ R are R-joinable if there is c ∈ A such that a R∗ c and b R∗ c. Also,
+                                                                                                                                                                              a, b ∈ R are R-convertible if a (R ∪ R−1 )∗ b. Given a ∈ A, if there is no infinite
+                                                                                                                                                                              sequence a = a1 R a2 R · · · R an R · · · , then a is R-terminating; R is terminating
+                                                                                                                                                                              if a is R-terminating for all a ∈ A. We say that R is (locally) confluent if, for all
+                                                                                                                                                                              a, b, c ∈ A, if a R∗ b and a R∗ c (resp. a R b and a R c), then b and c are R-joinable.
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              Signatures, Terms, Positions. In this paper, X denotes a countable set of vari-
+                                                                                                                                                                              ables. A signature of symbols is a set of symbols each with a fixed arity. We often
+                                                                                                                                                                              write f/k to make explicit that f is a k-ary symbol as often done in logic pro-
+                                                                                                                                                                              gramming. When dealing with symbols not using the standard prefix notation
+                                                                                                                                                                              f (_, . . . , _), we often use placeholders to make explicit where the arguments
+                                                                                                                                                                              occur, as in _ + _ for the infix addition operator or _! for the factorial postfix
+                                                                                                                                                                              operator. We use F to denote a signature of function symbols, i.e., {f, g, . . .}
+                                                                                                                                                                              whose arity is given by a mapping ar : F → N. The set of terms built from F
+                                                                                                                                                                              and X is T (F, X ). The set of variables occurring in t is Var(t). Terms are viewed
+                                                                                                                                                                              as labeled trees in the usual way. Positions p are represented by chains of posi-
+                                                                                                                                                                              tive natural numbers used to address subterms t|p of t. The set of positions of a
+                                                                                                                                                                              term t is Pos(t). The set of positions of a subterm s in t is denoted Poss (t). The
+                                                                                                                                                                              set of positions of non-variable symbols in t are denoted as PosF (t). Positions
+                                                                                                                                                                              are ordered by the prefix ordering ≤ on sequences: given positions p, q, we write
+                                                                                                                                                                              p ≤ q iff p is a prefix of q. If p 6≤ q and q 6≤ p, we say that p and q are disjoint
+                                                                                                                                                                              (written p k q). We write p·q to denote the concatenation of positions.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              4         Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              Replacement maps. Given a signature F, a replacement map is a mapping µ
+                                                                                                                                                                              satisfying that, for all symbols f in F, µ(f ) ⊆ {1, . . . , ar(f )} [30]. The set of
+                                                                                                                                                                              replacement maps for the signature F is MF . Extreme cases are µ⊥ , disallowing
+                                                                                                                                                                              replacements in all arguments of function symbols: µ⊥ (f ) = ∅ for all f ∈ F, and
+                                                                                                                                                                              µ> , restricting no replacement: µ> (f ) = {1, . . . , k} for all k-ary f ∈ F. The set
+                                                                                                                                                                              Posµ (t) of µ-replacing (or active) positions of t is Posµ (t) = {Λ}, if t ∈ X , and
+                                                                                                                                                                              Posµ (t) = {Λ} ∪ {i.p | i ∈ µ(f ), p ∈ Posµ (ti )}, if t = f (t1 , . . . , tk ). Positions of
+                                                                                                                                                                              active non-variable symbols in t are denoted as PosµF (t).
+
+                                                                                                                                                                              First-Order Logic. Here, Π denotes a signature of predicate symbols. First-order
+                                                                                                                                                                              formulas are built in the usual way by using function symbols from F, pred-
+                                                                                                                                                                              icate symbols from Π, variables from X , logical connectives ¬, ∧, etc., and
+                                                                                                                                                                              quantifiers. In particular, atomic formulas A (often called atoms) are expres-
+                                                                                                                                                                              sions P (t1 , . . . , tn ) where P ∈ Π and t1 , . . . , tn are terms; we often refer to P
+                                                                                                                                                                              as root(A). A first-order theory (FO-theory for short) Th is a set of sentences
+                                                                                                                                                                              (formulas whose variables are all quantified ). Given Th and a formula ϕ, Th |= ϕ
+                                                                                                                                                                              means that ϕ is a logical consequence of Th.
+
+                                                                                                                                                                              Horn clauses. A literal is an atom or the negation of an atom. A clause is a
+                                                                                                                                                                              disjunction of literals. A set of clauses C is regarded as a conjunction of all clauses
+                                                                                                                                                                              in C, where every variable in C is universally quantified [5]. For every sentence
+                                                                                                                                                                              ϕ there is a sentence ϕ0 in clausal form which is inconsistent iff ϕ is [5, Section
+                                                                                                                                                                              4.2]. A definite Horn clause (with label α) is written α : A ⇐ A1 , . . . , An , for
+                                                                                                                                                                              atoms A, A1 , . . . , An ; if n = 0, then α is written A rather than A ⇐; we often
+                                                                                                                                                                              say that root(A) is the predicate defined by α. A theory all whose sentences are
+                                                                                                                                                                              definite Horn clauses is often called a Horn theory.
+
+
+                                                                                                                                                                              3      Equational Generalized Term Rewriting Systems
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              The following definition introduces the systems considered in this paper.
+
+                                                                                                                                                                              Definition 1. [36, Definition 5.1] An Equational Generalized Term Rewriting
+                                                                                                                                                                              System (EGTRS) is a tuple R = (F, Π, µ, E, H, R) where F is a signature of
+                                                                                                                                                                              function symbols, Π is a signature of predicate symbols with =, →, →∗ ∈ Π, µ is
+                                                                                                                                                                              a replacement map for the signature F of function symbols, and,
+
+                                                                                                                                                                                  – E is a set of conditional equations s = t ⇐ c, for terms s and t;
+                                                                                                                                                                                  – H is a set of definite Horn clauses A ⇐ c where A = P (t1 , . . . , tn ) for some
+                                                                                                                                                                                                                                  / {=, →, →∗ }; and
+                                                                                                                                                                                    terms t1 , . . . , tn , n ≥ 0, is such that P ∈
+                                                                                                                                                                                  – R is a set of conditional rules ` → r ⇐ c for terms ` ∈     / X and r.
+
+                                                                                                                                                                              In all cases above, c is a sequence of atomic formulas.
+
+                                                                                                                                                                              Note that E ∪ H ∪ R is a set of (definite) Horn clauses. Computational rela-
+                                                                                                                                                                              tions (e.g., =E , →R , →R/E ,. . . ) induced by an EGTRS R are defined as logical
+                                                                                                                                                                              consequences of atoms s = t (equality in E), s → t (one-step rewriting in the
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                                   4. MAUDE FUNCTIONAL MODULES                        5
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                                               rm
+                                                                                                                                                                              usual sense), s → t (rewriting modulo), etc., of FO-theories Th [36, Section 5.1].
+                                                                                                                                                                              Actually, such theories Th are Horn theories, which can be expressed as a set of
+                                                                                                                                                                              Horn clauses A ⇐ A1 , . . . , An ; moreover they can be seen as an EIS [35], i.e.,
+                                                                                                                                                                              an Elementary Inference System I(Th) consisting of inference rules A1 ···  A
+                                                                                                                                                                                                                                                             An
+
+                                                                                                                                                                              for each Horn clause [36, Section 5.2]. In this way, atoms A are logical conse-
+                                                                                                                                                                              quences of Th, written Th |= A iff A is provable in I(Th), written `I(Th) A, using
+                                                                                                                                                                              a (sound and complete) proof calculus à la Gentzen’s natural deduction [49].
+                                                                                                                                                                                  In the realm of this paper, this is important, as the operational semantics of
+                                                                                                                                                                              Maude is usually described using inference systems which can actually be seen
+                                                                                                                                                                              as EISs. In this way, such inference rules, which are semantic components of
+                                                                                                                                                                              Maude, can be included into an EGTRS R as a Horn clause in H.
+
+                                                                                                                                                                              Remark 1 (EGTRSs without equations as GTRSs). If E = ∅, an EGTRS R
+                                                                                                                                                                              can be seen as a Generalized Term Rewriting System (GTRS [32, Definition
+                                                                                                                                                                              51]). From a syntactic point of view, GTRSs fit Definition 1 except that E
+                                                                                                                                                                              is not considered and it is not mandatory that = be in Π. From a semantic
+                                                                                                                                                                              point of view, as shown in [36, Section 5.7], the underlying theories coincide and
+                                                                                                                                                                              termination and confluence of EGTRSs and GTRSs also coincide.
+
+
+                                                                                                                                                                              4     Maude Functional Modules
+
+                                                                                                                                                                              According to [7, Chapter 4] and [10, Section 2], Maude’s functional modules are
+                                                                                                                                                                              conditional membership equational theories of the form M = (Σ, M ∪ B ∪ E).
+                                                                                                                                                                              In the following, we describe these components of a functional module.
+
+
+                                                                                                                                                                              4.1     The signature Σ
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              In a functional module, the signature Σ specifies
+
+                                                                                                                                                                              1. A set S of sorts (or types) endowed with a subsort relation ≤ (a partial
+                                                                                                                                                                                 order), where s < s0 means that s is a (strict) subsort of s0 . Thus, (S, ≤) is
+                                                                                                                                                                                 a partially ordered set. Such set may contain a top element, denoted > [9,
+                                                                                                                                                                                 Section 1.23], i.e., a sort > ∈ S such that for all s ∈ S, s ≤ >. The connected
+                                                                                                                                                                                 components of (S, ≤) are the equivalence classes [s] corresponding to the
+                                                                                                                                                                                 least equivalence relation ≡≤ containing ≤. Furthermore, ≤ is component-
+                                                                                                                                                                                 wise extended to sequences of sorts, i.e., w = s1 · · · sn ≤ s01 · · · s0n iff si ≤ s0i
+                                                                                                                                                                                 for all 1 ≤ i ≤ n.
+                                                                                                                                                                              2. The ranked function symbols f : w → s for some sequence w = s1 · · · sk
+                                                                                                                                                                                 of input sorts si ∈ S for 1 ≤ i ≤ k, and an output sort s ∈ S. The set of
+                                                                                                                                                                                 such symbols is usually denoted Σw,s . For constant symbols (of a given sort
+                                                                                                                                                                                 s ∈ S), w is an empty sequence.
+
+                                                                                                                                                                                    Remark 2 (Overloading). Function symbols f can be overloaded, i.e., f ∈
+                                                                                                                                                                                    Σw,s ∩ Σw0 ,s0 , provided that w ≤ w0 implies s ≤ s0 (monotonicity condition
+                                                                                                                                                                                    [20]).
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              6        Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              3. Operator evaluation strategies [7, Section 4.4.7] for k-ary functions f are
+                                                                                                                                                                                 given as sequences ϕ(f ) of numbers 0, . . . , k to indicate the sequence of
+                                                                                                                                                                                 evaluation of arguments ti of function calls f (t1 , . . . , tk ) for i ∈ {1, . . . , k},
+                                                                                                                                                                                 or even to forbid the evaluation of some arguments ti if i does not occur in
+                                                                                                                                                                                 ϕ(f ). Number 0 has the special meaning of attempting the application of
+                                                                                                                                                                                 a rule for f at the root of f (t01 , . . . , t0k ), possibly after evaluating ti into t0i .
+                                                                                                                                                                                 For instance, the evaluation strategy of Maude’s if_then_else_ operator is
+                                                                                                                                                                                 (1 0 2 3 0) [6, page 195], which (roughly speaking) is specified as
+
+                                                                                                                                                                                      op if_then_else_ : Bool S S -> S [strat (1 0 2 3 0)] .
+
+                                                                                                                                                                                    which means that calls if b then e else e0 first evaluate b, then try to
+                                                                                                                                                                                    apply one of the rules defining if_then_else_; if it is not possible, then
+                                                                                                                                                                                    evaluate e and then e0 and try again the application of the rule.
+                                                                                                                                                                                    Remark 3 (Conditional expressions in OBJ3). In OBJ3, an important pre-
+                                                                                                                                                                                    decessor of Maude, the evaluation strategy for if_then_else_ was (1 0)
+                                                                                                                                                                                    [21, page 38], thus preventing the evaluation of expressions e and e0 , see
+                                                                                                                                                                                    [30, Remark 5.9 and Example 5.10] for a comparison of Maude’s and OBJ3’s
+                                                                                                                                                                                    evaluation strategies for if_then_else_.
+                                                                                                                                                                                    In Maude, the default evaluation strategy for (nonconstant) k-ary symbols
+                                                                                                                                                                                    f without explicit evaluation strategies (introduced by means of strat) is
+                                                                                                                                                                                    (1 2 ··· k 0) [7, page 81].
+
+                                                                                                                                                                              4.2     The memberships M
+                                                                                                                                                                              Membership statements t : s are atoms built from a family of monadic predicates
+                                                                                                                                                                              _ : s (using a postfix notation) for each s ∈ S. In a functional module, M is
+                                                                                                                                                                              a collection of (possibly conditional) memberships t : s ⇐ c, where t is a term,
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              s ∈ S is a sort, and c is a sequence of membership statements ti : si and/or
+                                                                                                                                                                              equational goals ui = vi . According to [7, Section 4.3], such equational goals
+                                                                                                                                                                              may occur in three different variants:
+                                                                                                                                                                              1. ordinary equations u = v,
+                                                                                                                                                                              2. matching equations p := t (with p and t of the same kind or connected
+                                                                                                                                                                                 component [s]) and
+                                                                                                                                                                              3. abbreviated Boolean equations t, with t a term of the kind [Bool], abbrevi-
+                                                                                                                                                                                 ating the equation t = true.
+
+                                                                                                                                                                              4.3     The axioms B
+                                                                                                                                                                              In a functional module, B is a collection of (unconditional) equational axioms
+                                                                                                                                                                              satisfied by some (infix) binary operators ⊕ : s s → s in Σ for some s ∈ S. They
+                                                                                                                                                                              can be as follows:
+                                                                                                                                                                              1. associativity: x ⊕ (y ⊕ z) = (x ⊕ y) ⊕ z,
+                                                                                                                                                                              2. commutativity: x ⊕ y = y ⊕ x,
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                     5. MAUDE FUNCTIONAL MODULES AS EGTRSS                      7
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                               3. idempotency: x ⊕ x = x, and
+                                                                                                                                                                               4. (left/right) identity w.r.t. some term t: t ⊕ x = x / x ⊕ t = x.
+
+                                                                                                                                                                              Axioms in B are used to perform rewriting with E modulo B, as explained
+                                                                                                                                                                              in [10, Section 2.2]. These axioms are not explicitly written. Instead, they are
+                                                                                                                                                                              given to particular binary symbols as operator attributes assoc, comm, idem, and
+                                                                                                                                                                              (left/right) id: in the signature declaration [7, Section 4.4.1]. For instance
+
+                                                                                                                                                                                    op _+_ : Nat Nat -> Nat [assoc] .
+
+                                                                                                                                                                              could be used to define the addition operator as associative [7, page 54].
+
+
+                                                                                                                                                                              4.4     The equations E
+
+                                                                                                                                                                              In a functional module, E is a collection of (possibly conditional) equations
+                                                                                                                                                                              u = v ⇐ c, where
+
+                                                                                                                                                                               – u and v are terms of the same kind [46] (see also [7, Section 3.5]), which are
+                                                                                                                                                                                 often identified with a connected component [s] for some sort s and
+                                                                                                                                                                               – c is as in Section 4.2.
+
+                                                                                                                                                                              These equations are used as left-to-right rewrite rules u → v ⇐ c to evaluate
+                                                                                                                                                                              terms. Furthermore, such equations are sort decreasing, i.e., for all substitutions
+                                                                                                                                                                              σ ls(σ(u)) ≥ ls(σ(v)), where, given a term t, ls(t) is the least sort of t.
+
+                                                                                                                                                                              Remark 4 (Evaluation strategies and axioms). As written in Maude’s Manual,
+
+                                                                                                                                                                                    In the case of associative or commutative binary operators, (. . . ) men-
+                                                                                                                                                                                    tioning either argument [in evaluation strategies] implies both. [8, page
+                                                                                                                                                                                    61]
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              For instance, only strategies (1 2 0) and (0) make sense for _+_ above. Speci-
+                                                                                                                                                                              fying, e.g., (1 0) or (2 0) would be internally translated into (1 2 0).
+
+
+                                                                                                                                                                              5     Maude functional modules as EGTRSs
+
+                                                                                                                                                                              Given a functional module M = (Σ, M ∪B∪E), in this section we discuss how Σ,
+                                                                                                                                                                              M , B, and E can be allocated into an EGTRS RM = (FM , ΠM , µM , EM , HM , RM ).
+                                                                                                                                                                              We illustrate our technique with the functional module OvConsOS in [15, Figure
+                                                                                                                                                                              1] in Figure 2. Note that OvConsOS does not have a top sort, as Nat is not a
+                                                                                                                                                                              subsort of NatList or NatIList.
+
+
+                                                                                                                                                                              5.1     Encoding order-sorted signatures Σ
+
+                                                                                                                                                                               1. FM includes a function symbol f for each f ∈ Σw,s for some w ∈ S ∗ and
+                                                                                                                                                                                  s ∈ S. Overloaded symbols f ∈ Σw,s for different w ∈ S ∗ and s ∈ S boil
+                                                                                                                                                                                  down into a single f ∈ FM .
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              8      Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              fmod OvConsOS is
+                                                                                                                                                                               sorts Nat NatList NatIList .
+                                                                                                                                                                               subsort NatList < NatIList .
+                                                                                                                                                                               op 0 : -> Nat .
+                                                                                                                                                                               op s : Nat -> Nat .
+                                                                                                                                                                               op zeros : -> NatIList .
+                                                                                                                                                                               op nil : -> NatList .
+                                                                                                                                                                               op cons : Nat NatIList -> NatIList [strat (1 0)] .
+                                                                                                                                                                               op cons : Nat NatList -> NatList [strat (1 0)] .
+                                                                                                                                                                               op take : Nat NatIList -> NatList .
+                                                                                                                                                                               op length : NatList -> Nat .
+                                                                                                                                                                               vars M N : Nat .
+                                                                                                                                                                               var IL : NatIList .
+                                                                                                                                                                               var L : NatList .
+                                                                                                                                                                               eq zeros = cons(0,zeros) .
+                                                                                                                                                                               eq take(0,IL) = nil .
+                                                                                                                                                                               eq take(s(M),cons(N,IL)) = cons(N,take(M,IL)) .
+                                                                                                                                                                               eq length(nil) = 0 .
+                                                                                                                                                                               eq length(cons(N,L)) = s(length(L)) .
+                                                                                                                                                                              endfm
+
+
+                                                                                                                                                                                       Fig. 2. The Maude functional module OvConsOS in [15, Figure 1]
+
+
+                                                                                                                                                                              2. If abbreviated boolean equations are used in M, then a constant true is added
+                                                                                                                                                                                 to FM .
+                                                                                                                                                                              3. ΠM includes a monadic predicate Ps for each s ∈ S.
+                                                                                                                                                                              4. µM is given by µM (f ) = {i ∈ ϕ(f ) | i > 0}, i.e., collecting all positive
+                                                                                                                                                                                 integers occurring in the specification of the evaluation strategy ϕ(f ).
+                                                                                                                                                                              5. If s0 is not the top sort of S, then HM includes a clause Ps0 (x) ⇐ Ps (x) for
+                                                                                                                                                                                 each subsort statement s < s0 in Σ to represent the subsort relation in M.
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              6. If S is not a singleton, then for each ranked symbol f : s1 · · · sk → s in Σ such
+                                                                                                                                                                                 that s is not the top sort of S, HM includes a clause Ps (f (x1 , . . . , xk )) ⇐
+                                                                                                                                                                                 Ps1 (x1 ), . . . , Psk (xk ) where Psi (xi ) is included only if si is a non-top sort.
+                                                                                                                                                                              For instance, the following (overloaded) operator declarations in OvConsOS
+                                                                                                                                                                              op cons : Nat NatIList -> NatIList .
+                                                                                                                                                                              op cons : Nat NatList -> NatList .
+                                                                                                                                                                              are translated as the clauses
+                                                                                                                                                                              NatList(cons(N,L)) | Nat(N), NatList(L)
+                                                                                                                                                                              NatIList(cons(N,IL)) | Nat(N), NatIList(IL)
+                                                                                                                                                                              where Nat, NatList, and NatIList are the predicates Ps of the sorts.
+
+                                                                                                                                                                              5.2   Encoding memberships M
+                                                                                                                                                                              1. ΠM includes a binary predicate _ ↓ _ if ordinary equations are used in the
+                                                                                                                                                                                 conditional part of memberships.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                     5. MAUDE FUNCTIONAL MODULES AS EGTRSS                         9
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                               2. HM includes a clause Ps (t) ⇐ c0 for each membership t : s ⇐ c in M . Note
+                                                                                                                                                                                  that c may contain memberships and equations, as explained in Section 4.2.
+                                                                                                                                                                                  Then, c0 is obtained from c by
+                                                                                                                                                                                  (a) adding atoms Ps (x) for each variable x of a non-top sort s occurring in
+                                                                                                                                                                                      some term of the memberhip;
+                                                                                                                                                                                  (b) replacing membership statements t0 : s0 in c, for some terms t0 and sorts
+                                                                                                                                                                                      s0 , by Ps0 (t0 );
+                                                                                                                                                                                  (c) replacing ordinary equational goals u = v in c, by u ↓ v;
+                                                                                                                                                                                  (d) replacing matching goals p := t in c, by t →∗ p; and
+                                                                                                                                                                                  (e) replacing abbreviated boolean equations t in c, by t →∗ true.
+                                                                                                                                                                               3. HM includes Horn clauses Ps (x) ⇐ x → y, Ps (y), where x and y are vari-
+                                                                                                                                                                                  ables, for each sort s ∈ S. This corresponds to the Subject reduction rules
+                                                                                                                                                                                  [11, Figure 4], guaranteeing that memberships are preserved under one-step
+                                                                                                                                                                                  rewriting.
+                                                                                                                                                                               4. HM includes a clause x ↓ y ⇐ x →∗ z, y →∗ z if ordinary equations are
+                                                                                                                                                                                  used in the conditional part of memberships.
+
+
+                                                                                                                                                                              5.3     Encoding axioms B
+
+                                                                                                                                                                              As discussed in item 4.3 of Section 4, axioms B in Maude functional modules are
+                                                                                                                                                                              introduced as attributes assoc, comm, etc., associated to binary operators f when
+                                                                                                                                                                              declared as part of the signature of a module. Let Bf be the set of equations
+                                                                                                                                                                              associated to all attributes for f according to the generic equations in items
+                                                                                                                                                                              (1)–(4) of Section 4. For instance, Bf = {f (x, f (y, z)) = S
+                                                                                                                                                                                                                                          f (f (x, y), z), f (x, y) =
+                                                                                                                                                                              f (y, x)} if f is assoc and comm only. In the following, B = f ∈Σ Bf . Accordingly,
+
+                                                                                                                                                                                    EM is B 0 ,
+
+                                                                                                                                                                              where B 0 is obtained as follows: each u = v ∈ B, with variables xi of sort si for
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              1 ≤ i ≤ n, becomes a possibly conditional equation u = v ⇐ c in B 0 , where, for
+                                                                                                                                                                              all 1 ≤ i ≤ n, c includes an atom Psi (xi ) if si is non-top sort of (S, ≤).
+                                                                                                                                                                              Remark 5 (Functional modules without axioms). Following Remark 1, the case
+                                                                                                                                                                              B = ∅, i.e., the functional module uses no axioms, is important in our setting
+                                                                                                                                                                              as it means that the obtained EGTRS RM can actually be seen as a GTRS
+                                                                                                                                                                              and methods for proving termination and confluence of GTRSs can be used
+                                                                                                                                                                              to investigate termination and confluence of the original functional modules by
+                                                                                                                                                                              using the corresponding tools: CONFident [25] to prove and disprove confluence;
+                                                                                                                                                                              and mu-term-gtrs [23] to prove and disprove termination.
+
+
+                                                                                                                                                                              5.4     Encoding equations E
+
+                                                                                                                                                                              Equations in E are explicit in Maude functional modules. Accordingly,
+
+                                                                                                                                                                               1. ΠM includes a binary predicate _ ↓ _ if ordinary equations are used in the
+                                                                                                                                                                                  conditional part of rules.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              10      Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              (VAR x)                                       (VAR x)
+                                                                                                                                                                              (HORN-CLAUSES                                 (HORN-CLAUSES
+                                                                                                                                                                                S(a)                                          S(a)
+                                                                                                                                                                                S(b)                                          S(b)
+                                                                                                                                                                                S(c)                                          S(c)
+                                                                                                                                                                                S(f(x)) | S(x)                                S(f(x)) | S(x)
+                                                                                                                                                                              )                                             )
+                                                                                                                                                                              (RULES                                        (RULES
+                                                                                                                                                                                a -> f(b)                                     f(b) -> a
+                                                                                                                                                                                b -> d                                        b -> d
+                                                                                                                                                                                c -> a                                        c -> a
+                                                                                                                                                                                c -> f(d)                                     c -> f(d)
+                                                                                                                                                                              )                                             )
+
+                                                                                                                                                                                   Fig. 3. GTRSs R and R0 for modules Example and ExampleBis in Figure 1
+
+
+                                                                                                                                                                               2. HM includes a clause x ↓ y ⇐ x →∗ z, y →∗ z if ordinary equations are
+                                                                                                                                                                                  used in the conditional part of rules.
+                                                                                                                                                                               3. RM = {u → v ⇐ c0 | u = v ⇐ c ∈ E}, where c0 is obtained from c as
+                                                                                                                                                                                  explained in item (2) of Section 5.2. This assumes that u ∈
+                                                                                                                                                                                                                                            / X.
+
+                                                                                                                                                                              For instance, the equations
+                                                                                                                                                                              eq zeros = cons(0,zeros) .
+                                                                                                                                                                              eq take(0,IL) = nil .
+                                                                                                                                                                              are translated into the following rules:
+                                                                                                                                                                              zeros -> cons(0,zeros)
+                                                                                                                                                                              take(0,IL) -> nil | NatIList(IL)
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              Example 2. The functional modules Example and ExampleBis in Figure 1 are
+                                                                                                                                                                              translated into the EGTRSs R and R0 in Figure 3. Confluence of R in Figure 3
+                                                                                                                                                                              is proved using CONFident [25]. Confluence of R0 is disproved by the tool.
+
+                                                                                                                                                                              Example 3. Figure 4 displays the GTRS that corresponds to the Maude func-
+                                                                                                                                                                              tional module OvConsOS in Figure 2. This GTRS is proved terminating by using
+                                                                                                                                                                              mu-term-gtrs. The system is proved non confluent using CONFident.
+
+                                                                                                                                                                              The non-confluence of the GTRS in Figure 4 is is due to the use of replacement
+                                                                                                                                                                              restrictions: note that µM (cons) = {1}, i.e., rewritings on the second argument
+                                                                                                                                                                              of cons are not possible. As discussed in [43, Section 4.2] and also in [32], the use
+                                                                                                                                                                              of replacement restrictions may hinder the ability of rewriting to join variable
+                                                                                                                                                                              peaks, with rules α : ` → r ⇐ c and α0 : `0 → r0 ⇐ c0 determining the situation
+                                                                                                                                                                              depicted in Figure 5, where `|p and `0 do not overlap, but the redex σ(`0 ) is
+                                                                                                                                                                              below a variable x occurring at an active position q in `, i.e., q ∈ Posµ (`). If
+                                                                                                                                                                              some of the positions of variables x in the right-hand side r are frozen, then
+                                                                                                                                                                              redexes σ(`0 ) at positions p0 which are below the position q 0 of variable x in r,
+                                                                                                                                                                              i.e., q 0 ≤ p0 , then the joinability of the ending terms σ(`)[σ(r)]p and σ(r) of the
+
+
+
+
+                                                                                     This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                         5. MAUDE FUNCTIONAL MODULES AS EGTRSS                                   11
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              (VAR M N L IL)
+                                                                                                                                                                              (REPLACEMENT-MAP
+                                                                                                                                                                               (cons 1)
+                                                                                                                                                                              )
+                                                                                                                                                                              (HORN-CLAUSES
+                                                                                                                                                                               NatIList(L) | NatList(L)
+                                                                                                                                                                               Nat(0)
+                                                                                                                                                                               Nat(s(N)) | Nat(N)
+                                                                                                                                                                               NatList(nil)
+                                                                                                                                                                               NatList(cons(N,L)) | Nat(N), NatList(L)
+                                                                                                                                                                               NatIList(zeros)
+                                                                                                                                                                               NatIList(cons(N,IL)) | Nat(N), NatIList(IL)
+                                                                                                                                                                               NatList(take(N,IL)) | Nat(N), NatIList(IL)
+                                                                                                                                                                               Nat(length(L)) | NatList(L)
+                                                                                                                                                                              )
+                                                                                                                                                                              (RULES
+                                                                                                                                                                               zeros -> cons(0,zeros)
+                                                                                                                                                                               take(0,IL) -> nil | NatIList(IL)
+                                                                                                                                                                               take(s(M),cons(N,IL)) -> cons(N,take(M,IL)) | Nat(M), Nat(N), NatIList(IL)
+                                                                                                                                                                               length(nil) -> 0
+                                                                                                                                                                               length(cons(N,L)) -> s(length(L)) | Nat(N), NatList(L)
+                                                                                                                                                                              )
+
+
+                                                                                                                                                                                           Fig. 4. The Maude module OvConsOS in Figure 2 as a GTRS
+
+
+                                                                                                                                                                              peak is uncertain. This is a frequent reason of non-confluence when replacement
+                                                                                                                                                                              restrictions are used. In particular, this situation affects the rule
+
+                                                                                                                                                                                 take(s(M),cons(N,IL)) -> cons(N,take(M,IL))
+                                                                                                                                                                                    | Nat(M), Nat(N), NatIList(IL)
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              where the occurrence of M in the left-hand side take(s(M),cons(N,IL)) of
+                                                                                                                                                                              the rule is active, but the occurrence of the variable in the right-hand side
+                                                                                                                                                                              cons(N,take(M,IL)) is frozen (due to µ(cons) = {1}). For instance, the fol-
+                                                                                                                                                                              lowing peak
+
+                                                                                                                                                                                                            take(s(length(nil)),cons(0,zeros))
+                                                                                                                                                                                                          1.1                                    Λ
+
+                                                                                                                                                                                                 r                                                           ,
+                                                                                                                                                                              take(s(0),cons(0,zeros))                                               cons(0,take(length(nil),zeros))
+
+
+                                                                                                                                                                              is not joinable as cons(0,take(length(nil),zeros)) is irreducible (due to
+                                                                                                                                                                              µ(cons) = {1}) and take(s(0),cons(0,zeros)) does not rewrite into it.
+
+                                                                                                                                                                              Example 4. Confluence of R in Figure 4 can be reinforced if rewritings on the
+                                                                                                                                                                              argument of s are also forbidden, i.e., if µ(s) = ∅. This corresponds to rewrite
+                                                                                                                                                                              the REPLACEMENT-MAP section in Figure 4 as follows
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              12        Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                                                                 σ(`)[σ(`0 )]p
+                                                                                                                                                                                                                                     µ
+                                                                                                                                                                                                                              q ∈ Posx (`)
+                                                                                                                                                                                                                       `
+                                                                                                                                                                                                                                  p ∈ Posµ (s)
+                                                                                                                                                                                                      0
+                                                                                                                                                                                        σ(`)[σ(r )]p                                                      σ(r)
+                                                                                                                                                                                                                     σ(`0 )
+                                                                                                                                                                                              `                                                            r
+
+                                                                                                                                                                                                          α0                                 α
+
+
+                                                                                                                                                                                            σ(r 0 )
+                                                                                                                                                                                                                                                 σ(`0 )          σ(`0 )
+
+
+
+
+                                                                                                                                                                                                               Fig. 5. Variable peak
+
+
+                                                                                                                                                                              (REPLACEMENT-MAP
+                                                                                                                                                                                (cons 1)
+                                                                                                                                                                                (s )
+                                                                                                                                                                              )
+                                                                                                                                                                              Then, CONFident proves confluence of such a revised GTRS. Note that, since
+                                                                                                                                                                              this new replacement map is more restrictive, the new GTRS is also terminating.
+
+                                                                                                                                                                              6      Related Work
+                                                                                                                                                                              As already mentioned in the introduction, in [15,11,13,14,38] sequences of trans-
+                                                                                                                                                                              formations of Maude programs into rewriting-based systems have been investi-
+                                                                                                                                                                              gated, in particular for proving operational termination of Maude programs, i.e.,
+                                                                                                                                                                              the absence of infinite proof trees associated to proofs of rewriting goals s → t or
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              s →∗ t [37]. The Maude termination Tool (MTT [12]) was an important fruit of
+                                                                                                                                                                              this effort. However, the use of transformations to encode sophisticated aspects
+                                                                                                                                                                              of Maude into the simple expressivity of TRSs has a price: the obtained systems
+                                                                                                                                                                              are often difficult to handle by confluence and termination tools for TRSs due
+                                                                                                                                                                              to the addition of “administrative” symbols which are not in the original Maude
+                                                                                                                                                                              program. For instance, as far as we know, the Maude functional module in Figure
+                                                                                                                                                                              2, which was the running example of [15], could never be handled by any termi-
+                                                                                                                                                                              nation tool before mu-term-gtrs, either for variants of TRSs, or dedicated to
+                                                                                                                                                                              Maude like MTT.1 As for confluence, the analyses in Examples 3 and 4 are new.
+
+                                                                                                                                                                              7      Conclusion
+                                                                                                                                                                              In this paper we propose new avenues to improve the situation sketched in the
+                                                                                                                                                                              previous section, as Examples 3 and 4 show. In our opinion, important aspects
+                                                                                                                                                                              that may bring such improvements are:
+                                                                                                                                                                              1
+                                                                                                                                                                                   See example LAZY-NAT-LIST in the benchmarks summarized in http://www.lcc.
+                                                                                                                                                                                   uma.es/~duran/MTT/mtt15/Samples/.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                                                        7. CONCLUSION            13
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                               1. Since EGTRSs boil down to GTRSs if the set of equations E is empty, the
+                                                                                                                                                                                  characterization of local confluence of GTRSs as joinability of two kind of
+                                                                                                                                                                                  conditional pairs (Conditional Critical Pairs, but also Conditional Variable
+                                                                                                                                                                                  Pairs) and the corresponding characterization of confluence of GTRS for
+                                                                                                                                                                                  terminating GTRSs via Newman’s Lemma, see [32, Section 7] has relaxed the
+                                                                                                                                                                                  requirements of termination properties in proofs of confluence of conditional
+                                                                                                                                                                                  systems, including Maude functional modules, from (variants of) operational
+                                                                                                                                                                                  termination (e.g., [2,4,29]) to termination (in the usual sense, i.e., the absence
+                                                                                                                                                                                  of infinite rewriting sequences t1 → t2 → · · · ). Operational termination is
+                                                                                                                                                                                  a stronger property, implying termination but not vice versa [40, Section 3].
+                                                                                                                                                                                  Still, operational termination is important for the practical use and execution
+                                                                                                                                                                                  of Maude programs [39].
+                                                                                                                                                                               2. The development of specific techniques [33,40,41,42] to deal with conditional
+                                                                                                                                                                                  rules when proving termination via dependency pairs, which is the stan-
+                                                                                                                                                                                  dard method to implement termination provers for rewriting-based systems
+                                                                                                                                                                                  [1,17,18,19,27].
+                                                                                                                                                                               3. The development of specific techniques [24,25,26,31,34,36,43] to deal with
+                                                                                                                                                                                  conditional rules when proving confluence (modulo).
+                                                                                                                                                                               4. The use of the aforementioned native results for GTRSs and EGTRSs when
+                                                                                                                                                                                  analyzing their confluence and termination to implement analysis tools like
+                                                                                                                                                                                  CONFident [25], mu-term [22], and mu-term-gtrs [23].
+                                                                                                                                                                              Much work remains to be done, as Maude is a sophisticated programming lan-
+                                                                                                                                                                              guage with a competitive implementation which often leads to practical solutions
+                                                                                                                                                                              which are difficult to model in simple theoretical frameworks as EGTRSs. For
+                                                                                                                                                                              instance:
+                                                                                                                                                                               1. The computation of B-equivalence classes in functional modules often ne-
+                                                                                                                                                                                  glects the specification of evaluation strategies for symbols ⊕ declared asso-
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                                  ciative.
+                                                                                                                                                                               2. E is treated in Maude as a list (rather than set) of equations.
+                                                                                                                                                                               3. The use of some axioms (e.g., idempotency) in B in the evaluation of ordinary
+                                                                                                                                                                                  equations in the conditions of rules by joinability using → ~ E/B does not fit
+                                                                                                                                                                                  the theoretical expectations.
+                                                                                                                                                                              Thus, in our setting, an important topic for future research is identifying con-
+                                                                                                                                                                              ditions on Maude functional modules guaranteeing that the translation into an
+                                                                                                                                                                              EGTRS faithfully captures its computational behavior. Another important topic
+                                                                                                                                                                              of future work is proving the correctness and completeness of the syntactic trans-
+                                                                                                                                                                              lations from Maude functional modules to EGTRSs developed here.
+                                                                                                                                                                                  Considering the more general Maude System Modules [7, Chapter 6] is of
+                                                                                                                                                                              course a next important step. Each of such modules embed a functional module,
+                                                                                                                                                                              but also permits the explicit specification of a set of conditional rules R which are
+                                                                                                                                                                              used in a different layer of computation together with the rules derived from the
+                                                                                                                                                                              equational component E of the functional module. Thus, the treatment of system
+                                                                                                                                                                              modules will benefit from an appropriate clarification of the aforementioned
+                                                                                                                                                                              shortcomings concerning functional modules.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              14      Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              Acknowledgements. I thank Paco Durán, Santiago Escobar, José Meseguer, and
+                                                                                                                                                                              Julia Sapiña for interesting discussions about the topics of this paper. Special
+                                                                                                                                                                              thanks go to Julia for her work on Example 1. I also thank Rubén Rubio for his
+                                                                                                                                                                              help regarding the interaction between operator attributes and strategy annota-
+                                                                                                                                                                              tions in Maude.
+
+
+                                                                                                                                                                              References
+
+                                                                                                                                                                               1. Thomas Arts and Jürgen Giesl. Termination of term rewriting using dependency
+                                                                                                                                                                                  pairs. Theor. Comput. Sci., 236(1-2):133–178, 2000.
+                                                                                                                                                                               2. Jürgen Avenhaus and Carlos Loría-Sáenz. On Conditional Rewrite Systems with
+                                                                                                                                                                                  Extra Variables and Deterministic Logic Programs. In Frank Pfenning, edi-
+                                                                                                                                                                                  tor, Logic Programming and Automated Reasoning, 5th International Conference,
+                                                                                                                                                                                  LPAR’94, Proceedings, volume 822 of Lecture Notes in Computer Science, pages
+                                                                                                                                                                                  215–229. Springer, 1994.
+                                                                                                                                                                               3. Franz Baader and Tobias Nipkow. Term Rewriting and All That. Cambridge
+                                                                                                                                                                                  University Press, 1998.
+                                                                                                                                                                               4. Adel Bouhoula, Jean-Pierre Jouannaud, and José Meseguer. Specification and
+                                                                                                                                                                                  proof in membership equational logic. Theor. Comput. Sci., 236(1-2):35–132, 2000.
+                                                                                                                                                                               5. Chin-Liang Chang and Richard C. T. Lee. Symbolic logic and mechanical theorem
+                                                                                                                                                                                  proving. Computer science classics. Academic Press, 1973.
+                                                                                                                                                                               6. Manuel Clavel, Francisco Durán, Steven Eker, Patrick Lincoln, Narciso Martí-Oliet,
+                                                                                                                                                                                  José Meseguer, and Jose F. Quesada. Maude: specification and programming in
+                                                                                                                                                                                  rewriting logic. Theor. Comput. Sci., 285(2):187–243, 2002.
+                                                                                                                                                                               7. Manuel Clavel, Francisco Durán, Steven Eker, Patrick Lincoln, Narciso Martí-Oliet,
+                                                                                                                                                                                  José Meseguer, and Carolyn L. Talcott. All About Maude - A High-Performance
+                                                                                                                                                                                  Logical Framework, How to Specify, Program and Verify Systems in Rewriting
+                                                                                                                                                                                  Logic, volume 4350 of Lecture Notes in Computer Science. Springer, 2007.
+                                                                                                                                                                               8. Manuel Clavel, Francisco Durán, Steven Eker, Santiago Escobar, Patrick Lincoln,
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                                  Narciso Martí-Oliet, José Meseguer, Rubén Rubio, and Carolyn Talcott. Maude
+                                                                                                                                                                                  Manual v3.5.1, 7 2025.
+                                                                                                                                                                               9. Brian A. Davey and Hilary A. Priestley. Introduction to Latices and Order. Cam-
+                                                                                                                                                                                  bridge University Press, 1990.
+                                                                                                                                                                              10. Francisco Durán, Steven Eker, Santiago Escobar, Narciso Martí-Oliet, José
+                                                                                                                                                                                  Meseguer, Rubén Rubio, and Carolyn L. Talcott. Programming and symbolic
+                                                                                                                                                                                  computation in Maude. J. Log. Algebr. Meth. Program., 110, 2020.
+                                                                                                                                                                              11. Francisco Durán, Salvador Lucas, Claude Marché, José Meseguer, and Xavier Ur-
+                                                                                                                                                                                  bain. Proving operational termination of membership equational programs. High.
+                                                                                                                                                                                  Order Symb. Comput., 21(1-2):59–88, 2008.
+                                                                                                                                                                              12. Francisco Durán, Salvador Lucas, and José Meseguer. MTT: The Maude Termina-
+                                                                                                                                                                                  tion Tool (System Description). In Alessandro Armando, Peter Baumgartner, and
+                                                                                                                                                                                  Gilles Dowek, editors, Automated Reasoning, 4th International Joint Conference,
+                                                                                                                                                                                  IJCAR 2008, Sydney, Australia, August 12-15, 2008, Proceedings, volume 5195 of
+                                                                                                                                                                                  Lecture Notes in Computer Science, pages 313–319. Springer, 2008.
+                                                                                                                                                                              13. Francisco Durán, Salvador Lucas, and José Meseguer. Methods for Proving Ter-
+                                                                                                                                                                                  mination of Rewriting-based Programming Languages by Transformation. Electr.
+                                                                                                                                                                                  Notes Theor. Comput. Sci., 248:93–113, 2009.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                                                        7. CONCLUSION           15
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              14. Francisco Durán, Salvador Lucas, and José Meseguer. Termination Modulo Com-
+                                                                                                                                                                                  binations of Equational Theories. In Silvio Ghilardi and Roberto Sebastiani, edi-
+                                                                                                                                                                                  tors, Frontiers of Combining Systems, 7th International Symposium, FroCoS 2009,
+                                                                                                                                                                                  Trento, Italy, September 16-18, 2009. Proceedings, volume 5749 of Lecture Notes
+                                                                                                                                                                                  in Computer Science, pages 246–262. Springer, 2009.
+                                                                                                                                                                              15. Francisco Durán, Salvador Lucas, José Meseguer, Claude Marché, and Xavier Ur-
+                                                                                                                                                                                  bain. Proving termination of membership equational programs. In Nevin Heintze
+                                                                                                                                                                                  and Peter Sestoft, editors, Proceedings of the 2004 ACM SIGPLAN Workshop on
+                                                                                                                                                                                  Partial Evaluation and Semantics-based Program Manipulation, 2004, pages 147–
+                                                                                                                                                                                  158. ACM, 2004.
+                                                                                                                                                                              16. Melvin Fitting. First-Order Logic and Automated Theorem Proving, Second Edi-
+                                                                                                                                                                                  tion. Graduate Texts in Computer Science. Springer, 1996.
+                                                                                                                                                                              17. Jürgen Giesl, Peter Schneider-Kamp, and René Thiemann. Automatic Termina-
+                                                                                                                                                                                  tion Proofs in the Dependency Pair Framework. In Ulrich Furbach and Natarajan
+                                                                                                                                                                                  Shankar, editors, Automated Reasoning, Third International Joint Conference, IJ-
+                                                                                                                                                                                  CAR 2006, Seattle, WA, USA, August 17-20, 2006, Proceedings, volume 4130 of
+                                                                                                                                                                                  Lecture Notes in Computer Science, pages 281–286. Springer, 2006.
+                                                                                                                                                                              18. Jürgen Giesl, René Thiemann, and Peter Schneider-Kamp. The Dependency Pair
+                                                                                                                                                                                  Framework: Combining Techniques for Automated Termination Proofs. In Franz
+                                                                                                                                                                                  Baader and Andrei Voronkov, editors, Logic for Programming, Artificial Intelli-
+                                                                                                                                                                                  gence, and Reasoning, 11th International Conference, LPAR 2004, Proceedings,
+                                                                                                                                                                                  volume 3452 of Lecture Notes in Computer Science, pages 301–331. Springer, 2004.
+                                                                                                                                                                              19. Jürgen Giesl, René Thiemann, Peter Schneider-Kamp, and Stephan Falke. Mech-
+                                                                                                                                                                                  anizing and Improving Dependency Pairs. J. Autom. Reasoning, 37(3):155–203,
+                                                                                                                                                                                  2006.
+                                                                                                                                                                              20. Joseph A. Goguen and José Meseguer. Order-sorted algebra I: equational deduction
+                                                                                                                                                                                  for multiple inheritance, overloading, exceptions and partial operations. Theor.
+                                                                                                                                                                                  Comput. Sci., 105(2):217–273, 1992.
+                                                                                                                                                                              21. Joseph A. Goguen, Timothy Winkler, José Meseguer, Kokichi Futatsugi, and Jean-
+                                                                                                                                                                                  Pierre Jouannaud. Introducing obj. Software Engineering with OBJ: algebraic
+                                                                                                                                                                                  specification in action:169–236, 2000.
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                              22. Raúl Gutiérrez and Salvador Lucas. mu-term: Verify Termination Properties
+                                                                                                                                                                                  Automatically (System Description). In Nicolas Peltier and Viorica Sofronie-
+                                                                                                                                                                                  Stokkermans, editors, Automated Reasoning - 10th International Joint Conference,
+                                                                                                                                                                                  IJCAR 2020, Proceedings, Part II, volume 12167 of Lecture Notes in Computer
+                                                                                                                                                                                  Science, pages 436–447. Springer, 2020.
+                                                                                                                                                                              23. Raúl Gutiérrez and Salvador Lucas. mu-term-gtrs: A tool for proving termina-
+                                                                                                                                                                                  tion of Generalized Term Rewriting Systems. In Dieter Hofbauer and Johannes
+                                                                                                                                                                                  Waldmann, editors, 20th International Workshop on Termination, WST 2025,
+                                                                                                                                                                                  pages 73–78, 2025.
+                                                                                                                                                                              24. Raúl Gutiérrez, Salvador Lucas, and Miguel Vítores. Confluence of Conditional
+                                                                                                                                                                                  Rewriting in Logic Form. In Mikołaj Bojańczy and Chandra Chekuri, editors,
+                                                                                                                                                                                  41st IARCS Annual Conference on Foundations of Software Technology and The-
+                                                                                                                                                                                  oretical Computer Science (FSTTCS 2021), volume 213 of Leibniz International
+                                                                                                                                                                                  Proceedings in Informatics (LIPIcs), pages 44:1–44:18, 2021.
+                                                                                                                                                                              25. Raúl Gutiérrez, Salvador Lucas, and Miguel Vítores. Proving Confluence in the
+                                                                                                                                                                                  Confluence Framework with CONFident. Fundam. Informaticae, 192(2):167–217,
+                                                                                                                                                                                  2024.
+                                                                                                                                                                              26. Raúl Gutiérrez, Miguel Vítores, and Salvador Lucas. Confluence Framework: Prov-
+                                                                                                                                                                                  ing Confluence with CONFident. In Alicia Villanueva, editor, Logic-Based Program
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                              16      Salvador Lucas
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                                  Synthesis and Transformation - 32nd International Symposium, LOPSTR 2022,
+                                                                                                                                                                                  Proceedings, volume 13474 of Lecture Notes in Computer Science, pages 24–43.
+                                                                                                                                                                                  Springer, 2022.
+                                                                                                                                                                              27. Nao Hirokawa and Aart Middeldorp. Dependency Pairs Revisited. In Vincent
+                                                                                                                                                                                  van Oostrom, editor, Rewriting Techniques and Applications, 15th International
+                                                                                                                                                                                  Conference, RTA 2004, Aachen, Germany, June 3-5, 2004, Proceedings, volume
+                                                                                                                                                                                  3091 of Lecture Notes in Computer Science, pages 249–268. Springer, 2004.
+                                                                                                                                                                              28. Jean-Pierre Jouannaud. Confluent and Coherent Equational Term Rewriting Sys-
+                                                                                                                                                                                  tems: Application to Proofs in Abstract Data Types. In Giorgio Ausiello and
+                                                                                                                                                                                  Marco Protasi, editors, CAAP’83, Trees in Algebra and Programming, 8th Col-
+                                                                                                                                                                                  loquium, Proceedings, volume 159 of Lecture Notes in Computer Science, pages
+                                                                                                                                                                                  269–283. Springer, 1983.
+                                                                                                                                                                              29. Stéphane Kaplan. Simplifying Conditional Term Rewriting Systems: Unification,
+                                                                                                                                                                                  Termination and Confluence. J. Symb. Comput., 4(3):295–334, 1987.
+                                                                                                                                                                              30. Salvador Lucas. Context-sensitive Rewriting. ACM Comput. Surv., 53(4):78:1–
+                                                                                                                                                                                  78:36, 2020.
+                                                                                                                                                                              31. Salvador Lucas. Confluence of Conditional Rewriting Modulo. In Aniello Mu-
+                                                                                                                                                                                  rano and Alexandra Silva, editors, 32nd EACSL Annual Conference on Computer
+                                                                                                                                                                                  Science Logic (CSL 2024), volume 288 of Leibniz International Proceedings in In-
+                                                                                                                                                                                  formatics (LIPIcs), pages 37:1–37:21, Dagstuhl, Germany, 2024. Schloss Dagstuhl
+                                                                                                                                                                                  – Leibniz-Zentrum für Informatik.
+                                                                                                                                                                              32. Salvador Lucas. Local confluence of conditional and generalized term rewriting
+                                                                                                                                                                                  systems. Journal of Logical and Algebraic Methods in Programming, 136:paper
+                                                                                                                                                                                  100926, pages 1–23, 2024.
+                                                                                                                                                                              33. Salvador Lucas. Termination of Generalized Term Rewriting Systems. In Jakob
+                                                                                                                                                                                  Rehof, editor, 9th International Conference on Formal Structures for Computa-
+                                                                                                                                                                                  tion and Deduction (FSCD 2024), volume 299 of Leibniz International Proceed-
+                                                                                                                                                                                  ings in Informatics (LIPIcs), pages 29:1–29:18, Dagstuhl, Germany, 2024. Schloss
+                                                                                                                                                                                  Dagstuhl – Leibniz-Zentrum für Informatik.
+                                                                                                                                                                              34. Salvador Lucas. Confluence of Almost Parallel-Closed Generalized Term Rewriting
+                                                                                                                                                                                  Systems. In Clark Barrett and Uwe Waldmann, editors, Automated Deduction -
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+                                                                                                                                                                                  CADE 30 - 30th International Conference on Automated Deduction, Proceedings,
+                                                                                                                                                                                  volume 15493 of Lecture Notes in Artificial Intelligence, pages 187–206. Springer
+                                                                                                                                                                                  Nature Switzerland, 2025.
+                                                                                                                                                                              35. Salvador Lucas. Semantic Properties of Computations Defined by Elemen-
+                                                                                                                                                                                  tary Inference Systems. Electronic Proceedings in Theoretical Computer Science,
+                                                                                                                                                                                  434:10–26, October 2025.
+                                                                                                                                                                              36. Salvador Lucas.       Confluence of conditional rewriting modulo.           CoRR,
+                                                                                                                                                                                  abs/2504.01847v3, 2026.
+                                                                                                                                                                              37. Salvador Lucas, Claude Marché, and José Meseguer. Operational termination of
+                                                                                                                                                                                  conditional term rewriting systems. Inf. Process. Lett., 95(4):446–453, 2005.
+                                                                                                                                                                              38. Salvador Lucas and José Meseguer. Operational Termination of Membership
+                                                                                                                                                                                  Equational Programs: the Order-Sorted Way. Electr. Notes Theor. Comput. Sci.,
+                                                                                                                                                                                  238(3):207–225, 2009.
+                                                                                                                                                                              39. Salvador Lucas and José Meseguer. Normal forms and normal theories in condi-
+                                                                                                                                                                                  tional rewriting. J. Log. Algebr. Meth. Program., 85(1):67–97, 2016.
+                                                                                                                                                                              40. Salvador Lucas and José Meseguer. Dependency pairs for proving termination
+                                                                                                                                                                                  properties of conditional term rewriting systems. J. Log. Algebr. Meth. Program.,
+                                                                                                                                                                                  86(1):236–268, 2017.
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+                                                                                                                                                                                                                                         7. CONCLUSION            17
+
+
+
+
+Lucas, S.: Maude Specifications as Equational Generalized Term Rewriting Systems: Functional Modules. In: Sáenz-Pérez, F. (ed.) Actas de las XXV Jornadas de Programación y
+                                                                                                                                                                              41. Salvador Lucas, José Meseguer, and Raúl Gutiérrez. The 2D Dependency Pair
+                                                                                                                                                                                  Framework for conditional rewrite systems. Part I: Definition and basic processors.
+                                                                                                                                                                                  J. Comput. Syst. Sci., 96:74–106, 2018.
+                                                                                                                                                                              42. Salvador Lucas, José Meseguer, and Raúl Gutiérrez. The 2D Dependency Pair
+                                                                                                                                                                                  Framework for Conditional Rewrite Systems. Part II: Advanced Processors and
+                                                                                                                                                                                  Implementation Techniques. J. Autom. Reasoning, 64(8):1611–1662, 2020.
+                                                                                                                                                                              43. Salvador Lucas, Miguel Vítores, and Raúl Gutiérrez. Proving and disproving con-
+                                                                                                                                                                                  fluence of context-sensitive rewriting. Journal of Logical and Algebraic Methods in
+                                                                                                                                                                                  Programming, 126:100749, 2022.
+                                                                                                                                                                              44. Elliott Mendelson. Introduction to mathematical logic (4. ed.). Chapman and Hall,
+                                                                                                                                                                                  1997.
+                                                                                                                                                                              45. José Meseguer. Conditional rewriting logic as a unified model of concurrency.
+                                                                                                                                                                                  Theor. Comput. Sci., 96(1):73–155, 1992.
+                                                                                                                                                                              46. José Meseguer. Membership algebra as a logical framework for equational specifica-
+                                                                                                                                                                                  tion. In Francesco Parisi-Presicce, editor, Recent Trends in Algebraic Development
+                                                                                                                                                                                  Techniques, 12th International Workshop, WADT’97, Selected Papers, volume 1376
+                                                                                                                                                                                  of Lecture Notes in Computer Science, pages 18–61. Springer, 1997.
+                                                                                                                                                                              47. José Meseguer. Twenty years of rewriting logic. J. Log. Algebr. Program., 81(7-
+                                                                                                                                                                                  8):721–781, 2012.
+                                                                                                                                                                              48. Enno Ohlebusch. Advanced Topics in Term Rewriting. Springer, 2002.
+                                                                                                                                                                              49. Dag Prawitz. Natural deduction. A proof theoretical study. Stockholm Studies in
+                                                                                                                                                                                  Philosophy. Almqvist & Wiksell, 1965.
+
+
+
+
+Lenguajes (PROLE 2026). Sistedes (2026). https://hdl.handle.net/11705/PROLE/2026/10
+
+
+
+
+                                                         This work is licensed under a Creative Commons “Attribution-NonCommercial-NoDerivatives 4.0 International” license.
+

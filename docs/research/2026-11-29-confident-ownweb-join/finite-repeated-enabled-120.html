@@ -1,0 +1,356 @@
+NO
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(start)
+(bad)
+(d)
+(e)
+(fSNonEmpty)
+(good)
+(pair 1, 2)
+)
+(RULES
+start -&gt; bad
+start -&gt; good | pair(d,d) -&gt;*&lt;- pair(d,d)
+start -&gt; good | pair(d,d) -&gt;*&lt;- pair(e,e)
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Clean CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+(good)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+CRule InfChecker Info:
+start -&gt; bad
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+start -&gt; good
+Rule remains
+Proof:
+NO_CONDS
+
+CRule InfChecker Info:
+start -&gt; good | pair(d,d) -&gt;*&lt;- pair(e,e)
+Rule deleted
+Proof:
+YES
+
+Problem 1: 
+
+Infeasibility Problem:
+[(VAR v0 v0)
+(STRATEGY CONTEXTSENSITIVE
+(start)
+(bad)
+(d)
+(e)
+(fSNonEmpty)
+(good)
+(pair 1 2)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+start -&gt; good | pair(d,d) -&gt;*&lt;- pair(e,e)
+)
+
+
+]
+
+Infeasibility Conditions:
+pair(d,d) -&gt;*&lt;- pair(e,e)
+
+Problem 1: 
+
+Obtaining a model using Mace4:
+
+ -&gt; Usable Rules:
+Empty
+
+ -&gt; Mace4 Output:
+============================== Mace4 =================================
+Mace4 (64) version 2009-11A, November 2009.
+Process 4173027 was started by www-data on zenon,
+Sun Nov 29 05:43:26 2026
+The command was "./mace4 -c -f /tmp/mace44173013-2.in".
+============================== end of head ===========================
+
+============================== INPUT =================================
+
+% Reading from file /tmp/mace44173013-2.in
+
+assign(max_seconds,20).
+
+formulas(assumptions).
+-&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence).
+-&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence).
+-&gt;*(x,x) # label(reflexivity).
+-&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity).
+-&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability).
+end_of_list.
+
+formulas(goals).
+-&gt;*&lt;-(pair(d,d),pair(e,e)) # label(goal).
+end_of_list.
+
+============================== end of input ==========================
+
+============================== PROCESS NON-CLAUSAL FORMULAS ==========
+
+% Formulas that are not ordinary clauses:
+1 -&gt;(x1,y) -&gt; -&gt;(pair(x1,x2),pair(y,x2)) # label(congruence) # label(non_clause).  [assumption].
+2 -&gt;(x2,y) -&gt; -&gt;(pair(x1,x2),pair(x1,y)) # label(congruence) # label(non_clause).  [assumption].
+3 -&gt;(x,y) & -&gt;*(y,z) -&gt; -&gt;*(x,z) # label(transitivity) # label(non_clause).  [assumption].
+4 -&gt;*(x,y) & -&gt;*(z,y) -&gt; -&gt;*&lt;-(x,z) # label(joinability) # label(non_clause).  [assumption].
+5 -&gt;*&lt;-(pair(d,d),pair(e,e)) # label(goal) # label(non_clause) # label(goal).  [goal].
+
+============================== end of process non-clausal formulas ===
+
+============================== CLAUSES FOR SEARCH ====================
+
+formulas(mace4_clauses).
+--&gt;(x,y) | -&gt;(pair(x,z),pair(y,z)) # label(congruence).
+--&gt;(x,y) | -&gt;(pair(z,x),pair(z,y)) # label(congruence).
+-&gt;*(x,x) # label(reflexivity).
+--&gt;(x,y) | --&gt;*(y,z) | -&gt;*(x,z) # label(transitivity).
+--&gt;*(x,y) | --&gt;*(z,y) | -&gt;*&lt;-(x,z) # label(joinability).
+--&gt;*&lt;-(pair(d,d),pair(e,e)) # label(goal).
+end_of_list.
+
+============================== end of clauses for search =============
+
+% There are no natural numbers in the input.
+
+============================== DOMAIN SIZE 2 =========================
+
+============================== MODEL =================================
+
+interpretation( 2, [number=1, seconds=0], [
+
+        function(d, [ 0 ]),
+
+        function(e, [ 1 ]),
+
+        function(pair(_,_), [
+			   0, 0,
+			   0, 1 ]),
+
+        relation(-&gt;*(_,_), [
+			   1, 0,
+			   0, 1 ]),
+
+        relation(-&gt;(_,_), [
+			   0, 0,
+			   0, 0 ]),
+
+        relation(-&gt;*&lt;-(_,_), [
+			   1, 0,
+			   0, 1 ])
+]).
+
+============================== end of model ==========================
+
+============================== STATISTICS ============================
+
+For domain size 2.
+
+Current CPU time: 0.00 seconds (total CPU time: 0.00 seconds).
+Ground clauses: seen=35, kept=30.
+Selections=8, assignments=10, propagations=11, current_models=1.
+Rewrite_terms=44, rewrite_bools=43, indexes=8.
+Rules_from_neg_clauses=1, cross_offs=1.
+
+============================== end of statistics =====================
+
+User_CPU=0.00, System_CPU=0.00, Wall_clock=0.
+
+Exiting with 1 model.
+
+Process 4173027 exit (max_models) Sun Nov 29 05:43:26 2026
+The process finished Sun Nov 29 05:43:26 2026
+
+
+Mace4 cooked interpretation:
+
+% number = 1
+% seconds = 0
+
+% Interpretation of size 2
+
+d = 0.
+
+e = 1.
+
+pair(0,0) = 0.
+pair(0,1) = 0.
+pair(1,0) = 0.
+pair(1,1) = 1.
+
+  -&gt;*(0,0).
+- -&gt;*(0,1).
+- -&gt;*(1,0).
+  -&gt;*(1,1).
+
+- -&gt;(0,0).
+- -&gt;(0,1).
+- -&gt;(1,0).
+- -&gt;(1,1).
+
+  -&gt;*&lt;-(0,0).
+- -&gt;*&lt;-(0,1).
+- -&gt;*&lt;-(1,0).
+  -&gt;*&lt;-(1,1).
+
+
+The problem is infeasible.
+
+
+Problem 1: 
+
+Transform No Conds CTRS Procedure:
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+(good)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+(good)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+(good)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-&gt; Rules:
+ start -&gt; bad
+ start -&gt; good
+-&gt; Vars:
+
+
+-&gt; Rlps:
+ (rule: start -&gt; bad, id: 1, possubterms: start-&gt;[])
+ (rule: start -&gt; good, id: 2, possubterms: start-&gt;[])
+
+-&gt; Unifications:
+(R2 unifies with R1 at p: [], l: start, lp: start, sig: {}, l': start, r: good, r': bad)
+
+-&gt; Critical pairs info:
+&lt;bad,good&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+
+-&gt; Problem conclusions:
+ Left linear, Right linear, Linear
+ Not weakly orthogonal, Not almost orthogonal, Not orthogonal, Not weakly V-orthogonal
+ Not Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Maybe confluent
+
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(REPLACEMENT-MAP
+(start)
+(bad)
+(good)
+)
+(RULES
+start -&gt; bad
+start -&gt; good
+)
+
+
+
+Critical Pairs:
+&lt;bad,good&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Critical Pairs Distributor Processor:
+
+
+Problem 1: 
+Different Normal CP Terms Procedure:
+&lt;bad,good&gt;   =&gt;  Not trivial, Overlay, Proper, NW0, N1, Normal and not trivial cp
+
+The problem is not confluent.

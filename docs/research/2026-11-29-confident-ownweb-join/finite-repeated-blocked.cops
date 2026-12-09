@@ -1,0 +1,7 @@
+(CONDITIONTYPE JOIN)
+(VAR )
+(RULES
+  start -> bad
+  start -> good | pair(d,e) == pair(d,d)
+  start -> good | pair(d,e) == pair(e,e)
+)

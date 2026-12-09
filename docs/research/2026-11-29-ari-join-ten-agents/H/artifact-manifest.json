@@ -1,0 +1,37 @@
+{
+  "written_kst": "2026-11-29T15:59:20+09:00",
+  "independent_report_saved_before_new_agent_reports": true,
+  "files": [
+    {
+      "name": "report.md",
+      "bytes": 10194,
+      "sha256": "6946112f6046bee7eb18b5b1af73f5f275b219ed4c5965d8365cae4db18d07cc"
+    },
+    {
+      "name": "tensor-split-negative.ari",
+      "bytes": 169,
+      "sha256": "8b05b492f67ecbce9e44cce468201a9950880d464656d994ad8dca80cafa7fcc"
+    },
+    {
+      "name": "tensor-split-negative.cops",
+      "bytes": 111,
+      "sha256": "e993cfcbea5befd1318b710e6b680f91459fbb97cfb0b67368166e499dd5f9ee"
+    },
+    {
+      "name": "tensor-split-positive.ari",
+      "bytes": 180,
+      "sha256": "39c1b9a4a02aa6d55960da9b724730a79a98ec61670a650d3f1c6fc295f46fc4"
+    },
+    {
+      "name": "tensor-split-positive.cops",
+      "bytes": 120,
+      "sha256": "18759299cdbddd96d8d554b16de5f753ecf89e1c92d16905f1af9ed99ded441a"
+    },
+    {
+      "name": "tensor-split.source.json",
+      "bytes": 1345,
+      "sha256": "605302c31c8a1ff3c2244cb7ea8e086e319043f3583e110b73ba5cd860fcbebf"
+    }
+  ],
+  "external_checker_runs": []
+}

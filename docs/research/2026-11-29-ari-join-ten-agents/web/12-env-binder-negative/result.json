@@ -1,0 +1,31 @@
+{
+  "case": "env-binder-negative",
+  "source_path": "D/env-binder-negative.cops",
+  "label": "12-env-binder-negative",
+  "budget_s": 120,
+  "start_kst": "2026-11-29T15:58:01.265249+09:00",
+  "tool": "CONFident own web",
+  "form_label": "CONFident v1.0",
+  "executable_version": "unknown",
+  "url": "http://zenon.dsic.upv.es/cgi-bin/confident.cgi",
+  "policy": "UNVERIFIED-TOOL; target result only",
+  "cops_sha256": "1b69499d70625121f9846250c61a37f763a86b3a2a373d3accbe574477006764",
+  "ari_sha256": "02cef7a7a663b3b9c195d8a50f729a68630d0c8af6c60a49ed1aef1f0d671eaf",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 29 Nov 2026 06:58:01 GMT",
+    "Server": "Apache/2.4.58 (Ubuntu)",
+    "Vary": "Accept-Encoding",
+    "Connection": "close",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "text/html; charset=ISO-8859-1"
+  },
+  "first_line": "NO",
+  "verdict": "NO",
+  "join_echo": true,
+  "raw_sha256": "2d35eafbfae995276d0bf85402cf5414771d00cc5b62e74a567c267f102a4a3b",
+  "raw_bytes": 57211,
+  "explicit_timeout": false,
+  "end_kst": "2026-11-29T15:59:34.104137+09:00",
+  "wall_s": 92.839
+}

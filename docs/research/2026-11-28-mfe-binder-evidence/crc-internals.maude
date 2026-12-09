@@ -1,0 +1,15 @@
+load /root/spectec-core/spectec/tools/mfe/src/FM/full-maude351.maude
+load /root/spectec-core/spectec/tools/mfe/src/CRChC/crchc3u.maude
+set include BOOL off .
+fmod WITNESS is
+sort V .
+ops a b c d p q : -> V .
+var Y : V .
+ceq b = d if c = Y .
+ceq a = p if b = d .
+eq a = q .
+endfm
+red in CONFLUENCE-CHECK : crcCritPairs(upModule('WITNESS, true)) .
+red in CONFLUENCE-CHECK : preunfeasible(upModule('WITNESS, true), 'b.V = 'd.V) .
+red in CONFLUENCE-CHECK : confluenceCheck(upModule('WITNESS, true)) .
+quit

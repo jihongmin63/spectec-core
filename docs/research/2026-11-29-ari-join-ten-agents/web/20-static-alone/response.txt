@@ -1,0 +1,82 @@
+YES
+
+Problem 1: 
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(valid 1)
+(ec)
+(ed)
+(fSNonEmpty)
+(tt)
+)
+(RULES
+valid(ec) -> tt
+valid(ed) -> tt
+)
+
+
+
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Problem 1: 
+
+Problem 1: 
+
+Problem 1: 
+Not CS-TRS Procedure:
+R is not a CS-TRS
+
+Problem 1: 
+Linearity Procedure:
+Linear?
+YES
+
+Problem 1: 
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Confluence Problem:
+(VAR v0)
+(REPLACEMENT-MAP
+(valid 1)
+(tt)
+)
+(RULES
+valid(ec) -> tt
+valid(ed) -> tt
+)
+
+
+
+Linear:YES
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+Huet Levy Procedure:
+-> Rules:
+ valid(ec) -> tt
+ valid(ed) -> tt
+-> Vars:
+
+
+-> Rlps:
+ (rule: valid(ec) -> tt, id: 1, possubterms: valid(ec)->[], ec->[1])
+ (rule: valid(ed) -> tt, id: 2, possubterms: valid(ed)->[], ed->[1])
+
+-> Unifications:
+
+
+-> Critical pairs info:
+
+
+-> Problem conclusions:
+ Left linear, Right linear, Linear
+ Weakly orthogonal, Almost orthogonal, Orthogonal, Not weakly V-orthogonal
+ Huet-Levy confluent, Not Newman confluent
+ R is a TRS 
+ Confluent
+
+
+The problem is confluent.

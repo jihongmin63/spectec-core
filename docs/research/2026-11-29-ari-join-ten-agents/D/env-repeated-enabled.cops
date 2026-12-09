@@ -1,0 +1,10 @@
+(CONDITIONTYPE JOIN)
+(VAR rho)
+(RULES
+  accept(envd) -> tt
+  accept(enve) -> tt
+  value(envd) -> d
+  value(enve) -> e
+  start -> bad
+  start -> good | accept(rho) == tt, pair(d,d) == pair(value(rho),value(rho))
+)

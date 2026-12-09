@@ -1,0 +1,76 @@
+[
+  {
+    "file": "confident.html",
+    "url": "http://zenon.dsic.upv.es/confident/",
+    "checked_kst": "2026-11-29T13:57:30.049569+09:00",
+    "status": 200,
+    "final_url": "http://zenon.dsic.upv.es/confident/",
+    "bytes": 14117,
+    "sha256": "5c4022d1721e7b69ec98e3fb8008c0e975ef74e375607a401ee4bff41dd9715b"
+  },
+  {
+    "file": "co3.html",
+    "url": "https://www.lctrs.jp/tools/co3/",
+    "checked_kst": "2026-11-29T13:57:30.050380+09:00",
+    "status": 200,
+    "final_url": "https://www.lctrs.jp/tools/co3/",
+    "bytes": 18157,
+    "sha256": "168a5e746f6ec984a4952ec0e3b1a2baf92c530914daa9e2858a258fd03fa4c1"
+  },
+  {
+    "file": "co3-2026.pdf",
+    "url": "https://project-coco.uibk.ac.at/2026/participants/papers/CO3.pdf",
+    "checked_kst": "2026-11-29T13:57:30.050208+09:00",
+    "status": 200,
+    "final_url": "https://project-coco.uibk.ac.at/2026/participants/papers/CO3.pdf",
+    "bytes": 218277,
+    "sha256": "c2870a97b0150f0ee7397c7da4d2c40fb5cd69cf02542b89fd6d10c2612e133f",
+    "pdftotext_exit": 0
+  },
+  {
+    "file": "confident-2026.pdf",
+    "url": "https://project-coco.uibk.ac.at/2026/participants/papers/CONFident.pdf",
+    "checked_kst": "2026-11-29T13:57:30.049995+09:00",
+    "status": 200,
+    "final_url": "https://project-coco.uibk.ac.at/2026/participants/papers/CONFident.pdf",
+    "bytes": 204823,
+    "sha256": "78126ae90b2a370fddd14c838b9925675168f9380fd0e6ae0260cbc7765e5fc9",
+    "pdftotext_exit": 0
+  },
+  {
+    "file": "coco-instructions.txt",
+    "url": "https://project-coco.uibk.ac.at/2026/instructions.txt",
+    "checked_kst": "2026-11-29T13:57:30.435140+09:00",
+    "status": 200,
+    "final_url": "https://project-coco.uibk.ac.at/2026/instructions.txt",
+    "bytes": 2546,
+    "sha256": "32a7c4d521112a52cf9a9a7a8bcc5e886819716a7febf3c8d3aeb32c41a8ec33"
+  },
+  {
+    "file": "craris.html",
+    "url": "https://www.lctrs.jp/tools/craris/",
+    "checked_kst": "2026-11-29T13:57:30.709961+09:00",
+    "status": 200,
+    "final_url": "https://www.lctrs.jp/tools/craris/",
+    "bytes": 9425,
+    "sha256": "d05a2655286d483fd723b81e27d19814eb4a7baaec2f3391e48e4f48a98afd82"
+  },
+  {
+    "file": "acp.html",
+    "url": "https://www.nue.ie.niigata-u.ac.jp/tools/acp/",
+    "checked_kst": "2026-11-29T13:57:30.969470+09:00",
+    "status": 200,
+    "final_url": "https://www.nue.ie.niigata-u.ac.jp/tools/acp/",
+    "bytes": 677,
+    "sha256": "68a0e842e8b8371fb04fb7ea1a75645bc43d69f5d07278513968e95aec607266"
+  },
+  {
+    "file": "ariweb.html",
+    "url": "https://ari-web.uibk.ac.at/",
+    "checked_kst": "2026-11-29T13:57:31.601696+09:00",
+    "status": 200,
+    "final_url": "https://ari-web.uibk.ac.at/",
+    "bytes": 90119,
+    "sha256": "a7c34aa6274595dcfb361a7f81db43b9dd61e92097c5fa92faf3dad132f8e47c"
+  }
+]

@@ -1,0 +1,9 @@
+(CONDITIONTYPE JOIN)
+(VAR )
+(RULES
+  b -> d
+  c -> d
+  a -> p | b == c
+  a -> q
+  p -> q
+)

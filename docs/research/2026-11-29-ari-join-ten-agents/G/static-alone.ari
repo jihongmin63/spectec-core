@@ -1,0 +1,7 @@
+(format CTRS join)
+(fun ec 0)
+(fun ed 0)
+(fun valid 1)
+(fun tt 0)
+(rule (valid ec) tt)
+(rule (valid ed) tt)

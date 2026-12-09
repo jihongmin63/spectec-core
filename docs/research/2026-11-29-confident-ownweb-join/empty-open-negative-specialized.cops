@@ -1,0 +1,23 @@
+(CONDITIONTYPE JOIN)
+(VAR new u0 x)
+(RULES
+  idok(iz) -> tt
+  idok(isu(x)) -> tt | idok(x) == tt
+  isS(varS(x)) -> tt | idok(x) == tt
+  kind(varS(x)) -> tt | idok(x) == tt
+  isVal(varVal(x)) -> tt | idok(x) == tt
+  kind(varVal(x)) -> tt | idok(x) == tt
+  isVal(x) -> tt | isS(x) == tt
+  isVal(qf(u0)) -> tt | isS(u0) == tt
+  kind(qf(u0)) -> tt | kind(u0) == tt
+  isVal(qa) -> tt
+  kind(qa) -> tt
+  isVal(qb) -> tt
+  kind(qb) -> tt
+  step(qf(x),qa) -> tt | isS(x) == tt
+  step(qf(x),qb) -> tt | isS(x) == tt
+  step(qf(u0),qf(new)) -> tt | step(u0,new) == tt
+  run(qf(x)) -> run(qa) | isS(x) == tt
+  run(qf(x)) -> run(qb) | isS(x) == tt
+  run(qf(u0)) -> run(qf(new)) | step(u0,new) == tt
+)
