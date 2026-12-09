@@ -1,0 +1,114 @@
+{
+  "cutoff": "2026-12-06T13:45:52+09:00",
+  "recorded": 6120,
+  "unrecorded": 0,
+  "conflicts": [],
+  "time_field": "seconds",
+  "kinds": {
+    "function": {
+      "total": 795,
+      "proved": 690,
+      "unproved": 105,
+      "tool_counts": {
+        "aprove": {
+          "YES": 654,
+          "TIMEOUT": 133,
+          "RESOURCE_LIMIT": 2,
+          "MAYBE": 6
+        },
+        "natt": {
+          "YES": 573,
+          "TIMEOUT": 150,
+          "RESOURCE_LIMIT": 27,
+          "MAYBE": 38,
+          "ERROR": 7
+        },
+        "nattpp": {
+          "YES": 689,
+          "MAYBE": 96,
+          "RESOURCE_LIMIT": 9,
+          "TIMEOUT": 1
+        },
+        "muterm": {
+          "YES": 534,
+          "RESOURCE_LIMIT": 5,
+          "TIMEOUT": 256
+        },
+        "nti": {
+          "YES": 460,
+          "MAYBE": 320,
+          "TIMEOUT": 15
+        },
+        "mint": {
+          "YES": 553,
+          "TIMEOUT": 218,
+          "RESOURCE_LIMIT": 14,
+          "MAYBE": 10
+        }
+      },
+      "unproved_with_maybe": 95,
+      "unproved_without_maybe": 10,
+      "censored_timeouts": 10,
+      "untimed_empty": 0,
+      "at_seconds": {
+        "1": 489,
+        "10": 546,
+        "60": 606,
+        "300": 655,
+        "600": 677,
+        "1800": 690
+      }
+    },
+    "relation": {
+      "total": 225,
+      "proved": 28,
+      "unproved": 197,
+      "tool_counts": {
+        "aprove": {
+          "YES": 26,
+          "TIMEOUT": 198,
+          "DEGENERATE": 1
+        },
+        "natt": {
+          "YES": 12,
+          "TIMEOUT": 212,
+          "DEGENERATE": 1
+        },
+        "nattpp": {
+          "YES": 28,
+          "MAYBE": 95,
+          "RESOURCE_LIMIT": 101,
+          "DEGENERATE": 1
+        },
+        "muterm": {
+          "YES": 18,
+          "TIMEOUT": 206,
+          "DEGENERATE": 1
+        },
+        "nti": {
+          "YES": 12,
+          "MAYBE": 176,
+          "TIMEOUT": 36,
+          "DEGENERATE": 1
+        },
+        "mint": {
+          "YES": 17,
+          "TIMEOUT": 207,
+          "DEGENERATE": 1
+        }
+      },
+      "unproved_with_maybe": 194,
+      "unproved_without_maybe": 3,
+      "censored_timeouts": 2,
+      "untimed_empty": 1,
+      "at_seconds": {
+        "1": 13,
+        "10": 18,
+        "60": 19,
+        "300": 27,
+        "600": 28,
+        "1800": 28
+      }
+    }
+  }
+}

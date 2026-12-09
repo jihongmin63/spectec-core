@@ -1,7 +1,8 @@
-% One checker, two historical populations; segment widths count definitions.
+% One checker, one in-progress snapshot; segment widths count definitions.
 \begingroup
-\input{data/confluence-2026-08-11/outcome-data}
-\tikzset{verdict TIMEOUT/.style={fill=hInk!23}}
+\input{data/confluence-2026-12-07-204454/outcome-data}
+\tikzset{verdict Pending/.style={verdict Unrecorded},
+  verdict Inconclusive/.style={verdict Other}}
 \newcommand{\crcsegment}[3]{%
   \path[verdict #3] (#1,-.2) rectangle (#2,.2);%
 }
@@ -25,13 +26,8 @@
     \draw[verdict axis] ({\tick/100},-1.35) -- ++(0,-.08);
     \node[anchor=north,yshift=-2pt] at ({\tick/100},-1.43) {\tick\%};
   }
-  \node[anchor=north] at (.5,-1.95) {Fraction of all definitions in the historical population};
+  \node[anchor=north] at (.5,-1.95) {Fraction of all definitions of each kind};
 \end{tikzpicture}
 \par\smallskip
-{\scriptsize\color{hInk}%
-  \verdictkey{YES}{YES}\qquad
-  \verdictkey{NO}{NO (0)}\qquad
-  \verdictkey{MAYBE}{MAYBE (0)}\qquad
-  \verdictkey{TIMEOUT}{TIMEOUT}\qquad
-  \verdictkey{Unrecorded}{Unrecorded}}
+{\scriptsize\color{hInk}\crclegend}
 \endgroup

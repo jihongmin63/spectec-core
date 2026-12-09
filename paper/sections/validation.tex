@@ -1,36 +1,56 @@
 \subsection{Execution Agreement}
 \label{sec:validation}
 
-Execution validation requires agreement among the SpecTecX interpreter,
-the order-sorted CTRS, and the unsorted TRS across the same P4 test corpus.
-Maude runs both generated systems at the interpreter's specification
-revision. All executions must agree on success/rejection and, when successful,
-values, after normalizing generated names and map-entry order.
-Timeouts and errors leave tests unresolved.
+Execution validation compares the SpecTecX interpreter, the order-sorted
+CTRS, and the unsorted TRS at the same specification revision.
 The test corpus comprises programs from \path{p4_16_samples} and
 \path{p4_16_errors} under \path{spectec/testdata/interp/p4/p4c/}.
-Agreement is required for every tested program (Table~\ref{tab:validation}).
+We report successful-value agreement and ordinary-rejection agreement
+separately (Table~\ref{tab:validation}).
+
+For successful interpreter executions, we compare the CTRS result and
+a replay-validated TRS result with the interpreter's value, after
+normalizing generated names and map-entry order. A TRS witness must start
+from the encoded input and replay against the exact exported rules,
+ending in a valid constructor normal form. A matching witness establishes
+reachability of that value, not uniqueness; unfinished exploration does
+not invalidate the witness. Any observed different value is recorded as
+a disagreement, even if a matching value is also reachable.
+
+For interpreter-rejected inputs, rejection agreement requires a CTRS
+rejection and evidence excluding successful TRS alternatives, such as
+exhaustive exploration or a checked rejection certificate. A stuck helper
+or a failed branch does not establish rejection. Without decisive evidence,
+timeouts and execution errors leave the corresponding check unresolved.
+Inputs are grouped by interpreter success or ordinary rejection;
+unresolved checks remain in their group and do not count as agreements.
+Interpreter timeouts and execution errors are reported separately as
+unresolved, not classified as ordinary rejections.
 
 % Populate counts only from a joint, per-program record for the interpreter,
 % structural CTRS, and unsorted TRS at the same specification revision.
-% Outcome agreement includes ordinary rejection but excludes timeouts and
-% execution errors. Value checks require successful executions in all three.
+% Keep interpreter-success and ordinary-rejection populations separate.
+% Success checks require a CTRS value and a replay-validated, decoded TRS value;
+% MATCH_FOUND with incomplete search proves existence, not result uniqueness.
+% Rejection checks require absence-of-success evidence, not one stuck trace.
+% TODO: Establish rejection evidence independently of successful trace replay.
+% Report unresolved counts; never count TIMEOUT or an execution error as rejection.
 % Current pairwise/native or historical IL runs do not establish these counts.
-% TRS execution exists on feat/rewrite-trs-run (a555fdcf); its presence and
-% completed execution must be established for the chosen validation snapshot.
+% TRS execution exists in .worktrees/rewrite-trs-run, new-rewrite (22d2822841d3),
+% originating from feat/rewrite-trs-run (a555fdcf). Joint validation remains pending.
 % SOURCE: canonicalization in maude/of_maude.ml; final joint run pending.
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Interpreter--CTRS--TRS agreement: outcomes on all tested programs,
-    values on jointly successful executions.}
+  \caption{Interpreter--CTRS--TRS agreement, separating successful values
+    from ordinary rejections.}
   \label{tab:validation}
   \begin{tabular}{@{}lcc@{}}
     \toprule
     Check & Programs checked & Programs agreeing \\
     \midrule
-    Success or rejection & \pending{count} & \pending{count} \\
-    Returned value & \pending{successful count} & \pending{count} \\
+    Successful values & \pending{count} & \pending{count} \\
+    Ordinary rejections & \pending{count} & \pending{count} \\
     \bottomrule
   \end{tabular}
 \end{table}

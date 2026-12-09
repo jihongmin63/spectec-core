@@ -6,7 +6,8 @@
   verdict YES/.style={fill=hProof},
   verdict NO/.style={fill=hRefute},
   verdict MAYBE/.style={fill=hInput},
-  verdict Other/.style={fill=hInk!23},
+  verdict TIMEOUT/.style={fill=hInk!23},
+  verdict Other/.style={fill=hInk!60},
   verdict Unrecorded/.style={fill=white},
   verdict outline/.style={draw=hInk!35,line width=.3pt},
   verdict axis/.style={draw=hInk!50,line width=.4pt},
@@ -27,8 +28,7 @@
 \newcommand{\verdictlegend}{%
   {\scriptsize\color{hInk}%
     \verdictkey{YES}{YES}\qquad
-    \verdictkey{NO}{NO (0)}\qquad
     \verdictkey{MAYBE}{MAYBE}\qquad
-    \verdictkey{Other}{Other}\qquad
-    \verdictkey{Unrecorded}{Unrecorded}}%
+    \verdictkey{TIMEOUT}{TIMEOUT}\qquad
+    \verdictkey{Other}{Other}}%
 }

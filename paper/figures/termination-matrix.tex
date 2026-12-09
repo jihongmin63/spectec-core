@@ -1,6 +1,6 @@
 % One column per definition, ordered by its set of proving checkers.
 \begingroup
-\input{data/2026-12-05-143657/proof-matrix-data}
+\input{data/2026-12-06-134552/proof-matrix-data}
 \newcommand{\matrixrun}[4]{%
   \path[verdict #4] (#2,{-#1-.36}) rectangle (#3,{-#1+.36});%
 }
@@ -29,9 +29,6 @@
 \begin{tikzpicture}[verdict figure,x=\matrixxunit,y=.31cm]
   \matrixpanel{\functionkind}{\functionmatrixcolumns}
     {\functionmatrixruns\functionmatrixgroups}{\functionmatrixcounts}{1,200,400,600,795}
-  \draw[hInput,line width=.65pt] (\unbnotposition,.4) -- (\unbnotposition,.85);
-  \node[anchor=south,font=\tiny,text=hInput] at (\unbnotposition,.95)
-    {\texttt{\$un\_bnot}};
   \begin{scope}[shift={(0,-9.1)}]
     \matrixpanel{\relationkind}{\relationmatrixcolumns}
       {\relationmatrixruns\relationmatrixgroups}{\relationmatrixcounts}{1,50,100,150,225}

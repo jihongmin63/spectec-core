@@ -1,13 +1,13 @@
 % Observed proof-time thresholds; each checker has an independent budget.
 \begingroup
 \newcommand{\coverageplots}[1]{%
-  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {data/2026-12-05-143657/coverage-#1.tsv};
-  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {data/2026-12-05-143657/coverage-#1.tsv};
+  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {data/2026-12-06-134552/coverage-#1.tsv};
+  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {data/2026-12-06-134552/coverage-#1.tsv};
 }
 \begin{tikzpicture}
   \begin{groupplot}[

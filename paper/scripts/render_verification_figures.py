@@ -16,7 +16,7 @@ import math
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
-DEFAULT_DATA = PAPER / 'data/2026-12-05-143657'
+DEFAULT_DATA = PAPER / 'data/2026-12-06-134552'
 TOOLS = ('aprove', 'natt', 'nattpp', 'muterm', 'nti', 'mint')
 KINDS = ('function', 'relation')
 NONPROOFS = {'MAYBE', 'TIMEOUT', 'RESOURCE_LIMIT', 'ERROR',
@@ -44,7 +44,7 @@ def write_tsv(path, fields, rows):
 
 
 def matrix_state(verdict):
-    if verdict in {'YES', 'NO', 'MAYBE', 'Unrecorded'}:
+    if verdict in {'YES', 'NO', 'MAYBE', 'TIMEOUT', 'Unrecorded'}:
         return verdict
     assert verdict in NONPROOFS, verdict
     return 'Other'
@@ -100,8 +100,6 @@ def main(data):
             s = d['symbol']
             matrix_rows.append(dict(kind=kind, position=position, symbol=s,
                                     proving_tools=','.join(proofs[s]), **verdicts[s]))
-            if s == '$un_bnot':
-                matrix_tex.append(rf'\def\unbnotposition{{{(position-.5)/total:.12f}}}')
         matrix_tex.append(rf'\def\{kind}matrixruns{{%')
         counts = {}
         for row_index, tool in enumerate(TOOLS):
@@ -209,7 +207,7 @@ def main(data):
             for k in KINDS] == [(95, 10), (194, 3)]
     assert [(report['kinds'][k]['censored_timeouts'], report['kinds'][k]['untimed_empty'])
             for k in KINDS] == [(10, 0), (2, 1)]
-    assert len(runs) == 6088 and report['unrecorded'] == 32
+    assert len(runs) == 6120 and report['unrecorded'] == 0
     write_tsv(data / 'proof-matrix-order.tsv',
               ['kind', 'position', 'symbol', 'proving_tools', *TOOLS], matrix_rows)
     write_tsv(data / 'fastest-proofs.tsv', list(proof_rows[0]), proof_rows)
@@ -218,7 +216,7 @@ def main(data):
     write_text(data / 'proof-size-time-data.tex', '\n'.join(points_tex) + '\n')
     write_text(data / 'verification-figures.json', json.dumps(report, indent=2) + '\n')
     print(f'Verified {len(runs)} records; 795 functions / 225 relations; '
-          '690 / 28 proved; 105 / 197 unproved; 32 unrecorded pairs; 0 conflicts.')
+          '690 / 28 proved; 105 / 197 unproved; 0 unrecorded pairs; 0 conflicts.')
 
 
 if __name__ == '__main__':

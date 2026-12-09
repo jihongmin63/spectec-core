@@ -3,13 +3,75 @@
 
 \subsection{From SpecTec to SpecTecX}
 \label{sec:background-spectec}
-We use SpecTecX to translate executable specifications based on SpecTec's
-common notation into CTRSs.
-SpecTec supports documents and execution through BNF and inference
-rules~\cite{youn2024spectec,lee2026p4spectec}; SpecTecX is an executable
-subset derived from P4-SpecTec~\cite{spectecx}.
-Elaboration and algorithmization produce AL with explicit bindings and
-iteration inputs and outputs; its interpreter supports execution validation.
+SpecTec provides a language and toolchain for writing mechanized language
+definitions in notation close to conventional semantics.
+Its specifications combine BNF-style syntax declarations, judgments defined
+by inference rules, and auxiliary functions.
+The same formal source supports specification documents and execution,
+as demonstrated for WebAssembly~\cite{youn2024spectec} and
+P4~\cite{lee2026p4spectec}.
+
+Figure~\ref{fig:spectec-typing} illustrates this notation with an excerpt
+from impty, the small imperative language used in
+Section~\ref{sec:translation}.
+The \texttt{syntax} declarations describe types and expressions;
+\texttt{relation} declares the form of a typing judgment, and
+\texttt{rule} gives one case of that judgment.
+The addition rule assigns \texttt{INT} to a sum when both operands have
+that type.
+The source places the conclusion first and introduces each premise with
+\verb|--|.
+Premises can invoke another judgment or test an expression with
+\texttt{if}; auxiliary computations are declared with \texttt{dec} and
+defined by \texttt{def} clauses, as with the environment lookup used in
+Section~\ref{sec:translation}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.9\linewidth}
+  \small
+\begin{verbatim}
+syntax type = INT | BOOL
+syntax expr = ... | expr '+' expr
+var e : expr
+
+relation Check_expr:
+  tenv |- expr : type
+  hint(input %0 %1)
+
+rule Check_expr/add:
+  tenv |- e_l '+' e_r : INT
+  -- Check_expr: tenv |- e_l : INT
+  -- Check_expr: tenv |- e_r : INT
+\end{verbatim}
+  \end{minipage}
+  \caption{Expression typing in impty's SpecTec specification.
+    The expression grammar is abbreviated and the environment declaration
+    is omitted.}
+  \Description{A relation Check_expr takes a typing environment and an
+    expression as inputs and returns a type. Its addition rule returns INT
+    when both operand-typing premises return INT.}
+  \label{fig:spectec-typing}
+\end{figure}
+
+Our translation uses the executable interpretation of rules developed in
+P4-SpecTec~\cite{lee2026p4spectec}.
+Input hints distinguish the arguments supplied to a relation from its
+outputs: \texttt{hint(input \%0 \%1)} above selects the environment and
+expression as inputs, leaving the type as output.
+Premises run in order, allowing a value obtained from one premise to be
+used in the next.
+An \texttt{otherwise} premise designates a fallback case, whose applicability
+depends on the failure of the ordinary rules.
+
+We use SpecTecX, an executable subset derived from
+P4-SpecTec~\cite{spectecx}, as the frontend for CTRS translation.
+Elaboration checks types and resolves source notation into an internal
+language (IL).
+Algorithmization then produces the algorithmic language (AL), making
+variable bindings, checks, and iteration inputs and outputs explicit.
+AL is the input to our translation, and its interpreter supplies the
+reference executions for validation.
 
 \subsection{Properties of Executable Specifications}
 \label{sec:background-metatheory}

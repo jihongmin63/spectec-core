@@ -1,17 +1,96 @@
 \section{Discussion}
 \label{sec:discussion}
 
-% TODO(discussion): Explain first-success selection and the optional rejection
-% of multiple successful ordinary rules, including equal outputs, versus
-% result consistency in the generated CTRS. Discuss success/failure/error
-% handling and the reason for choosing this analysis representation.
+% TODO(discussion): Explain optional rejection of multiple successful ordinary
+% rules, including equal outputs, versus CTRS result consistency; also discuss
+% success/failure/error handling and the choice of analysis representation.
 Our translation makes existing rewriting tools useful for finding
 specification bugs while leaving broader verification questions open.
 AL evaluates rules sequentially; the CTRS represents separate rules.
 Execution validation covers tested executions, leaving general AL
-correspondence open. Analysis also depends on representation choices.
-% TODO(discussion): Support the following provisional observation with the
-% finalized results in Section~\ref{sec:case-study}; revise it if needed.
-However, termination and confluence remain unproved for some larger systems
-within our analysis budget. Alternative translations may make these cases
-more tractable for the same tools.
+correspondence open. For example, two historical clauses of
+\texttt{\$write\_value\_from\_bits'} overlap at zero variable width.
+An added guard removes the overlap without changing the first-success
+interpreter behavior. We reported the overlap in
+issue~\href{https://github.com/kaist-plrg/p4-spectec/issues/168}{\#168}
+and corrected upstream by
+PR~\href{https://github.com/kaist-plrg/p4-spectec/pull/169}{\#169}.
+We treat this correction as addressing the difference between ordered
+execution and the analysis representation. Measured revision
+\texttt{2b913d6c} already contains the guard. This reported correction
+is part of the development history, while an execution defect under
+first-success semantics was not established. Its base CRC verdict
+remained \texttt{MAYBE} after the guard was added, so that
+verdict alone did not identify the overlap as its cause.
+% SOURCE: local correction cfe6ee8e; verification-notes.md's write_value
+% remeasurement; diagnosis/upstream-reports.json for author and merge evidence.
+
+\paragraph{Why proofs remain difficult.}
+Even small slices require more than direct subterm descent.
+In \texttt{init\_}, a guard excludes zero and an auxiliary rule binds
+the result of binary subtraction $n-1$ before the recursive call.
+The result's decrease must be established through the arithmetic rules.
+For prefix removal, the checker must connect a positive pattern length
+with the length of the result of \texttt{drop}. Text search instead
+increments an index, requiring its upper-bound guard to recover a
+decreasing measure. These are obligations visible in the exported
+rules, not measurements of time spent by individual proof processors.
+
+Large slices add extensive shared dependencies. \texttt{Program\_ok}
+expands from 28,845 CTRS rules to 38,746 TRS rules with 9,901 auxiliary
+symbols. Moreover, the exports for \texttt{\$cast\_op},
+\texttt{\$cast\_int}, and \texttt{\$default} are byte-identical
+2,186-rule TRSs. Thus, several unproved definitions can repeat the
+same proof problem and its cost; they need not represent independent
+defects.
+% SOURCE: frozen-translator exports under diagnosis/slices/;
+% cost-summary.json records rule counts and SHA-256 identities.
+
+The cost is concentrated in timeouts. Summing reported checker seconds
+over selected final attempts gives 912.1 hours, of which
+\texttt{TIMEOUT} accounts for 816.1 hours (89.5\%). In contrast,
+the median \texttt{MAYBE} takes 19.5 seconds for NaTT++ and
+13.1 seconds for NTI, versus 1,380.8 seconds for AProVE.
+These sums are neither CPU time nor sweep wall time; they exclude
+preprocessing, discarded attempts, and memory cancellations without
+reported checker seconds.
+
+Execution failures also limit interpretation. AProVE stderr records
+failures to invoke \texttt{yices} in 424 final attempts and internal
+out-of-memory errors in 205; these sets overlap and include some eventual
+\texttt{YES} results. We neither invalidate those proofs nor infer
+how many additional proofs a repaired environment would yield.
+The logs do not provide complete processor-level profiles, so we
+cannot attribute every timeout to proof-search complexity.
+% SOURCE: log-audit.json audits only the attempt selected by result.json;
+% environment failures do not replace the recorded checker verdicts.
+
+Exposing numeric and length measures or reusing proofs for identical
+inputs may improve tractability. Environment failures and incomplete
+processor logs prevent attributing every inconclusive outcome to the
+representation alone.
+
+Termination proofs apply to the exported TRSs.
+As discussed in Section~\ref{sec:automated-analysis}, an equality condition
+may compare two function calls that evaluate to the same value.
+The current exporter places one side in an auxiliary rule's pattern,
+which can block the continuation and hide recursive behavior.
+Thus, these proofs do not generally establish operational termination of
+the analysis CTRS or termination of the source specification.
+Preserving both sides' evaluation during export remains future work.
+
+A synthetic example reproduces this limitation with the frozen
+measurement executable. Let \texttt{identity} return its argument,
+\texttt{pair} duplicate it, and \texttt{loop(n)} call itself after
+binding \texttt{(n,n')} to \texttt{pair(n)} and checking
+\texttt{n' = identity(n)}. Both premises succeed and the source repeats
+the same call. The export instead places \texttt{identity(n)} inside
+an auxiliary rule's tuple pattern, blocking the continuation after
+\texttt{pair(n)} evaluates. NTI and NaTT++ prove the resulting TRS
+terminating. Replacing just the second premise by \texttt{n' = n}
+restores a cycle in the export, for which NTI returns \texttt{NO}.
+This is evidence about the exporter's correspondence failure; it is
+neither a P4 source defect nor a disagreement between checkers on the
+same TRS.
+% SOURCE: docs/research/2026-12-06-termination-diagnosis/equality-*-probe.*,
+% corresponding proof directories, and interpreter-identity.json.

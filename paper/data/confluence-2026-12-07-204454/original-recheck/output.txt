@@ -1,0 +1,112 @@
+==========================================
+erewrite in MFE : init .
+
+    Full Maude 3.5.1a Nov 12 2025
+
+    The Maude Formal Environment 3.0
+      Church-Rosser Checker 3t - Feb 14 2026
+      Coherence Checker 3t - Feb 14 2026
+      Sufficient Completeness Checker 2b - Feb 14 2026
+
+MFE> set include BOOL off
+MFE> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > Introduced module SPEC
+MFE> > The CRC has been set as current tool.
+MFE> Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in rule:
+crl $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) => or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =>
+    @X@0:BlockKind /\ blockKind:BlockKind => @X@0:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in rule:
+crl $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) => or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =>
+    @X@0:BlockKind /\ blockKind:BlockKind => @X@0:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Church-Rosser check for SPEC
+The following critical pairs must be proved joinable:
+  ccp SPEC62
+    or (eqcase-blockKind (eq (tag-blockKind (#blockKind#:BlockKind ),bd0 (bone
+    )),#blockKind#:BlockKind ,variant-blockKind-PARSER-0 ),eqcase-blockKind (eq
+    (tag-blockKind (#blockKind#:BlockKind ),bd1 (bone )),#blockKind#:BlockKind
+    ,variant-blockKind-CONTROL-0 ))
+    = or (eqcase-blockKind (eq (tag-blockKind (blockKind:BlockKind ),bd0 (bone
+    )),blockKind:BlockKind ,variant-blockKind-PARSER-0 ),eqcase-blockKind (eq (
+    tag-blockKind (blockKind:BlockKind ),bd1 (bone )),blockKind:BlockKind ,
+    variant-blockKind-CONTROL-0 ))
+    if field-blockTypingLayer-KIND (field-typingContext-BLOCK (TC:TypingContext
+    ))= blockKind:BlockKind /\ field-blockTypingLayer-KIND (
+    field-typingContext-BLOCK (TC:TypingContext ))= #blockKind#:BlockKind .
+The module is sort-decreasing.
+MFE> The ChC has been set as current tool.
+MFE> Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Warning: <automatic>: variable blockKind:BlockKind is used before it is bound
+    in equation:
+ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0),
+    eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if
+    field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) =
+    blockKind:BlockKind .
+Coherence checking of SPEC
+All critical pairs have been rewritten and no rewrite with rules can happen at
+    non-overlapping positions of equations left-hand sides.
+The sufficient-completeness , termination and Church-Rosser properties must
+    still be checked.
+MFE> > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > 

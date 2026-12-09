@@ -1,0 +1,135 @@
+{
+  "cutoff": "2026-12-06T13:45:52+09:00",
+  "progress_updated_at": "2026-12-06T00:44:56+09:00",
+  "state": "complete",
+  "completed": 6120,
+  "planned": 6120,
+  "remaining": 0,
+  "completion_percent": 100.0,
+  "outcomes": {
+    "DEGENERATE": 6,
+    "YES": 3576,
+    "TIMEOUT": 1632,
+    "MAYBE": 741,
+    "RESOURCE_LIMIT": 158,
+    "ERROR": 7
+  },
+  "best_outcomes": {
+    "DEGENERATE": 1,
+    "YES": 718,
+    "MAYBE": 289,
+    "TIMEOUT": 12
+  },
+  "union": {
+    "function": 690,
+    "relation": 28
+  },
+  "categories": {
+    "relations": {
+      "total": 1350,
+      "completed": 1350
+    },
+    "functions": {
+      "total": 4770,
+      "completed": 4770
+    }
+  },
+  "per_tool": {
+    "aprove": {
+      "YES": 680,
+      "NO": 0,
+      "MAYBE": 6,
+      "TIMEOUT": 331,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 2,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 629454.418,
+      "wall_seconds": 632793.4542165543
+    },
+    "natt": {
+      "YES": 585,
+      "NO": 0,
+      "MAYBE": 38,
+      "TIMEOUT": 362,
+      "ERROR": 7,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 27,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 735481.11,
+      "wall_seconds": 755674.6152730873
+    },
+    "muterm": {
+      "YES": 552,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 462,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 5,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 836867.995,
+      "wall_seconds": 841359.6436245767
+    },
+    "nti": {
+      "YES": 472,
+      "NO": 0,
+      "MAYBE": 496,
+      "TIMEOUT": 51,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 159563.314,
+      "wall_seconds": 162052.40947841783
+    },
+    "mint": {
+      "YES": 570,
+      "NO": 0,
+      "MAYBE": 10,
+      "TIMEOUT": 425,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 14,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 821541.858,
+      "wall_seconds": 827386.6256181507
+    },
+    "nattpp": {
+      "YES": 717,
+      "NO": 0,
+      "MAYBE": 191,
+      "TIMEOUT": 1,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 110,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 100635.338,
+      "wall_seconds": 150124.11787307565
+    }
+  }
+}
