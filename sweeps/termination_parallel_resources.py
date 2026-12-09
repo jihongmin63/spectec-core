@@ -100,6 +100,16 @@ def system_memory_snapshot():
                 host_available_bytes=available)
 
 
+def memory_headroom(memory, policy):
+    """Bytes that can still be committed before memory_guard_reason fires."""
+    room = memory['host_available_bytes'] - policy['host_reserve_bytes']
+    if memory['cgroup_max_bytes'] is not None:
+        working = max(0, memory['cgroup_current_bytes'] - memory['inactive_file_bytes']
+                      - memory['slab_reclaimable_bytes'])
+        room = min(room, memory['cgroup_max_bytes'] - working - policy['cgroup_reserve_bytes'])
+    return room
+
+
 def memory_guard_reason(memory, policy):
     if memory['host_available_bytes'] < policy['host_reserve_bytes']:
         return 'host available memory below reserve'
