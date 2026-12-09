@@ -165,10 +165,10 @@ become CTRS conditions; the result/output becomes the rhs.
   inputs can be batched together. `--structural` directly reduces P4 input
   and excludes raw `--start`. `--check-p4` requires P4 input and compares its
   result with the interpreter. The timeout defaults to 0 (unbounded).
-- `confluence [--symbol NAME]… | --all [--timeout S] [--out TSV] FILES…`
-  checks each analysis slice in the MFE. An inconclusive original check is
-  retried through the WLL normalization ladder; only sound YES upgrades are
-  reported. The timeout defaults to 60 seconds per check.
+- `confluence [--symbol NAME]… | --all [--timeout S] [--no-normalize]
+  [--out TSV] FILES…` checks each analysis slice in the MFE. An inconclusive
+  original check is retried through the WLL normalization ladder, unless
+  `--no-normalize` is given; only sound YES upgrades are reported. The timeout defaults to 60 seconds per check.
 - `termination [--tool NAME]… [--symbol NAME]… | --all [--timeout S]
   [--out TSV] [--emit] [--proof-dir DIR] FILES…` checks each selected tool once
   per slice. See `spectec/lib/cli/rewrite/termination_command.ml` for the current
