@@ -1,12 +1,12 @@
 Mechanized language specifications reduce ambiguity in language
 definitions, but do not by themselves establish metatheoretic properties.
 We investigate how far existing termination and confluence checkers can support this
-verification. To apply these tools, we translate functions and relations
-in SpecTecX's algorithmic language
-(AL) into conditional term rewriting systems and adapt them for
-termination and confluence analysis. Using the P4 specification, we measure
-verification coverage across time budgets. When the tools do not prove
-termination or confluence, we investigate whether the specification
-contains an error. We validate the translation by running the same P4
-programs with the generated systems and the SpecTecX interpreter and
-comparing their results.
+verification. To make these tools applicable, we translate functions and
+relations in SpecTecX's algorithmic language (AL) into conditional term
+rewriting systems (CTRSs) and adapt them into order-sorted CTRSs for
+confluence checking and unsorted term rewriting systems for termination
+checking. Using the P4 specification as of November 2026, we measure
+verification coverage across time budgets and investigate unresolved
+cases for specification defects. To validate the core translation, we
+compare executions of a separately compiled executable CTRS against the
+SpecTecX interpreter on P4 programs.

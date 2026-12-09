@@ -18,11 +18,11 @@
   \node[input,text width=1.45cm,minimum height=1.5cm] (al)
     at (.95,0) {AL\sub{specification}};
   \node[row doc,text width=2.3cm] (first)
-    at (5.0,0) {First-order AL};
+    at (5.55,0) {First-order AL};
   \node[row doc,text width=1.65cm] (ctrs)
     at (10.3,0) {CTRS};
   \node[row doc,text width=1.9cm] (normal)
-    at (16.1,0) {Normalized CTRS};
+    at (16.1,0) {Analysis CTRS};
   \node[row doc,text width=2.0cm] (slice)
     at (21.9,0) {Order-sorted\\CTRS slice\sub{\textcolor{hProof}{Confluence}}};
   \node[row doc,text width=2.0cm] (trs)
@@ -34,17 +34,17 @@
   \draw[flow] (normal) -- (slice);
   \draw[flow] (slice) -- (trs);
 
-  \node[row action,anchor=south,text width=3.3cm] at (2.95,.9)
+  \node[row action,anchor=south,text width=3.3cm] at (3.45,.9)
     {\textbf{Specialize arguments}\\
       $f\langle T\rangle(g,x)\mapsto f_{g,T}(x)$};
-  \node[row ref,anchor=north,text width=3.1cm] at (2.95,-.95)
+  \node[row ref,anchor=north,text width=3.1cm] at (3.45,-.95)
     {(\algref{eq:lookup-specialization})};
 
-  \node[row action,anchor=south,text width=4.6cm] at (7.65,.9)
+  \node[row action,anchor=south,text width=4.6cm] at (8.05,.9)
     {\textbf{Generate terms and rules}\\
       constructors + structural scalar rules\\
       $F(\mathit{in})\to\mathit{out}\mid s_1=p_1,\ldots$};
-  \node[row action,anchor=north,text width=4.6cm] (compile-notes) at (7.65,-.95)
+  \node[row action,anchor=north,text width=4.6cm] (compile-notes) at (8.05,-.95)
     {evaluate $s_i$; bind/check $p_i$\\
       iterations $\to$ recursion\\
       thread fresh-name state};
@@ -53,11 +53,11 @@
     {(\algref{eq:constructor-translation}),
       (\algref{eq:lookup-ctrs}), (\algref{eq:assignment-ctrs})};
 
-  \node[row action,anchor=south,text width=4.6cm] at (13.2,.9)
+  \node[row action,anchor=south,text width=4.2cm] at (13.9,.9)
     {\textbf{Normalize and reflect}\\
       eligible patterns $\to$ heads\\
       supported fallbacks $\to$ guards};
-  \node[row ref,anchor=north,text width=4.0cm] at (13.2,-.95)
+  \node[row ref,anchor=north,text width=4.0cm] at (13.9,-.95)
     {(\algref{eq:lookup-guards})};
 
   \node[row action,anchor=south,text width=4.1cm] at (19.0,.9)

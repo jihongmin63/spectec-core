@@ -1,7 +1,7 @@
-% Overview: gray panels are phases. The translated CTRS branches into an
-% executable Maude module before analysis adaptation; the adapted systems feed
-% the analysis tools, and the module's executions are compared with the
-% interpreter on the same inputs.
+% Overview: gray panels are phases. Translation feeds two surfaces: analysis
+% adaptation yields the systems the analysis tools check, and a separately
+% designated execution surface (native Maude scalars, no adaptation) yields the
+% executable module whose runs are compared with the interpreter.
 \begin{tikzpicture}[h]
 \begin{scope}[on background layer]
   \draw[phase] (2.6,-.95) rectangle (11.6,5.85);
@@ -19,7 +19,7 @@
 \node[input] (spec) at (1.2,3.675) {SpecTecX specification\sub{AL}};
 \node[input] (tests) at (1.2,-3.4) {Test inputs\sub{P4 programs}};
 \node[proc] (translate) at (3.95,3.675) {Translation};
-\node[proc] (adapt) at (6.75,3.675) {Analysis adaptation};
+\node[proc] (adapt) at (6.6,3.675) {Analysis adaptation};
 \node[doc] (sorted) at (10.0,4.4) {Order-sorted CTRS\sub{Maude module}};
 \node[doc] (unsorted) at (10.0,2.95) {Unsorted TRS\sub{TPDB file}};
 \node[doc] (exec) at (10.0,-.15) {Executable CTRS\sub{Maude module}};
@@ -34,9 +34,10 @@
 
 \draw[flow] (spec) -- (translate);
 \draw[flow] (translate) -- (adapt);
-\draw[flow] (adapt.east) -- (8.3,3.675) -- (8.3,4.4) -- (sorted.west);
-\draw[flow] (adapt.east) -- (8.3,3.675) -- (8.3,2.95) -- (unsorted.west);
-\draw[flow] (5.35,3.675) -- (5.35,-.15) -- (exec.west);
+\draw[flow] (adapt.east) -- (8.05,3.675) -- (8.05,4.4) -- (sorted.west);
+\draw[flow] (adapt.east) -- (8.05,3.675) -- (8.05,2.95) -- (unsorted.west);
+\draw[flow] (translate.south) -- (3.95,-.15)
+  -- node[note,above] {native Maude scalars\\no analysis adaptation} (exec.west);
 \draw[flow] (sorted) -- (crc);
 \draw[flow] (unsorted) -- (term);
 \draw[flow] (exec) -- (maude);

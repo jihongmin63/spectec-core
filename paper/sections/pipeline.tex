@@ -1,16 +1,25 @@
 \section{Translating AL into Term Rewriting Systems}
 \label{sec:pipeline}
+
 \subsection{Translation Overview}
 \label{sec:pipeline-overview}
 
-A single pipeline translates SpecTecX's AL into rewriting systems for
-static analysis and execution validation (Figure~\ref{fig:pipeline-overview}).
+A shared translation pipeline converts SpecTecX's AL into rewriting
+systems for both static analysis and execution validation
+(Figure~\ref{fig:pipeline-overview}).
 % SOURCE: figures/pipeline-overview.tex; Sections 3.2 and 3.3 below.
-The AL specification passes through a CTRS to an order-sorted Maude
-module for confluence and an unsorted TPDB file for termination.
+For static analysis, the translator produces a conditional term
+rewriting system (CTRS) with structural scalars and adapts it into two
+tool inputs: an order-sorted Maude module for MFE's CRC and an unsorted
+TRS in the Termination Problem Data Base (TPDB) format for termination
+checkers.
+For execution validation, the same specialization and clause translation
+compile a separate executable CTRS that uses Maude's built-in scalars
+and skips analysis adaptation.
 Sections~\ref{sec:translation} and~\ref{sec:automated-analysis} detail
-translation and analysis; Section~\ref{sec:validation} checks joint
-execution agreement on complete systems.
+core translation and analysis adaptation, respectively;
+Section~\ref{sec:validation} compares executions of the executable CTRS
+with the SpecTecX interpreter on whole P4 programs.
 
 \begin{figure}[htbp]
   \centering
@@ -19,36 +28,43 @@ execution agreement on complete systems.
     Gray panels group phases, amber boxes mark inputs, folded boxes
     generated systems, double borders existing tools, and teal boxes results.}
   \Description{AL yields an order-sorted CTRS for confluence and an unsorted
-    TRS for termination. An executable CTRS branches before analysis
-    adaptation; its Maude executions are compared with the SpecTecX
+    TRS for termination after analysis adaptation. Core translation also
+    compiles a separate executable CTRS with native Maude scalars and no
+    analysis adaptation; its Maude executions are compared with the SpecTecX
     interpreter on success and returned values.}
   \label{fig:pipeline-overview}
 \end{figure}
 
-\subsection{Translating AL into a CTRS}
+\subsection{Core Translation from AL to a CTRS}
 \label{sec:translation}
 
-CTRS construction generates a first-order signature and conditional
-rules, followed by preparation for analysis (Figure~\ref{fig:translation-stages}).
-In $(\Sigma,\mathcal R)$, $\Sigma$ records sorts, subsorts, and operators;
-$\mathcal R$ records rules. The target sort $\overline{\tau}$ of source
-type $\tau$ may be shared by source types, including lists and options.
-We illustrate translation with impty's environment lookup and assignment
-typing, abbreviating symbols and retaining intermediate bindings.
+Core translation turns an AL specification into a first-order signature
+and a set of conditional rules $(\Sigma,\mathcal R)$, before any
+analysis-specific adaptation (Figure~\ref{fig:translation-stages}).
+Here $\Sigma$ declares sorts, subsorts, and operator signatures, and
+$\mathcal R$ contains the generated rules; the target sort
+$\overline{\tau}$ of a source type $\tau$ may be shared across distinct
+source types, including lists and options.
+Throughout this section, we illustrate each step using impty's
+environment lookup and assignment typing, abbreviating generated symbols
+for readability.
 
 \begin{figure}[htbp]
   \centering
   \resizebox{\linewidth}{!}{\input{figures/translation-row-b}}
   \caption{AL translation and analysis preparation; numbers refer to equations.}
-  \Description{Specialization, CTRS construction, normalization, fallback
-    reflection, slicing, and sort recovery precede confluence checking;
-    unraveling and sort erasure prepare termination checking.}
+  \Description{Specialization and term/rule generation yield a CTRS.
+    Normalization and fallback reflection produce an analysis CTRS;
+    slicing and sort recovery yield an order-sorted CTRS slice for confluence
+    checking, and unraveling with sort erasure yields an unsorted TRS for
+    termination checking.}
   \label{fig:translation-stages}
 \end{figure}
 
-A small assignment-typing example connects environment lookup with a
-typing relation.
-Lookup on an identifier--type environment $\Gamma$ returns an optional type:
+Our running example pairs an auxiliary environment lookup with a typing
+relation for assignments.
+Lookup on an identifier--type environment $\Gamma$ returns an optional
+type:
 \begin{equation}
 \label{eq:lookup-source}
 \begin{aligned}
@@ -59,21 +75,23 @@ Lookup on an identifier--type environment $\Gamma$ returns an optional type:
   &&\text{otherwise}.
 \end{aligned}
 \end{equation}
-Assignment requires matching expression and identifier types:
+Assignment typing checks that the expression's type matches the target
+identifier's binding and returns the unchanged environment:
 \begin{equation}
 \label{eq:assignment-source}
 \frac{\Gamma \vdash e:t \qquad
       \mathsf{lookup}(\Gamma,x)=\mathsf{Some}(t)}
      {\Gamma \vdash x:=e \dashv \Gamma}.
 \end{equation}
-Expression typing returns $t$; assignment typing returns the unchanged
-input environment.
 
-Specialization fixes the function and type arguments of translated
-definitions.
-It substitutes concrete arguments into copies and redirects calls,
-recursively specializing required instances. For
-Equation~\ref{eq:assignment-source}:
+Because first-order rewriting systems do not admit higher-order or
+polymorphic operators, translation begins by specializing function and
+type arguments.
+Each call site substitutes its concrete function and type arguments into
+a dedicated copy of the callee and redirects calls accordingly,
+recursively specializing any newly required instances.
+For the lookup call in Equation~\ref{eq:assignment-source},
+monomorphization produces
 \begin{equation}
 \label{eq:lookup-specialization}
 \mathsf{lookup}\langle\mathit{id},\mathit{type}\rangle(\Gamma,x)
@@ -82,17 +100,18 @@ Equation~\ref{eq:assignment-source}:
 \end{equation}
 Below, $\mathsf{lookup}$ abbreviates this specialized symbol.
 
-Constructors represent source values through their translated component
-sorts.
-A source constructor $c$ contributes
+After specialization, source syntax constructors become first-order
+operators over translated component sorts: each $n$-ary constructor $c$
+contributes
 \begin{equation}
 \label{eq:constructor-signature}
 \widehat c:
 \overline{\tau_1}\times\cdots\times\overline{\tau_n}
-\to\overline{\tau}.
+\to\overline{\tau},
 \end{equation}
-Hats mark translated symbols; examples abbreviate them. Variables remain
-variables, and constructor applications translate componentwise:
+where hats mark translated symbols (abbreviated in examples).
+Variables remain variables, and constructor applications translate
+componentwise:
 \begin{equation}
 \label{eq:constructor-translation}
 \begin{aligned}
@@ -107,22 +126,23 @@ x:=e &\longmapsto \mathsf{assign}(x,e).
 \end{aligned}
 \end{equation}
 
-Scalar computations are represented by rules over structural values as
-well.
-Natural numbers use $\mathsf{bzero}$, $\mathsf{bone}$, and digit constructors
-$\mathsf{bd0}$ and $\mathsf{bd1}$ for doubling positive magnitudes and
-doubling plus one, respectively: $3$ becomes $\mathsf{bd1}(\mathsf{bone})$ and $-3$ becomes
-$\mathsf{int\_neg}(\mathsf{bd1}(\mathsf{bone}))$.
-Booleans use $\mathsf{true}$ and $\mathsf{false}$; strings use lists of
-byte-valued characters. Arithmetic and equality rules participate in analysis, including
-\[
-\mathsf{bsucc}(\mathsf{bd0}(p))\to\mathsf{bd1}(p)
-\]
-for successor.
+To keep analysis self-contained, scalar values and operations are
+encoded structurally rather than delegated to external theories.
+Natural numbers use $\mathsf{bzero}$, $\mathsf{bone}$, and digit
+constructors $\mathsf{bd0}$ (doubling) and $\mathsf{bd1}$ (doubling plus
+one)---so $3$ is $\mathsf{bd1}(\mathsf{bone})$ and $-3$ is
+$\mathsf{int\_neg}(\mathsf{bd1}(\mathsf{bone}))$---while Booleans use
+$\mathsf{true}$/$\mathsf{false}$ and strings use byte-character lists.
+Explicit rules such as
+$\mathsf{bsucc}(\mathsf{bd0}(p))\to\mathsf{bd1}(p)$ define arithmetic
+and equality over these constructors, allowing scalar computations to
+participate in analysis.
+By contrast, the separately compiled executable CTRS of
+Section~\ref{sec:validation} wraps Maude's built-in scalars and
+delegates their operations to Maude.
 
-Function declarations and relation modes determine the signatures of
-computational symbols.
-Relation inputs become arguments; outputs determine the result:
+Functions and input-moded relations receive first-order computational
+signatures determined by their inputs and outputs:
 \begin{equation}
 \label{eq:computational-signatures}
 \begin{aligned}
@@ -133,28 +153,36 @@ Relation inputs become arguments; outputs determine the result:
   \qquad(k\geq 1).
 \end{aligned}
 \end{equation}
-One output returns directly, multiple outputs form a tuple, and no
-outputs yield $\mathsf{true}$ on success. Equation~\ref{eq:assignment-source}
-illustrates these modes. Maude declarations recover sorts from specialized
-AL and generated rules.
+A relation's input positions become arguments of $\widehat p$.
+A single output is returned directly, multiple outputs form a tuple, and
+a relation with no outputs returns $\mathsf{true}$ on success, as
+illustrated by the expression-typing and assignment-typing relations in
+Equation~\ref{eq:assignment-source}.
 
-Iteration and fresh-name generation use recursive helpers and explicit
-state within the first-order system.
-Recursive helpers construct lists in value positions, extract components
-in binding positions, and check elements and collect outputs for iterated
-premises. Operations that depend on naming state extend their arguments
-and results: effectful calls $\widehat f(\mathit{args},s)$ transitively
-thread state in premise order, returning each result with the updated state.
+Two non-first-order AL features---list iterations and fresh-name
+generation---are eliminated by introducing recursive helpers and
+explicit state.
+Iterated expressions and premises compile to first-order recursive
+helpers that construct lists in value positions, unpack components in
+binding positions, and test or collect elements across iterated
+premises.
+Definitions that may generate fresh names---together with their
+transitive callers---are extended with an explicit state argument and
+return pair, threading the naming state deterministically in premise
+order.
 
-Clause translation places input patterns on the left, results on the
-right, and premises in the conditions.
-Explicit bindings give
+With signatures and helpers in place, each function clause translates
+into a conditional rewrite rule whose left-hand side holds input
+patterns, whose right-hand side holds the result, and whose conditions
+encode premises:
 \begin{equation}
 \label{eq:conditional-rule-schema}
 \ell\to r\mid s_1=p_1,\ldots,s_k=p_k,
 \end{equation}
-where each evaluated $s_i$ matches $p_i$.
-Equation~\ref{eq:constructor-translation} yields
+where each condition evaluates $s_i$ and matches the result against
+$p_i$.
+Applying this schema with Equation~\ref{eq:constructor-translation} to
+Equation~\ref{eq:lookup-source} gives
 \begin{equation}
 \label{eq:lookup-ctrs}
 \begin{aligned}
@@ -166,25 +194,25 @@ Equation~\ref{eq:constructor-translation} yields
   &\to \mathsf{lookup}(\Gamma,x) &&[\mathit{otherwise}].
 \end{aligned}
 \end{equation}
-Here $k=x$ tests already-bound variables. The recursive fallback awaits
-Section~\ref{sec:automated-analysis}; pair-list patterns abbreviate
-generated iteration checks and helpers.
+Here $k=x$ compares variables already bound by the left-hand side, and
+the fallback clause retains an $[\mathit{otherwise}]$ annotation until
+analysis adaptation (Section~\ref{sec:automated-analysis}).
+For exposition, $\Gamma$ simplifies an iterated tail pattern in impty's
+source, omitting the generated iteration helpers.
 
-For input-moded relations, the same clause-translation scheme makes
-premise-bound dependencies explicit.
-Equation~\ref{eq:assignment-source}'s inputs form $\mathsf{check}$'s arguments,
-its output forms the result, and its premises become conditions:
+Input-moded relation rules follow the same translation schema, making
+premise-bound data flow explicit.
+For Equation~\ref{eq:assignment-source}, the inputs form the arguments
+of $\mathsf{check}$, the output environment forms the right-hand side,
+and the two typing premises become sequential conditions:
 \begin{equation}
 \label{eq:assignment-ctrs}
 \mathsf{check}(\Gamma,\mathsf{assign}(x,e)) \to \Gamma
   \mid \mathsf{type}(\Gamma,e)=t,\quad
        \mathsf{lookup}(\Gamma,x)=\mathsf{some}(t).
 \end{equation}
-Integer-literal typing similarly becomes
-$\mathsf{type}(\Gamma,\mathsf{num}(i))\to\mathsf{intTy}$ for structural
-integer $i$.
-In Equation~\ref{eq:assignment-ctrs}, expression typing binds local $t$;
-lookup must match the same $t$:
+The first condition binds $t$ to the expression's type, and the second
+constrains the environment lookup to return the same $t$:
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -197,18 +225,23 @@ Second condition & $\mathsf{some}(t)$ & $\Gamma,x,e,t$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-A \texttt{let} matches its evaluated expression against a pattern;
-a Boolean premise requires $\mathsf{true}$.
-Scheduling selects conditions whose evaluated sides use available
-variables, then adds pattern-bound variables. Calls belong on the
-evaluated side.
 
-\subsection{Adapting the Specification for Analysis}
+Finally, each remaining premise form maps uniformly to a matching
+condition, and all conditions are oriented and scheduled by variable
+dependencies.
+A \texttt{let} premise matches its evaluated expression against its
+target pattern, and a Boolean guard requires its expression to evaluate
+to $\mathsf{true}$.
+Condition orientation keeps defined function calls on the evaluated
+side $s_i$, and greedy scheduling orders conditions so that each $s_i$
+references only variables bound by $\ell$ or by earlier patterns
+$p_1,\ldots,p_{i-1}$.
+
+\subsection{Adapting the CTRS for Static Analysis}
 \label{sec:automated-analysis}
 
 The remaining stages of Figure~\ref{fig:translation-stages} adapt the
-translated CTRS for confluence and termination checking.
-Normalization and fallback reflection precede unraveling and sort erasure:
+translated CTRS for confluence and termination checking:
 \begin{equation}
 \label{eq:analysis-systems}
 \underbrace{(\Sigma,\mathcal R)}_{\text{translated CTRS}}
@@ -219,20 +252,39 @@ Normalization and fallback reflection precede unraveling and sort erasure:
 \underbrace{(\Sigma_{\mathrm u},\mathcal R_{\mathrm u})}
   _{\text{unsorted TRS}}.
 \end{equation}
+First, rule normalization and fallback reflection yield an analysis CTRS
+$(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})$, which is sliced per
+definition with recovered sorts for MFE's CRC.
+Second, unraveling and sort erasure convert each slice into an unsorted
+TRS $(\Sigma_{\mathrm u},\mathcal R_{\mathrm u})$ for termination
+checkers.
+The executable CTRS of Section~\ref{sec:validation} bypasses all of
+these stages and relies on Maude's \texttt{owise} attribute to enforce
+fallback priority during execution.
 
-Normalization exposes constructor constraints in rule heads and
-substitutes computed bindings while guarding their evaluation.
-Folding $c=\mathsf{assign}(x,e)$ changes $\mathsf{check}(\Gamma,c)$ to
-Equation~\ref{eq:assignment-ctrs}'s head, preserving its signature.
-For computed bindings, inlining gives $\mathsf{lookup}(\Gamma,x)=\mathsf{some}(\mathsf{type}(\Gamma,e))$,
-with a guard requiring reduction beyond a defined function head.
-The following explicit-binding examples are not verbatim normalized output.
+Rule normalization exposes constructor structure in rule heads and
+eliminates intermediate bindings that cause spurious overlaps in CRC.
+When a condition constrains a head variable to a constructor pattern
+such as $c=\mathsf{assign}(x,e)$, normalization folds the pattern into
+the left-hand side, turning $\mathsf{check}(\Gamma,c)$ into the head of
+Equation~\ref{eq:assignment-ctrs} while preserving its signature.
+When a condition binds a fresh variable to a computed call,
+normalization inlines the call---for example, rewriting
+Equation~\ref{eq:assignment-ctrs}'s conditions to
+$\mathsf{lookup}(\Gamma,x)=\mathsf{some}(\mathsf{type}(\Gamma,e))$---and
+attaches an \emph{evaluation guard} requiring the inlined call to reduce
+beyond a defined function head.
+For readability, the examples below display explicit bindings prior to
+inlining; we return to the effect of inlining on termination transfer at
+the end of this section.
 
-Fallback clauses require explicit applicability conditions because
-ordinary rewrite rules have no clause priority.
-We assume \texttt{otherwise} follows all ordinary clauses.
-For $\Gamma_s=[(a,\mathsf{intTy}),(a,\mathsf{boolTy})]$, dropping
-Equation~\ref{eq:lookup-ctrs}'s fallback restriction permits
+Fallback clauses require explicit exclusion guards because ordinary
+rewrite rules carry no clause priority.
+Consider the environment $\Gamma_s=[(a,\mathsf{intTy}),(a,\mathsf{boolTy})]$,
+using list notation to abbreviate
+Equation~\ref{eq:constructor-translation}.
+Simply dropping the $[\mathit{otherwise}]$ annotation from
+Equation~\ref{eq:lookup-ctrs} permits two unjoinable derivations:
 \begin{equation}
 \label{eq:lookup-overlap}
 \begin{aligned}
@@ -243,14 +295,18 @@ Equation~\ref{eq:lookup-ctrs}'s fallback restriction permits
    \to \mathsf{some}(\mathsf{boolTy}).
 \end{aligned}
 \end{equation}
-These unjoinable results arise from translation: the source excludes the
-second path. List notation abbreviates Equation~\ref{eq:constructor-translation}.
+This nonconfluence is an artifact of omitting fallback priority, because
+the source specification excludes the second path whenever an earlier
+ordinary clause succeeds.
 
-Fallback reflection makes the exclusion of ordinary clauses explicit.
-The fallback requires the disjunction of preceding clauses' applicability
-tests over input patterns and premises to be false, adding predicates and rules to
-$(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})$.
-For a ground, well-formed nonempty environment:
+Fallback reflection eliminates such artifacts by encoding the negation
+of preceding clauses' applicability conditions directly in the CTRS.
+Assuming \texttt{otherwise} follows all ordinary clauses, the reflected
+fallback requires the disjunction of preceding pattern and premise tests
+to evaluate to $\mathsf{false}$, adding the necessary predicates and
+auxiliary rules to $(\Sigma_{\mathrm a},\mathcal R_{\mathrm a})$.
+For a ground, well-formed nonempty environment,
+Equation~\ref{eq:lookup-ctrs} becomes
 \begin{equation}
 \label{eq:lookup-guards}
 \begin{aligned}
@@ -262,34 +318,46 @@ For a ground, well-formed nonempty environment:
   &&\mid \mathsf{eq}(k,x)=\mathsf{false}.
 \end{aligned}
 \end{equation}
-On $\Gamma_s$, $\mathsf{eq}$ returns $\mathsf{true}$, excluding
-Equation~\ref{eq:lookup-overlap}'s second path for CRC~\cite{duran2010crc}.
-Reflection covers supported relation and iteration premises; unsupported
-cases are reported and retain fallback annotations. Confluence checking
-retains sorts and subsorts.
+On $\Gamma_s$, $\mathsf{eq}(a,a)$ reduces to $\mathsf{true}$, excluding
+the second derivation of Equation~\ref{eq:lookup-overlap} for
+CRC~\cite{duran2010crc}.
+Reflection handles supported pattern, equality, relation, and iteration
+premises; unsupported fallback clauses are reported and retain their
+fallback annotations.
 
-Each analysis retains a selected symbol and its transitive dependencies.
-Slices follow conditions and right-hand sides, retaining every dependency's
-clauses and sorted declarations, including $\mathsf{check}$,
-$\mathsf{type}$, and $\mathsf{lookup}$ for assignment.
+Because checking an entire language specification at once is
+intractable, each analysis extracts a per-definition slice and recovers
+its order-sorted signature.
+Given a target function or relation, slicing traverses conditions and
+right-hand sides to retain that symbol together with all rules of its
+transitive dependencies---for instance, $\mathsf{check}$,
+$\mathsf{type}$, and $\mathsf{lookup}$ for assignment typing.
+Sort recovery derives the Maude sort hierarchy and operator declarations
+from the specialized AL types and the full analysis system's rules,
+preserving sort and subsort constraints for confluence checking with
+CRC.
 
-Unraveling replaces conditions with unconditional rules whose fresh
-auxiliary symbols carry earlier bindings into later
+To invoke standard unsorted TRS termination checkers, unraveling
+replaces conditional rules with unconditional rule chains whose fresh
+auxiliary symbols thread earlier bindings into subsequent
 tests~\cite{marchiori1996unravelings}.
-Equation~\ref{eq:conditional-rule-schema}, for $k\geq 1$, becomes
+A rule of the form in Equation~\ref{eq:conditional-rule-schema} with
+$k\geq 1$ becomes
 \begin{equation}
 \label{eq:unravel-schema}
 \begin{aligned}
 \ell &\to u_1(s_1,\vec v_1), \\
 u_i(p_i,\vec v_i)
   &\to u_{i+1}(s_{i+1},\vec v_{i+1}) &&(1\leq i<k), \\
-u_k(p_k,\vec v_k) &\to r.
+u_k(p_k,\vec v_k) &\to r,
 \end{aligned}
 \end{equation}
-The sequence $\vec v_i$ contains distinct variables from $\ell$ and
-preceding patterns $p_1,\ldots,p_{i-1}$; $u_i$ has $1+|\vec v_i|$ arguments.
-Reducing $s_i$ to an instance of $p_i$ connects steps. Unconditional rules
-remain unchanged. Equation~\ref{eq:assignment-ctrs} becomes
+where $\vec v_i$ lists the distinct variables from $\ell$ and preceding
+patterns $p_1,\ldots,p_{i-1}$, and $u_i$ has arity $1+|\vec v_i|$;
+unconditional rules remain unchanged.
+Reducing each $s_i$ to an instance of $p_i$ enables the next step in the
+chain.
+For Equation~\ref{eq:assignment-ctrs}, unraveling yields
 \begin{equation}
 \label{eq:assignment-unraveled}
 \begin{aligned}
@@ -301,55 +369,61 @@ u_2(\mathsf{some}(t),\Gamma,x,e,t)
   &\to \Gamma.
 \end{aligned}
 \end{equation}
-Here $u_1$ carries $\Gamma,x,e$ and $u_2$ additionally carries $t$, with
-arities four and five; $\mathsf{check}$ remains binary.
-Equation~\ref{eq:assignment-unraveled}'s repeated $t$ enforces type
-agreement; omitting the carried $t$ would accept any lookup type.
-
-Unraveling preserves the link between recursive calls and the arguments
-on which they recurse.
-Equation~\ref{eq:lookup-guards}'s fallback becomes
+Here $u_1$ carries $\Gamma,x,e$ and $u_2$ additionally carries $t$; the
+repeated $t$ in $u_2$'s left-hand side enforces agreement between the
+expression's type and the looked-up type.
+Similarly, unraveling the reflected fallback of
+Equation~\ref{eq:lookup-guards} produces
 \begin{equation}
 \label{eq:lookup-unraveled}
 \begin{aligned}
 \mathsf{lookup}((k,t)::\Gamma,x)
  &\to v(\mathsf{eq}(k,x),k,t,\Gamma,x), \\
 v(\mathsf{false},k,t,\Gamma,x)
- &\to \mathsf{lookup}(\Gamma,x).
+ &\to \mathsf{lookup}(\Gamma,x),
 \end{aligned}
 \end{equation}
-Carrying $\Gamma$ separately exposes the decrease from
-$(k,t)::\Gamma$ to $\Gamma$.
+where carrying $\Gamma$ flatly as a separate argument keeps the
+structural decrease from $(k,t)::\Gamma$ to $\Gamma$ visible to
+termination checkers.
 
-Termination export prepares producer guards for unraveling and removes
-sort restrictions.
-An eligible guard becomes a condition binding the call's result to a
-fresh variable, without restoring inlined bindings. Scheduling follows
-Section~\ref{sec:translation}'s variable dependencies.
-Sort erasure retains symbols and their arities, changing declarations to
+Before unraveling, termination export converts eligible evaluation
+guards back into binding conditions with fresh variables (without
+restoring inlined bindings) and schedules conditions by variable
+dependencies; afterward, it erases sorts and drops any residual fallback
+annotations.
+Sort erasure retains only symbol names and arities, replacing each
+sorted declaration with
 \begin{equation}
 \label{eq:signature-erasure}
 \widehat f:S_1\times\cdots\times S_n\to S
 \quad\longmapsto\quad \widehat f/n,
 \end{equation}
-where $\widehat f/n$ records arity; $\Sigma_{\mathrm u}$ also includes
-unraveling's auxiliary symbols.
-Erasure admits ill-sorted terms such as
-$\mathsf{lookup}(\mathsf{some}(\mathsf{intTy}),a)$ while retaining all
-well-sorted computations. Removing residual fallback annotations likewise
-adds applications. Nontermination may arise from these additions;
-inconclusive results do not establish bugs.
+alongside the auxiliary symbols $u_i$ introduced by unraveling.
+Both sort erasure and dropping residual fallback annotations strictly
+enlarge the rewrite relation---for example, erasure admits ill-sorted
+terms such as $\mathsf{lookup}(\mathsf{some}(\mathsf{intTy}),a)$ while
+preserving all well-sorted reductions.
+Consequently, nontermination in the exported TRS may arise from these
+added reductions, so a \texttt{NO}, \texttt{MAYBE}, or \texttt{TIMEOUT}
+verdict does not by itself establish a source bug.
 
-Transferring a termination proof from the exported TRS to the CTRS also
-requires the transformation to simulate condition evaluation.
-Equation~\ref{eq:assignment-ctrs}'s explicit bindings support this simulation,
-but inlining leaves an unresolved case. Let $\Gamma_0=[(a,\mathsf{intTy})]$,
-and let $e_3=\mathsf{num}(\mathsf{int\_pos}(\mathsf{bd1}(\mathsf{bone})))$
-be the constructor encoding of integer literal $3$. The equation
-$\mathsf{lookup}(\Gamma_0,a)=\mathsf{some}(\mathsf{type}(\Gamma_0,e_3))$
-can hold by reducing both sides to $\mathsf{some}(\mathsf{intTy})$,
-which cannot match the unreduced right-hand side in an auxiliary rule.
-The exporter does not generally restore inlined bindings. Exported TRS
-termination therefore remains distinct from normalized CTRS operational
-termination; AL correspondence is a further obligation
-(Section~\ref{sec:discussion}).
+Conversely, transferring a termination proof from the exported TRS back
+to the analysis CTRS requires unraveling to simulate condition
+evaluation, which inlined bindings can break.
+Explicit-binding rules such as Equation~\ref{eq:assignment-ctrs} satisfy
+this simulation, because every pattern $p_i$ contains only constructors
+and variables.
+After inlining, however, the condition
+\[
+\mathsf{lookup}(\Gamma_0,a)=\mathsf{some}(\mathsf{type}(\Gamma_0,e_3))
+\]
+(with $\Gamma_0=[(a,\mathsf{intTy})]$ and integer literal $e_3$ of type
+$\mathsf{intTy}$) holds in the CTRS by reducing both sides to
+$\mathsf{some}(\mathsf{intTy})$, whereas the unraveled auxiliary rule
+matches against the unreduced term
+$\mathsf{some}(\mathsf{type}(\Gamma_0,e_3))$ and fails to fire.
+Because the exporter does not generally restore inlined bindings,
+termination of the exported TRS remains distinct from operational
+termination of the normalized analysis CTRS; AL correspondence is a
+further obligation (Section~\ref{sec:discussion}).

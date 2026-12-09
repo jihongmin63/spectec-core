@@ -37,13 +37,16 @@ explicit fallback guards; unraveling and sort erasure produce the
 unsorted term rewriting system (TRS) for termination checkers.
 Transferring TRS termination to CTRS operational termination requires
 simulation of condition evaluation, still unproved for normalized rules.
-Agreement among Maude executions of both generated systems and the
+A separately compiled executable CTRS shares specialization and clause
+translation, but uses Maude's built-in scalars and omits analysis
+adaptation. Agreement between its Maude executions and the
 SpecTecX interpreter provides evidence on tested executions, without
 establishing general semantic correspondence with AL.
 
 Using the P4 specification as a case study~\cite{lee2026p4spectec}, we examine
 how far these checkers can verify termination and confluence of
 the generated systems.
+We analyze the specification as of November 2026.
 With a thirty-minute limit per problem and checker, we analyze each
 function and relation with its transitive dependencies.
 We report verification coverage by budget and definition kind, and

@@ -96,19 +96,19 @@ mutual recursion; determinism requires examining overlapping rules under
 their premises and fallback restrictions. Reuse replaces these proof
 procedures with translation to an existing analysis formalism.
 
-Term rewriting systems have been used for executable language
-specifications, with tools such as ASF+SDF~\cite{vandenbrand2002asfsdf} and
-K~\cite{meseguer2007rls,rosu2010k}.
-OBJ and Maude support order-sorted equations~\cite{goguen2000obj,clavel2002maude};
-rewriting logic provides a semantic framework~\cite{martioliet1996framework}
-used by rewriting-logic semantics and K~\cite{meseguer2007rls,rosu2010k}.
-A CTRS has rules $l\to r\mid s_1=t_1,\ldots,s_n=t_n$.
-For Section~\ref{sec:translation}'s matching conditions, application matches
-$l$, then evaluates each $s_i$ to an instance of $t_i$, extending bindings
-before replacing the matched term by $r$.
-A TRS has no conditions. Order-sorted systems restrict variables and
-operator arguments and results to declared sorts and their subsorts.
-We generate these systems from SpecTecX.
+Term rewriting systems have long served as executable formalisms for
+language specifications, including ASF+SDF~\cite{vandenbrand2002asfsdf},
+rewriting-logic semantics~\cite{martioliet1996framework,meseguer2007rls},
+and K~\cite{rosu2010k}, while OBJ and Maude support order-sorted
+equational specifications~\cite{goguen2000obj,clavel2002maude}.
+A CTRS consists of conditional rules
+$\ell\to r\mid s_1=p_1,\ldots,s_k=p_k$.
+Under the matching conditions used in Section~\ref{sec:translation},
+applying a rule matches $\ell$ and sequentially evaluates each $s_i$ to
+an instance of $p_i$, extending variable bindings before replacing the
+matched term with $r$.
+A TRS has no conditions, and an order-sorted system restricts variables,
+operator arguments, and results to declared sorts and their subsorts.
 
 Operational termination and confluence are properties of term rewriting
 systems that correspond to our requirements, and existing checkers can analyze
@@ -124,5 +124,6 @@ Section~\ref{sec:discussion} addresses correspondence with AL.
 CRC checks the equivalent Church--Rosser property~\cite{duran2010crc},
 subject to side conditions including operational
 termination~\cite{duran2012churchrosser}.
-AProVE checks TRS termination~\cite{giesl2017aprove};
-Section~\ref{sec:automated-analysis} describes its input.
+Termination checkers such as AProVE and NaTT analyze TRS
+termination~\cite{giesl2017aprove,yamada2014natt};
+Section~\ref{sec:automated-analysis} describes how we prepare their input.
