@@ -122,3 +122,8 @@
  (deps
   ../interp/relation/iteration.spectec
   ../interp/relation/success_derivation.spectec))
+
+(executable
+ (name raw_guided_bundle)
+ (modules raw_guided_bundle)
+ (libraries spectec.rewrite success_archive_support yojson unix))

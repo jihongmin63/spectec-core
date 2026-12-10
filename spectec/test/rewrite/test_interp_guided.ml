@@ -10,6 +10,137 @@ let group source_rule first_trs_rule rule_count condition_order =
   { Rewrite.Unravel.source_rule; first_trs_rule; rule_count; condition_order }
 
 let () =
+  (* A generated list operation can expose the consumer's constructor without
+     first reducing the remainder of the list. No source-call hint names cat. *)
+  let pending i = a ("pending" ^ string_of_int i) in
+  let subject = app "cat" [ app "cons" [ a "item"; pending 0 ]; a "nil" ] in
+  let rules =
+    [
+      (a "start", app "u" [ subject ]);
+      (app "u" [ app "cons" [ a "item"; v "tail" ] ], a "ok");
+      (app "cat" [ app "cons" [ v "h"; v "t" ]; v "ys" ],
+       app "cons" [ v "h"; app "cat" [ v "t"; v "ys" ] ]);
+    ]
+    @ List.init 32 (fun i -> (pending i, pending (i + 1)))
+  in
+  let groups =
+    group 0 0 2 [ 0 ]
+    :: List.init 33 (fun i -> group (i + 1) (i + 2) 1 [])
+  in
+  List.iter
+    (fun guided ->
+      let engine = G.create ~rules ~groups ~hints:(fun _ -> []) in
+      let engine =
+        if not guided then engine
+        else
+          G.with_guidance engine
+            {
+              positions = (fun _ _ -> []);
+              candidates = (fun _ _ -> []);
+              condition = (fun scope ~producer:_ ~consumer:_ -> scope);
+            }
+      in
+      let result =
+        G.find engine ~timeout:1. ~max_states:8 ~start:(a "start")
+          ~accept:(( = ) (a "ok"))
+      in
+      Printf.printf "generated root (guided=%b): %s\n%!" guided result.reason;
+      let witness = Option.get result.witness in
+      assert (witness.trace =
+        [ { T.rule = 0; position = [] }; { T.rule = 2; position = [ 0 ] };
+          { T.rule = 1; position = [] } ]);
+      assert (T.replay (Result.get_ok (T.create rules)) ~start:(a "start") witness.trace
+        = Ok (a "ok")))
+    [ false; true ]
+
+let () =
+  (* An applicable unconditional root can be a dead end. The child alternative
+     must remain available after that root has failed to reach the consumer. *)
+  let rules =
+    [ (app "f" [ a "a" ], a "dead"); (a "a", a "b");
+      (app "f" [ a "b" ], a "ok") ]
+  in
+  let engine =
+    G.create ~rules ~groups:(List.init 3 (fun i -> group i i 1 []))
+      ~hints:(fun _ -> [])
+  in
+  let start = app "f" [ a "a" ] in
+  let result =
+    G.find engine ~timeout:1. ~max_states:100 ~start
+      ~accept:(( = ) (a "ok"))
+  in
+  let witness = Option.get result.witness in
+  assert (witness.trace =
+    [ { T.rule = 1; position = [ 0 ] }; { T.rule = 2; position = [] } ]);
+  assert (T.replay (Result.get_ok (T.create rules)) ~start witness.trace
+    = Ok (a "ok"))
+
+let () =
+  (* Independent child steps have many permutations but only 256 endpoints.
+     Exhausting a failed condition must still reach the next root candidate. *)
+  let subject = app "pack" (List.init 8 (fun _ -> a "pending")) in
+  let rules =
+    [
+      (a "start", app "u" [ subject ]);
+      (app "u" [ a "true" ], a "wrong");
+      (a "start", a "ok");
+      (a "pending", a "false");
+    ]
+  in
+  let engine =
+    G.create ~rules
+      ~groups:[ group 0 0 2 [ 0 ]; group 1 2 1 []; group 2 3 1 [] ]
+      ~hints:(fun _ -> [])
+  in
+  let result =
+    G.find engine ~timeout:5. ~max_states:10000 ~start:(a "start")
+      ~accept:(( = ) (a "ok"))
+  in
+  Printf.printf "interleavings: %s, %d candidates\n%!" result.reason result.attempts;
+  assert (result.witness <> None);
+  assert (result.attempts < 5000);
+  let w = Option.get result.witness in
+  assert (w.trace = [ { T.rule = 2; position = [] } ]);
+  assert (T.replay (Result.get_ok (T.create rules)) ~start:(a "start") w.trace = Ok (a "ok"))
+
+let () =
+  (* Complementary guards should try the Boolean outcome witnessed by actual
+     rules first, without exhausting all interleavings of the other guard. *)
+  let rec conjunction n =
+    if n = 0 then a "true"
+    else app "and" [ a "pending"; conjunction (n - 1) ]
+  in
+  let subject = conjunction 16 in
+  let rules =
+    [
+      (a "start", app "ut" [ subject ]);
+      (app "ut" [ a "true" ], a "wrong");
+      (a "start", app "uf" [ subject ]);
+      (app "uf" [ a "false" ], a "ok");
+      (app "and" [ a "true"; v "x" ], v "x");
+      (app "and" [ a "false"; v "x" ], a "false");
+      (a "pending", a "false");
+    ]
+  in
+  let engine =
+    G.create ~rules
+      ~groups:
+        [ group 0 0 2 [ 0 ]; group 1 2 2 [ 0 ]; group 2 4 1 [];
+          group 3 5 1 []; group 4 6 1 [] ]
+      ~hints:(fun _ -> [])
+  in
+  let result =
+    G.find engine ~timeout:5. ~max_states:1000 ~start:(a "start")
+      ~accept:(( = ) (a "ok"))
+  in
+  Printf.printf "complementary guards: %s, %d candidates\n%!"
+    result.reason result.attempts;
+  assert (result.witness <> None);
+  let w = Option.get result.witness in
+  assert ((List.hd w.trace).rule = 2);
+  assert (T.replay (Result.get_ok (T.create rules)) ~start:(a "start") w.trace = Ok (a "ok"))
+
+let () =
   (* A failed final premise must roll back both the earlier binding and trace.
      The successful inner conditional is lifted through two condition slots. *)
   let rules =

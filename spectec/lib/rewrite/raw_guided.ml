@@ -1,6 +1,19 @@
 module R = Rewrite_system
 module T = Trs_run
 
+(* Liveness is a pure property of an immutable term. Physical memoization
+   avoids recursive equality scans among the many same-shaped constructors;
+   separately allocated equal terms can simply be computed again. *)
+(* Liveness is pure on immutable terms. Physical equality avoids repeatedly
+   comparing large, similarly shaped constructor trees in hash collisions.
+   Equal but separately allocated terms may be recomputed; this cache never
+   decides matching, state equality, or whether a witness is valid. *)
+module Live_terms = Hashtbl.Make (struct
+  type t = R.term
+  let equal a b = a == b
+  let hash = Hashtbl.hash
+end)
+
 type guidance = {
   positions : int option -> R.term -> (int list * int) list;
   candidates : int option -> R.term -> (int * int option) list;
@@ -39,11 +52,12 @@ type t = {
   replay : T.t;
   index : (string * int, int list) Hashtbl.t;
   groups : (int, int) Hashtbl.t;
+  guards : (int, R.term * R.term) Hashtbl.t;
   hints : R.term -> int list;
   guidance : guidance option;
   cache : (R.term, T.witness list) Hashtbl.t;
   defined : (string * int, unit) Hashtbl.t;
-  live : (R.term, bool) Hashtbl.t;
+  live : bool Live_terms.t;
 }
 
 let create ~rules ~groups ~hints =
@@ -75,6 +89,24 @@ let create ~rules ~groups ~hints =
   if Array.exists not covered then
     invalid_arg "producer ranges do not cover exact rules";
   Hashtbl.filter_map_inplace (fun _ ids -> Some (List.rev ids)) index;
+  let guard_pairs = Hashtbl.create 128 and guards = Hashtbl.create 256 in
+  Hashtbl.iter
+    (fun rid count ->
+      if count > 1 then
+        match (rules.(rid), fst rules.(rid + 1)) with
+        | (lhs, R.App (_, subject :: _)),
+          R.App (_, (R.App (("true" | "false"), []) as expected) :: _) ->
+            let key = (lhs, subject) in
+            let old = Option.value (Hashtbl.find_opt guard_pairs key) ~default:[] in
+            Hashtbl.replace guard_pairs key ((rid, expected) :: old)
+        | _ -> ())
+    counts;
+  Hashtbl.iter
+    (fun (_, subject) candidates ->
+      if List.exists (fun (_, t) -> t = R.App ("true", [])) candidates
+         && List.exists (fun (_, t) -> t = R.App ("false", [])) candidates then
+        List.iter (fun (rid, expected) -> Hashtbl.add guards rid (subject, expected)) candidates)
+    guard_pairs;
   let defined = Hashtbl.create 4096 in
   Array.iter
     (fun (lhs, _) ->
@@ -87,11 +119,12 @@ let create ~rules ~groups ~hints =
     replay;
     index;
     groups = counts;
+    guards;
     hints;
     guidance = None;
     cache = Hashtbl.create 4096;
     defined;
-    live = Hashtbl.create 4096;
+    live = Live_terms.create 4096;
   }
 
 let with_guidance t guidance = { t with guidance = Some guidance }
@@ -149,7 +182,7 @@ let find t ~timeout ~max_states ~start ~accept =
   in
   let step rid position = { T.rule = rid; position } in
   let rec live subject =
-    match Hashtbl.find_opt t.live subject with
+    match Live_terms.find_opt t.live subject with
     | Some b -> b
     | None ->
         let b =
@@ -159,7 +192,7 @@ let find t ~timeout ~max_states ~start ~accept =
               Hashtbl.mem t.defined (f, List.length args)
               || List.exists live args
         in
-        Hashtbl.replace t.live subject b;
+        Live_terms.replace t.live subject b;
         b
   in
   let remember start (w : T.witness) =
@@ -171,10 +204,60 @@ let find t ~timeout ~max_states ~start ~accept =
     w
   in
   let singleton term trace = Seq.return { T.term; trace } in
-  let rec reach start accept active path skip_zero scope () =
+  (* A bounded probe only uses unconditional rules. Its witnessed result ranks
+     complementary guards; neither a failed probe nor a mismatching result
+     removes a producer. Kept paths are replayed like every other cache entry. *)
+  let probe start =
+    let rec first subject =
+      if not (live subject) then None
+      else
+        match subject with
+        | R.Var _ -> None
+        | R.App (f, args) ->
+            let ids = Option.value (Hashtbl.find_opt t.index (f, List.length args)) ~default:[] in
+            let root =
+              List.find_map
+                (fun rid ->
+                  if Hashtbl.find t.groups rid <> 1 then None
+                  else (
+                    incr attempts;
+                    Option.map (fun term -> (term, step rid [])) (apply rid subject)))
+                ids
+            in
+            match root with
+            | Some _ -> root
+            | None ->
+                List.mapi (fun i arg -> (i, arg)) args
+                |> List.find_map (fun (i, arg) ->
+                    Option.map
+                      (fun (value, s) ->
+                        (R.App (f, List.mapi (fun j a -> if i = j then value else a) args),
+                         { s with T.position = i :: s.T.position }))
+                      (first arg))
+    in
+    let rec loop remaining term trace =
+      check ();
+      if not (live term) then Some (remember start { T.term; trace = List.rev trace })
+      else if remaining = 0 then None
+      else
+        Option.bind (first term) (fun (next, s) ->
+          loop (remaining - 1) next (s :: trace))
+    in
+    match List.find_opt (fun (w : T.witness) -> not (live w.term))
+      (Option.value (Hashtbl.find_opt t.cache start) ~default:[]) with
+    | Some w -> Some w
+    | None -> loop 512 start []
+  in
+  let rec reach start accept active path skip_zero scope =
+    (* Different interleavings can reach the same ground term. For this fixed
+       consumer and active producer stack, one expansion covers its futures;
+       the table must not escape into another condition's search. *)
+    let expanded = Hashtbl.create 128 in
+    let rec explore start path skip_zero scope () =
     check ();
-    if List.mem start path then Seq.Nil
+    if List.mem start path || Hashtbl.mem expanded start then Seq.Nil
     else (
+      Hashtbl.add expanded start ();
       visit start scope;
       let zero =
         if (not skip_zero) && accept start then singleton start []
@@ -227,10 +310,12 @@ let find t ~timeout ~max_states ~start ~accept =
               (Seq.map
                  (fun (tail : T.witness) ->
                    { tail with trace = w.trace @ tail.trace })
-                 (reach w.term accept active (start :: path) true tail_scope)))
+                 (explore w.term (start :: path) true tail_scope)))
           (reductions start active scope)
       in
       Seq.append zero more ())
+    in
+    explore start path skip_zero scope
   and reductions subject active scope () =
     check ();
     if not (live subject) then Seq.Nil
@@ -278,6 +363,35 @@ let find t ~timeout ~max_states ~start ~accept =
       in
       let ids =
         List.stable_sort (fun a b -> Int.compare (rank a) (rank b)) ids
+      in
+      let ids =
+        if choices <> [] then ids
+        else
+          let probes = Hashtbl.create 4 in
+          let score rid =
+            match Hashtbl.find_opt t.guards rid with
+            | None -> 1
+            | Some (condition, expected) ->
+                incr attempts;
+                match matching [] (fst t.rules.(rid)) subject with
+                | None -> 1
+                | Some env ->
+                    let condition = R.subst env condition in
+                    let witnessed =
+                      match Hashtbl.find_opt probes condition with
+                      | Some value -> value
+                      | None ->
+                          let value = probe condition in
+                          Hashtbl.add probes condition value;
+                          value
+                    in
+                    match witnessed with
+                    | Some w when w.T.term = expected -> 0
+                    | _ -> 1
+          in
+          List.map (fun rid -> (score rid, rid)) ids
+          |> List.stable_sort (fun (a, _) (b, _) -> Int.compare a b)
+          |> List.map snd
       in
       let roots =
         Seq.flat_map
@@ -379,7 +493,18 @@ let find t ~timeout ~max_states ~start ~accept =
               (List.to_seq (g.positions scope subject))
       in
       let uncached =
-        if hints = [] || (t.guidance <> None && choices = []) then
+        (* An unconditional head can expose the next consumer pattern while
+           its children still contain work (for example cat(cons(h,t),ys)).
+           Try those actual root steps before normalizing the children. Keep
+           the child fallback, and keep the existing order for conditional
+           producers whose premise search can itself be expensive. *)
+        let unconditional_head =
+          List.for_all (fun rid -> Hashtbl.find t.groups rid = 1) ids
+        in
+        if
+          (hints = [] || (t.guidance <> None && choices = []))
+          && not unconditional_head
+        then
           Seq.append children roots
         else Seq.append roots children
       in
