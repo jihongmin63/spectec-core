@@ -1,5 +1,6 @@
 (cram
  (deps
   %{bin:spectec}
+  ../rewrite/encoding.spectec
   (source_tree ../../specs/impty)
   (source_tree ../../testdata/interp/impty)))

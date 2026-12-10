@@ -146,9 +146,9 @@ let decisive : Aprove.verdict -> bool = function
 let proof_surface (system : Rewrite_system.t) : Rewrite_system.t =
   Crc_surface.rebind_stuck_guards system
 
-let trs_of_slice (system : Rewrite_system.t) :
+let trs_of_slice ?(carry = Unravel.Flat) (system : Rewrite_system.t) :
     (string * Unravel.stats, string) result =
-  Unravel.trs_of_system (proof_surface system)
+  Unravel.trs_of_system ~carry (proof_surface system)
 
 (* Which export the proof runs on. [Plain] is the TPDB TRS above; [Integer] is
    {!Itrs}, the same unraveling with the arithmetic layer handed to AProVE's
@@ -158,11 +158,15 @@ let trs_of_slice (system : Rewrite_system.t) :
    follow, since AProVE reads the problem type off it. *)
 type surface = Plain | Integer | Integer_lengths
 
-let export ~(roots : string list) = function
-  | Plain -> trs_of_slice
-  | Integer -> fun system -> Itrs.of_system ~roots (proof_surface system)
-  | Integer_lengths ->
-      fun system -> Itrs.of_system ~roots ~norm:true (proof_surface system)
+let export ?(carry = Unravel.Flat) ~(roots : string list) surface system :
+    (string * Unravel.stats, string) result =
+  if carry <> Unravel.Flat && surface <> Plain then
+    Error "wrapped carry is available only on the plain TRS"
+  else
+    match surface with
+    | Plain -> trs_of_slice ~carry system
+    | Integer -> Itrs.of_system ~roots (proof_surface system)
+    | Integer_lengths -> Itrs.of_system ~roots ~norm:true (proof_surface system)
 
 let extension = function
   | Plain -> ".trs"
@@ -422,7 +426,8 @@ let report_of ~stats ~(tree : string option) (steps : step list) : report =
 
 let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
     ?(split_children = true) ?(integer_retry = true) ?(surface = Plain)
-    ~(roots : string list) (system : Rewrite_system.t) : report =
+    ?(carry = Unravel.Flat) ~(roots : string list) (system : Rewrite_system.t) :
+    report =
   let failed verdict =
     {
       verdict;
@@ -433,9 +438,17 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
       steps = [];
     }
   in
-  if system.Rewrite_system.rules = [] then failed Degenerate
+  if
+    carry = Unravel.Wrapped
+    && (surface <> Plain || split_children || integer_retry)
+  then
+    failed
+      (Error
+         "wrapped carry requires plain TRS with child split and integer retry \
+          disabled")
+  else if system.Rewrite_system.rules = [] then failed Degenerate
   else
-    match export ~roots surface system with
+    match export ~carry ~roots surface system with
     | Error msg -> failed (Error msg)
     | Ok (trs, stats) ->
         let tree_of (run : Aprove.run) =
@@ -493,7 +506,7 @@ let check ?aprove_bin ?(budget = 300) ?(budget_from = 5)
             let rec climb steps tree = function
               | [] -> report_of ~stats ~tree steps
               | (path, surface) :: rest -> (
-                  match export ~roots surface system with
+                  match export ~carry ~roots surface system with
                   | Error msg ->
                       climb
                         (steps @ [ direct_step path (Error msg) 0.0 "export" ])

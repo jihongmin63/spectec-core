@@ -1,0 +1,4 @@
+syntax token = A nat | B nat | C nat | D nat
+var tok : token
+dec $same(token, token) : bool
+def $same(tok_1, tok_2) = tok_1 = tok_2

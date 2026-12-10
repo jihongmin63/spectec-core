@@ -8,3 +8,9 @@
  (modules test_pipeline)
  (libraries spectec spectec.rewrite)
  (deps ../../specs/impty/base/spec.spectec))
+
+(test
+ (name test_experiments)
+ (modules test_experiments)
+ (libraries spectec spectec.rewrite)
+ (deps encoding.spectec))

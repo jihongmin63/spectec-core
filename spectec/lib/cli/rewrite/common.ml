@@ -32,9 +32,9 @@ let load_spec filenames =
   let* spec = parse_spec_files filenames in
   elaborate spec
 
-let load ~target filenames =
+let load ?equality ~target filenames =
   let* spec = load_spec filenames in
-  Ok (Rewrite.compile ~target spec)
+  Ok (Rewrite.compile ?equality ~target spec)
 
 let usage_error message =
   Format.eprintf "%s@." message;
@@ -77,3 +77,16 @@ let relations_as_rules_flag =
       ~doc:
         " emit relations as Maude rules (rl/crl); use with --search or \
          --rewrite")
+
+let equality_encoding_flag =
+  Core.Command.Param.(
+    flag "--equality-encoding"
+      (optional_with_default "adaptive" string)
+      ~doc:
+        "MODE variant equality: adaptive (default) or pairwise; type \
+         specialization is unchanged")
+
+let equality_encoding = function
+  | "adaptive" -> Rewrite.To_ctrs.Adaptive
+  | "pairwise" -> Rewrite.To_ctrs.Pairwise
+  | _ -> usage_error "--equality-encoding must be adaptive or pairwise"

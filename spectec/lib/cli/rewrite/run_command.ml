@@ -120,11 +120,11 @@ let render ~compare ~check_p4 outcomes =
   in
   (text, List.exists (fun (_, _, failed) -> failed) rendered)
 
-let run ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit ~mode
-    ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4 =
+let run ~equality ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit
+    ~mode ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4 =
   let* spec_il = load_spec filenames in
   let target = if structural then Rewrite.Analysis else Rewrite.Execution in
-  let compiled = Rewrite.compile ~target spec_il in
+  let compiled = Rewrite.compile ~equality ~target spec_il in
   let { Rewrite.spec; system } = compiled in
   let predicates = predicates_of_flag wide_predicates in
   let module_text =
@@ -170,6 +170,7 @@ let command =
   let open Core.Command.Let_syntax in
   let open Core.Command.Param in
   let%map filenames = anon (sequence ("spec files" %: string))
+  and equality = equality_encoding_flag
   and color = Cli.Cli_args.Output.color_flag
   and structural =
     flag "--structural" no_arg
@@ -212,6 +213,7 @@ let command =
         " compare each --p4 typing result with the interpreter (MATCH/MISMATCH)"
   in
   fun () ->
+    let equality = equality_encoding equality in
     require
       (emit || start <> None || imp <> [] || p4 <> [])
       "run needs --start TERM, --imp FILE, or --p4 FILE (or --emit to just \
@@ -238,5 +240,5 @@ let command =
         Format.printf "%s\n" out;
         if failed then exit 1)
     @@ fun () ->
-    run ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit ~mode
-      ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4
+    run ~equality ~filenames ~structural ~start ~imp ~p4 ~includes ~task ~emit
+      ~mode ~relations_as_rules ~wide_predicates ~maude_bin ~timeout ~check_p4

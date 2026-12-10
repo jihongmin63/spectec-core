@@ -739,8 +739,10 @@ let rec unalias (spec : spec) (t : typ') : typ' =
    accessors, the subtype test -- reads only the constructor shape, which every
    instantiation shares -- hence the two names: [key] spells the equality,
    [name] the declaring type whose constructors it matches on. *)
-let eq_rules_of_deftyp ~scalars ~(name : string) (key : string) (dt : deftyp') :
-    R.rule list =
+type equality_encoding = Adaptive | Pairwise
+
+let eq_rules_of_deftyp ~equality ~scalars ~(name : string) (key : string)
+    (dt : deftyp') : R.rule list =
   match dt with
   | VariantT typcases ->
       let cases = List.map case_info_of_typcase typcases in
@@ -772,7 +774,7 @@ let eq_rules_of_deftyp ~scalars ~(name : string) (key : string) (dt : deftyp') :
          8,281 equations). Below the crossover ([2n+2 < n^2] from [n = 3] on)
          the pair table is the smaller and simpler system, so small types keep
          it. *)
-      if List.length cases < 4 then
+      if equality = Pairwise || List.length cases < 4 then
         List.concat
           (List.mapi
              (fun i ci ->
@@ -845,9 +847,10 @@ let eq_rules_of_deftyp ~scalars ~(name : string) (key : string) (dt : deftyp') :
    type: a polymorphic one has its equality emitted per instantiation instead
    ({!eq_helper_defs}), since which equalities the fields recurse into is
    exactly what the type arguments decide. *)
-let defs_of_typ ~scalars (def : def) : R.rule list =
+let defs_of_typ ~equality ~scalars (def : def) : R.rule list =
   let eq_rules_of (tid : id) (tparams : tparam list) (dt : deftyp') =
-    if tparams = [] then eq_rules_of_deftyp ~scalars ~name:tid.it tid.it dt
+    if tparams = [] then
+      eq_rules_of_deftyp ~equality ~scalars ~name:tid.it tid.it dt
     else []
   in
   match def.it with
@@ -1612,7 +1615,7 @@ let builtin_specializations (spec : spec) : (string * typ') list =
    instantiation's own fields are types in turn, the traversal closes over them
    -- [map<id, type>] pulls in [set<pair<id, type>>], then [pair<id, type>],
    then [id] and [type] -- and each is emitted once. *)
-let eq_helper_defs ~scalars (spec : spec) : R.rule list =
+let eq_helper_defs ~equality ~scalars (spec : spec) : R.rule list =
   let defs = Helper_defs.create 64 in
   let typdef name =
     List.find_map
@@ -1654,7 +1657,8 @@ let eq_helper_defs ~scalars (spec : spec) : R.rule list =
                  recursive at its own instantiation ([set<K>] holds [set<K>]s),
                  and the entry is what stops the descent *)
               Helper_defs.add defs sym
-                (eq_rules_of_deftyp ~scalars ~name:tid.it (typ_key t) dt);
+                (eq_rules_of_deftyp ~equality ~scalars ~name:tid.it (typ_key t)
+                   dt);
               List.iter require (field_typs dt)
           (* a type PARAMETER (no [TypD] at all), or an arity the elaborator
              should have ruled out: nothing to dispatch on, so this is where the
@@ -1936,16 +1940,20 @@ let prune_unused (defs : R.rule list) (body : R.rule list) : R.rule list =
       | None -> false)
     defs
 
-let of_spec ?(scalars = Structural) ?(extra_defs = []) (spec : spec) : R.t =
+let of_spec ?(scalars = Structural) ?(equality = Adaptive) ?(extra_defs = [])
+    (spec : spec) : R.t =
   let type_rules =
-    Prelude.rules ~scalars @ List.concat_map (defs_of_typ ~scalars) spec
+    Prelude.rules ~scalars
+    @ List.concat_map (defs_of_typ ~equality ~scalars) spec
   in
   let body_rules = List.concat_map (rules_of_def ~scalars spec) spec in
   let iter_rules = iter_helper_defs ~scalars spec in
   let sub_rules =
     sub_helper_defs ~scalars spec @ sub_complement_defs ~scalars spec
   in
-  let eq_rules = eq_helper_defs ~scalars spec @ mem_helper_defs ~scalars spec in
+  let eq_rules =
+    eq_helper_defs ~equality ~scalars spec @ mem_helper_defs ~scalars spec
+  in
   let type_rules =
     prune_unused
       (type_rules @ iter_rules @ sub_rules @ eq_rules @ extra_defs)

@@ -74,3 +74,8 @@ val crc_normalize : ?strategy:strategy -> Rewrite_system.t -> Rewrite_system.t
     arm of {!crc_normalize}, after the inline (which would otherwise re-derive
     the guard); the base surface keeps the guard. *)
 val rebind_stuck_guards : Rewrite_system.t -> Rewrite_system.t
+
+(** Apply exactly one strategy. Ineligible unraveling returns [Error] without
+    selecting a fallback or invoking a checker. *)
+val normalize_checked :
+  strategy -> Rewrite_system.t -> (Rewrite_system.t, string) result

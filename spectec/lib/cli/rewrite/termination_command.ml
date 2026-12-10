@@ -145,11 +145,11 @@ let report_row sym (report : Rewrite.Termination.report) =
     | Rewrite.Termination.Yes | Rewrite.Termination.Degenerate -> false
     | _ -> true )
 
-let check ~filenames ~all ~symbols ~budget ~budget_from ~aprove_bin ~emit ~itrs
-    ~itrs_lengths ~no_child_split ~no_integer_retry ~proof_dir ~child_report
-    ~child_budget ~out =
+let check ~equality ~carry ~filenames ~all ~symbols ~budget ~budget_from
+    ~aprove_bin ~emit ~itrs ~itrs_lengths ~no_child_split ~no_integer_retry
+    ~proof_dir ~child_report ~child_budget ~out =
   let* { Rewrite.spec = spec_tr; system } =
-    load ~target:Rewrite.Analysis filenames
+    load ~equality ~target:Rewrite.Analysis filenames
   in
   (* one head index shared across the whole sweep -- [slice_with] then costs
      O(slice size) per symbol instead of rebuilding the index once per symbol *)
@@ -178,7 +178,9 @@ let check ~filenames ~all ~symbols ~budget ~budget_from ~aprove_bin ~emit ~itrs
           Rewrite.Rewrite_system.slice_with slicer ~roots:[ List.hd roots ]
         in
         match
-          Rewrite.Termination.export ~roots:[ List.hd roots ] surface slice
+          Rewrite.Termination.export ~carry
+            ~roots:[ List.hd roots ]
+            surface slice
         with
         | Ok (trs, stats) ->
             print_string trs;
@@ -195,8 +197,8 @@ let check ~filenames ~all ~symbols ~budget ~budget_from ~aprove_bin ~emit ~itrs
                  Rewrite.Rewrite_system.slice_with slicer ~roots:[ sym ]
                in
                let report : Rewrite.Termination.report =
-                 Rewrite.Termination.check ?aprove_bin ~budget ~budget_from
-                   ~split_children:(not no_child_split)
+                 Rewrite.Termination.check ~carry ?aprove_bin ~budget
+                   ~budget_from ~split_children:(not no_child_split)
                    ~integer_retry:(not no_integer_retry) ~surface ~roots:[ sym ]
                    slice
                in
@@ -214,6 +216,13 @@ let command =
   let open Core.Command.Let_syntax in
   let open Core.Command.Param in
   let%map filenames = anon (sequence ("spec files" %: string))
+  and equality = equality_encoding_flag
+  and carry =
+    flag "--unravel-carry"
+      (optional_with_default "flat" string)
+      ~doc:
+        "MODE plain-TRS context: flat (default) or wrapped; wrapped requires \
+         isolated plain runs"
   and color = Cli.Cli_args.Output.color_flag
   and symbols = symbols_flag
   and all = all_flag
@@ -308,6 +317,19 @@ let command =
          this, so it is what sets the run's length"
   and out = out_flag in
   fun () ->
+    let equality = equality_encoding equality in
+    let carry =
+      match carry with
+      | "flat" -> Rewrite.Unravel.Flat
+      | "wrapped" -> Rewrite.Unravel.Wrapped
+      | _ -> usage_error "--unravel-carry must be flat or wrapped"
+    in
+    require
+      (carry = Rewrite.Unravel.Flat
+      || no_child_split && no_integer_retry && (not itrs) && (not itrs_lengths)
+         && child_report = None)
+      "--unravel-carry wrapped requires --no-child-split --no-integer-retry \
+       and the plain TRS without --child-report";
     Cli.Analysis_sweep.require_roots ~cmd:"termination" ~all ~symbols;
     require
       (not (itrs && itrs_lengths))
@@ -322,6 +344,6 @@ let command =
         ~symbols;
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
     @@ fun () ->
-    check ~filenames ~all ~symbols ~budget ~budget_from ~aprove_bin ~emit ~itrs
-      ~itrs_lengths ~no_child_split ~no_integer_retry ~proof_dir ~child_report
-      ~child_budget ~out
+    check ~equality ~carry ~filenames ~all ~symbols ~budget ~budget_from
+      ~aprove_bin ~emit ~itrs ~itrs_lengths ~no_child_split ~no_integer_retry
+      ~proof_dir ~child_report ~child_budget ~out

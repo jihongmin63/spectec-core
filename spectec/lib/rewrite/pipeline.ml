@@ -29,7 +29,7 @@ let analysis_surface spec system =
   Reflect.owise ctx ~effectful:(Gensym.effectful_syms system) system
   |> Crc_surface.order_conds
 
-let compile ~target spec =
+let compile ?(equality = To_ctrs.Adaptive) ~target spec =
   let spec = prepare spec in
   let scalars =
     match target with
@@ -37,7 +37,7 @@ let compile ~target spec =
     | Execution -> To_ctrs.Native
   in
   let system =
-    To_ctrs.of_spec ~scalars
+    To_ctrs.of_spec ~scalars ~equality
       ~extra_defs:(Builtin.rules_of_builtins ~scalars spec)
       spec
     |> Gensym.thread ~scalars |> Rewrite_system.orient_conds

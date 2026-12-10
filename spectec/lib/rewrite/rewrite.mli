@@ -27,7 +27,11 @@ type compilation = Pipeline.compilation = {
 (** Compile an elaborated spec for analysis or execution through the shared
     pipeline. Use the returned [spec] and [system] together for emission and
     start-term encoding; see {!Pipeline.compile} for the pass order. *)
-val compile : target:target -> Lang.Il.spec -> compilation
+val compile :
+  ?equality:To_ctrs.equality_encoding ->
+  target:target ->
+  Lang.Il.spec ->
+  compilation
 
 (** Specialized slice roots in declaration order; does not build the system. *)
 val def_symbols : Lang.Il.spec -> string list

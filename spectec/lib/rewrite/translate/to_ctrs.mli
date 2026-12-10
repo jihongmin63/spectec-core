@@ -9,6 +9,11 @@
       ({!Prelude.scalar_rules}) are omitted, for the Maude execution backend. *)
 type scalar_theory = Ctrs_term.scalar_theory = Structural | Native
 
+(** Variant equality layout. [Adaptive] is the existing small-pair-table /
+    large-case-index layout. [Pairwise] keeps type specialization but enumerates
+    constructor pairs at every variant type, for controlled experiments. *)
+type equality_encoding = Adaptive | Pairwise
+
 (** Translate an elaborated IL spec into a CTRS ({!Rewrite_system.t}).
 
     The same spec supplies type definitions, relation signatures, function
@@ -18,6 +23,7 @@ type scalar_theory = Ctrs_term.scalar_theory = Structural | Native
     selects the scalar theory (default [Structural]). *)
 val of_spec :
   ?scalars:scalar_theory ->
+  ?equality:equality_encoding ->
   ?extra_defs:Rewrite_system.rule list ->
   Lang.Il.spec ->
   Rewrite_system.t

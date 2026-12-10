@@ -33,6 +33,11 @@
     scratchpad predecessor's behaviour) would UNDER-approximate and was only
     sound because no slice had one. *)
 
+(** [Wrapped] carries the original argument list in a fresh inert constructor;
+    [Flat] is the unchanged default. Both accumulate earlier condition binders.
+*)
+type carry = Flat | Wrapped
+
 type stats = {
   eqs : int;  (** rules of the input system *)
   rules : int;  (** TRS rules emitted *)
@@ -60,7 +65,8 @@ type unraveled = {
 (** Every conditional rule turned into its [u_i] chain. [Error] as for
     {!trs_of_system}, minus the identifier-collision case (no identifier is
     spelled here). *)
-val unconditional_rules : Rewrite_system.t -> (unraveled, string) result
+val unconditional_rules :
+  ?carry:carry -> Rewrite_system.t -> (unraveled, string) result
 
 (** Spell unconditional rules as TPDB text, returning the printed [(lhs, rhs)]
     pairs and the sorted variable names for the [(VAR ...)] header. Shared with
@@ -100,7 +106,8 @@ type export = {
   origins : (string * string) list;
 }
 
-val export_of_system : Rewrite_system.t -> (export * stats, string) result
+val export_of_system :
+  ?carry:carry -> Rewrite_system.t -> (export * stats, string) result
 
 (** The TPDB document over a (possibly partial) printed rule list: a [(VAR ...)]
     header and a [(RULES ...)] block. *)
@@ -111,4 +118,5 @@ val tpdb_document : vars:string list -> (string * string) list -> string
     cycle), a rule whose unraveled rhs has a variable its lhs does not bind (a
     malformed TRS), or two distinct identifiers colliding after the TPDB
     identifier scrub. *)
-val trs_of_system : Rewrite_system.t -> (string * stats, string) result
+val trs_of_system :
+  ?carry:carry -> Rewrite_system.t -> (string * stats, string) result

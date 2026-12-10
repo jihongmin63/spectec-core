@@ -1,11 +1,13 @@
 open Common
 module R = Rewrite.Rewrite_system
 
-let list_symbols ~sizes spec =
+let list_symbols ~equality ~sizes spec =
   let symbols = Rewrite.def_symbols spec in
   if not sizes then String.concat "\n" symbols
   else
-    let { Rewrite.system; _ } = Rewrite.compile ~target:Rewrite.Analysis spec in
+    let { Rewrite.system; _ } =
+      Rewrite.compile ~equality ~target:Rewrite.Analysis spec
+    in
     let slicer = R.make_slicer system in
     List.map (fun symbol -> (slice_size slicer symbol, symbol)) symbols
     |> List.sort compare
@@ -74,16 +76,16 @@ let emit_analysis ~symbol ~slice_dir ~unconditional ~crc_normalize
             symbols);
       Printf.sprintf "%d slices written to %s" (List.length symbols) dir
 
-let translate ~filenames ~ctrs ~symbol ~relations_as_rules ~unconditional
-    ~crc_normalize ~wll_check ~wide_predicates ~slice_dir ~prune_signature ~list
-    ~sizes =
+let translate ~equality ~filenames ~ctrs ~symbol ~relations_as_rules
+    ~unconditional ~crc_normalize ~wll_check ~wide_predicates ~slice_dir
+    ~prune_signature ~list ~sizes =
   let* spec = load_spec filenames in
-  if list then Ok (list_symbols ~sizes spec)
+  if list then Ok (list_symbols ~equality ~sizes spec)
   else
     let target =
       if ctrs || wll_check then Rewrite.Analysis else Rewrite.Execution
     in
-    let { Rewrite.spec; system } = Rewrite.compile ~target spec in
+    let { Rewrite.spec; system } = Rewrite.compile ~equality ~target spec in
     let predicates = predicates_of_flag wide_predicates in
     if wll_check then Ok (wll_report ~symbol spec system)
     else if ctrs then
@@ -101,6 +103,7 @@ let command =
   let open Core.Command.Let_syntax in
   let open Core.Command.Param in
   let%map filenames = anon (sequence ("spec files" %: string))
+  and equality = equality_encoding_flag
   and color = Cli.Cli_args.Output.color_flag
   and ctrs =
     flag "--ctrs" no_arg
@@ -159,6 +162,7 @@ let command =
          (ascending) -- the cheap CRC tractability proxy"
   in
   fun () ->
+    let equality = equality_encoding equality in
     require ((not sizes) || list_symbols) "--sizes requires --list-symbols";
     require
       (not (list_symbols && wll_check))
@@ -183,6 +187,6 @@ let command =
       "--relations-as-rules requires executable module output";
     Cli.Error_handling.guard ~color ~on_ok:(fun out -> Format.printf "%s\n" out)
     @@ fun () ->
-    translate ~filenames ~ctrs ~symbol ~relations_as_rules ~unconditional
-      ~crc_normalize ~wll_check ~wide_predicates ~slice_dir ~prune_signature
-      ~list:list_symbols ~sizes
+    translate ~equality ~filenames ~ctrs ~symbol ~relations_as_rules
+      ~unconditional ~crc_normalize ~wll_check ~wide_predicates ~slice_dir
+      ~prune_signature ~list:list_symbols ~sizes

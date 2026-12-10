@@ -553,3 +553,9 @@ let crc_normalize ?strategy (t : t) : t =
       inlined |> rebind_stuck_guards
       |> crc_unravel ~bare_binders:true
       |> order_conds
+
+(* A fixed experimental arm must never silently switch to another strategy. *)
+let normalize_checked strategy system =
+  if strategy <> Inline_only && wll_violations system <> [] then
+    Error "weak left-linearity prerequisite is not satisfied"
+  else Ok (crc_normalize ~strategy system)

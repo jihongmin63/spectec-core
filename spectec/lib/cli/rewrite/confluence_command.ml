@@ -9,10 +9,10 @@ open Common
    pairs, so there is no whole-system mode -- and with each definition's rules
    under their own head, [--all] over the slices is as sound as it. The listing
    of sliceable symbols moved to [rewrite --list-symbols]. *)
-let check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
-    ~out =
+let check ~equality ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir
+    ~crc_normalize ~out =
   let* { Rewrite.spec = spec_tr; system } =
-    load ~target:Rewrite.Analysis filenames
+    load ~equality ~target:Rewrite.Analysis filenames
   in
   let sig_rules = system.Rewrite.Rewrite_system.rules in
   let slicer = Rewrite.Rewrite_system.make_slicer system in
@@ -170,6 +170,88 @@ let check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
           held));
   Ok !failed
 
+(* Fixed arms run independently: no base-first probe, no upgrade, no fallback.
+   Keep the original signature context across arms and export the same module
+   that the checker receives, so experiment hashes identify the actual input. *)
+let fixed_strategy = function
+  | "base" -> None
+  | "inline" -> Some Rewrite.Crc_surface.Inline_only
+  | "unravel" -> Some Rewrite.Crc_surface.Inline_and_unravel
+  | "unravel-bare" -> Some Rewrite.Crc_surface.Unravel_bare_binders
+  | "rebind" -> Some Rewrite.Crc_surface.Rebind_and_unravel
+  | _ ->
+      usage_error
+        "--crc-strategy must be base, inline, unravel, unravel-bare, or rebind"
+
+let check_fixed ~equality ~strategy ~emit ~filenames ~all ~symbols ~timeout
+    ~maude_bin ~mfe_dir ~out =
+  let* { Rewrite.spec; system } =
+    load ~equality ~target:Rewrite.Analysis filenames
+  in
+  let sig_rules = system.Rewrite.Rewrite_system.rules in
+  let slicer = Rewrite.Rewrite_system.make_slicer system in
+  let roots =
+    Cli.Analysis_sweep.roots ~all ~symbols
+      ~all_roots:(Rewrite.To_ctrs.def_symbols spec)
+      ~slice_size:(slice_size slicer)
+  in
+  let recorded =
+    match out with
+    | None -> []
+    | Some path -> Cli.Analysis_sweep.recorded_symbols path
+  in
+  let failed = ref false in
+  Cli.Analysis_sweep.with_output ~out (fun put ->
+      List.iter
+        (fun symbol ->
+          if not (List.mem symbol recorded) then
+            let slice =
+              Rewrite.Rewrite_system.slice_with slicer ~roots:[ symbol ]
+            in
+            let candidate =
+              match strategy with
+              | None -> Ok slice
+              | Some strategy ->
+                  Rewrite.Crc_surface.normalize_checked strategy slice
+            in
+            match candidate with
+            | Error reason ->
+                failed := true;
+                Printf.eprintf "%s: NOT_APPLICABLE: %s\n" symbol reason;
+                if not emit then
+                  put (Printf.sprintf "%s\tNOT_APPLICABLE\t-\t0.0" symbol)
+            | Ok checked ->
+                Printf.eprintf "rules=%d conditions=%d\n"
+                  (List.length checked.rules)
+                  (List.fold_left
+                     (fun n (r : Rewrite.Rewrite_system.rule) ->
+                       n + List.length r.conds)
+                     0 checked.rules);
+                if emit then
+                  print_string
+                    (Rewrite.To_mfe.module_of_system ~prune_signature:true
+                       ~sig_rules spec checked)
+                else if checked.rules = [] then (
+                  failed := true;
+                  put (Printf.sprintf "%s\tDEGENERATE\t-\t0.0" symbol))
+                else
+                  let result, secs =
+                    Rewrite.Subproc.timed (fun () ->
+                        Rewrite.Mfe.check ~timeout ?maude_bin ?mfe_dir
+                          ~prune_signature:true ~sig_rules spec checked)
+                  in
+                  put
+                    (Printf.sprintf "%s\t%s\t%s\t%.1f" symbol
+                       (Rewrite.Mfe.string_of_verdict result.church_rosser)
+                       (Rewrite.Mfe.string_of_verdict result.coherence)
+                       secs);
+                  if
+                    result.church_rosser <> Rewrite.Mfe.Yes
+                    || result.coherence <> Rewrite.Mfe.Yes
+                  then failed := true)
+        roots);
+  Ok !failed
+
 let command =
   Core.Command.basic
     ~summary:
@@ -179,6 +261,17 @@ let command =
   let open Core.Command.Let_syntax in
   let open Core.Command.Param in
   let%map filenames = anon (sequence ("spec files" %: string))
+  and equality = equality_encoding_flag
+  and crc_strategy =
+    flag "--crc-strategy" (optional string)
+      ~doc:
+        "MODE check exactly one base|inline|unravel|unravel-bare|rebind \
+         representation; no retries"
+  and emit =
+    flag "--emit" no_arg
+      ~doc:
+        " emit the exact pruned module of one fixed CRC strategy without \
+         checking"
   and color = Cli.Cli_args.Output.color_flag
   and symbols = symbols_flag
   and all = all_flag
@@ -200,8 +293,27 @@ let command =
          normalization the slice's weak left-linearity allowed"
   and out = out_flag in
   fun () ->
+    let equality = equality_encoding equality in
+    let strategy = Option.map fixed_strategy crc_strategy in
+    require
+      (crc_strategy = None || not crc_normalize)
+      "--crc-strategy and --crc-normalize are mutually exclusive";
+    require
+      ((not emit) || not crc_normalize)
+      "--emit requires a fixed strategy, not --crc-normalize";
+    require ((not emit) || out = None) "--emit and --out are mutually exclusive";
+    if emit then
+      Cli.Analysis_sweep.require_single_symbol ~flag:"--emit" ~all ~symbols;
+    require
+      ((not emit) || crc_strategy <> None)
+      "--emit requires an explicit --crc-strategy";
     Cli.Analysis_sweep.require_roots ~cmd:"confluence" ~all ~symbols;
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
     @@ fun () ->
-    check ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~crc_normalize
-      ~out
+    if emit || strategy <> None then
+      check_fixed ~equality
+        ~strategy:(Option.value strategy ~default:None)
+        ~emit ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir ~out
+    else
+      check ~equality ~filenames ~all ~symbols ~timeout ~maude_bin ~mfe_dir
+        ~crc_normalize ~out

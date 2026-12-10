@@ -1,0 +1,6 @@
+(rule
+ (alias runtest)
+ (deps run.py test_run.py)
+ (action
+  (setenv TZ Asia/Seoul
+   (run python3 %{dep:test_run.py}))))

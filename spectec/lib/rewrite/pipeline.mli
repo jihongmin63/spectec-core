@@ -13,7 +13,11 @@ type compilation = { spec : Lang.Il.spec; system : Rewrite_system.t }
     rule without its attribute, over-approximating its application set.
     [Execution] targets native Maude scalars directly. Analysis passes and their
     binding order are kept out of the other targets. *)
-val compile : target:target -> Lang.Il.spec -> compilation
+val compile :
+  ?equality:To_ctrs.equality_encoding ->
+  target:target ->
+  Lang.Il.spec ->
+  compilation
 
 (** Specialized function/relation names in declaration order, without building a
     rewriting system. *)

@@ -113,12 +113,40 @@ type unraveled = {
   dropped_owise : int;
 }
 
-let unconditional_rules (t : R.t) : (unraveled, string) result =
+type carry = Flat | Wrapped
+
+let unconditional_rules ?(carry = Flat) (t : R.t) : (unraveled, string) result =
   let exception Fail of string in
   try
     let counter = ref 0 in
     let owise = ref 0 in
     let emitted = ref [] in
+    let used = Hashtbl.create 64 in
+    if carry = Wrapped then
+      List.iter
+        (fun (r : R.rule) ->
+          List.iter
+            (fun term ->
+              List.iter
+                (fun h -> Hashtbl.replace used (tpdb_sym h) ())
+                (R.heads_of_term term);
+              List.iter
+                (fun v -> Hashtbl.replace used (tpdb_var v) ())
+                (R.vars_of_term term))
+            (r.lhs :: r.rhs :: List.concat_map (fun (s, t) -> [ s; t ]) r.conds))
+        t.rules;
+    let keep_counter = ref 0 in
+    let fresh_keep () =
+      let rec choose () =
+        incr keep_counter;
+        let name = Printf.sprintf "unravel_keep_%d" !keep_counter in
+        if Hashtbl.mem used name then choose ()
+        else (
+          Hashtbl.add used name ();
+          name)
+      in
+      choose ()
+    in
     (* Which CTRS symbol each emitted symbol came from: a defined head from
        itself, a chain helper from the head of the rule whose condition
        introduced it. A helper's NUMBER is assigned by a counter over the whole
@@ -153,6 +181,11 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
                        ("unorderable conditions in a rule for "
                        ^ Option.value (R.defined_head r) ~default:"?"))
             in
+            let original =
+              match carry with
+              | Flat -> List.map (fun v -> R.Var v) arg_vars
+              | Wrapped -> [ R.App (fresh_keep (), args) ]
+            in
             let bound = ref [] in
             let cur = ref r.lhs in
             List.iter
@@ -161,7 +194,7 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
                 let i = !counter in
                 let u = Printf.sprintf "u_%d" i in
                 define u origin;
-                let carried = List.map (fun v -> R.Var v) (arg_vars @ !bound) in
+                let carried = original @ List.map (fun v -> R.Var v) !bound in
                 emit !cur (R.App (u, s :: carried));
                 List.iter
                   (fun v ->
@@ -291,8 +324,9 @@ type export = {
   origins : (string * string) list;
 }
 
-let export_of_system (t : R.t) : (export * stats, string) result =
-  match unconditional_rules t with
+let export_of_system ?(carry = Flat) (t : R.t) : (export * stats, string) result
+    =
+  match unconditional_rules ~carry t with
   | Error msg -> Error msg
   | Ok u -> (
       match print_rules u.unconditional with
@@ -325,7 +359,7 @@ let tpdb_document ~(vars : string list) (printed : (string * string) list) :
   Buffer.add_string b ")\n";
   Buffer.contents b
 
-let trs_of_system (t : R.t) : (string * stats, string) result =
-  match export_of_system t with
+let trs_of_system ?(carry = Flat) (t : R.t) : (string * stats, string) result =
+  match export_of_system ~carry t with
   | Error msg -> Error msg
   | Ok (e, stats) -> Ok (tpdb_document ~vars:e.vars e.printed, stats)

@@ -152,7 +152,10 @@ val proof_surface : Rewrite_system.t -> Rewrite_system.t
 (** The TRS {!check} proves terminating: {!proof_surface}, then
     {!Unravel.trs_of_system}. Exposed so [--emit] shows the TRS AProVE is given
     rather than one derived a second way. *)
-val trs_of_slice : Rewrite_system.t -> (string * Unravel.stats, string) result
+val trs_of_slice :
+  ?carry:Unravel.carry ->
+  Rewrite_system.t ->
+  (string * Unravel.stats, string) result
 
 (** Which export a proof runs on. [Plain] is {!trs_of_slice}'s TPDB TRS;
     [Integer] is {!Itrs.of_system}, the same unraveling with the structural
@@ -187,6 +190,7 @@ type surface = Plain | Integer | Integer_lengths
     AProVE under (which is how AProVE selects the problem type -- ITRS text in a
     [.trs] file is a parse error, not an ITRS run). *)
 val export :
+  ?carry:Unravel.carry ->
   roots:string list ->
   surface ->
   Rewrite_system.t ->
@@ -259,6 +263,7 @@ val check :
   ?split_children:bool ->
   ?integer_retry:bool ->
   ?surface:surface ->
+  ?carry:Unravel.carry ->
   roots:string list ->
   Rewrite_system.t ->
   report
