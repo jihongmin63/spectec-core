@@ -22,6 +22,24 @@ PAPER = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = PAPER / 'data/confluence-2026-12-07-204454'
 STATES = ('YES', 'NO', 'MAYBE', 'TIMEOUT', 'Inconclusive', 'Other', 'Pending')
 KINDS = ('function', 'relation')
+PINNED_CUTOFF = '2026-12-07T20:44:54+09:00'
+PINNED_KINDS = {
+    'function': {'population': 795,
+                 'counts': {'YES': 64, 'NO': 0, 'MAYBE': 4, 'TIMEOUT': 65,
+                            'Inconclusive': 0, 'Other': 0, 'Pending': 662},
+                 'upgraded_by_retry': ['$callable_externMethod'],
+                 'yes_with_termination_yes': 60,
+                 'rule_range': {'YES': [1, 766], 'MAYBE': [46, 55], 'TIMEOUT': [202, 6830]},
+                 'maybe': ['$callable_externMethod', '$find_action',
+                           '$resolve_constraint', '$split_dataplane_parameters']},
+    'relation': {'population': 225,
+                 'counts': {'YES': 7, 'NO': 0, 'MAYBE': 3, 'TIMEOUT': 214,
+                            'Inconclusive': 0, 'Other': 0, 'Pending': 1},
+                 'upgraded_by_retry': [],
+                 'yes_with_termination_yes': 6,
+                 'rule_range': {'YES': [0, 78], 'MAYBE': [1, 100], 'TIMEOUT': [184, 29491]},
+                 'maybe': ['ExternFunctionCall_eval', 'ExternMethodCall_eval',
+                           'SwitchLabel_table_ok']}}
 
 
 def state(verdict):
@@ -117,23 +135,10 @@ def main(data):
     keys = [rf'\verdictkey{{{s}}}{{{s}' + ('' if overall[s] else ' (0)') + '}'
             for s in STATES if overall[s] or s == 'NO']
     tex.append(r'\def\crclegend{%' + '\n' + r'\qquad'.join(keys) + '}')
-    assert report['kinds'] == {
-        'function': {'population': 795,
-                     'counts': {'YES': 64, 'NO': 0, 'MAYBE': 4, 'TIMEOUT': 65,
-                                'Inconclusive': 0, 'Other': 0, 'Pending': 662},
-                     'upgraded_by_retry': ['$callable_externMethod'],
-                     'yes_with_termination_yes': 60,
-                     'rule_range': {'YES': [1, 766], 'MAYBE': [46, 55], 'TIMEOUT': [202, 6830]},
-                     'maybe': ['$callable_externMethod', '$find_action',
-                               '$resolve_constraint', '$split_dataplane_parameters']},
-        'relation': {'population': 225,
-                     'counts': {'YES': 7, 'NO': 0, 'MAYBE': 3, 'TIMEOUT': 214,
-                                'Inconclusive': 0, 'Other': 0, 'Pending': 1},
-                     'upgraded_by_retry': [],
-                     'yes_with_termination_yes': 6,
-                     'rule_range': {'YES': [0, 78], 'MAYBE': [1, 100], 'TIMEOUT': [184, 29491]},
-                     'maybe': ['ExternFunctionCall_eval', 'ExternMethodCall_eval',
-                               'SwitchLabel_table_ok']}}, report['kinds']
+    # The 2026-12-07 snapshot is the one the earlier draft reported: keep its
+    # outcome counts locked; any other snapshot renders whatever it recorded.
+    if meta['cutoff'] == PINNED_CUTOFF:
+        assert report['kinds'] == PINNED_KINDS, report['kinds']
     write_tsv(data / 'definition-outcomes.tsv', list(rows[0]), rows)
     write_text(data / 'outcome-summary.json', json.dumps(report, indent=2) + '\n')
     write_text(data / 'outcome-data.tex', '\n'.join(tex) + '\n')
