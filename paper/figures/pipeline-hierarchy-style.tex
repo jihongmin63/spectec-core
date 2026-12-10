@@ -1,0 +1,23 @@
+% Review sketches: color encodes the role of data, not implementation location.
+\definecolor{hInput}{HTML}{AA7711}
+\definecolor{hArtifact}{HTML}{336C99}
+\definecolor{hProof}{HTML}{176B64}
+\definecolor{hTest}{HTML}{78518C}
+\definecolor{hInk}{HTML}{333B43}
+\tikzset{
+ h/.style={font=\sffamily\fontsize{9}{11}\selectfont},
+ n/.style={rectangle,rounded corners=2pt,draw=hInk!50,fill=white,line width=.6pt,align=center,text width=2.6cm,minimum height=1cm,inner sep=5pt},
+ hin/.style={n,draw=hInput,fill=hInput!12,line width=.9pt},
+ art/.style={n,chamfered rectangle,chamfered rectangle corners=north east,chamfered rectangle xsep=1.8mm,rounded corners=0pt,draw=hArtifact,fill=hArtifact!10,line width=.9pt},
+ ext/.style={n,double,double distance=.7pt},
+ proof/.style={n,draw=hProof,fill=hProof,text=white,line width=.9pt},
+ test/.style={n,draw=hTest,fill=hTest,text=white,line width=.9pt},
+ flow/.style={-{Stealth[length=2mm]},draw=hInk!85,line width=.7pt,rounded corners=3pt},
+ trans/.style={flow,dashed},
+ note/.style={font=\sffamily\fontsize{8}{10}\selectfont,align=center,inner sep=2pt,text=hInk},
+ hcap/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,anchor=north west,text=hInk},
+ area/.style={draw=hInk!20,fill=hInk!3,rounded corners=4pt,line width=.5pt},
+ external/.style={area,fill=white,dashed,draw=hInk!60},
+ proofarea/.style={area,draw=hProof!35,fill=hProof!5},
+ testarea/.style={area,draw=hTest!35,fill=hTest!5}
+}

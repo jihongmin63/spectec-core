@@ -1,0 +1,34 @@
+% Shared vocabulary for Section 4.3's three complementary views.
+\newcommand{\functionkind}{Functions}
+\newcommand{\relationkind}{Relations}
+\definecolor{hRefute}{HTML}{B34F4F}
+\tikzset{
+  verdict YES/.style={fill=hProof},
+  verdict NO/.style={fill=hRefute},
+  verdict MAYBE/.style={fill=hInput},
+  verdict TIMEOUT/.style={fill=hInk!23},
+  verdict Other/.style={fill=hInk!60},
+  verdict Unrecorded/.style={fill=white},
+  verdict outline/.style={draw=hInk!35,line width=.3pt},
+  verdict axis/.style={draw=hInk!50,line width=.4pt},
+  verdict figure/.style={font=\scriptsize,text=hInk,
+    every node/.style={inner sep=0pt}}
+}
+\newcommand{\verdictcheckerlabels}{%
+  \foreach \checker [count=\row from 0] in
+      {AProVE,NaTT,NaTT++,MU-TERM,NTI,Mint} {%
+    \node[anchor=east,xshift=-5pt] at (0,-\row) {\checker};
+  }%
+}
+\newcommand{\verdictkey}[2]{%
+  \tikz[baseline=0pt]{%
+    \path[verdict #1,verdict outline] (0,0) rectangle (.23,.17);%
+  }\,#2%
+}
+\newcommand{\verdictlegend}{%
+  {\scriptsize\color{hInk}%
+    \verdictkey{YES}{YES}\qquad
+    \verdictkey{MAYBE}{MAYBE}\qquad
+    \verdictkey{TIMEOUT}{TIMEOUT}\qquad
+    \verdictkey{Other}{Other}}%
+}

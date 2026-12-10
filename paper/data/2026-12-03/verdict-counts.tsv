@@ -1,0 +1,13 @@
+kind	total	tool	YES	MAYBE	NO	other	pending
+function	795	aprove	362	3	0	59	371
+function	795	natt	345	23	0	100	327
+function	795	nattpp	689	96	0	10	0
+function	795	muterm	324	0	0	148	323
+function	795	nti	460	320	0	15	0
+function	795	mint	345	3	0	125	322
+relation	225	aprove	26	0	0	192	7
+relation	225	natt	12	0	0	208	5
+relation	225	nattpp	28	95	0	102	0
+relation	225	muterm	18	0	0	207	0
+relation	225	nti	12	176	0	37	0
+relation	225	mint	17	0	0	208	0

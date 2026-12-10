@@ -1,0 +1,269 @@
+{
+  "state": "running",
+  "reason": null,
+  "updated_at": "2026-12-04T14:29:33+09:00",
+  "completed": 5622,
+  "total": 6120,
+  "remaining": 498,
+  "per_tool": {
+    "aprove": {
+      "YES": 561,
+      "NO": 0,
+      "MAYBE": 5,
+      "TIMEOUT": 280,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 2,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 849,
+      "remaining": 171,
+      "state": "queued",
+      "symbol": null,
+      "solver_seconds": 526942.793,
+      "wall_seconds": 529904.2501006913
+    },
+    "natt": {
+      "YES": 513,
+      "NO": 0,
+      "MAYBE": 35,
+      "TIMEOUT": 327,
+      "ERROR": 7,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 17,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 900,
+      "remaining": 120,
+      "state": "running",
+      "symbol": "$lift_declarationIR,$write_value_from_bits",
+      "solver_seconds": 664110.183,
+      "wall_seconds": 676683.7222713442
+    },
+    "muterm": {
+      "YES": 485,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 425,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 5,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 916,
+      "remaining": 104,
+      "state": "running",
+      "symbol": "$un_minus,$reduce_serenum_binary_compat_compare",
+      "solver_seconds": 769774.905,
+      "wall_seconds": 774042.5684865639
+    },
+    "nti": {
+      "YES": 472,
+      "NO": 0,
+      "MAYBE": 496,
+      "TIMEOUT": 51,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 159563.314,
+      "wall_seconds": 162052.40947841783
+    },
+    "mint": {
+      "YES": 502,
+      "NO": 0,
+      "MAYBE": 6,
+      "TIMEOUT": 396,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 12,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 917,
+      "remaining": 103,
+      "state": "running",
+      "symbol": "$lift_tableActionReferenceIR,$cast_int",
+      "solver_seconds": 764195.579,
+      "wall_seconds": 769442.4264113174
+    },
+    "nattpp": {
+      "YES": 717,
+      "NO": 0,
+      "MAYBE": 191,
+      "TIMEOUT": 1,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 110,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 100635.338,
+      "wall_seconds": 150124.11787307565
+    }
+  },
+  "slots": {
+    "0": {
+      "slot": 0,
+      "cpus": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "pid": 3580837,
+      "start_ticks": "283360162",
+      "tool": "natt",
+      "index": 1008,
+      "symbol": "$lift_declarationIR",
+      "job_id": "attempt-1796361425989223230-1008",
+      "state": "running",
+      "rss_bytes": 2787794944,
+      "started_at": "2026-12-04T14:17:05+09:00",
+      "updated_at": "2026-12-04T14:29:33+09:00",
+      "cli_pid": 3580838,
+      "peak_rss_bytes": 2787794944,
+      "elapsed_seconds": 747.3841369966976
+    },
+    "1": {
+      "slot": 1,
+      "cpus": [
+        2,
+        3,
+        18,
+        19
+      ],
+      "pid": 3578588,
+      "start_ticks": "283350642",
+      "tool": "mint",
+      "index": 830,
+      "symbol": "$cast_int",
+      "job_id": "attempt-1796361330787735952-830",
+      "state": "running",
+      "rss_bytes": 960684032,
+      "started_at": "2026-12-04T14:15:30+09:00",
+      "updated_at": "2026-12-04T14:29:33+09:00",
+      "cli_pid": 3578589,
+      "peak_rss_bytes": 960684032,
+      "elapsed_seconds": 842.2281624139287
+    },
+    "2": {
+      "slot": 2,
+      "cpus": [
+        4,
+        5,
+        20,
+        21
+      ],
+      "pid": 3599849,
+      "start_ticks": "283405949",
+      "tool": "natt",
+      "index": 596,
+      "symbol": "$write_value_from_bits",
+      "job_id": "attempt-1796361883857523837-596",
+      "state": "running",
+      "rss_bytes": 28431814656,
+      "started_at": "2026-12-04T14:24:43+09:00",
+      "updated_at": "2026-12-04T14:29:33+09:00",
+      "cli_pid": 3599853,
+      "peak_rss_bytes": 32119169024,
+      "elapsed_seconds": 289.21036223415285
+    },
+    "3": {
+      "slot": 3,
+      "cpus": [
+        8,
+        9,
+        24,
+        25
+      ],
+      "pid": 3576118,
+      "start_ticks": "283338773",
+      "tool": "muterm",
+      "index": 860,
+      "symbol": "$reduce_serenum_binary_compat_compare",
+      "job_id": "attempt-1796361212100395544-860",
+      "state": "running",
+      "rss_bytes": 1583177728,
+      "started_at": "2026-12-04T14:13:32+09:00",
+      "updated_at": "2026-12-04T14:29:32+09:00",
+      "cli_pid": 3576119,
+      "peak_rss_bytes": 2278191104,
+      "elapsed_seconds": 960.3726951112039
+    },
+    "4": {
+      "slot": 4,
+      "cpus": [
+        10,
+        11,
+        26,
+        27
+      ],
+      "pid": 3562456,
+      "start_ticks": "283307474",
+      "tool": "muterm",
+      "index": 574,
+      "symbol": "$un_minus",
+      "job_id": "attempt-1796360899104167316-574",
+      "state": "running",
+      "rss_bytes": 2964185088,
+      "started_at": "2026-12-04T14:08:19+09:00",
+      "updated_at": "2026-12-04T14:29:33+09:00",
+      "cli_pid": 3562457,
+      "peak_rss_bytes": 2964185088,
+      "elapsed_seconds": 1274.1021488048136
+    },
+    "5": {
+      "slot": 5,
+      "cpus": [
+        12,
+        13,
+        28,
+        29
+      ],
+      "pid": 3554148,
+      "start_ticks": "283275627",
+      "tool": "mint",
+      "index": 930,
+      "symbol": "$lift_tableActionReferenceIR",
+      "job_id": "attempt-1796360580636729922-930",
+      "state": "running",
+      "rss_bytes": 1119956992,
+      "started_at": "2026-12-04T14:03:00+09:00",
+      "updated_at": "2026-12-04T14:29:33+09:00",
+      "cli_pid": 3554149,
+      "peak_rss_bytes": 1178087424,
+      "elapsed_seconds": 1592.3968336880207
+    }
+  },
+  "categories": {
+    "relations": {
+      "total": 1350,
+      "completed": 1338
+    },
+    "functions": {
+      "total": 4770,
+      "completed": 4284
+    }
+  },
+  "groups": {
+    "remaining": {
+      "total": 6108,
+      "completed": 5622
+    },
+    "reruns": {
+      "total": 12,
+      "completed": 0
+    }
+  },
+  "queued": {
+    "reruns": 12,
+    "remaining": 480
+  },
+  "set_aside": [],
+  "last_result_at": "2026-12-04T14:24:43+09:00",
+  "deadline_at": "2026-12-07T11:29:14+09:00",
+  "timeout_seconds": 1800,
+  "supervisor_pid": 934280
+}

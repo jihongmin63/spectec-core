@@ -1,0 +1,189 @@
+{
+  "state": "running",
+  "reason": null,
+  "updated_at": "2026-12-07T20:44:43+09:00",
+  "completed": 228,
+  "total": 828,
+  "remaining": 600,
+  "per_tool": {
+    "mfe": {
+      "YES": 72,
+      "NO": 0,
+      "MAYBE": 6,
+      "TIMEOUT": 150,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 228,
+      "remaining": 600,
+      "state": "running",
+      "symbol": "$lift_externFunctionDeclarationIR,$lift_tupleKeysetExpressionIR,$reduce_serenum_unary_compat_bitslice_offset_index,$compat_plusminusmult,$gen_constraint,$lift_typeDefIR_as_typeName",
+      "solver_seconds": 650088.6,
+      "wall_seconds": 650524.532758065
+    }
+  },
+  "slots": {
+    "0": {
+      "slot": 0,
+      "cpus": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "pid": 3017663,
+      "start_ticks": "311545103",
+      "tool": "mfe",
+      "index": 568,
+      "symbol": "$lift_typeDefIR_as_typeName",
+      "job_id": "attempt-1796643275388576999-568",
+      "state": "running",
+      "rss_bytes": 522158080,
+      "started_at": "2026-12-07T20:34:35+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 3017664,
+      "peak_rss_bytes": 522158080,
+      "elapsed_seconds": 607.9076508437283
+    },
+    "1": {
+      "slot": 1,
+      "cpus": [
+        2,
+        3,
+        18,
+        19
+      ],
+      "pid": 2975005,
+      "start_ticks": "311216364",
+      "tool": "mfe",
+      "index": 643,
+      "symbol": "$reduce_serenum_unary_compat_bitslice_offset_index",
+      "job_id": "attempt-1796639988002072860-643",
+      "state": "running",
+      "rss_bytes": 559472640,
+      "started_at": "2026-12-07T19:39:48+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 2975006,
+      "peak_rss_bytes": 1745301504,
+      "elapsed_seconds": 3895.2941405642778
+    },
+    "2": {
+      "slot": 2,
+      "cpus": [
+        4,
+        5,
+        20,
+        21
+      ],
+      "pid": 3000964,
+      "start_ticks": "311460318",
+      "tool": "mfe",
+      "index": 701,
+      "symbol": "$compat_plusminusmult",
+      "job_id": "attempt-1796642427544670487-701",
+      "state": "running",
+      "rss_bytes": 513212416,
+      "started_at": "2026-12-07T20:20:27+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 3000965,
+      "peak_rss_bytes": 513212416,
+      "elapsed_seconds": 1455.9807161167264
+    },
+    "3": {
+      "slot": 3,
+      "cpus": [
+        8,
+        9,
+        24,
+        25
+      ],
+      "pid": 3015144,
+      "start_ticks": "311533491",
+      "tool": "mfe",
+      "index": 825,
+      "symbol": "$gen_constraint",
+      "job_id": "attempt-1796643159273341966-825",
+      "state": "running",
+      "rss_bytes": 497065984,
+      "started_at": "2026-12-07T20:32:39+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 3015145,
+      "peak_rss_bytes": 497065984,
+      "elapsed_seconds": 724.0230729482137
+    },
+    "4": {
+      "slot": 4,
+      "cpus": [
+        10,
+        11,
+        26,
+        27
+      ],
+      "pid": 2974987,
+      "start_ticks": "311171920",
+      "tool": "mfe",
+      "index": 779,
+      "symbol": "$lift_tupleKeysetExpressionIR",
+      "job_id": "attempt-1796639543563886634-779",
+      "state": "running",
+      "rss_bytes": 574701568,
+      "started_at": "2026-12-07T19:32:23+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 2974988,
+      "peak_rss_bytes": 574701568,
+      "elapsed_seconds": 4339.732311449014
+    },
+    "5": {
+      "slot": 5,
+      "cpus": [
+        12,
+        13,
+        28,
+        29
+      ],
+      "pid": 2974939,
+      "start_ticks": "311047186",
+      "tool": "mfe",
+      "index": 739,
+      "symbol": "$lift_externFunctionDeclarationIR",
+      "job_id": "attempt-1796638296223532568-739",
+      "state": "running",
+      "rss_bytes": 589127680,
+      "started_at": "2026-12-07T19:11:36+09:00",
+      "updated_at": "2026-12-07T20:44:43+09:00",
+      "cli_pid": 2974940,
+      "peak_rss_bytes": 603332608,
+      "elapsed_seconds": 5587.092193452641
+    }
+  },
+  "categories": {
+    "relations": {
+      "total": 100,
+      "completed": 99
+    },
+    "functions": {
+      "total": 728,
+      "completed": 129
+    }
+  },
+  "groups": {
+    "remaining": {
+      "total": 828,
+      "completed": 228
+    },
+    "reruns": {
+      "total": 0,
+      "completed": 0
+    }
+  },
+  "queued": {
+    "reruns": 0,
+    "remaining": 594
+  },
+  "set_aside": [],
+  "last_result_at": "2026-12-07T20:34:35+09:00",
+  "deadline_at": "2026-12-13T13:45:05+09:00",
+  "timeout_seconds": 1800,
+  "supervisor_pid": 2811493
+}

@@ -1,0 +1,185 @@
+{
+  "cutoff": "2026-12-05T14:36:57+09:00",
+  "recorded": 6088,
+  "pending": 32,
+  "union_yes": 718,
+  "all_six_yes": 444,
+  "proving_tool_counts": {
+    "0": 302,
+    "1": 34,
+    "2": 42,
+    "3": 74,
+    "4": 53,
+    "5": 71,
+    "6": 444
+  },
+  "per_tool": {
+    "aprove": {
+      "recorded": 1000,
+      "pending": 20,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 675,
+        "TIMEOUT": 317,
+        "MAYBE": 5,
+        "RESOURCE_LIMIT": 2
+      },
+      "yes": 675,
+      "exclusive_yes": 0,
+      "exclusive_symbols": [],
+      "additional_yes_vs": {
+        "aprove": 0,
+        "natt": 98,
+        "nattpp": 0,
+        "muterm": 125,
+        "nti": 204,
+        "mint": 107
+      }
+    },
+    "natt": {
+      "recorded": 1009,
+      "pending": 11,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 585,
+        "TIMEOUT": 351,
+        "MAYBE": 38,
+        "RESOURCE_LIMIT": 27,
+        "ERROR": 7
+      },
+      "yes": 585,
+      "exclusive_yes": 0,
+      "exclusive_symbols": [],
+      "additional_yes_vs": {
+        "aprove": 8,
+        "natt": 0,
+        "nattpp": 0,
+        "muterm": 89,
+        "nti": 140,
+        "mint": 76
+      }
+    },
+    "nattpp": {
+      "recorded": 1020,
+      "pending": 0,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 717,
+        "MAYBE": 191,
+        "RESOURCE_LIMIT": 110,
+        "TIMEOUT": 1
+      },
+      "yes": 717,
+      "exclusive_yes": 33,
+      "exclusive_symbols": [
+        "$lift_actionDeclarationIR",
+        "$lift_binaryExpressionIR",
+        "$lift_blockElementStatementIR",
+        "$lift_blockElementStatementListIR",
+        "$lift_blockStatementIR",
+        "$lift_conditionalStatementIR",
+        "$lift_controlBodyIR",
+        "$lift_controlDeclarationIR",
+        "$lift_controlLocalDeclarationIR",
+        "$lift_controlLocalDeclarationListIR",
+        "$lift_declarationIR",
+        "$lift_functionDeclarationIR",
+        "$lift_instantiationIR",
+        "$lift_objectDeclarationIR",
+        "$lift_objectDeclarationListIR",
+        "$lift_parserBlockElementStatementIR",
+        "$lift_parserBlockElementStatementListIR",
+        "$lift_parserConditionalStatementIR",
+        "$lift_parserDeclarationIR",
+        "$lift_parserLocalDeclarationIR",
+        "$lift_parserLocalDeclarationListIR",
+        "$lift_parserStateListIR",
+        "$lift_parserStatementIR",
+        "$lift_statementIR",
+        "$lift_switchCaseIR",
+        "$lift_switchCaseListIR",
+        "$lift_switchStatementIR",
+        "$lift_tableCustomPropertyIR",
+        "$lift_tableDeclarationIR",
+        "$lift_tableEntryIR",
+        "$lift_tablePropertyListIR",
+        "ReturnType_wf",
+        "TypeDef_wf"
+      ],
+      "additional_yes_vs": {
+        "aprove": 42,
+        "natt": 132,
+        "nattpp": 0,
+        "muterm": 166,
+        "nti": 245,
+        "mint": 147
+      }
+    },
+    "muterm": {
+      "recorded": 1020,
+      "pending": 0,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 552,
+        "TIMEOUT": 462,
+        "RESOURCE_LIMIT": 5
+      },
+      "yes": 552,
+      "exclusive_yes": 1,
+      "exclusive_symbols": [
+        "$un_bnot"
+      ],
+      "additional_yes_vs": {
+        "aprove": 2,
+        "natt": 56,
+        "nattpp": 1,
+        "muterm": 0,
+        "nti": 80,
+        "mint": 12
+      }
+    },
+    "nti": {
+      "recorded": 1020,
+      "pending": 0,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 472,
+        "MAYBE": 496,
+        "TIMEOUT": 51
+      },
+      "yes": 472,
+      "exclusive_yes": 0,
+      "exclusive_symbols": [],
+      "additional_yes_vs": {
+        "aprove": 1,
+        "natt": 27,
+        "nattpp": 0,
+        "muterm": 0,
+        "nti": 0,
+        "mint": 1
+      }
+    },
+    "mint": {
+      "recorded": 1019,
+      "pending": 1,
+      "outcomes": {
+        "DEGENERATE": 1,
+        "YES": 570,
+        "TIMEOUT": 425,
+        "MAYBE": 10,
+        "RESOURCE_LIMIT": 13
+      },
+      "yes": 570,
+      "exclusive_yes": 0,
+      "exclusive_symbols": [],
+      "additional_yes_vs": {
+        "aprove": 2,
+        "natt": 61,
+        "nattpp": 0,
+        "muterm": 30,
+        "nti": 99,
+        "mint": 0
+      }
+    }
+  }
+}

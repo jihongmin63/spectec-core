@@ -1,0 +1,32 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a translation from SpecTecX's algorithmic language (AL) to
+conditional term rewriting systems that enables automated termination
+and confluence analysis with existing rewriting checkers.
+By specializing higher-order and polymorphic definitions, encoding
+scalars structurally, reflecting fallback clauses into explicit guards,
+and extracting per-definition slices, the pipeline feeds order-sorted
+CTRSs to MFE's CRC and unraveled unsorted TRSs to six termination
+checkers, while a separately compiled executable CTRS supports
+empirical execution validation against the SpecTecX interpreter.
+
+Applying this pipeline to the 1,020 definitions of the November 2026 P4
+specification demonstrates both the promise and the current boundaries
+of push-button metatheory verification.
+Across the six termination checkers, the union proves termination of the
+exported TRSs for 718 of 1,020 definitions (70.4\%: 690 of 795 functions
+and 28 of 225 relations), while manual audit of all 289 remaining
+\texttt{MAYBE} definitions establishes zero new property defects on the
+evaluated revision alongside three specification defects uncovered and
+patched during earlier development.
+\pending{Summarize completed direct-CRC coverage and execution
+validation agreement counts once those runs finish.}
+Our investigation confirms that automated checkers can already cover
+substantial parts of an industrial language specification and uncover
+real nontermination and clause-overlap defects without manual proof
+annotations.
+Closing the proof-transfer gap for normalized rules, discharging CRC's
+remaining side conditions, and formally establishing semantic
+correspondence with AL remain key steps toward fully verified
+mechanized language specifications.

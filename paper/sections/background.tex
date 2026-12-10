@@ -1,0 +1,129 @@
+\section{Specifications and Metatheoretic Properties}
+\label{sec:background}
+
+\subsection{From SpecTec to SpecTecX}
+\label{sec:background-spectec}
+SpecTec provides a language and toolchain for writing mechanized language
+definitions in notation close to conventional semantics.
+Its specifications combine BNF-style syntax declarations, judgments defined
+by inference rules, and auxiliary functions.
+The same formal source supports specification documents and execution,
+as demonstrated for WebAssembly~\cite{youn2024spectec} and
+P4~\cite{lee2026p4spectec}.
+
+Figure~\ref{fig:spectec-typing} illustrates this notation with an excerpt
+from impty, the small imperative language used in
+Section~\ref{sec:translation}.
+The \texttt{syntax} declarations describe types and expressions;
+\texttt{relation} declares the form of a typing judgment, and
+\texttt{rule} gives one case of that judgment.
+The addition rule assigns \texttt{INT} to a sum when both operands have
+that type.
+The source places the conclusion first and introduces each premise with
+\verb|--|.
+Premises can invoke another judgment or test an expression with
+\texttt{if}; auxiliary computations are declared with \texttt{dec} and
+defined by \texttt{def} clauses, as with the environment lookup used in
+Section~\ref{sec:translation}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.9\linewidth}
+  \small
+\begin{verbatim}
+syntax type = INT | BOOL
+syntax expr = ... | expr '+' expr
+var e : expr
+
+relation Check_expr:
+  tenv |- expr : type
+  hint(input %0 %1)
+
+rule Check_expr/add:
+  tenv |- e_l '+' e_r : INT
+  -- Check_expr: tenv |- e_l : INT
+  -- Check_expr: tenv |- e_r : INT
+\end{verbatim}
+  \end{minipage}
+  \caption{Expression typing in impty's SpecTec specification.
+    The expression grammar is abbreviated and the environment declaration
+    is omitted.}
+  \Description{A relation Check_expr takes a typing environment and an
+    expression as inputs and returns a type. Its addition rule returns INT
+    when both operand-typing premises return INT.}
+  \label{fig:spectec-typing}
+\end{figure}
+
+Our translation uses the executable interpretation of rules developed in
+P4-SpecTec~\cite{lee2026p4spectec}.
+Input hints distinguish the arguments supplied to a relation from its
+outputs: \texttt{hint(input \%0 \%1)} above selects the environment and
+expression as inputs, leaving the type as output.
+Premises run in order, allowing a value obtained from one premise to be
+used in the next.
+An \texttt{otherwise} premise designates a fallback case, whose applicability
+depends on the failure of the ordinary rules.
+
+We use SpecTecX, an executable subset derived from
+P4-SpecTec~\cite{spectecx}, as the frontend for CTRS translation.
+Elaboration checks types and resolves source notation into an internal
+language (IL).
+Algorithmization then produces the algorithmic language (AL), making
+variable bindings, checks, and iteration inputs and outputs explicit.
+AL is the input to our translation, and its interpreter supplies the
+reference executions for validation.
+
+\subsection{Properties of Executable Specifications}
+\label{sec:background-metatheory}
+Termination and determinism impose requirements over all inputs that
+execution alone cannot establish.
+Termination requires every computation to finish, including premise
+evaluation and recursive calls in failed rule attempts. Determinism
+requires successful computations on the same inputs to return the same
+outputs; rejection does not violate it.
+The SpecTecX interpreter, however, returns the first successful ordinary
+rule's result, trying \texttt{otherwise} rules only if all ordinary rules fail.
+Its optional check rejects multiple successful ordinary rules, even with
+equal outputs, but covers only executed calls. A timeout leaves
+termination unresolved.
+
+\subsection{Checking Properties through Term Rewriting Systems}
+\label{sec:background-ctrs}
+Building dedicated metatheory checkers requires substantial work on proof
+procedures and their implementation.
+Termination requires decrease arguments across premises, iteration, and
+mutual recursion; determinism requires examining overlapping rules under
+their premises and fallback restrictions. Reuse replaces these proof
+procedures with translation to an existing analysis formalism.
+
+Term rewriting systems have long served as executable formalisms for
+language specifications, including ASF+SDF~\cite{vandenbrand2002asfsdf},
+rewriting-logic semantics~\cite{martioliet1996framework,meseguer2007rls},
+and K~\cite{rosu2010k}, while OBJ and Maude support order-sorted
+equational specifications~\cite{goguen2000obj,clavel2002maude}.
+A CTRS consists of conditional rules
+$\ell\to r\mid s_1=p_1,\ldots,s_k=p_k$.
+Under the matching conditions used in Section~\ref{sec:translation},
+applying a rule matches $\ell$ and sequentially evaluates each $s_i$ to
+an instance of $p_i$, extending variable bindings before replacing the
+matched term with $r$.
+A TRS has no conditions, and an order-sorted system restricts variables,
+operator arguments, and results to declared sorts and their subsorts.
+
+Operational termination and confluence are properties of term rewriting
+systems that correspond to our requirements, and existing checkers can analyze
+both~\cite{giesl2017aprove,duran2010crc}.
+Operational termination includes condition evaluation~\cite{lucas2005operational}:
+with distinct constants, $\mathsf{a}\to\mathsf{b}\mid\mathsf{a}=\mathsf{c}$
+has an empty rewrite relation but repeats condition evaluation indefinitely.
+Confluence requires that $t\to^{*}u$ and $t\to^{*}v$ admit $w$ with
+$u\to^{*}w$ and $v\to^{*}w$.
+Translated values are constructor normal forms, so confluence makes
+values reached from the same call coincide.
+Section~\ref{sec:discussion} addresses correspondence with AL.
+CRC checks the equivalent Church--Rosser property~\cite{duran2010crc},
+subject to side conditions including operational
+termination~\cite{duran2012churchrosser}.
+Termination checkers such as AProVE and NaTT analyze TRS
+termination~\cite{giesl2017aprove,yamada2014natt};
+Section~\ref{sec:automated-analysis} describes how we prepare their input.

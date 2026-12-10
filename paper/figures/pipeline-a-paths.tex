@@ -1,0 +1,57 @@
+% A: one row per use, with an explicit internal/external boundary.
+\begin{tikzpicture}[pipeline]
+  \begin{scope}[on background layer]
+    \draw[panel] (0,-1.15) rectangle (9.5,8.6);
+    \draw[panel] (9.9,-1.15) rectangle (16.0,5.9);
+  \end{scope}
+  \node[heading] at (.22,8.35) {Internal: translation and transformations};
+  \node[heading] at (10.12,5.65) {External: tools and results};
+  \node[input,text width=2.0cm] (il) at (1.5,7.3) {Elaborated\\SpecTec IL};
+  \node[box,text width=2.5cm] (prep) at (4.65,7.3)
+    {Defunctionalize\\Monomorphize};
+  \node[box,text width=2.5cm] (translate) at (8.0,7.3)
+    {CTRS translation\\state threading};
+  \draw[transform] (il) -- (prep);
+  \draw[transform] (prep) -- (translate);
+  \draw[dashed,draw=pipelinegray,line width=.65pt,rounded corners=3pt]
+    (translate.south) -- (8,6.25) -- (.55,6.25) -- (.55,0);
+
+  \node[box,text width=2.8cm] (exec) at (2.6,4.5)
+    {Execution export\\Native or Structural};
+  \node[box,text width=2.8cm] (conf) at (2.6,2.25)
+    {Confluence export\\Structural; slice};
+  \node[box,text width=2.8cm] (term) at (2.6,0)
+    {Termination export\\Structural; slice; unravel};
+  \draw[transform] (.55,4.5) -- (exec.west);
+  \draw[transform] (.55,2.25) -- (conf.west);
+  \draw[transform] (.55,0) -- (term.west);
+  \node[artifact,text width=2.9cm] (execmod) at (7.35,4.5)
+    {Maude modules\\whole system};
+  \node[artifact,text width=2.9cm] (confmod) at (7.35,2.25)
+    {Order-sorted\\Maude module\\definition slice};
+  \node[artifact,text width=2.9cm] (trs) at (7.35,0)
+    {Unsorted TRS\\definition slice};
+  \draw[transform] (exec.east) -- node[lbl,above] {emit} (execmod.west);
+  \draw[transform] (conf.east) -- node[lbl,above] {recover sorts} (confmod.west);
+  \draw[transform] (term.east) -- node[lbl,above] {erase sorts} (trs.west);
+
+  \node[tool,text width=2.0cm] (maude) at (11.3,4.5) {Maude\\execution};
+  \node[tool,text width=2.0cm] (crc) at (11.3,2.25) {MFE / CRC\\confluence};
+  \node[tool,text width=2.0cm] (prover) at (11.3,0) {Termination\\provers};
+  \node[result,text width=2.15cm] (values) at (14.55,4.5) {Execution\\outcomes};
+  \node[result,text width=2.15cm] (cv) at (14.55,2.25) {Confluence\\outcome};
+  \node[result,text width=2.15cm] (tv) at (14.55,0) {Termination\\outcome};
+  \draw[edge] (execmod) -- (maude);
+  \draw[edge] (confmod) -- (crc);
+  \draw[edge] (trs) -- (prover);
+  \draw[edge] (maude) -- (values);
+  \draw[edge] (crc) -- (cv);
+  \draw[edge] (prover) -- (tv);
+  \node[lbl,text width=5.7cm] at (12.95,6.95)
+    {Paths name current uses, not restrictions\\on which systems can execute.};
+  \draw[transform] (.4,-1.75) -- (1.15,-1.75);
+  \node[lbl,anchor=west] at (1.25,-1.75) {translation / transformation};
+  \draw[edge] (6.15,-1.75) -- (6.9,-1.75);
+  \node[lbl,anchor=west] at (7.0,-1.75) {tool input / output};
+  \node[lbl,anchor=east] at (15.9,-1.75) {folded corner: artifact; double border: tool};
+\end{tikzpicture}

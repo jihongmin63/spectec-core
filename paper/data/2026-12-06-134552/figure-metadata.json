@@ -1,0 +1,26 @@
+{
+  "snapshot_kst": "2026-12-06T13:45:52+09:00",
+  "source_sweep": "sweeps/termination-full-30m-20261125-153402",
+  "selected_results_sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37",
+  "completed": 6120,
+  "planned": 6120,
+  "functions": 795,
+  "relations": 225,
+  "tools": [
+    "aprove",
+    "natt",
+    "nattpp",
+    "muterm",
+    "nti",
+    "mint"
+  ],
+  "figure_source": "paper/scripts/capture_measurements.py",
+  "other": "All recorded outcomes other than YES, MAYBE, NO; includes TIMEOUT",
+  "pending": "No published result for the definition/tool pair",
+  "files": {
+    "paper/data/2026-12-06-134552/verdict-counts.tsv": "0ad9f0b9bcd5d4fe75413cac4383bc60417782666b5c3e6ae8aa910d0a3d4ce3",
+    "paper/data/2026-12-06-134552/symbol-verdicts.tsv": "3c9ffdca487e258ad15817dacab90442f277e67832a5ce9a60c8e675837910a9",
+    "paper/data/2026-12-06-134552/matrix-order.tsv": "8efafa15ca8a8bc9c382a735df79791bfb3885010db07b46bef263d67a99f75d",
+    "paper/data/2026-12-06-134552/tool-counts.tsv": "8d1daf09bcf61151ff70bec52d338316e47e54179f70daadbaa5648a5b46412f"
+  }
+}

@@ -1,0 +1,49 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Automated Checkers and Proof Assistants}
+
+Automated rewriting checkers verify fixed properties of a supplied
+system without requiring author-written proofs for each definition.
+Our evaluation combines six TRS termination checkers---AProVE~\cite{giesl2017aprove},
+NaTT~\cite{yamada2014natt}, NaTT++~\cite{yamadaNattpp},
+Mint~\cite{saito2025lexicographic}, MU-TERM~\cite{gutierrez2020muterm},
+and NTI~\cite{payetNti}---with MFE's Church-Rosser Checker for
+conditional order-sorted Maude
+specifications~\cite{duran2010crc,duran2012churchrosser}.
+Other automated confluence tools, including
+CONFident~\cite{gutierrez2021logicform,gutierrez2024confident},
+CSI~\cite{zhang2025strategy}, ACP~\cite{aoto2016acp},
+CO3~\cite{nishida2015co3}, and crest~\cite{schoepf2025crest}, target
+unsorted or differently restricted classes of rewriting systems; without
+a sound common encoding for our order-sorted conditional specifications,
+we leave their comparison outside this study.
+
+By contrast, logical frameworks and interactive proof assistants offer
+stronger end-to-end guarantees at the cost of manual proof effort.
+Systems such as Twelf~\cite{schurmann1998metalogic} support inductive
+metatheory over LF encodings, while Isabelle/HOL generates termination
+and pattern-compatibility obligations for recursive
+definitions~\cite{krauss2006functions} that users discharge with a mix
+of automation and interactive proofs.
+Unlike our rewriting translation, proof assistants can directly verify
+preservation of source semantics, whereas our approach trades formal
+correspondence proofs for push-button analysis across hundreds of
+rapidly evolving definitions.
+
+\subsection{Semantic Translations and Proof Transfer}
+
+Existing theory characterizes when metatheoretic properties proved on a
+transformed rewriting system transfer back to the original system.
+Gmeiner et al.\ establish conditions under which confluence proved on an
+unraveled TRS transfers to a class of CTRSs~\cite{gmeiner2013unravelings},
+and Aoto and Toyama study the persistency of confluence under sort
+erasure from many-sorted and order-sorted
+TRSs~\cite{aoto1997persistency,aoto1996ordered}.
+Similarly, operational termination provides the standard criterion
+linking conditional rewriting to unconditional termination
+proofs~\cite{lucas2005operational}.
+Our evaluation highlights where these classical transfer conditions hold
+for direct translations of SpecTecX rules and where practical analysis
+adaptations---specifically inlining computed bindings before
+unraveling---introduce open transfer obligations.

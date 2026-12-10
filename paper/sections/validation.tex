@@ -1,0 +1,55 @@
+\subsection{Execution Validation of the Translation}
+\label{sec:validation}
+
+Because static verification checks translated rewriting systems rather
+than AL directly, we complement our analysis with empirical execution
+validation comparing the SpecTecX interpreter against the separately
+compiled executable CTRS (Figure~\ref{fig:pipeline-overview}).
+This executable CTRS shares specialization and clause translation with
+Section~\ref{sec:translation}, but wraps Maude's built-in scalars, uses
+Maude's \texttt{owise} attribute for fallbacks, and omits the analysis
+adaptation of Section~\ref{sec:automated-analysis}.
+Execution agreement therefore validates core translation on tested
+programs, not the adapted analysis systems checked in
+Sections~\ref{sec:termination-results} and~\ref{sec:confluence-results}.
+Both engines run the same evaluated P4 specification revision of
+Section~\ref{sec:setup}
+on the compiler test corpus drawn from \path{p4_16_samples} and
+\path{p4_16_errors} under \path{spectec/testdata/interp/p4/p4c/}.
+
+We partition test programs by the interpreter's outcome and report
+successful-value agreement and ordinary-rejection agreement separately
+(Table~\ref{tab:validation}).
+When the interpreter succeeds, agreement requires the Maude reduction to
+return the same value after canonicalizing generated fresh names and
+map-entry order.
+When the interpreter produces an ordinary rejection, agreement requires
+the executable CTRS to reject the program as well.
+Timeouts and execution errors on the CTRS side remain in their
+interpreter group without counting as agreements, while interpreter
+timeouts and execution errors are tracked separately as unresolved
+rather than classified as ordinary rejections.
+
+% Populate counts only from a joint, per-program record for the interpreter
+% and the executable CTRS at the same specification revision.
+% Keep interpreter-success and ordinary-rejection populations separate.
+% Report unresolved counts; never count TIMEOUT or an execution error as rejection.
+% Executable CTRS: Rewrite.compile ~target:Execution (native scalars, no
+% analysis passes), emitted by maude/to_maude.ml with [owise] fallbacks;
+% CLI: run --p4 ... --check-p4 (not --structural).
+% SOURCE: canonicalization in maude/of_maude.ml; final joint run pending.
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Interpreter--CTRS execution agreement, separating successful
+    values from ordinary rejections.}
+  \label{tab:validation}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Check & Programs checked & Programs agreeing \\
+    \midrule
+    Successful values & \pending{count} & \pending{count} \\
+    Ordinary rejections & \pending{count} & \pending{count} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

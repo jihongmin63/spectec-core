@@ -1,0 +1,28 @@
+% Shared visual language for the Sec. 3.2--3.3 comparison sketches.
+% Uses the palette of Fig. 1; figures are not included in main.tex yet.
+\input{figures/pipeline-hierarchy-style}
+\definecolor{trBind}{HTML}{9C4F15}
+\tikzset{
+ tr/.style={font=\sffamily\fontsize{10}{12}\selectfont,text=hInk},
+ trpanel/.style={draw=hInk!22,fill=hInk!3,rounded corners=3pt,line width=.6pt},
+ trbox/.style={rectangle,rounded corners=2pt,draw=hArtifact!75,
+   fill=hArtifact!6,line width=.8pt,align=left,inner sep=8pt},
+ trsource/.style={trbox,draw=hInput,fill=hInput!8},
+ trresult/.style={trbox,draw=hProof,fill=hProof!6},
+ trwhite/.style={trbox,draw=hInk!35,fill=white},
+ trtitle/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont,
+   anchor=north west,inner sep=0pt},
+ trlabel/.style={font=\sffamily\fontsize{9}{11}\selectfont,
+   align=center,inner sep=3pt,fill=white},
+ trsmall/.style={font=\sffamily\fontsize{9}{11}\selectfont,
+   align=left,inner sep=0pt},
+ trflow/.style={-{Stealth[length=2.2mm]},draw=hInk!80,line width=.8pt},
+ trbinding/.style={-{Stealth[length=2.2mm]},draw=trBind,line width=1pt},
+ trrule/.style={draw=hInk!18,line width=.6pt}
+}
+\newcommand{\trt}{\textcolor{trBind}{t}}
+\newcommand{\trsome}[1]{\mathsf{some}(#1)}
+\newcommand{\trlookup}[2]{\mathsf{lookup}(#1,#2)}
+\newcommand{\trtype}[2]{\mathsf{type}(#1,#2)}
+\newcommand{\trcheck}[2]{\mathsf{check}(#1,#2)}
+\newcommand{\trassign}[2]{\mathsf{assign}(#1,#2)}

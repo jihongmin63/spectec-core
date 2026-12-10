@@ -1,0 +1,40 @@
+% One column per definition, ordered by its set of proving checkers.
+\begingroup
+\input{data/2026-12-06-134552/proof-matrix-data}
+\newcommand{\matrixrun}[4]{%
+  \path[verdict #4] (#2,{-#1-.36}) rectangle (#3,{-#1+.36});%
+}
+\newcommand{\matrixcount}[2]{%
+  \node[anchor=west,xshift=6pt] at (1,-#1) {#2};%
+}
+\newcommand{\matrixboundary}[1]{%
+  \draw[hInk!40,line width=.15pt] (#1,-5.52) -- (#1,-5.72);%
+}
+\newcommand{\matrixpanel}[5]{%
+  \node[anchor=south west,font=\small] at (0,.95) {#1 ($n=#2$)};
+  \node[anchor=south west,xshift=6pt] at (1,.95) {Proved / total};
+  \verdictcheckerlabels
+  #3%
+  #4%
+  \foreach \row in {0,...,5} {%
+    \draw[verdict outline] (0,{-\row-.36}) rectangle (1,{-\row+.36});
+  }
+  \draw[verdict axis] (0,-5.75) -- (1,-5.75);
+  \foreach \tick in {#5} {%
+    \draw[verdict axis] ({(\tick-.5)/#2},-5.75) -- ++(0,-.13);
+    \node[anchor=north,yshift=-2pt] at ({(\tick-.5)/#2},-5.88) {\tick};
+  }
+}
+\pgfmathsetlengthmacro{\matrixxunit}{\linewidth-132pt}
+\begin{tikzpicture}[verdict figure,x=\matrixxunit,y=.31cm]
+  \matrixpanel{\functionkind}{\functionmatrixcolumns}
+    {\functionmatrixruns\functionmatrixgroups}{\functionmatrixcounts}{1,200,400,600,795}
+  \begin{scope}[shift={(0,-9.1)}]
+    \matrixpanel{\relationkind}{\relationmatrixcolumns}
+      {\relationmatrixruns\relationmatrixgroups}{\relationmatrixcounts}{1,50,100,150,225}
+  \end{scope}
+  \node[anchor=north] at (.5,-15.95) {Definition index (most to fewest \texttt{YES} checkers)};
+\end{tikzpicture}
+\par\smallskip
+\verdictlegend
+\endgroup

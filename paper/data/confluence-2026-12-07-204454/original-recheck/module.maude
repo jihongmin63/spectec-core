@@ -1,0 +1,96 @@
+set include BOOL off .
+
+(mod SPEC is
+  sorts BlockKind BlockTypingLayer BoolV Cursor Flow GlobalTypingLayer IntV List LocalTypingLayer Loop NatV Opt Set TypingContext Val .
+  subsorts BlockKind BlockTypingLayer BoolV Cursor Flow GlobalTypingLayer IntV List LocalTypingLayer Loop NatV Opt Set TypingContext < Val .
+
+  op $callable-externMethod : Cursor TypingContext -> BoolV .
+  op and : BoolV BoolV -> BoolV .
+  op bd0 : NatV -> NatV [ctor] .
+  op bd1 : NatV -> NatV [ctor] .
+  op bone : -> NatV [ctor] .
+  op bzero : -> NatV [ctor] .
+  op chr : NatV -> Val [ctor] .
+  op cons : Val List -> List [ctor] .
+  op eq : Val Val -> BoolV .
+  op eq-blockKind : BlockKind BlockKind -> BoolV .
+  op eqcase-blockKind : BoolV BlockKind BlockKind -> BoolV .
+  op false : -> BoolV [ctor] .
+  op field-blockTypingLayer-KIND : BlockTypingLayer -> BlockKind .
+  op field-typingContext-BLOCK : TypingContext -> BlockTypingLayer .
+  op int-neg : NatV -> IntV [ctor] .
+  op int-pos : NatV -> IntV [ctor] .
+  op nil : -> List [ctor] .
+  op none : -> Opt [ctor] .
+  op or : BoolV BoolV -> BoolV .
+  op some : Val -> Opt [ctor] .
+  op struct-blockTypingLayer : BlockKind Set Set Set -> BlockTypingLayer [ctor] .
+  op struct-typingContext : Flow Loop GlobalTypingLayer BlockTypingLayer LocalTypingLayer -> TypingContext [ctor] .
+  op tag-blockKind : BlockKind -> NatV .
+  op true : -> BoolV [ctor] .
+  op variant-blockKind-CONTROL-0 : -> BlockKind [ctor] .
+  op variant-blockKind-EXTERN-0 : -> BlockKind [ctor] .
+  op variant-blockKind-PACKAGE-0 : -> BlockKind [ctor] .
+  op variant-blockKind-PARSER-0 : -> BlockKind [ctor] .
+  op variant-blockKind--EMPTY-0 : -> BlockKind [ctor] .
+  op variant-cursor-BLOCK-0 : -> Cursor [ctor] .
+  op variant-cursor-GLOBAL-0 : -> Cursor [ctor] .
+  op variant-cursor-LOCAL-0 : -> Cursor [ctor] .
+
+  eq and(true, y:BoolV) = y:BoolV .
+  eq and(false, y:BoolV) = false .
+  eq or(true, y:BoolV) = true .
+  eq or(false, y:BoolV) = y:BoolV .
+  eq eq(x:Val, x:Val) = true .
+  eq eq(bzero, bzero) = true .
+  eq eq(bzero, bone) = false .
+  eq eq(bzero, bd0(q:NatV)) = false .
+  eq eq(bzero, bd1(q:NatV)) = false .
+  eq eq(bone, bzero) = false .
+  eq eq(bone, bone) = true .
+  eq eq(bone, bd0(q:NatV)) = false .
+  eq eq(bone, bd1(q:NatV)) = false .
+  eq eq(bd0(p:NatV), bzero) = false .
+  eq eq(bd0(p:NatV), bone) = false .
+  eq eq(bd0(p:NatV), bd0(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(bd0(p:NatV), bd1(q:NatV)) = false .
+  eq eq(bd1(p:NatV), bzero) = false .
+  eq eq(bd1(p:NatV), bone) = false .
+  eq eq(bd1(p:NatV), bd0(q:NatV)) = false .
+  eq eq(bd1(p:NatV), bd1(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(int-pos(x:NatV), int-pos(y:NatV)) = eq(x:NatV, y:NatV) .
+  eq eq(int-neg(x:NatV), int-neg(y:NatV)) = eq(x:NatV, y:NatV) .
+  eq eq(int-pos(x:NatV), int-neg(y:NatV)) = false .
+  eq eq(int-neg(x:NatV), int-pos(y:NatV)) = false .
+  eq eq(true, true) = true .
+  eq eq(true, false) = false .
+  eq eq(false, true) = false .
+  eq eq(false, false) = true .
+  eq eq(none, none) = true .
+  eq eq(none, some(y:Val)) = false .
+  eq eq(some(x:Val), none) = false .
+  eq eq(some(x:Val), some(y:Val)) = eq(x:Val, y:Val) .
+  eq eq(chr(p:NatV), chr(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(nil, nil) = true .
+  eq eq(nil, cons(y:Val, ys:List)) = false .
+  eq eq(cons(x:Val, xs:List), nil) = false .
+  eq eq(cons(x:Val, xs:List), cons(y:Val, ys:List)) = and(eq(x:Val, y:Val), eq(xs:List, ys:List)) .
+  eq tag-blockKind(variant-blockKind--EMPTY-0) = bzero .
+  eq tag-blockKind(variant-blockKind-EXTERN-0) = bone .
+  eq tag-blockKind(variant-blockKind-PARSER-0) = bd0(bone) .
+  eq tag-blockKind(variant-blockKind-CONTROL-0) = bd1(bone) .
+  eq tag-blockKind(variant-blockKind-PACKAGE-0) = bd0(bd0(bone)) .
+  eq eq-blockKind(x:BlockKind, y:BlockKind) = eqcase-blockKind(eq(tag-blockKind(x:BlockKind), tag-blockKind(y:BlockKind)), x:BlockKind, y:BlockKind) .
+  eq eqcase-blockKind(false, x:BlockKind, y:BlockKind) = false .
+  eq eqcase-blockKind(true, variant-blockKind--EMPTY-0, variant-blockKind--EMPTY-0) = true .
+  eq eqcase-blockKind(true, variant-blockKind-EXTERN-0, variant-blockKind-EXTERN-0) = true .
+  eq eqcase-blockKind(true, variant-blockKind-PARSER-0, variant-blockKind-PARSER-0) = true .
+  eq eqcase-blockKind(true, variant-blockKind-CONTROL-0, variant-blockKind-CONTROL-0) = true .
+  eq eqcase-blockKind(true, variant-blockKind-PACKAGE-0, variant-blockKind-PACKAGE-0) = true .
+  eq field-blockTypingLayer-KIND(struct-blockTypingLayer(x0:BlockKind, x1:Set, x2:Set, x3:Set)) = x0:BlockKind .
+  eq field-typingContext-BLOCK(struct-typingContext(x0:Flow, x1:Loop, x2:GlobalTypingLayer, x3:BlockTypingLayer, x4:LocalTypingLayer)) = x3:BlockTypingLayer .
+  eq $callable-externMethod(variant-cursor-GLOBAL-0, TC:TypingContext) = false .
+  ceq $callable-externMethod(variant-cursor-BLOCK-0, TC:TypingContext) = or(eq-blockKind(blockKind:BlockKind, variant-blockKind-PARSER-0), eq-blockKind(blockKind:BlockKind, variant-blockKind-CONTROL-0)) if field-blockTypingLayer-KIND(field-typingContext-BLOCK(TC:TypingContext)) = blockKind:BlockKind .
+  eq $callable-externMethod(variant-cursor-LOCAL-0, TC:TypingContext) = true .
+endm)
+

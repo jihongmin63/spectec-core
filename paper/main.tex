@@ -1,0 +1,45 @@
+% ACM single-column journal layout, matching /workspace/spec4pbt_paper.
+% nonacm suppresses publication metadata until a venue is selected.
+% anonymous avoids guessing the final author list.
+\documentclass[acmsmall,screen,review,anonymous,nonacm]{acmart}
+
+\settopmatter{printfolios=true}
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{placeins}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,backgrounds,calc,shapes.misc}
+\input{figures/pipeline-hierarchy-style}
+\input{figures/pipeline-overview-style}
+\input{figures/termination-style}
+
+% Keep spare space at the page bottom instead of stretching headings and lists.
+\raggedbottom
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+
+\title[Automated Metatheory Verification of SpecTec Specifications]%
+{Automated Metatheory Verification of SpecTec Specifications via Term Rewriting Systems}
+
+\begin{document}
+
+% TODO: Add author information and submission metadata when finalized.
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/pipeline}
+\input{sections/case-study}
+\input{sections/discussion}
+\input{sections/related-work}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

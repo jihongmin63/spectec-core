@@ -1,0 +1,52 @@
+% Overview: gray panels are phases. Translation feeds two surfaces: analysis
+% adaptation yields the systems the analysis tools check, and a separately
+% designated execution surface (native Maude scalars, no adaptation) yields the
+% executable module whose runs are compared with the interpreter.
+\begin{tikzpicture}[h]
+\begin{scope}[on background layer]
+  \draw[phase] (2.6,-.95) rectangle (11.6,5.85);
+  \draw[phase] (12.55,1.95) rectangle (16.25,5.85);
+  \draw[phase] (12.55,-2.6) rectangle (19.4,1.3);
+\end{scope}
+\node[hcap] at (0,5.7) {INPUTS};
+\node[hcap] at (2.85,5.7) {TRANSLATION};
+\node[hcap] at (12.8,5.7) {STATIC ANALYSIS};
+\node[hnote] at (12.8,5.32) {for each function or relation};
+\node[hcap] at (12.8,1.15) {EXECUTION VALIDATION};
+\node[hnote] at (12.8,.77) {on whole systems};
+\node[hcap] at (19.75,5.7) {RESULTS};
+
+\node[input] (spec) at (1.2,3.675) {SpecTecX specification\sub{AL}};
+\node[input] (tests) at (1.2,-3.4) {Test inputs\sub{P4 programs}};
+\node[proc] (translate) at (3.95,3.675) {Translation};
+\node[proc] (adapt) at (6.6,3.675) {Analysis adaptation};
+\node[doc] (sorted) at (10.0,4.4) {Order-sorted CTRS\sub{Maude module}};
+\node[doc] (unsorted) at (10.0,2.95) {Unsorted TRS\sub{TPDB file}};
+\node[doc] (exec) at (10.0,-.15) {Executable CTRS\sub{Maude module}};
+\node[tool] (crc) at (14.4,4.4) {Confluence checker\sub{MFE CRC}};
+\node[tool] (term) at (14.4,2.95) {Termination checkers\sub{AProVE, NaTT, \dots}};
+\node[tool] (maude) at (14.4,-.15) {Rewriting engine\sub{Maude}};
+\node[tool] (interp) at (14.4,-1.75) {Reference interpreter\sub{SpecTecX}};
+\node[proc,minimum height=1.7cm] (compare) at (18.0,-.95) {Result comparison};
+\node[verdict] (conf) at (21.1,4.4) {Confluence verdicts};
+\node[verdict] (termv) at (21.1,2.95) {Termination verdicts};
+\node[verdict] (agree) at (21.1,-.95) {Agreement verdicts};
+
+\draw[flow] (spec) -- (translate);
+\draw[flow] (translate) -- (adapt);
+\draw[flow] (adapt.east) -- (8.05,3.675) -- (8.05,4.4) -- (sorted.west);
+\draw[flow] (adapt.east) -- (8.05,3.675) -- (8.05,2.95) -- (unsorted.west);
+\draw[flow] (translate.south) -- (3.95,-.15)
+  -- node[note,above] {native Maude scalars\\no analysis adaptation} (exec.west);
+\draw[flow] (sorted) -- (crc);
+\draw[flow] (unsorted) -- (term);
+\draw[flow] (exec) -- (maude);
+\draw[flow] (spec.south) -- (1.2,-1.75) -- (interp.west);
+\draw[flow] (tests.east) -- node[note,above,pos=.5] {same test inputs for every execution}
+  (14.4,-3.4) -- (14.4,-2.6);
+\draw[flow] (crc) -- (conf);
+\draw[flow] (term) -- (termv);
+\draw[flow] (maude.east) -- (16.45,-.15) -- (16.45,-.6) -- ([yshift=.35cm]compare.west);
+\draw[flow] (interp.east) -- (16.45,-1.75) -- (16.45,-1.3) -- ([yshift=-.35cm]compare.west);
+\draw[flow] (compare) -- (agree);
+\end{tikzpicture}

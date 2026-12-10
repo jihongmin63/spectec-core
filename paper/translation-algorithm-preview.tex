@@ -1,0 +1,14 @@
+% Standalone algorithm figure. Run make first to refresh the manuscript refs.
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,backgrounds,calc,positioning,fit,shapes.misc}
+\input{figures/translation-examples-style}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=hArtifact,urlcolor=hArtifact]{hyperref}
+\externaldocument[paper-]{build/main}[main.pdf]
+\newcommand{\algref}[1]{\ref{paper-#1}}
+\begin{document}
+\input{figures/translation-algorithm}
+\end{document}

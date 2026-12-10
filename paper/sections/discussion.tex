@@ -1,0 +1,119 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Semantic Correspondence and Proof Transfer}
+\label{sec:discussion-correspondence}
+
+While translating AL into rewriting systems enables automated defect
+discovery with off-the-shelf checkers, several semantic gaps separate
+checker verdicts from full metatheoretic guarantees about AL.
+First, AL evaluates ordinary rules sequentially under first-success
+semantics, whereas CTRS rules are unordered; moreover, SpecTecX's
+optional strictness check rejects multiple succeeding ordinary rules
+even when they yield equal outputs, while CTRS confluence requires only
+joinable results.
+The zero-width clause overlap in \texttt{\$write\_value\_from\_bits'}
+(Section~\ref{sec:diagnosis}) illustrates this distinction: adding a
+separating guard resolved the equational overlap without altering
+first-success execution.
+Second, because structural scalar rules and analysis adaptations make
+the analysis CTRS and unsorted TRS impractical to execute on whole P4
+programs, Section~\ref{sec:validation}'s execution validation tests only
+the separately compiled executable CTRS and establishes agreement only
+on tested inputs, leaving general AL correspondence open.
+
+A further soundness gap arises when transferring termination proofs from
+exported TRSs back to the normalized analysis CTRS.
+As outlined in Section~\ref{sec:automated-analysis}, inlining a computed
+binding can yield an equality condition whose two sides both contain
+function calls.
+During unraveling, the exporter places one side inside an auxiliary
+rule's left-hand pattern, which can block the continuation whenever that
+call is not syntactically reduced, potentially hiding recursive
+behavior.
+Consequently, a termination proof on the exported TRS does not in
+general establish operational termination of the analysis CTRS or
+termination of the source AL specification, and thus does not yet
+discharge the operational-termination side condition needed to lift
+CRC's local confluence verdicts to global confluence.
+
+A small synthetic specification reproduces this transfer failure in our
+translator.
+Let \texttt{identity} return its argument, \texttt{pair} duplicate its
+argument, and \texttt{loop(n)} recurse on \texttt{n} after binding
+\texttt{(n,n')} to \texttt{pair(n)} and checking
+\texttt{n' = identity(n)}.
+In AL, both premises succeed and \texttt{loop(n)} diverges.
+In the exported TRS, however, \texttt{identity(n)} is placed inside an
+auxiliary rule's tuple pattern, blocking the continuation after
+\texttt{pair(n)} reduces, and both NTI and NaTT++ prove the resulting
+TRS terminating.
+Replacing the second premise with \texttt{n' = n} restores the cycle in
+the export, for which NTI returns \texttt{NO}.
+This witness demonstrates a correspondence failure in the exporter
+rather than a P4 defect or a contradiction between checkers on the same
+TRS.
+% SOURCE: docs/research/2026-12-06-termination-diagnosis/equality-*-probe.*
+% (tested with revision 2b913d6c translator, matching 043901f0's unraveling).
+
+\subsection{Proof Difficulty, Tool Limitations, and Future Work}
+\label{sec:discussion-difficulty}
+
+Even small, terminating slices frequently require reasoning beyond
+direct structural descent.
+In \texttt{init\_}, a guard excludes zero and an auxiliary rule binds
+the result of binary subtraction $n-1$ before the recursive call, so the
+solver must prove decrease through the structural arithmetic rules.
+In prefix removal (once guarded by a positive pattern length as in
+Section~\ref{sec:diagnosis}), termination depends on linking that guard
+to the length of the list returned by \texttt{drop}.
+Similarly, text search increments an index toward an upper bound,
+requiring the solver to synthesize a decreasing measure from the bound
+guard.
+These observations reflect proof obligations visible in the exported
+rules rather than per-processor timing breakdowns.
+% SOURCE: docs/research/2026-12-06-termination-diagnosis/{init,strip_prefix_rec}.trs
+% and slices/contains.trs (2b913d6c exports matching 043901f0).
+
+For large definitions, transitive dependency closures create substantial
+rule blowup and redundant proof effort.
+The largest CTRS slice (\texttt{EBPF\_init}) reaches 29,491 rules, and
+\texttt{Program\_ok} expands from 28,845 CTRS rules to 38,746 TRS rules
+with 9,901 auxiliary symbols; moreover, \texttt{\$cast\_op},
+\texttt{\$cast\_int}, and \texttt{\$default} export byte-identical
+2,186-rule TRSs.
+Because multiple roots share large sub-specifications---and in some
+cases yield byte-identical TRSs---unproved definitions often repeat the
+same proof bottleneck rather than indicating independent defects.
+% SOURCE: docs/research/2026-12-06-termination-diagnosis/{slices/,cost-summary.json}
+% and paper/data/2026-12-06-134552/size-time-outcomes.tsv.
+
+Runtime costs are heavily concentrated in timeouts, and tool-environment
+failures further constrain interpretation.
+Summing reported checker seconds across selected final attempts totals
+912.1 hours, of which \texttt{TIMEOUT} accounts for 816.1 hours
+(89.5\%); by contrast, the median \texttt{MAYBE} takes 19.5 seconds for
+NaTT++ and 13.1 seconds for NTI, versus 1,380.8 seconds for AProVE.
+These totals are neither CPU time nor wall-clock sweep time, as they
+exclude preprocessing, discarded retries, and memory cancellations
+without reported checker seconds.
+Moreover, AProVE logs record failures to invoke \texttt{yices} in 424
+final attempts and internal out-of-memory errors in 205 attempts (56
+attempts record both, and these flagged runs include 360 and 20 eventual
+\texttt{YES} results, respectively).
+We neither invalidate proved definitions nor extrapolate how many
+additional proofs a repaired environment would achieve; without complete
+processor-level profiles, inconclusive outcomes cannot be attributed
+solely to the rewriting representation.
+% SOURCE: docs/research/2026-12-06-termination-diagnosis/{log-audit.json,summary.json}.
+
+Three concrete engineering directions follow directly from these
+findings.
+Preserving two-sided evaluation during unraveling is needed to close the
+termination proof-transfer gap for normalized rules.
+Exposing numeric and length measures explicitly to termination checkers
+could discharge arithmetic and list-length descents that structural
+encodings currently obscure.
+Finally, caching proofs across byte-identical slices and sharing proved
+lemmas across dependency closures would substantially reduce redundant
+verification cost on large specifications.

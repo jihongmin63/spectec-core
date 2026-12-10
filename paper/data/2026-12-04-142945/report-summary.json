@@ -1,0 +1,135 @@
+{
+  "cutoff": "2026-12-04T14:29:45+09:00",
+  "progress_updated_at": "2026-12-04T14:29:33+09:00",
+  "state": "running",
+  "completed": 5622,
+  "planned": 6120,
+  "remaining": 498,
+  "completion_percent": 91.9,
+  "outcomes": {
+    "DEGENERATE": 6,
+    "YES": 3250,
+    "TIMEOUT": 1480,
+    "MAYBE": 733,
+    "RESOURCE_LIMIT": 146,
+    "ERROR": 7
+  },
+  "best_outcomes": {
+    "DEGENERATE": 1,
+    "YES": 718,
+    "MAYBE": 289,
+    "TIMEOUT": 12
+  },
+  "union": {
+    "function": 690,
+    "relation": 28
+  },
+  "categories": {
+    "relations": {
+      "total": 1350,
+      "completed": 1338
+    },
+    "functions": {
+      "total": 4770,
+      "completed": 4284
+    }
+  },
+  "per_tool": {
+    "aprove": {
+      "YES": 561,
+      "NO": 0,
+      "MAYBE": 5,
+      "TIMEOUT": 280,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 2,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 849,
+      "remaining": 171,
+      "state": "queued",
+      "symbol": null,
+      "solver_seconds": 526942.793,
+      "wall_seconds": 529904.2501006913
+    },
+    "natt": {
+      "YES": 513,
+      "NO": 0,
+      "MAYBE": 35,
+      "TIMEOUT": 327,
+      "ERROR": 7,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 17,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 900,
+      "remaining": 120,
+      "state": "running",
+      "symbol": "$lift_declarationIR,$write_value_from_bits",
+      "solver_seconds": 664110.183,
+      "wall_seconds": 676683.7222713442
+    },
+    "muterm": {
+      "YES": 485,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 425,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 5,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 916,
+      "remaining": 104,
+      "state": "running",
+      "symbol": "$un_minus,$reduce_serenum_binary_compat_compare",
+      "solver_seconds": 769774.905,
+      "wall_seconds": 774042.5684865639
+    },
+    "nti": {
+      "YES": 472,
+      "NO": 0,
+      "MAYBE": 496,
+      "TIMEOUT": 51,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 159563.314,
+      "wall_seconds": 162052.40947841783
+    },
+    "mint": {
+      "YES": 502,
+      "NO": 0,
+      "MAYBE": 6,
+      "TIMEOUT": 396,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 12,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 917,
+      "remaining": 103,
+      "state": "running",
+      "symbol": "$lift_tableActionReferenceIR,$cast_int",
+      "solver_seconds": 764195.579,
+      "wall_seconds": 769442.4264113174
+    },
+    "nattpp": {
+      "YES": 717,
+      "NO": 0,
+      "MAYBE": 191,
+      "TIMEOUT": 1,
+      "ERROR": 0,
+      "DEGENERATE": 1,
+      "RESOURCE_LIMIT": 110,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 1020,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 100635.338,
+      "wall_seconds": 150124.11787307565
+    }
+  }
+}

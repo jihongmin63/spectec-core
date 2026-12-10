@@ -1,0 +1,78 @@
+{
+  "cutoff": "2026-12-07T20:44:54+09:00",
+  "recorded_jobs": 228,
+  "planned_jobs": 828,
+  "recorded_definitions": 357,
+  "population": 1020,
+  "kinds": {
+    "function": {
+      "population": 795,
+      "counts": {
+        "YES": 64,
+        "NO": 0,
+        "MAYBE": 4,
+        "TIMEOUT": 65,
+        "Inconclusive": 0,
+        "Other": 0,
+        "Pending": 662
+      },
+      "upgraded_by_retry": [
+        "$callable_externMethod"
+      ],
+      "yes_with_termination_yes": 60,
+      "rule_range": {
+        "YES": [
+          1,
+          766
+        ],
+        "MAYBE": [
+          46,
+          55
+        ],
+        "TIMEOUT": [
+          202,
+          6830
+        ]
+      },
+      "maybe": [
+        "$callable_externMethod",
+        "$find_action",
+        "$resolve_constraint",
+        "$split_dataplane_parameters"
+      ]
+    },
+    "relation": {
+      "population": 225,
+      "counts": {
+        "YES": 7,
+        "NO": 0,
+        "MAYBE": 3,
+        "TIMEOUT": 214,
+        "Inconclusive": 0,
+        "Other": 0,
+        "Pending": 1
+      },
+      "upgraded_by_retry": [],
+      "yes_with_termination_yes": 6,
+      "rule_range": {
+        "YES": [
+          0,
+          78
+        ],
+        "MAYBE": [
+          1,
+          100
+        ],
+        "TIMEOUT": [
+          184,
+          29491
+        ]
+      },
+      "maybe": [
+        "ExternFunctionCall_eval",
+        "ExternMethodCall_eval",
+        "SwitchLabel_table_ok"
+      ]
+    }
+  }
+}
