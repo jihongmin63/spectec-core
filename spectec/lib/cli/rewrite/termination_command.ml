@@ -1,4 +1,5 @@
 open Common
+open Verify_common
 module S = Rewrite.Solver
 module T = Rewrite.Termination
 module Results = Termination_results
@@ -94,9 +95,7 @@ let run_checks ~system ~slicer ~roots ~tools ~timeout ~proof_dir ~out =
   Results.run ~out ~identity ~jobs ~row_of
 
 let check ~filenames ~all ~symbols ~tools ~timeout ~emit ~proof_dir ~out =
-  let* { Rewrite.spec = spec_tr; system } =
-    load ~target:Rewrite.Analysis filenames
-  in
+  let* { Rewrite.spec = spec_tr; system } = load_analysis filenames in
   let slicer = Rewrite.Rewrite_system.make_slicer system in
   let result =
     if emit then
@@ -156,7 +155,7 @@ let command =
          settings match"
   in
   fun () ->
-    Cli.Analysis_sweep.require_roots ~cmd:"termination" ~all ~symbols;
+    Cli.Analysis_sweep.require_roots ~cmd:"verify termination" ~all ~symbols;
     require (timeout > 0) "--timeout must be positive";
     require
       (List.length tools = List.length (List.sort_uniq String.compare tools))

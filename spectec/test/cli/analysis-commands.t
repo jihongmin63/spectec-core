@@ -1,13 +1,13 @@
-Analysis subcommands over the impty base spec: the termination TRS emitter,
-the removed SCC command, default signature pruning, and symbol counts.
+The verify subcommands over the impty base spec: the termination TRS emitter,
+the removed top-level commands, default signature pruning, and symbol counts.
 External Maude and AProVE are not required; the proof case uses a local stub.
 
   $ SPEC=../../specs/impty/base/spec.spectec
 
-termination --emit prints the structure-preserving unraveling of one
+verify termination --emit prints the structure-preserving unraveling of one
 slice as a TPDB TRS (stats go to stderr):
 
-  $ spectec termination --emit --symbol '$lookup_id_type' $SPEC
+  $ spectec verify termination --emit --symbol '$lookup_id_type' $SPEC
   (VAR K_h K_query K_t__hd V_h V_t__hd __rest __rest0 crcv1 crcv2 iterbind_0 pair_lt_K_comma_V_gt x x0 x1 xs y)
   (RULES
     not(true) -> false
@@ -45,31 +45,53 @@ slice as a TPDB TRS (stats go to stderr):
 
 A symbol with no rules is DEGENERATE, not an error (no stats to report):
 
-  $ SPECTEC_APROVE_BIN=/bin/false spectec termination --symbol '$no-such-symbol' $SPEC 2>/dev/null | cut -f1-3
+  $ SPECTEC_APROVE_BIN=/bin/false spectec verify termination --symbol '$no-such-symbol' $SPEC 2>/dev/null | cut -f1-3
   $no-such-symbol	aprove	DEGENERATE
 
-Usage errors still require explicit roots; SCC is no longer a command:
+Usage errors still require explicit roots and a positive timeout:
 
-  $ spectec termination $SPEC
-  termination needs --symbol NAME (repeatable) or --all
+  $ spectec verify termination $SPEC
+  verify termination needs --symbol NAME (repeatable) or --all
   [2]
 
-  $ spectec confluence $SPEC
-  confluence needs --symbol NAME (repeatable) or --all
+  $ spectec verify confluence $SPEC
+  verify confluence needs --symbol NAME (repeatable) or --all
   [2]
 
-  $ spectec --help | grep '^    scc '
+  $ spectec verify confluence --symbol '$lookup_id_type' --timeout 0 $SPEC
+  --timeout must be positive
+  [2]
+
+The analysis commands live under verify; the old top-level spellings, and SCC,
+are not commands:
+
+  $ spectec scc --help >/dev/null 2>&1
+  [1]
+  $ spectec confluence --help >/dev/null 2>&1
+  [1]
+  $ spectec termination --help >/dev/null 2>&1
+  [1]
+  $ spectec run --help >/dev/null 2>&1
   [1]
 
 Analysis emission now prunes the signature by default, while retaining the
 whole-system predicate domain evidence for a slice:
 
-  $ spectec rewrite --ctrs --symbol '$lookup_id_type' $SPEC 2>/dev/null | grep -c '^  op '
+  $ spectec verify slice --symbol '$lookup_id_type' $SPEC 2>/dev/null | grep -c '^  op '
   20
+
+Without --symbol the whole analysis CTRS is printed, as one Full Maude module;
+--symbol and --list-symbols do not combine:
+
+  $ spectec verify slice $SPEC 2>/dev/null | grep -c '^(mod SPEC is$'
+  1
+  $ spectec verify slice --symbol '$lookup_id_type' --list-symbols $SPEC
+  --symbol and --list-symbols are mutually exclusive
+  [2]
 
 The size-ranked listing has one symbol and rule count per line:
 
-  $ spectec rewrite --list-symbols $SPEC 2>/dev/null | head -3
+  $ spectec verify slice --list-symbols $SPEC 2>/dev/null | head -3
   $lookup_id_type	19
   $lookup_id_value	19
   Check_expr	30
@@ -83,12 +105,13 @@ An AProVE stand-in confirms that the plain proof path writes a tree through
   > SH
   $ chmod +x aprove-stub
   $ export SPECTEC_APROVE_BIN="$PWD/aprove-stub"
-  $ spectec termination --symbol '$lookup_id_type' --timeout 1 --proof-dir proofs $SPEC >/dev/null 2>/dev/null
+  $ spectec verify termination --symbol '$lookup_id_type' --timeout 1 --proof-dir proofs $SPEC >/dev/null 2>/dev/null
   $ grep -F '(0) QTRS' proofs/aprove/*.proof
   (0) QTRS
 
-A Maude stand-in confirms that confluence retries normalization on an
-inconclusive base check unless --no-normalize is passed:
+A Maude stand-in confirms that confluence checks each slice once by default
+(direct CRC) and retries normalization on an inconclusive base check only with
+--normalize:
 
   $ cat > norm.spectec <<'SPEC'
   > syntax pair = nat -> nat
@@ -112,16 +135,18 @@ inconclusive base check unless --no-normalize is passed:
   $ chmod +x maude-stub
   $ export SPECTEC_MAUDE_BIN="$PWD/maude-stub"
   $ export SPECTEC_MFE_DIR="$PWD/fake-mfe"
-  $ export MAUDE_CALLS="$PWD/calls-norm.log"
-  $ spectec confluence --symbol '$dup' --timeout 5 --out norm.tsv norm.spectec >/dev/null 2>/dev/null
-  [1]
-  $ cut -f1-3 norm.tsv
-  $dup	MAYBE	YES
-  $ test "$(wc -l < "$MAUDE_CALLS")" -gt 1
   $ export MAUDE_CALLS="$PWD/calls-direct.log"
-  $ spectec confluence --no-normalize --symbol '$dup' --timeout 5 --out direct.tsv norm.spectec >/dev/null 2>/dev/null
+  $ spectec verify confluence --symbol '$dup' --timeout 5 --out direct.tsv norm.spectec >/dev/null 2>/dev/null
   [1]
   $ cut -f1-3 direct.tsv
   $dup	MAYBE	YES
   $ wc -l < "$MAUDE_CALLS" | tr -d ' '
   1
+  $ export MAUDE_CALLS="$PWD/calls-norm.log"
+  $ spectec verify confluence --normalize --symbol '$dup' --timeout 5 --out norm.tsv norm.spectec >/dev/null 2>/dev/null
+  [1]
+  $ cut -f1-3 norm.tsv
+  $dup	MAYBE	YES
+  $ test "$(wc -l < "$MAUDE_CALLS")" -gt 1
+  $ spectec verify confluence --no-normalize --symbol '$dup' norm.spectec >/dev/null 2>&1
+  [1]

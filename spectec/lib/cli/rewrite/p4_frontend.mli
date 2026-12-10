@@ -1,6 +1,6 @@
-(** The P4 frontend that [run --p4] reads programs through. This library cannot
-    link the P4 target, whose package depends on [spectec]; the P4 target plugin
-    registers its frontend when it loads. *)
+(** The P4 frontend that [rewrite run --p4] reads programs through. This library
+    cannot link the P4 target, whose package depends on [spectec]; the P4 target
+    plugin registers its frontend when it loads. *)
 
 type t = {
   parse :

@@ -1,4 +1,5 @@
 open Common
+open Verify_common
 
 (* Per-symbol confluence (Church-Rosser) and coherence of the analysis CTRS via
    the Maude Formal Environment ({!Rewrite.Mfe.check_batch}, one batched Maude session for
@@ -8,11 +9,14 @@ open Common
    slice, resumable through [--out]. Whole-system CRC explodes on critical
    pairs, so there is no whole-system mode -- and with each definition's rules
    under their own head, [--all] over the slices is as sound as it. The listing
-   of sliceable symbols moved to [rewrite --list-symbols]. *)
+   of sliceable symbols is [verify slice --list-symbols].
+
+   By default each slice is checked once, as translated (direct CRC). With
+   [--normalize] an inconclusive slice is retried through
+   {!Rewrite.Crc_surface.normalize_ladder}; a retry can only upgrade a verdict
+   to YES, and such rows say which normalization settled them. *)
 let check ~filenames ~all ~symbols ~timeout ~normalize ~out =
-  let* { Rewrite.spec = spec_tr; system } =
-    load ~target:Rewrite.Analysis filenames
-  in
+  let* { Rewrite.spec = spec_tr; system } = load_analysis filenames in
   let sig_rules = system.Rewrite.Rewrite_system.rules in
   let slicer = Rewrite.Rewrite_system.make_slicer system in
   let roots =
@@ -180,14 +184,14 @@ let command =
   and all = all_flag
   and timeout =
     flag "--timeout"
-      (optional_with_default 60 int)
-      ~doc:"S kill Maude after S seconds per symbol (default 60, 0 disables)"
-  and no_normalize =
-    flag "--no-normalize" no_arg
-      ~doc:" report the original slice's verdict without normalization retries"
+      (optional_with_default 300 int)
+      ~doc:"S kill Maude after S seconds per symbol (default 300)"
+  and normalize =
+    flag "--normalize" no_arg
+      ~doc:" retry inconclusive slices through the CRC normalization ladder"
   and out = out_flag in
   fun () ->
-    Cli.Analysis_sweep.require_roots ~cmd:"confluence" ~all ~symbols;
+    Cli.Analysis_sweep.require_roots ~cmd:"verify confluence" ~all ~symbols;
+    require (timeout > 0) "--timeout must be positive";
     Cli.Error_handling.guard ~color ~on_ok:(fun failed -> if failed then exit 1)
-    @@ fun () ->
-    check ~filenames ~all ~symbols ~timeout ~normalize:(not no_normalize) ~out
+    @@ fun () -> check ~filenames ~all ~symbols ~timeout ~normalize ~out

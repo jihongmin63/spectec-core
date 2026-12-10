@@ -202,10 +202,8 @@ let command =
        ("struct", structure_command);
        ("annotate", annotate_command);
        ("splice", splice_command);
-       ("rewrite", Rewrite_cli.Rewrite_command.command);
-       ("confluence", Rewrite_cli.Confluence_command.command);
-       ("termination", Rewrite_cli.Termination_command.command);
-       ("run", Rewrite_cli.Run_command.command);
+       ("rewrite", Rewrite_cli.Rewrite_group.command);
+       ("verify", Rewrite_cli.Verify_group.command);
      ]
     @ Cli.Plugin_loader.commands ())
 
