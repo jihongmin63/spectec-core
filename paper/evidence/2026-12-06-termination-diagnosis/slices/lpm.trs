@@ -1,0 +1,188 @@
+(VAR _int crcv1 crcv2 crcv3 int n n_prefix nat p q r r2 w x xs y ys)
+(RULES
+  and(true, y) -> y
+  and(false, y) -> false
+  add(x, y) -> badd(x, y)
+  sub(x, y) -> bsub(x, y)
+  leq(x, y) -> bleq(x, y)
+  div(x, y) -> bdiv(x, y)
+  mod(x, y) -> bmod(x, y)
+  nat_of_int(int_pos(x)) -> x
+  bsucc(bzero) -> bone
+  bsucc(bone) -> bd0(bone)
+  bsucc(bd0(p)) -> bd1(p)
+  bsucc(bd1(p)) -> bd0(bsucc(p))
+  bpred_double(bone) -> bone
+  bpred_double(bd0(p)) -> bd1(bpred_double(p))
+  bpred_double(bd1(p)) -> bd1(bd0(p))
+  badd(bzero, bzero) -> bzero
+  badd(bzero, bone) -> bone
+  badd(bzero, bd0(q)) -> bd0(q)
+  badd(bzero, bd1(q)) -> bd1(q)
+  badd(bone, bzero) -> bone
+  badd(bd0(p), bzero) -> bd0(p)
+  badd(bd1(p), bzero) -> bd1(p)
+  badd(bone, bone) -> bd0(bone)
+  badd(bone, bd0(q)) -> bd1(q)
+  badd(bone, bd1(q)) -> bd0(bsucc(q))
+  badd(bd0(p), bone) -> bd1(p)
+  badd(bd0(p), bd0(q)) -> bd0(badd(p, q))
+  badd(bd0(p), bd1(q)) -> bd1(badd(p, q))
+  badd(bd1(p), bone) -> bd0(bsucc(p))
+  badd(bd1(p), bd0(q)) -> bd1(badd(p, q))
+  badd(bd1(p), bd1(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bone, bone) -> bd1(bone)
+  badd_carry(bone, bd0(q)) -> bd0(bsucc(q))
+  badd_carry(bone, bd1(q)) -> bd1(bsucc(q))
+  badd_carry(bd0(p), bone) -> bd0(bsucc(p))
+  badd_carry(bd0(p), bd0(q)) -> bd1(badd(p, q))
+  badd_carry(bd0(p), bd1(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bd1(p), bone) -> bd1(bsucc(p))
+  badd_carry(bd1(p), bd0(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bd1(p), bd1(q)) -> bd1(badd_carry(p, q))
+  bcompare(x, y) -> bcompare_cont(beq_kind, x, y)
+  bcompare_cont(r, bzero, bzero) -> r
+  bcompare_cont(r, bzero, bone) -> blt_kind
+  bcompare_cont(r, bzero, bd0(q)) -> blt_kind
+  bcompare_cont(r, bzero, bd1(q)) -> blt_kind
+  bcompare_cont(r, bone, bzero) -> bgt_kind
+  bcompare_cont(r, bd0(p), bzero) -> bgt_kind
+  bcompare_cont(r, bd1(p), bzero) -> bgt_kind
+  bcompare_cont(r, bone, bone) -> r
+  bcompare_cont(r, bone, bd0(q)) -> blt_kind
+  bcompare_cont(r, bone, bd1(q)) -> blt_kind
+  bcompare_cont(r, bd0(p), bone) -> bgt_kind
+  bcompare_cont(r, bd1(p), bone) -> bgt_kind
+  bcompare_cont(r, bd0(p), bd0(q)) -> bcompare_cont(r, p, q)
+  bcompare_cont(r, bd0(p), bd1(q)) -> bcompare_cont(blt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd0(q)) -> bcompare_cont(bgt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd1(q)) -> bcompare_cont(r, p, q)
+  ble_of_cmp(blt_kind) -> true
+  ble_of_cmp(beq_kind) -> true
+  ble_of_cmp(bgt_kind) -> false
+  blt_of_cmp(blt_kind) -> true
+  blt_of_cmp(beq_kind) -> false
+  blt_of_cmp(bgt_kind) -> false
+  bleq(x, y) -> ble_of_cmp(bcompare(x, y))
+  blt(x, y) -> blt_of_cmp(bcompare(x, y))
+  bdouble_mask(bmask_nul) -> bmask_nul
+  bdouble_mask(bmask_neg) -> bmask_neg
+  bdouble_mask(bmask_pos(p)) -> bmask_pos(bd0(p))
+  bsucc_double_mask(bmask_nul) -> bmask_pos(bone)
+  bsucc_double_mask(bmask_neg) -> bmask_neg
+  bsucc_double_mask(bmask_pos(p)) -> bmask_pos(bd1(p))
+  bsub_mask(bzero, bzero) -> bmask_nul
+  bsub_mask(bzero, bone) -> bmask_neg
+  bsub_mask(bzero, bd0(q)) -> bmask_neg
+  bsub_mask(bzero, bd1(q)) -> bmask_neg
+  bsub_mask(bone, bzero) -> bmask_pos(bone)
+  bsub_mask(bd0(p), bzero) -> bmask_pos(bd0(p))
+  bsub_mask(bd1(p), bzero) -> bmask_pos(bd1(p))
+  bsub_mask(bone, bone) -> bmask_nul
+  bsub_mask(bone, bd0(q)) -> bmask_neg
+  bsub_mask(bone, bd1(q)) -> bmask_neg
+  bsub_mask(bd0(p), bone) -> bmask_pos(bpred_double(p))
+  bsub_mask(bd1(p), bone) -> bmask_pos(bd0(p))
+  bsub_mask(bd0(p), bd0(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask(bd0(p), bd1(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_mask(bd1(p), bd0(q)) -> bsucc_double_mask(bsub_mask(p, q))
+  bsub_mask(bd1(p), bd1(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask_carry(bone, bone) -> bmask_neg
+  bsub_mask_carry(bone, bd0(q)) -> bmask_neg
+  bsub_mask_carry(bone, bd1(q)) -> bmask_neg
+  bsub_mask_carry(bd0(p), bone) -> bdouble_mask(bsub_mask(p, bone))
+  bsub_mask_carry(bd1(p), bone) -> bmask_pos(bpred_double(p))
+  bsub_mask_carry(bd0(p), bd0(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_mask_carry(bd0(p), bd1(q)) -> bdouble_mask(bsub_mask_carry(p, q))
+  bsub_mask_carry(bd1(p), bd0(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask_carry(bd1(p), bd1(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_of_mask(bmask_nul) -> bzero
+  bsub_of_mask(bmask_neg) -> bzero
+  bsub_of_mask(bmask_pos(p)) -> p
+  bsub(x, y) -> bsub_of_mask(bsub_mask(x, y))
+  bring0(bzero) -> bzero
+  bring0(bone) -> bd0(bone)
+  bring0(bd0(p)) -> bd0(bd0(p))
+  bring0(bd1(p)) -> bd0(bd1(p))
+  bring1(bzero) -> bone
+  bring1(bone) -> bd1(bone)
+  bring1(bd0(p)) -> bd1(bd0(p))
+  bring1(bd1(p)) -> bd1(bd1(p))
+  bquot(bdivmod(q, r)) -> q
+  brem(bdivmod(q, r)) -> r
+  bdivmod_dispatch(true, q, r2, y) -> bdivmod(bring0(q), r2)
+  bdivmod_dispatch(false, q, r2, y) -> bdivmod(bring1(q), bsub(r2, y))
+  bdivmod_combine(q, r2, y) -> bdivmod_dispatch(blt(r2, y), q, r2, y)
+  bdivmod_base(true, y) -> bdivmod(bone, bzero)
+  bdivmod_base(false, y) -> bdivmod(bzero, bone)
+  bdivmod_pos(bzero, y) -> bdivmod(bzero, bzero)
+  bdivmod_pos(bone, y) -> bdivmod_base(bleq(y, bone), y)
+  bdivmod_pos(bd0(p), y) -> bdivmod_step0(bdivmod_pos(p, y), y)
+  bdivmod_pos(bd1(p), y) -> bdivmod_step1(bdivmod_pos(p, y), y)
+  bdivmod_step0(bdivmod(q, r), y) -> bdivmod_combine(q, bring0(r), y)
+  bdivmod_step1(bdivmod(q, r), y) -> bdivmod_combine(q, bring1(r), y)
+  bdiv(x, bone) -> bquot(bdivmod_pos(x, bone))
+  bdiv(x, bd0(q)) -> bquot(bdivmod_pos(x, bd0(q)))
+  bdiv(x, bd1(q)) -> bquot(bdivmod_pos(x, bd1(q)))
+  bmod(x, bone) -> brem(bdivmod_pos(x, bone))
+  bmod(x, bd0(q)) -> brem(bdivmod_pos(x, bd0(q)))
+  bmod(x, bd1(q)) -> brem(bdivmod_pos(x, bd1(q)))
+  sub_nat(int_pos(x)) -> true
+  sub_nat(int_neg(x)) -> false
+  sub_nat(bzero) -> true
+  sub_nat(bone) -> true
+  sub_nat(bd0(x)) -> true
+  sub_nat(bd1(x)) -> true
+  eq(x, x) -> true
+  eq(bzero, bzero) -> true
+  eq(bzero, bone) -> false
+  eq(bzero, bd0(q)) -> false
+  eq(bzero, bd1(q)) -> false
+  eq(bone, bzero) -> false
+  eq(bone, bone) -> true
+  eq(bone, bd0(q)) -> false
+  eq(bone, bd1(q)) -> false
+  eq(bd0(p), bzero) -> false
+  eq(bd0(p), bone) -> false
+  eq(bd0(p), bd0(q)) -> eq(p, q)
+  eq(bd0(p), bd1(q)) -> false
+  eq(bd1(p), bzero) -> false
+  eq(bd1(p), bone) -> false
+  eq(bd1(p), bd0(q)) -> false
+  eq(bd1(p), bd1(q)) -> eq(p, q)
+  eq(int_pos(x), int_pos(y)) -> eq(x, y)
+  eq(int_neg(x), int_neg(y)) -> eq(x, y)
+  eq(int_pos(x), int_neg(y)) -> false
+  eq(int_neg(x), int_pos(y)) -> false
+  eq(true, true) -> true
+  eq(true, false) -> false
+  eq(false, true) -> false
+  eq(false, false) -> true
+  eq(none, none) -> true
+  eq(none, some(y)) -> false
+  eq(some(x), none) -> false
+  eq(some(x), some(y)) -> eq(x, y)
+  eq(chr(p), chr(q)) -> eq(p, q)
+  eq(nil, nil) -> true
+  eq(nil, cons(y, ys)) -> false
+  eq(cons(x, xs), nil) -> false
+  eq(cons(x, xs), cons(y, ys)) -> and(eq(x, y), eq(xs, ys))
+  d_tableEntry_lpm_prefix_prime(variant_integerLiteral_W_2(nat, _int), n_prefix) -> u_1(nat, nat, _int, n_prefix)
+  u_1(bzero, nat, _int, n_prefix) -> u_2(and(sub_nat(nat), true), nat, _int, n_prefix)
+  u_2(true, nat, _int, n_prefix) -> n_prefix
+  d_tableEntry_lpm_prefix_prime(variant_integerLiteral_W_2(w, int), n_prefix) -> u_3(sub(w, bone), w, int, n_prefix)
+  u_3(crcv1, w, int, n_prefix) -> u_4(sub_nat(int), w, int, n_prefix, crcv1)
+  u_4(true, w, int, n_prefix, crcv1) -> u_5(nat_of_int(int), w, int, n_prefix, crcv1)
+  u_5(n, w, int, n_prefix, crcv1) -> u_6(div(sub(n, bone), bd0(bone)), w, int, n_prefix, crcv1, n)
+  u_6(crcv2, w, int, n_prefix, crcv1, n) -> u_7(leq(w, bzero), w, int, n_prefix, crcv1, n, crcv2)
+  u_7(false, w, int, n_prefix, crcv1, n, crcv2) -> u_8(eq(mod(n, bd0(bone)), bzero), w, int, n_prefix, crcv1, n, crcv2)
+  u_8(false, w, int, n_prefix, crcv1, n, crcv2) -> u_9(and(sub_nat(w), true), w, int, n_prefix, crcv1, n, crcv2)
+  u_9(true, w, int, n_prefix, crcv1, n, crcv2) -> d_tableEntry_lpm_prefix_prime(variant_integerLiteral_W_2(sub(w, bone), int_pos(div(sub(n, bone), bd0(bone)))), add(n_prefix, bone))
+  d_tableEntry_lpm_prefix_prime(variant_integerLiteral_W_2(w, int), bzero) -> u_10(sub(w, bone), w, int)
+  u_10(crcv3, w, int) -> u_11(sub_nat(int), w, int, crcv3)
+  u_11(true, w, int, crcv3) -> u_12(nat_of_int(int), w, int, crcv3)
+  u_12(n, w, int, crcv3) -> u_13(leq(w, bzero), w, int, crcv3, n)
+  u_13(false, w, int, crcv3, n) -> u_14(mod(n, bd0(bone)), w, int, crcv3, n)
+  u_14(bzero, w, int, crcv3, n) -> u_15(and(sub_nat(w), true), w, int, crcv3, n)
+  u_15(true, w, int, crcv3, n) -> d_tableEntry_lpm_prefix_prime(variant_integerLiteral_W_2(sub(w, bone), int_pos(div(n, bd0(bone)))), bzero)
+)

@@ -36,7 +36,9 @@ rather than classified as ordinary rejections.
 % Report unresolved counts; never count TIMEOUT or an execution error as rejection.
 % Executable CTRS: Rewrite.compile ~target:Execution (native scalars, no
 % analysis passes), emitted by maude/to_maude.ml with [owise] fallbacks;
-% CLI: run --p4 ... --check-p4 (not --structural).
+% CLI: spectecx rewrite run --p4 ... --check-p4, driven over the corpus by
+% eval/validation/check_diff_p4.sh (joint.tsv per program, summary.json for
+% this table).
 % SOURCE: canonicalization in maude/of_maude.ml; final joint run pending.
 \begin{table}[htbp]
   \centering

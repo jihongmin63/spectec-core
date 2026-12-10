@@ -34,7 +34,7 @@ def write_tsv(path, columns, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--previous', type=Path, default=PAPER / 'data/2026-12-05-143657')
+    parser.add_argument('--previous', type=Path, default=PAPER / 'data/2026-12-06-134552')
     args = parser.parse_args()
     previous = args.previous.resolve()
     meta = json.loads((previous / 'metadata.json').read_text())

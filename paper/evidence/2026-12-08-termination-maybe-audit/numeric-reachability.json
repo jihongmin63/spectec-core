@@ -1,0 +1,143 @@
+{
+  "frozen_spec_root": "sweeps/termination-full-30m-20261125-153402/spec",
+  "status": "source_reachability_checked",
+  "scope": "부모의 수치 helper 기능결함 후보 4개가 well-typed P4 식의 Expr_eval_lctk/Expr_eval 경로에 실제 전달되는지 원명세로 교차검토. 실험은 부모 담당이며 여기서는 실행하지 않았다.",
+  "cases": [
+    {
+      "symbol": "$bin_div",
+      "concrete_source": "const bit<8> result = 8w254 / 8w2;",
+      "expression": "8w254 / 8w2",
+      "typed_ir": "(((8 W 254) # `( (BIT `< 8 `>) LCTK `)) / ((8 W 2) # `( (BIT `< 8 `>) LCTK `))) # `( (BIT `< 8 `>) LCTK `)",
+      "helper_input": "$bin_div(8 W 254, 8 W 2)",
+      "sources": [
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:28",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:216",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:226",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:335",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:659",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:686",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:617",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:38",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:44",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:219",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:22",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:54",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:24",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:82",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:54"
+      ],
+      "reasoning": [
+        "두 literal은 각각 BIT<8>, LCTK이며 int_to_bitstr(8,payload) 정규화는 254와 2를 바꾸지 않는다.",
+        "동일 BIT<8> 타입에 Cast_impl/equals는 OK eps. cast_binary 첫절과 apply_cast(eps)는 두 typed expression을 그대로 둔다.",
+        "compat_divmod(BIT<8>,BIT<8>)=true이므로 reduce_serenum_binary 첫절은 identity이고 enum 변환이 없다.",
+        "rhs-lctk의 분모 검사는 Expr_eval_lctk(integerLiteral)로 8 W 2를 얻고 nat_of_integerValue→int_of_integerValue(W)=payload를 사용한다. 따라서 2>0 가드를 통과한다. 이 단계에는 signed decoding이 없다.",
+        "Expr_eval_lctk/non-short-circuit은 두 literal value를 그대로 bin_op에 넘기고 bin_op는 해당 helper로 dispatch한다. runtime Expr_eval/non-short-circuit-cont도 Exprs_eval의 같은 두 value를 그대로 전달한다.",
+        "$bin_div의 W/W 절 안에서만 bitstr_to_int(8,254)=-2로 signed decoding한다. 2는 2이므로 -2/2=-1은 나머지 0인 exact division이다. 음수라는 이유로 exact division assertion에 걸린다는 반론은 성립하지 않는다.",
+        "ConstDecl_ok는 LCTK 식에 동일 BIT<8> cast(빈 cast list)를 한 뒤 Expr_eval_lctk를 실제 호출하므로 이 const declaration이 helper 입력의 source witness 후보다."
+      ],
+      "expected_unsigned_value": "8 W 127",
+      "predicted_spec_value": "8 W 255",
+      "limitation": "기대값은 unsigned 정수 연산의 산술적 기준이며 predicted_spec_value는 부모 helper probe와 source 전개에 따른 값이다. 이 파일에서 전체 P4 parser/typechecker/evaluator 실행을 재현하지 않았다. finite 반환값의 기능결함 후보이며 비종료 증거가 아니다."
+    },
+    {
+      "symbol": "$bin_mod",
+      "concrete_source": "const bit<8> result = 8w254 % 8w128;",
+      "expression": "8w254 % 8w128",
+      "typed_ir": "(((8 W 254) # `( (BIT `< 8 `>) LCTK `)) % ((8 W 128) # `( (BIT `< 8 `>) LCTK `))) # `( (BIT `< 8 `>) LCTK `)",
+      "helper_input": "$bin_mod(8 W 254, 8 W 128)",
+      "sources": [
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:28",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:216",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:226",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:335",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:659",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:686",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:617",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:38",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:44",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:233",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:22",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:54",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:24",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:82",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:54"
+      ],
+      "reasoning": [
+        "두 literal은 각각 BIT<8>, LCTK이며 int_to_bitstr(8,payload) 정규화는 254와 128를 바꾸지 않는다.",
+        "동일 BIT<8> 타입에 Cast_impl/equals는 OK eps. cast_binary 첫절과 apply_cast(eps)는 두 typed expression을 그대로 둔다.",
+        "compat_divmod(BIT<8>,BIT<8>)=true이므로 reduce_serenum_binary 첫절은 identity이고 enum 변환이 없다.",
+        "rhs-lctk의 분모 검사는 Expr_eval_lctk(integerLiteral)로 8 W 128를 얻고 nat_of_integerValue→int_of_integerValue(W)=payload를 사용한다. 따라서 128>0 가드를 통과한다. 이 단계에는 signed decoding이 없다.",
+        "Expr_eval_lctk/non-short-circuit은 두 literal value를 그대로 bin_op에 넘기고 bin_op는 해당 helper로 dispatch한다. runtime Expr_eval/non-short-circuit-cont도 Exprs_eval의 같은 두 value를 그대로 전달한다.",
+        "$bin_mod의 W/W 절 안에서만 bitstr_to_int(8,254)=-2로 signed decoding한다. 128은 -128로 signed decoding되며 signed remainder 경로가 unsigned modulo와 달라진다.",
+        "ConstDecl_ok는 LCTK 식에 동일 BIT<8> cast(빈 cast list)를 한 뒤 Expr_eval_lctk를 실제 호출하므로 이 const declaration이 helper 입력의 source witness 후보다."
+      ],
+      "expected_unsigned_value": "8 W 126",
+      "predicted_spec_value": "8 W 254",
+      "limitation": "기대값은 unsigned 정수 연산의 산술적 기준이며 predicted_spec_value는 부모 helper probe와 source 전개에 따른 값이다. 이 파일에서 전체 P4 parser/typechecker/evaluator 실행을 재현하지 않았다. finite 반환값의 기능결함 후보이며 비종료 증거가 아니다."
+    },
+    {
+      "symbol": "$bin_shl",
+      "concrete_source": "const bit<8> result = 8w1 << 256;",
+      "expression": "8w1 << 256",
+      "typed_ir": "(((8 W 1) # `( (BIT `< 8 `>) LCTK `)) << ((D 256) # `( INT LCTK `))) # `( (BIT `< 8 `>) LCTK `)",
+      "helper_input": "$bin_shl(8 W 1, D 256)",
+      "sources": [
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:18",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:28",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:294",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:334",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:617",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:36",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:251",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:22",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:54",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:24",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:82",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:54"
+      ],
+      "reasoning": [
+        "왼쪽 literal은 BIT<8>, LCTK이고 오른쪽 bare integer 256은 INT, LCTK다. 오른쪽 값은 D 256 그대로이며 고정폭 literal이 아니다.",
+        "compat_shift(BIT<8>,INT)=true이므로 reduce_serenum_binary 첫절에서 두 expression은 그대로 반환된다. shift typing 규칙은 cast_binary를 호출하지 않으므로 INT count를 BIT<8>로 implicit cast하는 단계가 없다.",
+        "rhs-non-fixbit는 오른쪽이 fixedBitTypeIR가 아니고 LCTK인 것을 확인한 뒤 Expr_eval_lctk literal→D256→int_of_integerValue=256>=0을 검사한다. 폭보다 작다는 가드는 없다.",
+        "result note는 왼쪽 BIT<8>와 join(LCTK,LCTK)=LCTK다. Expr_eval_lctk/non-short-circuit 및 runtime Expr_eval/non-short-circuit-cont는 이 두 literal 값을 bin_op를 통해 helper에 그대로 전달한다.",
+        "$bin_shl의 W/D 절이 count를 bitstr_to_int(8,256)로 바꿔 W/W 절로 한 번 dispatch한다. 부모 probe에 따르면 이 count는 0이 되어 원 왼쪽 값이 유지된다.",
+        "ConstDecl_ok는 LCTK result를 같은 BIT<8>로 빈 cast 후 평가하므로 source declaration으로도 호출 경로가 이어진다."
+      ],
+      "expected_unsigned_value": "8 W 0",
+      "predicted_spec_value": "8 W 1",
+      "limitation": "전체 P4 프로그램 실행은 이 파일 작성 중 수행하지 않았다. 부모의 helper probe를 보강하는 source guard/cast 도달성 검사다. count 256 입력의 helper 값 오류 후보이며 이 유한 dispatch는 비종료 cycle이 아니다."
+    },
+    {
+      "symbol": "$bin_shr",
+      "concrete_source": "const bit<8> result = 8w255 >> 256;",
+      "expression": "8w255 >> 256",
+      "typed_ir": "(((8 W 255) # `( (BIT `< 8 `>) LCTK `)) >> ((D 256) # `( INT LCTK `))) # `( (BIT `< 8 `>) LCTK `)",
+      "helper_input": "$bin_shr(8 W 255, D 256)",
+      "sources": [
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:18",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:28",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:294",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.1-typing-expression.spectec:334",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.05.2-typing-casting.spectec:617",
+        "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:36",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:282",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:22",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.06.2-typing-expression-eval.spectec:54",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:24",
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.03.1-eval-expression.spectec:82",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.11-typing-declaration.spectec:54"
+      ],
+      "reasoning": [
+        "왼쪽 literal은 BIT<8>, LCTK이고 오른쪽 bare integer 256은 INT, LCTK다. 오른쪽 값은 D 256 그대로이며 고정폭 literal이 아니다.",
+        "compat_shift(BIT<8>,INT)=true이므로 reduce_serenum_binary 첫절에서 두 expression은 그대로 반환된다. shift typing 규칙은 cast_binary를 호출하지 않으므로 INT count를 BIT<8>로 implicit cast하는 단계가 없다.",
+        "rhs-non-fixbit는 오른쪽이 fixedBitTypeIR가 아니고 LCTK인 것을 확인한 뒤 Expr_eval_lctk literal→D256→int_of_integerValue=256>=0을 검사한다. 폭보다 작다는 가드는 없다.",
+        "result note는 왼쪽 BIT<8>와 join(LCTK,LCTK)=LCTK다. Expr_eval_lctk/non-short-circuit 및 runtime Expr_eval/non-short-circuit-cont는 이 두 literal 값을 bin_op를 통해 helper에 그대로 전달한다.",
+        "$bin_shr의 W/D 절이 count를 bitstr_to_int(8,256)로 바꿔 W/W 절로 한 번 dispatch한다. 부모 probe에 따르면 이 count는 0이 되어 원 왼쪽 값이 유지된다.",
+        "ConstDecl_ok는 LCTK result를 같은 BIT<8>로 빈 cast 후 평가하므로 source declaration으로도 호출 경로가 이어진다."
+      ],
+      "expected_unsigned_value": "8 W 0",
+      "predicted_spec_value": "8 W 255",
+      "limitation": "전체 P4 프로그램 실행은 이 파일 작성 중 수행하지 않았다. 부모의 helper probe를 보강하는 source guard/cast 도달성 검사다. count 256 입력의 helper 값 오류 후보이며 이 유한 dispatch는 비종료 cycle이 아니다."
+    }
+  ]
+}

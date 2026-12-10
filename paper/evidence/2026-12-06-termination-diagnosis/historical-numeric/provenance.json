@@ -1,0 +1,25 @@
+{
+  "native": {
+    "old": {
+      "revision": "8b5bb4d5b965340b2e7b9b9ee3c749b2292ac586",
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "extraction": "file start through the comment before bneg; alias and builtin registry added"
+    },
+    "fixed": {
+      "revision": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "extraction": "file start through the comment before bneg; alias and builtin registry added"
+    }
+  },
+  "un_minus": {
+    "old": {
+      "revision": "479cd5edb1ffec18e420467745cd53c3b3cfe88f",
+      "path": "spectec/specs/p4/3-operations/3-operations.spectec"
+    },
+    "fixed": {
+      "revision": "835b20fd96dbeef584710e9236ab303cd139a0b4",
+      "path": "spectec/specs/p4/3-operations/3-operations.spectec"
+    }
+  },
+  "note": "Original native functions and un_minus clauses; reduced value syntax for direct IL calls, not the full P4 frontend."
+}

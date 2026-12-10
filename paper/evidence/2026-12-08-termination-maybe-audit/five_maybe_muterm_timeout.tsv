@@ -1,0 +1,7 @@
+symbol	kind	ctrs_rules	aprove	natt	nattpp	muterm	nti	mint
+$contains_prime	function	104	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+$contains	function	107	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+$replace_text_except_prime	function	108	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+$replace_text_prime	function	108	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+$replace_text	function	111	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE
+$replace_text_except	function	111	MAYBE	MAYBE	MAYBE	TIMEOUT	MAYBE	MAYBE

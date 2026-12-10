@@ -1,0 +1,9 @@
+source	symbol	verdict	stats	seconds	paths
+sweeps/term_145_2026-08-22_b1800.tsv	$strip_prefix_rec	MAYBE	eqs=53 rules=59 u=6 vars=11 owise=0	675.5	whole:MAYBE@675.5s children:MAYBE(0/1 closed, node 31 [d_strip_prefix_rec] qdp TIMEOUT, re-slice not asked for)@2476.2s itrs:TIMEOUT@1801.8s
+sweeps/term_145_2026-08-22_b1800.tsv	$strip_suffix_rec	TIMEOUT	eqs=91 rules=98 u=7 vars=13 owise=0	1801.9	whole:TIMEOUT@1801.9s children:TIMEOUT(0/1 closed, node 36 [d_strip_suffix_rec] qdp TIMEOUT, re-slice not asked for)@3603.7s itrs:TIMEOUT@1802.2s
+sweeps/term_145_2026-09-01_b1800.tsv	$strip_prefix_rec	MAYBE	eqs=53 rules=59 u=6 vars=11 owise=0	649.9	whole:MAYBE@649.9s children:MAYBE(0/1 closed, node 31 [d_strip_prefix_rec] TIMEOUT)@2445.5s itrs:TIMEOUT@1800.7s
+sweeps/term_145_2026-09-01_b1800.tsv	$strip_suffix_rec	TIMEOUT	eqs=91 rules=98 u=7 vars=13 owise=0	1801.9	whole:TIMEOUT@1801.9s children:TIMEOUT(0/1 closed, node 36 [d_strip_suffix_rec] TIMEOUT)@3602.5s itrs:TIMEOUT@1802.0s
+sweeps/term_145_2026-09-04_b1800.tsv	$strip_prefix_rec	MAYBE	eqs=55 rules=62 u=7 vars=11 owise=0	1203.3	whole:MAYBE@1203.3s children:MAYBE(0/1 closed, node 31 [d_strip_prefix_rec] TIMEOUT)@2977.9s itrs:TIMEOUT@1800.6s
+sweeps/term_145_2026-09-04_b1800.tsv	$strip_suffix_rec	TIMEOUT	eqs=91 rules=99 u=8 vars=13 owise=0	1801.7	whole:TIMEOUT@1801.7s children:TIMEOUT(0/1 closed, node 36 [d_strip_suffix_rec] TIMEOUT)@3602.4s itrs:TIMEOUT@1801.6s
+sweeps/term_145_2026-09-05.tsv	$strip_prefix_rec	YES	eqs=55 rules=62 u=7 vars=11 owise=0	0.8	whole:TIMEOUT@301.8s children:TIMEOUT(0/1 closed, node 31 [d_strip_prefix_rec] TIMEOUT)@607.9s itrs:TIMEOUT@302.1s itrs-lengths:YES@0.8s
+sweeps/term_145_2026-09-05.tsv	$strip_suffix_rec	YES	eqs=91 rules=99 u=8 vars=13 owise=0	16.5	whole:TIMEOUT@304.8s children:TIMEOUT(0/1 closed, node 36 [d_strip_suffix_rec] TIMEOUT)@602.2s itrs:TIMEOUT@300.6s itrs-lengths:YES@16.5s

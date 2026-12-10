@@ -1,0 +1,2432 @@
+reflect: no subty expansion for $iterall_if_parameterInitializerIR_lt_colon_const_3da18c0e_list_1 (subty_value: 31 members)
+reflect: no subty expansion for $flatten_expressionList (subty_expression: 30 members)
+reflect: no subty expansion for $expressionNonBrace_as_expression (subty_expressionNonBrace: 27 members)
+reflect: no subty expansion for $expressionNonBrace_as_expression (subty_expressionNonBrace: 27 members)
+reflect: no subty expansion for $expressionNonBrace_as_expression (subty_expression: 30 members)
+reflect: no subty expansion for $expression_as_expressionNonBrace (subty_expression: 30 members)
+reflect: no subty expansion for $expression_as_expressionNonBrace (subty_expression: 30 members)
+reflect: no subty expansion for $expression_as_expressionNonBrace (subty_expression: 30 members)
+reflect: no subty expansion for $flatten_simpleKeysetExpressionList (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for $flatten_realTypeArgumentList (subty_realTypeArgument: 20 members)
+reflect: no subty expansion for $flatten_typeArgumentList (subty_typeArgument: 28 members)
+reflect: no subty expansion for $flatten_argumentList (subty_argument: 33 members)
+reflect: no subty expansion for $flatten_argumentList (subty_argumentListNonEmpty: 34 members)
+reflect: no subty expansion for $expression_as_lvalue (subty_expression: 30 members)
+reflect: no subty expansion for $expression_as_lvalue (subty_expression: 30 members)
+reflect: no subty expansion for $is_equalable_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $is_assignable_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $is_castable_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $free_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $free_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $subst_typeIR_prime (subty_typeIR: 35 members)
+reflect: no subty expansion for $subst_typeIR_prime (subty_typeIR: 35 members)
+reflect: no subty expansion for Type_alpha (subty_baseTypeIR: clone budget exhausted)
+reflect: no subty expansion for Type_alpha (subty_baseTypeIR: clone budget exhausted)
+reflect: no subty expansion for Type_alpha (subty_baseTypeIR: clone budget exhausted)
+reflect: no subty expansion for Type_alpha (subty_typeIR: 35 members)
+reflect: no subty expansion for Type_alpha (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_op (subty_value: 31 members)
+reflect: no subty expansion for $cast_bool (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_int (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_int (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_int (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_error (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_list (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_tuple (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_enum (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_sequence (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_sequence (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_set (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_set (subty_typeIR: 35 members)
+reflect: no subty expansion for $cast_set (subty_typeIR: 35 members)
+reflect: no subty expansion for $bitacc_range_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_offset_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_range_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_range_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_range_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_range_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_offset_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_offset_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_offset_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $bitacc_offset_replace_op (subty_integerValue: clone budget exhausted)
+reflect: no subty expansion for $lift_typeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $lift_dataTypeIR (subty_typeIR: 35 members)
+reflect: no subty expansion for $lift_parameterIR (subty_value: 31 members)
+reflect: no subty expansion for $lift_typedefIR (subty_typeIR: 35 members)
+reflect: no subty expansion for Type_wf (subty_typeIR: 35 members)
+reflect: no subty expansion for Type_wf (subty_typeIR: 35 members)
+reflect: no subty expansion for $nestable_typedef (subty_typeIR: 35 members)
+reflect: no subty expansion for $nestable_list (subty_typeIR: 35 members)
+reflect: no subty expansion for $nestable_action (subty_typeIR: 35 members)
+reflect: no subty expansion for $nestable_definedFunction (subty_typeIR: 35 members)
+reflect: no subty expansion for Type_ok (subty_expression: 30 members)
+reflect: no subty expansion for Type_ok (subty_expression: 30 members)
+reflect: no subty expansion for Type_ok (subty_expression: 30 members)
+reflect: no subty expansion for Type_ok (subty_typeArgument: 28 members)
+reflect: no subty expansion for Type_ok (subty_typeArgumentList: 30 members)
+reflect: no subty expansion for TypeArgument_ok (subty_type: 18 members)
+reflect: no subty expansion for TypeArgument_ok (subty_realTypeArgument: 20 members)
+reflect: no subty expansion for TypeArgument_ok (subty_realTypeArgument: 20 members)
+reflect: no subty expansion for Cast_expl_neq (subty_typeIR: 35 members)
+reflect: no subty expansion for Cast_expl_neq (subty_typeIR: 35 members)
+reflect: no subty expansion for Cast_impl_neq (subty_typeIR: 35 members)
+reflect: no subty expansion for Cast_impl_neq (subty_typeIR: 35 members)
+reflect: no subty expansion for Expr_ok (subty_expressionList: 32 members)
+reflect: no subty expansion for Expr_ok (subty_expressionList: 32 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Expr_ok (subty_callableTarget: 30 members)
+reflect: no subty expansion for Expr_ok (subty_callableTarget: 30 members)
+reflect: no subty expansion for Expr_ok (subty_expression: 30 members)
+reflect: no subty expansion for Argument_ok (subty_expression: 30 members)
+reflect: no subty expansion for Stmt_ok (subty_expression: 30 members)
+reflect: no subty expansion for BlockElementStmt_ok (subty_statement: 17 members)
+reflect: no subty expansion for Parameter_ok (subty_expression: 30 members)
+reflect: no subty expansion for Parameter_ok (subty_expression: 30 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_expression: 30 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for TableEntry_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for VarDecl_ok (subty_expression: 30 members)
+reflect: no subty expansion for Decl_ok (subty_type: 18 members)
+reflect: no subty expansion for CallableTarget_ok (subty_expression: 30 members)
+reflect: no subty expansion for CallableTarget_ok (subty_expression: 30 members)
+reflect: no subty expansion for ForCollectionExpr_ok (subty_expression: 30 members)
+reflect: no subty expansion for ForCollectionExpr_ok (subty_expression: 30 members)
+reflect: no subty expansion for ForCollectionExpr_ok (subty_expression: 30 members)
+reflect: no subty expansion for SwitchLabel_general_ok (subty_expressionNonBrace: 27 members)
+reflect: no subty expansion for SelectCase_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for SelectCase_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for SelectCase_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_expression: 30 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_expression: 30 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for SelectCase_keyset_ok (subty_simpleKeysetExpression: 34 members)
+reflect: no subty expansion for $name_expression (subty_expression: 30 members)
+reflect: no subty expansion for $name_expression (subty_expression: 30 members)
+reflect: no subty expansion for TableEntry_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for TableEntry_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for TableEntry_keyset_simple_ok (subty_expression: 30 members)
+reflect: no subty expansion for $gen_constraint_pair (subty_typeIR: 35 members)
+reflect: no subty expansion for Decl_inst (subty_typeIR: 35 members)
+reflect: subty expansion: 2296 clause(s) -> 3347 clone(s) (1076 dead, 98 vacuous guard(s) dropped)
+reflect: holds_ case-split on Type_alpha (1225 clause(s))
+reflect: holds_ or-gate kept on Cast_impl (recursive guard, subjects do not enumerate)
+reflect: holds_ case-split on Cast_impl_neq (1225 clause(s))
+reflect: holds_ case-split on ParameterType_alpha (1 clause(s))
+reflect: judgment reflection for Type_alpha, $iterall_if_lparen_id_param_eq_dollar_id_of_param_ca113dfc_list_2, $itercollect_let_b_optional_eq_dollar_is_optional_par_7275b6ce_list_1_b_optional, $itercollect_let_b_default_eq_dollar_is_default_param_15b49aac_list_1_b_default, $itercollect_let_id_default_eq_dollar_id_of_parameter_056cf6f0_list_1_id_default, $iterall_if_tilde_dollar_is_optional_parameterIR__d54ab431_list_1, $iterall_if_dollar_is_default_parameterIR_lparen__5e675a29_list_1, $itercollect_let_id_optional_eq_dollar_id_of_paramete_2e1dbec2_list_1_id_optional, $iterall_if_tilde_dollar_is_default_parameterIR_l_9b4046a1_list_1, $iterall_if_dollar_is_optional_parameterIR_lparen_f0bb21f7_list_1, Cast_impl, $itercollect_rel_Cast_expl_colon_typeIR_a_minus_gt_ty_334f6b6f_list_1_castResult, $itercollect_let_ok_typeIR_cast_star_lbrace_typeIR_ca_e423781e_list_1_typeIR_cast, $iterall_if_castResult_matches_OK_percent_list_1, $itercollect_rel_Cast_expl_colon_typeIR_a_minus_gt_ty_334f6b6f_list_2_castResult, $itercollect_rel_Cast_expl_colon_typeIR_a_minus_gt_ty_50632ccc_list_2_b_f_annotationList_typeIR_field_b__nameIR_s_bdc779e8_castResult, $itercollect_rel_Cast_expl_colon_typeIR_a_minus_gt_ty_279136a7_list_2_castResult, $iterall_if_dollar_is_defaultable_typeIR_lparen_t_5e52b8e7_list_1, $itercollect_rel_Cast_expl_colon_typeIR_a_minus_gt_ty_2c496c26_list_2_castResult, $iterall_if_dollar_is_defaultable_typeIR_lparen_t_514fbdd7_list_1, $itercollect_let_typeIR_prime_prime_quest_lbrace_type_02972a74_list_1_f_annotationList_typeIR_field_a_id_field__420e2b16_typeIR_prime_prime, $itercollect_let_quest_lparen_typeIR_field_a_aligned__d5f147fb_list_1_typeIR_field_a_aligned, $iterall_if_typeIR_prime_prime_quest_lbrace_typeI_4266924a_list_1, $itercollect_let_typeIR_prime_prime_prime_quest_lbrac_912479b7_list_1_f_annotationList_typeIR_field_a_id_field__420e2b16_typeIR_prime_prime_prime, $itercollect_let_quest_lparen_typeIR_field_b_aligned__f56c6ec8_list_1_typeIR_field_b_aligned, $iterall_if_typeIR_prime_prime_prime_quest_lbrace_62363416_list_1, $itercollect_rel_Cast_expl_colon_typeIR_field_a_align_13b0a296_list_2_castResult, $itercollect_let_quest_lparen_typeIR_field_b_non_defa_937a5fb0_list_1_typeIR_field_b_non_default_aligned, $itercollect_rel_Cast_expl_colon_typeIR_field_a_align_4f7c7a76_list_2_castResult, $itercollect_let_typeIR_prime_prime_prime_prime_quest_75ba2899_list_1_typeIR_prime_prime_prime_prime, $itercollect_let_quest_lparen_typeIR_field_b_default__336f1c95_list_1_typeIR_field_b_default, $iterall_if_typeIR_prime_prime_prime_prime_quest__c6bbec1a_list_1, $itercollect_rel_Cast_impl_colon_typeIR_a_minus_gt_ty_f1d3fdfb_list_1_castResult, $itercollect_rel_Cast_impl_colon_typeIR_a_minus_gt_ty_f1d3fdfb_list_2_castResult, $itercollect_rel_Cast_impl_colon_typeIR_a_minus_gt_ty_0833eb2b_list_2_b_f_annotationList_typeIR_field_b__nameIR_s_bdc779e8_castResult, $itercollect_rel_Cast_impl_colon_typeIR_a_minus_gt_ty_f5b2a8ec_list_2_castResult, $itercollect_rel_Cast_impl_colon_typeIR_a_minus_gt_ty_c287ac10_list_2_castResult, $itercollect_let_typeIR_prime_prime_quest_lbrace_type_02972a74_list_1_fannotationList_a_typeIR_field_a_id_field_a13174e0_typeIR_prime_prime, $itercollect_let_typeIR_prime_prime_prime_quest_lbrac_912479b7_list_1_fannotationList_a_typeIR_field_a_id_field_a13174e0_typeIR_prime_prime_prime, $itercollect_rel_Cast_impl_colon_typeIR_field_a_align_6b09e315_list_2_castResult, $itercollect_rel_Cast_impl_colon_typeIR_field_a_align_e1e4efc4_list_2_castResult, $iterall_if_dollar_is_concrete_extern_object_prim_53a424d7_list_1_f_callableId_colon_externMethodTypeDefIR, $itercollect_let_typeIR_arg_eq_dollar_typeIR_of_param_d4c48071_list_1_typeIR_arg, $itercollect_let_typeIR_param_eq_dollar_typeIR_of_par_b795f195_list_1_typeIR_param, $itercollect_let_direction_eq_dollar_direction_of_par_67cf3125_list_1_direction, $iterall_if_lparen_direction_eq_dollar_direction__c964cda9_list_2, $itercollect_let_object_id_quest_lbrace_object_id_lt__a17f0705_list_1_fobjectId_colon_object_object_id, $iterall_if_Type_alpha_colon_typeIR_a_tilde_tilde_f21c878c_list_2, $iterall_if_Type_alpha_colon_typeArgumentIR_a_til_17360beb_list_2, $iterall_if_lparen_nameIR_field_eq_nameIR_field_p_7618b582_list_2, $iterall_if_lparen_nameIR_field_eq_nameIR_field_p_7618b582_list_2_fnameIR_field_eq_value_field_semi_fnameIR_field_prime_eq_value_field_prime__a322a93f, $iterall_if_lparen_value_field_eq_value_field_pri_96799d30_list_2_fnameIR_field_eq_value_field_semi_fnameIR_field_prime_eq_value_field_prime__a322a93f, $iterall_if_ParameterType_alpha_colon_parameterIR_fb7ad78d_list_2, $iterall_if_lparen_annotationList_eq_annotationLi_1873ea43_list_2_fannotationList_typeIR_field_a_nameIR_fie_bbd3b4c9_fannotationList_prime_typeIR_field_b_name_3939c7a9, $iterall_if_lparen_nameIR_field_eq_nameIR_field_p_7618b582_list_2_fannotationList_typeIR_field_a_nameIR_fie_bbd3b4c9_fannotationList_prime_typeIR_field_b_name_3939c7a9, $iterall_if_Type_alpha_colon_typeIR_field_a_tilde_339c3963_list_2_fannotationList_typeIR_field_a_nameIR_fie_bbd3b4c9_fannotationList_prime_typeIR_field_b_name_3939c7a9, Cast_impl_neq, ParameterType_alpha
+reflect: no complement split for $starts_with (every position is pass-through)
+reflect: no complement split for $ends_with (every position is pass-through)
+reflect: no complement split for $strip_prefix_rec (every position is pass-through)
+reflect: no complement split for $strip_suffix_rec (every position is pass-through)
+reflect: owise complement-enumerated on $assignop_as_binop (1 clause(s), 0 guarded)
+reflect: owise complement-enumerated on $is_externConstructorPrototype (3 clause(s), 1 guarded)
+reflect: no complement split for $objectId_ends_with (every position is pass-through)
+reflect: no complement split for $nat_of_integerValue (every position is pass-through)
+reflect: owise complement-enumerated on $unroll_typeIR (35 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $unroll_aliasTypeIR (35 clause(s), 2 guarded)
+reflect: owise complement-enumerated on $is_defaultable_typeIR (31 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $is_equalable_typeIR (31 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $is_assignable_typeIR (30 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $is_castable_typeIR (33 clause(s), 11 guarded)
+reflect: owise complement-enumerated on $is_serializable_typeIR (34 clause(s), 12 guarded)
+reflect: owise complement-enumerated on $is_monomorphic_typeDefIR (12 clause(s), 5 guarded)
+reflect: no complement split for $is_default_parameterIR (owise head is not distinct variables)
+reflect: no complement split for $optional_annotation_of_parameterIR_prime_prime (every position is pass-through)
+reflect: owise complement-enumerated on $join_ctk (5 clause(s), 0 guarded)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_callableDef_callableDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_constructorDef_constructorDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef (owise head is not distinct variables)
+reflect: no complement split for $match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR (owise head is not distinct variables)
+reflect: no complement split for $find_non_overloaded_callableDef (conditional owise)
+reflect: no complement split for $find_non_overloaded_callableTypeDefIR (conditional owise)
+reflect: no complement split for $find_non_overloaded_externMethodTypeDefIR (conditional owise)
+reflect: no complement split for $name_annotation_opt (every position is pass-through)
+reflect: owise complement-enumerated on $find_name_annotation_opt (5 clause(s), 2 guarded)
+reflect: owise complement-enumerated on $subexpressions_of_expressionIR (25 clause(s), 14 guarded)
+reflect: owise complement-enumerated on $subexpressions_of_argumentIR (4 clause(s), 4 guarded)
+reflect: no complement split for $lift_nameIR_as_nonTypeName (a position does not enumerate)
+reflect: no complement split for $lift_nameIR_as_tableCustomName (a position does not enumerate)
+reflect: owise complement-enumerated on $lift_typeIR (28 clause(s), 14 guarded)
+reflect: owise complement-enumerated on $lift_typeDefIR_as_typeName (13 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $lift_statementIR (13 clause(s), 8 guarded)
+reflect: owise complement-enumerated on $lift_declarationIR (20 clause(s), 20 guarded)
+reflect: owise complement-enumerated on $join_flow (3 clause(s), 0 guarded)
+reflect: no complement split for $find_local_return_type_t (every position is pass-through)
+reflect: no complement split for $is_lpm_key_prime (a position does not enumerate)
+reflect: no complement split for $requires_priority_prime (a position does not enumerate)
+reflect: owise complement-enumerated on $nestable_typedef (30 clause(s), 18 guarded)
+reflect: owise complement-enumerated on $nestable_new (33 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_list (29 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $nestable_tuple (32 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $nestable_array_in_tuple (33 clause(s), 9 guarded)
+reflect: owise complement-enumerated on $nestable_array (33 clause(s), 10 guarded)
+reflect: owise complement-enumerated on $nestable_headerStack (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $nestable_header (33 clause(s), 8 guarded)
+reflect: owise complement-enumerated on $nestable_struct_in_header (33 clause(s), 6 guarded)
+reflect: owise complement-enumerated on $nestable_array_in_header (33 clause(s), 9 guarded)
+reflect: owise complement-enumerated on $nestable_headerUnion (34 clause(s), 2 guarded)
+reflect: owise complement-enumerated on $nestable_enum_serializable (34 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_new_in_enum_serializable (34 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_set (32 clause(s), 8 guarded)
+reflect: owise complement-enumerated on $nestable_tuple_in_set (33 clause(s), 7 guarded)
+reflect: owise complement-enumerated on $nestable_sequence_in_set (33 clause(s), 8 guarded)
+reflect: owise complement-enumerated on $nestable_action (32 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $nestable_definedFunction (33 clause(s), 13 guarded)
+reflect: owise complement-enumerated on $nestable_externFunction (35 clause(s), 5 guarded)
+reflect: owise complement-enumerated on $nestable_externMethod (35 clause(s), 5 guarded)
+reflect: owise complement-enumerated on $nestable_parserApplyMethod (35 clause(s), 5 guarded)
+reflect: owise complement-enumerated on $nestable_controlApplyMethod (35 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_constructor_extern (35 clause(s), 5 guarded)
+reflect: owise complement-enumerated on $nestable_constructor_parser (35 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_constructor_control (35 clause(s), 4 guarded)
+reflect: owise complement-enumerated on $nestable_constructor_package (35 clause(s), 2 guarded)
+reflect: owise complement-enumerated on $definable_constructor (35 clause(s), 5 guarded)
+reflect: owise complement-enumerated on Cast_expl_neq (1224 clause(s), 196 guarded)
+reflect: owise complement-enumerated on Cast_impl_neq (1225 clause(s), 90 guarded)
+reflect: owise complement-enumerated on $is_static_callableTypeIR (13 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $is_static_assert_callableTypeIR (14 clause(s), 1 guarded)
+reflect: no complement split for $reduce_serenum (every position is pass-through)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_array_index (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_bitslice_base (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_bitslice_offset_index (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_bitslice_offset_width (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_bitslice_range_index (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_bnot (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_lnot (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_unary_compat_uplusminus (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_bitwise (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_compare (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_concat (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_divmod (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_logical (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_mask (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_plusminusmult (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_range (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_satplusminus (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $reduce_serenum_binary_compat_shift (1 clause(s), 1 guarded)
+reflect: no complement split for $cast_unary (every position is pass-through)
+reflect: owise complement-enumerated on $cast_binary (1 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $compat_lnot (34 clause(s), 1 guarded)
+reflect: owise complement-enumerated on $compat_bnot (35 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_uplusminus (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_plusminusmult (1224 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_satplusminus (1225 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_divmod (1224 clause(s), 70 guarded)
+reflect: owise complement-enumerated on $compat_shift (1224 clause(s), 77 guarded)
+reflect: owise complement-enumerated on $compat_compare (1224 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_bitwise (1225 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_concat (1224 clause(s), 73 guarded)
+reflect: owise complement-enumerated on $compat_logical (1224 clause(s), 69 guarded)
+reflect: owise complement-enumerated on $compat_array_index (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_bitslice_base (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_bitslice_range_index (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_bitslice_offset_index (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $compat_bitslice_offset_width (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $is_valid_bitslice (34 clause(s), 3 guarded)
+reflect: owise complement-enumerated on $is_concrete_extern_object_prime (35 clause(s), 35 guarded)
+reflect: no complement split for $is_concrete_extern_object_prime_prime (every position is pass-through)
+reflect: owise complement-enumerated on $compat_range (1224 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_switch (34 clause(s), 5 guarded)
+reflect: owise complement-enumerated on $compat_mask (1224 clause(s), 71 guarded)
+reflect: owise complement-enumerated on $compat_table_exact_optional_key (32 clause(s), 7 guarded)
+reflect: owise complement-enumerated on $compat_table_lpm_ternary_range_key (33 clause(s), 5 guarded)
+reflect: no complement split for $compat_table_key (every position is pass-through)
+reflect: owise complement-enumerated on $name_expression (17 clause(s), 8 guarded)
+reflect: no complement split for $is_singleton_list_expression (every position is pass-through)
+reflect: no complement split for $is_tableKeysProperty (every position is pass-through)
+reflect: no complement split for $is_tableActionsProperty (every position is pass-through)
+reflect: no complement split for $is_tableDefaultActionProperty (every position is pass-through)
+reflect: no complement split for $is_tableLargestPriorityWinsProperty (every position is pass-through)
+reflect: no complement split for $resolve_inference_prime (every position is pass-through)
+reflect: owise complement-enumerated on $gen_constraint_pair (1225 clause(s), 115 guarded)
+reflect: no complement split for $find_object_unqualified_e (every position is pass-through)
+reflect: no complement split for $find_objectState_e (every position is pass-through)
+reflect: no complement split for $update_objectState_e (every position is pass-through)
+reflect: owise complement-enumerated on $match_switchLabelIR_table (1 clause(s), 1 guarded)
+reflect: no complement split for $is_largest_priority_wins (every position is pass-through)
+reflect: 51 owise rule(s) reflected, 95 complement-enumerated, 0 kept
+eqs=1794 rules=2186 u=392 vars=308 owise=0
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.3.1-type-callable.spectec:21:8
+   |
+21 |   hint(prose_fields "annotations" "direction" "type" "name" "default initializer")
+   |        ^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:35:8
+   |
+35 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:41:8
+   |
+41 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:57:8
+   |
+57 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:67:8
+   |
+67 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:79:8
+   |
+79 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:95:8
+   |
+95 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:101:8
+    |
+101 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:119:8
+    |
+119 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:150:8
+    |
+150 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:168:8
+    |
+168 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:198:8
+    |
+198 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:216:8
+    |
+216 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:230:8
+    |
+230 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:244:8
+    |
+244 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:275:8
+    |
+275 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:333:8
+    |
+333 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:348:8
+    |
+348 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:363:8
+    |
+363 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:378:8
+    |
+378 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:393:8
+    |
+393 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:482:8
+    |
+482 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:492:8
+    |
+492 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:507:8
+    |
+507 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:522:8
+    |
+522 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:537:8
+    |
+537 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:571:8
+    |
+571 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:604:8
+    |
+604 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:619:8
+    |
+619 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:665:8
+    |
+665 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:682:8
+    |
+682 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:693:8
+    |
+693 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:705:8
+    |
+705 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:719:8
+    |
+719 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:732:8
+    |
+732 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:747:8
+    |
+747 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:761:8
+    |
+761 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:775:8
+    |
+775 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:790:8
+    |
+790 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:805:8
+    |
+805 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:883:8
+    |
+883 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:920:8
+    |
+920 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:952:8
+    |
+952 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:963:8
+    |
+963 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:976:8
+    |
+976 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1048:8
+     |
+1048 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1063:8
+     |
+1063 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1078:8
+     |
+1078 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1100:8
+     |
+1100 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1124:8
+     |
+1124 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1127:8
+     |
+1127 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1129:8
+     |
+1129 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1132:8
+     |
+1132 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1135:8
+     |
+1135 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1137:8
+     |
+1137 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:1140:8
+     |
+1140 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.0-ir-syntax.spectec:190:8
+    |
+190 |   hint(prose_fields "type" "compile-time known-ness")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.0-ir-syntax.spectec:196:8
+    |
+196 |   hint(prose_fields "expression" "note")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.0-ir-syntax.spectec:276:8
+    |
+276 |   hint(prose_fields "lvalue" "note")
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.0-ir-syntax.spectec:542:8
+    |
+542 |   hint(prose_fields "annotations" "type" "constructor target"
+    |        ^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.2-ir-call-overload.spectec:18:8
+   |
+18 |   hint(prose_fields "call target id" "call target" "defaults" "optionals")
+   |        ^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:8:8
+  |
+8 |   hint(testgen_ignore)
+  |        ^^^^^^^^^^^^^^
+  |
+  | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:15:8
+   |
+15 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:26:8
+   |
+26 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:42:8
+   |
+42 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:57:8
+   |
+57 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:66:8
+   |
+66 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:98:8
+   |
+98 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:101:8
+    |
+101 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:103:8
+    |
+103 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:120:8
+    |
+120 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:130:8
+    |
+130 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:140:8
+    |
+140 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:149:8
+    |
+149 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:168:8
+    |
+168 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:171:8
+    |
+171 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:174:8
+    |
+174 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:186:8
+    |
+186 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:200:8
+    |
+200 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:203:8
+    |
+203 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:232:8
+    |
+232 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:312:8
+    |
+312 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:320:8
+    |
+320 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:323:8
+    |
+323 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:325:8
+    |
+325 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:328:8
+    |
+328 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:358:8
+    |
+358 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:361:8
+    |
+361 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:375:8
+    |
+375 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:378:8
+    |
+378 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:380:8
+    |
+380 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:383:8
+    |
+383 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:411:8
+    |
+411 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:420:8
+    |
+420 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:424:8
+    |
+424 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:445:8
+    |
+445 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:448:8
+    |
+448 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:457:8
+    |
+457 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:467:8
+    |
+467 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:486:8
+    |
+486 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:497:8
+    |
+497 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:500:8
+    |
+500 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:503:8
+    |
+503 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:526:8
+    |
+526 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:537:8
+    |
+537 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:550:8
+    |
+550 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:559:8
+    |
+559 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:570:8
+    |
+570 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:587:8
+    |
+587 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:598:8
+    |
+598 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:607:8
+    |
+607 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:618:8
+    |
+618 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:635:8
+    |
+635 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:658:8
+    |
+658 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:673:8
+    |
+673 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:689:8
+    |
+689 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:726:8
+    |
+726 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:735:8
+    |
+735 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:747:8
+    |
+747 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:759:8
+    |
+759 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:771:8
+    |
+771 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:784:8
+    |
+784 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:800:8
+    |
+800 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:802:8
+    |
+802 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:805:8
+    |
+805 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:808:8
+    |
+808 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:853:8
+    |
+853 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:866:8
+    |
+866 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:899:8
+    |
+899 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:901:8
+    |
+901 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:925:8
+    |
+925 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:951:8
+    |
+951 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:955:8
+    |
+955 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:959:8
+    |
+959 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:985:8
+    |
+985 |   hint(testgen_ignore)
+    |        ^^^^^^^^^^^^^^
+    |
+    | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1018:8
+     |
+1018 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1032:8
+     |
+1032 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1042:8
+     |
+1042 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1045:8
+     |
+1045 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1050:8
+     |
+1050 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1053:8
+     |
+1053 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1092:8
+     |
+1092 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1112:8
+     |
+1112 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1114:8
+     |
+1114 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1117:8
+     |
+1117 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1142:8
+     |
+1142 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1151:8
+     |
+1151 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1162:8
+     |
+1162 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1166:8
+     |
+1166 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1181:8
+     |
+1181 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1184:8
+     |
+1184 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1208:8
+     |
+1208 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1236:8
+     |
+1236 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1248:8
+     |
+1248 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1260:8
+     |
+1260 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1263:8
+     |
+1263 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1267:8
+     |
+1267 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1280:8
+     |
+1280 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1284:8
+     |
+1284 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1288:8
+     |
+1288 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1312:8
+     |
+1312 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1330:8
+     |
+1330 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1356:8
+     |
+1356 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1369:8
+     |
+1369 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1383:8
+     |
+1383 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1386:8
+     |
+1386 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1389:8
+     |
+1389 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1409:8
+     |
+1409 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1426:8
+     |
+1426 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1428:8
+     |
+1428 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1595:8
+     |
+1595 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1612:8
+     |
+1612 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1627:8
+     |
+1627 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1641:8
+     |
+1641 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1643:8
+     |
+1643 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1645:8
+     |
+1645 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1657:8
+     |
+1657 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1660:8
+     |
+1660 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1744:8
+     |
+1744 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1757:8
+     |
+1757 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1774:8
+     |
+1774 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1798:8
+     |
+1798 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1808:8
+     |
+1808 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1811:8
+     |
+1811 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1813:8
+     |
+1813 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1830:8
+     |
+1830 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1845:8
+     |
+1845 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1860:8
+     |
+1860 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1875:8
+     |
+1875 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1893:8
+     |
+1893 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1903:8
+     |
+1903 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1932:8
+     |
+1932 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1943:8
+     |
+1943 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1956:8
+     |
+1956 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1973:8
+     |
+1973 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1977:8
+     |
+1977 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:1997:8
+     |
+1997 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2021:8
+     |
+2021 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2039:8
+     |
+2039 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2051:8
+     |
+2051 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2054:8
+     |
+2054 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2057:8
+     |
+2057 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2076:8
+     |
+2076 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2093:8
+     |
+2093 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2103:8
+     |
+2103 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2117:8
+     |
+2117 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2130:8
+     |
+2130 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2145:8
+     |
+2145 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2163:8
+     |
+2163 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2169:8
+     |
+2169 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2180:8
+     |
+2180 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2184:8
+     |
+2184 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2189:8
+     |
+2189 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2215:8
+     |
+2215 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2227:8
+     |
+2227 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2261:8
+     |
+2261 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2276:8
+     |
+2276 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2279:8
+     |
+2279 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2282:8
+     |
+2282 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2304:8
+     |
+2304 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2319:8
+     |
+2319 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2323:8
+     |
+2323 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2326:8
+     |
+2326 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2350:8
+     |
+2350 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2384:8
+     |
+2384 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2396:8
+     |
+2396 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2407:8
+     |
+2407 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2410:8
+     |
+2410 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2412:8
+     |
+2412 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2436:8
+     |
+2436 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2439:8
+     |
+2439 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2459:8
+     |
+2459 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2470:8
+     |
+2470 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2473:8
+     |
+2473 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2476:8
+     |
+2476 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2500:8
+     |
+2500 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2509:8
+     |
+2509 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2537:8
+     |
+2537 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2540:8
+     |
+2540 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2543:8
+     |
+2543 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2568:8
+     |
+2568 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2585:8
+     |
+2585 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2595:8
+     |
+2595 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2605:8
+     |
+2605 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2618:8
+     |
+2618 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2630:8
+     |
+2630 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2646:8
+     |
+2646 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2649:8
+     |
+2649 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2652:8
+     |
+2652 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2675:8
+     |
+2675 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2691:8
+     |
+2691 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2711:8
+     |
+2711 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2720:8
+     |
+2720 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2737:8
+     |
+2737 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2741:8
+     |
+2741 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2745:8
+     |
+2745 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2771:8
+     |
+2771 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2800:8
+     |
+2800 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2818:8
+     |
+2818 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2836:8
+     |
+2836 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2869:8
+     |
+2869 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2872:8
+     |
+2872 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/4-p4-ir/4.5-ir-to-surface.spectec:2874:8
+     |
+2874 |   hint(testgen_ignore)
+     |        ^^^^^^^^^^^^^^
+     |
+     | source: elab
+
+warning: unknown hint tag "prose_fields"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.01-static-env.spectec:8:8
+  |
+8 |   hint(prose_fields "direction" "type" "compile-time known-ness" "default value")
+  |        ^^^^^^^^^^^^
+  |
+  | source: elab
+
+warning[elab/relation-missing-rules]: relation ExternFunctionCall_eval_lctk has no rules defined
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:6:1
+   |
+ 6 | relation ExternFunctionCall_eval_lctk:
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 7 |   typingContext |- nameIR `( nameIR* `) ~> value
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 8 |   hint(input %0 %1 %2)
+   | ^^^^^^^^^^^^^^^^^^^^^^
+ 9 |   hint(testgen_ignore)
+   | ^^^^^^^^^^^^^^^^^^^^^^
+10 |   hint(prose_in "calling an extern function" %1#"("#%2#")" "under context" %0)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 |   hint(prose_out %3)
+   | ^^^^^^^^^^^^^^^^^^^^
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:9:8
+  |
+9 |   hint(testgen_ignore)
+  |        ^^^^^^^^^^^^^^
+  |
+  | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:16:8
+   |
+16 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab
+
+warning: unknown hint tag "testgen_ignore"
+  --> /root/spectec-core/sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.04-typing-relation.spectec:23:8
+   |
+23 |   hint(testgen_ignore)
+   |        ^^^^^^^^^^^^^^
+   |
+   | source: elab

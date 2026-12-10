@@ -1,0 +1,297 @@
+{
+  "checked_at_kst": "2026-12-08T16:43:36+09:00",
+  "selection": "No checker YES and at least one checker MAYBE; all 289 selected definitions reviewed.",
+  "mechanisms": 6,
+  "affected_definitions": 6,
+  "scope": "New source-level discoveries from the current frozen measurement selection. None is a solver-produced bug witness or an established explanation of a MAYBE verdict. Functional failures, not nontermination witnesses.",
+  "standard_url": "https://p4.org/wp-content/uploads/sites/53/2024/10/P4-16-spec-v1.2.5.html",
+  "current_source_checks": [
+    {
+      "frozen": "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec",
+      "current": "spectec/specs/p4/3-operations/3-operations.spectec",
+      "identical": true,
+      "sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe"
+    },
+    {
+      "frozen": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec",
+      "current": "spectec/specs/p4/8-dynamic/8.10.4-eval-call.spectec",
+      "identical": true,
+      "sha256": "6f8fdb914581253ca88ec28f598d14bcf8085d4ab8366511b55b430660fa1dd3"
+    },
+    {
+      "frozen": "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec",
+      "current": "spectec/specs/p4/8-dynamic/8.05-eval-lvalue.spectec",
+      "identical": true,
+      "sha256": "bd68d8f7806b5e1403996832626314b41d869c4ef4e4b411cc0e6fde71a791b2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "unsigned-divmod",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "$bin_div",
+        "$bin_mod"
+      ],
+      "description": "Unsigned W operands are interpreted as signed values before division or remainder.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:219",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:233"
+      ],
+      "cases": [
+        "div-high-exact",
+        "mod-high"
+      ],
+      "evidence": [
+        "probes/numeric-replay.json",
+        "numeric-reachability.json"
+      ],
+      "expected_basis": "Unsigned arithmetic on canonical BIT<8> values admitted by the frozen typing rules: 254/2=127 and 254%128=126.",
+      "limits": "Source typing/cast path inspected; complete P4 program not run.",
+      "verdicts": {
+        "$bin_div": {
+          "aprove": "TIMEOUT",
+          "natt": "MAYBE",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        },
+        "$bin_mod": {
+          "aprove": "TIMEOUT",
+          "natt": "MAYBE",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    },
+    {
+      "id": "inexact-division",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "$bin_div"
+      ],
+      "description": "The specification uses the exact-division primitive for integer division, failing on a nonzero remainder.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:218",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:219",
+        "spectec/lib/lang/xl/num.ml:78"
+      ],
+      "cases": [
+        "div-high",
+        "div-inexact",
+        "div-arbitrary-inexact"
+      ],
+      "evidence": [
+        "probes/numeric-replay.json"
+      ],
+      "expected_basis": "P4 arbitrary-precision integer division truncates: 127/2=63 (P4-16 v1.2.5 section 8.8). The local primitive requires remainder zero.",
+      "limits": "Assert_failure observed with installed d5dd138 interpreter. The same exact-division guard is present in current local Num.bin; frozen measurement executable was not used for these executions.",
+      "verdicts": {
+        "$bin_div": {
+          "aprove": "TIMEOUT",
+          "natt": "MAYBE",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    },
+    {
+      "id": "shift-count",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "$bin_shl",
+        "$bin_shr"
+      ],
+      "description": "A bare integer shift count is decoded at the left operand width; 256 becomes zero for BIT<8>.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:251",
+        "sweeps/termination-full-30m-20261125-153402/spec/3-operations/3-operations.spectec:282"
+      ],
+      "cases": [
+        "shl-high",
+        "shr-high"
+      ],
+      "evidence": [
+        "probes/numeric-replay.json",
+        "numeric-reachability.json"
+      ],
+      "expected_basis": "P4-16 v1.2.5 section 8.6: logical shifts by at least the operand width yield zero.",
+      "limits": "Source typing/cast path inspected; complete P4 program not run.",
+      "verdicts": {
+        "$bin_shl": {
+          "aprove": "TIMEOUT",
+          "natt": "MAYBE",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        },
+        "$bin_shr": {
+          "aprove": "RESOURCE_LIMIT",
+          "natt": "MAYBE",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "RESOURCE_LIMIT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    },
+    {
+      "id": "union-validity",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "Call_eval"
+      ],
+      "description": "The emptiness test on the valid-member list reverses header-union validity.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:566"
+      ],
+      "cases": [
+        "union-invalid",
+        "union-valid"
+      ],
+      "evidence": [
+        "runtime-probes/results.json",
+        "runtime-probes/provenance.json"
+      ],
+      "expected_basis": "P4-16 v1.2.5 section 8.19: isValid is true exactly when a member header is valid.",
+      "limits": "Exact original rule with reduced value types and single-cell Lvalue_read/write harness; complete P4 program not run.",
+      "verdicts": {
+        "Call_eval": {
+          "aprove": "TIMEOUT",
+          "natt": "TIMEOUT",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    },
+    {
+      "id": "stack-pop-index",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "Call_eval"
+      ],
+      "description": "pop_front sets nextIndex from stack capacity rather than the previous nextIndex.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.10.4-eval-call.spectec:454"
+      ],
+      "cases": [
+        "pop-front"
+      ],
+      "evidence": [
+        "runtime-probes/results.json",
+        "runtime-probes/provenance.json"
+      ],
+      "expected_basis": "P4-16 v1.2.5 section 8.18: nextIndex becomes max(old nextIndex - count,0). Size 3, old 0, count 1 therefore gives 0, not 2.",
+      "limits": "Exact original rule with reduced dependency harness; positive count 1 is used; complete P4 program not run.",
+      "verdicts": {
+        "Call_eval": {
+          "aprove": "TIMEOUT",
+          "natt": "TIMEOUT",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    },
+    {
+      "id": "lvalue-slice-state",
+      "status": "confirmed_source_clause_defect",
+      "symbols": [
+        "Lvalue_eval"
+      ],
+      "description": "The slice-index rule discards EC_2/ARCH_2 produced by Exprs_eval and returns EC_1/ARCH_1.",
+      "source_locations": [
+        "sweeps/termination-full-30m-20261125-153402/spec/8-dynamic/8.05-eval-lvalue.spectec:155",
+        "sweeps/termination-full-30m-20261125-153402/spec/5-typing/5.08-typing-lvalue.spectec:233"
+      ],
+      "cases": [
+        "lvalue-state"
+      ],
+      "evidence": [
+        "runtime-probes/results.json",
+        "runtime-probes/provenance.json"
+      ],
+      "expected_basis": "Sequential expression evaluation must preserve state effects. Frozen typing allows a nonconstant offset for a +: slice (only width is LCTK); the returned state must be the Exprs_eval output.",
+      "limits": "Exact original rule; Exprs_eval is a dependency stub changing COUNTER 0 to 1. This directly reproduces discarded state, not a full P4 function-call execution.",
+      "verdicts": {
+        "Lvalue_eval": {
+          "aprove": "TIMEOUT",
+          "natt": "TIMEOUT",
+          "muterm": "TIMEOUT",
+          "nti": "MAYBE",
+          "mint": "TIMEOUT",
+          "nattpp": "MAYBE"
+        }
+      },
+      "patch_status": "Unpatched in measured source and current local source; no patch applied by this audit. Upstream patch/report status not checked.",
+      "property_evidence": {
+        "termination_violation_established": false,
+        "confluence_violation_established": false,
+        "included_in_paper": false,
+        "reason": "Observed wrong value, assertion failure, or lost state does not by itself establish an infinite derivation or a nonjoinable fork."
+      }
+    }
+  ],
+  "unconfirmed": [
+    {
+      "symbols": [
+        "$capture_avoiding",
+        "$capture_avoiding_"
+      ],
+      "reason": "Missing environment entries can make a clause fail, but the environment-domain precondition is not settled; not counted as a bug."
+    },
+    {
+      "symbols": [
+        "$values_of_setValue"
+      ],
+      "reason": "Wrapping range bound requires a noncanonical bit value; no well-formed P4 input established; not counted as a bug."
+    }
+  ],
+  "historical_defects_counted": 0,
+  "paper_scope": "Only termination/confluence defects with property-specific witnesses are included in section 4.4.",
+  "mechanisms_in_paper": 0
+}

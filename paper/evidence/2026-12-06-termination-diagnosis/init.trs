@@ -1,0 +1,82 @@
+(VAR n n_prime p q x xs y ys)
+(RULES
+  and(true, y) -> y
+  and(false, y) -> false
+  sub(x, y) -> bsub(x, y)
+  bpred_double(bone) -> bone
+  bpred_double(bd0(p)) -> bd1(bpred_double(p))
+  bpred_double(bd1(p)) -> bd1(bd0(p))
+  bdouble_mask(bmask_nul) -> bmask_nul
+  bdouble_mask(bmask_neg) -> bmask_neg
+  bdouble_mask(bmask_pos(p)) -> bmask_pos(bd0(p))
+  bsucc_double_mask(bmask_nul) -> bmask_pos(bone)
+  bsucc_double_mask(bmask_neg) -> bmask_neg
+  bsucc_double_mask(bmask_pos(p)) -> bmask_pos(bd1(p))
+  bsub_mask(bzero, bzero) -> bmask_nul
+  bsub_mask(bzero, bone) -> bmask_neg
+  bsub_mask(bzero, bd0(q)) -> bmask_neg
+  bsub_mask(bzero, bd1(q)) -> bmask_neg
+  bsub_mask(bone, bzero) -> bmask_pos(bone)
+  bsub_mask(bd0(p), bzero) -> bmask_pos(bd0(p))
+  bsub_mask(bd1(p), bzero) -> bmask_pos(bd1(p))
+  bsub_mask(bone, bone) -> bmask_nul
+  bsub_mask(bone, bd0(q)) -> bmask_neg
+  bsub_mask(bone, bd1(q)) -> bmask_neg
+  bsub_mask(bd0(p), bone) -> bmask_pos(bpred_double(p))
+  bsub_mask(bd1(p), bone) -> bmask_pos(bd0(p))
+  bsub_mask(bd0(p), bd0(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask(bd0(p), bd1(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_mask(bd1(p), bd0(q)) -> bsucc_double_mask(bsub_mask(p, q))
+  bsub_mask(bd1(p), bd1(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask_carry(bone, bone) -> bmask_neg
+  bsub_mask_carry(bone, bd0(q)) -> bmask_neg
+  bsub_mask_carry(bone, bd1(q)) -> bmask_neg
+  bsub_mask_carry(bd0(p), bone) -> bdouble_mask(bsub_mask(p, bone))
+  bsub_mask_carry(bd1(p), bone) -> bmask_pos(bpred_double(p))
+  bsub_mask_carry(bd0(p), bd0(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_mask_carry(bd0(p), bd1(q)) -> bdouble_mask(bsub_mask_carry(p, q))
+  bsub_mask_carry(bd1(p), bd0(q)) -> bdouble_mask(bsub_mask(p, q))
+  bsub_mask_carry(bd1(p), bd1(q)) -> bsucc_double_mask(bsub_mask_carry(p, q))
+  bsub_of_mask(bmask_nul) -> bzero
+  bsub_of_mask(bmask_neg) -> bzero
+  bsub_of_mask(bmask_pos(p)) -> p
+  bsub(x, y) -> bsub_of_mask(bsub_mask(x, y))
+  eq(x, x) -> true
+  eq(bzero, bzero) -> true
+  eq(bzero, bone) -> false
+  eq(bzero, bd0(q)) -> false
+  eq(bzero, bd1(q)) -> false
+  eq(bone, bzero) -> false
+  eq(bone, bone) -> true
+  eq(bone, bd0(q)) -> false
+  eq(bone, bd1(q)) -> false
+  eq(bd0(p), bzero) -> false
+  eq(bd0(p), bone) -> false
+  eq(bd0(p), bd0(q)) -> eq(p, q)
+  eq(bd0(p), bd1(q)) -> false
+  eq(bd1(p), bzero) -> false
+  eq(bd1(p), bone) -> false
+  eq(bd1(p), bd0(q)) -> false
+  eq(bd1(p), bd1(q)) -> eq(p, q)
+  eq(int_pos(x), int_pos(y)) -> eq(x, y)
+  eq(int_neg(x), int_neg(y)) -> eq(x, y)
+  eq(int_pos(x), int_neg(y)) -> false
+  eq(int_neg(x), int_pos(y)) -> false
+  eq(true, true) -> true
+  eq(true, false) -> false
+  eq(false, true) -> false
+  eq(false, false) -> true
+  eq(none, none) -> true
+  eq(none, some(y)) -> false
+  eq(some(x), none) -> false
+  eq(some(x), some(y)) -> eq(x, y)
+  eq(chr(p), chr(q)) -> eq(p, q)
+  eq(nil, nil) -> true
+  eq(nil, cons(y, ys)) -> false
+  eq(cons(x, xs), nil) -> false
+  eq(cons(x, xs), cons(y, ys)) -> and(eq(x, y), eq(xs, ys))
+  d_init_(bzero) -> nil
+  d_init_(n) -> u_1(eq(n, bzero), n)
+  u_1(false, n) -> u_2(sub(n, bone), n)
+  u_2(n_prime, n) -> cons(n_prime, d_init_(n_prime))
+)

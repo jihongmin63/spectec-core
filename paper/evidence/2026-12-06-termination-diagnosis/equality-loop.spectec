@@ -1,0 +1,12 @@
+var n : nat
+
+dec $identity(nat) : nat
+def $identity(n) = n
+
+dec $pair(nat) : (nat, nat)
+def $pair(n) = (n, n)
+
+dec $loop(nat) : nat
+def $loop(n) = $loop(n)
+  -- if (n, n') = $pair(n)
+  -- if n' = $identity(n)

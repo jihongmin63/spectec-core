@@ -1,0 +1,12 @@
+{
+  "interpreter_package_version": "d5dd138 (installed October 16; not the frozen November executable)",
+  "compiler": "OCaml 5.1.1",
+  "interpreter_mode": "Interp.eval_il; first successful rule",
+  "build_command": "PATH=/root/.opam/spectecx/bin:$PATH /root/.opam/spectecx/bin/ocamlfind ocamlopt -package spectec,spectec.interp -linkpkg -o /tmp/interp_probe interp_probe.ml",
+  "interpreter_dependencies": {
+    "/root/.opam/spectecx/lib/spectec/spectec.cmxa": "f07233529c161acc1265eef6087e4d2e0d1f1dd48f11ce13b8030a9d22297de7",
+    "/root/.opam/spectecx/lib/spectec/interp/interp.cmxa": "72f904e6669f5b9d87c2bca2a2b5ea1f44b2c78c78b8423f9a69397019d4a3eb",
+    "/root/.opam/spectecx/lib/spectec/interp/eval_il/eval_il.cmxa": "28908bc5d7defb4565bc248430109d6a6f9fae173b21ea5e6ba441d7eccf7ad3",
+    "/root/.opam/spectecx/bin/ocamlopt": "f73f49cfccfc14d9a3ff707b5f7330b9e69dcd9c2ea1c4d59df1c13c73b41bb4"
+  }
+}

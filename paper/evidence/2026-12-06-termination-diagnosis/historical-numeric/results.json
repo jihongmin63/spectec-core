@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-06T16:06:55+09:00",
+  "interpreter_identity": "../interpreter-identity.json",
+  "build_commands": [
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-c",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/old/numeric_builtins.cmx",
+      "/root/spectec-core/docs/research/2026-12-06-termination-diagnosis/historical-numeric/old/numeric_builtins.ml"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-I",
+      "/tmp/termination-diagnosis-20261206/numeric/old",
+      "-c",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/old/numeric_interp_probe.cmx",
+      "/root/spectec-core/docs/research/2026-12-06-termination-diagnosis/historical-numeric/numeric_interp_probe.ml"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-linkpkg",
+      "-I",
+      "/tmp/termination-diagnosis-20261206/numeric/old",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/old/probe",
+      "/tmp/termination-diagnosis-20261206/numeric/old/numeric_builtins.cmx",
+      "/tmp/termination-diagnosis-20261206/numeric/old/numeric_interp_probe.cmx"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-c",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed/numeric_builtins.cmx",
+      "/root/spectec-core/docs/research/2026-12-06-termination-diagnosis/historical-numeric/fixed/numeric_builtins.ml"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-I",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed",
+      "-c",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed/numeric_interp_probe.cmx",
+      "/root/spectec-core/docs/research/2026-12-06-termination-diagnosis/historical-numeric/numeric_interp_probe.ml"
+    ],
+    [
+      "/root/.opam/spectecx/bin/ocamlfind",
+      "ocamlopt",
+      "-package",
+      "spectec,spectec.interp",
+      "-linkpkg",
+      "-I",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed",
+      "-o",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed/probe",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed/numeric_builtins.cmx",
+      "/tmp/termination-diagnosis-20261206/numeric/fixed/numeric_interp_probe.cmx"
+    ]
+  ],
+  "results": [
+    {
+      "native": "old",
+      "source": "bit0.spectec",
+      "status": "TIMEOUT",
+      "seconds": 4.006297587882727,
+      "log": "old-native-bit0.interp.log"
+    },
+    {
+      "native": "old",
+      "source": "bit1.spectec",
+      "status": 0,
+      "seconds": 0.009909029118716717,
+      "log": "old-native-bit1.interp.log"
+    },
+    {
+      "native": "fixed",
+      "source": "bit0.spectec",
+      "status": 0,
+      "seconds": 0.008650330826640129,
+      "log": "fixed-native-bit0.interp.log"
+    },
+    {
+      "native": "fixed",
+      "source": "bit4.spectec",
+      "status": 0,
+      "seconds": 0.007852716371417046,
+      "log": "fixed-native-bit4.interp.log"
+    },
+    {
+      "native": "fixed",
+      "source": "old-un-minus.spectec",
+      "status": 0,
+      "seconds": 0.008443229831755161,
+      "log": "fixed-native-old-un-minus.interp.log"
+    },
+    {
+      "native": "fixed",
+      "source": "fixed-un-minus.spectec",
+      "status": 0,
+      "seconds": 0.009216674137860537,
+      "log": "fixed-native-fixed-un-minus.interp.log"
+    }
+  ]
+}

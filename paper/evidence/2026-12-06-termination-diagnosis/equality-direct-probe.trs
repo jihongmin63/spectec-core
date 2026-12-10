@@ -1,0 +1,6 @@
+(VAR n)
+(RULES
+  d_pair(n) -> tuple(n, n)
+  d_loop(n) -> u_1(d_pair(n), n)
+  u_1(tuple(n, n), n) -> d_loop(n)
+)

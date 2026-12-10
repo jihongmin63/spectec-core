@@ -1,0 +1,152 @@
+{
+  "reviewed_at_kst": "2026-12-08T16:54:59+09:00",
+  "scope": "Answer whether previously found defects recur and restrict paper section 4.4 to termination/confluence.",
+  "selected_definitions": 289,
+  "new_property_defects_established": 0,
+  "previous_property_defects_rediscovered": 0,
+  "previous_defects": [
+    {
+      "symbol": "$strip_prefix_rec",
+      "historical_problem": "Empty pattern repeats the same call forever.",
+      "current_verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "MAYBE",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      },
+      "in_current_289": true,
+      "local_fix": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "frozen_source": "sweeps/termination-full-30m-20261125-153402/spec/0-aux/0.0-stdlib.spectec:117",
+      "frozen_status": "Positive pattern-length guard already present; old empty-pattern cycle blocked.",
+      "rediscovered_defect": false
+    },
+    {
+      "symbol": "$strip_suffix_rec",
+      "historical_problem": "Empty pattern repeats the same call forever.",
+      "current_verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "MAYBE",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      },
+      "in_current_289": true,
+      "local_fix": "87ec9d376ae74dd23e4cc79ac8f407e92c16a768",
+      "frozen_source": "sweeps/termination-full-30m-20261125-153402/spec/0-aux/0.0-stdlib.spectec:127",
+      "frozen_status": "Positive pattern-length guard already present; old empty-pattern cycle blocked.",
+      "rediscovered_defect": false
+    },
+    {
+      "symbol": "$bitstr_to_int",
+      "historical_problem": "Width zero alternates 0 -> -1 -> 0.",
+      "in_current_289": false,
+      "current_verdicts": null,
+      "local_fix": "442054eeb388b11554173f4f23a9f43db15aa92f",
+      "frozen_export": "docs/research/2026-12-06-termination-diagnosis/slices/program_ok.trs:6614",
+      "current_native": "spectec/targets/p4/builtins/numerics.ml:55",
+      "frozen_status": "No independent builtin root in the 1020-definition matrix. Frozen export has width <= 0 return-zero branch and requires that test to be false before the recursive branches.",
+      "rediscovered_defect": false
+    },
+    {
+      "symbol": "$un_minus",
+      "historical_problem": "Unsigned negation of zero produces value 2^w.",
+      "in_current_289": true,
+      "current_verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "MAYBE",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      },
+      "local_fix": "835b20fd96dbeef584710e9236ab303cd139a0b4",
+      "frozen_status": "Unsigned clause re-encodes with int_to_bitstr; functional error, not a termination/confluence witness.",
+      "rediscovered_defect": false
+    },
+    {
+      "symbol": "$write_value_from_bits_prime",
+      "historical_problem": "Two varbit clauses overlap at n_var=0 under unordered rule interpretation.",
+      "in_current_289": true,
+      "current_verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "MAYBE",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      },
+      "local_fix": "cfe6ee8e",
+      "frozen_source": "sweeps/termination-full-30m-20261125-153402/spec/2-static-runtime/2.1.2-value-aux.spectec:148",
+      "frozen_status": "Second clause already has n_var > 0. Historical ordered-interpreter/CTRS distinction, not a current rediscovery.",
+      "rediscovered_defect": false
+    }
+  ],
+  "excluded_functional_findings": [
+    "unsigned-divmod",
+    "inexact-division",
+    "shift-count",
+    "union-validity",
+    "stack-pop-index",
+    "lvalue-slice-state"
+  ],
+  "source_cycles": [
+    {
+      "symbol": "ForThreeClauseStmt_eval",
+      "witness": "임의 유효 LOCAL EC/ARCH에서 condition=TRUE # (BOOL DYN), body=emptyStatementIR(;), updates=eps. Expr_eval은 true, Stmt_eval은 _EMPTY, ForUpdateStmts_eval은 _EMPTY를 같은 EC/ARCH로 반환하므로 8.06:453-469의 마지막 호출이 최초 입력과 같다.",
+      "limitations": "아래 증인은 source rule 수준의 의도된 반복이며 검사기 NO나 실행 TIMEOUT을 증거로 삼지 않았다. union isValid 반전으로 잘못 참이 되는 별도 후보는 Call_eval에 기록했다.",
+      "verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "TIMEOUT",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      }
+    },
+    {
+      "symbol": "ParserState_trans",
+      "witness": "BLOCK.STATE에 start ↦ (_EMPTY STATE \"start\" {eps TRANSITION (\"start\" ;)})를 넣고 TRANSITION \"start\"로 호출한다. ParserState_eval의 enter/exit와 빈 본문은 EC/ARCH를 보존하고 STATE \"start\"를 반환하므로 8.08.3:59-68이 같은 입력으로 돌아간다.",
+      "limitations": "아래는 direct semantic input의 의도된 state-machine cycle이다. well-typed P4 frontend/target의 추가 loop 허용 정책까지 실행 확인하지 않았고 버그로 집계하지 않는다.",
+      "verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "TIMEOUT",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      }
+    },
+    {
+      "symbol": "Stmt_eval",
+      "witness": "LOCAL에서 annotation empty, init eps, condition TRUE #(BOOL DYN), update eps, body ;인 FOR 문장. init-cont(8.06:485)는 ForThreeClauseStmt_eval에 진입하고 그 관계의 동일상태 반복에 도달한다.",
+      "limitations": "이 분류는 아래 의도된 source loop 경로에 한정하며 실제 명세 결함의 부재나 모든 실행에 대한 판정은 아니다.",
+      "verdicts": {
+        "aprove": "TIMEOUT",
+        "natt": "TIMEOUT",
+        "muterm": "TIMEOUT",
+        "nti": "MAYBE",
+        "mint": "TIMEOUT",
+        "nattpp": "MAYBE"
+      }
+    }
+  ],
+  "limits": [
+    "No absence-of-bugs claim or general source termination/confluence proof.",
+    "Source execution cycles on direct semantic inputs are distinguished from unintended helper recursion.",
+    "No new solver runs or full P4 execution were performed for this scope revision.",
+    "Historical upstream status is not refreshed; local frozen source and saved evidence are the basis."
+  ],
+  "paper_development_history": {
+    "included_termination_mechanisms": 2,
+    "included_termination_definitions": 3,
+    "includes_native_builtin": true,
+    "basis": "User clarified that our reported and corrected termination/confluence findings remain paper contributions even when the measured source already includes their fixes.",
+    "provenance": "version-provenance.json",
+    "upstream_status": "upstream-status-20261208.json",
+    "new_defects_in_current_289": 0,
+    "general_functional_defects_reported_in_paper": 0
+  }
+}

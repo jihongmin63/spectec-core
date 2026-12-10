@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-08T16:23:51+09:00",
+  "snapshot": "paper/data/2026-12-06-134552",
+  "results_sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37",
+  "definitions_sha256": "45fbd2e6c931fa7a333e99222a205cb44836689fba3f334dd8ecec71a55749ef",
+  "definitions": 1020,
+  "rows": 6120,
+  "matched_final_job_results": 6120,
+  "per_tool": {
+    "aprove": {
+      "DEGENERATE": 1,
+      "YES": 680,
+      "TIMEOUT": 331,
+      "MAYBE": 6,
+      "RESOURCE_LIMIT": 2
+    },
+    "natt": {
+      "DEGENERATE": 1,
+      "YES": 585,
+      "TIMEOUT": 362,
+      "MAYBE": 38,
+      "RESOURCE_LIMIT": 27,
+      "ERROR": 7
+    },
+    "nattpp": {
+      "DEGENERATE": 1,
+      "YES": 717,
+      "MAYBE": 191,
+      "RESOURCE_LIMIT": 110,
+      "TIMEOUT": 1
+    },
+    "muterm": {
+      "DEGENERATE": 1,
+      "YES": 552,
+      "TIMEOUT": 462,
+      "RESOURCE_LIMIT": 5
+    },
+    "nti": {
+      "DEGENERATE": 1,
+      "YES": 472,
+      "MAYBE": 496,
+      "TIMEOUT": 51
+    },
+    "mint": {
+      "DEGENERATE": 1,
+      "YES": 570,
+      "TIMEOUT": 425,
+      "MAYBE": 10,
+      "RESOURCE_LIMIT": 14
+    }
+  },
+  "populations": {
+    "all_six_maybe": {
+      "definitions": 0,
+      "by_kind": {},
+      "table": "all_six_maybe.tsv"
+    },
+    "five_maybe_muterm_timeout": {
+      "definitions": 6,
+      "by_kind": {
+        "function": 6
+      },
+      "table": "five_maybe_muterm_timeout.tsv"
+    },
+    "no_yes_with_maybe": {
+      "definitions": 289,
+      "by_kind": {
+        "function": 95,
+        "relation": 194
+      },
+      "table": "no_yes_with_maybe.tsv"
+    },
+    "any_maybe": {
+      "definitions": 531,
+      "by_kind": {
+        "function": 321,
+        "relation": 210
+      },
+      "table": "any_maybe.tsv"
+    }
+  },
+  "notes": [
+    "MAYBE is a recorded checker verdict; TIMEOUT and execution failures remain distinct.",
+    "All-six-MAYBE selection is empty because MU-TERM recorded no MAYBE verdict.",
+    "These population audits do not constitute source-level diagnosis of the nonempty alternatives.",
+    "No historical defect or patch is counted as a discovery of this measurement."
+  ]
+}

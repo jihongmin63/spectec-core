@@ -1,0 +1,8 @@
+(VAR crcv1 n)
+(RULES
+  d_identity(n) -> n
+  d_pair(n) -> tuple(n, n)
+  d_loop(n) -> u_1(d_identity(n), n)
+  u_1(crcv1, n) -> u_2(d_pair(n), n, crcv1)
+  u_2(tuple(n, d_identity(n)), n, crcv1) -> d_loop(n)
+)

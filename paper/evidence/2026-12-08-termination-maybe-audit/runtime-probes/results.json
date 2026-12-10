@@ -1,0 +1,41 @@
+{
+  "checked_at_kst": "2026-12-08T16:47:45+09:00",
+  "runner_source": "docs/research/2026-12-06-termination-diagnosis/interp_probe.ml",
+  "runner_source_sha256": "9f1921f6e91997fea91358ad2471fb2bdc07115e02f1e27330e049a25d03a7b6",
+  "interpreter_identity": "docs/research/2026-12-06-termination-diagnosis/interpreter-identity.json",
+  "scope": "Unchanged frozen Call_eval/Lvalue_eval clauses with reduced types and dependency stubs. See provenance.json and fixture comments. No full P4 execution or solver rerun.",
+  "results": [
+    {
+      "case": "union-invalid",
+      "expected": "false",
+      "actual": "true",
+      "exit": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\ntrue\n",
+      "stderr": ""
+    },
+    {
+      "case": "union-valid",
+      "expected": "true",
+      "actual": "false",
+      "exit": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\nfalse\n",
+      "stderr": ""
+    },
+    {
+      "case": "pop-front",
+      "expected": "0",
+      "actual": "2",
+      "exit": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n2\n",
+      "stderr": ""
+    },
+    {
+      "case": "lvalue-state",
+      "expected": "1",
+      "actual": "0",
+      "exit": 0,
+      "stdout": "ELAB_OK; calling Probe(0)\n0\n",
+      "stderr": ""
+    }
+  ]
+}

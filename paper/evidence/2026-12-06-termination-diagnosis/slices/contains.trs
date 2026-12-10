@@ -1,0 +1,112 @@
+(VAR i n n_len n_len_prime p q r t t_c x xs y ys)
+(RULES
+  and(true, y) -> y
+  and(false, y) -> false
+  add(x, y) -> badd(x, y)
+  leq(x, y) -> bleq(x, y)
+  bsucc(bzero) -> bone
+  bsucc(bone) -> bd0(bone)
+  bsucc(bd0(p)) -> bd1(p)
+  bsucc(bd1(p)) -> bd0(bsucc(p))
+  bis_zero(bzero) -> true
+  bis_zero(bone) -> false
+  bis_zero(bd0(p)) -> false
+  bis_zero(bd1(p)) -> false
+  bpred_double(bone) -> bone
+  bpred_double(bd0(p)) -> bd1(bpred_double(p))
+  bpred_double(bd1(p)) -> bd1(bd0(p))
+  bpred(bone) -> bzero
+  bpred(bd0(p)) -> bpred_double(p)
+  bpred(bd1(p)) -> bd0(p)
+  badd(bzero, bzero) -> bzero
+  badd(bzero, bone) -> bone
+  badd(bzero, bd0(q)) -> bd0(q)
+  badd(bzero, bd1(q)) -> bd1(q)
+  badd(bone, bzero) -> bone
+  badd(bd0(p), bzero) -> bd0(p)
+  badd(bd1(p), bzero) -> bd1(p)
+  badd(bone, bone) -> bd0(bone)
+  badd(bone, bd0(q)) -> bd1(q)
+  badd(bone, bd1(q)) -> bd0(bsucc(q))
+  badd(bd0(p), bone) -> bd1(p)
+  badd(bd0(p), bd0(q)) -> bd0(badd(p, q))
+  badd(bd0(p), bd1(q)) -> bd1(badd(p, q))
+  badd(bd1(p), bone) -> bd0(bsucc(p))
+  badd(bd1(p), bd0(q)) -> bd1(badd(p, q))
+  badd(bd1(p), bd1(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bone, bone) -> bd1(bone)
+  badd_carry(bone, bd0(q)) -> bd0(bsucc(q))
+  badd_carry(bone, bd1(q)) -> bd1(bsucc(q))
+  badd_carry(bd0(p), bone) -> bd0(bsucc(p))
+  badd_carry(bd0(p), bd0(q)) -> bd1(badd(p, q))
+  badd_carry(bd0(p), bd1(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bd1(p), bone) -> bd1(bsucc(p))
+  badd_carry(bd1(p), bd0(q)) -> bd0(badd_carry(p, q))
+  badd_carry(bd1(p), bd1(q)) -> bd1(badd_carry(p, q))
+  bcompare(x, y) -> bcompare_cont(beq_kind, x, y)
+  bcompare_cont(r, bzero, bzero) -> r
+  bcompare_cont(r, bzero, bone) -> blt_kind
+  bcompare_cont(r, bzero, bd0(q)) -> blt_kind
+  bcompare_cont(r, bzero, bd1(q)) -> blt_kind
+  bcompare_cont(r, bone, bzero) -> bgt_kind
+  bcompare_cont(r, bd0(p), bzero) -> bgt_kind
+  bcompare_cont(r, bd1(p), bzero) -> bgt_kind
+  bcompare_cont(r, bone, bone) -> r
+  bcompare_cont(r, bone, bd0(q)) -> blt_kind
+  bcompare_cont(r, bone, bd1(q)) -> blt_kind
+  bcompare_cont(r, bd0(p), bone) -> bgt_kind
+  bcompare_cont(r, bd1(p), bone) -> bgt_kind
+  bcompare_cont(r, bd0(p), bd0(q)) -> bcompare_cont(r, p, q)
+  bcompare_cont(r, bd0(p), bd1(q)) -> bcompare_cont(blt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd0(q)) -> bcompare_cont(bgt_kind, p, q)
+  bcompare_cont(r, bd1(p), bd1(q)) -> bcompare_cont(r, p, q)
+  ble_of_cmp(blt_kind) -> true
+  ble_of_cmp(beq_kind) -> true
+  ble_of_cmp(bgt_kind) -> false
+  bleq(x, y) -> ble_of_cmp(bcompare(x, y))
+  idx(cons(x, xs), i) -> idx_aux(bis_zero(i), x, xs, i)
+  idx_aux(true, x, xs, i) -> x
+  idx_aux(false, x, xs, i) -> idx(xs, bpred(i))
+  eq(x, x) -> true
+  eq(bzero, bzero) -> true
+  eq(bzero, bone) -> false
+  eq(bzero, bd0(q)) -> false
+  eq(bzero, bd1(q)) -> false
+  eq(bone, bzero) -> false
+  eq(bone, bone) -> true
+  eq(bone, bd0(q)) -> false
+  eq(bone, bd1(q)) -> false
+  eq(bd0(p), bzero) -> false
+  eq(bd0(p), bone) -> false
+  eq(bd0(p), bd0(q)) -> eq(p, q)
+  eq(bd0(p), bd1(q)) -> false
+  eq(bd1(p), bzero) -> false
+  eq(bd1(p), bone) -> false
+  eq(bd1(p), bd0(q)) -> false
+  eq(bd1(p), bd1(q)) -> eq(p, q)
+  eq(int_pos(x), int_pos(y)) -> eq(x, y)
+  eq(int_neg(x), int_neg(y)) -> eq(x, y)
+  eq(int_pos(x), int_neg(y)) -> false
+  eq(int_neg(x), int_pos(y)) -> false
+  eq(true, true) -> true
+  eq(true, false) -> false
+  eq(false, true) -> false
+  eq(false, false) -> true
+  eq(none, none) -> true
+  eq(none, some(y)) -> false
+  eq(some(x), none) -> false
+  eq(some(x), some(y)) -> eq(x, y)
+  eq(chr(p), chr(q)) -> eq(p, q)
+  eq(nil, nil) -> true
+  eq(nil, cons(y, ys)) -> false
+  eq(cons(x, xs), nil) -> false
+  eq(cons(x, xs), cons(y, ys)) -> and(eq(x, y), eq(xs, ys))
+  d_contains_prime(n_len, n_len_prime, t, t_c) -> u_1(n_len, n_len, n_len_prime, t, t_c)
+  u_1(n_len_prime, n_len, n_len_prime, t, t_c) -> false
+  d_contains_prime(n, n_len, t, t_c) -> u_2(leq(n_len, n), n, n_len, t, t_c)
+  u_2(false, n, n_len, t, t_c) -> u_3(idx(t, n), n, n_len, t, t_c)
+  u_3(t_c, n, n_len, t, t_c) -> true
+  d_contains_prime(n, n_len, t, t_c) -> u_4(leq(n_len, n), n, n_len, t, t_c)
+  u_4(false, n, n_len, t, t_c) -> u_5(eq(idx(t, n), t_c), n, n_len, t, t_c)
+  u_5(false, n, n_len, t, t_c) -> d_contains_prime(add(n, bone), n_len, t, t_c)
+)

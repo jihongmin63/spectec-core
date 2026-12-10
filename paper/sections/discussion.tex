@@ -53,7 +53,7 @@ the export, for which NTI returns \texttt{NO}.
 This witness demonstrates a correspondence failure in the exporter
 rather than a P4 defect or a contradiction between checkers on the same
 TRS.
-% SOURCE: docs/research/2026-12-06-termination-diagnosis/equality-*-probe.*
+% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/equality-*-probe.*
 % (tested with revision 2b913d6c translator, matching 043901f0's unraveling).
 
 \subsection{Proof Difficulty, Tool Limitations, and Future Work}
@@ -72,7 +72,7 @@ requiring the solver to synthesize a decreasing measure from the bound
 guard.
 These observations reflect proof obligations visible in the exported
 rules rather than per-processor timing breakdowns.
-% SOURCE: docs/research/2026-12-06-termination-diagnosis/{init,strip_prefix_rec}.trs
+% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/{init,strip_prefix_rec}.trs
 % and slices/contains.trs (2b913d6c exports matching 043901f0).
 
 For large definitions, transitive dependency closures create substantial
@@ -85,7 +85,7 @@ with 9,901 auxiliary symbols; moreover, \texttt{\$cast\_op},
 Because multiple roots share large sub-specifications---and in some
 cases yield byte-identical TRSs---unproved definitions often repeat the
 same proof bottleneck rather than indicating independent defects.
-% SOURCE: docs/research/2026-12-06-termination-diagnosis/{slices/,cost-summary.json}
+% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/{slices/,cost-summary.json}
 % and paper/data/2026-12-06-134552/size-time-outcomes.tsv.
 
 Runtime costs are heavily concentrated in timeouts, and tool-environment
@@ -105,7 +105,7 @@ We neither invalidate proved definitions nor extrapolate how many
 additional proofs a repaired environment would achieve; without complete
 processor-level profiles, inconclusive outcomes cannot be attributed
 solely to the rewriting representation.
-% SOURCE: docs/research/2026-12-06-termination-diagnosis/{log-audit.json,summary.json}.
+% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/{log-audit.json,summary.json}.
 
 Three concrete engineering directions follow directly from these
 findings.

@@ -28,10 +28,21 @@ termination~\cite{duran2012churchrosser}.
 % translator commit 2b913d6c). Spec 103/103 files are byte-identical to
 % 043901f0; 2b913d6c -> 1e73f5bf has 0 diff in rewrite/specs/builtins,
 % 1e73f5bf -> 9fda5b60 verified 6,864/6,864 byte-identical exports
-% (al-entry.md), and 9fda5b60 -> 043901f0 has 0 diff in termination TRS
-% generation (direct binary re-export on 043901f0 not separately rerun).
-% Confluence sweep: direct MFE CRC (--no-normalize + capture_mfe.py) on the
-% same 043901f0 specification (pending full run on 043901f0).
+% (paper/evidence/al-entry.md), and 9fda5b60 -> 043901f0 has 0 diff in
+% termination TRS generation (direct binary re-export on 043901f0 not
+% separately rerun).
+% Confluence sweep: sweeps/confluence-direct-30m-20261210-155810, direct MFE
+% CRC without normalization retries (raw MFE I/O kept by
+% eval/sweeps/capture_mfe.py), started 2026-12-10 16:27 KST on the same
+% server as the termination sweep, from the AL build of 289174eb; its 1,020
+% recorded slice digests equal the 289174eb analysis slices byte for byte.
+% Stage 1 cleanup (new-rewrite 3f74e76f: CLI regrouped as rewrite emit/run
+% and verify slice/confluence/termination, unused ITRS/TRS-explorer/
+% structural-run code removed) leaves output unchanged: over the 103 files,
+% the symbol list, the whole analysis CTRS, and every symbol's CTRS slice
+% (verify slice --symbol) and plain TRS (verify termination --emit), 1,020
+% symbols each, are byte-identical to 289174eb, as is the impty executable
+% module.
 % Three development-time fixes are already present (PR #169 and PR #287
 % merged in 89a37425ebfe; PR #293 still open upstream, applied locally in
 % e3ed435b). Overlap with the 718 termination Union YES definitions is 0/718
@@ -68,15 +79,15 @@ definition will remain separate or be grouped into one reporting unit.}
 % Mint 36a41d3203c8, MU-TERM a588ed234471, NTI e62e51055a60,
 % Maude 3.5.1 9dd4044e6939, MFE CRC (crchc3u.maude) 02b42f666f3b.
 Termination and confluence sweeps analyze the same 103-file P4
-specification on separate servers (with termination run on the frozen
-pre-AL translator build whose exported TRSs match the current AL
-translation pipeline).
+specification on the same server, one after the other (with termination
+run on the frozen pre-AL translator build whose exported TRSs match the
+current AL translation pipeline).
 For termination, each definition--checker job has a 1,800-second solver
 limit and a 2,400-second outer limit including CLI preprocessing; up to
 six jobs run concurrently on four logical CPUs each, with at most one
 AProVE job active at a time under memory-monitored scheduling.
 For confluence, definitions with byte-identical analysis slices share a
-single direct CRC check on a separate server, with a 1,800-second
+single direct CRC check, with a 1,800-second
 checker limit after a 240-second allowance for loading Full Maude and a
 2,400-second outer limit; every check's MFE input and output are
 retained, and no secondary retry transformations are applied.
@@ -84,8 +95,9 @@ Because memory-monitor deferrals, cancellations, and separately recorded
 retries occur under concurrent scheduling, reported elapsed times
 reflect concurrent workloads rather than isolated runs.
 
-% SOURCE: spectec/lib/rewrite/solver.mli; termination_command.ml;
-% sweeps/termination_full.py; D2 (checker elapsed time excluding preprocessing);
+% SOURCE: spectec/lib/rewrite/solver.mli;
+% spectec/lib/cli/rewrite/termination_command.ml; eval/sweeps/termination_full.py;
+% D2 (checker elapsed time excluding preprocessing);
 % D3 (direct CRC verdict only).
 We separate checker verdicts from harness outcomes and define
 time-budget coverage consistently across tools.
@@ -270,7 +282,9 @@ containing \pending{count} definitions.
 \pending{Run dates, completion status, server hardware/concurrency,
 memory-monitor stops, and how a \texttt{YES} accompanied by MFE warnings
 is classified.}
-% SOURCE (to fill): confluence re-run snapshot captured by capture_confluence.py.
+% SOURCE (to fill): confluence re-run snapshot captured by
+% paper/scripts/capture_confluence.py --run
+% sweeps/confluence-direct-30m-20261210-155810.
 
 Figure~\ref{fig:confluence-outcomes} summarizes CRC outcomes across the
 full population of functions and relations.
@@ -349,7 +363,7 @@ no separate \texttt{NO} inspection was needed.)
 Selection relies strictly on the six-checker sweep of
 Section~\ref{sec:termination-results} without replacing any recorded
 verdict.
-% SOURCE: docs/research/2026-12-08-termination-maybe-audit/ (audit.py,
+% SOURCE: paper/evidence/2026-12-08-termination-maybe-audit/ (audit.py,
 % census.json, property-scope.json, verify_census.py).
 
 For each selected definition, we inspect all source clauses, guards,
@@ -383,8 +397,8 @@ each pre- and post-patch behavior on the historical pre-fix revisions
 using archived checker runs and the SpecTecX interpreter (noting that
 timeout-bounded interpreter runs corroborate rather than prove
 nontermination).
-% SOURCE: sweeps/witness/WITNESSES.md, ISSUE-bit0-divergence.md, and
-% docs/research/2026-12-06-termination-diagnosis/historical-{strip,numeric}/
+% SOURCE: paper/evidence/witness/WITNESSES.md, ISSUE-bit0-divergence.md, and
+% paper/evidence/2026-12-06-termination-diagnosis/historical-{strip,numeric}/
 % (replays on strip source 442054ee, decoder 8b5bb4d5, interpreter d5dd138).
 
 \begin{table}[t]
