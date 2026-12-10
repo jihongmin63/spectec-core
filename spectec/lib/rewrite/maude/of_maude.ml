@@ -520,12 +520,3 @@ let values_of_parsed (orig : spec) ~rel ~(system : R.t) parsed =
 
 let values_of_result orig ~rel ~system term =
   values_of_parsed orig ~rel ~system (parse term)
-
-let values_of_term orig ~rel ~system term =
-  let rec convert = function
-    | R.Var v -> raise (Parse_error ("variable in result: " ^ v))
-    | R.App (f, args) -> MApp (MI.id f, List.map convert args)
-  in
-  try values_of_parsed orig ~rel ~system (convert term)
-  with Invalid_argument message | Failure message ->
-    raise (Parse_error message)

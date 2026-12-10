@@ -43,10 +43,9 @@ type stats = {
 
 val string_of_stats : stats -> string
 
-(** One unraveled system before any surface's spelling. Shared with {!Itrs},
-    which spells the same rules with integer constraints -- the chain
-    construction and its coverage checks must not diverge between the two
-    surfaces, or they would prove different systems under the same name. *)
+(** One unraveled system before its TPDB spelling. Every export shares it -- the
+    chain construction and its coverage checks must not diverge between exports,
+    or they would prove different systems under the same name. *)
 type unraveled = {
   unconditional : (Rewrite_system.term * Rewrite_system.term) list;
   defines : (string * string) list;
@@ -63,20 +62,15 @@ type unraveled = {
 val unconditional_rules : Rewrite_system.t -> (unraveled, string) result
 
 (** Spell unconditional rules as TPDB text, returning the printed [(lhs, rhs)]
-    pairs and the sorted variable names for the [(VAR ...)] header. Shared with
-    {!Itrs} so one identifier scrub and one collision table serve both surfaces.
-    A nullary symbol spelled [#<digits>] prints bare, which is how {!Itrs} gets
-    a folded integer literal into the file rather than a scrubbed identifier; a
-    BINARY [#]-headed symbol prints as the infix operator it names ([#/] spells
-    [a / b]), which is how {!Itrs} gets a literal-divisor division past the
-    prelude's [div] wrapper. [Error] on an identifier collision between two
-    distinct SYMBOLS (two distinct variables are renumbered instead). *)
+    pairs and the sorted variable names for the [(VAR ...)] header, so one
+    identifier scrub and one collision table serve every export. [Error] on an
+    identifier collision between two distinct SYMBOLS (two distinct variables
+    are renumbered instead). *)
 val print_rules :
   (Rewrite_system.term * Rewrite_system.term) list ->
   ((string * string) list * string list, string) result
 
-(** The TPDB spelling of one symbol name, before collision resolution -- what
-    {!Itrs} needs to name a hand-written rule after a symbol the slice calls. *)
+(** The TPDB spelling of one symbol name, before collision resolution. *)
 val tpdb_sym : string -> string
 
 (** One unraveled system as its exporters need it: the printed rules one by one,

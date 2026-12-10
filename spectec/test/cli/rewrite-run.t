@@ -2,8 +2,8 @@ The runner accepts only raw native starts and P4 input. Removed modes and
 exports are rejected by the command parser.
 
   $ SPEC=../../specs/impty/base/spec.spectec
-  $ spectec run --structural --start 'true' $SPEC
-  --structural requires --p4 input and excludes --start
+  $ spectec run $SPEC
+  run needs --start TERM or --p4 FILE
   [2]
   $ spectec run --start 'true' --check-p4 $SPEC
   --check-p4 requires --p4
@@ -41,13 +41,6 @@ one bad P4 source beside a runnable raw start.
   1
   $ grep -c 'metaReduce' maude-input
   2
-  $ spectec run --structural --p4 good.p4 --p4 bad.p4 $SPEC 2>/dev/null | sed -n '/^===/p; /^result:/p; /^ERROR:/p'
-  === good.p4 ===
-  result: true
-  === bad.p4 ===
-  ERROR: error: syntax error
-  $ grep -c '^reduce Program-ok' maude-input
-  1
   $ spectec run --p4 bad.p4 --start "'true.Bool" $SPEC >/dev/null 2>/dev/null
   [1]
   $ spectec run --start "'true.Bool" $SPEC

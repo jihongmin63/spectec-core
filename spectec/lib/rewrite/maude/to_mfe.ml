@@ -1,9 +1,7 @@
-open Lang.Il
 open Lang.Al
 module R = Rewrite_system
 module MI = Maude_ident
 module MS = Maude_sorts
-module T = Ctrs_term
 
 (** Emit a {!Rewrite_system.t} (the structural analysis system,
     {!Rewrite.compile}) as an {b order-sorted} Full-Maude system module for the
@@ -104,18 +102,12 @@ let prune_signature_view ~sg ~(used : (string * int) list) ~typed_rules
     List.filter keep sorts )
 
 (* Emit the order-sorted analysis module. [orig] is the elaborated IL spec (for
-   sort recovery); [sys] is the structural CTRS ({!Rewrite.compile}).
-   [full_maude] (default [true], {!Mfe.check}'s use) wraps the module in Full
-   Maude's [(mod ... endm)] parens, needed for the MFE's CRC/ChC loop to accept
-   it as a term. [false] emits it as a plain STOCK-Maude module ([mod ... endm
-   .]) instead, for {!Maude_run.run_direct}/[run_batch_direct]'s direct
-   (non-reflective) execution path, which runs a bare [maude] binary with
-   nothing loaded -- Full Maude's parenthesized form is not valid input there.
-   Signature pruning is documented in to_mfe.mli. *)
-let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
-    ?(prune_signature = false) ?sig_rules (orig : spec) (sys : R.t) : string =
-  if prune_signature && not full_maude then
-    invalid_arg "To_mfe.module_of_system: prune_signature requires full_maude";
+   sort recovery); [sys] is the structural CTRS ({!Rewrite.compile}). The
+   module is wrapped in Full Maude's [(mod ... endm)] parens, needed for the
+   MFE's CRC/ChC loop to accept it as a term. Signature pruning is documented
+   in to_mfe.mli. *)
+let module_of_system ?(module_name = "SPEC") ?(prune_signature = false)
+    ?sig_rules (orig : spec) (sys : R.t) : string =
   (* [sys] is built from the defunctionalized spec ({!Pipeline}), so signature
      recovery and variable hints must read the same form. *)
   let orig = Defunctionalize.defunctionalize orig in
@@ -222,47 +214,15 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
             ([ subj_sort; crc_keep ], MS.result_sort sg r0.R.lhs))
     crcu_ids;
   (* Symbols to declare ops for: those used in the rules, plus all IL
-     constructors and struct accessors (so a start term can be formed even when
-     no rule mentions the case). Direct execution also needs the built-in value
-     constructors: e.g. [chr] can occur in input text without appearing in any
-     rule. Keep analysis signatures unchanged, since adding constructors changes
-     the domain of the checkers' obligations. *)
+     constructors and struct accessors. The built-in value constructors are
+     deliberately left out: adding constructors changes the domain of the
+     checkers' obligations. *)
   let used = MS.symbol_arities Structural sys.R.rules in
   let ctor_arities = MS.ctor_arities tbl orig in
-  let input_ctors =
-    if full_maude then [] else MS.builtin_ctor_arities Structural
-  in
-  let ops = MS.dedup (used @ ctor_arities @ input_ctors) in
-  (* Execution mode ([full_maude = false]) additionally needs
-     [{!To_maude.stuck_head_sym} : Val -> Bool] declared: {!To_maude.print_rule}
-     (used below in that mode) guards a bare-variable matching condition with
-     it so a stuck subterm cannot silently masquerade as a bound value.
-     Analysis mode never prints a [:=] matching condition (see [print_rule]
-     below, the plain-[=] one), so it never needs the guard. *)
-  (* Execution mode only ([full_maude = false]): the [List]-precise [cat]/[len]
-     overloads ({!Maude_sorts.cat_list_sig}/[len_list_sig]; [to_ctrs.ml]'s
-     [CatE]/[LenE] translate arbitrary sequences, not just text). Left out of
-     analysis mode: {!Mfe.check}'s CRC/ChC results for the existing spec are
-     already established with the [Text]-only signature in place, and this
-     session has no way to re-verify them, so the fix is scoped to the new,
-     previously-untested execution path only. *)
-  let overload_sigs =
-    if full_maude then []
-    else
-      (if List.exists (fun (s, _) -> s = "cat") ops then [ MS.cat_list_sig ]
-       else [])
-      @
-      if List.exists (fun (s, _) -> s = "len") ops then [ MS.len_list_sig ]
-      else []
-  in
-  let op_sigs =
-    MS.dedup
-      (List.map (fun (s, n) -> (s, sg s n)) ops
-      @ overload_sigs
-      @
-      if full_maude then []
-      else [ (To_maude.stuck_head_sym, ([ MS.val_sort ], "Bool")) ])
-  in
+  let ops = MS.dedup (used @ ctor_arities) in
+  (* Only the [Text]-typed [cat]/[len] signatures: {!Mfe.check}'s CRC/ChC
+     results for the existing spec are established with them in place. *)
+  let op_sigs = MS.dedup (List.map (fun (s, n) -> (s, sg s n)) ops) in
   let inj_subsorts = inj_subsorts @ MS.text_subsort_edge op_sigs in
   (* Sorts named by op signatures AND the endpoints of every injection edge (a
      union type surfaces only as a subsort super, so list it too). No built-in
@@ -284,20 +244,12 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
     if not prune_signature then (op_sigs, inj_pairs, sorts)
     else prune_signature_view ~sg ~used ~typed_rules ~inj_pairs ~sorts
   in
-  (* Execution mode only: the symbols that reduce away, and (for those with a
-     known arity from [used]) their [{!To_maude.stuck_head_sym}] equations --
-     see the [op_sigs] comment above. *)
   let defined_heads = R.defined_heads sys in
-  let stuck_arities =
-    List.filter_map
-      (fun h -> Option.map (fun n -> (h, n)) (List.assoc_opt h used))
-      defined_heads
-  in
   let b = Buffer.create 4096 in
   (* The module declares its own booleans and operators. *)
   buf_line b "set include BOOL off .";
   buf_line b "";
-  buf_line b ((if full_maude then "(mod " else "mod ") ^ module_name ^ " is");
+  buf_line b ("(mod " ^ module_name ^ " is");
   let non_val = List.filter (fun s -> s <> MS.val_sort) sorts in
   buf_line b ("  sorts " ^ String.concat " " non_val ^ " " ^ MS.val_sort ^ " .");
   if non_val <> [] then
@@ -307,40 +259,6 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
     (fun (sub, super) -> buf_line b ("  subsort " ^ sub ^ " < " ^ super ^ " ."))
     inj_pairs;
   buf_line b "";
-  (* Execution mode only: [or]/[and] are printed with only the two
-     unconditional short-circuit equations (or(true,y)=true / or(false,y)=y,
-     and symmetrically for [and]) -- Maude's DEFAULT strategy evaluates both
-     arguments to normal form before ever trying those equations, so a stuck
-     LATER disjunct/conjunct (reflect.ml's judgment/owise guards routinely
-     chain dozens via [or_t]/[and_t]) blocks the WHOLE expression even once
-     an EARLIER true/false has already decided it. [strat (1 0 2 0)] makes
-     Maude retry the top equations right after reducing just the first
-     argument, short-circuiting exactly like the equations already assume.
-     But the deciding true/false is not always in argument POSITION 1 --
-     [strat] alone still misses a fold where an early disjunct is the one
-     that gets stuck and a LATER one is the true/false (or(stuck, true) never
-     matches [or(true,y)=true], only [or(y,true)=true] would, and that
-     mirror equation was never generated -- see [prelude.ml]'s [or_t]/[and_t]
-     rules, deliberately kept to the one direction since [Rewrite_system]'s
-     CTRS layer has no operator attributes to express the other).
-
-     [comm] looked like the natural way to make the SAME equations match
-     either argument order, and that is what this attribute list originally
-     used -- but empirically (isolated toy modules, then confirmed on the
-     real P4 module: [holds-Type-alpha]'s recursive SET-type disjunct) [comm]
-     makes Maude's AC-style matcher canonicalize BOTH arguments before it
-     will match at all, which means it fully reduces the second argument
-     regardless of [strat]. For a disjunct/conjunct that is only STUCK
-     (unreduced but finite, {!bb116cc9}'s original case) that costs nothing
-     extra; for one that is a genuinely unfolding RECURSIVE call (a judgment
-     guard calling itself on a not-yet-decided projection, run --structural's
-     new ground-execution use of this same module) [comm] forces exactly the
-     unbounded evaluation [strat] was there to avoid, which surfaced as
-     Maude's own "Fatal error: stack overflow" reducing P4's [Program_ok].
-     [strat] alone need not re-derive the swapped-argument equation via a
-     matcher trick, since the module text is free-form here (unlike
-     {!Rewrite_system}'s CTRS layer, which has no attribute to express it):
-     print the mirror equations explicitly instead, below, and drop [comm]. *)
   (* The constructor/defined split ({!Maude_sorts.ctor_attr}). [or]/[and] are
      defined symbols, so the two attributes below never compete for the same
      declaration (Maude would need them in one bracket group if they did). *)
@@ -348,116 +266,11 @@ let module_of_system ?(module_name = "SPEC") ?(full_maude = true)
   List.iter
     (fun (sym, (args, res)) ->
       let dom = if args = [] then "" else String.concat " " args ^ " " in
-      let attr =
-        if (not full_maude) && (sym = "or" || sym = "and") then
-          " [strat (1 0 2 0)]"
-        else ctor_attr sym
-      in
-      buf_line b ("  op " ^ MI.id sym ^ " : " ^ dom ^ "-> " ^ res ^ attr ^ " ."))
+      buf_line b
+        ("  op " ^ MI.id sym ^ " : " ^ dom ^ "-> " ^ res ^ ctor_attr sym ^ " ."))
     (List.sort compare op_sigs);
-  (* Execution mode only, companion to dropping [comm] above: the mirror of
-     [prelude.ml]'s [or_t]/[and_t] equations, argument order swapped, so a
-     disjunct/conjunct that decides the result in argument position 2 (while
-     position 1 is merely stuck, not yet reduced) is still caught by [strat
-     (1 0 2 0)]'s second pass without needing the matcher to canonicalize
-     either argument first. *)
-  if (not full_maude) && List.exists (fun (s, _) -> s = "or") ops then (
-    buf_line b "";
-    buf_line b "  eq or(y:BoolV, true) = true .";
-    buf_line b "  eq or(y:BoolV, false) = y:BoolV .");
-  if (not full_maude) && List.exists (fun (s, _) -> s = "and") ops then (
-    buf_line b "";
-    buf_line b "  eq and(y:BoolV, true) = y:BoolV .";
-    buf_line b "  eq and(y:BoolV, false) = false .");
-  (* Execution mode only: {!Maude_run.run_batch_direct} delimits each batched
-     start's output with a reduce of this bare marker constant (no equations,
-     so it reduces to itself) -- NOT a quoted Maude [String] literal like the
-     [Native]/meta path uses, because [protecting STRING .] transitively pulls
-     in [BOOL] and clashes with this module's own [true]/[false] (the reason
-     for [set include BOOL off .] above in the first place). Declared with the
-     exact same spelling {!Maude_run.batch_sep} is, so the bridge's line-level
-     substring search for it (shared with the native path, which does wrap it
-     in quotes) finds it either way. *)
-  if not full_maude then
-    buf_line b
-      ("  op " ^ MI.id Maude_run.batch_sep ^ " : -> " ^ MS.val_sort ^ " .");
   buf_line b "";
-  let emit (r, vs) =
-    let line =
-      if full_maude then print_rule vs r
-      else
-        (* [Structural]: the operational [:=]/[=>] scheduling {!To_maude} built
-           for the [Native] execution module, reused as-is -- see that
-           function's doc comment for why analysis mode's plain [l = r] cannot
-           be [reduce]d directly. *)
-        To_maude.print_rule ~scalars:Structural vs defined_heads r
-    in
-    buf_line b ("  " ^ line)
-  in
-  List.iter emit typed_rules;
-  if (not full_maude) && stuck_arities <> [] then (
-    buf_line b "";
-    List.iter (buf_line b) (To_maude.stuck_head_eqs stuck_arities));
-  (* Execution mode only: [eqg] ({!Reflect.ensure_eqg}) is deliberately given
-     only its reflexive equation [eqg(x, x) = true] -- analysis mode discharges
-     an off-diagonal [eqg] entirely through the CRC's critical-pair UNIFIER
-     (two guards sharing a subject unify the same way the reflexive equation
-     would, so the pair collapses to [true = false], infeasible, without
-     [eqg] itself ever needing to decide "not equal"). Ground execution has no
-     unifier: a real distinct pair like [eqg(int, bit32)] simply never matches
-     [eqg(x, x)] and, with no other equation for the symbol, sits stuck
-     forever -- discovered via [run --structural], where this alone wedges every
-     owise/judgment guard built on top of it (e.g. [holds-Type-alpha]'s base
-     case) into a non-terminating retry loop instead of resolving to [false].
-     Adding this as a THIRD, unconditional equation would double-count: it
-     would collide with the reflexive one on the diagonal. [owise] keeps it
-     strictly a fallback (only the FIRST successful match for a symbol fires),
-     so the reflexive equation is still tried first and still wins when the
-     two sides really are equal. Scoped to execution mode only -- the CRC
-     itself ignores [owise] when building critical pairs (its documented
-     limitation, see this file's header), so adding it to the shared analysis
-     module would make [eqg(x, x) = true] and this fallback look like a
-     genuine overlap at [x = x], a spurious [true = false] critical pair. *)
-  if (not full_maude) && List.exists (fun (s, _) -> s = "eqg") ops then (
-    buf_line b "";
-    buf_line b
-      ("  eq eqg(x:" ^ MS.val_sort ^ ", y:" ^ MS.val_sort
-     ^ ") = false [owise] ."));
-  (* [endm] is itself the complete module-closing token in STOCK Maude (no
-     trailing [.] -- one was mistaken for a dangling empty top-level sentence,
-     "syntax error" right after any module, verified empirically); Full Maude's
-     parenthesized form closes with [)], also no [.]. *)
-  buf_line b (if full_maude then "endm)" else "endm");
+  List.iter (fun (r, vs) -> buf_line b ("  " ^ print_rule vs r)) typed_rules;
+  (* Full Maude's parenthesized form closes with [)], no trailing [.]. *)
+  buf_line b "endm)";
   Buffer.contents b
-
-(* -------------------------------------------------------------------------- *)
-(* Structural start-term encoding, for a direct (non-reflective) [reduce] of
-   the analysis module ({!Maude_run.run_direct}) -- the [Structural] oracle
-   leg's start-term counterpart of {!To_maude.meta_start_app} (which is
-   [Native]-only: a structural value has no built-in Maude literal wrapper for
-   the META-TERM grammar to reflect, so it goes through the module's real
-   signature as plain object-syntax text instead, via {!Maude_sorts.print_term}
-   -- no per-symbol sort suffix needed there, unlike the META-TERM printer,
-   since Maude's own parser resolves sorts from the declared [op]s). *)
-let start_app (orig : spec) (system : R.t) (rel : string) (args : value list) :
-    string =
-  let vs : (string, string) Hashtbl.t = Hashtbl.create 0 in
-  let enc (v : value) : string =
-    MS.print_term Structural vs
-      (To_maude.encode_value ~scalars:Structural orig v)
-  in
-  let arg_terms = List.map enc args in
-  (* Append the gensym seed when [system] threads [rel], exactly as
-     {!To_maude.meta_start_app} does for the native path. *)
-  let arg_terms =
-    if List.mem (R.sanitize rel) (Gensym.effectful_syms system) then
-      arg_terms
-      @ [
-          MS.print_term Structural vs
-            (T.text_t ~scalars:Structural Gensym.seed_text);
-        ]
-    else arg_terms
-  in
-  match arg_terms with
-  | [] -> To_maude.maude_sym rel
-  | _ -> To_maude.maude_sym rel ^ "(" ^ String.concat ", " arg_terms ^ ")"

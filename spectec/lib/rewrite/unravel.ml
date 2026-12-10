@@ -99,12 +99,11 @@ let schedule_conds (lhs_vars : string list) (conds : R.cond list) :
 
 (* The unraveling proper: every conditional rule becomes a [u_i] chain, so
    what comes back is an UNCONDITIONAL rewrite system -- the common core of
-   every plain-TRS export. Kept separate from the printers because the two
-   surfaces spell the same rules differently ({!trs_of_system} in TPDB,
-   {!Itrs.of_system} in ITRS with integer constraints) while the chain
-   construction, its binder accumulation and its coverage checks must stay
-   identical: a divergence there would make the two surfaces prove different
-   systems while claiming to be the same one. *)
+   every plain-TRS export. Kept separate from the printer so that each export
+   ({!trs_of_system}, {!export_of_system}, {!Trs_input}) shares one chain
+   construction, binder accumulation and coverage check: a divergence there
+   would make two exports prove different systems while claiming to be the
+   same one. *)
 
 type unraveled = {
   unconditional : (R.term * R.term) list;
@@ -200,11 +199,10 @@ let unconditional_rules (t : R.t) : (unraveled, string) result =
   with Fail msg -> Error msg
 
 (* Spell a set of unconditional rules as TPDB text: the identifier scrub, the
-   collision table, and the [(VAR ...)] roll-up. Shared with {!Itrs} for the
-   same reason {!unconditional_rules} is -- one scrub, so a symbol has one
-   spelling on both surfaces -- and returned as printed PAIRS rather than a
-   finished document because the two surfaces wrap them differently (ITRS adds
-   a goal header, a hand-written integer prelude, and a [:|:] tail per rule). *)
+   collision table, and the [(VAR ...)] roll-up. Returned as printed PAIRS
+   rather than a finished document because callers keep or wrap them
+   differently ({!export_of_system} keeps them one by one, {!Trs_input}
+   renames before wrapping). *)
 let print_rules (rules : (R.term * R.term) list) :
     ((string * string) list * string list, string) result =
   let exception Fail of string in
@@ -248,31 +246,13 @@ let print_rules (rules : (R.term * R.term) list) :
     let sym f = name "sym " f (tpdb_sym f) in
     let var v = name "var " v (tpdb_var v) in
     let variables = ref [] in
-    (* An integer literal folded in by {!Itrs} is already its own spelling: it
-       must reach the file as [-3], not as a scrubbed identifier. Its BINARY
-       counterpart is a predefined infix operator -- [#/] spells [a / b]
-       ({!Itrs.inline_literal_divisors}) -- with an operand that is itself such
-       an infix parenthesized, so nesting never leaves its grouping to
-       precedence rules this printer has no reason to know. *)
     let rec print (t : R.term) : string =
       match t with
       | R.Var v ->
           let v' = var v in
           if not (List.mem v' !variables) then variables := v' :: !variables;
           v'
-      | R.App (f, []) when String.length f > 1 && f.[0] = '#' ->
-          String.sub f 1 (String.length f - 1)
       | R.App (f, []) -> sym f
-      | R.App (f, [ a; b ]) when String.length f > 1 && f.[0] = '#' ->
-          let operand t =
-            match t with
-            | R.App (g, [ _; _ ]) when String.length g > 1 && g.[0] = '#' ->
-                "(" ^ print t ^ ")"
-            | _ -> print t
-          in
-          operand a ^ " "
-          ^ String.sub f 1 (String.length f - 1)
-          ^ " " ^ operand b
       | R.App (f, args) ->
           sym f ^ "(" ^ String.concat ", " (List.map print args) ^ ")"
     in

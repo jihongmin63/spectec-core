@@ -40,8 +40,8 @@ let absolute (path : string) : string =
    - lifts the stack limit, because the default 8MB is too small for
      legitimately-deep (not runaway) critical-pair/tree-automaton/reduction
      computations, which otherwise die as a native "Fatal error: stack overflow"
-     and read as a missing verdict -- the same lesson check_diff_structural_p4.sh
-     already encodes for plain reductions (e73fcb44);
+     and read as a missing verdict -- the same lesson {!Maude_run} applies to
+     plain reductions (e73fcb44);
 
    - puts the child in a NEW SESSION, so [kill_tree] can signal the whole
      process group rather than one pid. Our [cmd] heads are shell wrappers that

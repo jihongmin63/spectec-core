@@ -118,14 +118,10 @@ let meta_wrapper_module =
       "";
     ]
 
-(* Native starts reduce through the reflected module; structural starts
-   reduce directly through the stock Maude module. *)
+(* Native starts reduce through the reflected module. *)
 let meta_command (start : string) : string =
   Printf.sprintf "reduce downTerm(getTerm(metaReduce(%s, %s)), %s) ." spec_meta
     start down_err
-
-let direct_command (start : string) : string =
-  Printf.sprintf "reduce %s ." start
 
 (* Position of [sub] in [s], if present. *)
 let index_sub (s : string) (sub : string) : int option =
@@ -173,10 +169,8 @@ let run_process (bin : string) (timeout : int) (file : string) =
      can overflow Maude's native stack under whatever small default the
      invoking shell inherited, printing a native "Fatal error: stack
      overflow" that looks nothing like a real ERROR/timeout -- the same root
-     cause {!Mfe.run_mfe}'s CRC path just needed the identical fix for, and
-     the one [check_diff_structural_p4.sh] already works around at the
-     wrapping-script level (this fixes it at the source instead, so every
-     caller of [run_process] -- not just that one script -- is covered). *)
+     cause {!Mfe.run_mfe}'s CRC path just needed the identical fix for. Fixed
+     here at the source, so every caller of [run_process] is covered. *)
   let cmd =
     if timeout > 0 then
       Printf.sprintf "ulimit -s unlimited; timeout %d %s -no-banner %s 2>&1"
@@ -208,8 +202,7 @@ let result_of_failed_status bin output = function
 (* Write [module_text] then [commands] (each already terminated) plus [quit] to a
    fresh temp file, run Maude on it once, and hand the raw stdout+status to [k].
    Centralizes the temp-file lifecycle for both runners. *)
-let with_maude_run ?(wrapper = meta_wrapper_module) bin timeout module_text
-    commands k =
+let with_maude_run bin timeout module_text commands k =
   let file = Filename.temp_file "spectec_maude" ".maude" in
   Fun.protect
     ~finally:(fun () -> try Sys.remove file with Sys_error _ -> ())
@@ -217,7 +210,7 @@ let with_maude_run ?(wrapper = meta_wrapper_module) bin timeout module_text
       let oc = open_out file in
       output_string oc module_text;
       output_char oc '\n';
-      output_string oc wrapper;
+      output_string oc meta_wrapper_module;
       List.iter (output_string oc) commands;
       output_string oc "quit\n";
       close_out oc;
@@ -236,15 +229,8 @@ let run ?maude_bin ?(timeout = 30) ?(defined_heads = []) ~(module_text : string)
 
 (* A ground term Maude reduces to itself, emitted between batched commands to
    delimit each one's output: the resulting [result ...: ...] line is the
-   boundary. Chosen unlikely to collide with any real normal form. No
-   underscores (unlike a normal CTRS-derived identifier, this one is never fed
-   through {!Maude_ident.id}'s mangling): [run_batch]'s [Native] path
-   quotes it as a Maude [String] literal (mangling wouldn't apply inside quotes
-   anyway), but [run_batch_direct]'s [Structural] path
-   ({!To_mfe.module_of_system}'s execution mode) declares it as a bare nullary
-   identifier, and Maude's parser reads underscores in a bare identifier as
-   mixfix argument slots -- hyphens avoid that without needing to mangle (and
-   then re-derive the mangled spelling here) just for this one marker. *)
+   boundary. Chosen unlikely to collide with any real normal form, and quoted
+   as a Maude [String] literal by [run_batch]. *)
 let batch_sep = "$$SPECTEC-BATCH-SEP$$"
 
 (* The boundary is the marker's [result] line, not Maude's [reduce in M : ...]
@@ -314,60 +300,4 @@ let run_batch ?maude_bin ?(timeout = 30) ?(defined_heads = [])
               List.map
                 (fun start ->
                   run ?maude_bin ~timeout ~defined_heads ~module_text ~start ())
-                starts)
-
-(* -------------------------------------------------------------------------- *)
-(* Direct (non-reflective) object-syntax execution: the {!Structural} start-term
-   path. No meta wrapper is written (nothing reflects the module), so [start] is
-   already object-syntax text in the module's own vocabulary
-   ({!Maude_sorts.print_term}), not a META-TERM. Otherwise mirrors [run]/
-   [run_batch] exactly (same process/output plumbing, same [result]). *)
-
-let run_direct ?maude_bin ?(timeout = 30) ?(defined_heads = [])
-    ~(module_text : string) ~(start : string) () : result =
-  let bin = resolve_bin maude_bin in
-  with_maude_run ~wrapper:"" bin timeout module_text
-    [ direct_command start ^ "\n"; "\n" ]
-    (fun status output ->
-      match status with
-      | Unix.WEXITED 0 -> parse_output defined_heads output
-      | status -> result_of_failed_status bin output status)
-
-let run_batch_direct ?maude_bin ?(timeout = 30) ?(defined_heads = [])
-    ~(module_text : string) ~(starts : string list) () : result list =
-  match starts with
-  | [] -> []
-  | _ ->
-      let bin = resolve_bin maude_bin in
-      let commands =
-        List.concat_map
-          (fun start ->
-            [ direct_command start ^ "\n" ]
-            (* Bare identifier, not a quoted Maude [String] literal like
-               [run_batch]'s separator: [module_text] here is {!To_mfe}'s
-               structural module, which declares [batch_sep] itself as a
-               nullary marker constant (see its doc comment) rather than
-               importing [STRING] (which would clash with [BOOL]). *)
-            @ [ "\n"; Printf.sprintf "reduce %s .\n" batch_sep ])
-          starts
-      in
-      with_maude_run ~wrapper:"" bin timeout module_text commands
-        (fun status output ->
-          match status with
-          | Unix.WEXITED 0 ->
-              let segments = split_batch_segments output in
-              List.mapi
-                (fun i start ->
-                  match List.nth_opt segments i with
-                  | Some seg -> parse_output defined_heads seg
-                  | None ->
-                      Error
-                        (Printf.sprintf
-                           "maude produced no output for start term:\n%s" start))
-                starts
-          | _status ->
-              List.map
-                (fun start ->
-                  run_direct ?maude_bin ~timeout ~defined_heads ~module_text
-                    ~start ())
                 starts)

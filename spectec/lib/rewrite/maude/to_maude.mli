@@ -20,28 +20,6 @@ val module_of_system :
     ["Run-prog"]). *)
 val maude_sym : string -> string
 
-(** Render one translated rule as an equation with operational conditions.
-    Shared with the direct structural execution module. *)
-val print_rule :
-  scalars:Ctrs_term.scalar_theory ->
-  (string, string) Hashtbl.t ->
-  string list ->
-  Rewrite_system.rule ->
-  string
-
-(** The name of the [Val -> Bool] predicate {!print_rule}'s matching conditions
-    guard bare-variable binds with (see [print_rule]'s doc). *)
-val stuck_head_sym : string
-
-(** [stuck_head_eqs heads] emits the [{!stuck_head_sym}] equations: [true] on a
-    term headed by one of [heads] (a stuck, not-yet-reduced application),
-    [false] otherwise ([owise]). The guard patterns take [Val] arguments, since
-    a stuck term's own arguments may sit at the [Val] kind -- see the
-    implementation. A module using {!print_rule}'s matching conditions must
-    declare these (plus the [{!stuck_head_sym} : Val -> Bool] op itself) for the
-    guard to resolve. *)
-val stuck_head_eqs : (string * int) list -> string list
-
 (** The start application of relation [rel] (an IL relation name, e.g.
     ["Program_ok"]) on already-encoded {e META-TERM} argument terms, as a Maude
     META-TERM (['rel[args]]) for {!Maude_run}'s reflective [metaReduce] path.
@@ -51,21 +29,6 @@ val stuck_head_eqs : (string * int) list -> string list
     ({!Rewrite.compile}). *)
 val meta_start_app :
   Lang.Al.spec -> Rewrite_system.t -> string -> string list -> string
-
-(** Encode a value to a ground {!Rewrite_system.term} in [scalars]' theory --
-    the inverse [Of_maude.decode]/[Of_mfe]-style back-translation decodes.
-    [Native] wraps built-in literals ({!Maude_theory}, unbounded -- a numeral
-    never builds a Peano tower); [Structural] uses {!Ctrs_term}'s own
-    binary/sign-magnitude/char-list encoding, matching {!To_mfe}'s analysis
-    module vocabulary (for a direct, non-reflective [reduce] on that module).
-    Exposed (unlike the META-TERM encoder below, which is [Native]-only) so a
-    structural start-term builder can reuse the variant/struct constructor
-    resolution this does. *)
-val encode_value :
-  scalars:Ctrs_term.scalar_theory ->
-  Lang.Al.spec ->
-  Lang.Il.value ->
-  Rewrite_system.term
 
 (** Encode an IL [value] (e.g. a program parsed by a language front-end) to a
     ground Maude {e META-TERM} text in the module's vocabulary, for the

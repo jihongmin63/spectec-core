@@ -15,8 +15,16 @@ points and options.
   $ spectec termination --itrs --symbol '$no-such-symbol' $SPEC >/dev/null 2>&1
   [1]
 
-The structural executor requires P4 input; raw starts use the native executor.
+The structural executor and the TRS explorer are gone; their flags are
+rejected by the command parser.
 
-  $ spectec run --structural --start 'true' $SPEC
-  --structural requires --p4 input and excludes --start
-  [2]
+  $ spectec run --structural --start 'true' $SPEC >/dev/null 2>&1
+  [1]
+  $ spectec run --trs --start 'true' $SPEC >/dev/null 2>&1
+  [1]
+  $ spectec run --max-states 1 --start 'true' $SPEC >/dev/null 2>&1
+  [1]
+  $ spectec run --trace-dir d --start 'true' $SPEC >/dev/null 2>&1
+  [1]
+  $ spectec run --replay-trace f $SPEC >/dev/null 2>&1
+  [1]
