@@ -84,15 +84,17 @@ def slice_digests(run, symbols, specs, cpus):
     return done
 
 
-def prepare(source, run, cpus, *, normalize=False, maude_bin=None, mfe_dir=None):
+def prepare(source, run, cpus, *, normalize=False, binary=None, maude_bin=None, mfe_dir=None):
     source_config = json.loads((source/'config.json').read_text())
     sizes = dict(line.split('\t') for line in (source/'symbols.tsv').read_text().splitlines() if line)
     symbols = [(s, sizes[s]) for s in source_config['symbols']]
     if (run/'config.json').exists():
         raise ValueError('The run has already started')
+    binary_source = Path(binary).resolve() if binary is not None else (source/'bin/spectec').resolve()
     if not run.exists():
         (run/'bin').mkdir(parents=True)
-        shutil.copy2(source/'bin/spectec', run/'bin/spectec')
+        shutil.copy2(binary_source, run/'bin/spectec')
+        (run/'bin/spectec').chmod(0o755)
         shutil.copytree(source/'spec', run/'spec')
     if HERE != run/'code':
         (run/'code').mkdir(exist_ok=True)
@@ -139,7 +141,7 @@ def prepare(source, run, cpus, *, normalize=False, maude_bin=None, mfe_dir=None)
     write_json(run/'plan.json', plan)
     atomic_write(run/'README.txt', '\n'.join([
         f'P4 전체 {len(symbols)} 심볼의 MFE 합류성(CRC)·정합성(ChC), 검사당 {TIMEOUT}초.',
-        f'원본 명세·바이너리는 {source.name}에서 복사(SHA-256: manifest.json).',
+        f'원본 명세는 {source.name}에서, 바이너리는 {binary_source}에서 복사(SHA-256: manifest.json).',
         f'분석 슬라이스(rewrite --ctrs --symbol)가 바이트 단위로 같은 심볼은 한 작업: {len(groups)}개 작업.',
         '묶음: groups.json(대표 → 구성원), 슬라이스 해시: slices.tsv. CLI가 구성원을 =대표 복사 행으로 확인.',
         '종료성 측정과 같은 6개 CPU 슬롯·메모리 감시(code/termination_full.py), 상한 없음.',
@@ -155,7 +157,7 @@ def prepare(source, run, cpus, *, normalize=False, maude_bin=None, mfe_dir=None)
               *sorted(p for p in (resolved_mfe/'src').rglob('*') if p.is_file())]
     head = subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     write_json(run/'manifest.json', dict(
-        created_at=stamp(), source_run=str(source),
+        created_at=stamp(), source_run=str(source), binary_source=str(binary_source),
         source_git_commit=json.loads((source/'manifest.json').read_text()).get('git_commit'), git_commit=head,
         files=[dict(path=str(p), sha256=sha256(p), bytes=p.stat().st_size) for p in inputs]))
     return groups
@@ -165,7 +167,7 @@ def alive(pattern):
     return bool(subprocess.run(['pgrep', '-f', pattern], capture_output=True, text=True).stdout.strip())
 
 
-def start(run, source, cpus, *, normalize=False, maude_bin=None, mfe_dir=None):
+def start(run, source, cpus, *, normalize=False, binary=None, maude_bin=None, mfe_dir=None, run_days=RUN_DAYS):
     """Wait for the termination run and its solo re-runs, finish preparing, then
     supervise this run: nothing of it runs while those are measuring."""
     source_config = json.loads((source/'config.json').read_text())
@@ -193,10 +195,10 @@ def start(run, source, cpus, *, normalize=False, maude_bin=None, mfe_dir=None):
     if not (run/'plan.json').exists():
         atomic_write(run/'STATUS.txt', f'P4 합류성(MFE) 측정 — 준비\n갱신: {stamp()}\n상태: preparing\n'
                                        '슬라이스 묶음 계산 중(slices.tsv)\n')
-        prepare(source, run, cpus, normalize=normalize, maude_bin=maude_bin, mfe_dir=mfe_dir)
+        prepare(source, run, cpus, normalize=normalize, binary=binary, maude_bin=maude_bin, mfe_dir=mfe_dir)
     now = time.time()
     config = json.loads((run/'plan.json').read_text())
-    config.update(started_at=stamp(), deadline_epoch=float(int(now + RUN_DAYS*86400)))
+    config.update(started_at=stamp(), deadline_epoch=float(int(now + run_days*86400)))
     write_json(run/'config.json', config)
     kst = dt.timezone(dt.timedelta(hours=9))
     supervisor = [sys.executable, '-B', str(run/'code/termination_full.py'), str(run)]
@@ -217,15 +219,19 @@ if __name__ == '__main__':
     parser.add_argument('--cpus', default='30,31', help='CPUs for slice emission during prepare')
     parser.add_argument('--normalize', action='store_true',
                         help='enable normalization retries instead of direct --no-normalize checks')
+    parser.add_argument('--binary', type=Path,
+                        help='spectec binary to freeze instead of <source>/bin/spectec')
     parser.add_argument('--maude-bin', type=Path, help='real Maude binary wrapped by capture_mfe.py')
     parser.add_argument('--mfe-dir', type=Path, help='MFE directory containing src/mfe.maude')
+    parser.add_argument('--run-days', type=int, default=RUN_DAYS,
+                        help=f'deadline duration in days from start (default {RUN_DAYS})')
     args = parser.parse_args()
     run, source = args.run.resolve(), args.source.resolve()
     cpus = [int(c) for c in args.cpus.split(',')]
     if args.action == 'prepare':
-        groups = prepare(source, run, cpus, normalize=args.normalize,
+        groups = prepare(source, run, cpus, normalize=args.normalize, binary=args.binary,
                          maude_bin=args.maude_bin, mfe_dir=args.mfe_dir)
         print(f'{len(groups)} jobs for {sum(map(len, groups.values()))} symbols')
     else:
-        sys.exit(start(run, source, cpus, normalize=args.normalize,
-                       maude_bin=args.maude_bin, mfe_dir=args.mfe_dir))
+        sys.exit(start(run, source, cpus, normalize=args.normalize, binary=args.binary,
+                       maude_bin=args.maude_bin, mfe_dir=args.mfe_dir, run_days=args.run_days))

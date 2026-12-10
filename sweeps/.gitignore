@@ -3,8 +3,5 @@ logs/
 RESTART.md
 
 # Local full-sweep snapshots, proof output, logs, and runtime state.
-/termination-full-2026-11-14/
-/termination-pre-fix-*/
-/termination-reverted-30m-*/
-/confluence-full-30m-*/
-/confluence-stuckhead-30m-*/
+/termination-*/
+/confluence-*/

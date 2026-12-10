@@ -164,6 +164,16 @@ class ConfluenceJobTest(unittest.TestCase):
             self.assertEqual(norm_plan['job_wall_seconds'], launch.NORMALIZE_JOB_WALL)
             self.assertNotIn('--no-normalize', norm_plan['tools']['mfe']['command'])
 
+            override_bin = tmp/'override-spectec'
+            override_bin.write_text(f'#!/bin/sh\n# override\nexec {sys.executable} {source}/bin/fake.py "$@"\n')
+            override_bin.chmod(0o755)
+            overridden = tmp/'confluence-override-bin'
+            launch.prepare(source, overridden, cpus, binary=override_bin,
+                           maude_bin=maude_dir/'maude', mfe_dir=mfe_dir)
+            self.assertIn('# override', (overridden/'bin/spectec').read_text())
+            manifest = json.loads((overridden/'manifest.json').read_text())
+            self.assertEqual(manifest['binary_source'], str(override_bin.resolve()))
+
     def test_start_fixes_the_deadline_and_supervises_the_plan(self):
         import confluence_launch as launch
         with tempfile.TemporaryDirectory() as tmp:
