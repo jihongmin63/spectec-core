@@ -174,6 +174,15 @@ class ConfluenceJobTest(unittest.TestCase):
             manifest = json.loads((overridden/'manifest.json').read_text())
             self.assertEqual(manifest['binary_source'], str(override_bin.resolve()))
 
+            # prepare must still copy bin/ and spec/ if run directory already exists (e.g. from start).
+            precreated = tmp/'confluence-precreated'
+            precreated.mkdir()
+            (precreated/'STATUS.txt').write_text('preparing\n')
+            launch.prepare(source, precreated, cpus, binary=override_bin,
+                           maude_bin=maude_dir/'maude', mfe_dir=mfe_dir)
+            self.assertTrue((precreated/'bin/spectec').exists())
+            self.assertTrue((precreated/'spec/a.spectec').exists())
+
     def test_start_fixes_the_deadline_and_supervises_the_plan(self):
         import confluence_launch as launch
         with tempfile.TemporaryDirectory() as tmp:

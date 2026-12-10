@@ -91,10 +91,12 @@ def prepare(source, run, cpus, *, normalize=False, binary=None, maude_bin=None, 
     if (run/'config.json').exists():
         raise ValueError('The run has already started')
     binary_source = Path(binary).resolve() if binary is not None else (source/'bin/spectec').resolve()
-    if not run.exists():
-        (run/'bin').mkdir(parents=True)
+    run.mkdir(parents=True, exist_ok=True)
+    if not (run/'bin/spectec').exists():
+        (run/'bin').mkdir(parents=True, exist_ok=True)
         shutil.copy2(binary_source, run/'bin/spectec')
         (run/'bin/spectec').chmod(0o755)
+    if not (run/'spec').exists():
         shutil.copytree(source/'spec', run/'spec')
     if HERE != run/'code':
         (run/'code').mkdir(exist_ok=True)
@@ -170,6 +172,7 @@ def alive(pattern):
 def start(run, source, cpus, *, normalize=False, binary=None, maude_bin=None, mfe_dir=None, run_days=RUN_DAYS):
     """Wait for the termination run and its solo re-runs, finish preparing, then
     supervise this run: nothing of it runs while those are measuring."""
+    run.mkdir(parents=True, exist_ok=True)
     source_config = json.loads((source/'config.json').read_text())
     os.sched_setaffinity(0, source_config['monitor_cpus'])
     give_up = source_config['deadline_epoch'] + 2*86400
