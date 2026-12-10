@@ -86,3 +86,42 @@ An AProVE stand-in confirms that the plain proof path writes a tree through
   $ spectec termination --symbol '$lookup_id_type' --timeout 1 --proof-dir proofs $SPEC >/dev/null 2>/dev/null
   $ grep -F '(0) QTRS' proofs/aprove/*.proof
   (0) QTRS
+
+A Maude stand-in confirms that confluence retries normalization on an
+inconclusive base check unless --no-normalize is passed:
+
+  $ cat > norm.spectec <<'SPEC'
+  > syntax pair = nat -> nat
+  > var n : nat
+  > var a : nat
+  > var b : nat
+  > dec $mk(nat) : pair
+  > def $mk(n) = n -> n
+  > dec $dup(nat) : pair
+  > def $dup(n) = a -> b
+  >   -- if a -> b = $mk(n)
+  > SPEC
+  $ mkdir -p fake-mfe/src
+  $ : > fake-mfe/src/mfe.maude
+  $ cat > maude-stub <<'SH'
+  > #!/bin/sh
+  > echo call >> "$MAUDE_CALLS"
+  > printf 'MFE> \nThe following critical pairs must be proved joinable\nCoherence checking of SPEC\nno rewrite with rules can happen at non-overlapping positions of equations left-hand sides\n'
+  > printf '%220s\n' '' | tr ' ' '>'
+  > SH
+  $ chmod +x maude-stub
+  $ export SPECTEC_MAUDE_BIN="$PWD/maude-stub"
+  $ export SPECTEC_MFE_DIR="$PWD/fake-mfe"
+  $ export MAUDE_CALLS="$PWD/calls-norm.log"
+  $ spectec confluence --symbol '$dup' --timeout 5 --out norm.tsv norm.spectec >/dev/null 2>/dev/null
+  [1]
+  $ cut -f1-3 norm.tsv
+  $dup	MAYBE	YES
+  $ test "$(wc -l < "$MAUDE_CALLS")" -gt 1
+  $ export MAUDE_CALLS="$PWD/calls-direct.log"
+  $ spectec confluence --no-normalize --symbol '$dup' --timeout 5 --out direct.tsv norm.spectec >/dev/null 2>/dev/null
+  [1]
+  $ cut -f1-3 direct.tsv
+  $dup	MAYBE	YES
+  $ wc -l < "$MAUDE_CALLS" | tr -d ' '
+  1
