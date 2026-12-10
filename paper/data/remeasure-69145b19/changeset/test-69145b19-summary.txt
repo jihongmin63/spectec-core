@@ -1,0 +1,28 @@
+test_rewrite: all tests passed
+test_al_entry: all tests passed
+test_pipeline: all tests passed
+test_iter_depth: all tests passed
+test_termination_results: all tests passed
+test_solver: all tests passed
+Launcher concurrency and working-directory configuration passed
+#### IL (impty-base) tests passed
+#### SL (impty-base) tests passed
+#### PL (impty-base) tests passed
+#### impty-base interpreter tests passed
+#### IL (impty-closure) tests passed
+#### SL (impty-closure) tests passed
+#### PL (impty-closure) tests passed
+#### impty-closure interpreter tests passed
+#### impty interpreter tests passed
+#### IL (Mini-ML) tests passed
+#### SL (Mini-ML) tests passed
+#### PL (Mini-ML) tests passed
+#### Mini-ML interpreter tests passed
+#### Quick tests passed
+#### IL tests passed
+#### SL tests passed
+#### PL tests passed
+#### Interpreter tests passed
+#### All quick tests + p4 + impty + Mini-ML interpreter tests passed
+real	4m27.331s
+EXIT 0

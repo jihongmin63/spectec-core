@@ -1,0 +1,17 @@
+{
+  "symbols": 1020,
+  "slice_changed": 112,
+  "trs_changed": 112,
+  "slice_rule_count_changed": 112,
+  "slice_rule_deltas": [
+    -2
+  ],
+  "trs_set_equals_slice_set": true,
+  "rule_count_set_equals_slice_set": true,
+  "kinds": {
+    "functions": 11,
+    "relations": 101
+  },
+  "old_binary": "d3c94122",
+  "new_binary": "69145b19"
+}

@@ -1,0 +1,16 @@
+Toolchain provenance (installed 2026-12-10 KST)
+- AProVE: aprove.jar from github.com/aprove-developers/aprove-releases tag master_2026_02_15 (release digest sha256:8b9ee0c9..., equals metadata.json).
+  runme reconstructed from the documented form (spectec/tools/mfe/README.md history): exec java -jar aprove.jar -u cli -t $2 -p plain -m wst $1, tools/z3 on PATH, no -Xss.
+  Its sha256 differs from the 2026-11-04 record (e7c58988...); runme is not in metadata.json artifacts.
+- MU-TERM, Mint, NaTT++: spectec/tools/termination/install.py (sources.toml pinned OCI layers, layer digests verified). sha256 equal to metadata.json.
+- NTI: install.py, source tarball etiennepayet/nti@88a47f9 (sha256 53cb5b63... verified), Maven build with JDK 25 (vendor tests pass).
+  nti.jar sha256 differs from metadata.json (jar build is not byte-reproducible; the original server's own rebuild between
+  2026-11-04 (739428d4...) and 2026-11-25 (e62e5105...) also changed it). nti/runme equals the 2026-11-04 record (73977934...).
+- NaTT 2.3: spectec/tools/natt/natt.opam (source NaTT.2.3.tar.gz, opam checksum sha256 e49cc60f... verified), built in a
+  separate opam switch natt-build (ocaml-base-compiler 5.1.1). NaTT.exe sha256 differs from metadata.json
+  (original server also changed: 84e10530... on 2026-11-04 -> da1e2caa... on 2026-11-25).
+- z3: 5.0.0 release asset z3-5.0.0-x64-glibc-2.39.zip (version named in the toolchain note of 2026-08-06). Not in metadata.json
+  artifacts. The 2026-11-04 record e583c418... matched none of the release binaries checked
+  (5.0.0, 5.1.0, 5.3.0-5.3.3, 4.15.4, 4.15.8, 5.0.0 wheel).
+- Java: Ubuntu openjdk-25-jdk-headless 25.0.5.1+2-1~24.04.1 (paper config JAVA_HOME was java-25-openjdk-amd64; exact build not recorded).
+- Maude 3.5.1 binary sha256 9dd4044e...; MFE maude-team/MFE 094e3d26, src/CRChC/crchc3u.maude sha256 02b42f66... (both as required).
