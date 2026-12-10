@@ -1178,6 +1178,93 @@ let () =
   check "qdp/reposed-carries-c-epsilon" (List.length r.Qdp.cepsilon = 2)
 
 let () =
+  let sys =
+    system
+      [
+        rule ~conds:[ (app "$g" [ v "x" ], v "y") ] (app "$f" [ v "x" ]) (v "y");
+        rule (app "$g" [ v "x" ]) (v "x");
+      ]
+  in
+  let tpdb, tpdb_stats = trs_exn sys in
+  let ari, ari_stats =
+    match Rewrite.To_ari.of_system sys with
+    | Ok answer -> answer
+    | Error msg -> failwith msg
+  in
+  check "ari/shared-rule-count" (tpdb_stats.rules = ari_stats.rules);
+  check "ari/shared-helpers" (tpdb_stats.chain_steps = ari_stats.chain_steps);
+  check "ari/typed-helper" (Subproc.contains ari "(fun f_755f31 2)");
+  check "ari/typed-conditional-binding"
+    (Subproc.contains ari "(rule (f_755f31 v_79 v_78) v_79)");
+  check "tpdb/same-system" (Subproc.contains tpdb "u_1(y, x) -> y");
+  let collide = system [ rule (app "$x" [ v "$x" ]) (v "$x") ] in
+  check "ari/symbol-variable-disjoint"
+    (match Rewrite.To_ari.of_system collide with
+    | Ok (text, _) ->
+        Subproc.contains text "f_2478" && Subproc.contains text "v_2478"
+    | Error _ -> false);
+  let inconsistent =
+    system [ rule (app "f" [ v "x" ]) (app "f" [ v "x"; v "x" ]) ]
+  in
+  check "ari/arity-rejected"
+    (Result.is_error (Rewrite.To_ari.of_system inconsistent));
+  let too_wide =
+    system [ rule (app "f" (List.init 255 (fun _ -> v "x"))) (v "x") ]
+  in
+  check "ari/arity-255-unsupported"
+    (match Rewrite.To_ari.of_system too_wide with
+    | Error msg -> Subproc.contains msg "UNSUPPORTED"
+    | Ok _ -> false)
+
+let () =
+  let run =
+    Subproc.run_separate
+      ~cmd:
+        [
+          "/bin/sh";
+          "-c";
+          "printf 'YES\\n'; yes proof | head -c 1000000 >&2; printf 'NO\\n'";
+        ]
+      ~timeout:5 ()
+  in
+  check "separate/stdout" (run.stdout = "YES\nNO\n");
+  check "separate/stderr-flood" (String.length run.stderr >= 1000000);
+  check "separate/natural-exit"
+    (run.completion = Subproc.Natural (Unix.WEXITED 0));
+  let run =
+    Subproc.run_separate
+      ~cmd:[ "/bin/sh"; "-c"; "printf 'YES\\n'; sleep 5" ]
+      ~timeout:1 ()
+  in
+  check "separate/deadline"
+    (run.completion = Subproc.Deadline && run.stdout = "YES\n")
+
+let () =
+  let fake = Filename.temp_file "spectec_fake_ttt2" ".sh" in
+  Fun.protect
+    ~finally:(fun () -> Sys.remove fake)
+    (fun () ->
+      let write body =
+        let oc = open_out fake in
+        output_string oc ("#!/bin/sh\n" ^ body);
+        close_out oc;
+        Unix.chmod fake 0o755
+      in
+      let sys = system [ rule (app "f" [ v "x" ]) (v "x") ] in
+      write "printf 'MAYBE\\nYES\\n'; printf 'YES\\n' >&2\n";
+      let r = Termination.check ~tool:TTT2 ~ttt2_bin:fake ~budget:2 sys in
+      check "ttt2/first-stdout-verdict" (r.verdict = Termination.Maybe);
+      write "printf 'YES\\n'; exit 7\n";
+      let r = Termination.check ~tool:TTT2 ~ttt2_bin:fake ~budget:2 sys in
+      check "ttt2/nonzero-is-error"
+        (match r.verdict with Termination.Error _ -> true | _ -> false);
+      let r =
+        Termination.check ~tool:TTT2 ~ttt2_bin:(fake ^ ".missing") ~budget:2 sys
+      in
+      check "ttt2/missing-not-success"
+        (match r.verdict with Termination.Error _ -> true | _ -> false))
+
+let () =
   if !failures > 0 then (
     Printf.eprintf "%d test failure(s)\n" !failures;
     exit 1)

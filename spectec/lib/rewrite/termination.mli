@@ -1,9 +1,14 @@
-(** Termination of one analysis-CTRS slice through a plain unraveled TRS and
-    AProVE. A whole-run proof or a sound split that closes every open
-    dependency-graph child proves the original slice. Itrs remains an
-    independent model exporter and is not a termination fallback. *)
+(** Termination of one analysis-CTRS slice through the shared typed unraveling.
+    AProVE retains its budget ladder and sound child split; TTT2 and NaTT++
+    check the whole TRS directly. TRS YES implies operational termination of the
+    source slice; TRS NO does not imply source nontermination. *)
 
 type verdict = Yes | No | Maybe | Timeout | Degenerate | Error of string
+type tool = AProVE | TTT2 | NaTTpp
+
+val string_of_tool : tool -> string
+val tool_of_string : string -> tool option
+val resolve_bin : tool -> string option -> string
 
 (** Whole plain TRS, followed when unproven by its sound child split. *)
 type path = Whole_trs | Children
@@ -50,9 +55,12 @@ type report = {
       (** Sum of [step.total_secs] over every attempted path. This is the AProVE
           search wall omitted by the historical answering-path [secs]. *)
   proof : string option;
-      (** The whole-run AProVE proof tree, also used to identify open children.
-      *)
+      (** AProVE's whole-run tree, TTT2's stdout proof, or NaTT++'s stderr
+          proof. AProVE's tree also identifies open children. *)
   steps : step list;  (** Every path taken, in order. *)
+  input : string option;
+  stdout : string option;
+  stderr : string option;
 }
 
 val string_of_verdict : verdict -> string
@@ -101,7 +109,17 @@ val proof_surface : Rewrite_system.t -> Rewrite_system.t
     rather than one derived a second way. *)
 val trs_of_slice : Rewrite_system.t -> (string * Unravel.stats, string) result
 
-(** Check an already-sliced CTRS. The budget ladder starts at 5 and ends at
-    [budget]. Unproven whole runs retry every open dependency-graph child; [Yes]
-    is returned only if all children close. *)
-val check : ?aprove_bin:string -> ?budget:int -> Rewrite_system.t -> report
+val export :
+  ?tool:tool -> Rewrite_system.t -> (string * Unravel.stats, string) result
+
+(** Check an already-sliced CTRS. AProVE's budget ladder starts at 5 and ends at
+    [budget]; unproven whole runs retry every open dependency-graph child. TTT2
+    and NaTT++ run the whole plain TRS once with [budget]. *)
+val check :
+  ?tool:tool ->
+  ?aprove_bin:string ->
+  ?ttt2_bin:string ->
+  ?nattpp_bin:string ->
+  ?budget:int ->
+  Rewrite_system.t ->
+  report

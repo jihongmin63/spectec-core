@@ -1,4 +1,25 @@
 type verdict = Yes | No | Maybe | Timeout | Degenerate | Error of string
+type tool = AProVE | TTT2 | NaTTpp
+
+let string_of_tool = function
+  | AProVE -> "aprove"
+  | TTT2 -> "ttt2"
+  | NaTTpp -> "nattpp"
+
+let tool_of_string = function
+  | "aprove" -> Some AProVE
+  | "ttt2" -> Some TTT2
+  | "nattpp" -> Some NaTTpp
+  | _ -> None
+
+let resolve_bin tool = function
+  | Some bin -> bin
+  | None -> (
+      match tool with
+      | AProVE -> Aprove.resolve_bin None
+      | TTT2 -> Ttt2.resolve_bin None
+      | NaTTpp -> Nattpp.resolve_bin None)
+
 type path = Whole_trs | Children
 
 type rung = {
@@ -24,6 +45,9 @@ type report = {
   total_secs : float option;
   proof : string option;
   steps : step list;
+  input : string option;
+  stdout : string option;
+  stderr : string option;
 }
 
 let string_of_verdict = function
@@ -134,6 +158,11 @@ let proof_surface (system : Rewrite_system.t) : Rewrite_system.t =
 let trs_of_slice (system : Rewrite_system.t) :
     (string * Unravel.stats, string) result =
   Unravel.trs_of_system (proof_surface system)
+
+let export ?(tool = AProVE) system =
+  match tool with
+  | AProVE | TTT2 -> trs_of_slice system
+  | NaTTpp -> To_ari.of_system (proof_surface system)
 
 (* How much longer than its own proof budget a capture run may spend PRINTING.
    AProVE's obligation echo reprints the submitted rule set once per
@@ -304,7 +333,8 @@ let direct_step path verdict secs note =
 (* A YES from the plain whole TRS or a complete sound child split proves
    the slice. Otherwise the whole-run verdict stands; an unclosed child only
    says the split did not finish. The time and tree follow the chosen path. *)
-let report_of ~stats ~(tree : string option) (steps : step list) : report =
+let report_of ~stats ~(tree : string option) ~input (steps : step list) : report
+    =
   let chosen =
     match List.find_opt (fun (s : step) -> s.verdict = Yes) steps with
     | Some s -> Some s
@@ -322,9 +352,20 @@ let report_of ~stats ~(tree : string option) (steps : step list) : report =
             (List.fold_left (fun n (s : step) -> n +. s.total_secs) 0.0 steps));
     proof = tree;
     steps;
+    input = Some input;
+    stdout = None;
+    stderr = None;
   }
 
-let check ?aprove_bin ?(budget = 300) (system : Rewrite_system.t) : report =
+let of_trs_tool = function
+  | Trs_tool.Yes -> Yes
+  | Trs_tool.No -> No
+  | Trs_tool.Maybe -> Maybe
+  | Trs_tool.Timeout -> Timeout
+  | Trs_tool.Error msg -> Error msg
+
+let check ?(tool = AProVE) ?aprove_bin ?ttt2_bin ?nattpp_bin ?(budget = 300)
+    (system : Rewrite_system.t) : report =
   let failed verdict =
     {
       verdict;
@@ -333,39 +374,66 @@ let check ?aprove_bin ?(budget = 300) (system : Rewrite_system.t) : report =
       total_secs = None;
       proof = None;
       steps = [];
+      input = None;
+      stdout = None;
+      stderr = None;
     }
   in
   if system.Rewrite_system.rules = [] then failed Degenerate
   else
-    match trs_of_slice system with
+    match export ~tool system with
     | Error msg -> failed (Error msg)
     | Ok (trs, stats) ->
-        let tree_of (run : Aprove.run) =
-          if run.Aprove.proof = "" then None else Some run.Aprove.proof
-        in
-        let final_capture =
+        if tool <> AProVE then
+          let run =
+            match tool with
+            | TTT2 -> Ttt2.check ?ttt2_bin ~budget ~input:trs ()
+            | NaTTpp -> Nattpp.check ?nattpp_bin ~budget ~input:trs ()
+            | AProVE -> assert false
+          in
+          let verdict = of_trs_tool run.verdict in
           {
-            Aprove.keep = Qdp.capture_filter ();
-            done_when = Qdp.capture_complete;
-            echo_slack;
+            verdict;
+            stats = Some stats;
+            secs = Some run.secs;
+            total_secs = Some run.secs;
+            proof =
+              (match tool with
+              | TTT2 -> if run.stdout = "" then None else Some run.stdout
+              | NaTTpp -> if run.stderr = "" then None else Some run.stderr
+              | AProVE -> None);
+            steps = [ direct_step Whole_trs verdict run.secs "" ];
+            input = Some trs;
+            stdout = Some run.stdout;
+            stderr = Some run.stderr;
           }
-        in
-        let whole, _, whole_rungs =
-          probe ?aprove_bin ~final_capture ~budget ~trs ()
-        in
-        let steps = [ step_of_rungs Whole_trs whole_rungs "" ] in
-        if decisive whole.Aprove.verdict then
-          report_of ~stats ~tree:(tree_of whole) steps
         else
-          let outcome, secs =
-            Subproc.timed (fun () ->
-                split ?aprove_bin ~budget ~system ~trs ~whole ())
+          let tree_of (run : Aprove.run) =
+            if run.Aprove.proof = "" then None else Some run.Aprove.proof
           in
-          let verdict, note =
-            match outcome with
-            | Closed -> (Yes, "all children closed")
-            | Unclosed note | Unavailable note ->
-                (of_aprove whole.Aprove.verdict, note)
+          let final_capture =
+            {
+              Aprove.keep = Qdp.capture_filter ();
+              done_when = Qdp.capture_complete;
+              echo_slack;
+            }
           in
-          report_of ~stats ~tree:(tree_of whole)
-            (steps @ [ direct_step Children verdict secs note ])
+          let whole, _, whole_rungs =
+            probe ?aprove_bin ~final_capture ~budget ~trs ()
+          in
+          let steps = [ step_of_rungs Whole_trs whole_rungs "" ] in
+          if decisive whole.Aprove.verdict then
+            report_of ~stats ~tree:(tree_of whole) ~input:trs steps
+          else
+            let outcome, secs =
+              Subproc.timed (fun () ->
+                  split ?aprove_bin ~budget ~system ~trs ~whole ())
+            in
+            let verdict, note =
+              match outcome with
+              | Closed -> (Yes, "all children closed")
+              | Unclosed note | Unavailable note ->
+                  (of_aprove whole.Aprove.verdict, note)
+            in
+            report_of ~stats ~tree:(tree_of whole) ~input:trs
+              (steps @ [ direct_step Children verdict secs note ])

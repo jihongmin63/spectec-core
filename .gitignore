@@ -32,6 +32,8 @@ spectec/tools/yices1/
 # the only Linux binary that binds the SCC's test-emptiness hook.
 spectec/tools/maude27-ceta/
 spectec/tools/z3/
+spectec/tools/ttt2/
+spectec/tools/nattpp/
 spectec/log.txt
 spectec/term_sweep.tsv
 spectec/.hook-check

@@ -84,7 +84,7 @@ let with_output ~out f =
       in
       f put)
 
-let rows ~out ~roots ~key ~row_of : bool =
+let rows ~failed_of_recorded ~out ~roots ~key ~row_of : bool =
   let recorded = match out with Some p -> recorded_rows p | None -> [] in
   let recorded_syms =
     List.map
@@ -102,16 +102,22 @@ let rows ~out ~roots ~key ~row_of : bool =
   (* Seeded from the rows already on disk so the saving survives a resume.
      Only symbols this sweep would visit are seeded: a row naming a symbol the
      spec no longer defines keys off an empty slice, and every such row would
-     then answer for every other. A seeded row counts as not-failed, matching
-     how a resumed sweep already treats everything it skips. *)
+     then answer for every other. *)
   List.iter
     (fun line ->
       let sym, tail, source = parse_row line in
       if List.mem sym roots then
         let k = key sym in
         if not (Hashtbl.mem measured k) then
-          Hashtbl.replace measured k (tail, source, false))
+          Hashtbl.replace measured k (tail, source, failed_of_recorded line))
     recorded;
+  let recorded_failed =
+    List.exists
+      (fun line ->
+        let sym, _, _ = parse_row line in
+        List.mem sym roots && failed_of_recorded line)
+      recorded
+  in
   with_output ~out (fun put ->
       List.fold_left
         (fun failed sym ->
@@ -128,4 +134,4 @@ let rows ~out ~roots ~key ~row_of : bool =
                 Hashtbl.replace measured k (tail, sym, row_failed);
                 put line;
                 failed || row_failed)
-        false roots)
+        recorded_failed roots)

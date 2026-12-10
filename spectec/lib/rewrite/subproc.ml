@@ -174,6 +174,118 @@ let run ?env ?keep ?done_when ~(cmd : string list) ~(feed : string)
       ignore (Unix.waitpid [] pid);
       (Buffer.contents buf, !timed_out))
 
+type completion = Natural of Unix.process_status | Deadline
+
+type separate = {
+  stdout : string;
+  stderr : string;
+  completion : completion;
+  secs : float;
+}
+
+(* Tool verdicts live only on stdout. Read both pipes in one select loop, so a
+   large proof on stderr cannot block a child whose stdout holds the answer. *)
+let run_separate ?env ~(cmd : string list) ~(timeout : int) () : separate =
+  let env = Option.value env ~default:(Unix.environment ()) in
+  let r_out, w_out = Unix.pipe () in
+  let r_err, w_err = Unix.pipe () in
+  let pid =
+    try
+      Unix.create_process_env "/bin/sh"
+        (Array.of_list ([ "/bin/sh"; "-c"; launcher; "sh" ] @ cmd))
+        env Unix.stdin w_out w_err
+    with e ->
+      Unix.close r_out;
+      Unix.close w_out;
+      Unix.close r_err;
+      Unix.close w_err;
+      raise e
+  in
+  Unix.close w_out;
+  Unix.close w_err;
+  let started = Unix.gettimeofday () in
+  let deadline =
+    if timeout > 0 then started +. float_of_int timeout else infinity
+  in
+  let out = Buffer.create 4096 and err = Buffer.create 4096 in
+  let stream_limit = 64 * 1024 * 1024 in
+  let out_truncated = ref false and err_truncated = ref false in
+  let chunk = Bytes.create 8192 in
+  let rec drain open_fds =
+    if open_fds = [] then false
+    else
+      let left = deadline -. Unix.gettimeofday () in
+      if left <= 0. then true
+      else
+        match Unix.select open_fds [] [] (min left 0.25) with
+        | exception Unix.Unix_error (Unix.EINTR, _, _) -> drain open_fds
+        | [], _, _ -> drain open_fds
+        | readable, _, _ ->
+            let remaining =
+              List.fold_left
+                (fun fds fd ->
+                  if not (List.mem fd readable) then fd :: fds
+                  else
+                    let n = Unix.read fd chunk 0 (Bytes.length chunk) in
+                    if n = 0 then (
+                      Unix.close fd;
+                      fds)
+                    else
+                      let buffer, truncated =
+                        if fd = r_out then (out, out_truncated)
+                        else (err, err_truncated)
+                      in
+                      let keep =
+                        min n (max 0 (stream_limit - Buffer.length buffer))
+                      in
+                      if keep > 0 then Buffer.add_subbytes buffer chunk 0 keep;
+                      if keep < n then truncated := true;
+                      fd :: fds)
+                [] open_fds
+            in
+            drain remaining
+  in
+  let read_deadline =
+    try drain [ r_out; r_err ]
+    with e ->
+      kill_tree pid;
+      ignore (Unix.waitpid [] pid);
+      raise e
+  in
+  if read_deadline then (
+    kill_tree pid;
+    (try Unix.close r_out with Unix.Unix_error _ -> ());
+    try Unix.close r_err with Unix.Unix_error _ -> ());
+  let rec await_status () =
+    let waited, status = Unix.waitpid [ Unix.WNOHANG ] pid in
+    if waited <> 0 then (false, status)
+    else if Unix.gettimeofday () >= deadline then (
+      kill_tree pid;
+      let _, status = Unix.waitpid [] pid in
+      (true, status))
+    else (
+      Unix.sleepf 0.01;
+      await_status ())
+  in
+  let wait_deadline, status =
+    if read_deadline then
+      let _, status = Unix.waitpid [] pid in
+      (true, status)
+    else await_status ()
+  in
+  let mark_truncated buffer flag =
+    if !flag then
+      Buffer.add_string buffer "\n[spectec: output truncated at 64 MiB]\n"
+  in
+  mark_truncated out out_truncated;
+  mark_truncated err err_truncated;
+  {
+    stdout = Buffer.contents out;
+    stderr = Buffer.contents err;
+    completion = (if wait_deadline then Deadline else Natural status);
+    secs = Unix.gettimeofday () -. started;
+  }
+
 (* -------------------------------------------------------------------------- *)
 (* Persistent session: keep one child alive across many send/read cycles, for
    batched sweeps that would otherwise pay the child's startup once per symbol

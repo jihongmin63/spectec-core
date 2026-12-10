@@ -44,6 +44,22 @@ val run :
   unit ->
   string * bool
 
+type completion = Natural of Unix.process_status | Deadline
+
+type separate = {
+  stdout : string;
+  stderr : string;
+  completion : completion;
+  secs : float;
+}
+
+(** Drain stdout and stderr separately, keeping partial output on deadline. Each
+    stream retains up to 64 MiB and marks truncation while draining the rest.
+    [Natural] records the child's actual status; [Deadline] records our
+    process-group cleanup independently of any SIGKILL status. *)
+val run_separate :
+  ?env:string array -> cmd:string list -> timeout:int -> unit -> separate
+
 (** [timed f] runs [f] and returns its result paired with the wall-clock seconds
     it took ([Unix.gettimeofday] delta) -- a sweep records this per symbol. *)
 val timed : (unit -> 'a) -> 'a * float

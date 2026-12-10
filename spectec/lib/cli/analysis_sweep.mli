@@ -44,6 +44,9 @@ val with_output : out:string option -> ((string -> unit) -> 'a) -> 'a
     already records -- a sweep runs for hours, so [--out] makes it resumable).
     Returns whether any row failed.
 
+    [failed_of_recorded] classifies an existing row when a caller needs resumed
+    failures to affect the return value and copied rows.
+
     [key] identifies the question a symbol poses, so the sweep asks each
     distinct one once. Symbols in a call-graph SCC reach each other, hence reach
     exactly the same rules, so they slice to the same system and every check
@@ -57,6 +60,7 @@ val with_output : out:string option -> ((string -> unit) -> 'a) -> 'a
     Measured on one ITRS termination sweep: 227 symbols pose 136 distinct
     questions, and 6.3 of its 15.4 hours went to re-answering the other 91. *)
 val rows :
+  failed_of_recorded:(string -> bool) ->
   out:string option ->
   roots:string list ->
   key:(string -> string) ->
