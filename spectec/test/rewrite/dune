@@ -15,6 +15,11 @@
  (libraries spectec spectec.rewrite))
 
 (test
+ (name test_iter_depth)
+ (modules test_iter_depth)
+ (libraries spectec spectec.rewrite))
+
+(test
  (name test_solver)
  (modules test_solver)
  (libraries spectec.rewrite))
