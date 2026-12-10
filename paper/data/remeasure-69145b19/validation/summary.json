@@ -1,0 +1,35 @@
+{
+  "spec_tree_sha256": "3e599321e56fa561eaf3a1c6b72f3a5f20a726ed5cc92bc7de80f73303f5498d",
+  "git_commit": "d01714158e8de41d5842ca291a163efb39a0b48d",
+  "binary_sha256": "39914de4c71c562477eed0acfed1a04b308b181627f5d652f15c60fc52f71c60",
+  "settings": {
+    "itimeout": 300,
+    "batch_timeout": 1800,
+    "chunk": 30,
+    "reschunk": 20,
+    "finished_at": "2026-12-10T20:08:53+09:00"
+  },
+  "programs": 1568,
+  "interp_success": {
+    "checked": 1239,
+    "maude_ok": 1239,
+    "value_match": 1239,
+    "value_mismatch": 0,
+    "value_unresolved": 0,
+    "maude_stuck": 0,
+    "maude_timeout": 0,
+    "maude_error": 0
+  },
+  "interp_ordinary_rejection": {
+    "checked": 297,
+    "maude_stuck_agree": 297,
+    "maude_ok_disagree": 0,
+    "maude_timeout": 0,
+    "maude_error": 0
+  },
+  "interp_unresolved": {
+    "timeout": 2,
+    "parse_error": 29,
+    "error": 1
+  }
+}
