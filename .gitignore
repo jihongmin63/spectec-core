@@ -41,16 +41,10 @@ spectec/log.txt
 spectec/term_sweep.tsv
 spectec/.hook-check
 
-# check_diff_p4.sh differential-run outputs (per-run verdicts, gap tables, log).
-# The harness (check_diff_p4.sh) and reference suite (p4_typecheck_suite.txt)
-# stay tracked; only the generated result files are ignored.
-/check_diff_p4_*
-
-# check_diff_structural_p4.sh (structural-backend differential) outputs: run
-# logs and the PASS&OK shard list. The harness itself stays tracked; the result
-# TSVs it writes are already covered by /check_diff_p4_* above.
-/check_diff_structural_*.log
-/pass_ok.txt
+# Local measurement runs (termination/confluence sweeps, validation runs):
+# large run data that never belongs in Git. The harnesses that write it live on
+# the paper branch under eval/.
+/sweeps/
 
 # Personal research notes.
 /RESEARCH_NOTES.md
@@ -82,17 +76,8 @@ spectec/tools/termination/.cache/
 /spectec/lib/rewrite/refactoring.md
 /spectec/lib/rewrite/todo.md
 /spectec/test/rewrite/snapshot_pipeline.ml
-/crc_after_cap.tsv
-/crc_normalized.tsv
-/crc_sweep.tsv
-/sizes.tsv
-/term_all20.tsv
-/term_arith13_300.tsv
-/term_no23_300.tsv
-/term_program_ok.tsv
-/term_rebind20.tsv
-/term_rebind300.tsv
-/term_sweep.tsv
+/URP Research Note*.docx
+/URP 연구계획서_*.pdf
 
 /spectec/tools/mfe/prune_modular.py
 /spectec/tools/mfe/prune_root.py

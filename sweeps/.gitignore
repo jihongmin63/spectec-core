@@ -1,7 +1,0 @@
-logs/
-*.sh
-RESTART.md
-
-# Local full-sweep snapshots, proof output, logs, and runtime state.
-/termination-*/
-/confluence-*/
