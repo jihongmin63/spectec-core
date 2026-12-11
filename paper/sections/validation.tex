@@ -27,8 +27,21 @@ When the interpreter produces an ordinary rejection, agreement requires
 the executable CTRS to reject the program as well.
 Timeouts and execution errors on the CTRS side remain in their
 interpreter group without counting as agreements, while interpreter
-timeouts and execution errors are tracked separately as unresolved
-rather than classified as ordinary rejections.
+timeouts, parse errors, and execution errors are tracked separately as
+unresolved rather than classified as ordinary rejections.
+
+The corpus comprises all 1,568 programs at the top level of the two
+directories (1,258 in \path{p4_16_samples} and 310 in
+\path{p4_16_errors}), with a 300-second limit per interpreter run.
+All 1,239 programs on which the interpreter succeeds reduce in Maude to
+the same value, and the executable CTRS also rejects all 297 programs
+that the interpreter rejects ordinarily; neither group contains a
+CTRS-side timeout or execution error (Table~\ref{tab:validation}).
+The remaining 32 programs are unresolved on the interpreter side: the
+P4 front end rejects the source text of 29, the interpreter exceeds its
+time limit on 2, and it fails with an execution error on 1.
+Agreement therefore holds for all 1,536 programs with a resolved
+interpreter outcome.
 
 % Populate counts only from a joint, per-program record for the interpreter
 % and the executable CTRS at the same specification revision.
@@ -39,7 +52,28 @@ rather than classified as ordinary rejections.
 % CLI: spectecx rewrite run --p4 ... --check-p4, driven over the corpus by
 % eval/validation/check_diff_p4.sh (joint.tsv per program, summary.json for
 % this table).
-% SOURCE: canonicalization in maude/of_maude.ml; final joint run pending.
+% SOURCE: canonicalization in maude/of_maude.ml.
+% Counts: paper/data/remeasure-69145b19/validation/summary.json (per program:
+% joint.tsv; crosstab: status-crosstab.tsv), the final joint run. Run
+% 2026-12-10 19:37:00--20:08:53 KST, exit 0, harness check_diff_p4.sh at
+% d0171415 with defaults (ITIMEOUT 300 s, also the per-program Maude retry
+% limit; BATCH_TIMEOUT 1800 s; CHUNK 30; RESCHUNK 20), Maude 3.5.1
+% (9dd4044e6939). Binary: new-rewrite 69145b19 (depth-2 iteration fix),
+% main.exe sha256 39914de4c71c; summary.json git_commit d0171415 is the
+% harness tree, whose spectec/specs and spectec/testdata equal 69145b19's.
+% spec_tree_sha256 3e599321e56f equals paper/data/2026-12-06-134552, but the
+% termination and confluence inputs are those of 2b913d6c (= d3c94122, byte
+% for byte); 69145b19 changes the inputs of 112 of 1,020 definitions
+% (paper/data/remeasure-69145b19/changeset, branch remeasure/69145b19).
+% Server: Docker d0b9b806ef52, AMD Ryzen 9 9950X, 32 logical CPUs, 121 GiB
+% (not the termination server). Unresolved, interpreter/Maude:
+% p4_16_errors/issue1944.p4 TIMEOUT/OK, p4_16_errors/width_e.p4
+% TIMEOUT/ERROR, p4_16_errors/init-entries-error3-bmv2.p4 ERROR/STUCK
+% (interpreter Assert_failure in Xl.Num.bin: nat n_last - n_delta = 2 - 10
+% in $set_priorities_of_tableEntryListIR', 5.02.2-typing-table-context
+% line 258; reproduced and traced 2026-12-11 with the d3c94122 build, whose
+% interpreter equals 69145b19's), and 29 PARSE_ERROR/ERROR
+% (28 in p4_16_errors, p4_16_samples/spec-issue1297-string-cat.p4).
 \begin{table}[htbp]
   \centering
   \small
@@ -50,8 +84,8 @@ rather than classified as ordinary rejections.
     \toprule
     Check & Programs checked & Programs agreeing \\
     \midrule
-    Successful values & \pending{count} & \pending{count} \\
-    Ordinary rejections & \pending{count} & \pending{count} \\
+    Successful values & 1,239 & 1,239 \\
+    Ordinary rejections & 297 & 297 \\
     \bottomrule
   \end{tabular}
 \end{table}
