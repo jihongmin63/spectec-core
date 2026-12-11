@@ -1,0 +1,57 @@
+{
+  "state": "stopped",
+  "target_symbols": 112,
+  "tools": [
+    "aprove",
+    "natt",
+    "nattpp",
+    "muterm",
+    "nti",
+    "mint"
+  ],
+  "target_pairs": 672,
+  "recorded_pairs": 171,
+  "pending_pairs": 501,
+  "recorded_by_kind": {
+    "relation": 171
+  },
+  "verdicts_by_tool": {
+    "aprove": {
+      "TIMEOUT": 19
+    },
+    "natt": {
+      "TIMEOUT": 38
+    },
+    "nattpp": {},
+    "muterm": {
+      "TIMEOUT": 38
+    },
+    "nti": {
+      "MAYBE": 39
+    },
+    "mint": {
+      "TIMEOUT": 37
+    }
+  },
+  "verdict_totals": {
+    "TIMEOUT": 132,
+    "MAYBE": 39
+  },
+  "unproven_recorded": 171,
+  "resource_limit_recorded": 0,
+  "symbols_with_yes_or_no": [],
+  "comparison_status": {
+    "pending": 501,
+    "same": 171
+  },
+  "changed_transitions": {},
+  "pending_with_resource_limit_attempts": 38,
+  "pending_interrupted_at_stop": [
+    "natt:BlockElementStmtList_ok",
+    "nattpp:BlockElementStmtList_ok",
+    "muterm:BlockElementStmtList_ok",
+    "mint:BlockElementStmtList_ok",
+    "mint:FuncDecl_ok",
+    "aprove:SelectCase_keyset_ok"
+  ]
+}

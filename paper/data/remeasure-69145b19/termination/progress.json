@@ -1,0 +1,269 @@
+{
+  "state": "stopped",
+  "reason": "stop requested",
+  "updated_at": "2026-12-11T10:04:52+09:00",
+  "completed": 171,
+  "total": 672,
+  "remaining": 501,
+  "per_tool": {
+    "aprove": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 19,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 19,
+      "remaining": 93,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 34206.934,
+      "wall_seconds": 34279.3387409444
+    },
+    "natt": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 38,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 38,
+      "remaining": 74,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 68401.542,
+      "wall_seconds": 68553.08990488388
+    },
+    "muterm": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 38,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 38,
+      "remaining": 74,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 68400.903,
+      "wall_seconds": 68605.82196898758
+    },
+    "nti": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 39,
+      "TIMEOUT": 0,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 39,
+      "remaining": 73,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 24.192,
+      "wall_seconds": 233.84026868082583
+    },
+    "mint": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 37,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 37,
+      "remaining": 75,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 66600.87700000001,
+      "wall_seconds": 66750.51825786987
+    },
+    "nattpp": {
+      "YES": 0,
+      "NO": 0,
+      "MAYBE": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 0,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 0,
+      "remaining": 112,
+      "state": "stopped",
+      "symbol": null,
+      "solver_seconds": 0,
+      "wall_seconds": 0
+    }
+  },
+  "slots": {
+    "0": {
+      "slot": 0,
+      "cpus": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "pid": 1488589,
+      "start_ticks": "342283791",
+      "tool": "natt",
+      "index": 45,
+      "symbol": "BlockElementStmtList_ok",
+      "job_id": "attempt-1796950662604283769-45",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:57:42+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1488592,
+      "peak_rss_bytes": 1412816896,
+      "elapsed_seconds": 426.447859083768
+    },
+    "1": {
+      "slot": 1,
+      "cpus": [
+        2,
+        3,
+        18,
+        19
+      ],
+      "pid": 1480448,
+      "start_ticks": "342191689",
+      "tool": "mint",
+      "index": 63,
+      "symbol": "FuncDecl_ok",
+      "job_id": "attempt-1796949741583649775-63",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:42:21+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1480449,
+      "peak_rss_bytes": 889282560,
+      "elapsed_seconds": 1347.4877473469824
+    },
+    "2": {
+      "slot": 2,
+      "cpus": [
+        4,
+        5,
+        20,
+        21
+      ],
+      "pid": 1488021,
+      "start_ticks": "342277484",
+      "tool": "muterm",
+      "index": 45,
+      "symbol": "BlockElementStmtList_ok",
+      "job_id": "attempt-1796950599537316003-45",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:56:39+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1488022,
+      "peak_rss_bytes": 953729024,
+      "elapsed_seconds": 489.5185951027088
+    },
+    "3": {
+      "slot": 3,
+      "cpus": [
+        8,
+        9,
+        24,
+        25
+      ],
+      "pid": 1488682,
+      "start_ticks": "342284492",
+      "tool": "nattpp",
+      "index": 45,
+      "symbol": "BlockElementStmtList_ok",
+      "job_id": "attempt-1796950669615254099-45",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:57:49+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1488683,
+      "peak_rss_bytes": 36572033024,
+      "elapsed_seconds": 419.43691974366084
+    },
+    "4": {
+      "slot": 4,
+      "cpus": [
+        10,
+        11,
+        26,
+        27
+      ],
+      "pid": 1489075,
+      "start_ticks": "342288996",
+      "tool": "aprove",
+      "index": 81,
+      "symbol": "SelectCase_keyset_ok",
+      "job_id": "attempt-1796950714658927677-81",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:58:34+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1489076,
+      "peak_rss_bytes": 11770474496,
+      "elapsed_seconds": 374.39334640512243
+    },
+    "5": {
+      "slot": 5,
+      "cpus": [
+        12,
+        13,
+        28,
+        29
+      ],
+      "pid": 1488610,
+      "start_ticks": "342283991",
+      "tool": "mint",
+      "index": 45,
+      "symbol": "BlockElementStmtList_ok",
+      "job_id": "attempt-1796950664611138784-45",
+      "state": "stopped",
+      "rss_bytes": 0,
+      "started_at": "2026-12-11T09:57:44+09:00",
+      "updated_at": "2026-12-11T10:04:52+09:00",
+      "cli_pid": 1488611,
+      "peak_rss_bytes": 894222336,
+      "elapsed_seconds": 424.4410432893783
+    }
+  },
+  "categories": {
+    "relations": {
+      "total": 606,
+      "completed": 171
+    },
+    "functions": {
+      "total": 66,
+      "completed": 0
+    }
+  },
+  "groups": {
+    "remaining": {
+      "total": 672,
+      "completed": 171
+    },
+    "reruns": {
+      "total": 0,
+      "completed": 0
+    }
+  },
+  "queued": {
+    "reruns": 0,
+    "remaining": 495
+  },
+  "set_aside": [],
+  "last_result_at": "2026-12-11T09:58:34+09:00",
+  "deadline_at": "2026-12-17T20:10:11+09:00",
+  "timeout_seconds": 1800,
+  "supervisor_pid": 1030761
+}

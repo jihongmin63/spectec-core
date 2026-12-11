@@ -1,0 +1,29 @@
+P4 종료성 30분 재측정 (69145b19 분석 입력 변경 112심볼 × 6도구, CPU 슬롯 공용 배치)
+갱신: 2026-12-11T10:04:52+09:00
+상태: stopped
+결과 기록: 171 / 672
+마지막 결과: 2026-12-11T09:58:34+09:00
+마감: 2026-12-17T20:10:11+09:00
+solver 제한: 1800초; 전처리 포함 외부 제한: 2400초
+남은 측정: 171 / 672 (대기 495)
+재측정: 0 / 0 (대기 0)
+relation: 171 / 606
+function: 0 / 66
+slot 0 [0, 1, 16, 17]: stopped
+slot 1 [2, 3, 18, 19]: stopped
+slot 2 [4, 5, 20, 21]: stopped
+slot 3 [8, 9, 24, 25]: stopped
+slot 4 [10, 11, 26, 27]: stopped
+slot 5 [12, 13, 28, 29]: stopped
+RESOURCE_LIMIT: 가장 큰 작업으로서 메모리 감시에 걸려 재시도 후에도 중단된 검사; 도구의 판정이 아님.
+TIMEOUT/MAYBE는 미증명. RSS는 표본 합이며 공유 페이지 중복 가능.
+원본: tools/<tool>/jobs/<index>/result.json 및 attempt-*/raw.tsv, 로그, proofs.
+
+tool	state	completed	remaining	YES	NO	MAYBE	TIMEOUT	ERROR	DEGENERATE	RESOURCE_LIMIT	HARNESS_TIMEOUT	symbol
+aprove	stopped	19	93	0	0	0	19	0	0	0	0	None
+natt	stopped	38	74	0	0	0	38	0	0	0	0	None
+muterm	stopped	38	74	0	0	0	38	0	0	0	0	None
+nti	stopped	39	73	0	0	39	0	0	0	0	0	None
+mint	stopped	37	75	0	0	0	37	0	0	0	0	None
+nattpp	stopped	0	112	0	0	0	0	0	0	0	0	None
+stop requested
