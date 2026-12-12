@@ -185,30 +185,71 @@ let step_tl (id : string) : string = id ^ "__tl"
 let elem_renaming (ids : string list) : (string * R.term) list =
   List.map (fun id -> (id, var_t (step_hd id))) ids
 
-(* The same per-step renaming, but at the IL level and capture-aware: a
-   structured nested [IterE]/[IterPr] that re-binds one of [ids] carries its own
-   iteration over the full stream, so the per-step element must not be pushed
-   inside it. A bare iterated variable `x*`/`x?` is the element-list itself, so
-   it is renamed like a plain occurrence. Used in place of [elem_renaming] +
-   [R.subst] where the body may contain such a re-binding. *)
-let rec rename_step_exp (ids : string list) (e : exp) : exp =
+(* The variables one step of an iteration renames: each co-iterated id in [ids]
+   with the dimension of its per-step element ([iters] of its iterexp entry). *)
+let step_dims (vars : var list) (ids : string list) : (string * iter list) list
+    =
+  List.filter_map
+    (fun ({ varid; iters; _ } : var) ->
+      if List.mem varid.it ids then Some (varid.it, iters) else None)
+    vars
+
+(* Whether a nested iteration's binder [v] (iterating with [iter]) draws from the
+   per-step element of dimension [dims]: its source dimension is the element's.
+   A binder that instead draws from the full stream re-iterates it. *)
+let iterates_element (dims : iter list) (iter : iter) (v : var) : bool =
+  v.iters @ [ iter ] = dims
+
+(* The stepped variables inside a structured nested iteration [(iter, vars)]:
+   one the nesting does not re-bind stays stepped at its dimension; one it
+   re-binds from the per-step element stays stepped at the nested element's
+   dimension (its occurrences inside denote that element's elements); one it
+   re-binds from the full stream carries its own iteration and is dropped. *)
+let steps_inside (steps : (string * iter list) list) (iter : iter)
+    (vars : var list) : (string * iter list) list =
+  List.filter_map
+    (fun (id, dims) ->
+      match List.find_opt (fun ({ varid; _ } : var) -> varid.it = id) vars with
+      | None -> Some (id, dims)
+      | Some v when iterates_element dims iter v -> Some (id, v.iters)
+      | Some _ -> None)
+    steps
+
+(* A nested binder that draws from the per-step element names that element. *)
+let rename_step_binders (steps : (string * iter list) list) (iter : iter)
+    (vars : var list) : var list =
+  List.map
+    (fun ({ varid; _ } as v : var) ->
+      match List.assoc_opt varid.it steps with
+      | Some dims when iterates_element dims iter v ->
+          { v with varid = { varid with it = step_hd varid.it } }
+      | _ -> v)
+    vars
+
+(* The same per-step renaming, but at the IL level and capture-aware. A
+   structured nested [IterE]/[IterPr] that re-binds a stepped variable either
+   iterates the per-step element (a variable of depth > 1, e.g. `x*` inside an
+   iteration over `x**`), so its binder and body are renamed to the element, or
+   carries its own iteration over the full stream, so the per-step element must
+   not be pushed inside it ([steps_inside]). A bare iterated variable `x*`/`x?`
+   is the element-list itself, so it is renamed like a plain occurrence. Used in
+   place of [elem_renaming] + [R.subst] where the body may contain such a
+   re-binding. [steps] pairs each stepped id with its element dimension
+   ([step_dims]). *)
+let rec rename_step_exp (steps : (string * iter list) list) (e : exp) : exp =
   match e.it with
-  | VarE id when List.mem id.it ids ->
+  | VarE id when List.mem_assoc id.it steps ->
       { e with it = VarE { id with it = step_hd id.it } }
   | IterE (({ it = VarE _; _ } as v), ie) ->
-      { e with it = IterE (rename_step_exp ids v, ie) }
-  | IterE (body, ((_, vars) as ie)) ->
-      let inner_ids =
-        List.filter
-          (fun x ->
-            not (List.exists (fun ({ varid; _ } : var) -> varid.it = x) vars))
-          ids
-      in
-      { e with it = IterE (rename_step_exp inner_ids body, ie) }
-  | _ -> { e with it = Exp_map.map_subexps (rename_step_exp ids) e.it }
+      { e with it = IterE (rename_step_exp steps v, ie) }
+  | IterE (body, (iter, vars)) ->
+      let body = rename_step_exp (steps_inside steps iter vars) body in
+      { e with it = IterE (body, (iter, rename_step_binders steps iter vars)) }
+  | _ -> { e with it = Exp_map.map_subexps (rename_step_exp steps) e.it }
 
-let rec rename_step_prem (ids : string list) (prem : prem) : prem =
-  let s = rename_step_exp ids in
+let rec rename_step_prem (steps : (string * iter list) list) (prem : prem) :
+    prem =
+  let s = rename_step_exp steps in
   let it =
     match prem.it with
     | RelPr { relid; notexp } -> RelPr { relid; notexp = Mixfix.map s notexp }
@@ -217,14 +258,15 @@ let rec rename_step_prem (ids : string list) (prem : prem) : prem =
         RelAssertPr { call = { relid; notexp = Mixfix.map s notexp }; expect }
     | LetPr (l, r) -> LetPr (s l, s r)
     | IterPr (nested, ie) ->
-        let _, vars = iterexp_of_iterinstr ie in
-        let inner_ids =
-          List.filter
-            (fun x ->
-              not (List.exists (fun ({ varid; _ } : var) -> varid.it = x) vars))
-            ids
-        in
-        IterPr (rename_step_prem inner_ids nested, ie)
+        let iter, vars = iterexp_of_iterinstr ie in
+        let rename = rename_step_binders steps iter in
+        IterPr
+          ( rename_step_prem (steps_inside steps iter vars) nested,
+            {
+              ie with
+              vars_input = rename ie.vars_input;
+              vars_output = rename ie.vars_output;
+            } )
     | DebugPr e -> DebugPr (s e)
     | ElsePr -> ElsePr
   in
@@ -233,13 +275,15 @@ let rec rename_step_prem (ids : string list) (prem : prem) : prem =
 (* The variables a helper for [IterPr (inner, (_, vars))] receives as captured
    constants: [inner]'s free non-co-iterated variables ([captured_fvs]) plus any
    iteration-guiding [bound_ids] that [inner] also uses at full-stream depth (one
-   re-bound by a structured nested iteration). Only [bound_ids] (the inputs)
-   qualify -- a binding (output) is produced, never read as a full stream. *)
+   re-bound from the full stream by a structured nested iteration; a re-binding
+   from the per-step element is renamed to it instead). Only [bound_ids] (the
+   inputs) qualify -- a binding (output) is produced, never read as a full
+   stream. *)
 let iter_captured (inner : prem) (vars : var list) (bound_ids : string list) :
     string list =
   let base = captured_fvs (Lang.Al.Free.free_prem inner) vars in
   let stepped_free =
-    Lang.Al.Free.free_prem (rename_step_prem bound_ids inner)
+    Lang.Al.Free.free_prem (rename_step_prem (step_dims vars bound_ids) inner)
   in
   let rebound =
     List.filter
@@ -255,7 +299,9 @@ let iter_captured (inner : prem) (vars : var list) (bound_ids : string list) :
 let iter_captured_exp (body : exp) (vars : var list) (ids : string list) :
     string list =
   let base = captured_fvs (Lang.Il.Free.free_exp body) vars in
-  let stepped_free = Lang.Il.Free.free_exp (rename_step_exp ids body) in
+  let stepped_free =
+    Lang.Il.Free.free_exp (rename_step_exp (step_dims vars ids) body)
+  in
   let rebound =
     List.filter
       (fun id -> IdSet.mem (id $ Common.Location.Unknown) stepped_free)
@@ -590,7 +636,9 @@ let iter_map_def ~scalars (ctx : iter_ctx option) (e : exp) :
       let spines = spines_of_ids ctx ids in
       let sym = iter_map_sym body iter spines in
       let fv_terms = List.map var_t fvs in
-      let body_elem = term_of_exp ~scalars (rename_step_exp ids body) in
+      let body_elem =
+        term_of_exp ~scalars (rename_step_exp (step_dims vars ids) body)
+      in
       let base_args, step_args, rec_args =
         spine_forms iter fv_terms (elem_pat_of_binder ~scalars) spines
       in
@@ -1330,7 +1378,7 @@ let iterpr_defs ~scalars (orig : spec) (ctx : iter_ctx option) (prem : prem) :
          element the collecting helper returns.  Stepping a binding here leaves
          a structured inner binder at its original name but makes [elem] below
          ask for a synthetic [b__hd] that no condition binds. *)
-      let inner_stepped = rename_step_prem bound_ids inner in
+      let inner_stepped = rename_step_prem (step_dims vars bound_ids) inner in
       let conds = conds_of_prem ~scalars orig (fresh_binder ()) inner_stepped in
       let spines = spines_of_ids ctx bound_ids in
       let base_args, step_args, rec_args =
@@ -1488,16 +1536,28 @@ let blocks_of_def (def : def) : (exp list * exp list * prem list) list =
 let iter_helper_defs ~scalars (spec : spec) : R.rule list =
   let defs = Helper_defs.create 32 in
   let add (sym, rules) = Helper_defs.add defs sym rules in
+  (* A helper's nested iterations are compiled from its STEPPED body, so they
+     are visited there: a nested binder renamed to the per-step element changes
+     the nested helper's symbol. *)
   let rec visit_exp ctx (e : exp) =
     (match iter_map_def ~scalars ctx e with Some d -> add d | None -> ());
     List.iter add (iter_proj_defs ~scalars e);
-    List.iter (visit_exp ctx) (Exp_map.subexps e.it)
+    let children =
+      match e.it with
+      | IterE ({ it = VarE _; _ }, _) -> Exp_map.subexps e.it
+      | IterE (body, (_, vars)) ->
+          [ rename_step_exp (step_dims vars (iter_var_ids vars)) body ]
+      | _ -> Exp_map.subexps e.it
+    in
+    List.iter (visit_exp ctx) children
   in
   let rec visit_prem ctx (p : prem) =
     match p.it with
-    | IterPr (inner, _) ->
+    | IterPr (inner, iterinstr) ->
         List.iter add (iterpr_defs ~scalars spec ctx p);
-        visit_prem None inner
+        let _, vars = iterexp_of_iterinstr iterinstr in
+        let bound_ids, _ = iter_split spec inner vars in
+        visit_prem None (rename_step_prem (step_dims vars bound_ids) inner)
     | _ -> List.iter (visit_exp ctx) (Exp_map.exps_of_prem p)
   in
   List.iter
