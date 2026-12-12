@@ -36,6 +36,16 @@ termination~\cite{duran2012churchrosser}.
 % eval/sweeps/capture_mfe.py), started 2026-12-10 16:27 KST on the same
 % server as the termination sweep, from the AL build of 289174eb; its 1,020
 % recorded slice digests equal the 289174eb analysis slices byte for byte.
+% MFE matching conditions (2026-12-12, user decision): 289174eb's to_mfe printed
+% a condition whose pattern binds a new variable as `s = t`; Maude warns "used
+% before it is bound" (259 of the sweep's 828 checks, 109 of them YES) and the
+% module is not admissible, which CRC assumes. new-rewrite 634eece0 prints it
+% as `t := s`. Its MFE input equals the recorded one for 377 checks and differs
+% for 451, each by exactly that rewrite (sweeps/confluence-matching-fix/feeddiff).
+% The 451 are rerun with 634eece0 after termination part B
+% (sweeps/confluence-matching-fix); reported confluence outcomes = those 451 +
+% the 377 unchanged checks of the 12/10 sweep. The paper treats this as a
+% translator fix and does not discuss it.
 % Stage 1 cleanup (new-rewrite 3f74e76f: CLI regrouped as rewrite emit/run
 % and verify slice/confluence/termination, unused ITRS/TRS-explorer/
 % structural-run code removed) leaves output unchanged: over the 103 files,
@@ -78,6 +88,11 @@ definition will remain separate or be grouped into one reporting unit.}
 % AProVE 8b9ee0c9255c, NaTT da1e2caa3e7f, NaTT++ c2c3038abb21,
 % Mint 36a41d3203c8, MU-TERM a588ed234471, NTI e62e51055a60,
 % Maude 3.5.1 9dd4044e6939, MFE CRC (crchc3u.maude) 02b42f666f3b.
+% Confluence uses the same build: the 24 Maude 3.5.1 / Full Maude 3.5.1a /
+% MFE 3.0 files hashed in
+% sweeps/confluence-direct-30m-20261210-155810/manifest.json carry these
+% prefixes and re-hashed unchanged on 2026-12-12; the 451-check rerun uses the
+% same files.
 Termination and confluence sweeps analyze the same 103-file P4
 specification on the same server, one after the other (with termination
 run on the frozen pre-AL translator build whose exported TRSs match the
@@ -127,8 +142,7 @@ per definition).
   \small
   \caption{Checkers and experimental parameters. Exact executable
     versions and SHA-256 manifests are archived in the replication
-    package. \protect\pending{Confirm Maude/MFE build identity against
-    the confluence server manifest.}}
+    package.}
   \label{tab:checker-versions}
   \begin{tabular}{@{}llll@{}}
     \toprule
@@ -279,12 +293,11 @@ on their order-sorted CTRS slices.
 Deduplicating byte-identical slices collapses the 1,020 definitions into
 \pending{count} distinct checks, with the largest equivalence class
 containing \pending{count} definitions.
-\pending{Run dates, completion status, server hardware/concurrency,
-memory-monitor stops, and how a \texttt{YES} accompanied by MFE warnings
-is classified.}
-% SOURCE (to fill): confluence re-run snapshot captured by
-% paper/scripts/capture_confluence.py --run
-% sweeps/confluence-direct-30m-20261210-155810.
+\pending{Run dates, completion status, and memory-monitor stops.}
+% SOURCE (to fill): snapshot of the 12/10 sweep
+% (sweeps/confluence-direct-30m-20261210-155810, 377 checks with unchanged MFE
+% input) and the 451-check rerun with 634eece0 (sweeps/confluence-matching-fix),
+% captured by paper/scripts/capture_confluence.py.
 
 Figure~\ref{fig:confluence-outcomes} summarizes CRC outcomes across the
 full population of functions and relations.
