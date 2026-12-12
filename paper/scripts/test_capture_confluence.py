@@ -124,6 +124,30 @@ class CaptureConfluenceTest(unittest.TestCase):
         self.assertEqual(summary['kinds']['function']['yes_with_termination_yes'], 1)
         self.assertIn(r'\def\crcfunctiontotal{3}', (out / 'outcome-data.tex').read_text())
 
+    def test_resource_limit_job_has_no_cli_rows(self):
+        index = 1  # '$h', running in the fabricated run: record it as stopped by the memory monitor
+        attempt = self.run_dir / f'tools/mfe/jobs/{index:04d}/attempt-2'
+        attempt.mkdir(parents=True)
+        (attempt / 'confluence.tsv').write_text('')
+        (attempt / 'resource-limit.json').write_text('{}')
+        finished = '2026-12-10T17:00:00+09:00'
+        (attempt.parent / 'result.json').write_text(json.dumps(dict(
+            symbol='$h', verdict='RESOURCE_LIMIT', finished_at=finished,
+            attempt=str(attempt.relative_to(self.run_dir)), stats='-')))
+        with (self.run_dir / 'results.tsv').open('a') as stream:
+            stream.write(f'$h\tmfe\tRESOURCE_LIMIT\tNone\t13.0\t1\t{finished}\t0\n')
+        progress = json.loads((self.run_dir / 'progress.json').read_text())
+        progress.update(completed=3, slots={})
+        progress['per_tool']['mfe']['RESOURCE_LIMIT'] = 1
+        (self.run_dir / 'progress.json').write_text(json.dumps(progress))
+        out = self.capture(self.tmp / 'snapshot')
+        jobs = {j['representative']: j for j in render.read_tsv(out / 'jobs.tsv')}
+        self.assertEqual((jobs['$h']['verdict'], jobs['$h']['normalized'], jobs['$h']['chc']),
+                         ('RESOURCE_LIMIT', '-', '-'))
+        (attempt / 'resource-limit.json').unlink()
+        with self.assertRaises(AssertionError):
+            self.capture(self.tmp / 'snapshot-without-monitor-record')
+
     def test_direct_run_rejects_a_normalized_verdict(self):
         result = self.run_dir / 'tools/mfe/jobs/0000/result.json'
         record = json.loads(result.read_text())

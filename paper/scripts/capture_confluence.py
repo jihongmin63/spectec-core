@@ -111,6 +111,11 @@ def job_record(run, index, row, members):
     result = json.loads((run / f'tools/{TOOL}/jobs/{index:04d}/result.json').read_text())
     assert (result['symbol'], result['verdict'], result['finished_at']) == \
         (row['symbol'], row['verdict'], row['finished_at']), row
+    if row['verdict'] == 'RESOURCE_LIMIT':
+        # The memory monitor stopped the check: the CLI wrote no rows, and the
+        # monitor's reason sits beside them. Not a checker verdict.
+        assert result['stats'] == '-' and (run / result['attempt'] / 'resource-limit.json').exists(), row
+        return dict(normalized='-', chc='-', members=str(len(members)))
     stats = dict(field.split('=', 1) for field in result['stats'].split())
     assert int(stats['members']) == len(members)
     cli = [line.split('\t') for line in
