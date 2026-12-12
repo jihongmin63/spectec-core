@@ -427,6 +427,33 @@ let () =
     | _ -> false)
 
 (* ------------------------------------------------------------------------- *)
+(* To_mfe.string_of_conds: a pattern binding a new variable is a matching
+   condition; a condition binding nothing stays an equation. *)
+
+let () =
+  let rec print = function
+    | R.Var v -> v
+    | R.App (f, []) -> f
+    | R.App (f, args) -> f ^ "(" ^ String.concat ", " (List.map print args) ^ ")"
+  in
+  let conds = Rewrite.To_mfe.string_of_conds print in
+  let v x = R.Var x and app f args = R.App (f, args) in
+  check_str "to_mfe/fresh-pattern-binds"
+    (conds ~bound:[ "EC" ]
+       [ (app "frames" [ v "EC" ], v "F");
+         (app "match-cons" [ v "F" ], app "true" []);
+         (v "F", app "cons" [ v "H"; v "T" ]) ])
+    "F := frames(EC) /\\ match-cons(F) = true /\\ cons(H, T) := F";
+  check_str "to_mfe/bound-pattern-stays-equational"
+    (conds ~bound:[ "X"; "Y" ] [ (app "f" [ v "X" ], v "Y") ])
+    "f(X) = Y";
+  check_str "to_mfe/later-condition-sees-the-binding"
+    (conds ~bound:[ "X" ]
+       [ (app "f" [ v "X" ], app "pair" [ v "A"; v "B" ]);
+         (app "g" [ v "A" ], v "B") ])
+    "pair(A, B) := f(X) /\\ g(A) = B"
+
+(* ------------------------------------------------------------------------- *)
 (* Mfe.upgrade: YES transfers up, nothing else ever changes. *)
 
 let () =

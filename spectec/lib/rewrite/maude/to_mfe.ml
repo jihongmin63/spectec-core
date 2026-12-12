@@ -21,24 +21,38 @@ module MS = Maude_sorts
       [false]) are declared instead of the native [nat]/[int]/[bool]/[txt]
       wrappers, and nothing is imported ([set include BOOL off .] so the
       module's own [true]/[false]/[and]/[not] stand);
-    - conditions stay in the CTRS join form [s = t] in source order -- which
-      {!Crc_surface.order_conds} has normalized to binding order, so a
-      condition's evaluated side only uses variables an earlier pattern bound
-      (the MFE analyses the equations; it does not need {!To_maude}'s [:=]/[=>]
-      operational scheduling, [isStuckHead] guards, delegation equations, or
-      owise totalization);
+    - conditions keep the order {!Crc_surface.order_conds} gave them (binding
+      order, so a condition's evaluated side only uses variables an earlier
+      pattern bound); a condition whose pattern binds a new variable is printed
+      as the matching condition [t := s], every other one as [s = t] (the MFE
+      analyses the equations; it does not need {!To_maude}'s [=>] scheduling,
+      [isStuckHead] guards, delegation equations, or owise totalization);
     - the module is wrapped in Full-Maude [(mod ... endm)] parens. *)
 
 let buf_line b s =
   Buffer.add_string b s;
   Buffer.add_char b '\n'
 
-(* One CTRS join condition [s = t], both sides printed with on-the-fly sorts. *)
-let string_of_cond vs ((l, r) : R.cond) : string =
-  MS.print_term Structural vs l ^ " = " ^ MS.print_term Structural vs r
-
-let string_of_conds vs (conds : R.cond list) : string =
-  String.concat " /\\ " (List.map (string_of_cond vs) conds)
+(* A rule's conditions [s = t] ([s] evaluated, [t] the pattern), in the binding
+   order {!Crc_surface.order_conds} gave them. A pattern holding a variable not
+   bound yet -- by the lhs ([bound]) or an earlier pattern -- is printed as the
+   matching condition [t := s]: written [s = t] it uses that variable before
+   binding it, which Maude reports ("variable ... is used before it is bound")
+   and which takes the module out of the admissible class the CRC assumes. A
+   pattern with no new variable stays an equational condition [s = t]. *)
+let string_of_conds (print : R.term -> string) ~(bound : string list)
+    (conds : R.cond list) : string =
+  let _, parts =
+    List.fold_left
+      (fun (bound, parts) (s, t) ->
+        let fresh =
+          List.filter (fun v -> not (List.mem v bound)) (R.vars_of_term t)
+        in
+        if fresh = [] then (bound, (print s ^ " = " ^ print t) :: parts)
+        else (fresh @ bound, (print t ^ " := " ^ print s) :: parts))
+      (bound, []) conds
+  in
+  String.concat " /\\ " (List.rev parts)
 
 (* One rule as [eq]/[ceq] -- the analysis surface is purely equational (every
    SpecTecx relation is input-moded, hence functional). [owise] renders
@@ -51,7 +65,11 @@ let print_rule vs (r : R.rule) : string =
   let head = kw ^ " " ^ lhs ^ " = " ^ rhs in
   match r.R.conds with
   | [] -> head ^ attr ^ " ."
-  | cs -> head ^ " if " ^ string_of_conds vs cs ^ attr ^ " ."
+  | cs ->
+      head ^ " if "
+      ^ string_of_conds (MS.print_term Structural vs)
+          ~bound:(R.vars_of_term r.R.lhs) cs
+      ^ attr ^ " ."
 
 (* Signature pruning: keep only the ops the rules apply, the sorts those ops
    and the rules' variable annotations name, and every sort on a subsort path

@@ -25,3 +25,15 @@ val module_of_system :
   Lang.Al.spec ->
   Rewrite_system.t ->
   string
+
+(** [string_of_conds print ~bound conds] renders a rule's conditions, each
+    [(s, t)] with [s] evaluated and [t] the pattern, in binding order. A pattern
+    holding a variable not in [bound] (the lhs variables) and bound by no earlier
+    pattern becomes the matching condition [t := s]; any other condition stays
+    [s = t]. Without this, Maude reports the variable as used before it is
+    bound, and the module falls outside the admissible class the CRC assumes. *)
+val string_of_conds :
+  (Rewrite_system.term -> string) ->
+  bound:string list ->
+  Rewrite_system.cond list ->
+  string
