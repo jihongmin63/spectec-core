@@ -1,0 +1,25 @@
+{
+  "source_tag": "ver.2.3.3",
+  "source_commit": "777ebc52e46a8d1a9e70a843196fdc94737e0a97",
+  "sources": [
+    {
+      "name": "natt",
+      "url": "https://codeload.github.com/AkihisaYamada/natt/tar.gz/777ebc52e46a8d1a9e70a843196fdc94737e0a97",
+      "sha256": "d08129f0212218fc6fddd30991a24c2daed0743d5a964881f4f6b2a737df0591",
+      "path": "/root/spectec-core/spectec/tools/termination/.cache/natt-source/natt-777ebc52e46a8d1a9e70a843196fdc94737e0a97"
+    },
+    {
+      "name": "ocamlgraph",
+      "url": "https://github.com/backtracking/ocamlgraph/releases/download/2.2.0/ocamlgraph-2.2.0.tbz",
+      "sha256": "b0956210863cc24f480203ba3c2ef06dfae5579536a05744364e7de58822b230",
+      "path": "/root/spectec-core/spectec/tools/termination/.cache/natt-source/ocamlgraph-2.2.0"
+    },
+    {
+      "name": "xml-light",
+      "url": "https://github.com/ncannasse/xml-light/releases/download/2.5/xml-light-2.5.tbz",
+      "sha256": "f58c2b3db70ad1ba080b0d306ae32f82ccbb95dabb92c599cdc467d1e44e003d",
+      "path": "/root/spectec-core/spectec/tools/termination/.cache/natt-source/xml-light-2.5"
+    }
+  ],
+  "compiler": "OCaml 5.1.1"
+}

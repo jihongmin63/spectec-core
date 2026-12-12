@@ -1,0 +1,12 @@
+{
+  "pid": 1619137,
+  "started_at": "2026-12-12T07:29:48+09:00",
+  "deadline_at": "2026-12-19T07:29:48+09:00",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/code/termination_full.py",
+    "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554"
+  ],
+  "source_run": "/root/spectec-core/sweeps/remeasure-69145b19/source-112-unstarted"
+}

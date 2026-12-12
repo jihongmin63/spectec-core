@@ -1,0 +1,11 @@
+{
+  "pid": 1225565,
+  "started_at": "2026-12-10T16:27:32+09:00",
+  "deadline_at": "2026-12-24T16:27:32+09:00",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/code/termination_full.py",
+    "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810"
+  ]
+}

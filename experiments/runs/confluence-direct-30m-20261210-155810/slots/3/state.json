@@ -1,0 +1,22 @@
+{
+  "slot": 3,
+  "cpus": [
+    8,
+    9,
+    24,
+    25
+  ],
+  "pid": 1618607,
+  "start_ticks": "349490294",
+  "tool": "mfe",
+  "index": 408,
+  "symbol": "$add_typeParameters_t",
+  "job_id": "attempt-1797022727298215207-408",
+  "state": "resource_limit",
+  "rss_bytes": 0,
+  "started_at": "2026-12-12T05:58:47+09:00",
+  "updated_at": "2026-12-12T05:59:59+09:00",
+  "cli_pid": 1618608,
+  "peak_rss_bytes": 79126941696,
+  "elapsed_seconds": 69.34741296898574
+}

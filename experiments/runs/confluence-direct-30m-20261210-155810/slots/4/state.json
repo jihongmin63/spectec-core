@@ -1,0 +1,43 @@
+{
+  "slot": 4,
+  "cpus": [
+    10,
+    11,
+    26,
+    27
+  ],
+  "pid": 1618509,
+  "start_ticks": "349376779",
+  "tool": "mfe",
+  "index": 581,
+  "symbol": "$nestable_headerStack",
+  "job_id": "attempt-1797021592149035418-581",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-12T05:39:52+09:00",
+  "updated_at": "2026-12-12T06:09:55+09:00",
+  "cli_pid": 1618510,
+  "peak_rss_bytes": 1844256768,
+  "elapsed_seconds": 1802.0004804739729,
+  "last_result": {
+    "symbol": "$nestable_headerStack",
+    "tool": "mfe",
+    "verdict": "TIMEOUT",
+    "stats": "normalized=- chc=TIMEOUT members=1",
+    "seconds": 1801.1,
+    "detail": "",
+    "wall_seconds": 1803.005263874773,
+    "peak_rss_bytes": 1844256768,
+    "started_at": "2026-12-12T05:39:52+09:00",
+    "finished_at": "2026-12-12T06:09:55+09:00",
+    "exit_code": 1,
+    "attempt": "tools/mfe/jobs/0581/attempt-1797021592149035418",
+    "slot": 4,
+    "cpus": [
+      10,
+      11,
+      26,
+      27
+    ]
+  }
+}

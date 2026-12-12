@@ -1,0 +1,23 @@
+P4 합류성(MFE CRC+ChC) 30분 전수 측정 (CPU 슬롯 공용 배치, 같은 슬라이스는 한 작업)
+갱신: 2026-12-12T07:25:04+09:00
+상태: complete
+결과 기록: 828 / 828
+마지막 결과: 2026-12-12T07:25:03+09:00
+마감: 2026-12-24T16:27:32+09:00
+검사당 1800초(+Full Maude 적재 240초), 정규화 재시도 없음(--no-normalize), 원시 MFE 입출력 보존; 작업 외부 제한 2400초
+남은 측정: 828 / 828 (대기 0)
+재측정: 0 / 0 (대기 0)
+relation: 100 / 100
+function: 728 / 728
+slot 0 [0, 1, 16, 17]: resource_limit
+slot 1 [2, 3, 18, 19]: finished
+slot 2 [4, 5, 20, 21]: finished
+slot 3 [8, 9, 24, 25]: resource_limit
+slot 4 [10, 11, 26, 27]: finished
+slot 5 [12, 13, 28, 29]: finished
+RESOURCE_LIMIT: 가장 큰 작업으로서 메모리 감시에 걸려 재시도 후에도 중단된 검사; 도구의 판정이 아님.
+TIMEOUT/MAYBE는 미증명. RSS는 표본 합이며 공유 페이지 중복 가능.
+원본: tools/<tool>/jobs/<index>/result.json 및 attempt-*/raw.tsv, 로그, proofs.
+
+tool	state	completed	remaining	YES	NO	MAYBE	TIMEOUT	ERROR	DEGENERATE	RESOURCE_LIMIT	HARNESS_TIMEOUT	symbol
+mfe	complete	828	0	380	0	17	426	0	0	5	0	None

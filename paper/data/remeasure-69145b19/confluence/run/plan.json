@@ -1,0 +1,512 @@
+{
+  "memory_mode": "system_watchdog",
+  "memory_max_bytes": null,
+  "memory_guard": {
+    "cgroup_reserve_bytes": 12884901888,
+    "host_reserve_bytes": 8589934592
+  },
+  "memory_estimate": {
+    "quantile": 0.5,
+    "min_samples": 8,
+    "default_bytes": 4294967296,
+    "fallback_cap_bytes": 8589934592,
+    "rerun_factor": 1.25,
+    "size_buckets": [
+      0,
+      100,
+      1000,
+      3000,
+      10000,
+      20000
+    ],
+    "resource_retries": 1,
+    "rerun_slots": 1,
+    "refresh_seconds": 300,
+    "preempt_margin_bytes": 2147483648
+  },
+  "max_parallel": 6,
+  "monitor_cpus": [
+    6,
+    7,
+    14,
+    15,
+    22,
+    23,
+    30,
+    31
+  ],
+  "poll_seconds": 1,
+  "publish_seconds": 15,
+  "slots": [
+    [
+      0,
+      1,
+      16,
+      17
+    ],
+    [
+      2,
+      3,
+      18,
+      19
+    ],
+    [
+      4,
+      5,
+      20,
+      21
+    ],
+    [
+      8,
+      9,
+      24,
+      25
+    ],
+    [
+      10,
+      11,
+      26,
+      27
+    ],
+    [
+      12,
+      13,
+      28,
+      29
+    ]
+  ],
+  "max_job_restarts": 3,
+  "topology": {
+    "0": {
+      "siblings": [
+        0,
+        16
+      ],
+      "l3": "0"
+    },
+    "1": {
+      "siblings": [
+        1,
+        17
+      ],
+      "l3": "0"
+    },
+    "2": {
+      "siblings": [
+        2,
+        18
+      ],
+      "l3": "0"
+    },
+    "3": {
+      "siblings": [
+        3,
+        19
+      ],
+      "l3": "0"
+    },
+    "4": {
+      "siblings": [
+        4,
+        20
+      ],
+      "l3": "0"
+    },
+    "5": {
+      "siblings": [
+        5,
+        21
+      ],
+      "l3": "0"
+    },
+    "6": {
+      "siblings": [
+        6,
+        22
+      ],
+      "l3": "0"
+    },
+    "7": {
+      "siblings": [
+        7,
+        23
+      ],
+      "l3": "0"
+    },
+    "8": {
+      "siblings": [
+        8,
+        24
+      ],
+      "l3": "1"
+    },
+    "9": {
+      "siblings": [
+        9,
+        25
+      ],
+      "l3": "1"
+    },
+    "10": {
+      "siblings": [
+        10,
+        26
+      ],
+      "l3": "1"
+    },
+    "11": {
+      "siblings": [
+        11,
+        27
+      ],
+      "l3": "1"
+    },
+    "12": {
+      "siblings": [
+        12,
+        28
+      ],
+      "l3": "1"
+    },
+    "13": {
+      "siblings": [
+        13,
+        29
+      ],
+      "l3": "1"
+    },
+    "14": {
+      "siblings": [
+        14,
+        30
+      ],
+      "l3": "1"
+    },
+    "15": {
+      "siblings": [
+        15,
+        31
+      ],
+      "l3": "1"
+    },
+    "16": {
+      "siblings": [
+        0,
+        16
+      ],
+      "l3": "0"
+    },
+    "17": {
+      "siblings": [
+        1,
+        17
+      ],
+      "l3": "0"
+    },
+    "18": {
+      "siblings": [
+        2,
+        18
+      ],
+      "l3": "0"
+    },
+    "19": {
+      "siblings": [
+        3,
+        19
+      ],
+      "l3": "0"
+    },
+    "20": {
+      "siblings": [
+        4,
+        20
+      ],
+      "l3": "0"
+    },
+    "21": {
+      "siblings": [
+        5,
+        21
+      ],
+      "l3": "0"
+    },
+    "22": {
+      "siblings": [
+        6,
+        22
+      ],
+      "l3": "0"
+    },
+    "23": {
+      "siblings": [
+        7,
+        23
+      ],
+      "l3": "0"
+    },
+    "24": {
+      "siblings": [
+        8,
+        24
+      ],
+      "l3": "1"
+    },
+    "25": {
+      "siblings": [
+        9,
+        25
+      ],
+      "l3": "1"
+    },
+    "26": {
+      "siblings": [
+        10,
+        26
+      ],
+      "l3": "1"
+    },
+    "27": {
+      "siblings": [
+        11,
+        27
+      ],
+      "l3": "1"
+    },
+    "28": {
+      "siblings": [
+        12,
+        28
+      ],
+      "l3": "1"
+    },
+    "29": {
+      "siblings": [
+        13,
+        29
+      ],
+      "l3": "1"
+    },
+    "30": {
+      "siblings": [
+        14,
+        30
+      ],
+      "l3": "1"
+    },
+    "31": {
+      "siblings": [
+        15,
+        31
+      ],
+      "l3": "1"
+    }
+  },
+  "symbols": [
+    "Cast_impl",
+    "Cast_expl",
+    "ArgumentList_ok",
+    "ConstDecl_ok",
+    "Enum_serializable_field_ok",
+    "TableEntry_priority_ok",
+    "Enum_serializable_fields_ok",
+    "Parameter_ok",
+    "Enum_serializable_fieldList_ok",
+    "Parameters_ok",
+    "ParameterList_ok",
+    "CallableTarget_lvalue_ok",
+    "ConstructorParameterListOpt_ok",
+    "ExternMethod_ok",
+    "VarDecl_ok",
+    "Call_action_default_ok",
+    "Call_action_partial_ok",
+    "ExternConstructor_ok",
+    "TableEntry_action_ok",
+    "TableDefaultAction_ok",
+    "TableAction_ok",
+    "TableActions_ok",
+    "SwitchLabel_general_ok",
+    "InstDecl_non_objectInitializer_ok",
+    "TableKey_ok",
+    "TableKeys_ok",
+    "ForCollectionExpr_ok",
+    "BlockElementStmtList_ok",
+    "FuncDecl_ok",
+    "ParserBlockElementStmtList_ok",
+    "ActionDecl_ok",
+    "SelectCase_keyset_simple_ok",
+    "TableEntry_keyset_simple_ok",
+    "TableEntry_keysets_simple_ok",
+    "InstDecl_objectInitializer_ok",
+    "ParserLocalDecl_ok",
+    "ParserLocalDecls_ok",
+    "ParserLocalDeclList_ok",
+    "SelectCase_keyset_ok",
+    "SelectCase_ok",
+    "ParserSelect_ok",
+    "ParserTransition_ok",
+    "TableEntry_keyset_ok",
+    "TableEntry_ok",
+    "ParserState_ok",
+    "ParserStateList_ok",
+    "TableProperty_ok",
+    "TableProperties_ok",
+    "Table_ok",
+    "ControlLocalDecl_ok",
+    "ControlLocalDecls_ok",
+    "ControlLocalDeclList_ok",
+    "Decl_ok",
+    "Decls_ok",
+    "Program_ok",
+    "Program_inst",
+    "Program_init",
+    "EBPF_init",
+    "$chain_casts_recordTypeIR",
+    "$chain_casts_recordTypeIR_default",
+    "$cast_unary",
+    "$merge_constraint_prime",
+    "$merge_constraint",
+    "$merge_constraints",
+    "$cast_binary",
+    "$gen_constraint",
+    "$infer_pair",
+    "$infer"
+  ],
+  "tools": {
+    "mfe": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/code/confluence_job.py",
+        "--binary",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/bin/spectec",
+        "--groups",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/groups.json",
+        "--timeout",
+        "1800",
+        "--all",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/0-aux/0.0-stdlib.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/0-aux/0.2-example.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/1-p4-surface/1-syntax.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.0-domain.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.1.1-value.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.1.2-value-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.2.1-type.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.2.2-type-def.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.2.3-type-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.2.4-type-def-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.3.1-type-callable.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.3.2-type-callable-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.3.3-type-callable-def.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.4.1-type-constructor.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.4.2-type-constructor-def.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.4.3-type-constructor-def-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.5.1-type-free.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.5.2-type-subst.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.5.3-type-specialization.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.6-type-alpha.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/2-static-runtime/2.7-compile-time-known.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/3-operations/3-operations.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.0-ir-syntax.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.1-ir-call-helper.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.2-ir-call-overload.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.3-annotation.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.4-ir-subexpression.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/4-p4-ir/4.5-ir-to-surface.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.00.1-flow.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.00.2-loop.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.01-static-env.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.02.1-typing-context.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.02.2-typing-table-context.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.03-typing-wellformed.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.04-typing-relation.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.05.1-typing-type.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.05.2-typing-casting.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.05.3-typing-type-argument.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.05.4-typing-type-parameter.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.06.1-typing-expression.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.06.2-typing-expression-eval.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.07-typing-argument.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.08-typing-lvalue.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.09-typing-parameter.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.10-typing-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.11-typing-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.12-typing-extern-method.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.13.1-typing-parser-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.13.2-typing-parser-state.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.13.3-typing-parser-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.14.1-typing-control-table.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.14.2-typing-control-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.15.1-typing-call-convention.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.15.2-typing-call-inference.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.15.3-typing-constructor-call.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/5-typing/5.15.4-typing-callable-call.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.0-domain.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.1-storage-reference.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.2.1-callable-def.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.2.3-callable-callee.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.3.1-constructor-def.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.3.2-constructor-def-aux.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/6-dynamic-runtime/6.4.1-object.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.01.1-dynamic-env.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.01.2-dynamic-store.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.02-inst-context.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.03-inst-relation.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.04-inst-expression.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.05-inst-argument.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.06-inst-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.07-inst-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.08-inst-extern-method.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.09.1-inst-parser-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.09.2-inst-parser-state.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.09.3-parser-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.10.1-inst-control-table.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.10.2-inst-control-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.11.1-inst-constructor.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/7-instantiation/7.11.2-inst-constructor-call.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.01.1-eval-context.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.01.2-eval-arch.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.02-evaluation-relation.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.03.1-eval-expression.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.03.2-eval-keyset-expression.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.04-eval-argument.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.05-eval-lvalue.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.06-eval-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.07-eval-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.08.1-eval-parser-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.08.2-eval-parser-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.08.3-eval-parser-state.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.09.1-eval-control-table.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.09.2-eval-control-statement.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.09.3-eval-control-declaration.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.10.1-eval-call-callee.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.10.2-eval-call-copyin.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.10.3-eval-call-copyout.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.10.4-eval-call.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/8-dynamic/8.11-eval-extern.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/9-arch/9.0-eval-arch.spectec",
+        "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/spec/9-arch/9.B-ebpf.spectec"
+      ],
+      "environment": {
+        "HOME": "/root",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TZ": "Asia/Seoul",
+        "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "TMPDIR": "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/tools/mfe/tmp",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "SPECTEC_MAUDE_BIN": "/root/spectec-core/sweeps/remeasure-69145b19/confluence-direct-30m-20261212-072554/code/capture_mfe.py",
+        "MFE_REAL_MAUDE": "/root/spectec-core/spectec/tools/maude/maude",
+        "SPECTEC_MFE_DIR": "/root/spectec-core/spectec/tools/mfe"
+      }
+    }
+  },
+  "tool_slots": {},
+  "timeout_seconds": 1800,
+  "job_wall_seconds": 2400,
+  "queue_seed": 20261212,
+  "status_title": "P4 합류성(MFE CRC+ChC) 30분 전수 측정 (CPU 슬롯 공용 배치, 같은 슬라이스는 한 작업)",
+  "status_limits": "검사당 1800초(+Full Maude 적재 240초), 정규화 재시도 없음(직접 CRC), 원시 MFE 입출력 보존; 작업 외부 제한 2400초"
+}

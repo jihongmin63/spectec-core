@@ -1,0 +1,273 @@
+{
+  "state": "complete",
+  "reason": null,
+  "updated_at": "2026-12-12T07:25:04+09:00",
+  "completed": 828,
+  "total": 828,
+  "remaining": 0,
+  "per_tool": {
+    "mfe": {
+      "YES": 380,
+      "NO": 0,
+      "MAYBE": 17,
+      "TIMEOUT": 426,
+      "ERROR": 0,
+      "DEGENERATE": 0,
+      "RESOURCE_LIMIT": 5,
+      "HARNESS_TIMEOUT": 0,
+      "completed": 828,
+      "remaining": 0,
+      "state": "complete",
+      "symbol": null,
+      "solver_seconds": 809076.1,
+      "wall_seconds": 813968.4435747871
+    }
+  },
+  "slots": {
+    "0": {
+      "slot": 0,
+      "cpus": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "pid": 1618999,
+      "start_ticks": "349996257",
+      "tool": "mfe",
+      "index": 10,
+      "symbol": "TypeParameterListOpt_ok",
+      "job_id": "attempt-1797027786928736368-10",
+      "state": "resource_limit",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T07:23:06+09:00",
+      "updated_at": "2026-12-12T07:25:03+09:00",
+      "cli_pid": 1619000,
+      "peak_rss_bytes": 87999688704,
+      "elapsed_seconds": 113.53442655224353
+    },
+    "1": {
+      "slot": 1,
+      "cpus": [
+        2,
+        3,
+        18,
+        19
+      ],
+      "pid": 1618613,
+      "start_ticks": "349492700",
+      "tool": "mfe",
+      "index": 667,
+      "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+      "job_id": "attempt-1797022751356467975-667",
+      "state": "finished",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T05:59:11+09:00",
+      "updated_at": "2026-12-12T06:29:14+09:00",
+      "cli_pid": 1618614,
+      "peak_rss_bytes": 631869440,
+      "elapsed_seconds": 1802.0510315969586,
+      "last_result": {
+        "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+        "tool": "mfe",
+        "verdict": "TIMEOUT",
+        "stats": "normalized=- chc=TIMEOUT members=1",
+        "seconds": 1801.1,
+        "detail": "",
+        "wall_seconds": 1803.0556656457484,
+        "peak_rss_bytes": 631869440,
+        "started_at": "2026-12-12T05:59:11+09:00",
+        "finished_at": "2026-12-12T06:29:14+09:00",
+        "exit_code": 1,
+        "attempt": "tools/mfe/jobs/0667/attempt-1797022751356467975",
+        "slot": 1,
+        "cpus": [
+          2,
+          3,
+          18,
+          19
+        ]
+      }
+    },
+    "2": {
+      "slot": 2,
+      "cpus": [
+        4,
+        5,
+        20,
+        21
+      ],
+      "pid": 1618541,
+      "start_ticks": "349410441",
+      "tool": "mfe",
+      "index": 595,
+      "symbol": "$nestable_array_in_header",
+      "job_id": "attempt-1797021928769428798-595",
+      "state": "finished",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T05:45:28+09:00",
+      "updated_at": "2026-12-12T06:15:31+09:00",
+      "cli_pid": 1618542,
+      "peak_rss_bytes": 1892675584,
+      "elapsed_seconds": 1801.8636482399888,
+      "last_result": {
+        "symbol": "$nestable_array_in_header",
+        "tool": "mfe",
+        "verdict": "TIMEOUT",
+        "stats": "normalized=- chc=TIMEOUT members=1",
+        "seconds": 1801.0,
+        "detail": "",
+        "wall_seconds": 1802.8678142861463,
+        "peak_rss_bytes": 1892675584,
+        "started_at": "2026-12-12T05:45:28+09:00",
+        "finished_at": "2026-12-12T06:15:31+09:00",
+        "exit_code": 1,
+        "attempt": "tools/mfe/jobs/0595/attempt-1797021928769428798",
+        "slot": 2,
+        "cpus": [
+          4,
+          5,
+          20,
+          21
+        ]
+      }
+    },
+    "3": {
+      "slot": 3,
+      "cpus": [
+        8,
+        9,
+        24,
+        25
+      ],
+      "pid": 1618607,
+      "start_ticks": "349490294",
+      "tool": "mfe",
+      "index": 408,
+      "symbol": "$add_typeParameters_t",
+      "job_id": "attempt-1797022727298215207-408",
+      "state": "resource_limit",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T05:58:47+09:00",
+      "updated_at": "2026-12-12T05:59:59+09:00",
+      "cli_pid": 1618608,
+      "peak_rss_bytes": 79126941696,
+      "elapsed_seconds": 69.34741296898574
+    },
+    "4": {
+      "slot": 4,
+      "cpus": [
+        10,
+        11,
+        26,
+        27
+      ],
+      "pid": 1618509,
+      "start_ticks": "349376779",
+      "tool": "mfe",
+      "index": 581,
+      "symbol": "$nestable_headerStack",
+      "job_id": "attempt-1797021592149035418-581",
+      "state": "finished",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T05:39:52+09:00",
+      "updated_at": "2026-12-12T06:09:55+09:00",
+      "cli_pid": 1618510,
+      "peak_rss_bytes": 1844256768,
+      "elapsed_seconds": 1802.0004804739729,
+      "last_result": {
+        "symbol": "$nestable_headerStack",
+        "tool": "mfe",
+        "verdict": "TIMEOUT",
+        "stats": "normalized=- chc=TIMEOUT members=1",
+        "seconds": 1801.1,
+        "detail": "",
+        "wall_seconds": 1803.005263874773,
+        "peak_rss_bytes": 1844256768,
+        "started_at": "2026-12-12T05:39:52+09:00",
+        "finished_at": "2026-12-12T06:09:55+09:00",
+        "exit_code": 1,
+        "attempt": "tools/mfe/jobs/0581/attempt-1797021592149035418",
+        "slot": 4,
+        "cpus": [
+          10,
+          11,
+          26,
+          27
+        ]
+      }
+    },
+    "5": {
+      "slot": 5,
+      "cpus": [
+        12,
+        13,
+        28,
+        29
+      ],
+      "pid": 1618461,
+      "start_ticks": "349336700",
+      "tool": "mfe",
+      "index": 526,
+      "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+      "job_id": "attempt-1797021191365314493-526",
+      "state": "finished",
+      "rss_bytes": 0,
+      "started_at": "2026-12-12T05:33:11+09:00",
+      "updated_at": "2026-12-12T06:03:14+09:00",
+      "cli_pid": 1618462,
+      "peak_rss_bytes": 2731216896,
+      "elapsed_seconds": 1801.8026874796487,
+      "last_result": {
+        "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+        "tool": "mfe",
+        "verdict": "TIMEOUT",
+        "stats": "normalized=- chc=TIMEOUT members=1",
+        "seconds": 1801.0,
+        "detail": "",
+        "wall_seconds": 1802.8078165026382,
+        "peak_rss_bytes": 2731216896,
+        "started_at": "2026-12-12T05:33:11+09:00",
+        "finished_at": "2026-12-12T06:03:14+09:00",
+        "exit_code": 1,
+        "attempt": "tools/mfe/jobs/0526/attempt-1797021191365314493",
+        "slot": 5,
+        "cpus": [
+          12,
+          13,
+          28,
+          29
+        ]
+      }
+    }
+  },
+  "categories": {
+    "relations": {
+      "total": 100,
+      "completed": 100
+    },
+    "functions": {
+      "total": 728,
+      "completed": 728
+    }
+  },
+  "groups": {
+    "remaining": {
+      "total": 828,
+      "completed": 828
+    },
+    "reruns": {
+      "total": 0,
+      "completed": 0
+    }
+  },
+  "queued": {
+    "reruns": 0,
+    "remaining": 0
+  },
+  "set_aside": [],
+  "last_result_at": "2026-12-12T07:25:03+09:00",
+  "deadline_at": "2026-12-24T16:27:32+09:00",
+  "timeout_seconds": 1800,
+  "supervisor_pid": 1225565
+}

@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797027786928736368-10",
+  "tool": "mfe",
+  "symbol": "TypeParameterListOpt_ok",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": false,
+  "deficit_bytes": 6941631200,
+  "requested_at": "2026-12-12T07:25:01+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 100378791936,
+    "inactive_file_bytes": 1996816384,
+    "slab_reclaimable_bytes": 3393514784,
+    "host_available_bytes": 30185578496
+  },
+  "rss_bytes": 87999688704
+}
