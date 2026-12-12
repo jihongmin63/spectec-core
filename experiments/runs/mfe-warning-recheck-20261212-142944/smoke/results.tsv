@@ -1,0 +1,5 @@
+index	representative	variant	attempt	crc	chc	seconds	timed_out	warnings	peak_rss_bytes	cpu	started_at	finished_at
+3	ConstDecl_eval	original	1	YES	YES	4.0	False	10	461426688	31	2026-12-12T14:32:30+09:00	2026-12-12T14:32:34+09:00
+3	ConstDecl_eval	fixed	1	MAYBE	YES	4.0	False	0	477028352	30	2026-12-12T14:32:30+09:00	2026-12-12T14:32:34+09:00
+266	$lift_constantInitializerIR_as_initializer	fixed	1	YES	YES	0.5	False	0	224944128	30	2026-12-12T14:32:34+09:00	2026-12-12T14:32:35+09:00
+266	$lift_constantInitializerIR_as_initializer	original	1	YES	YES	0.5	False	7	225030144	31	2026-12-12T14:32:34+09:00	2026-12-12T14:32:35+09:00

@@ -1,0 +1,9 @@
+2026-12-12T14:32:30+09:00 start 0003-original-1 ConstDecl_eval cpu=31
+2026-12-12T14:32:30+09:00 start 0003-fixed-1 ConstDecl_eval cpu=30
+2026-12-12T14:32:34+09:00 end 0003-original-1 crc=YES chc=YES 4.0s warnings=10
+2026-12-12T14:32:34+09:00 end 0003-fixed-1 crc=MAYBE chc=YES 4.0s warnings=0
+2026-12-12T14:32:34+09:00 start 0266-original-1 $lift_constantInitializerIR_as_initializer cpu=31
+2026-12-12T14:32:34+09:00 start 0266-fixed-1 $lift_constantInitializerIR_as_initializer cpu=30
+2026-12-12T14:32:35+09:00 end 0266-fixed-1 crc=YES chc=YES 0.5s warnings=0
+2026-12-12T14:32:35+09:00 end 0266-original-1 crc=YES chc=YES 0.5s warnings=7
+2026-12-12T14:32:35+09:00 complete

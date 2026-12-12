@@ -1,0 +1,3 @@
+[2026-12-12T16:25:21+09:00] waiter start pid 1745412 (part B /root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)
+[2026-12-12T16:25:43+09:00] waiter pid 1745412 stopped by hand: it ran at nice 19, which the supervisor and jobs would inherit; restarted at nice 0
+[2026-12-12T16:25:43+09:00] waiter start pid 1745668 (part B /root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)

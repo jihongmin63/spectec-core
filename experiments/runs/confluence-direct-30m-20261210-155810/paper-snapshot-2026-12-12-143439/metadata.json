@@ -1,0 +1,76 @@
+{
+  "run": "sweeps/confluence-direct-30m-20261210-155810",
+  "cutoff": "2026-12-12T14:34:39+09:00",
+  "run_started_at": "2026-12-10T16:27:32+09:00",
+  "progress_updated_at": "2026-12-12T07:25:04+09:00",
+  "state": "complete",
+  "recorded_jobs": 828,
+  "planned_jobs": 828,
+  "recorded_definitions": 1020,
+  "definitions": 1020,
+  "checker_limit_seconds": 1800,
+  "load_allowance_seconds": 240,
+  "job_wall_seconds": 2400,
+  "max_parallel": 6,
+  "queue": "relations by decreasing slice size, then functions in a seeded random order",
+  "queue_seed": 20261210,
+  "normalization_mode": "direct",
+  "normalization": "none: each distinct slice is checked once by CRC and ChC as translated (direct CRC); no normalization retries",
+  "requeued_after_resource_limit": [
+    {
+      "at": "2026-12-10T23:31:12+09:00",
+      "action": "requeue_after_resource_limit",
+      "tool": "mfe",
+      "symbol": "TypeParameterListOpt_ok",
+      "peak_rss_bytes": 78089891840
+    },
+    {
+      "at": "2026-12-11T10:49:09+09:00",
+      "action": "requeue_after_resource_limit",
+      "tool": "mfe",
+      "symbol": "$flatten_argumentList",
+      "peak_rss_bytes": 75953975296
+    },
+    {
+      "at": "2026-12-11T18:19:53+09:00",
+      "action": "requeue_after_resource_limit",
+      "tool": "mfe",
+      "symbol": "$expression_as_expressionNonBrace",
+      "peak_rss_bytes": 84487700480
+    },
+    {
+      "at": "2026-12-12T04:34:02+09:00",
+      "action": "requeue_after_resource_limit",
+      "tool": "mfe",
+      "symbol": "$expressionNonBrace_as_expression",
+      "peak_rss_bytes": 82253217792
+    },
+    {
+      "at": "2026-12-12T06:00:00+09:00",
+      "action": "requeue_after_resource_limit",
+      "tool": "mfe",
+      "symbol": "$add_typeParameters_t",
+      "peak_rss_bytes": 79126941696
+    }
+  ],
+  "running_at_cutoff": [],
+  "tools": {
+    "tools/maude/maude": "9dd4044e693944aae97ad72086bc70275fa34bf635f9b377a5b2100bf3ed8655",
+    "mfe/src/mfe.maude": "f8275bce286c878b99ad5a79a03cbead40efd34cadaea3336954d6d62b33ba2e",
+    "mfe/src/FM/full-maude351.maude": "b2881abc252c2aabd51f18f081061d4c83749b5176d61978b78b71804e100b76",
+    "mfe/src/CRChC/crchc3u.maude": "02b42f666f3b356cf3f7d12df9ce485bc63941864ddc9b0876edda28132b971f"
+  },
+  "translator_sha256": "e97b44fc8aea4e1277bf2f911285c08509faabc9677800f4320b1978df0434f2",
+  "termination_translator_sha256": "146fa693e0a0cd9deedfad12f8ce349add0131387a03082b99995ed368b0aefd",
+  "translator_matches_termination": false,
+  "run_git_commit": "289174ebe1305118baa5a1b360251b1d51e55624",
+  "spec_sha256": "3e599321e56fa561eaf3a1c6b72f3a5f20a726ed5cc92bc7de80f73303f5498d",
+  "termination_snapshot": "paper/data/2026-12-06-134552",
+  "manifest_sha256": "a2ceb6464e483e34d5040a1f49a0144131d1273fba98ec3dae4d00b6e4f3da39",
+  "definitions_sha256": "45fbd2e6c931fa7a333e99222a205cb44836689fba3f334dd8ecec71a55749ef",
+  "results_sha256": "9c468c8d2df253c29b0b9dfdc39cdafcfd336910decd7a16eeea91379e0d3bfb",
+  "progress_sha256": "e018649ec0fb23b98281a72a0af30f746b68f48d2fd667524e7c3d5c7d0e499a",
+  "groups_sha256": "8f2380c2af3d3c66da69d7921a2ca0e24af23eee4925e18f89af8fa14eed0dae",
+  "config_sha256": "1cfbd48dd49a8e1e02e21e0bcf10f7c66d54a6394e3377a07982bdfc5f2b5ecd",
+  "jobs_sha256": "555f4ca4f7e5ebe468a499be9654fde4b1964d668d85085ef9d715e83d883851"
+}

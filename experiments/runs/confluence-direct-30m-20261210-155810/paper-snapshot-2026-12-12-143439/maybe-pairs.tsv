@@ -1,0 +1,64 @@
+representative	members	pair	kind	pair_class	note
+ExternFunctionCall_eval	1	SPEC0	ccp	determinacy	sides equal up to condition-bound renaming
+ExternMethodCall_eval	1	SPEC0	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC100	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC101	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC102	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC103	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC104	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC105	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC106	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC107	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC108	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC109	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC110	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC111	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC112	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC113	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC98	ccp	determinacy	sides equal up to condition-bound renaming
+SwitchLabel_table_ok	1	SPEC99	ccp	determinacy	sides equal up to condition-bound renaming
+$lvalue_as_expression	1	SPEC24	ccp	infeasible	match-sliceop-colon-0 and match-sliceop-plus-colon-0 on one sliceop
+$lvalue_as_expression	1	SPEC25	ccp	infeasible	match-sliceop-colon-0 and match-sliceop-plus-colon-0 on one sliceop
+$find_action_prime	1	SPEC51	ccp	infeasible	head name equal to the key and eq-prefixedNameIR(key, key) = false
+$find_action_prime	1	SPEC52	ccp	infeasible	head name equal to the key and eq-prefixedNameIR(key, key) = false
+$find_action_prime	1	SPEC53	ccp	determinacy	sides equal up to condition-bound renaming
+$partition_parameterListIR	1	SPEC50	ccp	determinacy	sides equal up to condition-bound renaming
+$partition_parameterListIR	1	SPEC51	ccp	overlap	name in both the default and the optional list
+$partition_parameterListIR	1	SPEC52	ccp	infeasible	name in neither list and in the optional list
+$partition_parameterListIR	1	SPEC53	ccp	overlap	name in both the default and the optional list
+$partition_parameterListIR	1	SPEC54	ccp	determinacy	sides equal up to condition-bound renaming
+$partition_parameterListIR	1	SPEC55	ccp	infeasible	name in neither list and in the default list
+$partition_parameterListIR	1	SPEC56	ccp	infeasible	name in neither list and in the optional list
+$partition_parameterListIR	1	SPEC57	ccp	infeasible	name in neither list and in the default list
+$partition_parameterListIR	1	SPEC58	ccp	determinacy	sides equal up to condition-bound renaming
+$find_action	1	SPEC53	ccp	infeasible	head name equal to the key and eq-prefixedNameIR(key, key) = false
+$find_action	1	SPEC54	ccp	infeasible	head name equal to the key and eq-prefixedNameIR(key, key) = false
+$find_action	1	SPEC55	ccp	determinacy	sides equal up to condition-bound renaming
+$extend_map_typeId_typeIR	1	SPEC62	ccp	determinacy	sides equal up to condition-bound renaming
+$resolve_constraint	1	SPEC64	ccp	determinacy	sides equal up to condition-bound renaming
+$split_dataplane_parameters	1	SPEC59	ccp	determinacy	sides equal up to condition-bound renaming
+$callable_externMethod	1	SPEC62	ccp	determinacy	sides equal up to condition-bound renaming
+$init_	1	SPEC86	ccp	determinacy	sides equal up to condition-bound renaming
+$select_action	1	SPEC99	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC298	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC299	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC300	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC301	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC303	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_field_from_bits_prime	4	SPEC312	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC300	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC301	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC302	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC303	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC304	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC306	ccp	determinacy	sides equal up to condition-bound renaming
+$write_value_from_bits	1	SPEC315	ccp	determinacy	sides equal up to condition-bound renaming
+$expression_as_lvalue	1	SPEC636	ccp	determinacy	sides equal up to condition-bound renaming
+$expression_as_lvalue	1	SPEC638	ccp	determinacy	sides equal up to condition-bound renaming
+$expression_as_lvalue	1	SPEC639	ccp	determinacy	sides equal up to condition-bound renaming
+$expression_as_lvalue	1	SPEC640	ccp	infeasible	match-sliceop-colon-0 and match-sliceop-plus-colon-0 on one sliceop
+$expression_as_lvalue	1	SPEC641	ccp	infeasible	match-sliceop-colon-0 and match-sliceop-plus-colon-0 on one sliceop
+$expression_as_lvalue	1	SPEC642	ccp	determinacy	sides equal up to condition-bound renaming
+$find_name_annotation_opt	1	SPEC797	ccp	infeasible	one call equal to some(...) and to none
+$find_name_annotation_opt	1	SPEC799	ccp	infeasible	one call equal to some(...) and to none
+$find_name_annotation_opt	1	SPEC800	ccp	determinacy	sides equal up to condition-bound renaming

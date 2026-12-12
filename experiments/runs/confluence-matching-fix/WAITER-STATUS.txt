@@ -1,0 +1,5 @@
+MFE 합류성 재측정 (`:=` 수정 번역기, 451작업) 대기
+갱신: 2026-12-12T16:45:43+09:00
+상태: waiting
+종료성 B: running (43/270), supervisor 실행 중
+끝나면 합류성 재측정(451작업, 6슬롯)을 시작한다. 취소: /root/spectec-core/sweeps/confluence-matching-fix/stop.request

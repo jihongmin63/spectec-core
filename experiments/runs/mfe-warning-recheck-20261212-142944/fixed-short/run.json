@@ -1,0 +1,22 @@
+{
+ "argv": {
+  "inputs": "inputs",
+  "out": "fixed-short",
+  "variant": [
+   "fixed"
+  ],
+  "only": null,
+  "cpus": "30,31",
+  "maude": "/root/spectec-core/spectec/tools/maude/maude",
+  "timeout": 1800,
+  "load_budget": 240,
+  "guard": 15032385536,
+  "resume_room": 32212254720,
+  "max_guard_retries": 20,
+  "min_source_seconds": 0,
+  "max_source_seconds": 60.0,
+  "order": "shortest"
+ },
+ "started_at": "2026-12-12T14:40:08+09:00",
+ "pid": 1680119
+}

@@ -1,0 +1,5 @@
+{
+ "state": "stopped",
+ "finished_at": "2026-12-12T14:39:46+09:00",
+ "reason": "stopped by hand: the memory guard (18 GiB raw room) killed the two longest jobs while termination part B ran nattpp; restarted with a 14 GiB guard, shortest first, in fixed-short/ and fixed-long/"
+}

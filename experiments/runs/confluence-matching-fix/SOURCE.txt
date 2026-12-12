@@ -1,0 +1,6 @@
+bin/spectec — the translator the 451-job confluence remeasure runs.
+
+source: new-rewrite 634eece0 "fix(rewrite): print binding conditions to the MFE as matching conditions"
+        (parent 69145b19; `git diff 69145b19 634eece0` = fix-69145b19.patch, sha256 be8c6d10b38cff7122ad8daafce10ff1b0688d68f4a93b2769acc3d849956c22)
+build:  make exe (dev profile) in /root/spectec-core-mfe-fix, 2026-12-12 KST, before the commit, from the same tree
+bin/spectec sha256 7b449bc47dc1bbcb7af6ebf5ab45559f070c57588cd5ae33788480b4ccfe24d7

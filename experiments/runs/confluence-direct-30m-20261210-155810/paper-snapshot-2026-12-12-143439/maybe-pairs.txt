@@ -1,0 +1,1470 @@
+== ExternFunctionCall_eval ccp SPEC0 [determinacy]
+tuple (#EC-1#:EvalContext ,#ARCH-1#:Arch ,#callResult#:CallResult )
+    = tuple (EC-1:EvalContext ,ARCH-1:Arch ,callResult:CallResult )
+    if $eval-extern-function-call (EC-0:EvalContext ,ARCH-0:Arch ,nameIR:Text ,
+    nameIR-param:List )= tuple (EC-1:EvalContext ,ARCH-1:Arch ,
+    callResult:CallResult )/\ $eval-extern-function-call (EC-0:EvalContext ,
+    ARCH-0:Arch ,nameIR:Text ,nameIR-param:List )= tuple (#EC-1#:EvalContext ,
+    #ARCH-1#:Arch ,#callResult#:CallResult ).
+
+== ExternMethodCall_eval ccp SPEC0 [determinacy]
+tuple (#EC-1#:EvalContext ,#ARCH-1#:Arch ,#callResult#:CallResult )
+    = tuple (EC-1:EvalContext ,ARCH-1:Arch ,callResult:CallResult )
+    if $eval-extern-method-call (EC-0:EvalContext ,ARCH-0:Arch ,objectId:List ,
+    nameIR:Text ,nameIR-param:List )= tuple (EC-1:EvalContext ,ARCH-1:Arch ,
+    callResult:CallResult )/\ $eval-extern-method-call (EC-0:EvalContext ,
+    ARCH-0:Arch ,objectId:List ,nameIR:Text ,nameIR-param:List )= tuple (
+    #EC-1#:EvalContext ,#ARCH-1#:Arch ,#callResult#:CallResult ).
+
+== SwitchLabel_table_ok ccp SPEC100 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-ENTRIES-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-ENTRIES-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC101 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-KEY-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-KEY-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC102 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-PRIORITY-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-PRIORITY-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC103 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-STATE-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-STATE-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC104 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-TYPE-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-TYPE-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC105 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-identifier--ID-1 (expand-0:Text ))=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-identifier--ID-1 (expand-0:Text ))= variant-prefixedNameIR--BARE-1
+    (#nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0
+    (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC106 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-ACTIONS-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-ACTIONS-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC107 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-APPLY-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-APPLY-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC108 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-ENTRIES-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-ENTRIES-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC109 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-KEY-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-KEY-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC110 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-PRIORITY-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-PRIORITY-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC111 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-STATE-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-STATE-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC112 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-nonTypeName-TYPE-0 ))= variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-nonTypeName-TYPE-0 ))=
+    variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\ $concat-text (cons
+    (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1
+    (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC113 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-prefixedNonTypeName--ID--dot-1 (
+    variant-identifier--ID-1 (expand-2:Text )))= variant-prefixedNameIR--BARE-1
+    (nameIR-label:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text (cons (
+    typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-prefixedNonTypeName--ID--dot-1 (variant-identifier--ID-1 (
+    expand-2:Text )))= variant-prefixedNameIR--BARE-1 (#nameIR-label#:Text )/\
+    $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),
+    cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (
+    bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (
+    bd1 (bd1 (bd0 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil
+    )))))))))))),cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bone )))))),nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead (
+    $concat-text (cons (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (
+    bd1 (bd1 (bd0 (bone )))))),nil ),cons (#nameIR-label#:Text ,nil )))))=
+    false /\ $find-var-t (variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC98 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-ACTIONS-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-ACTIONS-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== SwitchLabel_table_ok ccp SPEC99 [determinacy]
+variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    #typeIR-label#:TypeIR ,#ctk-label#:Ctk ))
+    = variant-typedExpressionIR-hash-2 (variant-prefixedNameIR--BARE-1 (
+    nameIR-label:Text ),variant-expressionNoteIR-lparen---rparen-2 (
+    typeIR-label:TypeIR ,ctk-label:Ctk ))
+    if $prefixedNonTypeName (variant-nonTypeName-APPLY-0 )=
+    variant-prefixedNameIR--BARE-1 (nameIR-label:Text )/\ $concat-text (cons (
+    cons (chr (bd1 (bd0 (bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (
+    bd0 (bd0 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (
+    bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (
+    chr (bd1 (bd1 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (
+    bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (
+    bd1 (bd1 (bone ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),
+    cons (typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone
+    )))))),nil ),nil ))))= typeId-table-enum:Text /\ isStuckHead ($concat-text
+    (cons (typeId-table-enum:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (
+    bone )))))),nil ),cons (nameIR-label:Text ,nil )))))= false /\ $find-var-t
+    (variant-prefixedNameIR--BARE-1 ($concat-text (cons (typeId-table-enum:Text
+    ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone )))))),nil ),cons (
+    nameIR-label:Text ,nil ))))),variant-cursor-LOCAL-0 ,TC:TypingContext )=
+    some (variant-varTypeIR-anon-4 (-direction:Direction ,typeIR-label:TypeIR ,
+    ctk-label:Ctk ,some (variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (
+    typeId-table-enum:Text ,nameIR-label:Text ))))/\ $prefixedNonTypeName (
+    variant-nonTypeName-APPLY-0 )= variant-prefixedNameIR--BARE-1 (
+    #nameIR-label#:Text )/\ $concat-text (cons (cons (chr (bd1 (bd0 (bd0 (bd0 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd1 (bd0 (bd0 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bd1 (bone
+    ))))))),cons (chr (bd1 (bd1 (bd1 (bd1 (bd1 (bd0 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd1 (bd1 (bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd0 (bd0 (bd1 (
+    bd0 (bd1 (bone ))))))),cons (chr (bd1 (bd1 (bd0 (bd0 (bd1 (bd1 (bone
+    ))))))),cons (chr (bd0 (bd0 (bd1 (bd0 (bd1 (bd1 (bone ))))))),cons (chr (
+    bd0 (bd0 (bd0 (bd1 (bd0 (bone )))))),nil )))))))))))),cons (
+    typeId-table:Text ,cons (cons (chr (bd1 (bd0 (bd0 (bd1 (bd0 (bone )))))),
+    nil ),nil ))))= #typeId-table-enum#:Text /\ isStuckHead ($concat-text (cons
+    (#typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil )))))= false /\ $find-var-t (
+    variant-prefixedNameIR--BARE-1 ($concat-text (cons (
+    #typeId-table-enum#:Text ,cons (cons (chr (bd0 (bd1 (bd1 (bd1 (bd0 (bone
+    )))))),nil ),cons (#nameIR-label#:Text ,nil ))))),variant-cursor-LOCAL-0 ,
+    TC:TypingContext )= some (variant-varTypeIR-anon-4 (#-direction#:Direction
+    ,#typeIR-label#:TypeIR ,#ctk-label#:Ctk ,some (
+    variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 (#typeId-table-enum#:Text
+    ,#nameIR-label#:Text )))).
+
+== $lvalue_as_expression ccp SPEC24 [infeasible]
+variant-sliceAccessExpression-lbrack---rbrack-4 ($lvalue-as-expression (
+    lvalue-base:Lvalue ),expression-hi:Expression ,variant-sliceop-colon-0 ,
+    expression-lo:Expression )
+    = variant-sliceAccessExpression-lbrack---rbrack-4 ($lvalue-as-expression (
+    lvalue-base:Lvalue ),expression-hi:Expression ,variant-sliceop-plus-colon-0
+    ,expression-lo:Expression )
+    if isStuckHead ($lvalue-as-expression (lvalue-base:Lvalue ))= false /\
+    match-sliceop-plus-colon-0 (sliceop:Sliceop )= true /\ isStuckHead (
+    $lvalue-as-expression (lvalue-base:Lvalue ))= false /\
+    match-sliceop-colon-0 (sliceop:Sliceop )= true .
+
+== $lvalue_as_expression ccp SPEC25 [infeasible]
+variant-sliceAccessExpression-lbrack---rbrack-4 ($lvalue-as-expression (
+    lvalue-base:Lvalue ),expression-hi:Expression ,variant-sliceop-plus-colon-0
+    ,expression-lo:Expression )
+    = variant-sliceAccessExpression-lbrack---rbrack-4 ($lvalue-as-expression (
+    lvalue-base:Lvalue ),expression-hi:Expression ,variant-sliceop-colon-0 ,
+    expression-lo:Expression )
+    if isStuckHead ($lvalue-as-expression (lvalue-base:Lvalue ))= false /\
+    match-sliceop-colon-0 (sliceop:Sliceop )= true /\ isStuckHead (
+    $lvalue-as-expression (lvalue-base:Lvalue ))= false /\
+    match-sliceop-plus-colon-0 (sliceop:Sliceop )= true .
+
+== $find_action_prime ccp SPEC51 [infeasible]
+$find-action-prime (matchAction-t:List ,prefixedNameIR:PrefixedNameIR )
+    = some (tuple (parameterIR:List ,argumentListIR:List ))
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,parameterIR:List ,argumentListIR:List )/\
+    matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    #prefixedNameIR-h#:PrefixedNameIR ,#-parameterIR#:List ,
+    #-argumentListIR#:List )/\ eq-prefixedNameIR (
+    #prefixedNameIR-h#:PrefixedNameIR ,prefixedNameIR:PrefixedNameIR )= false .
+
+== $find_action_prime ccp SPEC52 [infeasible]
+some (tuple (#parameterIR#:List ,#argumentListIR#:List ))
+    = $find-action-prime (matchAction-t:List ,prefixedNameIR:PrefixedNameIR )
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR-h:PrefixedNameIR ,-parameterIR:List ,-argumentListIR:List
+    )/\ eq-prefixedNameIR (prefixedNameIR-h:PrefixedNameIR ,
+    prefixedNameIR:PrefixedNameIR )= false /\ matchAction-h:MatchAction =
+    variant-matchAction-lparen---at---rparen-3 (prefixedNameIR:PrefixedNameIR ,
+    #parameterIR#:List ,#argumentListIR#:List ).
+
+== $find_action_prime ccp SPEC53 [determinacy]
+some (tuple (#parameterIR#:List ,#argumentListIR#:List ))
+    = some (tuple (parameterIR:List ,argumentListIR:List ))
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,parameterIR:List ,argumentListIR:List )/\
+    matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,#parameterIR#:List ,#argumentListIR#:List ).
+
+== $partition_parameterListIR ccp SPEC50 [determinacy]
+tuple (#parameterIR-given#:Val ,#parameterIR-default#:Val ,cons (
+    parameterIR-h:ParameterIR ,#parameterIR-optional#:List ))
+    = tuple (parameterIR-given:Val ,parameterIR-default:Val ,cons (
+    parameterIR-h:ParameterIR ,parameterIR-optional:List ))
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:Val ,parameterIR-optional:List )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-optional:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:List )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= true .
+
+== $partition_parameterListIR ccp SPEC51 [overlap]
+tuple (#parameterIR-given#:Val ,#parameterIR-default#:Val ,cons (
+    parameterIR-h:ParameterIR ,#parameterIR-optional#:List ))
+    = tuple (parameterIR-given:Val ,cons (parameterIR-h:ParameterIR ,
+    parameterIR-default:List ),parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:List ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:List )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= true .
+
+== $partition_parameterListIR ccp SPEC52 [infeasible]
+tuple (#parameterIR-given#:Val ,#parameterIR-default#:Val ,cons (
+    parameterIR-h:ParameterIR ,#parameterIR-optional#:List ))
+    = tuple (cons (parameterIR-h:ParameterIR ,parameterIR-given:List ),
+    parameterIR-default:Val ,parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:List ,
+    parameterIR-default:Val ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= false /\ mem-nameIR (nameIR-h:Text ,
+    nameIR-optional:List )= false /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:List )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= true .
+
+== $partition_parameterListIR ccp SPEC53 [overlap]
+tuple (#parameterIR-given#:Val ,cons (parameterIR-h:ParameterIR ,
+    #parameterIR-default#:List ),#parameterIR-optional#:Val )
+    = tuple (parameterIR-given:Val ,parameterIR-default:Val ,cons (
+    parameterIR-h:ParameterIR ,parameterIR-optional:List ))
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:Val ,parameterIR-optional:List )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-optional:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:List ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= true .
+
+== $partition_parameterListIR ccp SPEC54 [determinacy]
+tuple (#parameterIR-given#:Val ,cons (parameterIR-h:ParameterIR ,
+    #parameterIR-default#:List ),#parameterIR-optional#:Val )
+    = tuple (parameterIR-given:Val ,cons (parameterIR-h:ParameterIR ,
+    parameterIR-default:List ),parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:List ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:List ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= true .
+
+== $partition_parameterListIR ccp SPEC55 [infeasible]
+tuple (#parameterIR-given#:Val ,cons (parameterIR-h:ParameterIR ,
+    #parameterIR-default#:List ),#parameterIR-optional#:Val )
+    = tuple (cons (parameterIR-h:ParameterIR ,parameterIR-given:List ),
+    parameterIR-default:Val ,parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:List ,
+    parameterIR-default:Val ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= false /\ mem-nameIR (nameIR-h:Text ,
+    nameIR-optional:List )= false /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:Val ,#parameterIR-default#:List ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= true .
+
+== $partition_parameterListIR ccp SPEC56 [infeasible]
+tuple (cons (parameterIR-h:ParameterIR ,#parameterIR-given#:List ),
+    #parameterIR-default#:Val ,#parameterIR-optional#:Val )
+    = tuple (parameterIR-given:Val ,parameterIR-default:Val ,cons (
+    parameterIR-h:ParameterIR ,parameterIR-optional:List ))
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:Val ,parameterIR-optional:List )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-optional:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:List ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= false /\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= false .
+
+== $partition_parameterListIR ccp SPEC57 [infeasible]
+tuple (cons (parameterIR-h:ParameterIR ,#parameterIR-given#:List ),
+    #parameterIR-default#:Val ,#parameterIR-optional#:Val )
+    = tuple (parameterIR-given:Val ,cons (parameterIR-h:ParameterIR ,
+    parameterIR-default:List ),parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:Val ,
+    parameterIR-default:List ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= true /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:List ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= false /\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= false .
+
+== $partition_parameterListIR ccp SPEC58 [determinacy]
+tuple (cons (parameterIR-h:ParameterIR ,#parameterIR-given#:List ),
+    #parameterIR-default#:Val ,#parameterIR-optional#:Val )
+    = tuple (cons (parameterIR-h:ParameterIR ,parameterIR-given:List ),
+    parameterIR-default:Val ,parameterIR-optional:Val )
+    if $partition-parameterListIR (parameterIR-t:List ,nameIR-default:List ,
+    nameIR-optional:List )= tuple (parameterIR-given:List ,
+    parameterIR-default:Val ,parameterIR-optional:Val )/\
+    parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,-direction:Direction ,-typeIR:TypeIR ,
+    nameIR-h:Text ,-parameterInitializerOptIR:Opt )/\ mem-nameIR (nameIR-h:Text
+    ,nameIR-default:List )= false /\ mem-nameIR (nameIR-h:Text ,
+    nameIR-optional:List )= false /\ $partition-parameterListIR (
+    parameterIR-t:List ,nameIR-default:List ,nameIR-optional:List )= tuple (
+    #parameterIR-given#:List ,#parameterIR-default#:Val ,
+    #parameterIR-optional#:Val )/\ parameterIR-h:ParameterIR =
+    variant-parameterIR-anon-5 (#-annotationList#:AnnotationList ,
+    #-direction#:Direction ,#-typeIR#:TypeIR ,#nameIR-h#:Text ,
+    #-parameterInitializerOptIR#:Opt )/\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-default:List )= false /\ mem-nameIR (#nameIR-h#:Text ,
+    nameIR-optional:List )= false .
+
+== $find_action ccp SPEC53 [infeasible]
+$find-action-prime (matchAction-t:List ,prefixedNameIR:PrefixedNameIR )
+    = some (tuple (parameterIR:List ,argumentListIR:List ))
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,parameterIR:List ,argumentListIR:List )/\
+    matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    #prefixedNameIR-h#:PrefixedNameIR ,#-parameterIR#:List ,
+    #-argumentListIR#:List )/\ eq-prefixedNameIR (
+    #prefixedNameIR-h#:PrefixedNameIR ,prefixedNameIR:PrefixedNameIR )= false .
+
+== $find_action ccp SPEC54 [infeasible]
+some (tuple (#parameterIR#:List ,#argumentListIR#:List ))
+    = $find-action-prime (matchAction-t:List ,prefixedNameIR:PrefixedNameIR )
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR-h:PrefixedNameIR ,-parameterIR:List ,-argumentListIR:List
+    )/\ eq-prefixedNameIR (prefixedNameIR-h:PrefixedNameIR ,
+    prefixedNameIR:PrefixedNameIR )= false /\ matchAction-h:MatchAction =
+    variant-matchAction-lparen---at---rparen-3 (prefixedNameIR:PrefixedNameIR ,
+    #parameterIR#:List ,#argumentListIR#:List ).
+
+== $find_action ccp SPEC55 [determinacy]
+some (tuple (#parameterIR#:List ,#argumentListIR#:List ))
+    = some (tuple (parameterIR:List ,argumentListIR:List ))
+    if matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,parameterIR:List ,argumentListIR:List )/\
+    matchAction-h:MatchAction = variant-matchAction-lparen---at---rparen-3 (
+    prefixedNameIR:PrefixedNameIR ,#parameterIR#:List ,#argumentListIR#:List ).
+
+== $extend_map_typeId_typeIR ccp SPEC62 [determinacy]
+variant-set-lbrace---rbrace-1 (
+    $itermap-K-c-colon-V-c-list-1-fK-c-colon-V-c-pair (#iterbind-2#:List ))
+    = variant-set-lbrace---rbrace-1 (
+    $itermap-K-c-colon-V-c-list-1-fK-c-colon-V-c-pair (iterbind-2:List ))
+    if isStuckHead ($iterproj-K-b-colon-V-b-list-V-b (iterbind-1:List ))= false
+    /\ isStuckHead ($iterproj-K-b-colon-V-b-list-K-b (iterbind-1:List ))= false
+    /\ $adds-map-typeId (variant-set-lbrace---rbrace-1 (
+    $itermap-K-a-colon-V-a-list-1-fK-a-colon-V-a-pair (iterbind-0:List )),
+    $iterproj-K-b-colon-V-b-list-K-b (iterbind-1:List ),
+    $iterproj-K-b-colon-V-b-list-V-b (iterbind-1:List ))=
+    variant-set-lbrace---rbrace-1 (iterbind-2:List )/\ isStuckHead (
+    $iterproj-K-b-colon-V-b-list-V-b (iterbind-1:List ))= false /\ isStuckHead
+    ($iterproj-K-b-colon-V-b-list-K-b (iterbind-1:List ))= false /\
+    $adds-map-typeId (variant-set-lbrace---rbrace-1 (
+    $itermap-K-a-colon-V-a-list-1-fK-a-colon-V-a-pair (iterbind-0:List )),
+    $iterproj-K-b-colon-V-b-list-K-b (iterbind-1:List ),
+    $iterproj-K-b-colon-V-b-list-V-b (iterbind-1:List ))=
+    variant-set-lbrace---rbrace-1 (#iterbind-2#:List ).
+
+== $resolve_constraint ccp SPEC64 [determinacy]
+variant-set-lbrace---rbrace-1 (cons (variant-pair-colon-2 (typeId-h:Text ,
+    variant-boolTypeIR-BOOL-0 ),$itermap-typeId-t-colon-typeIR-t-list-2-ftypeId-colon-typeIR-t-ftypeId-t-colon-infer-t-pair (#iterbind-1#:List ,iterbind-0:List
+    )))
+    = variant-set-lbrace---rbrace-1 (cons (variant-pair-colon-2 (typeId-h:Text
+    ,variant-boolTypeIR-BOOL-0 ),$itermap-typeId-t-colon-typeIR-t-list-2-ftypeId-colon-typeIR-t-ftypeId-t-colon-infer-t-pair (iterbind-1:List ,iterbind-0:List
+    )))
+    if variant-infer-UNKNOWN-0 = infer-h:Infer /\ $find-map-typeId (
+    strictness:Set ,typeId-h:Text )= some (variant-strict-LAX-0 )/\
+    $resolve-constraint (strictness:Set ,variant-set-lbrace---rbrace-1 (
+    $itermap-typeId-t-colon-infer-t-list-1-ftypeId-t-colon-infer-t-pair (
+    iterbind-0:List )))= variant-set-lbrace---rbrace-1 (iterbind-1:List )/\ $iterall-if-lparen-typeId-eq-typeId-t-rparen-list-2-ftypeId-colon-typeIR-t-ftypeId-t-colon-infer-t (iterbind-1:List ,iterbind-0:List )= true /\
+    variant-infer-UNKNOWN-0 = infer-h:Infer /\ $find-map-typeId (strictness:Set
+    ,typeId-h:Text )= some (variant-strict-LAX-0 )/\ $resolve-constraint (
+    strictness:Set ,variant-set-lbrace---rbrace-1 (
+    $itermap-typeId-t-colon-infer-t-list-1-ftypeId-t-colon-infer-t-pair (
+    iterbind-0:List )))= variant-set-lbrace---rbrace-1 (#iterbind-1#:List )/\ $iterall-if-lparen-typeId-eq-typeId-t-rparen-list-2-ftypeId-colon-typeIR-t-ftypeId-t-colon-infer-t (#iterbind-1#:List ,iterbind-0:List )= true .
+
+== $split_dataplane_parameters ccp SPEC59 [determinacy]
+tuple (#parameterIR-data#:Val ,cons (parameterIR-h:ParameterIR ,
+    #parameterIR-control#:List ))
+    = tuple (parameterIR-data:Val ,cons (parameterIR-h:ParameterIR ,
+    parameterIR-control:List ))
+    if parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    -annotationList:AnnotationList ,direction:Direction ,-typeIR:TypeIR ,
+    -id:Text ,-parameterInitializerOptIR:Opt )/\ match-direction--EMPTY-0 (
+    direction:Direction )= true /\ $split-dataplane-parameters (
+    parameterIR-t:List )= tuple (parameterIR-data:Val ,parameterIR-control:List
+    )/\ parameterIR-h:ParameterIR = variant-parameterIR-anon-5 (
+    #-annotationList#:AnnotationList ,#direction#:Direction ,#-typeIR#:TypeIR ,
+    #-id#:Text ,#-parameterInitializerOptIR#:Opt )/\ match-direction--EMPTY-0 (
+    #direction#:Direction )= true /\ $split-dataplane-parameters (
+    parameterIR-t:List )= tuple (#parameterIR-data#:Val ,
+    #parameterIR-control#:List ).
+
+== $callable_externMethod ccp SPEC62 [determinacy]
+or (eqcase-blockKind (eq (tag-blockKind (#blockKind#:BlockKind ),bd0 (bone
+    )),#blockKind#:BlockKind ,variant-blockKind-PARSER-0 ),eqcase-blockKind (eq
+    (tag-blockKind (#blockKind#:BlockKind ),bd1 (bone )),#blockKind#:BlockKind
+    ,variant-blockKind-CONTROL-0 ))
+    = or (eqcase-blockKind (eq (tag-blockKind (blockKind:BlockKind ),bd0 (bone
+    )),blockKind:BlockKind ,variant-blockKind-PARSER-0 ),eqcase-blockKind (eq (
+    tag-blockKind (blockKind:BlockKind ),bd1 (bone )),blockKind:BlockKind ,
+    variant-blockKind-CONTROL-0 ))
+    if field-blockTypingLayer-KIND (field-typingContext-BLOCK (TC:TypingContext
+    ))= blockKind:BlockKind /\ field-blockTypingLayer-KIND (
+    field-typingContext-BLOCK (TC:TypingContext ))= #blockKind#:BlockKind .
+
+== $init_ ccp SPEC86 [determinacy]
+cons (#n-prime#:NatV ,$init- (#n-prime#:NatV ))
+    = cons (n-prime:NatV ,$init- (n-prime:NatV ))
+    if eq (n:NatV ,bzero )= false /\ sub (n:NatV ,bone )= n-prime:NatV /\ eq (
+    n:NatV ,bzero )= false /\ sub (n:NatV ,bone )= #n-prime#:NatV .
+
+== $select_action ccp SPEC99 [determinacy]
+#tableActionReferenceIR#:TableActionReferenceIR
+    = tableActionReferenceIR:TableActionReferenceIR
+    if field-tableObjectProperty-DEFAULT-ACTION (TBL:TableObjectProperty )=
+    variant-tableDefaultActionPropertyIR-DEFAULT-ACTION--eq---semi-3 (
+    -annotationList:AnnotationList ,-constOptIR:Opt ,
+    tableActionReferenceIR:TableActionReferenceIR )/\
+    field-tableObjectProperty-DEFAULT-ACTION (TBL:TableObjectProperty )=
+    variant-tableDefaultActionPropertyIR-DEFAULT-ACTION--eq---semi-3 (
+    #-annotationList#:AnnotationList ,#-constOptIR#:Opt ,
+    #tableActionReferenceIR#:TableActionReferenceIR ).
+
+== $write_value_field_from_bits_prime ccp SPEC298 [determinacy]
+tuple (variant-fieldValue-semi-2 (#value-updated#:Value ,id:Text ),
+    #b-rest#:Val )
+    = tuple (variant-fieldValue-semi-2 (value-updated:Value ,id:Text ),
+    b-rest:Val )
+    if $write-value-from-bits-prime (value:Value ,n-var:NatV ,b:List )= tuple (
+    value-updated:Value ,b-rest:Val )/\ $write-value-from-bits-prime (
+    value:Value ,n-var:NatV ,b:List )= tuple (#value-updated#:Value ,
+    #b-rest#:Val ).
+
+== $write_value_field_from_bits_prime ccp SPEC299 [determinacy]
+tuple (cons (#fieldValue-h-updated#:FieldValue ,#fieldValue-t-updated#:List
+    ),#b-rest#:Val )
+    = tuple (cons (fieldValue-h-updated:FieldValue ,fieldValue-t-updated:List
+    ),b-rest:Val )
+    if $write-value-field-from-bits-prime (fieldValue-h:FieldValue ,n-var:NatV
+    ,b:List )= tuple (fieldValue-h-updated:FieldValue ,b-t:List )/\
+    $write-value-fields-from-bits-prime (fieldValue-t:List ,n-var:NatV ,
+    b-t:List )= tuple (fieldValue-t-updated:List ,b-rest:Val )/\
+    $write-value-field-from-bits-prime (fieldValue-h:FieldValue ,n-var:NatV ,
+    b:List )= tuple (#fieldValue-h-updated#:FieldValue ,#b-t#:List )/\
+    $write-value-fields-from-bits-prime (fieldValue-t:List ,n-var:NatV ,
+    #b-t#:List )= tuple (#fieldValue-t-updated#:List ,#b-rest#:Val ).
+
+== $write_value_field_from_bits_prime ccp SPEC300 [determinacy]
+tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (#value-updated#:List ),
+    #b-rest#:Val )
+    = tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (value-updated:List ),
+    b-rest:Val )
+    if $write-values-from-bits-prime (nil ,n-var:NatV ,b:List )= tuple (
+    value-updated:List ,b-rest:Val )/\ $write-values-from-bits-prime (nil ,
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val ).
+
+== $write_value_field_from_bits_prime ccp SPEC301 [determinacy]
+tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (#value-updated#:List ),
+    #b-rest#:Val )
+    = tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (value-updated:List ),
+    b-rest:Val )
+    if $write-values-from-bits-prime (cons (expand-1:Val ,expand-2:List ),
+    n-var:NatV ,b:List )= tuple (value-updated:List ,b-rest:Val )/\ and (
+    subty-value (expand-1:Val ),subty-list-value (expand-2:List ))= true /\
+    $write-values-from-bits-prime (cons (expand-1:Val ,expand-2:List ),
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val )/\ and (
+    subty-value (expand-1:Val ),subty-list-value (expand-2:List ))= true .
+
+== $write_value_field_from_bits_prime ccp SPEC303 [determinacy]
+tuple (
+    variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2
+    (#value-updated#:List ,n-idx:NatV ),#b-rest#:Val )
+    = tuple (
+    variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2
+    (value-updated:List ,n-idx:NatV ),b-rest:Val )
+    if $write-values-from-bits-prime (value:List ,n-var:NatV ,b:List )= tuple (
+    value-updated:List ,b-rest:Val )/\ and (subty-list-value (value:List ),
+    sub-nat (n-idx:NatV ))= true /\ $write-values-from-bits-prime (value:List ,
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val )/\ and (
+    subty-list-value (value:List ),sub-nat (n-idx:NatV ))= true .
+
+== $write_value_field_from_bits_prime ccp SPEC312 [determinacy]
+tuple (cons (#value-h-updated#:Value ,#value-t-updated#:List ),#b-rest#:Val
+    )
+    = tuple (cons (value-h-updated:Value ,value-t-updated:List ),b-rest:Val )
+    if $write-value-from-bits-prime (value-h:Value ,n-var:NatV ,b:List )= tuple
+    (value-h-updated:Value ,b-t:List )/\ $write-values-from-bits-prime (
+    value-t:List ,n-var:NatV ,b-t:List )= tuple (value-t-updated:List ,
+    b-rest:Val )/\ $write-value-from-bits-prime (value-h:Value ,n-var:NatV ,
+    b:List )= tuple (#value-h-updated#:Value ,#b-t#:List )/\
+    $write-values-from-bits-prime (value-t:List ,n-var:NatV ,#b-t#:List )=
+    tuple (#value-t-updated#:List ,#b-rest#:Val ).
+
+== $write_value_from_bits ccp SPEC300 [determinacy]
+tuple (variant-fieldValue-semi-2 (#value-updated#:Value ,id:Text ),
+    #b-rest#:Val )
+    = tuple (variant-fieldValue-semi-2 (value-updated:Value ,id:Text ),
+    b-rest:Val )
+    if $write-value-from-bits-prime (value:Value ,n-var:NatV ,b:List )= tuple (
+    value-updated:Value ,b-rest:Val )/\ $write-value-from-bits-prime (
+    value:Value ,n-var:NatV ,b:List )= tuple (#value-updated#:Value ,
+    #b-rest#:Val ).
+
+== $write_value_from_bits ccp SPEC301 [determinacy]
+tuple (cons (#fieldValue-h-updated#:FieldValue ,#fieldValue-t-updated#:List
+    ),#b-rest#:Val )
+    = tuple (cons (fieldValue-h-updated:FieldValue ,fieldValue-t-updated:List
+    ),b-rest:Val )
+    if $write-value-field-from-bits-prime (fieldValue-h:FieldValue ,n-var:NatV
+    ,b:List )= tuple (fieldValue-h-updated:FieldValue ,b-t:List )/\
+    $write-value-fields-from-bits-prime (fieldValue-t:List ,n-var:NatV ,
+    b-t:List )= tuple (fieldValue-t-updated:List ,b-rest:Val )/\
+    $write-value-field-from-bits-prime (fieldValue-h:FieldValue ,n-var:NatV ,
+    b:List )= tuple (#fieldValue-h-updated#:FieldValue ,#b-t#:List )/\
+    $write-value-fields-from-bits-prime (fieldValue-t:List ,n-var:NatV ,
+    #b-t#:List )= tuple (#fieldValue-t-updated#:List ,#b-rest#:Val ).
+
+== $write_value_from_bits ccp SPEC302 [determinacy]
+#value-updated#:Value
+    = value-updated:Value
+    if $write-value-from-bits-prime (value:Value ,n-var:NatV ,b:List )= tuple (
+    value-updated:Value ,bool:List )/\ match-nil (bool:List )= true /\
+    $write-value-from-bits-prime (value:Value ,n-var:NatV ,b:List )= tuple (
+    #value-updated#:Value ,#bool#:List )/\ match-nil (#bool#:List )= true .
+
+== $write_value_from_bits ccp SPEC303 [determinacy]
+tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (#value-updated#:List ),
+    #b-rest#:Val )
+    = tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (value-updated:List ),
+    b-rest:Val )
+    if $write-values-from-bits-prime (nil ,n-var:NatV ,b:List )= tuple (
+    value-updated:List ,b-rest:Val )/\ $write-values-from-bits-prime (nil ,
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val ).
+
+== $write_value_from_bits ccp SPEC304 [determinacy]
+tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (#value-updated#:List ),
+    #b-rest#:Val )
+    = tuple (variant-arrayValue-ARRAY--lbrack---rbrack-1 (value-updated:List ),
+    b-rest:Val )
+    if $write-values-from-bits-prime (cons (expand-1:Val ,expand-2:List ),
+    n-var:NatV ,b:List )= tuple (value-updated:List ,b-rest:Val )/\ and (
+    subty-value (expand-1:Val ),subty-list-value (expand-2:List ))= true /\
+    $write-values-from-bits-prime (cons (expand-1:Val ,expand-2:List ),
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val )/\ and (
+    subty-value (expand-1:Val ),subty-list-value (expand-2:List ))= true .
+
+== $write_value_from_bits ccp SPEC306 [determinacy]
+tuple (
+    variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2
+    (#value-updated#:List ,n-idx:NatV ),#b-rest#:Val )
+    = tuple (
+    variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2
+    (value-updated:List ,n-idx:NatV ),b-rest:Val )
+    if $write-values-from-bits-prime (value:List ,n-var:NatV ,b:List )= tuple (
+    value-updated:List ,b-rest:Val )/\ and (subty-list-value (value:List ),
+    sub-nat (n-idx:NatV ))= true /\ $write-values-from-bits-prime (value:List ,
+    n-var:NatV ,b:List )= tuple (#value-updated#:List ,#b-rest#:Val )/\ and (
+    subty-list-value (value:List ),sub-nat (n-idx:NatV ))= true .
+
+== $write_value_from_bits ccp SPEC315 [determinacy]
+tuple (cons (#value-h-updated#:Value ,#value-t-updated#:List ),#b-rest#:Val
+    )
+    = tuple (cons (value-h-updated:Value ,value-t-updated:List ),b-rest:Val )
+    if $write-value-from-bits-prime (value-h:Value ,n-var:NatV ,b:List )= tuple
+    (value-h-updated:Value ,b-t:List )/\ $write-values-from-bits-prime (
+    value-t:List ,n-var:NatV ,b-t:List )= tuple (value-t-updated:List ,
+    b-rest:Val )/\ $write-value-from-bits-prime (value-h:Value ,n-var:NatV ,
+    b:List )= tuple (#value-h-updated#:Value ,#b-t#:List )/\
+    $write-values-from-bits-prime (value-t:List ,n-var:NatV ,#b-t#:List )=
+    tuple (#value-t-updated#:List ,#b-rest#:Val ).
+
+== $expression_as_lvalue ccp SPEC636 [determinacy]
+some (variant-lvalue-lbrack---rbrack-2 (#lvalue-base#:Lvalue ,
+    expression-index:Expression ))
+    = some (variant-lvalue-lbrack---rbrack-2 (lvalue-base:Lvalue ,
+    expression-index:Expression ))
+    if $expression-as-lvalue (expression-base:Expression )= some (
+    lvalue-base:Lvalue )/\ and (subty-expression (expression-base:Expression ),
+    subty-expression (expression-index:Expression ))= true /\
+    $expression-as-lvalue (expression-base:Expression )= some (
+    #lvalue-base#:Lvalue )/\ and (subty-expression (expression-base:Expression
+    ),subty-expression (expression-index:Expression ))= true .
+
+== $expression_as_lvalue ccp SPEC638 [determinacy]
+some (variant-lvalue-lparen---rparen-1 (#lvalue#:Lvalue ))
+    = some (variant-lvalue-lparen---rparen-1 (lvalue:Lvalue ))
+    if $expression-as-lvalue (expression:Expression )= some (lvalue:Lvalue )/\
+    subty-expression (expression:Expression )= true /\ $expression-as-lvalue (
+    expression:Expression )= some (#lvalue#:Lvalue )/\ subty-expression (
+    expression:Expression )= true .
+
+== $expression_as_lvalue ccp SPEC639 [determinacy]
+some (variant-lvalue-lbrack---rbrack-4 (#lvalue-base#:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-colon-0 ,expression-lo:Expression
+    ))
+    = some (variant-lvalue-lbrack---rbrack-4 (lvalue-base:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-colon-0 ,expression-lo:Expression
+    ))
+    if match-sliceop-colon-0 (sliceop:Sliceop )= true /\ $expression-as-lvalue
+    (expression-base:Expression )= some (lvalue-base:Lvalue )/\ and (and (and (
+    subty-expression (expression-base:Expression ),subty-expression (
+    expression-hi:Expression )),subty-sliceop (sliceop:Sliceop )),
+    subty-expression (expression-lo:Expression ))= true /\
+    match-sliceop-colon-0 (sliceop:Sliceop )= true /\ $expression-as-lvalue (
+    expression-base:Expression )= some (#lvalue-base#:Lvalue )/\ and (and (and
+    (subty-expression (expression-base:Expression ),subty-expression (
+    expression-hi:Expression )),subty-sliceop (sliceop:Sliceop )),
+    subty-expression (expression-lo:Expression ))= true .
+
+== $expression_as_lvalue ccp SPEC640 [infeasible]
+some (variant-lvalue-lbrack---rbrack-4 (#lvalue-base#:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-colon-0 ,expression-lo:Expression
+    ))
+    = some (variant-lvalue-lbrack---rbrack-4 (lvalue-base:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-plus-colon-0 ,
+    expression-lo:Expression ))
+    if match-sliceop-plus-colon-0 (sliceop:Sliceop )= true /\
+    $expression-as-lvalue (expression-base:Expression )= some (
+    lvalue-base:Lvalue )/\ and (and (and (subty-expression (
+    expression-base:Expression ),subty-expression (expression-hi:Expression )),
+    subty-sliceop (sliceop:Sliceop )),subty-expression (
+    expression-lo:Expression ))= true /\ match-sliceop-colon-0 (sliceop:Sliceop
+    )= true /\ $expression-as-lvalue (expression-base:Expression )= some (
+    #lvalue-base#:Lvalue )/\ and (and (and (subty-expression (
+    expression-base:Expression ),subty-expression (expression-hi:Expression )),
+    subty-sliceop (sliceop:Sliceop )),subty-expression (
+    expression-lo:Expression ))= true .
+
+== $expression_as_lvalue ccp SPEC641 [infeasible]
+some (variant-lvalue-lbrack---rbrack-4 (#lvalue-base#:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-plus-colon-0 ,
+    expression-lo:Expression ))
+    = some (variant-lvalue-lbrack---rbrack-4 (lvalue-base:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-colon-0 ,expression-lo:Expression
+    ))
+    if match-sliceop-colon-0 (sliceop:Sliceop )= true /\ $expression-as-lvalue
+    (expression-base:Expression )= some (lvalue-base:Lvalue )/\ and (and (and (
+    subty-expression (expression-base:Expression ),subty-expression (
+    expression-hi:Expression )),subty-sliceop (sliceop:Sliceop )),
+    subty-expression (expression-lo:Expression ))= true /\
+    match-sliceop-plus-colon-0 (sliceop:Sliceop )= true /\
+    $expression-as-lvalue (expression-base:Expression )= some (
+    #lvalue-base#:Lvalue )/\ and (and (and (subty-expression (
+    expression-base:Expression ),subty-expression (expression-hi:Expression )),
+    subty-sliceop (sliceop:Sliceop )),subty-expression (
+    expression-lo:Expression ))= true .
+
+== $expression_as_lvalue ccp SPEC642 [determinacy]
+some (variant-lvalue-lbrack---rbrack-4 (#lvalue-base#:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-plus-colon-0 ,
+    expression-lo:Expression ))
+    = some (variant-lvalue-lbrack---rbrack-4 (lvalue-base:Lvalue ,
+    expression-hi:Expression ,variant-sliceop-plus-colon-0 ,
+    expression-lo:Expression ))
+    if match-sliceop-plus-colon-0 (sliceop:Sliceop )= true /\
+    $expression-as-lvalue (expression-base:Expression )= some (
+    lvalue-base:Lvalue )/\ and (and (and (subty-expression (
+    expression-base:Expression ),subty-expression (expression-hi:Expression )),
+    subty-sliceop (sliceop:Sliceop )),subty-expression (
+    expression-lo:Expression ))= true /\ match-sliceop-plus-colon-0 (
+    sliceop:Sliceop )= true /\ $expression-as-lvalue (
+    expression-base:Expression )= some (#lvalue-base#:Lvalue )/\ and (and (and
+    (subty-expression (expression-base:Expression ),subty-expression (
+    expression-hi:Expression )),subty-sliceop (sliceop:Sliceop )),
+    subty-expression (expression-lo:Expression ))= true .
+
+== $find_name_annotation_opt ccp SPEC797 [infeasible]
+$find-name-annotation-opt (annotationListNonEmpty:AnnotationListNonEmpty )
+    = some (annotation-found:Annotation )
+    if $find-name-annotation-opt (annotation:Annotation )= some (
+    annotation-found:Annotation )/\ and (subty-annotationListNonEmpty (
+    annotationListNonEmpty:AnnotationListNonEmpty ),subty-annotation (
+    annotation:Annotation ))= true /\ $find-name-annotation-opt (
+    annotation:Annotation )= none /\ and (subty-annotationListNonEmpty (
+    annotationListNonEmpty:AnnotationListNonEmpty ),subty-annotation (
+    annotation:Annotation ))= true .
+
+== $find_name_annotation_opt ccp SPEC799 [infeasible]
+some (#annotation-found#:Annotation )
+    = $find-name-annotation-opt (annotationListNonEmpty:AnnotationListNonEmpty
+    )
+    if $find-name-annotation-opt (annotation:Annotation )= none /\ and (
+    subty-annotationListNonEmpty (annotationListNonEmpty:AnnotationListNonEmpty
+    ),subty-annotation (annotation:Annotation ))= true /\
+    $find-name-annotation-opt (annotation:Annotation )= some (
+    #annotation-found#:Annotation )/\ and (subty-annotationListNonEmpty (
+    annotationListNonEmpty:AnnotationListNonEmpty ),subty-annotation (
+    annotation:Annotation ))= true .
+
+== $find_name_annotation_opt ccp SPEC800 [determinacy]
+some (#annotation-found#:Annotation )
+    = some (annotation-found:Annotation )
+    if $find-name-annotation-opt (annotation:Annotation )= some (
+    annotation-found:Annotation )/\ and (subty-annotationListNonEmpty (
+    annotationListNonEmpty:AnnotationListNonEmpty ),subty-annotation (
+    annotation:Annotation ))= true /\ $find-name-annotation-opt (
+    annotation:Annotation )= some (#annotation-found#:Annotation )/\ and (
+    subty-annotationListNonEmpty (annotationListNonEmpty:AnnotationListNonEmpty
+    ),subty-annotation (annotation:Annotation ))= true .

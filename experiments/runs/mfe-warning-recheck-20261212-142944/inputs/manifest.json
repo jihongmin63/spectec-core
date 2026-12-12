@@ -1,0 +1,2377 @@
+[
+ {
+  "index": 3,
+  "representative": "ConstDecl_eval",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0003/attempt-1796913863495064124",
+  "source_seconds": 4.0,
+  "source_peak_rss_bytes": 710549504,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0003/attempt-1796913863495064124/proofs/1454958/input.maude",
+  "original_sha256": "3f298d10ef13ec4f86840e0c357541615b25b0ab6b8bee1552421804566a0a1c",
+  "fixed_sha256": "351e3a23a2234e73477f57ac9ac6a8f603c7b2b3899740bff8bcf24402fbb677",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-e"
+  ],
+  "changed_heads": [
+   "$add-var-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 4,
+  "representative": "ConstDecl_inst",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0004/attempt-1796913855488668841",
+  "source_seconds": 5.6,
+  "source_peak_rss_bytes": 623464448,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0004/attempt-1796913855488668841/proofs/1454952/input.maude",
+  "original_sha256": "596dfee8cd9b9dd0bd0f80e1ae9b967f9a53fe7fd390e36bca985e414cd55261",
+  "fixed_sha256": "dffdecc4aa339089e5e8712408ac028884fb8c62433ab2970b389ab9c37bbbff",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-i"
+  ],
+  "changed_heads": [
+   "$add-var-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 7,
+  "representative": "ActionDecl_inst",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0007/attempt-1796913448128276393",
+  "source_seconds": 7.8,
+  "source_peak_rss_bytes": 879226880,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0007/attempt-1796913448128276393/proofs/1454932/input.maude",
+  "original_sha256": "622adbb995c235bfe60904d6d895358dc287c2409432fc4f0ff7c35cb9890c07",
+  "fixed_sha256": "c6986154e4612633f41958ab00c6007ede38c108512ba860f22de72d2329c45e",
+  "changed_statements": 2,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$add-callableDef-non-overload-i"
+  ],
+  "changed_heads": [
+   "$add-callableDef-non-overload-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 262,
+  "representative": "$is_concrete_extern_object_prime_prime",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0262/attempt-1796921081019610043",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 356884480,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0262/attempt-1796921081019610043/proofs/1455316/input.maude",
+  "original_sha256": "192e4c0b264d2852506e585be95a7331667b1ea442bb6cafb976276f8169bb47",
+  "fixed_sha256": "488c841e925cde9aada09579c0c0c1912498de2ee79fbed967573ae8bda4ba57",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-concrete-extern-object-prime-prime"
+  ],
+  "changed_heads": [
+   "$is-concrete-extern-object-prime-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 266,
+  "representative": "$lift_constantInitializerIR_as_initializer",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0266/attempt-1797006133377552678",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 409288704,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0266/attempt-1797006133377552678/proofs/1616764/input.maude",
+  "original_sha256": "31182577fc197c54d179de430c86b25d69e9492209071f89eeebd56d4339cf2c",
+  "fixed_sha256": "780242189ad3c90a90b97b452ca02315f6bd4e38d694032760fae6b9c41cec69",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-constantInitializerIR-as-initializer"
+  ],
+  "changed_heads": [
+   "$lift-constantInitializerIR-as-initializer"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 283,
+  "representative": "$exit_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0283/attempt-1796936452267988317",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 387305472,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0283/attempt-1796936452267988317/proofs/1456086/input.maude",
+  "original_sha256": "c303835e6a6cf26fc6ecb880edc177398d67d30559fc9a5d56d338f84df1004a",
+  "fixed_sha256": "b9a60fe2a7c6c93e4b87a7d4bbd0a0edf7f00cbe767d92f3caa7726e7f2aaca8",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$exit-e"
+  ],
+  "changed_heads": [
+   "$exit-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 285,
+  "representative": "$lift_nameTypeIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0285/attempt-1796966550554339295",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 444551168,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0285/attempt-1796966550554339295/proofs/1612364/input.maude",
+  "original_sha256": "2dd80e9deaf2464efe27f0c759fdbd88eb329a9ed8c06e6d009745e16608fbe1",
+  "fixed_sha256": "8525bf55a01b3b8d5f0579f0d20323207965b9530bdfd99d7055768e81b6765d",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-nameTypeIR"
+  ],
+  "changed_heads": [
+   "$lift-nameTypeIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 286,
+  "representative": "$lift_typeParameterIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0286/attempt-1796953799732619705",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 457359360,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0286/attempt-1796953799732619705/proofs/1510886/input.maude",
+  "original_sha256": "be08c45a20dda2f1bc704ca2fc3056f4c47806d73b2f3c1910259d54763b1251",
+  "fixed_sha256": "d437453784cea54bb839a9bfd14c66fdda8e46e733664821d487905c58d4db22",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-typeParameterIR"
+  ],
+  "changed_heads": [
+   "$lift-typeParameterIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 287,
+  "representative": "$unflatten_argumentListNonEmpty",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0287/attempt-1796947338936044131",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 441425920,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0287/attempt-1796947338936044131/proofs/1456520/input.maude",
+  "original_sha256": "d2da4925cf03aaa325f1faca7e6e56d798aaac7c4e800f553e964b9ade5e772b",
+  "fixed_sha256": "b85780afc9f6cfe3819cbc78af7adab7345881ca92676c691dce34fbeb55f61b",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-argumentListNonEmpty"
+  ],
+  "changed_heads": [
+   "$unflatten-argumentListNonEmpty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 288,
+  "representative": "$unflatten_namedExpressionList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0288/attempt-1796999071545491623",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 379555840,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0288/attempt-1796999071545491623/proofs/1616024/input.maude",
+  "original_sha256": "8869b6de37297e235b319d3f9895a88b51694f42cce086479d3845f03ba168a0",
+  "fixed_sha256": "153c4428089f4e3bd2e9de2f00fdaeaa572a9a144f6f7abd93080af0606bc758",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-namedExpressionList"
+  ],
+  "changed_heads": [
+   "$unflatten-namedExpressionList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 289,
+  "representative": "$unflatten_nonEmptyParameterList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0289/attempt-1796969886455788632",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 442298368,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0289/attempt-1796969886455788632/proofs/1612744/input.maude",
+  "original_sha256": "891aeef208abc3ec65cf0cb931c7c19f8340514556a583c5cdc242f516c02a1d",
+  "fixed_sha256": "4c14d0192448335ced260b958e5138d5db8cf9973a131ae9aedddaccf8269304",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-nonEmptyParameterList"
+  ],
+  "changed_heads": [
+   "$unflatten-nonEmptyParameterList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 290,
+  "representative": "$unflatten_simpleKeysetExpressionList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0290/attempt-1796961161242440938",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 439427072,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0290/attempt-1796961161242440938/proofs/1569362/input.maude",
+  "original_sha256": "30879b3c35afbf09eb4ea119c4136355de4eb454e807327e7a9ef9e4bb0939db",
+  "fixed_sha256": "f5d6fc3dd9a9e7b05e33207443cbac1529fe1c19eba40f0bc51732d374dae67d",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-simpleKeysetExpressionList"
+  ],
+  "changed_heads": [
+   "$unflatten-simpleKeysetExpressionList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 291,
+  "representative": "$unflatten_typeParameterList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0291/attempt-1796967292606632420",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 345096192,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0291/attempt-1796967292606632420/proofs/1612432/input.maude",
+  "original_sha256": "d05ca23615a3b233518352753f8f45f84956d6dcec36a0331a660d564bb51d02",
+  "fixed_sha256": "dcaf3193c8e347b92531d8351fdfc628df7a29f43ac5b59ce61c1eb95b43ebe5",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-typeParameterList"
+  ],
+  "changed_heads": [
+   "$unflatten-typeParameterList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 293,
+  "representative": "$is_tableActionsProperty",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0293/attempt-1796971712091054654",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 459493376,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0293/attempt-1796971712091054654/proofs/1612951/input.maude",
+  "original_sha256": "464f2fa22f41976057c134fd56204c96f7a0495dc8d87f6a030fed53b891b19c",
+  "fixed_sha256": "402b31aa5d206255a35f7526452d2ab8b7f4667646bb712671c4a18b216b96d3",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-tableActionsProperty"
+  ],
+  "changed_heads": [
+   "$is-tableActionsProperty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 294,
+  "representative": "$is_tableKeysProperty",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0294/attempt-1796914718256125011",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 407060480,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0294/attempt-1796914718256125011/proofs/1455052/input.maude",
+  "original_sha256": "496601d05eec809e4bc6a60cc826f139cab8aec84f46800a81fe968e12da3941",
+  "fixed_sha256": "d9195aa89cbb6a6127de44b4edeb6905f1f4498c89ec91c9db332e751fdb96d9",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-tableKeysProperty"
+  ],
+  "changed_heads": [
+   "$is-tableKeysProperty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 296,
+  "representative": "$lift_constantInitializerOptIR_as_initializerOpt",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0296/attempt-1797003367680202858",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 370708480,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0296/attempt-1797003367680202858/proofs/1616466/input.maude",
+  "original_sha256": "434b8f0d5ec123b5f48b8b442b8a6b0fef96a0b99bfe3d0d9854eb221a0c929a",
+  "fixed_sha256": "4532e4bd9f2d06191db7975eddbdf2aef56b6f79f3c23ce656dde1a763811255",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-constantInitializerIR-as-initializer"
+  ],
+  "changed_heads": [
+   "$lift-constantInitializerIR-as-initializer"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 297,
+  "representative": "$lift_prefixedNameIR_as_prefixedTypeName",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0297/attempt-1796948302092455162",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 427794432,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0297/attempt-1796948302092455162/proofs/1456552/input.maude",
+  "original_sha256": "7703a65689d67e47562418d6620a3ea4a4c96b11b456db44b984bd10bad60a79",
+  "fixed_sha256": "387d3694c3bb2725e450d92d823ebcb2fbf8c882f36a3a09e85c76eef5a28429",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-prefixedNameIR-as-prefixedTypeName"
+  ],
+  "changed_heads": [
+   "$lift-prefixedNameIR-as-prefixedTypeName"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 302,
+  "representative": "$exit_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0302/attempt-1796925531324180598",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 374988800,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0302/attempt-1796925531324180598/proofs/1455520/input.maude",
+  "original_sha256": "e0770019800443cae8279cb83419f66f9dba6c06ff6599c84464d6c9e1877791",
+  "fixed_sha256": "27e4de55ff870641b29a4fd5414ba65b66780178c1e58d9cce7794c24c4a6ccd",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$exit-i"
+  ],
+  "changed_heads": [
+   "$exit-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 303,
+  "representative": "$exit_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0303/attempt-1797014440723146300",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 428306432,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0303/attempt-1797014440723146300/proofs/1617750/input.maude",
+  "original_sha256": "fb39806e7df3cf63844d29746a6ebf80cc965330e311f15a9637ba61bc3348b0",
+  "fixed_sha256": "a55755a4d35f06c22bae0011deaf86081a9d302dd74efc5f50dff66a51ad21dc",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$exit-t"
+  ],
+  "changed_heads": [
+   "$exit-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 305,
+  "representative": "$unflatten_argumentList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0305/attempt-1796943609910988036",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 423452672,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0305/attempt-1796943609910988036/proofs/1456353/input.maude",
+  "original_sha256": "4653fe236301e87b9dfceddae0ea1a5c4df6f4b3f8625ebfccab3568701e3987",
+  "fixed_sha256": "8fb8a73122e9c6665c2c6f47902583635b9a0e382a99e6819c484dc89dfc81b9",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-argumentListNonEmpty"
+  ],
+  "changed_heads": [
+   "$unflatten-argumentListNonEmpty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 306,
+  "representative": "$unflatten_parameterList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0306/attempt-1796925538335448105",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 361598976,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0306/attempt-1796925538335448105/proofs/1455535/input.maude",
+  "original_sha256": "c6c1726374b36099404e20e5dbc2017d1129b4df3d104f39322e96bc424efc54",
+  "fixed_sha256": "bfc1c99bd5c9df0c4d3aa695e64cf52f70ba2a87f31f18e3d25d7373266842c4",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-nonEmptyParameterList"
+  ],
+  "changed_heads": [
+   "$unflatten-nonEmptyParameterList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 307,
+  "representative": "$unflatten_typeParameterListOpt",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0307/attempt-1796926251981135371",
+  "source_seconds": 0.9,
+  "source_peak_rss_bytes": 399851520,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0307/attempt-1796926251981135371/proofs/1455572/input.maude",
+  "original_sha256": "f15265813b247370d50bc163315203f99c7f364e3b69b450c06b282924c877be",
+  "fixed_sha256": "dc42ba8a15e5ffc10524f03ea8d77846f58f079f30656ac12fb99ce51168ca81",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$unflatten-typeParameterList"
+  ],
+  "changed_heads": [
+   "$unflatten-typeParameterList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 308,
+  "representative": "$is_largest_priority_wins",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0308/attempt-1796933477114981692",
+  "source_seconds": 1.2,
+  "source_peak_rss_bytes": 375451648,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0308/attempt-1796933477114981692/proofs/1455936/input.maude",
+  "original_sha256": "523e72c8562ba93877b4cefe70dca85e32a6d28fa75a1d3c36e760704147e588",
+  "fixed_sha256": "82f8e963a06607721db1d87611598e835804b9195a405248c0146f0788a876d2",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-largest-priority-wins"
+  ],
+  "changed_heads": [
+   "$is-largest-priority-wins"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 317,
+  "representative": "$objectId_ends_with",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0317/attempt-1796976328076907306",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 353857536,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0317/attempt-1796976328076907306/proofs/1613540/input.maude",
+  "original_sha256": "5f98900115a001bba5ba8d096d8691b3b11856340d4d9822ab75e0eab649d411",
+  "fixed_sha256": "46d758c90e2d5f822546baa9d001a2f41fee91626c9e2b7578aa8b84bc039838",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$objectId-ends-with"
+  ],
+  "changed_heads": [
+   "$objectId-ends-with"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 321,
+  "representative": "$typedLvalueIR_as_typedExpressionIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0321/attempt-1796969623062624139",
+  "source_seconds": 1.1,
+  "source_peak_rss_bytes": 347189248,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0321/attempt-1796969623062624139/proofs/1612680/input.maude",
+  "original_sha256": "2143722642f9260a101e8859e11aa49b85c61ef3a29c04bebe7f0623996354f0",
+  "fixed_sha256": "a801083257c62ba915ede06f1460e734788ad0f1836ee7d3b08ba5be2891609b",
+  "changed_statements": 4,
+  "changed_fragments": 8,
+  "warned_heads": [
+   "$typedLvalueIR-as-typedExpressionIR"
+  ],
+  "changed_heads": [
+   "$typedLvalueIR-as-typedExpressionIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 328,
+  "representative": "$join_text",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0328/attempt-1796985856639382659",
+  "source_seconds": 1.0,
+  "source_peak_rss_bytes": 401129472,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0328/attempt-1796985856639382659/proofs/1614576/input.maude",
+  "original_sha256": "28daebedc1b93088e0350e8b22d880f14f41096ece8ffca5bf0f23278f30a16b",
+  "fixed_sha256": "4a8067c055be8345b55d3d5a483cea7ebd02e7cac39a9a44f5a9a5622a513189",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$join-text"
+  ],
+  "changed_heads": [
+   "$join-text"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 331,
+  "representative": "$lift_errorAccessExpressionIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0331/attempt-1796923741622403354",
+  "source_seconds": 2.1,
+  "source_peak_rss_bytes": 479690752,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0331/attempt-1796923741622403354/proofs/1455446/input.maude",
+  "original_sha256": "72a19a2b4e3bd257a1f7502920ca1677ac4cd6f7c8619c24a9522897be0c372d",
+  "fixed_sha256": "4d27650dec9cbb2fac35cc2f98ef983aad39ca6547424980cc0c232c39595b1f",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-errorAccessExpressionIR"
+  ],
+  "changed_heads": [
+   "$lift-errorAccessExpressionIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 332,
+  "representative": "$lift_namedValueIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0332/attempt-1796985860641200047",
+  "source_seconds": 2.2,
+  "source_peak_rss_bytes": 480538624,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0332/attempt-1796985860641200047/proofs/1614582/input.maude",
+  "original_sha256": "2fd40025477383e53a59663f2216dba6772155be7904f3c1201bef85e9a7b049",
+  "fixed_sha256": "6a6b358525ba70b3c20e93f894766f84ed84d5a79913f01153f02eb45fc543b7",
+  "changed_statements": 1,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$lift-namedValueIR"
+  ],
+  "changed_heads": [
+   "$lift-namedValueIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 333,
+  "representative": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0333/attempt-1796936447258935533",
+  "source_seconds": 2.2,
+  "source_peak_rss_bytes": 478527488,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0333/attempt-1796936447258935533/proofs/1456080/input.maude",
+  "original_sha256": "dcf57c9cfb59db897bda97cf9d43d2f561af31d0aab2ab638d7108a9d12ab6e2",
+  "fixed_sha256": "a43007c019001c2b37686d8f85cc6fed03bf2cb1de41b3157c1f217ddc2aff7f",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$lift-prefixedNameIR-as-prefixedNonTypeName"
+  ],
+  "changed_heads": [
+   "$lift-prefixedNameIR-as-prefixedNonTypeName"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 334,
+  "representative": "$is_tableDefaultActionProperty",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0334/attempt-1796936121925694315",
+  "source_seconds": 1.4,
+  "source_peak_rss_bytes": 349839360,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0334/attempt-1796936121925694315/proofs/1456042/input.maude",
+  "original_sha256": "a1a054067ab554e2b13e4461f0f56488b20c0180eb330f334f336496a4198007",
+  "fixed_sha256": "87f18d585d7fdc5867d26f7e51fd8f405c475d5ae5c003eaaab9ab95c4699652",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-tableDefaultActionProperty"
+  ],
+  "changed_heads": [
+   "$is-tableDefaultActionProperty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 335,
+  "representative": "$is_tableLargestPriorityWinsProperty",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0335/attempt-1797008483224082826",
+  "source_seconds": 1.5,
+  "source_peak_rss_bytes": 376246272,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0335/attempt-1797008483224082826/proofs/1617034/input.maude",
+  "original_sha256": "a262868fcc2c65263c79c838dcf0119b5cf8cf5b298d9fba613f07ac0216d66e",
+  "fixed_sha256": "afd5481da5d5b6b60528ce0c5aea1bb3ce800c2911347b1df63ec558b44494af",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-tableLargestPriorityWinsProperty"
+  ],
+  "changed_heads": [
+   "$is-tableLargestPriorityWinsProperty"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 336,
+  "representative": "$lift_typeParameterListIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0336/attempt-1796981203653971865",
+  "source_seconds": 1.2,
+  "source_peak_rss_bytes": 375201792,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0336/attempt-1796981203653971865/proofs/1614084/input.maude",
+  "original_sha256": "1914c22517ef5df885e40184ed553dfb012a21d782680ca4c432997ccece93a5",
+  "fixed_sha256": "08ab536a6d3b79402ba3bf9fc9cb50df0cd230ba3dcc4bc1b8d3cf79d0e96171",
+  "changed_statements": 3,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$lift-typeParameterIR",
+   "$lift-typeParameterListIR",
+   "$unflatten-typeParameterList"
+  ],
+  "changed_heads": [
+   "$lift-typeParameterIR",
+   "$lift-typeParameterListIR",
+   "$unflatten-typeParameterList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 338,
+  "representative": "$optional_annotation_of_parameterIR_prime_prime",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0338/attempt-1796913890526120707",
+  "source_seconds": 1.5,
+  "source_peak_rss_bytes": 382365696,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0338/attempt-1796913890526120707/proofs/1454994/input.maude",
+  "original_sha256": "941364e3416e608b39eec305d47660d40545f8454eb1e3efe899b0ac85f7bd21",
+  "fixed_sha256": "679f30e4ed17db013f5b559e6e5afecbd2f67f8cac5585edb0b8ecf1bbcd2220",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "changed_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 339,
+  "representative": "$lift_nameListIR_as_nonTypeNameList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0339/attempt-1796969103270826872",
+  "source_seconds": 2.7,
+  "source_peak_rss_bytes": 480141312,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0339/attempt-1796969103270826872/proofs/1612620/input.maude",
+  "original_sha256": "c1f35637b5ad67a4a2d91da1c55a07c334b42e3f45f5a3e0bbef0159e6cd3d3a",
+  "fixed_sha256": "8a24e2662354e58e3e2b99dfb236997c2274b65341dc9c5bd041deaf8f5005de",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "changed_heads": [
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 340,
+  "representative": "$lift_errorDeclarationIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0340/attempt-1796925550350100292",
+  "source_seconds": 2.8,
+  "source_peak_rss_bytes": 480215040,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0340/attempt-1796925550350100292/proofs/1455556/input.maude",
+  "original_sha256": "1aa277b115a1db2647d736c331ddbd10a839da91e24c3ba7db2f38cfcb502b60",
+  "fixed_sha256": "7c0c62d66c1a961467df0c5b73f0e789e7e2b50a7f28846ff86b59a4e4492d00",
+  "changed_statements": 2,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$lift-errorDeclarationIR",
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "changed_heads": [
+   "$lift-errorDeclarationIR",
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 341,
+  "representative": "$lift_matchKindDeclarationIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0341/attempt-1796943141422877625",
+  "source_seconds": 3.0,
+  "source_peak_rss_bytes": 484622336,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0341/attempt-1796943141422877625/proofs/1456332/input.maude",
+  "original_sha256": "d1fe8fffd47c5d8eb6fc73581228ba522b4eddad05e54af05961a129c7c1ade0",
+  "fixed_sha256": "4806f4c5d02b6585df38551f556d3d5ac8b23ff1a8c2da01b3232960fc7d8365",
+  "changed_statements": 2,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$lift-matchKindDeclarationIR",
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "changed_heads": [
+   "$lift-matchKindDeclarationIR",
+   "$lift-nameListIR-as-nonTypeNameList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 343,
+  "representative": "$lift_namedValueListIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0343/attempt-1796925521315169779",
+  "source_seconds": 3.2,
+  "source_peak_rss_bytes": 485728256,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0343/attempt-1796925521315169779/proofs/1455508/input.maude",
+  "original_sha256": "a343b179a29dc47f871583326cdc3d133f8bed7c5bd7020b0a9a94b36880b31a",
+  "fixed_sha256": "a7b490f0214b281c49b345a736d9e364c550931009011d06068f477f7b5a8edf",
+  "changed_statements": 3,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$lift-namedValueIR",
+   "$lift-namedValueListIR",
+   "$unflatten-namedExpressionList"
+  ],
+  "changed_heads": [
+   "$lift-namedValueIR",
+   "$lift-namedValueListIR",
+   "$unflatten-namedExpressionList"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 344,
+  "representative": "$joins_ctk",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0344/attempt-1796993427423074335",
+  "source_seconds": 1.4,
+  "source_peak_rss_bytes": 417075200,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0344/attempt-1796993427423074335/proofs/1615380/input.maude",
+  "original_sha256": "d76ecec7c63248ad29ecd00bbd8b6b9e8852424b61f4bd698c085abacc15ce11",
+  "fixed_sha256": "22bd010b907bdafa63415606d7686d67995c58ffecba82d2b318eaea5456e483",
+  "changed_statements": 3,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$joins-ctk"
+  ],
+  "changed_heads": [
+   "$joins-ctk"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 351,
+  "representative": "$find_non_overloadeds_callableDef",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0351/attempt-1797017967171018884",
+  "source_seconds": 1.8,
+  "source_peak_rss_bytes": 485318656,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0351/attempt-1797017967171018884/proofs/1618126/input.maude",
+  "original_sha256": "22abc0d85609ef1e016ae774872283c26e46e7f3d2eed6cf41b5ebcda16778b1",
+  "fixed_sha256": "ed00c170a18f6b606241a6f1c5a8d6a252dea739ca86fed708cece0dbe8c8b48",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$find-non-overloadeds-callableDef"
+  ],
+  "changed_heads": [
+   "$find-non-overloadeds-callableDef"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 352,
+  "representative": "$find_non_overloadeds_callableTypeDefIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0352/attempt-1796936442255392776",
+  "source_seconds": 1.8,
+  "source_peak_rss_bytes": 387145728,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0352/attempt-1796936442255392776/proofs/1456074/input.maude",
+  "original_sha256": "3f9425a5d2f70a921d6b4fd5c5815c6f643feea55c65283b564fa25046bafdfe",
+  "fixed_sha256": "01402f99317a69a0d05968047cffa5d443d5248b22fbadaaec2ae4de75272573",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "changed_heads": [
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 353,
+  "representative": "$find_non_overloadeds_externMethodTypeDefIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0353/attempt-1796914709248956298",
+  "source_seconds": 1.8,
+  "source_peak_rss_bytes": 485715968,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0353/attempt-1796914709248956298/proofs/1455031/input.maude",
+  "original_sha256": "116f9763818897dea5ece37fb4a2d6f5d08daecf7f6036e2f5135b5d40c72c52",
+  "fixed_sha256": "2d43f626b56364807d42ecb6f3cc2640e64b8547aacdd6b85a370b057138b8d3",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$find-non-overloadeds-externMethodTypeDefIR"
+  ],
+  "changed_heads": [
+   "$find-non-overloadeds-externMethodTypeDefIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 363,
+  "representative": "$find_store",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0363/attempt-1796929866475737981",
+  "source_seconds": 2.0,
+  "source_peak_rss_bytes": 481513472,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0363/attempt-1796929866475737981/proofs/1455724/input.maude",
+  "original_sha256": "3beaec0f6a08df056e56e566814298bd43c769c516de27034a29c5080fc64c94",
+  "fixed_sha256": "627fac6048b4e395fe2a9e6f3bb143010c1428e3ce90a35f9240579b5b5fc754",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$find-store"
+  ],
+  "changed_heads": [
+   "$find-store"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 364,
+  "representative": "$find_type_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0364/attempt-1796994403935405087",
+  "source_seconds": 2.4,
+  "source_peak_rss_bytes": 482963456,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0364/attempt-1796994403935405087/proofs/1615502/input.maude",
+  "original_sha256": "3aa8b14b661f082f301617fbe403409f9900f3cb83ed6b1302a071e68cd8eb5c",
+  "fixed_sha256": "08603be0eb66f08fac639627944665b3b297a42c4ffcea8c27251613ad37c06d",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$find-type-e"
+  ],
+  "changed_heads": [
+   "$find-type-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 373,
+  "representative": "$largest_priority_wins",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0373/attempt-1796931010641699876",
+  "source_seconds": 4.3,
+  "source_peak_rss_bytes": 493920256,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0373/attempt-1796931010641699876/proofs/1455858/input.maude",
+  "original_sha256": "213f5c52f94de353f62f66a215f34291465ba88f432a65151502f8d3cecbe297",
+  "fixed_sha256": "5fa078330f6e835932ad74f19e11cbd3da6de46a5aef9403c62f44532b5ccee6",
+  "changed_statements": 3,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$is-largest-priority-wins",
+   "$largest-priority-wins"
+  ],
+  "changed_heads": [
+   "$is-largest-priority-wins",
+   "$largest-priority-wins"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 374,
+  "representative": "$lift_referenceExpressionIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0374/attempt-1797014346544704872",
+  "source_seconds": 4.8,
+  "source_peak_rss_bytes": 484339712,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0374/attempt-1797014346544704872/proofs/1617722/input.maude",
+  "original_sha256": "ca3e73fab18e4af435a97b85a69401aec7d312d81d73168847945268750531ce",
+  "fixed_sha256": "c9960e3a5f3f12669dc0fb28b375fa3cc6ca9431950960c464cf38820349b31f",
+  "changed_statements": 2,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$lift-referenceExpressionIR"
+  ],
+  "changed_heads": [
+   "$lift-referenceExpressionIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 378,
+  "representative": "$add_var_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0378/attempt-1796921904862080808",
+  "source_seconds": 3.3,
+  "source_peak_rss_bytes": 541048832,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0378/attempt-1796921904862080808/proofs/1455344/input.maude",
+  "original_sha256": "cf7b3ed0549cd868bb0724fb6bd8131638e8eaada2db647c01ceb2b999cbdc5d",
+  "fixed_sha256": "5bad990cf2b458a7b15767000062325e3eeed92e136da9e8081a1be6f04e5d23",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-e"
+  ],
+  "changed_heads": [
+   "$add-var-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 384,
+  "representative": "$add_vars_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0384/attempt-1797016157868474139",
+  "source_seconds": 3.6,
+  "source_peak_rss_bytes": 492273664,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0384/attempt-1797016157868474139/proofs/1617928/input.maude",
+  "original_sha256": "2b2975ee51e419c2020b54f8210aa54e373c80d108aabade450b813b2dfc4da7",
+  "fixed_sha256": "d8e7691625f9e1c9be03cbcaeafc6ce80d4606f1fdd2ee66922dd8877a94dbd2",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-e"
+  ],
+  "changed_heads": [
+   "$add-var-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 385,
+  "representative": "$find_var_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0385/attempt-1796924711562820916",
+  "source_seconds": 3.6,
+  "source_peak_rss_bytes": 490573824,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0385/attempt-1796924711562820916/proofs/1455480/input.maude",
+  "original_sha256": "b994e1c45629b59a726fc5cdab01005f6796b0c40c70c3515ac22c91f9679238",
+  "fixed_sha256": "4978b263875e8145dbc69214c62df42c47f8e1ead3524958c4cf532baf235ce8",
+  "changed_statements": 4,
+  "changed_fragments": 8,
+  "warned_heads": [
+   "$find-var-e"
+  ],
+  "changed_heads": [
+   "$find-var-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 388,
+  "representative": "$find_typeDef_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0388/attempt-1797003596065355229",
+  "source_seconds": 4.5,
+  "source_peak_rss_bytes": 670248960,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0388/attempt-1797003596065355229/proofs/1616518/input.maude",
+  "original_sha256": "53c8463df8ae1cf83a3f88ccd775606d42fdce106285c01c34c835f8e3233e92",
+  "fixed_sha256": "0f7c1e3b3ece44723ac4ef47c316b197a58cbdfe2e28ef04c2505e20987e858c",
+  "changed_statements": 2,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$find-typeDef-t"
+  ],
+  "changed_heads": [
+   "$find-typeDef-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 389,
+  "representative": "$find_var_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0389/attempt-1796921085022515444",
+  "source_seconds": 3.8,
+  "source_peak_rss_bytes": 492642304,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0389/attempt-1796921085022515444/proofs/1455322/input.maude",
+  "original_sha256": "0d06202c215272af2711b9f11822544685589b039dbc6e593eb11c180db90cd7",
+  "fixed_sha256": "eefa6aaf68e6c8e2cb22a434bee730899cbacf9b588c5c8009689ed398ab419b",
+  "changed_statements": 4,
+  "changed_fragments": 8,
+  "warned_heads": [
+   "$find-var-i"
+  ],
+  "changed_heads": [
+   "$find-var-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 390,
+  "representative": "$find_var_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0390/attempt-1796936431242719121",
+  "source_seconds": 4.5,
+  "source_peak_rss_bytes": 656932864,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0390/attempt-1796936431242719121/proofs/1456062/input.maude",
+  "original_sha256": "48173aae1414c6aa8e5a4deeb17381000b208366cf772a737afa6ab42c865699",
+  "fixed_sha256": "85287cd9bd710d3630dc8bf52ba702c8723e29e240ffd00a8b7e8d27a74ebb5c",
+  "changed_statements": 2,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$find-var-t"
+  ],
+  "changed_heads": [
+   "$find-var-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 391,
+  "representative": "$find_var_value_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0391/attempt-1797021170309979929",
+  "source_seconds": 6.0,
+  "source_peak_rss_bytes": 921632768,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0391/attempt-1797021170309979929/proofs/1618452/input.maude",
+  "original_sha256": "88a8346538f0639c2e40fde214a9adf1ea1e0408848df7fda6082510c3260fd5",
+  "fixed_sha256": "4cb76e23ea0456c64122ae6ee3d8d3ae41fb09668877b4f30358b28d4c11aeb8",
+  "changed_statements": 3,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$find-var-t",
+   "$find-var-value-t"
+  ],
+  "changed_heads": [
+   "$find-var-t",
+   "$find-var-value-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 392,
+  "representative": "$add_constructorDef_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0392/attempt-1796990781263769505",
+  "source_seconds": 4.1,
+  "source_peak_rss_bytes": 637050880,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0392/attempt-1796990781263769505/proofs/1615110/input.maude",
+  "original_sha256": "c255915ede146c7aed2514e5422f3f68dc24fb29c3d47b756c60548698db07d8",
+  "fixed_sha256": "a2b177fa0867e24275d491eb2e099ff43006098e9884f2fbe86e00d886c801dd",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$add-constructorDef-t"
+  ],
+  "changed_heads": [
+   "$add-constructorDef-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 393,
+  "representative": "$find_non_overloaded_callableDef",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0393/attempt-1796956800358283390",
+  "source_seconds": 3.1,
+  "source_peak_rss_bytes": 490344448,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0393/attempt-1796956800358283390/proofs/1534610/input.maude",
+  "original_sha256": "804da2ad4bbb385d3fffdbb70230ff35060aed31ee1ac8d8c0933c036f3da190",
+  "fixed_sha256": "02c9108dafcc86310313c3eea3c6791b54c1a40fdf06d48fce5c1d492dac03c8",
+  "changed_statements": 3,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$find-non-overloaded-callableDef",
+   "$find-non-overloadeds-callableDef"
+  ],
+  "changed_heads": [
+   "$find-non-overloaded-callableDef",
+   "$find-non-overloadeds-callableDef"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 394,
+  "representative": "$find_non_overloaded_callableTypeDefIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0394/attempt-1796961870168702039",
+  "source_seconds": 3.1,
+  "source_peak_rss_bytes": 490741760,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0394/attempt-1796961870168702039/proofs/1575717/input.maude",
+  "original_sha256": "7e61d7c77209318e52b15f696b47ca4ac28cb09bbfc06503a5c99308f27bfd57",
+  "fixed_sha256": "89e8d9fc87e2156e804d278f9d2507582cce26cd05f24be79807a27b059a6a41",
+  "changed_statements": 3,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$find-non-overloaded-callableTypeDefIR",
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "changed_heads": [
+   "$find-non-overloaded-callableTypeDefIR",
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 395,
+  "representative": "$find_non_overloaded_externMethodTypeDefIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0395/attempt-1797007210158944806",
+  "source_seconds": 2.9,
+  "source_peak_rss_bytes": 498524160,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0395/attempt-1797007210158944806/proofs/1616904/input.maude",
+  "original_sha256": "ad09589177c72ac3b15d2e591b7760226659ce722c26139ba3bebdcf7898aca5",
+  "fixed_sha256": "ab1d0e8962eb4e03843dc1e5e81b8e06757489c8dc3134e94120d253b6503f94",
+  "changed_statements": 3,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$find-non-overloaded-externMethodTypeDefIR",
+   "$find-non-overloadeds-externMethodTypeDefIR"
+  ],
+  "changed_heads": [
+   "$find-non-overloaded-externMethodTypeDefIR",
+   "$find-non-overloadeds-externMethodTypeDefIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 396,
+  "representative": "$add_constructorDefs_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0396/attempt-1796956937517807031",
+  "source_seconds": 4.5,
+  "source_peak_rss_bytes": 560226304,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0396/attempt-1796956937517807031/proofs/1534840/input.maude",
+  "original_sha256": "d3ea0534aee91a5614a2a8ff4a9fdcd38a4b7afb7ef3295dfe660a1146e20b36",
+  "fixed_sha256": "e217ffa2e8ff0299cf827d0148022be23fc6b0df9c8818cca6135e74e1a0b0ed",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$add-constructorDef-t"
+  ],
+  "changed_heads": [
+   "$add-constructorDef-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 397,
+  "representative": "$add_constructorDef_non_overload_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0397/attempt-1796919311325243171",
+  "source_seconds": 4.7,
+  "source_peak_rss_bytes": 506634240,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0397/attempt-1796919311325243171/proofs/1455238/input.maude",
+  "original_sha256": "b9092733cdd8bf89419383e48009f976f6300b996c54a807c6bd68a31d5eee14",
+  "fixed_sha256": "3e8d43a26d4cf2f8733fa223b25aad76b70d193171592d978b34a1fb23536d37",
+  "changed_statements": 1,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$add-constructorDef-non-overload-t"
+  ],
+  "changed_heads": [
+   "$add-constructorDef-non-overload-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 398,
+  "representative": "$add_typeDef_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0398/attempt-1796928153754891654",
+  "source_seconds": 5.8,
+  "source_peak_rss_bytes": 692604928,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0398/attempt-1796928153754891654/proofs/1455662/input.maude",
+  "original_sha256": "147dbb882655d98ada44823d7723f84014a47a39b9773f6b5c1024bd8ddf5627",
+  "fixed_sha256": "a008a3cd91de63393327d3907dbc5f36a69cccbdf9a2cc3bcf0ffbdc79d5f22b",
+  "changed_statements": 3,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$add-typeDef-t"
+  ],
+  "changed_heads": [
+   "$add-typeDef-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 400,
+  "representative": "$add_callableDef_overload_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0400/attempt-1796920069037787077",
+  "source_seconds": 5.1,
+  "source_peak_rss_bytes": 708304896,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0400/attempt-1796920069037787077/proofs/1455258/input.maude",
+  "original_sha256": "3fb02131d71172fb5a532390ac620f8675d5febd8ecdfea7c51d732248c7fe1f",
+  "fixed_sha256": "5cd390b876ba9441f7793d098c77e3036f7886eb7d2ebb262035d4c05fcb3a92",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-callableDef-overload-t"
+  ],
+  "changed_heads": [
+   "$add-callableDef-overload-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 401,
+  "representative": "$update_var_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0401/attempt-1797006145385737915",
+  "source_seconds": 1801.0,
+  "source_peak_rss_bytes": 5109743616,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0401/attempt-1797006145385737915/proofs/1616782/input.maude",
+  "original_sha256": "0f2fb8826752121c59745ba98791d5e27b4cb1ac0fc9a9a35acf5f99184ca97f",
+  "fixed_sha256": "6e8e71f7b53287b8fcc8e765a832b43e3b27b0dcd8e4bd3a6fff3a9d4d4038f3",
+  "changed_statements": 4,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$update-var-e"
+  ],
+  "changed_heads": [
+   "$update-var-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 402,
+  "representative": "$add_typeDefs_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0402/attempt-1796949147041869345",
+  "source_seconds": 6.6,
+  "source_peak_rss_bytes": 713502720,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0402/attempt-1796949147041869345/proofs/1456592/input.maude",
+  "original_sha256": "62445915eefe5366a0827ab009150f23decbe1c468c148f06c65463ee18bf024",
+  "fixed_sha256": "c23083db83c81769b3d5031529401dd8e1ecf42471d0c3168eed917d2f001499",
+  "changed_statements": 3,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$add-typeDef-t"
+  ],
+  "changed_heads": [
+   "$add-typeDef-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 403,
+  "representative": "$add_var_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0403/attempt-1796946491040914661",
+  "source_seconds": 4.6,
+  "source_peak_rss_bytes": 502427648,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0403/attempt-1796946491040914661/proofs/1456489/input.maude",
+  "original_sha256": "a500cce19ae11b55fc10ce564d326214465db2641920c584e6abcdf06b3c9383",
+  "fixed_sha256": "91913fc9e3d20ba70e96bcccd69c256e202c7dfeffd13dabeebe2b287cc6b2c8",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-i"
+  ],
+  "changed_heads": [
+   "$add-var-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 404,
+  "representative": "$eBPF_setup_headers_argument",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0404/attempt-1796964458679984374",
+  "source_seconds": 8.8,
+  "source_peak_rss_bytes": 1290854400,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0404/attempt-1796964458679984374/proofs/1602564/input.maude",
+  "original_sha256": "b2a25074d5fc2b02d4bde2caff7757c1eae6863c9f10be96d8369830630f929f",
+  "fixed_sha256": "9019e709c2957c763dac2ef7a06456ce7a9f6ceca1020aa3b3e58302346a01f1",
+  "changed_statements": 1,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$eBPF-setup-headers-argument"
+  ],
+  "changed_heads": [
+   "$eBPF-setup-headers-argument"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 405,
+  "representative": "$add_vars_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0405/attempt-1796999748631702934",
+  "source_seconds": 5.3,
+  "source_peak_rss_bytes": 563134464,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0405/attempt-1796999748631702934/proofs/1616098/input.maude",
+  "original_sha256": "d76a1ba17e4fba394cf29e1969947cdcbede68b82c079524ce6d08046e0552f8",
+  "fixed_sha256": "c1821d9a7cf2519f7b542e33b737b4d5189c8c8a7d4c4190e5ebe62ca369603e",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$add-var-i"
+  ],
+  "changed_heads": [
+   "$add-var-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 406,
+  "representative": "$add_callableDef_non_overload_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0406/attempt-1796964639914083232",
+  "source_seconds": 5.0,
+  "source_peak_rss_bytes": 630312960,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0406/attempt-1796964639914083232/proofs/1604195/input.maude",
+  "original_sha256": "86f42cc0360fe4c6036945d95fd5d5a0a71f5502c1083b0ceec5a9e40be9e6cc",
+  "fixed_sha256": "e4252afff4c3b6d44b146b76712bb157d64be90d017d47244b3c6baa9ddf6cef",
+  "changed_statements": 2,
+  "changed_fragments": 4,
+  "warned_heads": [
+   "$add-callableDef-non-overload-i"
+  ],
+  "changed_heads": [
+   "$add-callableDef-non-overload-i"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 407,
+  "representative": "$add_callableDef_non_overload_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0407/attempt-1797008474202783758",
+  "source_seconds": 6.0,
+  "source_peak_rss_bytes": 709373952,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0407/attempt-1797008474202783758/proofs/1617028/input.maude",
+  "original_sha256": "0f3c5c9fecdf65699ad9165198e23ac3c5ac85533eaf0263bec4b5c644ce7fe0",
+  "fixed_sha256": "6af3983766522400e5f518be0d170e137f29cf0982c99b12efa502b04c9e6aed",
+  "changed_statements": 2,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$add-callableDef-non-overload-t"
+  ],
+  "changed_heads": [
+   "$add-callableDef-non-overload-t"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 409,
+  "representative": "$find_callableDef_non_overloaded_t",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0409/attempt-1796964451664710593",
+  "source_seconds": 4.6,
+  "source_peak_rss_bytes": 499720192,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0409/attempt-1796964451664710593/proofs/1602471/input.maude",
+  "original_sha256": "03d5f9040063b3959232e7a700b4fa5c1aefd895b66e9ff65c28013bde6fd40c",
+  "fixed_sha256": "1e8efdd01cb682dab507deb6ca6a5d5af73805abe80f1a7b2b7411987d1a82af",
+  "changed_statements": 4,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$find-callableDef-non-overloaded-t",
+   "$find-non-overloaded-callableTypeDefIR",
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "changed_heads": [
+   "$find-callableDef-non-overloaded-t",
+   "$find-non-overloaded-callableTypeDefIR",
+   "$find-non-overloadeds-callableTypeDefIR"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 410,
+  "representative": "$find_callableDef_non_overload_i",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0410/attempt-1797006513998827659",
+  "source_seconds": 4.6,
+  "source_peak_rss_bytes": 500494336,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0410/attempt-1797006513998827659/proofs/1616830/input.maude",
+  "original_sha256": "bc4b7ad14c6f2775914e68b09b78b028df1101aee73706f8b541f29ab982a629",
+  "fixed_sha256": "4ddefb3dba493cf1c7d0b8a74321d21b694adf4ac4b410d7d47edcb1d8d22b2f",
+  "changed_statements": 5,
+  "changed_fragments": 8,
+  "warned_heads": [
+   "$find-callableDef-non-overload-i",
+   "$find-non-overloaded-callableDef",
+   "$find-non-overloadeds-callableDef"
+  ],
+  "changed_heads": [
+   "$find-callableDef-non-overload-i",
+   "$find-non-overloaded-callableDef",
+   "$find-non-overloadeds-callableDef"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 411,
+  "representative": "$find_objectState_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0411/attempt-1796945514954245063",
+  "source_seconds": 5.4,
+  "source_peak_rss_bytes": 626823168,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0411/attempt-1796945514954245063/proofs/1456427/input.maude",
+  "original_sha256": "9706bedff6131e9a8953057b410ad6a0bfc8a307d6337ce3f44333717502d691",
+  "fixed_sha256": "def00ab2b78ed928a99b22fc21a029ba6c44ff8e570944fa72ab71690f81889b",
+  "changed_statements": 1,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$find-objectState-e"
+  ],
+  "changed_heads": [
+   "$find-objectState-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 415,
+  "representative": "$fresh_typeIds",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0415/attempt-1796973238361843168",
+  "source_seconds": 4.1,
+  "source_peak_rss_bytes": 496001024,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0415/attempt-1796973238361843168/proofs/1613108/input.maude",
+  "original_sha256": "6fd29aa58e592e9c09ca6d19a0538d0f75553aed263576f11f7f41b8e6be86d3",
+  "fixed_sha256": "ad93e9937a224d4ea872229e87e9ad7f7a2544c858bbc3f24d3841c61cc4e279",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$fresh-typeIds"
+  ],
+  "changed_heads": [
+   "$fresh-typeIds"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 416,
+  "representative": "$update_objectState_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0416/attempt-1797021179336453257",
+  "source_seconds": 8.9,
+  "source_peak_rss_bytes": 870858752,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0416/attempt-1797021179336453257/proofs/1618458/input.maude",
+  "original_sha256": "938996ecc9acb358a3fb248079bb7ed0d1ca38669cb2ea5448a715ab94592e0b",
+  "fixed_sha256": "38e1fd911021bea50d954344105a42ce5886763eb74fe53a8cabbe23821bd6fd",
+  "changed_statements": 1,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$update-objectState-e"
+  ],
+  "changed_heads": [
+   "$update-objectState-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 418,
+  "representative": "$update_object_unqualified_e",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0418/attempt-1796949170082938043",
+  "source_seconds": 6.5,
+  "source_peak_rss_bytes": 515805184,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0418/attempt-1796949170082938043/proofs/1456610/input.maude",
+  "original_sha256": "b50249e8cca7ce8d9f31ce7c11e0b8b726952c8634b0d4e77b7252737c4aafe7",
+  "fixed_sha256": "59c7035116b80668757a5185e3df7a5e514f7aaf0acc898cc9c9ffd7a6a385bc",
+  "changed_statements": 2,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$objectId-ends-with",
+   "$update-object-unqualified-e"
+  ],
+  "changed_heads": [
+   "$objectId-ends-with",
+   "$update-object-unqualified-e"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 430,
+  "representative": "$modulo_42",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0430/attempt-1797015948478306390",
+  "source_seconds": 10.6,
+  "source_peak_rss_bytes": 522698752,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0430/attempt-1797015948478306390/proofs/1617900/input.maude",
+  "original_sha256": "cb9ec8c095e51b9881423b90f161cb07787823eb32260c7d593bc6235a39d688",
+  "fixed_sha256": "b7b72f2193a8d058ce09149815e215fb388d087a36562faf31e3f1c5c87662be",
+  "changed_statements": 1,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$modulo-42"
+  ],
+  "changed_heads": [
+   "$modulo-42"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 432,
+  "representative": "$un_bnot",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0432/attempt-1796943147433506329",
+  "source_seconds": 14.9,
+  "source_peak_rss_bytes": 541949952,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0432/attempt-1796943147433506329/proofs/1456338/input.maude",
+  "original_sha256": "06366fa727fbb1781eceedf843e3450081dafe8c6074efb860e549e7f5974798",
+  "fixed_sha256": "d013b6e1ac052492ebe4397c5282916e3d3064c070e2ebd00ffcb54c10e0cbba",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$un-bnot"
+  ],
+  "changed_heads": [
+   "$un-bnot"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 433,
+  "representative": "$tableEntry_lpm_prefix_prime",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0433/attempt-1796920077045843998",
+  "source_seconds": 21.2,
+  "source_peak_rss_bytes": 552660992,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0433/attempt-1796920077045843998/proofs/1455264/input.maude",
+  "original_sha256": "011d4887db057a5df2cf5d4bcea722648ee4a5347691e1be632e002bf9e779ca",
+  "fixed_sha256": "a7262e9b0b2eb234de07ccbf1ea958d5423c09c93a900596d89dedda703ff9d7",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$tableEntry-lpm-prefix-prime"
+  ],
+  "changed_heads": [
+   "$tableEntry-lpm-prefix-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 434,
+  "representative": "$tableEntry_lpm_prefix",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0434/attempt-1797011959239944546",
+  "source_seconds": 21.5,
+  "source_peak_rss_bytes": 554377216,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0434/attempt-1797011959239944546/proofs/1617422/input.maude",
+  "original_sha256": "8e35a586acce7b3f72015891b92274cb01bf88064048911bcb78c7d39a2d8544",
+  "fixed_sha256": "a8f19bdbb17628227aa59fa7181a1456ef9562c6f1562daefba0be7d213e55b8",
+  "changed_statements": 2,
+  "changed_fragments": 2,
+  "warned_heads": [
+   "$tableEntry-lpm-prefix-prime"
+  ],
+  "changed_heads": [
+   "$tableEntry-lpm-prefix-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 435,
+  "representative": "$update_headerUnion",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0435/attempt-1796997075299596216",
+  "source_seconds": 24.0,
+  "source_peak_rss_bytes": 631341056,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0435/attempt-1796997075299596216/proofs/1615754/input.maude",
+  "original_sha256": "1b95599479b01f88b80b429e9d894fbef24eccda173d256b55af2c7731895f77",
+  "fixed_sha256": "361a9a6711c1fb17794378fdefcc5631680516d0966e3f74448a413f57ff26c4",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$update-headerUnion"
+  ],
+  "changed_heads": [
+   "$update-headerUnion"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 436,
+  "representative": "$bin_ge",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0436/attempt-1796948341142432320",
+  "source_seconds": 28.4,
+  "source_peak_rss_bytes": 602030080,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0436/attempt-1796948341142432320/proofs/1456564/input.maude",
+  "original_sha256": "c5dedc2d060ac3aaa99c68a4751c2950a59437c07bab0ada8ae72d38f68af18b",
+  "fixed_sha256": "4c5b8c3a402991711dc8f14b9e0c48e2331952d621403ae0822fecdc60416976",
+  "changed_statements": 3,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$bitstr-to-int"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 437,
+  "representative": "$bin_le",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0437/attempt-1796914713252876073",
+  "source_seconds": 26.9,
+  "source_peak_rss_bytes": 601161728,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0437/attempt-1796914713252876073/proofs/1455043/input.maude",
+  "original_sha256": "2429c5879c7b041c89c7754ba157ac75cae9cec41290d87b4739fa091d174f02",
+  "fixed_sha256": "e85c715e7b816581215e6b788c02c74d016e6f7d79cabf41c8cd9a6f60c0019e",
+  "changed_statements": 3,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$bitstr-to-int"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 438,
+  "representative": "$bin_gt",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0438/attempt-1796930034658595571",
+  "source_seconds": 29.4,
+  "source_peak_rss_bytes": 602378240,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0438/attempt-1796930034658595571/proofs/1455784/input.maude",
+  "original_sha256": "d8cbe9ed2ba2d585e237a4858e17d9594b39c96211da417af000f810901dc1aa",
+  "fixed_sha256": "33d8b60e84b1c02bb4d76b78039998086324685b1ef2d7a27338dce50bdd9229",
+  "changed_statements": 3,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$bitstr-to-int"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 439,
+  "representative": "$bin_lt",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0439/attempt-1796929975585653412",
+  "source_seconds": 29.4,
+  "source_peak_rss_bytes": 602927104,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0439/attempt-1796929975585653412/proofs/1455748/input.maude",
+  "original_sha256": "d2a12fd705f71540206a53512cec4f8e0b3a1627f013aed9f3b505285dfd6c20",
+  "fixed_sha256": "9504307f5486be98becf8cf33656d56f40812dcf8cd1aa3045f5dfad3abf0793",
+  "changed_statements": 3,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$bitstr-to-int"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 440,
+  "representative": "$int_of_integerValue",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0440/attempt-1796958609707412509",
+  "source_seconds": 30.5,
+  "source_peak_rss_bytes": 601968640,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0440/attempt-1796958609707412509/proofs/1546821/input.maude",
+  "original_sha256": "7bdde6937cf6c52805942c69e7f4e027e72aed2d85b0f44aff5fc9dd55aa6797",
+  "fixed_sha256": "e48878d4e66ee087d30bf8fb22d65acf37710f5e93da1a4b50d12ed111098003",
+  "changed_statements": 3,
+  "changed_fragments": 5,
+  "warned_heads": [
+   "$bitstr-to-int"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 441,
+  "representative": "$nat_of_integerValue",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0441/attempt-1796969869434681461",
+  "source_seconds": 29.5,
+  "source_peak_rss_bytes": 611471360,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0441/attempt-1796969869434681461/proofs/1612732/input.maude",
+  "original_sha256": "4246c8efd3503a71154a7c022ffd96d169aed3154eec03ed4c95be7cd8aeab1b",
+  "fixed_sha256": "2a06f51fe6e7e6f3b63dcd215c44fe8c9f130f03592594bb865687e6d2bd59b9",
+  "changed_statements": 4,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 442,
+  "representative": "$get_tableEntryPriority",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0442/attempt-1796948306096315681",
+  "source_seconds": 32.1,
+  "source_peak_rss_bytes": 623128576,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0442/attempt-1796948306096315681/proofs/1456558/input.maude",
+  "original_sha256": "f6bdcff5cc0dda4b752050192683861b0960885c1b5683293b13965880b75cbb",
+  "fixed_sha256": "481b322c9ae256360992d13543db2d79e767ae633f302727c4acdca075bb9290",
+  "changed_statements": 5,
+  "changed_fragments": 8,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$get-tableEntryPriority",
+   "$nat-of-integerValue"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$get-tableEntryPriority",
+   "$nat-of-integerValue"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 443,
+  "representative": "$bin_div",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0443/attempt-1797003380692760442",
+  "source_seconds": 35.3,
+  "source_peak_rss_bytes": 615235584,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0443/attempt-1797003380692760442/proofs/1616484/input.maude",
+  "original_sha256": "b1d1df2bc28093310633df32ff34441365075b4237d1bfe0d56bc8121efd553e",
+  "fixed_sha256": "d91f5b2987f004039071301633fe743a10994be3dd580596312cb57fe41b47db",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 444,
+  "representative": "$bin_mod",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0444/attempt-1797017764812720505",
+  "source_seconds": 33.9,
+  "source_peak_rss_bytes": 614690816,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0444/attempt-1797017764812720505/proofs/1618100/input.maude",
+  "original_sha256": "e7b7425947992f480f4246b7df9b3ce847b77393e7d5100da8b3d7c462090200",
+  "fixed_sha256": "87638a3f583475031a51862b1f4275903a1aec34980312f658af4c65d79f0550",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 445,
+  "representative": "$bin_minus",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0445/attempt-1796954602670928845",
+  "source_seconds": 37.0,
+  "source_peak_rss_bytes": 622370816,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0445/attempt-1796954602670928845/proofs/1521191/input.maude",
+  "original_sha256": "476e22f1baf44358f953d4df2a615be4a2842d38555a6ff85f1071a2afcc743f",
+  "fixed_sha256": "0645f8dda3e67c685aefe35a7004ab1602e9bdbebe98b29c85abd920e7135c8a",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 446,
+  "representative": "$bin_mul",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0446/attempt-1796936456270334244",
+  "source_seconds": 36.3,
+  "source_peak_rss_bytes": 617107456,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0446/attempt-1796936456270334244/proofs/1456092/input.maude",
+  "original_sha256": "5ba45ea494a508eb1debd0573a312065dfdd6765a5f3596604f6e045a6f4f34c",
+  "fixed_sha256": "ae56270b61653f0a277e323868e8f013f5c4efda92479dd92013190f1ed06239",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 447,
+  "representative": "$bin_plus",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0447/attempt-1796939120179625564",
+  "source_seconds": 35.3,
+  "source_peak_rss_bytes": 617435136,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0447/attempt-1796939120179625564/proofs/1456172/input.maude",
+  "original_sha256": "1df8e57348a65f25f20298f54de19b2be09a483e9c5eb5ef7f022db9e5b323ab",
+  "fixed_sha256": "99735b8d8a87c80a861a3f258b6556cf5247dd6bb0057b0dd88a27ca1c2f7c89",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 448,
+  "representative": "$un_minus",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0448/attempt-1796969890458482768",
+  "source_seconds": 37.6,
+  "source_peak_rss_bytes": 631046144,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0448/attempt-1796969890458482768/proofs/1612756/input.maude",
+  "original_sha256": "e7e82a2c2b6b2a4a1f3f19cae0a3fb4c9ced1f8a1016d2ee20ecd9c2219f9672",
+  "fixed_sha256": "fcbacec28d76038aaf86388698d54b3281a3cf03aadb3ce7fd6ee3e6070d51ff",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 449,
+  "representative": "$bin_bxor",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0449/attempt-1796966497485173883",
+  "source_seconds": 50.6,
+  "source_peak_rss_bytes": 665702400,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0449/attempt-1796966497485173883/proofs/1612358/input.maude",
+  "original_sha256": "1c2eebae635dff521bd91a1c23340b34c30acb1470125791d46bdd39d0179261",
+  "fixed_sha256": "91045066418b2fb3a4257cc46c6f60b369a3931935e58398b16e36913ac8c61a",
+  "changed_statements": 5,
+  "changed_fragments": 7,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 450,
+  "representative": "$bin_concat",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0450/attempt-1797010307395901051",
+  "source_seconds": 1801.0,
+  "source_peak_rss_bytes": 4596686848,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0450/attempt-1797010307395901051/proofs/1617256/input.maude",
+  "original_sha256": "2932e447c1c4ac353114f7198a0b96566deb9b3029b91128e16446f9de82b631",
+  "fixed_sha256": "1a496a8914dc3d417f912573bceb4cbb8bcc2421e1be4368c75b9ec751e33d61",
+  "changed_statements": 9,
+  "changed_fragments": 11,
+  "warned_heads": [
+   "$bin-concat",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bin-concat",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 451,
+  "representative": "$set_priorities_of_tableEntryListIR_prime",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0451/attempt-1796973249386897841",
+  "source_seconds": 44.2,
+  "source_peak_rss_bytes": 666775552,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0451/attempt-1796973249386897841/proofs/1613120/input.maude",
+  "original_sha256": "9e9f534104e626fa74459d63180a95c3d9eec2f75ef4aa455344322e0cb2a9d5",
+  "fixed_sha256": "e1fe780b95f916ce1106abc112c47c0a721cfe522fa0e10b47aaaa7c34ac9dc6",
+  "changed_statements": 6,
+  "changed_fragments": 13,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue",
+   "$set-priorities-of-tableEntryListIR-prime"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue",
+   "$set-priorities-of-tableEntryListIR-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 452,
+  "representative": "$bin_satminus",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0452/attempt-1796928718334670311",
+  "source_seconds": 41.4,
+  "source_peak_rss_bytes": 658190336,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0452/attempt-1796928718334670311/proofs/1455688/input.maude",
+  "original_sha256": "3a159a4953517b3cccb7b927f85b9fa4fbe3f38c60679a4f943643b5f78decb0",
+  "fixed_sha256": "4f6ca16b6aa2f04e12348fb62a7d3915bdedf800578f2230beae9a7ecc249492",
+  "changed_statements": 8,
+  "changed_fragments": 12,
+  "warned_heads": [
+   "$bin-satminus",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bin-satminus",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 453,
+  "representative": "$bin_satplus",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0453/attempt-1796966450427757725",
+  "source_seconds": 40.2,
+  "source_peak_rss_bytes": 666652672,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0453/attempt-1796966450427757725/proofs/1612338/input.maude",
+  "original_sha256": "e5c37402749af5ef080d436dd963ee80f8d0f6f4f3f69585117e88d6f8393131",
+  "fixed_sha256": "1e7ddf89a7b5f2aa9341b3921b44e53373639549022c6785b86a382919dbfed2",
+  "changed_statements": 8,
+  "changed_fragments": 13,
+  "warned_heads": [
+   "$bin-satplus",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bin-satplus",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 455,
+  "representative": "$bin_band",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0455/attempt-1796980519626157850",
+  "source_seconds": 681.4,
+  "source_peak_rss_bytes": 2256998400,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0455/attempt-1796980519626157850/proofs/1613998/input.maude",
+  "original_sha256": "2908141a979fb105ae12f3666c95d5d7e10b9a5a5f11656652eea918bf34443d",
+  "fixed_sha256": "bb36c7a0b828e9e8e13afc44e8b3276efb5bd071cf46fde19c0e6fdffca797b8",
+  "changed_statements": 6,
+  "changed_fragments": 9,
+  "warned_heads": [
+   "$band-nat-cross",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$band-nat-cross",
+   "$bitstr-to-int",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 456,
+  "representative": "$bin_bor",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0456/attempt-1796914722263523190",
+  "source_seconds": 677.1,
+  "source_peak_rss_bytes": 2211127296,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0456/attempt-1796914722263523190/proofs/1455058/input.maude",
+  "original_sha256": "48ab63a4c8c5198a79946978fe763914884b7bd6a0a825df9b10bc5527755f6c",
+  "fixed_sha256": "71356674cfb043e183c3f76347c39076a0e72b4c3cec0f210f62c65f64280c19",
+  "changed_statements": 6,
+  "changed_fragments": 9,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$bor-nat",
+   "$int-to-bitstr"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$bor-nat",
+   "$int-to-bitstr"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 457,
+  "representative": "$un_op",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0457/attempt-1796992046201515722",
+  "source_seconds": 483.4,
+  "source_peak_rss_bytes": 1802956800,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0457/attempt-1796992046201515722/proofs/1615242/input.maude",
+  "original_sha256": "c70ef6c338caaca0839d1054d2ff78926d80477ac45929d8562dec890e1bf15c",
+  "fixed_sha256": "4e1cba55d5cdf333305f03aea25029930e75e9c1fbfdef65bb8d00bf2f321007",
+  "changed_statements": 7,
+  "changed_fragments": 9,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr",
+   "$un-bnot"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$int-to-bitstr",
+   "$un-bnot"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 458,
+  "representative": "$bin_eq",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0458/attempt-1797015593821335018",
+  "source_seconds": 352.0,
+  "source_peak_rss_bytes": 8772677632,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0458/attempt-1797015593821335018/proofs/1617858/input.maude",
+  "original_sha256": "c56e7809f7c6d40f73f7e409d2273f4d00cb614294861d699c371f2b94cbe794",
+  "fixed_sha256": "d8fa32df3ae7d6cba03c2ad675b85ba784b57381e1caa0995f9babd606731f90",
+  "changed_statements": 3,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$bin-eq"
+  ],
+  "changed_heads": [
+   "$bin-eq"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 459,
+  "representative": "$bin_ne",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0459/attempt-1797006303649220759",
+  "source_seconds": 395.2,
+  "source_peak_rss_bytes": 8946503680,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0459/attempt-1797006303649220759/proofs/1616802/input.maude",
+  "original_sha256": "478e8dbc64c423f3394aa728ffa3731d2efe17ec2803a5a90385819fce66048a",
+  "fixed_sha256": "00f1284560dac75e619c0c797322975d9234e0dbc9fcfb0f23735381fe8d4e7f",
+  "changed_statements": 3,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$bin-eq"
+  ],
+  "changed_heads": [
+   "$bin-eq"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 461,
+  "representative": "$set_priorities_of_tableEntryListIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0461/attempt-1796927720337080973",
+  "source_seconds": 64.1,
+  "source_peak_rss_bytes": 752492544,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0461/attempt-1796927720337080973/proofs/1455636/input.maude",
+  "original_sha256": "dd60ff18b28eea0743f77344bba58079e501e94f03d8d062106a52ef3b67f677",
+  "fixed_sha256": "0a97b3c339ed732964c22a8d0ce3229b5fea69642b3fd60d95da90f8fa03278a",
+  "changed_statements": 9,
+  "changed_fragments": 22,
+  "warned_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue",
+   "$set-priorities-of-tableEntryListIR",
+   "$set-priorities-of-tableEntryListIR-prime"
+  ],
+  "changed_heads": [
+   "$bitstr-to-int",
+   "$nat-of-integerValue",
+   "$set-priorities-of-tableEntryListIR",
+   "$set-priorities-of-tableEntryListIR-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 462,
+  "representative": "$name_annotation_opt",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0462/attempt-1796982568700016115",
+  "source_seconds": 118.4,
+  "source_peak_rss_bytes": 837971968,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0462/attempt-1796982568700016115/proofs/1614236/input.maude",
+  "original_sha256": "b7a296142b176c1280722a14d4aa5d9021641a46af4c0c51d7ea63091ec559e9",
+  "fixed_sha256": "f1c20c54386aef032cd241fa8015b5eff966b8618c0b1fe22425ab5d28d20890",
+  "changed_statements": 1,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$name-annotation-opt"
+  ],
+  "changed_heads": [
+   "$name-annotation-opt"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 465,
+  "representative": "$match_switchLabelIR_general",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0465/attempt-1796991412244453534",
+  "source_seconds": 661.6,
+  "source_peak_rss_bytes": 9937543168,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0465/attempt-1796991412244453534/proofs/1615182/input.maude",
+  "original_sha256": "829494bb85db024563c5d673097507f75991cb6f630e1584deb9d4ba19251f7b",
+  "fixed_sha256": "7be0227d3520e4d318edd183064df9f00207e5b304fd49c35eb223dec7428607",
+  "changed_statements": 3,
+  "changed_fragments": 6,
+  "warned_heads": [
+   "$bin-eq"
+  ],
+  "changed_heads": [
+   "$bin-eq"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 482,
+  "representative": "$is_singleton_list_expression",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0482/attempt-1796996215934908526",
+  "source_seconds": 1045.3,
+  "source_peak_rss_bytes": 3841142784,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0482/attempt-1796996215934908526/proofs/1615682/input.maude",
+  "original_sha256": "8a711cd20f7491feaee1cbe6f765acab1976c19f1815a47c97c6b345544fbed4",
+  "fixed_sha256": "a880db3844e922f9167bc28ea66a908d731fa4085d0e601571d60d2087eb84ed",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$is-singleton-list-expression"
+  ],
+  "changed_heads": [
+   "$is-singleton-list-expression"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 495,
+  "representative": "$optional_annotation_of_parameterIR_prime",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0495/attempt-1796961165245285739",
+  "source_seconds": 1498.7,
+  "source_peak_rss_bytes": 4119859200,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0495/attempt-1796961165245285739/proofs/1569402/input.maude",
+  "original_sha256": "4ade2dab84a1303ea65f232920e047ff3387142278d80ef7eb4a439a992261d3",
+  "fixed_sha256": "68af88db472b88a6c241d6db3ca711029b7137c3d24aa70d31254878d3a83249",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "changed_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 496,
+  "representative": "$optional_annotation_of_parameterIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0496/attempt-1797017528352065453",
+  "source_seconds": 1584.3,
+  "source_peak_rss_bytes": 4078092288,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0496/attempt-1797017528352065453/proofs/1618060/input.maude",
+  "original_sha256": "63bedf41621f2ee41755724aaa2b383640575245724308e09a7e3e9519b75280",
+  "fixed_sha256": "fcb4eb6bb6a78d2a83f794701b867eb2dde6b219a0449dfcc834b3ff0d78a09c",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "changed_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 497,
+  "representative": "$is_optional_parameterIR",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0497/attempt-1796914881390433263",
+  "source_seconds": 1563.0,
+  "source_peak_rss_bytes": 4109156352,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0497/attempt-1796914881390433263/proofs/1455072/input.maude",
+  "original_sha256": "c5bc66aebe238629164c55fa81b73ffb63fc121c9d64b6d9b18aec91cf0a3c20",
+  "fixed_sha256": "25eb9acfc23ca464c561928d7fc7adcbf3b05688bd0a05c9ba6c6f21511a9f43",
+  "changed_statements": 1,
+  "changed_fragments": 1,
+  "warned_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "changed_heads": [
+   "$optional-annotation-of-parameterIR-prime-prime"
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "index": 500,
+  "representative": "$split_externConstructorOrMethodPrototypeList",
+  "members": 1,
+  "source_attempt": "tools/mfe/jobs/0500/attempt-1796919318332637790",
+  "source_seconds": 1760.3,
+  "source_peak_rss_bytes": 4310044672,
+  "source_feed": "/root/spectec-core/sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0500/attempt-1796919318332637790/proofs/1455244/input.maude",
+  "original_sha256": "bbd375868c4e82a106e3ca99f055710a2bfc4ba13686ff66b88ffa8e5ba7aafb",
+  "fixed_sha256": "281ed121aae60ffabb55b7feddb7dd06a8e947e0f2ba907344168cf4714097ff",
+  "changed_statements": 1,
+  "changed_fragments": 3,
+  "warned_heads": [
+   "$split-externConstructorOrMethodPrototypeList"
+  ],
+  "changed_heads": [
+   "$split-externConstructorOrMethodPrototypeList"
+  ],
+  "problems": [],
+  "ok": true
+ }
+]

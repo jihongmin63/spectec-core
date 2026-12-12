@@ -1,0 +1,25 @@
+{
+ "argv": {
+  "inputs": "inputs",
+  "out": "smoke-v3",
+  "variant": [
+   "original",
+   "fixed"
+  ],
+  "only": [
+   "3"
+  ],
+  "cpus": "30,31",
+  "maude": "/root/spectec-core/spectec/tools/maude/maude",
+  "timeout": 1800,
+  "load_budget": 240,
+  "guard": 15032385536,
+  "resume_room": 32212254720,
+  "max_guard_retries": 20,
+  "min_source_seconds": 0,
+  "max_source_seconds": Infinity,
+  "order": "shortest"
+ },
+ "started_at": "2026-12-12T15:49:19+09:00",
+ "pid": 1718232
+}
