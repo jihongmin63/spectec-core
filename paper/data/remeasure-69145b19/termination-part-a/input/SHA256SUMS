@@ -1,0 +1,8 @@
+7f4b88668a52e0a498d979255512aad1d104e11dca91fdabceb79899bd020812  ./split/part-a-lambda10-symbols.txt
+f203e834aac8576c7c92c020ef7b3157c963fe0760c1619bb097771f104ec0fd  ./split/part-b-local-symbols.txt
+5b80f15322fc3fba565afeb1b73baced3371830b1a9dc12460b6a74f675d2cec  ./split/trs-groups.json
+63051f36fecefee9a5640cda90fec9ad2f87c50a3bfa7eecbb6e165c58ee0e37  ./tools/aprove/runme
+0b64f513052ccb2bc5a0a943392322466df4cdfe4c29f7b621614b11887963ac  ./tools/natt/bin/provenance.json
+e62e51055a609c646f762fe9bfa9a0c6ae4b480ad3c9a79457bfe4b18a819f18  ./tools/nti/bin/nti.jar
+73977934677502411efb3589c76316180b3dbda7c107dcd0f3cc3e0559dfc1a5  ./tools/nti/runme
+e15df59f37c9d939af8370cf57cadb4928551e349e10b14eeb5d4859bdc663c3  ./tools/z3/z3

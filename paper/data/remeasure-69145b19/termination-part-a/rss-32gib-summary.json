@@ -1,0 +1,31 @@
+{
+  "threshold_bytes": 34359738368,
+  "run_rows": 402,
+  "run_rule_changes": 0,
+  "run_transitions": {
+    "MAYBE->MAYBE": 65,
+    "RESOURCE_LIMIT->RESOURCE_LIMIT": 67,
+    "TIMEOUT->TIMEOUT": 270
+  },
+  "paper_same_pairs_transitions": {
+    "MAYBE->MAYBE": 65,
+    "RESOURCE_LIMIT->RESOURCE_LIMIT": 38,
+    "RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 29,
+    "TIMEOUT->TIMEOUT": 270
+  },
+  "rule_same_as_paper_rule": 373,
+  "rule_differs_from_paper_rule": 29,
+  "paper_corpus_rows": 6120,
+  "paper_corpus_rule_changes": 76,
+  "paper_corpus_transitions": {
+    "aprove:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+    "aprove:TIMEOUT->RESOURCE_LIMIT": 3,
+    "mint:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+    "muterm:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+    "natt:ERROR->RESOURCE_LIMIT": 3,
+    "natt:MAYBE->RESOURCE_LIMIT": 4,
+    "natt:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+    "natt:TIMEOUT->RESOURCE_LIMIT": 21,
+    "nattpp:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 35
+  }
+}
