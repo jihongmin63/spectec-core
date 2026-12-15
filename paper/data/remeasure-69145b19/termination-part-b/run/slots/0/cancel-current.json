@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797171848435787741-33",
+  "tool": "nattpp",
+  "symbol": "EBPF_init",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": false,
+  "deficit_bytes": 2362727048,
+  "requested_at": "2026-12-13T23:37:25+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 103077642240,
+    "inactive_file_bytes": 8097714176,
+    "slab_reclaimable_bytes": 4570371448,
+    "host_available_bytes": 35920609280
+  },
+  "rss_bytes": 84680716288
+}

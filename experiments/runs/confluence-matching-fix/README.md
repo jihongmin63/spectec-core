@@ -30,23 +30,29 @@
   - 같은 377작업에는 바꿀 조건이 없다. 289174eb와 69145b19 사이의 to_mfe 정리는 출력을 바꾸지 않았다.
 - 경고 259작업보다 범위가 넓은 이유: 시간 안에 끝나지 않은 TIMEOUT 작업은 경고가 출력되기 전에 끊겼다.
 
-## 재측정 준비
-- source-451-unstarted/: 바뀐 451작업의 심볼 642개(종료성 논문 순서). code/make_source.py가 source-112-unstarted를 본떠 만들었다(16:03).
-- dryrun-prepare/: `run_confluence_now.py --no-start`로 642심볼을 묶었다(16:25). 451작업이 나왔고 feeddiff와 같은 묶음이다.
-- 대기기: code/start_after_part_b.sh, pid 1745668, nice 0. 기록은 waiter.log, WAITER-STATUS.txt(복사 시점)에 있다.
-  - 120초마다 종료성 part B(sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)를 확인한다.
-  - B의 supervisor가 끝나고 상태가 complete, deadline_reached, interrupted 중 하나면 재측정을 시작한다.
-    - 실행 디렉터리: sweeps/confluence-matching-fix/confluence-direct-30m-<시각>
-    - 설정: 1800초 + 적재 240초, 외부 2400초, 6슬롯, 직접 CRC
-  - B가 stopped로 끝나거나 sweeps/confluence-matching-fix/stop.request가 있으면 시작하지 않는다.
-- 예상: TIMEOUT 323이 그대로라면 약 28–30시간.
+## 재측정 준비 및 범위 조정 (extern 제외 390작업)
+- source-451-unstarted/: 바뀐 451작업의 심볼 642개(종료성 논문 순서). code/make_source.py가 source-112-unstarted를 본떠 만들었다(12/12 16:03).
+- dryrun-prepare/: `run_confluence_now.py --no-start`로 642심볼을 묶었다(12/12 16:25). 451작업이 나왔고 feeddiff와 같은 묶음이다.
+- **2026-12-13 15:26 범위 조정(extern 평가 미지원 151정의 제외):**
+  - 논문이 extern 호출 평가 루트 3개에 의존하는 151정의(+ 빈 관계 1정의)를 평가 모집단에서 제외해 평가 범위가 **868정의**(766 CRC 작업)가 됐다.
+  - 바뀐 451작업(642정의) 가운데 제외된 61작업(151정의)을 빼고 남은 **390작업(491정의)**만 재측정 대상으로 확정했다(`source-390-unstarted/`).
+  - 런타임에도 작업당 32 GiB RSS 상한(`job_rss_limit_bytes = 32 GiB`)을 적용하도록 `run_confluence_now.py`와 `termination_full.py`를 갱신하고 대기 프로세스를 교체했다(`waiter-launch.json`, `WAITER-STATUS.txt`, `waiter.log`).
+
+## 재측정 실행 결과 (`confluence-direct-30m-20261213-extern-filtered/`)
+- 시작: 2026-12-13T23:38:30+09:00 (KST) · 종료: 2026-12-14T22:49:01+09:00 · 상태 **complete** (390 / 390)
+  - 종료성 Part B 완료 직후 `code/start_after_part_b.sh`가 자동으로 시작했다.
+- 결과(390작업 / 491정의):
+  - **YES 31, MAYBE 92, TIMEOUT 264, RESOURCE_LIMIT 3** (ERROR 0, HARNESS_TIMEOUT 0)
+  - 기존 판정과 비교하면 경고형 YES 109작업이 **YES 31 · MAYBE 78**로 갈렸고, 나머지(TIMEOUT 264, MAYBE 14, RESOURCE_LIMIT 3)는 판정이 그대로다.
+  - `mfe-warnings.tsv`: 390작업 가운데 Maude `"is used before it is bound"` 경고는 **0건**이다.
 
 ## 논문 숫자
-- 합류성 결과 = 이 재측정의 451작업 + 입력이 바뀌지 않은 12/10 전수의 377작업.
-- 두 측정이 섞이므로 스냅샷에는 작업마다 어느 측정에서 왔는지 적는다.
+- 평가 범위 868정의(766작업)의 합류성 결과 = 이 재측정의 **390작업(491정의)** + 입력이 바뀌지 않은 12/10 전수 중 범위 내 **376작업(377정의)** (제외된 빈 관계 1작업 제외).
+  - 합산(868정의, 32 GiB `MEMORY_LIMIT` 기준): **YES 302, MAYBE 96, TIMEOUT 465, MEMORY_LIMIT 5**.
 - 수정 전 12/10 전수의 논문 형식 스냅샷과 MAYBE 쌍 분류는 ../confluence-direct-30m-20261210-155810/paper-snapshot-2026-12-12-143439에 있다.
-  - 이 스냅샷은 논문에 쓰지 않는다. 바뀐 451작업의 판정이 수정 전 입력에서 나왔기 때문이다.
+  - 이 스냅샷은 논문에 쓰지 않는다. 바뀐 작업의 판정이 수정 전 입력에서 나왔기 때문이다.
 
-## 원출력 (원 서버 /root/spectec-core/sweeps/confluence-matching-fix, 복사 시점 0.5 GiB)
+## 원출력 (원 서버 /root/spectec-core/sweeps/confluence-matching-fix)
+- confluence-direct-30m-20261213-extern-filtered/: 실행 디렉터리 전체(MFE 입출력 포함, `RAW.txt` 참조)
 - feeddiff/feeds/: 바뀐 451작업의 새 MFE 입력(426 MB)
-- bin/spectec(28 MB), dryrun-prepare/spec, source-451-unstarted/spec: sha256은 각 manifest.json에 있다.
+- bin/spectec(28 MB), dryrun-prepare/spec, source-451-unstarted/spec, source-390-unstarted/spec: sha256은 각 manifest.json에 있다.

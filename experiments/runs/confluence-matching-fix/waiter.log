@@ -1,3 +1,9 @@
 [2026-12-12T16:25:21+09:00] waiter start pid 1745412 (part B /root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)
 [2026-12-12T16:25:43+09:00] waiter pid 1745412 stopped by hand: it ran at nice 19, which the supervisor and jobs would inherit; restarted at nice 0
 [2026-12-12T16:25:43+09:00] waiter start pid 1745668 (part B /root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)
+[2026-12-13T15:26:11+09:00] waiter 1745668 replaced for user-approved extern exclusion (451 -> 390 groups); Part B unchanged
+[2026-12-13T15:26:22+09:00] waiter start pid 2167662 (part B /root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033)
+[2026-12-13T23:38:30+09:00] part B ended: complete (270/270)
+[2026-12-13T23:38:30+09:00] start confluence remeasure /root/spectec-core/sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered
+390 jobs for 491 symbols
+[2026-12-14T22:49:01+09:00] confluence remeasure ended: rc 0, state complete

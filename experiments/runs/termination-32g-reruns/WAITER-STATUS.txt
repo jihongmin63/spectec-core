@@ -1,0 +1,4 @@
+P4 종료성 32GiB 단독 재측정 (14작업) 대기
+갱신: 2026-12-15T02:57:49+09:00
+상태: ended (rc=0)
+실행: /root/spectec-core/sweeps/termination-32g-reruns/run-20261214-224926

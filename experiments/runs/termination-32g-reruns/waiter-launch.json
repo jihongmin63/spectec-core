@@ -1,0 +1,7 @@
+{
+  "pid": 2167663,
+  "script": "/root/spectec-core/sweeps/termination-32g-reruns/start_after_confluence.sh",
+  "started_at": "2026-12-13T15:26:22+09:00",
+  "nice": 0,
+  "reason": "User-approved extern exclusion and restored follow-up scheduling"
+}

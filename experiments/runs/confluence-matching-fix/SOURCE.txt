@@ -1,6 +1,13 @@
-bin/spectec — the translator the 451-job confluence remeasure runs.
+bin/spectec — the translator the 390-job confluence remeasure runs.
 
 source: new-rewrite 634eece0 "fix(rewrite): print binding conditions to the MFE as matching conditions"
         (parent 69145b19; `git diff 69145b19 634eece0` = fix-69145b19.patch, sha256 be8c6d10b38cff7122ad8daafce10ff1b0688d68f4a93b2769acc3d849956c22)
 build:  make exe (dev profile) in /root/spectec-core-mfe-fix, 2026-12-12 KST, before the commit, from the same tree
 bin/spectec sha256 7b449bc47dc1bbcb7af6ebf5ab45559f070c57588cd5ae33788480b4ccfe24d7
+
+2026-12-13 scope update: exclude the 151 definitions depending on unsupported
+extern evaluation, using paper/data/p4-evaluation-scope.json. The original
+451 groups / 642 definitions become 390 groups / 491 definitions. Queue:
+source-390-unstarted -> confluence-direct-30m-20261213-extern-filtered,
+after termination Part B, followed by the unchanged 14-job 32GiB rerun.
+Termination A/B keep their original queues; filter their results at merge time.

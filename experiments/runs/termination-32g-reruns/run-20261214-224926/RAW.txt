@@ -1,0 +1,4 @@
+Raw outputs stay on the original server (d8af7f18d0ae): /root/spectec-core/sweeps/termination-32g-reruns/run-20261214-224926
+Run directory: 0.03 GiB, 124 files (at copy time).
+Not copied: spec/, bin/ (SHA-256 in manifest.json) and tools/<tool>/jobs/<index>/attempt-*/ (raw.tsv, stdout/stderr, proofs, MFE input/output).
+jobs.jsonl: 19 verdict records from tools/<tool>/jobs/<index>/.

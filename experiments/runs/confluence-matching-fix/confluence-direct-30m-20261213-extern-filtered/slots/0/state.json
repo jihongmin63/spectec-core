@@ -1,0 +1,43 @@
+{
+  "slot": 0,
+  "cpus": [
+    0,
+    1,
+    16,
+    17
+  ],
+  "pid": 2501379,
+  "start_ticks": "372639456",
+  "tool": "mfe",
+  "index": 213,
+  "symbol": "$update_mode_tbl",
+  "job_id": "attempt-1797254218927594323-213",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-14T22:16:58+09:00",
+  "updated_at": "2026-12-14T22:47:02+09:00",
+  "cli_pid": 2501380,
+  "peak_rss_bytes": 1652908032,
+  "elapsed_seconds": 1802.0841034161858,
+  "last_result": {
+    "symbol": "$update_mode_tbl",
+    "tool": "mfe",
+    "verdict": "TIMEOUT",
+    "stats": "normalized=- chc=TIMEOUT members=1",
+    "seconds": 1801.0,
+    "detail": "",
+    "wall_seconds": 1803.0895516928285,
+    "peak_rss_bytes": 1652908032,
+    "started_at": "2026-12-14T22:16:58+09:00",
+    "finished_at": "2026-12-14T22:47:02+09:00",
+    "exit_code": 1,
+    "attempt": "tools/mfe/jobs/0213/attempt-1797254218927594323",
+    "slot": 0,
+    "cpus": [
+      0,
+      1,
+      16,
+      17
+    ]
+  }
+}

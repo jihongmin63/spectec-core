@@ -21,19 +21,23 @@ P4 명세 검증 논문의 측정 결과와 측정 환경을 모아 두는 브�
 | 5 | 69145b19 종료성 (112 × 6) | 12/10 20:10 – 12/11 10:04 | lambda10 | 69145b19 | 사용자 요청으로 중지, 171/672 | …/termination | termination-raw.tar.gz `9750d892…` |
 | 6 | 69145b19 분석 입력 대조 | 12/11 10:16 – 10:19 | 원 | 69145b19 (`37896221`) | 112/112 같음 | …/inputcheck | 원 서버 archives/inputcheck-raw.tar.gz `58267cec…` |
 | 7 | 69145b19 합류성 재측정 (112정의 / 68 slice) | 12/12 07:29 – 13:30 | 원 | 69145b19 (`37896221`) | complete, 68/68 TIMEOUT | …/confluence | 원 서버 archives/confluence-raw.tar.gz `0b12687f…` |
-| 8 | 69145b19 종료성 part B (45 × 6) | 12/12 13:30 – | 원 | 69145b19 (`37896221`) | 진행 중 (12/12 16:50 39/270) | …/termination-part-b (예정) | 원 서버 sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033 |
-| 9 | 69145b19 종료성 part A (관계 67 × 6) | 12/11 오후 – | lambda10 | 69145b19 | 진행 중 | …/termination-part-a (예정) | lambda10 |
+| 8 | 69145b19 종료성 part B (45 × 6) | 12/12 13:30 – 12/13 23:37 | 원 | 69145b19 (`37896221`) | complete 270/270 (YES 0, MAYBE 38, TIMEOUT 187, RL 45) | …/termination-part-b (A+B 합본 비교는 …/comparison-672-a67b6f90: 671/672 동일) | 원 서버 sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033 |
+| 9 | 69145b19 종료성 part A (관계 67 × 6) | 12/11 13:21 – 12/13 21:46 | lambda10 | 69145b19 (`39914de4`) | complete 402/402 (11/25 측정과 402/402 동일) | …/termination-part-a (`a67b6f90` 병합) | lambda10 `/work/runs/remeasure-69145b19/archives/termination-part-a-raw.tar.gz` (`8f185d0c…`) |
 | 10 | MFE 경고 YES 텍스트 `:=` 재검사 (109작업) | 12/12 14:29 – 15:52 | 원 | 289174eb 입력을 텍스트로 고침 | 짧은 94: YES 25 / MAYBE 69 (원래 입력 대조군 94/94 YES). 긴 15는 사용자 결정으로 중지(#12로 대체) | runs/mfe-warning-recheck-20261212-142944 | 원 서버 sweeps/mfe-warning-recheck-20261212-142944 (9.9 MiB) |
-| 11 | `:=` 수정 번역기의 MFE 입력 대조 (828 slice) | 12/12 15:55 – 16:01 | 원 | 634eece0 (`7b449bc4`) | 451 바뀜(모두 `:=` 변환), 377 같음 | runs/confluence-matching-fix | 원 서버 sweeps/confluence-matching-fix (0.5 GiB) |
-| 12 | 합류성 재측정 (642정의 / 451 slice) | #8이 끝나면 자동 시작 | 원 | 634eece0 (`7b449bc4`) | 대기 | runs/confluence-matching-fix/confluence-direct-30m-<시각> (예정) | 원 서버 sweeps/confluence-matching-fix/confluence-direct-30m-<시각> |
+| 11 | `:=` 수정 번역기의 MFE 입력 대조 (828 slice) | 12/12 15:55 – 16:01 | 원 | 634eece0 (`7b449bc4`) | 451 바뀜(모두 `:=` 변환), 377 같음 | runs/confluence-matching-fix | 원 서버 sweeps/confluence-matching-fix |
+| 12 | 합류성 재측정 (extern 제외 491정의 / 390 slice) | 12/13 23:38 – 12/14 22:49 | 원 | 634eece0 (`7b449bc4`) | complete 390/390 (YES 31, MAYBE 92, TIMEOUT 264, RL 3; 경고 0) | runs/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered | 원 서버 sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered |
+| 13 | 종료성 32 GiB 기준 미확정 14건 단독 재측정 | 12/14 22:49 – 12/15 02:57 | 원 | 2b913d6c (`146fa693`) | complete 14/14 (YES 1, MAYBE 1, TIMEOUT 7, RL 5; ERROR 4→0) | runs/termination-32g-reruns | 원 서버 sweeps/termination-32g-reruns/run-20261214-224926 |
+| 14 | 원본 명세 종료성 감사 런처 (856정의, 에이전트 검토) | 12/14 23:50 – 12/15 00:15 | 원 | - | complete 856/856 (논문 근거 아카이브는 `new-rewrite-paper`의 `paper/evidence/2026-12-14-source-termination-audit`) | runs/source-termination-audit-20261214 | 원 서버 sweeps/source-termination-audit-20261214 |
 
 `…`는 paper/data/remeasure-69145b19다.
 
 원출력 위치:
 - 3–5의 원출력은 lambda10의 `/work/runs/remeasure-69145b19/archives/`에 있다.
-  - 사본이 원 서버 저장소 루트(`/root/spectec-core/`, 추적하지 않는 파일)에도 있다. sha256이 인계 값과 같음을 12/11에 확인했다.
+  - 사본이 원 서버 `/root/spectec-core/sweeps/remeasure-69145b19/archives/`(`changeset-raw.tar.gz`, `validation-raw.tar.gz`, `termination-raw.tar.gz`)에도 있다. sha256이 인계 값과 같음을 확인했다.
 - 6–8의 원출력은 원 서버 `/root/spectec-core/sweeps/remeasure-69145b19/`에 있다.
-- 논문의 합류성 숫자는 #12의 451작업과, 입력이 바뀌지 않은 #2의 377작업을 합쳐 만든다(runs/confluence-matching-fix/README.md).
+- 논문(`new-rewrite-paper` `paper/data/evaluation-2026-12-15`)의 평가 모집단(extern 미지원 151정의 + 빈 관계 1정의 제외 = **868정의**) 숫자는 다음 조합으로 만든다:
+  - 종료성: #1의 미변경 정의 + #8·#9의 69145b19 변경 정의 + #13의 32 GiB 단독 재측정 14건 (작업당 peak RSS ≥ 32 GiB는 `MEMORY_LIMIT`).
+  - 합류성: #12의 390작업(491정의) + 입력이 바뀌지 않은 #2의 범위 내 376작업(377정의) (`runs/confluence-matching-fix/README.md`).
 
 ## 그 밖의 기록
 - paper/data/confluence-2026-12-07-204454: 12/05 정규화 재시도 합류성 측정의 진행 중 스냅샷(228/828)이다.

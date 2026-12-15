@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797104888622996541-34",
+  "tool": "mint",
+  "symbol": "$chain_casts_recordTypeIR",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": false,
+  "deficit_bytes": 2157483568,
+  "requested_at": "2026-12-13T04:51:31+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 99525099520,
+    "inactive_file_bytes": 4912996352,
+    "slab_reclaimable_bytes": 4407790032,
+    "host_available_bytes": 36120432640
+  },
+  "rss_bytes": 58545496064
+}

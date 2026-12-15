@@ -38,7 +38,10 @@ print(f'{len(groups)} jobs for {sum(map(len, groups.values()))} symbols', flush=
 if a.no_start:
     sys.exit(0)
 config = json.loads((run/'plan.json').read_text())
-config.update(started_at=stamp(), deadline_epoch=float(int(time.time() + cl.RUN_DAYS*86400)))
+config.update(started_at=stamp(), deadline_epoch=float(int(time.time() + cl.RUN_DAYS*86400)),
+              job_rss_limit_bytes=32 * 2**30)
+if 'status_limits' in config:
+    config['status_limits'] += '; 작업당 RSS 상한 32GiB'
 cl.write_json(run/'config.json', config)
 kst = dt.timezone(dt.timedelta(hours=9))
 deadline = dt.datetime.fromtimestamp(config['deadline_epoch'], kst).isoformat()

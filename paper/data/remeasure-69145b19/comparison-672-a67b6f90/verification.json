@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-14T23:28:46+09:00",
+  "input_sha256_checks": 14,
+  "live_paper_and_part_b_unchanged": true,
+  "unique_complete_pairs": 672,
+  "part_a_reproduces_handoff_comparison_and_rss": true,
+  "part_b_rss_exceptions_match_raw_job_records": true,
+  "confluence_68_groups": {
+    "state": "complete",
+    "verdict": "TIMEOUT",
+    "count": 68,
+    "completed_at": "2026-12-12T13:30:33+09:00"
+  },
+  "paper_verdicts_reclassified": false
+}

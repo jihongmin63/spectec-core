@@ -1,0 +1,1 @@
+승인된 종료성 감사의 다음 작업을 계속하라. 이전 프롬프트와 progress.json, batches/, results.tsv를 읽고 이미 완료된 정의를 반복하지 마라. 총괄 gpt-6-sol/xhigh, 모든 subagent gpt-6-sol/high를 유지하고 빈 슬롯을 활용하라. targets.json의856개에 대한 근거 있는 판정이 전부 기록될 때까지 진행하라. 중간 보고만 하고 멈추거나 미검토 대상을 UNKNOWN으로 채우지 마라. 원본 파일·다른 실험은 보존하라.

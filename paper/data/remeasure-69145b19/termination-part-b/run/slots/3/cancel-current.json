@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797106759638570369-42",
+  "tool": "nattpp",
+  "symbol": "$gen_constraint_pair",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": false,
+  "deficit_bytes": 2248824160,
+  "requested_at": "2026-12-13T05:28:12+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 99553337344,
+    "inactive_file_bytes": 4850860032,
+    "slab_reclaimable_bytes": 4406823584,
+    "host_available_bytes": 36037386240
+  },
+  "rss_bytes": 75254792192
+}

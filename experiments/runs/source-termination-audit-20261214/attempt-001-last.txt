@@ -1,0 +1,5 @@
+원본 SpecTec 종료성 감사를 완료했습니다. 고정 대상 **856개를 중복·누락 없이 검토**한 결과는 TRUE 822, FALSE 34, UNKNOWN 0입니다. 도구 YES 716개는 모두 TRUE였고, MAYBE 140개는 TRUE 106개·FALSE 34개였습니다.
+
+[results.tsv](/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/results.tsv)와 [summary.md](/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/summary.md)에 정의별 판정과 근거를 기록했습니다. 측정 명세 해시, 원자료의 도구 결과 5,136쌍, 대상 집합, 4열 형식, 소스·반례 링크 검증을 통과했습니다.
+
+FALSE는 모두 **유한한 관계 입력에서 구성한 반복 규칙 경로**에 근거합니다. [반례와 독립 검토 기록](/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/README.md)을 남겼으며, 원본 인터프리터 실행으로 재현했거나 별도로 타입 검사된 전체 P4 프로그램의 비종료를 확인했다는 뜻은 아닙니다.

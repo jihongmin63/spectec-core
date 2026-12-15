@@ -1,0 +1,21 @@
+{
+  "session": "source-termination-audit-20261214",
+  "launcher_pid": 2539389,
+  "manager": {
+    "model": "gpt-6-sol",
+    "reasoning": "xhigh"
+  },
+  "subagents": {
+    "model": "gpt-6-sol",
+    "reasoning": "high",
+    "max_concurrent": 12
+  },
+  "total": 856,
+  "reviewed": 856,
+  "state": "complete",
+  "attempt": 1,
+  "thread_id": "01a2750a-cdcb-7a50-8039-3a7c29da6a28",
+  "updated_at": "2026-12-14T15:15:40.934355+00:00",
+  "coordinator_pid": 2539391,
+  "returncode": 0
+}

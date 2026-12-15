@@ -1,0 +1,6 @@
+[2026-12-13T14:53:03+09:00] waiter start pid 2138031
+[2026-12-13T15:26:22+09:00] waiter start pid 2167663
+[2026-12-14T22:49:26+09:00] confluence-matching-fix ended (상태: ended (complete)); proceeding to 14-job rerun
+[2026-12-14T22:49:26+09:00] start 14-job 32GiB rerun in /root/spectec-core/sweeps/termination-32g-reruns/run-20261214-224926
+Completed 14/14 jobs at 2026-12-15T02:57:49+09:00
+[2026-12-15T02:57:49+09:00] 14-job rerun ended: rc 0

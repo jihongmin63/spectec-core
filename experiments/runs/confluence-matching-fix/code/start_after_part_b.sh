@@ -3,8 +3,8 @@
 # termination part B run ends, on the six CPU slots).
 #   Translator: 69145b19 + fix-69145b19.patch (to_mfe prints a binding condition as `t := s`),
 #   frozen at bin/spectec (sha256 7b449bc4...).
-#   Jobs: the 451 slice groups whose MFE feed that fix changes (feeddiff/feeds.tsv),
-#   642 symbols, given through source-451-unstarted/ (prepared, never run).
+#   Jobs: 390 changed slice groups / 491 symbols after excluding unsupported
+#   extern dependencies (user decision 2026-12-13), source-390-unstarted/.
 # Starts only if part B ends complete, deadline_reached or interrupted. Ends without starting
 # if part B ends stopped or <F>/stop.request exists.
 set -u
@@ -17,8 +17,10 @@ TOOLS=$REPO/spectec/tools
 POLL=${POLL:-120}
 STATUS=$F/WAITER-STATUS.txt
 LOG=$F/waiter.log
+exec 9>"$F/waiter.lock"
+flock -n 9 || exit 0
 log() { printf '[%s] %s\n' "$(date '+%FT%T%:z')" "$*" >> "$LOG"; }
-status() { printf 'MFE 합류성 재측정 (`:=` 수정 번역기, 451작업) 대기\n갱신: %s\n%s\n' "$(date '+%FT%T%:z')" "$*" > "$STATUS"; }
+status() { printf 'MFE 합류성 재측정 (`:=` 수정 번역기, extern 제외 390작업/491정의) 대기\n갱신: %s\n%s\n' "$(date '+%FT%T%:z')" "$*" > "$STATUS"; }
 state_of() { python3 -c "import json;print(json.load(open('$1/progress.json'))['state'])" 2>/dev/null || echo unknown; }
 
 log "waiter start pid $$ (part B $B)"
@@ -35,18 +37,17 @@ while true; do
   fi
   status "상태: waiting
 종료성 B: $state ($done_n), supervisor $([ $alive = 1 ] && echo 실행 중 || echo 없음)
-끝나면 합류성 재측정(451작업, 6슬롯)을 시작한다. 취소: $F/stop.request"
+끝나면 합류성 재측정(390작업, 6슬롯)을 시작한다. 취소: $F/stop.request"
   sleep "$POLL"
 done
 cd "$REPO" || exit 1
-ts=$(date +%Y%m%d-%H%M%S)
-C=$F/confluence-direct-30m-$ts
+C=$F/confluence-direct-30m-20261213-extern-filtered
 log "start confluence remeasure $C"
 status "상태: confluence
 합류성: $C"
-python3 -B "$H/../scripts/run_confluence_now.py" "$C" --source "$F/source-451-unstarted" --harness "$H" \
+python3 -B "$H/../scripts/run_confluence_now.py" "$C" --source "$F/source-390-unstarted" --harness "$H" \
   --binary "$F/bin/spectec" --maude-bin "$TOOLS/maude/maude" --mfe-dir "$TOOLS/mfe" \
-  --note '종료성 B 종료 확인 후 자동 시작. 번역기 69145b19 + fix-69145b19.patch(바인딩 조건을 := 로 출력), 바뀐 451작업만.' >> "$LOG" 2>&1
+  --note '종료성 B 종료 확인 후 자동 시작. 번역기 634eece0(바인딩 조건을 := 로 출력). extern 번역 미지원 의존 정의 151개를 제외한 390작업/491정의. 작업당 RSS 상한 32GiB.' >> "$LOG" 2>&1
 rc=$?
 log "confluence remeasure ended: rc $rc, state $(state_of "$C")"
 status "상태: ended ($(state_of "$C"))

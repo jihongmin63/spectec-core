@@ -1,0 +1,39 @@
+{
+  "session": "source-termination-audit-20261214",
+  "root": "/root/spectec-core",
+  "output": "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit",
+  "base_command": [
+    "/root/.vscode-server/extensions/openai.chatgpt-26.1007.21434/bin/linux-x86_64/codex",
+    "-C",
+    "/root/spectec-core",
+    "-m",
+    "gpt-6-sol",
+    "-c",
+    "model_reasoning_effort=\"xhigh\"",
+    "-c",
+    "agents.default_subagent_model=\"gpt-6-sol\"",
+    "-c",
+    "agents.default_subagent_reasoning_effort=\"high\"",
+    "-c",
+    "agents.max_concurrent_threads_per_session=12",
+    "-c",
+    "features.multi_agent=true",
+    "-c",
+    "features.multi_agent_v2=true",
+    "-c",
+    "sandbox_mode=\"workspace-write\"",
+    "-c",
+    "approval_policy=\"on-request\"",
+    "-c",
+    "approvals_reviewer=\"auto_review\""
+  ],
+  "manager": {
+    "model": "gpt-6-sol",
+    "reasoning": "xhigh"
+  },
+  "subagents": {
+    "model": "gpt-6-sol",
+    "reasoning": "high",
+    "max_concurrent": 12
+  }
+}

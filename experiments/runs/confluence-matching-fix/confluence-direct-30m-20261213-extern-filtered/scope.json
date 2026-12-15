@@ -1,0 +1,10 @@
+{
+  "scope_manifest": "/root/spectec-core/paper/data/p4-evaluation-scope.json",
+  "scope_sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a",
+  "source_groups": 451,
+  "excluded_groups": 61,
+  "groups": 390,
+  "definitions": 491,
+  "cached_slices_source": "/root/spectec-core/sweeps/confluence-matching-fix/dryrun-prepare",
+  "cache_verified": "binary and all source specifications are byte-identical"
+}

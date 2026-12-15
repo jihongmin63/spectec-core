@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797105926769621832-35",
+  "tool": "nti",
+  "symbol": "$chain_casts_recordTypeIR_default",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": true,
+  "deficit_bytes": 2574664216,
+  "requested_at": "2026-12-13T05:05:41+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 99922231296,
+    "inactive_file_bytes": 4892712960,
+    "slab_reclaimable_bytes": 4408024552,
+    "host_available_bytes": 35680923648
+  },
+  "rss_bytes": 6669250560
+}

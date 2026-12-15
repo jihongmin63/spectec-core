@@ -1,0 +1,22 @@
+{
+  "slot": 3,
+  "cpus": [
+    8,
+    9,
+    24,
+    25
+  ],
+  "pid": 1990868,
+  "start_ticks": "357893528",
+  "tool": "nattpp",
+  "index": 42,
+  "symbol": "$gen_constraint_pair",
+  "job_id": "attempt-1797106759638570369-42",
+  "state": "resource_limit",
+  "rss_bytes": 0,
+  "started_at": "2026-12-13T05:19:19+09:00",
+  "updated_at": "2026-12-13T05:28:15+09:00",
+  "cli_pid": 1990869,
+  "peak_rss_bytes": 75254792192,
+  "elapsed_seconds": 532.5301997908391
+}

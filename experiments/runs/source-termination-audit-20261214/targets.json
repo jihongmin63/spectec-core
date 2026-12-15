@@ -1,0 +1,4282 @@
+[
+  {
+    "symbol": "$add_action_tbl",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_annotationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_callableDef_non_overload_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_callableDef_non_overload_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_callableDef_overload_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_callableDef_overload_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorDef_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorDef_non_overload_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorDef_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorDefs_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorDefs_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorParameter_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_constructorParameters_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_key_tbl",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_object_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_parameter_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_parameters_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_parserState_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_store",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_typeDef_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_typeDef_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_typeDefs_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_typeParameters_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_type_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_types_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_var_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_var_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_var_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_vars_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_vars_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$add_vars_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$apply_cast",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$assignop_as_binop",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$bound",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callTargetKey",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callTargetKey_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId_IR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId_of_externConstructorPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId_of_externMethodPrototype",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId_of_externMethodPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableId_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callableTypeIR_of_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_definedFunction",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_externMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_array",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_header_stack",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_header_union",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_string",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$cast_struct",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$chain_casts_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$codom_map",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_array_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bitslice_base",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bitslice_offset_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bitslice_offset_width",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bitslice_range_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bitwise",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_bnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_compare",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_concat",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_divmod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_lnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_logical",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_mask",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_plusminusmult",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_range",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_satplusminus",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_shift",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_switch",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_table_exact_optional_key",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_table_lpm_ternary_range_key",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_uplusminus",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$concat_text",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$constructorId",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$constructorId_of_externConstructorPrototype",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$constructorTypeDef_of_externConstructorPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$constructor_of_externConstructorPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$copy_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ctk_of_typedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$definable_constructor",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$direction_of_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$directionless_trailing",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$directionless_trailing_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_callableId_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_callableId_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_callableId_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_id_value",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_id_varTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_nameIR_parserStateIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_typeId_infer",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$dom_map_typeId_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$eBPF_setup_headers_argument",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_callableDefEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_callableTypeDefEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_constraint",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_constructorDefEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_constructorTypeDefEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_frame",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_instContext",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_callableId_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_callableId_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_callableId_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_constructorId_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_id_parserStateIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_id_value",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_id_varTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_objectId_object",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_typeId_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_map_typeId_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_set",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_stateEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_store",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_strictness",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_tableContext",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_theta",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_typeDefEnv",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_typeFrame",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$empty_typingContext",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ends_with",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$enter_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$enter_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$enter_loop_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$enter_path_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$enter_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$exists_",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$exit_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$exit_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$exit_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$expression_as_lvalue",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$extend_map_typeId_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__externConstructorOrMethodPrototype",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__fieldValue",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__id",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__objectId_quest",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__object_quest",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__switchCaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__tableCustomPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__tableKeyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__tableProperty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$filter__tablePropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_action",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_action_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_archState_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_local_return_type_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_name_annotation_opt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_objectState_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_object_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_object_qualified_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_parserState_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_store",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_typeDef_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_typeDef_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_typeDef_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_type_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_var_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_var_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_var_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_var_value_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_annotationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_argumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_blockElementStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_constOpt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_constructorParameterListOpt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_controlLocalDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_expressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_externConstructorOrMethodPrototypeList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_forInitStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_forUpdateStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_keysetExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_nameList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_namedExpressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_objectDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_objectInitializerOptIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_p4program",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_parameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_parserBlockElementStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_parserLocalDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_parserStateList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_prefixedNameIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_realTypeArgumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_selectCaseList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_simpleKeysetExpressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_switchCaseList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_tableActionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_tableEntryList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_tableKeyList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_tablePropertyList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_typeArgumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_typeFieldList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_typeParameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$flatten_typeParameterListOpt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$forall_",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$id_of_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$in_set_callableId",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$in_set_id",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$in_set_nameIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$in_set_typeId",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$inherit_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$inherit_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$init_table",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$init_tableEntries",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$init_tableKeys",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable_extern",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable_package",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable_table",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$invalidate_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$isValid_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_assignable_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_castable_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_concrete_extern_object",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_concrete_extern_object_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_concrete_extern_object_prime_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_default_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_equalable_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_externConstructorPrototype",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_externMethodPrototype",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_largest_priority_wins",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_lpm_key",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_lpm_key_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_monomorphic_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_non_fallthrough_switchCaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_optional_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_polymorphic_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_singleton_list_expression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_some_",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_static_assert_callableTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_static_callableTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_tableActionsProperty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_tableDefaultActionProperty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_tableKeysProperty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_tableLargestPriorityWinsProperty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_table_application",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_valid_bitslice",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_boolValue",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_callTargetMatch",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_controlPlaneNameIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_int",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_objectId_quest",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_object_quest",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$ite_text",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$join_control_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$join_ctk",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$join_flow",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$join_tableEntryState",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$join_text",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$largest_priority_wins",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_aliasTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_baseTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_breakStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constOptIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constantInitializerIR_as_initializer",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constantInitializerOptIR_as_initializerOpt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_continueStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_defaultExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_emptyStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_errorAccessExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_errorDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_exitStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_literalExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_matchKindDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_identifier",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_member",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_nonTypeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_tableCustomName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_typeIdentifier",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameIR_as_typeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameListIR_as_nonTypeNameList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_nameTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_namedValueIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_namedValueListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_prefixedNameIR_as_prefixedTypeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_referenceExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableEntryPriorityIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeDefIR_as_typeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeParameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeParameterListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_value",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lvalue_as_expression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_switchLabelIR_table",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$merge_frames",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$modulo",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$modulo_42",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name_of_parserState",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name_sliceop",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_action",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_array",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_array_in_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_array_in_tuple",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_constructor_control",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_constructor_extern",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_constructor_package",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_constructor_parser",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_controlApplyMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_definedFunction",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_enum_serializable",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_externFunction",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_externMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_headerStack",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_headerUnion",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_list",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_new",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_new_in_enum_serializable",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_parserApplyMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_struct",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_struct_in_header",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_tuple",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_typedef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$objectId_ends_with",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$opt_as_seq__nameIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$opt_as_seq__tableMatch",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR_prime_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_actionDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_actionTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_definedFunctionDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_externFunctionDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_externFunctionTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_functionDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_functionTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_methodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_methodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_tableApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$partition_parameterListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$prefixedNonTypeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$prefixedTypeName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$requires_priority",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$requires_priority_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$resolve_inference",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$resolve_inference_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$resolve_type_alias",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$result_concat",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$select_action",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$set_control_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$set_loop_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$set_priority_of_tableEntryIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$signature_of_builtinMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$split_dataplane_parameters",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$split_externConstructorOrMethodPrototypeList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$starts_with",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$switchLabelIR_of_switchCaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$tableActionReferenceIR_of_tableActionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$tableCustomName",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$tableEntryPriorityOptIR_of_tableEntryIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typeIR_of_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typeIR_of_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typeId_of_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typeParameterListIR_of_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typeParameterListIR_of_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$type_of_externMethodPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$type_of_typedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$type_of_typedLvalueIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typedExpressionIR_as_typedLvalueIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$typedLvalueIR_as_typedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$un_lnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$un_plus",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_argumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_argumentListNonEmpty",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_argumentListNonEmpty_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_blockElementStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_blockElementStatementList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_controlLocalDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_controlLocalDeclarationList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_expressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_expressionList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_externConstructorOrMethodPrototypeList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_externConstructorOrMethodPrototypeList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_nameList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_nameList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_namedExpressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_namedExpressionList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_nonEmptyParameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_nonEmptyParameterList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_objectDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_objectDeclarationList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_p4program",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_p4program_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserBlockElementStatementList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserBlockElementStatementList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserLocalDeclarationList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserLocalDeclarationList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserStateList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_parserStateList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_realTypeArgumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_realTypeArgumentList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_selectCaseList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_selectCaseList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_simpleKeysetExpressionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_simpleKeysetExpressionList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_switchCaseList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_switchCaseList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableActionList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableActionList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableEntryList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableEntryList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableKeyList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tableKeyList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tablePropertyList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_tablePropertyList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeArgumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeArgumentList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeFieldList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeFieldList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeParameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeParameterListOpt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_typeParameterList_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unroll_aliasTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unroll_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_archState_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_fieldValue",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_headerUnion",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_mode_tbl",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_object_unqualified_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$width_of_integerTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$bin_eq",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$bin_ne",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_controlApplyMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_parserApplyMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_tableApplyMethod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$check_switchLabelIR_default",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$expressionNonBrace_as_expression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$expression_as_expressionNonBrace",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_callableDef_non_overload_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_callableDef_non_overloaded_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloaded_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloaded_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloaded_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_non_overloadeds_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable_control",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable_parser",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$invalidate_headerUnion",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$invalidate_value",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_defaultable_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$is_serializable_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$joins_ctk",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_switchLabelIR_general",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_sequence_in_set",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_set",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$nestable_tuple_in_set",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_array_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_base",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_offset_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_offset_width",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_range_index",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_lnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_uplusminus",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$resolve_constraint",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$subexpressions_of_argumentIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$subexpressions_of_argumentListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$subexpressions_of_expressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$subexpressions_of_typedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$subexpressions_of_typedExpressionListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_constructorParameterList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_var_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$write_bits_from_value",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$compat_table_key",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$has_at_most_one_name_annotation",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name_annotation",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name_annotation_default",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$name_annotation_opt",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_objectState_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_action",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$callable_externFunction",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$insert_NoAction_tablePropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$instantiable",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_recordElementExpression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$unflatten_recordElementExpression_with_default",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$update_object_qualified_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$align_parameterListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$align_parameterListIR_given",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_callableTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_parameterIRs",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_typeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$free_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$merge_externMethodDefEnvs",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_bitwise",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_compare",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_concat",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_divmod",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_logical",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_mask",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_plusminusmult",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_range",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_satplusminus",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_shift",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_constructorDef_overloaded_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_accessExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_argumentIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_argumentListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_callExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_callableTargetIR_as_expression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_castExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constantDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constructorParameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_constructorParameterListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_controlTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_dataTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_derivedTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_enumTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_expressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_externConstructorPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_externDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_externFunctionDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_externMethodPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_externObjectDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_headerTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_headerUnionTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_indexAccessExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_initializerOptIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_memberAccessBaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_memberAccessExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_namedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_namedExpressionListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_packageTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parameterIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parameterListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parenthesizedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_returnStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_selectCaseListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_structTypeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_switchLabelIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableActionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableActionsPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableEntriesPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableKeyListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableKeysPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_ternaryExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeArgumentIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeArgumentIR_as_realTypeArgument",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeArgumentListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeArgumentListIR_as_realTypeArgumentList",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeFieldIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeFieldListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeIR_as_typeOrVoid",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typeIR_as_valueSetType",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typedefDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typedefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_valueSetDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBits",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBits_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBytes",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_minSizeInBits",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_minSizeInBits_prime",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$sizeof_minSizeInBytes",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_object_unqualified_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_callableDef_overloaded_t",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_constructorDef_i",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_callableDef_overloaded_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_constructorDef_e",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_callStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_callableTargetIR_as_lvalue",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_directApplicationStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_functionPrototypeIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_initializerIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_keysetExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserStateIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_selectCaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_selectExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_simpleKeysetExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_simpleKeysetExpressionListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_stateExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableActionReferenceIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableDefaultActionPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableEntryIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableEntryListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableKeyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tablePropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_transitionStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tupleKeysetExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typedExpressionListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typedLvalueIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_unaryExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_variableDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$un_bnot",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_assignmentStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_dataExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserBlockStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_sliceAccessExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableActionListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableActionReferenceIR_as_expression",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_typedExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_actionDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_binaryExpressionIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_blockElementStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_blockElementStatementListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_blockStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_conditionalStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_controlBodyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_controlDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_controlLocalDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_controlLocalDeclarationListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_declarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_functionDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_instantiationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_objectDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_objectDeclarationListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserBlockElementStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserBlockElementStatementListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserConditionalStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserLocalDeclarationIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserLocalDeclarationListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserStateListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_parserStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_statementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_switchCaseIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_switchCaseListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_switchStatementIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tableCustomPropertyIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$lift_tablePropertyListIR",
+    "kind": "function",
+    "best": "YES"
+  },
+  {
+    "symbol": "$bin_band",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_bor",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_bxor",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_concat",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_div",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_ge",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_gt",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_le",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_lt",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_minus",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_mod",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_mul",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_plus",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_satminus",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_satplus",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_shl",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bin_shr",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bitacc_offset_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bitacc_offset_replace_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bitacc_range_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$bitacc_range_replace_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$capture_avoiding",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$capture_avoiding_",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_bool",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_default",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_enum",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_error",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_int",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_invalid_header",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_list",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_record",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_record_field",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_sequence",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_set",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_to_enum",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_to_enum_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$cast_tuple",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$chain_casts",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$chain_casts_recordTypeIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$chain_casts_recordTypeIR_default",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$chain_casts_sequenceTypeIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$chain_casts_sequenceTypeIR_default",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$contains",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$contains_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$default",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$eBPF_setup_filter_callee",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$eBPF_setup_main_callee",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$eBPF_setup_packet_in_argument",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$eBPF_setup_parse_callee",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$fresh_typeIds",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$get_tableEntryPriority",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$init_",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$int_of_integerValue",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$match_keyset",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$match_keysets",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$name_expression",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$nat_of_integerValue",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$repeat__strict",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$repeat__value",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$replace_text",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$replace_text_except",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$replace_text_except_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$replace_text_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$set_priorities_of_tableEntryListIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$set_priorities_of_tableEntryListIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$specialize_callableTypeDefIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$specialize_constructorTypeDefIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$specialize_typeDefIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$strip_prefix_rec",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$strip_suffix_rec",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_callableTypeDefIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_callableTypeDefIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_callableTypeIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_callableTypeIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_constructorTypeIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_constructorTypeIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_externMethodTypeDefEnv",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_parameterIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_parameterIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_typeIR",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_typeIR_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_type_e",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$subst_type_i",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$tableEntry_lpm_prefix",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$tableEntry_lpm_prefix_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$un_minus",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$un_op",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$values_of_setValue",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$write_value_field_from_bits_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$write_value_fields_from_bits_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$write_value_from_bits",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$write_value_from_bits_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "$write_values_from_bits_prime",
+    "kind": "function",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ActionDecl_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ConstDecl_eval",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ConstDecl_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "Copy_in_default",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ExternMethod_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ExternMethods_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "FuncDecl_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "SwitchLabel_table_ok",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "TypeParameterListOpt_ok",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "SwitchCases_table_eval",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "TableType_ok",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ExternMethodType_alpha",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ParameterType_alpha",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "TableAction_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "TableActions_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "Type_alpha",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "CallableTypeDef_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "CallableType_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ConstructorParameterType_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ConstructorTypeDef_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ConstructorType_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "Constructor_inst",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ParameterType_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "Type_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "ReturnType_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "TypeDef_wf",
+    "kind": "relation",
+    "best": "YES"
+  },
+  {
+    "symbol": "Argument_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "BlockElementStmtList_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "BlockElementStmt_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Block_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Cast_expl",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Cast_expl_neq",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ConstructorType_ok",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Constructor_call",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ControlLocalDecl_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ControlLocalDecls_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_in_arg_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_in_arg_inst_default",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_in_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_in_inst_default",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_out",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_out_argument",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Copy_out_inner",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Decl_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Decls_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "DirectApplicationStmt_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "EBPF_init_globals",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "EBPF_init_packet_in",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Expr_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Exprs_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ExternMethodTypeDef_alpha",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Extern_init",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "InstDecl_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Lvalue_read",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Lvalue_write",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ObjectDecl_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ObjectDecls_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserBlockElementStmtList_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserBlockElementStmt_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserBlock_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserLocalDecl_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserLocalDecls_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserState_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserStates_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "ParserStmt_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Stmt_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "SwitchCase_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "SwitchCases_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "TableProperties_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "TableProperty_inst",
+    "kind": "relation",
+    "best": "MAYBE"
+  },
+  {
+    "symbol": "Var_init",
+    "kind": "relation",
+    "best": "MAYBE"
+  }
+]

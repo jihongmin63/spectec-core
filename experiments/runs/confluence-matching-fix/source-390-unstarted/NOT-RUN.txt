@@ -1,0 +1,1 @@
+Prepared source only: 491 definitions / 390 confluence groups, excluding unsupported extern dependencies. Original source-451-unstarted is preserved.

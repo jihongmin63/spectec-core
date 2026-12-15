@@ -1,0 +1,7 @@
+{
+  "pid": 2167662,
+  "script": "/root/spectec-core/sweeps/confluence-matching-fix/code/start_after_part_b.sh",
+  "started_at": "2026-12-13T15:26:22+09:00",
+  "nice": 0,
+  "reason": "User-approved extern exclusion and restored follow-up scheduling"
+}

@@ -1,0 +1,7 @@
+{
+  "source": "/root/spectec-core/paper/data/evaluation-2026-12-14/termination/proof-matrix-order.tsv",
+  "sha256": "15f628905b5363523a853916cc9ffaca864ca8fd822bd03c8967d59f93d98767",
+  "targets": 856,
+  "yes": 716,
+  "maybe": 140
+}
