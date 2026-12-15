@@ -1,0 +1,6 @@
+{
+  "path": "/root/.opam/spectecx/lib/ocaml/map.ml",
+  "sha256": "4521ed80f92e55f2c762e2bf49e8905105d16ad38f3df7d4b85105a82d11ea17",
+  "of_list_line": 509,
+  "of_list_source": "    let of_list bs = List.fold_left (fun m (k, v) -> add k v m) empty bs"
+}

@@ -1,0 +1,9 @@
+# Propagation to the previous TRUE judgments
+
+`initial-true-impact.json` recomputes lexical function/labelled-relation closure for all 394 prior groups. No prior TRUE group explicitly reaches any of the 77 previously UNKNOWN source roots. The same graph is conservative about explicit calls and does not certify implicit-operator or dynamic-dispatch completeness.
+
+The new raw-map lemma changes the 39 map rows themselves and supplies dependencies to the reanalysed relation/context rows. Prior TRUE proofs for `$empty_map`, `$dom_map`, and `$codom_map` are direct literal/list-projection arguments and do not assume the lookup's duplicate-key selection. Their original raw-list meaning remains unchanged. The previous TRUE builtin-closure check (`../2026-12-15-confluence-audit/claude-adversarial-review/c02-builtin-sweep.json`) identified only `union_set`/`rev_` dependencies, whose original contracts are not changed by the new map/numeric findings.
+
+The numeric proof makes original partial arithmetic and conversions explicit. No implementation was changed. The first-versus-last duplicate-key discrepancy and the exact-versus-quotient division discrepancy concern generated helper preservation; they are not alternative reductions under one original semantics. All combined `global_ctrs_verdict` fields remain UNKNOWN, and no translation-preservation claim is introduced. The updated paper explicitly notes this distinction.
+
+No justified prior TRUE-to-UNKNOWN or TRUE-to-FALSE change was identified. The combined record retains the 317 prior TRUE rows and the single prior FALSE row exactly, rather than claiming to have rerun every previous proof. The old FALSE attribution remains KunJeong's issue 480, raw-input-only with no new accepted-P4 defect established. Fresh state and missing sort do not enter any previous TRUE root through the explicit graph.

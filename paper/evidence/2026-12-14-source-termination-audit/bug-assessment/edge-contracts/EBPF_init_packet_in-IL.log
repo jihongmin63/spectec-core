@@ -1,0 +1,113 @@
+COMPILED	104	IL
+REL_ENTER	Audit_run_EBPF_init_packet_in
+RULE_ENTER	Audit_run_EBPF_init_packet_in	
+REL_ENTER	EBPF_init_packet_in
+TARGET_INPUT	0	{
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+TARGET_INPUT	1	{
+  state <opaque archState>;
+  store { [] }
+}
+TARGET_INPUT	2	<opaque objectState>
+RULE_ENTER	EBPF_init_packet_in	
+REL_ENTER	Extern_init
+RULE_ENTER	Extern_init	
+REL_ENTER	Constructor_inst
+RULE_ENTER	Constructor_inst	non-aliased-none-type
+REL_EXIT	Constructor_inst	true
+REL_ENTER	Constructor_call
+PROJECTION_EQUAL_PREVIOUS	false
+CONSTRUCTOR	1	exits=0	path_length=0	without_PATH=4c6b0a21c8d2b7a7ff41f08049021557
+CONSTRUCTOR_INPUT	1	0	global
+CONSTRUCTOR_INPUT	1	1	{
+  path [];
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+CONSTRUCTOR_INPUT	1	2	{ [] }
+CONSTRUCTOR_INPUT	1	3	control < [] > ( [] ) ( [] ) { [] apply { [] } }
+CONSTRUCTOR_INPUT	1	4	[]
+CONSTRUCTOR_INPUT	1	5	[]
+CONSTRUCTOR_INPUT	1	6	[]
+CONSTRUCTOR_INPUT	1	7	[]
+RULE_ENTER	Constructor_call	externConstructorDef
+RULE_ENTER	Constructor_call	parserConstructorDef
+RULE_ENTER	Constructor_call	controlConstructorDef
+REL_ENTER	Copy_in_inst
+RULE_ENTER	Copy_in_inst	nil
+REL_EXIT	Copy_in_inst	true
+REL_ENTER	Copy_in_inst_default
+RULE_ENTER	Copy_in_inst_default	nil
+REL_EXIT	Copy_in_inst_default	true
+REL_ENTER	ControlLocalDecls_inst
+RULE_ENTER	ControlLocalDecls_inst	nil
+REL_EXIT	ControlLocalDecls_inst	true
+REL_ENTER	Block_inst
+RULE_ENTER	Block_inst	
+REL_ENTER	BlockElementStmtList_inst
+RULE_ENTER	BlockElementStmtList_inst	nil
+REL_EXIT	BlockElementStmtList_inst	true
+REL_EXIT	Block_inst	true
+REL_EXIT	Constructor_call	true
+REL_EXIT	Extern_init	true
+REL_EXIT	EBPF_init_packet_in	false
+REL_EXIT	Audit_run_EBPF_init_packet_in	false
+RESULT	EVALUATION_ERROR
+error: invocation of relation Audit_run_EBPF_init_packet_in failed
+  --> paper/evidence/2026-12-14-source-termination-audit/bug-assessment/edge-contracts/witnesses.spectec:27:6
+   |
+27 |   -- EBPF_init_packet_in:
+   |      ^^^^^^^^^^^^^^^^^^^
+   |
+   | source: il-interp
+   |
+   | trace:
+   | application of rule Audit_run_EBPF_init_packet_in/ failed
+   | └── paper/evidence/2026-12-14-source-termination-audit/bug-assessment/edge-contracts/witnesses.spectec:27:6-27:25:
+   |     invocation of relation EBPF_init_packet_in failed
+   |     └── paper/evidence/2026-12-14-source-termination-audit/bug-assessment/edge-contracts/witnesses.spectec:27:6-27:25:
+   |         application of rule EBPF_init_packet_in/ failed
+   |         └── sweeps/remeasure-69145b19/spec-69145b19/9-arch/9.B-ebpf.spectec:35:9-35:31:
+   |             condition object <: externObject was not met
+INPUT_CHECKS	10
+COUNTS	constructor_entries=1	constructor_exits=1	relation_entries=10
+FINGERPRINTS	4c6b0a21c8d2b7a7ff41f08049021557
+PATH_LENGTHS	0

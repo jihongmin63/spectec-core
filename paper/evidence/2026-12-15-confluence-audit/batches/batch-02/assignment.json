@@ -1,0 +1,3885 @@
+[
+  {
+    "representative": "$add_annotationList",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_annotationList",
+        "kind": "function",
+        "ctrs_rules": "738",
+        "representative": "$add_annotationList",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_annotationList": {
+        "symbol": "$add_annotationList",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_annotationList",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.3-annotation.spectec",
+          "line": 61
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_callableDef_non_overload_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_callableDef_non_overload_i",
+        "kind": "function",
+        "ctrs_rules": "72",
+        "representative": "$add_callableDef_non_overload_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_callableDef_non_overload_i": {
+        "symbol": "$add_callableDef_non_overload_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_callableDef_non_overload_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 196
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_callableDef_overload_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_callableDef_overload_i",
+        "kind": "function",
+        "ctrs_rules": "68",
+        "representative": "$add_callableDef_overload_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_callableDef_overload_i": {
+        "symbol": "$add_callableDef_overload_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_callableDef_overload_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 181
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_constructorDef_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_constructorDef_i",
+        "kind": "function",
+        "ctrs_rules": "53",
+        "representative": "$add_constructorDef_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_constructorDef_i": {
+        "symbol": "$add_constructorDef_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_constructorDef_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 243
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_constructorDefs_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_constructorDefs_i",
+        "kind": "function",
+        "ctrs_rules": "55",
+        "representative": "$add_constructorDefs_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_constructorDefs_i": {
+        "symbol": "$add_constructorDefs_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_constructorDefs_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 249
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_parserState_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_parserState_i",
+        "kind": "function",
+        "ctrs_rules": "56",
+        "representative": "$add_parserState_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_parserState_i": {
+        "symbol": "$add_parserState_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_parserState_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 152
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_typeDef_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_typeDef_i",
+        "kind": "function",
+        "ctrs_rules": "47",
+        "representative": "$add_typeDef_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_typeDef_i": {
+        "symbol": "$add_typeDef_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_typeDef_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 142
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_type_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_type_i",
+        "kind": "function",
+        "ctrs_rules": "52",
+        "representative": "$add_type_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_type_i": {
+        "symbol": "$add_type_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_type_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 165
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_types_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$add_types_i",
+        "kind": "function",
+        "ctrs_rules": "54",
+        "representative": "$add_types_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_types_i": {
+        "symbol": "$add_types_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_types_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 170
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_var_i",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$add_var_i",
+        "kind": "function",
+        "ctrs_rules": "69",
+        "representative": "$add_var_i",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_var_i": {
+        "symbol": "$add_var_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_var_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 121
+        }
+      }
+    }
+  },
+  {
+    "representative": "$add_vars_i",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$add_vars_i",
+        "kind": "function",
+        "ctrs_rules": "71",
+        "representative": "$add_vars_i",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$add_vars_i": {
+        "symbol": "$add_vars_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$add_vars_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 132
+        }
+      }
+    }
+  },
+  {
+    "representative": "$apply_cast",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$apply_cast",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$apply_cast",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$apply_cast": {
+        "symbol": "$apply_cast",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$apply_cast",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.05.2-typing-casting.spectec",
+          "line": 659
+        }
+      }
+    }
+  },
+  {
+    "representative": "$callableId_IR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$callableId_IR",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$callableId_IR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$callableId_IR": {
+        "symbol": "$callableId_IR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$callableId_IR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.0-domain.spectec",
+          "line": 8
+        }
+      }
+    }
+  },
+  {
+    "representative": "$chain_casts_prime",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$chain_casts_prime",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$chain_casts_prime",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$chain_casts_prime": {
+        "symbol": "$chain_casts_prime",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$chain_casts'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.05.2-typing-casting.spectec",
+          "line": 14
+        }
+      }
+    }
+  },
+  {
+    "representative": "$codom_map",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$codom_map",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$codom_map",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$codom_map": {
+        "symbol": "$codom_map",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$codom_map",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 267
+        }
+      }
+    }
+  },
+  {
+    "representative": "$concat_text",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$concat_text",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$concat_text",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$concat_text": {
+        "symbol": "$concat_text",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$concat_text",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 59
+        }
+      }
+    }
+  },
+  {
+    "representative": "$contains",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$contains",
+        "kind": "function",
+        "ctrs_rules": "107",
+        "representative": "$contains",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$contains": {
+        "symbol": "$contains",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$contains",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 138
+        }
+      }
+    }
+  },
+  {
+    "representative": "$contains_prime",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$contains_prime",
+        "kind": "function",
+        "ctrs_rules": "104",
+        "representative": "$contains_prime",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$contains_prime": {
+        "symbol": "$contains_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$contains'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 139
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ctk_of_typedExpressionIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ctk_of_typedExpressionIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$ctk_of_typedExpressionIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ctk_of_typedExpressionIR": {
+        "symbol": "$ctk_of_typedExpressionIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ctk_of_typedExpressionIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 211
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_callableId_callableDef",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_callableId_callableDef",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_callableId_callableDef",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_callableId_callableDef": {
+        "symbol": "$dom_map_callableId_callableDef",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_callableId_callableTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_callableId_callableTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_callableId_callableTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_callableId_callableTypeDefIR": {
+        "symbol": "$dom_map_callableId_callableTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_callableId_constructorTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_callableId_constructorTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_callableId_constructorTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_callableId_constructorTypeDefIR": {
+        "symbol": "$dom_map_callableId_constructorTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_id_value",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_id_value",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_id_value",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_id_value": {
+        "symbol": "$dom_map_id_value",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_id_varTypeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_id_varTypeIR",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_id_varTypeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_id_varTypeIR": {
+        "symbol": "$dom_map_id_varTypeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_nameIR_parserStateIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_nameIR_parserStateIR",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_nameIR_parserStateIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_nameIR_parserStateIR": {
+        "symbol": "$dom_map_nameIR_parserStateIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_typeId_infer",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_typeId_infer",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_typeId_infer",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_typeId_infer": {
+        "symbol": "$dom_map_typeId_infer",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$dom_map_typeId_typeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$dom_map_typeId_typeDefIR",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$dom_map_typeId_typeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$dom_map_typeId_typeDefIR": {
+        "symbol": "$dom_map_typeId_typeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$dom_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 263
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_callableDefEnv",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_callableDefEnv",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$empty_callableDefEnv",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_callableDefEnv": {
+        "symbol": "$empty_callableDefEnv",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_callableDefEnv",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.1-dynamic-env.spectec",
+          "line": 21
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_constraint",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_constraint",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$empty_constraint",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_constraint": {
+        "symbol": "$empty_constraint",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_constraint",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.15.2-typing-call-inference.spectec",
+          "line": 21
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_constructorDefEnv",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_constructorDefEnv",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$empty_constructorDefEnv",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_constructorDefEnv": {
+        "symbol": "$empty_constructorDefEnv",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_constructorDefEnv",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.1-dynamic-env.spectec",
+          "line": 27
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_frame",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_frame",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$empty_frame",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_frame": {
+        "symbol": "$empty_frame",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_frame",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.1-dynamic-env.spectec",
+          "line": 9
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_instContext",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_instContext",
+        "kind": "function",
+        "ctrs_rules": "13",
+        "representative": "$empty_instContext",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_instContext": {
+        "symbol": "$empty_instContext",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_instContext",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 46
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_callableId_callableDef",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_callableId_callableDef",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_callableId_callableDef",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_callableId_callableDef": {
+        "symbol": "$empty_map_callableId_callableDef",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_callableId_callableTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_callableId_callableTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_callableId_callableTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_callableId_callableTypeDefIR": {
+        "symbol": "$empty_map_callableId_callableTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_callableId_constructorDef",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_callableId_constructorDef",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_callableId_constructorDef",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_callableId_constructorDef": {
+        "symbol": "$empty_map_callableId_constructorDef",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_constructorId_constructorTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_constructorId_constructorTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_constructorId_constructorTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_constructorId_constructorTypeDefIR": {
+        "symbol": "$empty_map_constructorId_constructorTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_id_parserStateIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_id_parserStateIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_id_parserStateIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_id_parserStateIR": {
+        "symbol": "$empty_map_id_parserStateIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_id_value",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_id_value",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_id_value",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_id_value": {
+        "symbol": "$empty_map_id_value",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_id_varTypeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_id_varTypeIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_id_varTypeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_id_varTypeIR": {
+        "symbol": "$empty_map_id_varTypeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_objectId_object",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_objectId_object",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_objectId_object",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_objectId_object": {
+        "symbol": "$empty_map_objectId_object",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_typeId_typeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_typeId_typeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_typeId_typeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_typeId_typeDefIR": {
+        "symbol": "$empty_map_typeId_typeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_map_typeId_typeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_map_typeId_typeIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_map_typeId_typeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_map_typeId_typeIR": {
+        "symbol": "$empty_map_typeId_typeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 259
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_set",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_set",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$empty_set",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_set": {
+        "symbol": "$empty_set",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_set",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 223
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_stateEnv",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_stateEnv",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$empty_stateEnv",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_stateEnv": {
+        "symbol": "$empty_stateEnv",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_stateEnv",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.1-dynamic-env.spectec",
+          "line": 15
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_strictness",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_strictness",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$empty_strictness",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_strictness": {
+        "symbol": "$empty_strictness",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_strictness",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.15.2-typing-call-inference.spectec",
+          "line": 12
+        }
+      }
+    }
+  },
+  {
+    "representative": "$empty_theta",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$empty_theta",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$empty_theta",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$empty_theta": {
+        "symbol": "$empty_theta",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$empty_theta",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.5.2-type-subst.spectec",
+          "line": 8
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ends_with",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ends_with",
+        "kind": "function",
+        "ctrs_rules": "88",
+        "representative": "$ends_with",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ends_with": {
+        "symbol": "$ends_with",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ends_with",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 108
+        }
+      }
+    }
+  },
+  {
+    "representative": "$enter_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$enter_i",
+        "kind": "function",
+        "ctrs_rules": "7",
+        "representative": "$enter_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$enter_i": {
+        "symbol": "$enter_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$enter_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 73
+        }
+      }
+    }
+  },
+  {
+    "representative": "$enter_path_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$enter_path_i",
+        "kind": "function",
+        "ctrs_rules": "5",
+        "representative": "$enter_path_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$enter_path_i": {
+        "symbol": "$enter_path_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$enter_path_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 88
+        }
+      }
+    }
+  },
+  {
+    "representative": "$exists_",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$exists_",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$exists_",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$exists_": {
+        "symbol": "$exists_",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$exists_",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 167
+        }
+      }
+    }
+  },
+  {
+    "representative": "$exit_i",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$exit_i",
+        "kind": "function",
+        "ctrs_rules": "7",
+        "representative": "$exit_i",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$exit_i": {
+        "symbol": "$exit_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$exit_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 78
+        }
+      }
+    }
+  },
+  {
+    "representative": "$extend_map_typeId_typeIR",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$extend_map_typeId_typeIR",
+        "kind": "function",
+        "ctrs_rules": "53",
+        "representative": "$extend_map_typeId_typeIR",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$extend_map_typeId_typeIR": {
+        "symbol": "$extend_map_typeId_typeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$extend_map",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 285
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__externConstructorOrMethodPrototype",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__externConstructorOrMethodPrototype",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__externConstructorOrMethodPrototype",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__externConstructorOrMethodPrototype": {
+        "symbol": "$filter__externConstructorOrMethodPrototype",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__fieldValue",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__fieldValue",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__fieldValue",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__fieldValue": {
+        "symbol": "$filter__fieldValue",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__id",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__id",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__id",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__id": {
+        "symbol": "$filter__id",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__objectId_quest",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__objectId_quest",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__objectId_quest",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__objectId_quest": {
+        "symbol": "$filter__objectId_quest",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__object_quest",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__object_quest",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__object_quest",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__object_quest": {
+        "symbol": "$filter__object_quest",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__switchCaseIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__switchCaseIR",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__switchCaseIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__switchCaseIR": {
+        "symbol": "$filter__switchCaseIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__tableCustomPropertyIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__tableCustomPropertyIR",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__tableCustomPropertyIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__tableCustomPropertyIR": {
+        "symbol": "$filter__tableCustomPropertyIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__tableKeyIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__tableKeyIR",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__tableKeyIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__tableKeyIR": {
+        "symbol": "$filter__tableKeyIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__tableProperty",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__tableProperty",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__tableProperty",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__tableProperty": {
+        "symbol": "$filter__tableProperty",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$filter__tablePropertyIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$filter__tablePropertyIR",
+        "kind": "function",
+        "ctrs_rules": "3",
+        "representative": "$filter__tablePropertyIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$filter__tablePropertyIR": {
+        "symbol": "$filter__tablePropertyIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$filter_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 199
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_callableDef_non_overload_i",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_callableDef_non_overload_i",
+        "kind": "function",
+        "ctrs_rules": "75",
+        "representative": "$find_callableDef_non_overload_i",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_callableDef_non_overload_i": {
+        "symbol": "$find_callableDef_non_overload_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_callableDef_non_overload_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 217
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_name_annotation_opt",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_name_annotation_opt",
+        "kind": "function",
+        "ctrs_rules": "781",
+        "representative": "$find_name_annotation_opt",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_name_annotation_opt": {
+        "symbol": "$find_name_annotation_opt",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_name_annotation_opt",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.3-annotation.spectec",
+          "line": 41
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloaded_callableDef",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_non_overloaded_callableDef",
+        "kind": "function",
+        "ctrs_rules": "63",
+        "representative": "$find_non_overloaded_callableDef",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloaded_callableDef": {
+        "symbol": "$find_non_overloaded_callableDef",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloaded",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 356
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloaded_callableTypeDefIR",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_non_overloaded_callableTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "63",
+        "representative": "$find_non_overloaded_callableTypeDefIR",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloaded_callableTypeDefIR": {
+        "symbol": "$find_non_overloaded_callableTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloaded",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 356
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloaded_externMethodTypeDefIR",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_non_overloaded_externMethodTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "63",
+        "representative": "$find_non_overloaded_externMethodTypeDefIR",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloaded_externMethodTypeDefIR": {
+        "symbol": "$find_non_overloaded_externMethodTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloaded",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 356
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloadeds_callableDef",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$find_non_overloadeds_callableDef",
+        "kind": "function",
+        "ctrs_rules": "44",
+        "representative": "$find_non_overloadeds_callableDef",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloadeds_callableDef": {
+        "symbol": "$find_non_overloadeds_callableDef",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloadeds",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 366
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloadeds_callableTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$find_non_overloadeds_callableTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "44",
+        "representative": "$find_non_overloadeds_callableTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloadeds_callableTypeDefIR": {
+        "symbol": "$find_non_overloadeds_callableTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloadeds",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 366
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_non_overloadeds_externMethodTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$find_non_overloadeds_externMethodTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "44",
+        "representative": "$find_non_overloadeds_externMethodTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_non_overloadeds_externMethodTypeDefIR": {
+        "symbol": "$find_non_overloadeds_externMethodTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_non_overloadeds",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+          "line": 366
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_typeDef_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$find_typeDef_i",
+        "kind": "function",
+        "ctrs_rules": "46",
+        "representative": "$find_typeDef_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_typeDef_i": {
+        "symbol": "$find_typeDef_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_typeDef_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 286
+        }
+      }
+    }
+  },
+  {
+    "representative": "$find_var_i",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$find_var_i",
+        "kind": "function",
+        "ctrs_rules": "60",
+        "representative": "$find_var_i",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$find_var_i": {
+        "symbol": "$find_var_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$find_var_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 266
+        }
+      }
+    }
+  },
+  {
+    "representative": "$flatten_objectInitializerOptIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$flatten_objectInitializerOptIR",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$flatten_objectInitializerOptIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$flatten_objectInitializerOptIR": {
+        "symbol": "$flatten_objectInitializerOptIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$flatten_objectInitializerOptIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 555
+        }
+      }
+    }
+  },
+  {
+    "representative": "$flatten_prefixedNameIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$flatten_prefixedNameIR",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$flatten_prefixedNameIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$flatten_prefixedNameIR": {
+        "symbol": "$flatten_prefixedNameIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$flatten_prefixedNameIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 21
+        }
+      }
+    }
+  },
+  {
+    "representative": "$forall_",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$forall_",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$forall_",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$forall_": {
+        "symbol": "$forall_",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$forall_",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 173
+        }
+      }
+    }
+  },
+  {
+    "representative": "$in_set_callableId",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$in_set_callableId",
+        "kind": "function",
+        "ctrs_rules": "49",
+        "representative": "$in_set_callableId",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$in_set_callableId": {
+        "symbol": "$in_set_callableId",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$in_set",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 227
+        }
+      }
+    }
+  },
+  {
+    "representative": "$in_set_id",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$in_set_id",
+        "kind": "function",
+        "ctrs_rules": "43",
+        "representative": "$in_set_id",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$in_set_id": {
+        "symbol": "$in_set_id",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$in_set",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 227
+        }
+      }
+    }
+  },
+  {
+    "representative": "$in_set_nameIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$in_set_nameIR",
+        "kind": "function",
+        "ctrs_rules": "42",
+        "representative": "$in_set_nameIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$in_set_nameIR": {
+        "symbol": "$in_set_nameIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$in_set",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 227
+        }
+      }
+    }
+  },
+  {
+    "representative": "$in_set_typeId",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$in_set_typeId",
+        "kind": "function",
+        "ctrs_rules": "43",
+        "representative": "$in_set_typeId",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$in_set_typeId": {
+        "symbol": "$in_set_typeId",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$in_set",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 227
+        }
+      }
+    }
+  },
+  {
+    "representative": "$inherit_i",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$inherit_i",
+        "kind": "function",
+        "ctrs_rules": "13",
+        "representative": "$inherit_i",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$inherit_i": {
+        "symbol": "$inherit_i",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$inherit_i",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec",
+          "line": 97
+        }
+      }
+    }
+  },
+  {
+    "representative": "$init_",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$init_",
+        "kind": "function",
+        "ctrs_rules": "77",
+        "representative": "$init_",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$init_": {
+        "symbol": "$init_",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$init_",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 178
+        }
+      }
+    }
+  },
+  {
+    "representative": "$int_of_integerValue",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$int_of_integerValue",
+        "kind": "function",
+        "ctrs_rules": "185",
+        "representative": "$int_of_integerValue",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$int_of_integerValue": {
+        "symbol": "$int_of_integerValue",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$int_of_integerValue",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 36
+        }
+      }
+    }
+  },
+  {
+    "representative": "$invalidate_header",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$invalidate_header",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$invalidate_header",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$invalidate_header": {
+        "symbol": "$invalidate_header",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$invalidate_header",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 110
+        }
+      }
+    }
+  },
+  {
+    "representative": "$invalidate_headerUnion",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$invalidate_headerUnion",
+        "kind": "function",
+        "ctrs_rules": "119",
+        "representative": "$invalidate_headerUnion",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      },
+      {
+        "symbol": "$invalidate_value",
+        "kind": "function",
+        "ctrs_rules": "119",
+        "representative": "$invalidate_headerUnion",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$invalidate_headerUnion": {
+        "symbol": "$invalidate_headerUnion",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$invalidate_headerUnion",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 112
+        }
+      },
+      "$invalidate_value": {
+        "symbol": "$invalidate_value",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$invalidate_value",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 116
+        }
+      }
+    }
+  },
+  {
+    "representative": "$isValid_header",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$isValid_header",
+        "kind": "function",
+        "ctrs_rules": "112",
+        "representative": "$isValid_header",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$isValid_header": {
+        "symbol": "$isValid_header",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$isValid_header",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 99
+        }
+      }
+    }
+  },
+  {
+    "representative": "$is_concrete_extern_object_prime_prime",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$is_concrete_extern_object_prime_prime",
+        "kind": "function",
+        "ctrs_rules": "4",
+        "representative": "$is_concrete_extern_object_prime_prime",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$is_concrete_extern_object_prime_prime": {
+        "symbol": "$is_concrete_extern_object_prime_prime",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$is_concrete_extern_object''",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.06.1-typing-expression.spectec",
+          "line": 1441
+        }
+      }
+    }
+  },
+  {
+    "representative": "$is_some_",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$is_some_",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$is_some_",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$is_some_": {
+        "symbol": "$is_some_",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$is_some_",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 153
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_boolValue",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_boolValue",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_boolValue",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_boolValue": {
+        "symbol": "$ite_boolValue",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_callTargetMatch",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_callTargetMatch",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_callTargetMatch",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_callTargetMatch": {
+        "symbol": "$ite_callTargetMatch",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_controlPlaneNameIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_controlPlaneNameIR",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_controlPlaneNameIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_controlPlaneNameIR": {
+        "symbol": "$ite_controlPlaneNameIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_int",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_int",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_int",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_int": {
+        "symbol": "$ite_int",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_objectId_quest",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_objectId_quest",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_objectId_quest",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_objectId_quest": {
+        "symbol": "$ite_objectId_quest",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_object_quest",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_object_quest",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_object_quest",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_object_quest": {
+        "symbol": "$ite_object_quest",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$ite_text",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$ite_text",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$ite_text",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$ite_text": {
+        "symbol": "$ite_text",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$ite",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 20
+        }
+      }
+    }
+  },
+  {
+    "representative": "$join_text",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$join_text",
+        "kind": "function",
+        "ctrs_rules": "13",
+        "representative": "$join_text",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$join_text": {
+        "symbol": "$join_text",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$join_text",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 64
+        }
+      }
+    }
+  },
+  {
+    "representative": "$modulo",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$modulo",
+        "kind": "function",
+        "ctrs_rules": "125",
+        "representative": "$modulo",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$modulo": {
+        "symbol": "$modulo",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$modulo",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.2-example.spectec",
+          "line": 4
+        }
+      }
+    }
+  },
+  {
+    "representative": "$modulo_42",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$modulo_42",
+        "kind": "function",
+        "ctrs_rules": "128",
+        "representative": "$modulo_42",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$modulo_42": {
+        "symbol": "$modulo_42",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$modulo_42",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.2-example.spectec",
+          "line": 12
+        }
+      }
+    }
+  },
+  {
+    "representative": "$name_annotation_opt",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$name_annotation_opt",
+        "kind": "function",
+        "ctrs_rules": "280",
+        "representative": "$name_annotation_opt",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$name_annotation_opt": {
+        "symbol": "$name_annotation_opt",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$name_annotation_opt",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.3-annotation.spectec",
+          "line": 18
+        }
+      }
+    }
+  },
+  {
+    "representative": "$nat_of_integerValue",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$nat_of_integerValue",
+        "kind": "function",
+        "ctrs_rules": "188",
+        "representative": "$nat_of_integerValue",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$nat_of_integerValue": {
+        "symbol": "$nat_of_integerValue",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$nat_of_integerValue",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 44
+        }
+      }
+    }
+  },
+  {
+    "representative": "$opt_as_seq__nameIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$opt_as_seq__nameIR",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$opt_as_seq__nameIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$opt_as_seq__nameIR": {
+        "symbol": "$opt_as_seq__nameIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$opt_as_seq_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 157
+        }
+      }
+    }
+  },
+  {
+    "representative": "$opt_as_seq__tableMatch",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$opt_as_seq__tableMatch",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$opt_as_seq__tableMatch",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$opt_as_seq__tableMatch": {
+        "symbol": "$opt_as_seq__tableMatch",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$opt_as_seq_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 157
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_actionTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_actionTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_actionTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_actionTypeDefIR": {
+        "symbol": "$parameterListIR_of_actionTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_actionTypeDefIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 95
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_controlApplyMethodTypeIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_controlApplyMethodTypeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_controlApplyMethodTypeIR": {
+        "symbol": "$parameterListIR_of_controlApplyMethodTypeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_controlApplyMethodTypeIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 148
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_definedFunctionTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_definedFunctionTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_definedFunctionTypeDefIR": {
+        "symbol": "$parameterListIR_of_definedFunctionTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_definedFunctionTypeDefIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 108
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_externFunctionTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_externFunctionTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_externFunctionTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_externFunctionTypeDefIR": {
+        "symbol": "$parameterListIR_of_externFunctionTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_externFunctionTypeDefIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 114
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_externMethodTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_externMethodTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$parameterListIR_of_externMethodTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_externMethodTypeDefIR": {
+        "symbol": "$parameterListIR_of_externMethodTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_externMethodTypeDefIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 133
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_parserApplyMethodTypeIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_parserApplyMethodTypeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_parserApplyMethodTypeIR": {
+        "symbol": "$parameterListIR_of_parserApplyMethodTypeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_parserApplyMethodTypeIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 142
+        }
+      }
+    }
+  },
+  {
+    "representative": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$parameterListIR_of_tableApplyMethodTypeDefIR": {
+        "symbol": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.3.4-type-callable-def-aux.spectec",
+          "line": 154
+        }
+      }
+    }
+  },
+  {
+    "representative": "$prefixedNonTypeName",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$prefixedNonTypeName",
+        "kind": "function",
+        "ctrs_rules": "19",
+        "representative": "$prefixedNonTypeName",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$prefixedNonTypeName": {
+        "symbol": "$prefixedNonTypeName",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$prefixedNonTypeName",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 11
+        }
+      }
+    }
+  },
+  {
+    "representative": "$prefixedTypeName",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$prefixedTypeName",
+        "kind": "function",
+        "ctrs_rules": "12",
+        "representative": "$prefixedTypeName",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$prefixedTypeName": {
+        "symbol": "$prefixedTypeName",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$prefixedTypeName",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 16
+        }
+      }
+    }
+  },
+  {
+    "representative": "$repeat__strict",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$repeat__strict",
+        "kind": "function",
+        "ctrs_rules": "79",
+        "representative": "$repeat__strict",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$repeat__strict": {
+        "symbol": "$repeat__strict",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$repeat_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 185
+        }
+      }
+    }
+  },
+  {
+    "representative": "$repeat__value",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$repeat__value",
+        "kind": "function",
+        "ctrs_rules": "79",
+        "representative": "$repeat__value",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$repeat__value": {
+        "symbol": "$repeat__value",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$repeat_",
+        "mapping": "specialized-prefix",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 185
+        }
+      }
+    }
+  },
+  {
+    "representative": "$replace_text",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$replace_text",
+        "kind": "function",
+        "ctrs_rules": "111",
+        "representative": "$replace_text",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$replace_text": {
+        "symbol": "$replace_text",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$replace_text",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 72
+        }
+      }
+    }
+  },
+  {
+    "representative": "$replace_text_except",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$replace_text_except",
+        "kind": "function",
+        "ctrs_rules": "111",
+        "representative": "$replace_text_except",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$replace_text_except": {
+        "symbol": "$replace_text_except",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$replace_text_except",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 83
+        }
+      }
+    }
+  },
+  {
+    "representative": "$replace_text_except_prime",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$replace_text_except_prime",
+        "kind": "function",
+        "ctrs_rules": "108",
+        "representative": "$replace_text_except_prime",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$replace_text_except_prime": {
+        "symbol": "$replace_text_except_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$replace_text_except'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 85
+        }
+      }
+    }
+  },
+  {
+    "representative": "$replace_text_prime",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$replace_text_prime",
+        "kind": "function",
+        "ctrs_rules": "108",
+        "representative": "$replace_text_prime",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$replace_text_prime": {
+        "symbol": "$replace_text_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$replace_text'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 74
+        }
+      }
+    }
+  },
+  {
+    "representative": "$resolve_constraint",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$resolve_constraint",
+        "kind": "function",
+        "ctrs_rules": "53",
+        "representative": "$resolve_constraint",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$resolve_constraint": {
+        "symbol": "$resolve_constraint",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$resolve_constraint",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.15.2-typing-call-inference.spectec",
+          "line": 297
+        }
+      }
+    }
+  },
+  {
+    "representative": "$starts_with",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$starts_with",
+        "kind": "function",
+        "ctrs_rules": "50",
+        "representative": "$starts_with",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$starts_with": {
+        "symbol": "$starts_with",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$starts_with",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 100
+        }
+      }
+    }
+  },
+  {
+    "representative": "$strip_prefix_rec",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$strip_prefix_rec",
+        "kind": "function",
+        "ctrs_rules": "55",
+        "representative": "$strip_prefix_rec",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$strip_prefix_rec": {
+        "symbol": "$strip_prefix_rec",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$strip_prefix_rec",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 117
+        }
+      }
+    }
+  },
+  {
+    "representative": "$strip_suffix_rec",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$strip_suffix_rec",
+        "kind": "function",
+        "ctrs_rules": "91",
+        "representative": "$strip_suffix_rec",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$strip_suffix_rec": {
+        "symbol": "$strip_suffix_rec",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$strip_suffix_rec",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec",
+          "line": 127
+        }
+      }
+    }
+  },
+  {
+    "representative": "$switchLabelIR_of_switchCaseIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$switchLabelIR_of_switchCaseIR",
+        "kind": "function",
+        "ctrs_rules": "2",
+        "representative": "$switchLabelIR_of_switchCaseIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$switchLabelIR_of_switchCaseIR": {
+        "symbol": "$switchLabelIR_of_switchCaseIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$switchLabelIR_of_switchCaseIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 453
+        }
+      }
+    }
+  },
+  {
+    "representative": "$tableActionReferenceIR_of_tableActionIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$tableActionReferenceIR_of_tableActionIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$tableActionReferenceIR_of_tableActionIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$tableActionReferenceIR_of_tableActionIR": {
+        "symbol": "$tableActionReferenceIR_of_tableActionIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$tableActionReferenceIR_of_tableActionIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 773
+        }
+      }
+    }
+  },
+  {
+    "representative": "$tableEntryPriorityOptIR_of_tableEntryIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$tableEntryPriorityOptIR_of_tableEntryIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$tableEntryPriorityOptIR_of_tableEntryIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$tableEntryPriorityOptIR_of_tableEntryIR": {
+        "symbol": "$tableEntryPriorityOptIR_of_tableEntryIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$tableEntryPriorityOptIR_of_tableEntryIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 794
+        }
+      }
+    }
+  },
+  {
+    "representative": "$type_of_typedExpressionIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$type_of_typedExpressionIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$type_of_typedExpressionIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$type_of_typedExpressionIR": {
+        "symbol": "$type_of_typedExpressionIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$type_of_typedExpressionIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 206
+        }
+      }
+    }
+  },
+  {
+    "representative": "$type_of_typedLvalueIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$type_of_typedLvalueIR",
+        "kind": "function",
+        "ctrs_rules": "1",
+        "representative": "$type_of_typedLvalueIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$type_of_typedLvalueIR": {
+        "symbol": "$type_of_typedLvalueIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$type_of_typedLvalueIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 280
+        }
+      }
+    }
+  },
+  {
+    "representative": "$typedLvalueIR_as_typedExpressionIR",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$typedLvalueIR_as_typedExpressionIR",
+        "kind": "function",
+        "ctrs_rules": "12",
+        "representative": "$typedLvalueIR_as_typedExpressionIR",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$typedLvalueIR_as_typedExpressionIR": {
+        "symbol": "$typedLvalueIR_as_typedExpressionIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$typedLvalueIR_as_typedExpressionIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.0-ir-syntax.spectec",
+          "line": 286
+        }
+      }
+    }
+  },
+  {
+    "representative": "$update_fieldValue",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$update_fieldValue",
+        "kind": "function",
+        "ctrs_rules": "40",
+        "representative": "$update_fieldValue",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$update_fieldValue": {
+        "symbol": "$update_fieldValue",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$update_fieldValue",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 55
+        }
+      }
+    }
+  },
+  {
+    "representative": "$update_headerUnion",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$update_headerUnion",
+        "kind": "function",
+        "ctrs_rules": "180",
+        "representative": "$update_headerUnion",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$update_headerUnion": {
+        "symbol": "$update_headerUnion",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$update_headerUnion",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 76
+        }
+      }
+    }
+  },
+  {
+    "representative": "$width_of_integerTypeIR",
+    "tool_result": "YES",
+    "members": [
+      {
+        "symbol": "$width_of_integerTypeIR",
+        "kind": "function",
+        "ctrs_rules": "10",
+        "representative": "$width_of_integerTypeIR",
+        "verdict": "YES",
+        "recorded_verdict": "YES",
+        "normalized": "-",
+        "termination_yes": "yes"
+      }
+    ],
+    "source_maps": {
+      "$width_of_integerTypeIR": {
+        "symbol": "$width_of_integerTypeIR",
+        "kind": "function",
+        "best": "YES",
+        "source_symbol": "$width_of_integerTypeIR",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.3-type-aux.spectec",
+          "line": 28
+        }
+      }
+    }
+  },
+  {
+    "representative": "$write_value_field_from_bits_prime",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$write_value_field_from_bits_prime",
+        "kind": "function",
+        "ctrs_rules": "305",
+        "representative": "$write_value_field_from_bits_prime",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      },
+      {
+        "symbol": "$write_value_fields_from_bits_prime",
+        "kind": "function",
+        "ctrs_rules": "305",
+        "representative": "$write_value_field_from_bits_prime",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      },
+      {
+        "symbol": "$write_value_from_bits_prime",
+        "kind": "function",
+        "ctrs_rules": "305",
+        "representative": "$write_value_field_from_bits_prime",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      },
+      {
+        "symbol": "$write_values_from_bits_prime",
+        "kind": "function",
+        "ctrs_rules": "305",
+        "representative": "$write_value_field_from_bits_prime",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$write_value_field_from_bits_prime": {
+        "symbol": "$write_value_field_from_bits_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$write_value_field_from_bits'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 175
+        }
+      },
+      "$write_value_fields_from_bits_prime": {
+        "symbol": "$write_value_fields_from_bits_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$write_value_fields_from_bits'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 166
+        }
+      },
+      "$write_value_from_bits_prime": {
+        "symbol": "$write_value_from_bits_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$write_value_from_bits'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 135
+        }
+      },
+      "$write_values_from_bits_prime": {
+        "symbol": "$write_values_from_bits_prime",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$write_values_from_bits'",
+        "mapping": "prime",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 157
+        }
+      }
+    }
+  },
+  {
+    "representative": "$write_value_from_bits",
+    "tool_result": "MAYBE",
+    "members": [
+      {
+        "symbol": "$write_value_from_bits",
+        "kind": "function",
+        "ctrs_rules": "308",
+        "representative": "$write_value_from_bits",
+        "verdict": "MAYBE",
+        "recorded_verdict": "MAYBE",
+        "normalized": "-",
+        "termination_yes": "no"
+      }
+    ],
+    "source_maps": {
+      "$write_value_from_bits": {
+        "symbol": "$write_value_from_bits",
+        "kind": "function",
+        "best": "MAYBE",
+        "source_symbol": "$write_value_from_bits",
+        "mapping": "exact",
+        "source": {
+          "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec",
+          "line": 131
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "reanalysis_definitions": 80,
+  "reanalysis_groups": 77,
+  "reanalysis_counts": {
+    "TRUE": 78,
+    "UNKNOWN": 2
+  },
+  "all_definitions": 398,
+  "all_groups": 394,
+  "combined_counts": {
+    "TRUE": 395,
+    "UNKNOWN": 2,
+    "FALSE": 1
+  },
+  "combined_by_tool": {
+    "YES": {
+      "TRUE": 301,
+      "UNKNOWN": 1
+    },
+    "MAYBE": {
+      "TRUE": 94,
+      "FALSE": 1,
+      "UNKNOWN": 1
+    }
+  },
+  "unresolved": [
+    {
+      "definition": "$fresh_typeIds",
+      "representative": "$fresh_typeIds",
+      "remaining_obligations": [
+        "Define whether source-call paths compare configurations carrying the same fresh-provider state and whether interpreter head-before-tail order is normative for RHS reductions; alternatively explicitly authorize a state-explicit theorem. Do not identify different initial counters or alpha-renamed outputs."
+      ]
+    },
+    {
+      "definition": "$select_action",
+      "representative": "$select_action",
+      "remaining_obligations": [
+        "Establish original $sort_<tableActionReferenceIR> semantics for all finite typed pair lists, including equal-priority tie order and partial/stuck behavior; then prove all multiple-match paths join or provide an original same-input IL/SL nonjoinable witness."
+      ]
+    }
+  ],
+  "prior_true_verdict_changes": 0,
+  "global_ctrs_scope": "Unchanged: not established by this source-call audit"
+}

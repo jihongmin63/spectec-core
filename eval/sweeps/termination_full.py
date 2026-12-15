@@ -181,6 +181,15 @@ def run_job(root, tool, index, slot, parent_pid=None):
                     peak = max(peak, sampled['rss_bytes'])
                     publish(state='running', cli_pid=child.pid, rss_bytes=sampled['rss_bytes'],
                             peak_rss_bytes=peak, elapsed_seconds=time.monotonic()-begin)
+                    rss_limit = config.get('job_rss_limit_bytes')
+                    if rss_limit is not None and sampled['rss_bytes'] > rss_limit:
+                        terminal = 'RESOURCE_LIMIT'
+                        detail = dict(job_id=identity, tool=tool, symbol=symbol,
+                                      reason='per-job RSS limit exceeded',
+                                      preempted=False, per_job_limit=True,
+                                      limit_bytes=rss_limit, rss_bytes=sampled['rss_bytes'],
+                                      requested_at=stamp())
+                        break
                     time.sleep(config['poll_seconds'])
                 stop_children()
                 code = child.wait()
@@ -517,7 +526,7 @@ def supervise(root):
                         record = read_json(latest/'resource-limit.json')
                         limited = sum(not read_json(p)['detail'].get('preempted')
                                       for p in directory.glob('attempt-*/resource-limit.json'))
-                        if limited > policy['resource_retries']:
+                        if record['detail'].get('per_job_limit') or limited > policy['resource_retries']:
                             write_json(directory/'result.json', record)
                         else:
                             event(action='requeue_after_preemption' if record['detail'].get('preempted')

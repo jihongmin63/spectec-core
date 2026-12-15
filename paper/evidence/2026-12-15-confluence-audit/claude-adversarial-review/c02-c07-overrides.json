@@ -1,0 +1,119 @@
+[
+  {
+    "representative": "$bound",
+    "verdict": "TRUE",
+    "reason": "The GLOBAL, BLOCK and LOCAL cursor heads are disjoint. GLOBAL returns the empty set; BLOCK's sole $dom_map rule projects a fixed key sequence from the ground map; LOCAL combines that fixed projection with the BLOCK result. The $union_set builtin parses each raw set list with VSet.of_list, eliminating duplicate and order variation, then returns canonical VSet.elements of VSet.union. typeId is text and Value.compare uses String.compare for it. Each applicable finite ground source call thus reduces through deterministic premises to one normal form, so all source-call reductions join, including when the raw map or set contains duplicates.",
+    "dependencies": [
+      "finite ground declared-type cursor, typingContext, map and set values",
+      "disjoint GLOBAL/BLOCK/LOCAL cursor constructors",
+      "sole source $dom_map projection rule",
+      "Arg.set/VSet.of_list normalization of raw syntactic sets",
+      "VSet.union/VSet.elements canonical output and total text ordering"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.0-domain.spectec:5",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:109",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:112",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:114",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:263",
+      "spectec/lib/interp/builtins/arg.ml:79",
+      "spectec/targets/p4/builtins/sets.ml:17",
+      "spectec/targets/p4/builtins/sets.ml:39",
+      "spectec/lib/lang/il/value.ml:27"
+    ],
+    "integration_reason": "C02: builtin and raw-set contract discharged; retain TRUE for source calls. Full TRUE-row explicit-builtin sweep is in c02-builtin-sweep.json.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c02-builtin-sweep.json"
+    ]
+  },
+  {
+    "representative": "$replace_text",
+    "verdict": "TRUE",
+    "reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a single-character indexed update that preserves text length. The index rises to the fixed bound, giving one joinable normal form for every successful finite ground call. Empty input returns immediately; a nonempty call with replacement length other than one can raise an evaluation error even when the old character does not match. This partiality is not a second result or a nonjoinable source peak.",
+    "dependencies": [
+      "finite ground text inputs and natural index bound",
+      "disjoint base versus step clauses of $replace_text'",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strictly decreasing n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:72",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:75",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:567",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "C07: document eager-update partiality and bounded joinability; retain TRUE, without claiming totality.",
+    "integration_evidence": ["claude-adversarial-review/c02-c07-verification.md", "claude-adversarial-review/c07-runtime/results.json"]
+  },
+  {
+    "representative": "$replace_text_prime",
+    "verdict": "TRUE",
+    "reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "dependencies": [
+      "finite ground natural indices and text inputs",
+      "exclusive n=n_len and n<n_len source clauses",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strict decrease of n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:75",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/runtime/expression.ml:714",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "C07: document eager-update partiality and bounded joinability for direct prime calls; retain TRUE, without claiming totality.",
+    "integration_evidence": ["claude-adversarial-review/c02-c07-verification.md", "claude-adversarial-review/c07-runtime/results.json"]
+  },
+  {
+    "representative": "$replace_text_except",
+    "verdict": "TRUE",
+    "reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text_except'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a one-character indexed update preserving text length. The index rises to the fixed bound, so all successful reductions join at one final text. Empty input returns immediately; a nonempty call with replacement length other than one can error even when the old character matches, because the update expression is evaluated as an unused $ite argument. Partiality does not create a second result.",
+    "dependencies": [
+      "finite ground text inputs and natural index bound",
+      "disjoint base versus step clauses of $replace_text_except'",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strictly decreasing n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:83",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:85",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:86",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "C07: document eager-update partiality and bounded joinability; retain TRUE, without claiming totality.",
+    "integration_evidence": ["claude-adversarial-review/c02-c07-verification.md", "claude-adversarial-review/c07-runtime/results.json"]
+  },
+  {
+    "representative": "$replace_text_except_prime",
+    "verdict": "TRUE",
+    "reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "dependencies": [
+      "finite ground natural indices and text inputs",
+      "exclusive n=n_len and n<n_len source clauses",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strict decrease of n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:85",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:86",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/runtime/expression.ml:714",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "C07: document eager-update partiality and bounded joinability for direct prime calls; retain TRUE, without claiming totality.",
+    "integration_evidence": ["claude-adversarial-review/c02-c07-verification.md", "claude-adversarial-review/c07-runtime/results.json"]
+  }
+]

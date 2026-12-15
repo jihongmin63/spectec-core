@@ -1,0 +1,2739 @@
+{
+  "target_set": "missing-analysis-rules-15",
+  "targets": [
+    "$bitacc_replace",
+    "$bits_to_int_signed",
+    "$bits_to_int_unsigned",
+    "$eval_extern_function_call",
+    "$eval_extern_method_call",
+    "$init_archState",
+    "$init_objectState",
+    "$int_to_bits_signed",
+    "$int_to_bits_unsigned",
+    "$max_int",
+    "$min_int",
+    "$sort_",
+    "$split_text",
+    "$sum_int",
+    "$text_to_int"
+  ],
+  "source_root_count": 104,
+  "direct_root_count": 10,
+  "transitive_root_count": 94,
+  "termination_868_member_count": 47,
+  "termination_by_kind": {
+    "function": 9,
+    "relation": 38
+  },
+  "confluence_868_member_count": 47,
+  "confluence_766_representative_count": 15,
+  "confluence_representatives": {
+    "$bitacc_offset_replace_op": "TIMEOUT",
+    "$bitacc_range_replace_op": "TIMEOUT",
+    "$select_action": "MAYBE",
+    "$write_bits_from_value": "TIMEOUT",
+    "$write_value_field_from_bits_prime": "MAYBE",
+    "$write_value_from_bits": "MAYBE",
+    "Argument_inst": "TIMEOUT",
+    "Copy_out": "TIMEOUT",
+    "Copy_out_argument": "TIMEOUT",
+    "Copy_out_inner": "TIMEOUT",
+    "Decl_inst": "TIMEOUT",
+    "Decls_inst": "TIMEOUT",
+    "EBPF_init_packet_in": "TIMEOUT",
+    "Extern_init": "TIMEOUT",
+    "Lvalue_write": "TIMEOUT"
+  },
+  "source_audit_398_member_count": 6,
+  "source_audit_394_representative_count": 3,
+  "source_audit_representatives": {
+    "$select_action": "UNKNOWN",
+    "$write_value_field_from_bits_prime": "TRUE",
+    "$write_value_from_bits": "TRUE"
+  },
+  "source_audit_true_representatives": [
+    "$write_value_field_from_bits_prime",
+    "$write_value_from_bits"
+  ],
+  "exclusion_reasons": {
+    "evaluation_scope:dynamic": 54,
+    "evaluation_scope:static": 3
+  },
+  "roots": [
+    {
+      "symbol": "$bitacc_offset_replace_op",
+      "measurement_symbol": "$bitacc_offset_replace_op",
+      "kind": "function",
+      "dependency": "direct",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "$bitacc_offset_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$bitacc_offset_replace_op",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$bitacc_range_replace_op",
+      "measurement_symbol": "$bitacc_range_replace_op",
+      "kind": "function",
+      "dependency": "direct",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "$bitacc_range_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$bitacc_range_replace_op",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$select_action",
+      "measurement_symbol": "$select_action",
+      "kind": "function",
+      "dependency": "direct",
+      "targets": [
+        "$sort_"
+      ],
+      "shortest_path": [
+        "$select_action",
+        "$sort_"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$select_action",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$select_action",
+      "source_audit_verdict": "UNKNOWN",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_bits_from_value",
+      "measurement_symbol": "$write_bits_from_value",
+      "kind": "function",
+      "dependency": "direct",
+      "targets": [
+        "$int_to_bits_signed",
+        "$int_to_bits_unsigned"
+      ],
+      "shortest_path": [
+        "$write_bits_from_value",
+        "$int_to_bits_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_bits_from_value",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_field_from_bits'",
+      "measurement_symbol": "$write_value_field_from_bits_prime",
+      "kind": "function",
+      "dependency": "transitive",
+      "targets": [
+        "$bits_to_int_signed",
+        "$bits_to_int_unsigned"
+      ],
+      "shortest_path": [
+        "$write_value_field_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "source_audit_verdict": "TRUE",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_fields_from_bits'",
+      "measurement_symbol": "$write_value_fields_from_bits_prime",
+      "kind": "function",
+      "dependency": "transitive",
+      "targets": [
+        "$bits_to_int_signed",
+        "$bits_to_int_unsigned"
+      ],
+      "shortest_path": [
+        "$write_value_fields_from_bits'",
+        "$write_value_field_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "source_audit_verdict": "TRUE",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_from_bits",
+      "measurement_symbol": "$write_value_from_bits",
+      "kind": "function",
+      "dependency": "transitive",
+      "targets": [
+        "$bits_to_int_signed",
+        "$bits_to_int_unsigned"
+      ],
+      "shortest_path": [
+        "$write_value_from_bits",
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_from_bits",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_from_bits",
+      "source_audit_verdict": "TRUE",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_from_bits'",
+      "measurement_symbol": "$write_value_from_bits_prime",
+      "kind": "function",
+      "dependency": "direct",
+      "targets": [
+        "$bits_to_int_signed",
+        "$bits_to_int_unsigned"
+      ],
+      "shortest_path": [
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "source_audit_verdict": "TRUE",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_values_from_bits'",
+      "measurement_symbol": "$write_values_from_bits_prime",
+      "kind": "function",
+      "dependency": "transitive",
+      "targets": [
+        "$bits_to_int_signed",
+        "$bits_to_int_unsigned"
+      ],
+      "shortest_path": [
+        "$write_values_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "source_audit_verdict": "TRUE",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ActionBody_eval",
+      "measurement_symbol": "ActionBody_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ActionBody_eval",
+        "Block_eval",
+        "BlockElementStmtList_eval",
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Argument_eval",
+      "measurement_symbol": "Argument_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Argument_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Argument_eval_lvalue",
+      "measurement_symbol": "Argument_eval_lvalue",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Argument_eval_lvalue",
+        "Lvalue_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Argument_inst",
+      "measurement_symbol": "Argument_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "BlockElementStmtList_eval",
+      "measurement_symbol": "BlockElementStmtList_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "BlockElementStmtList_eval",
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "BlockElementStmtList_inst",
+      "measurement_symbol": "BlockElementStmtList_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "BlockElementStmtList_inst",
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "BlockElementStmt_eval",
+      "measurement_symbol": "BlockElementStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "BlockElementStmt_inst",
+      "measurement_symbol": "BlockElementStmt_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Block_eval",
+      "measurement_symbol": "Block_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Block_eval",
+        "BlockElementStmtList_eval",
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Block_inst",
+      "measurement_symbol": "Block_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Block_inst",
+        "BlockElementStmtList_inst",
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Call_eval",
+      "measurement_symbol": "Call_eval",
+      "kind": "relation",
+      "dependency": "direct",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Callee_eval",
+      "measurement_symbol": "Callee_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Callee_eval",
+        "Lvalue_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Constructor_call",
+      "measurement_symbol": "Constructor_call",
+      "kind": "relation",
+      "dependency": "direct",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ControlBody_eval",
+      "measurement_symbol": "ControlBody_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ControlBody_eval",
+        "Block_eval",
+        "BlockElementStmtList_eval",
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ControlLocalDecl_eval",
+      "measurement_symbol": "ControlLocalDecl_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ControlLocalDecl_eval",
+        "VarDecl_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ControlLocalDecl_inst",
+      "measurement_symbol": "ControlLocalDecl_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ControlLocalDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ControlLocalDecls_eval",
+      "measurement_symbol": "ControlLocalDecls_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ControlLocalDecls_eval",
+        "ControlLocalDecl_eval",
+        "VarDecl_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ControlLocalDecls_inst",
+      "measurement_symbol": "ControlLocalDecls_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ControlLocalDecls_inst",
+        "ControlLocalDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in",
+      "measurement_symbol": "Copy_in",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Copy_in",
+        "Copy_in_arg",
+        "Argument_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Copy_in_arg",
+      "measurement_symbol": "Copy_in_arg",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Copy_in_arg",
+        "Argument_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Copy_in_arg_inst",
+      "measurement_symbol": "Copy_in_arg_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Copy_in_arg_inst",
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_arg_inst_default",
+      "measurement_symbol": "Copy_in_arg_inst_default",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Copy_in_arg_inst_default",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_inst",
+      "measurement_symbol": "Copy_in_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Copy_in_inst",
+        "Copy_in_arg_inst",
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_inst_default",
+      "measurement_symbol": "Copy_in_inst_default",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Copy_in_inst_default",
+        "Copy_in_arg_inst_default",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_out",
+      "measurement_symbol": "Copy_out",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "Copy_out",
+        "Copy_out_inner",
+        "Copy_out_argument",
+        "Lvalue_write",
+        "$bitacc_offset_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Copy_out",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_out_argument",
+      "measurement_symbol": "Copy_out_argument",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "Copy_out_argument",
+        "Lvalue_write",
+        "$bitacc_offset_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Copy_out_argument",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_out_inner",
+      "measurement_symbol": "Copy_out_inner",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "Copy_out_inner",
+        "Copy_out_argument",
+        "Lvalue_write",
+        "$bitacc_offset_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Copy_out_inner",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Decl_inst",
+      "measurement_symbol": "Decl_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Decl_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Decls_inst",
+      "measurement_symbol": "Decls_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Decls_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "DefinedFunctionBody_eval",
+      "measurement_symbol": "DefinedFunctionBody_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "DefinedFunctionBody_eval",
+        "Block_eval",
+        "BlockElementStmtList_eval",
+        "BlockElementStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "DirectApplicationStmt_inst",
+      "measurement_symbol": "DirectApplicationStmt_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "EBPF_filter",
+      "measurement_symbol": "EBPF_filter",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "EBPF_filter",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "EBPF_init",
+      "measurement_symbol": "EBPF_init",
+      "kind": "relation",
+      "dependency": "direct",
+      "targets": [
+        "$init_archState",
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "EBPF_init",
+        "$init_archState"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "EBPF_init_packet_in",
+      "measurement_symbol": "EBPF_init_packet_in",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "EBPF_init_packet_in",
+        "Extern_init",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "EBPF_init_packet_in",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "EBPF_parse",
+      "measurement_symbol": "EBPF_parse",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "EBPF_parse",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Eval_keyset",
+      "measurement_symbol": "Eval_keyset",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Eval_keyset",
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Eval_keyset_simple",
+      "measurement_symbol": "Eval_keyset_simple",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Eval_keysets_simple",
+      "measurement_symbol": "Eval_keysets_simple",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Expr_eval",
+      "measurement_symbol": "Expr_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Expr_inst",
+      "measurement_symbol": "Expr_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Exprs_eval",
+      "measurement_symbol": "Exprs_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Exprs_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Exprs_inst",
+      "measurement_symbol": "Exprs_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Exprs_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ExternFunctionCall_eval",
+      "measurement_symbol": "ExternFunctionCall_eval",
+      "kind": "relation",
+      "dependency": "direct",
+      "targets": [
+        "$eval_extern_function_call"
+      ],
+      "shortest_path": [
+        "ExternFunctionCall_eval",
+        "$eval_extern_function_call"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ExternMethodCall_eval",
+      "measurement_symbol": "ExternMethodCall_eval",
+      "kind": "relation",
+      "dependency": "direct",
+      "targets": [
+        "$eval_extern_method_call"
+      ],
+      "shortest_path": [
+        "ExternMethodCall_eval",
+        "$eval_extern_method_call"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Extern_init",
+      "measurement_symbol": "Extern_init",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Extern_init",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Extern_init",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ForCollectionExpr_eval",
+      "measurement_symbol": "ForCollectionExpr_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForCollectionExpr_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForInStmt_eval",
+      "measurement_symbol": "ForInStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForInStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForInitStmt_eval",
+      "measurement_symbol": "ForInitStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForInitStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForInitStmts_eval",
+      "measurement_symbol": "ForInitStmts_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForInitStmts_eval",
+        "ForInitStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForThreeClauseStmt_eval",
+      "measurement_symbol": "ForThreeClauseStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForThreeClauseStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForUpdateStmt_eval",
+      "measurement_symbol": "ForUpdateStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForUpdateStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ForUpdateStmts_eval",
+      "measurement_symbol": "ForUpdateStmts_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ForUpdateStmts_eval",
+        "ForUpdateStmt_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "InstDecl_inst",
+      "measurement_symbol": "InstDecl_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Lvalue_eval",
+      "measurement_symbol": "Lvalue_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Lvalue_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Lvalue_write",
+      "measurement_symbol": "Lvalue_write",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace"
+      ],
+      "shortest_path": [
+        "Lvalue_write",
+        "$bitacc_offset_replace_op",
+        "$bitacc_replace"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Lvalue_write",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ObjectDecl_inst",
+      "measurement_symbol": "ObjectDecl_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ObjectDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ObjectDecls_inst",
+      "measurement_symbol": "ObjectDecls_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ObjectDecls_inst",
+        "ObjectDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlockElementStmtList_eval",
+      "measurement_symbol": "ParserBlockElementStmtList_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserBlockElementStmtList_eval",
+        "ParserBlockElementStmt_eval",
+        "ParserStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserBlockElementStmtList_inst",
+      "measurement_symbol": "ParserBlockElementStmtList_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlockElementStmt_eval",
+      "measurement_symbol": "ParserBlockElementStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserBlockElementStmt_eval",
+        "ParserStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserBlockElementStmt_inst",
+      "measurement_symbol": "ParserBlockElementStmt_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlock_eval",
+      "measurement_symbol": "ParserBlock_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserBlock_eval",
+        "ParserBlockElementStmtList_eval",
+        "ParserBlockElementStmt_eval",
+        "ParserStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserBlock_inst",
+      "measurement_symbol": "ParserBlock_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserBlock_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserLocalDecl_eval",
+      "measurement_symbol": "ParserLocalDecl_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserLocalDecl_eval",
+        "VarDecl_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserLocalDecl_inst",
+      "measurement_symbol": "ParserLocalDecl_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserLocalDecl_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserLocalDecls_eval",
+      "measurement_symbol": "ParserLocalDecls_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserLocalDecls_eval",
+        "ParserLocalDecl_eval",
+        "VarDecl_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserLocalDecls_inst",
+      "measurement_symbol": "ParserLocalDecls_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserLocalDecls_inst",
+        "ParserLocalDecl_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserSelect_eval",
+      "measurement_symbol": "ParserSelect_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserSelect_eval",
+        "Exprs_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserState_eval",
+      "measurement_symbol": "ParserState_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserState_eval",
+        "ParserTransition_eval",
+        "ParserSelect_eval",
+        "Exprs_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserState_inst",
+      "measurement_symbol": "ParserState_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserState_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserState_trans",
+      "measurement_symbol": "ParserState_trans",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserState_trans",
+        "ParserState_eval",
+        "ParserTransition_eval",
+        "ParserSelect_eval",
+        "Exprs_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserStates_inst",
+      "measurement_symbol": "ParserStates_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserStates_inst",
+        "ParserState_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserStmt_eval",
+      "measurement_symbol": "ParserStmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserStmt_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "ParserStmt_inst",
+      "measurement_symbol": "ParserStmt_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserTransition_eval",
+      "measurement_symbol": "ParserTransition_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "ParserTransition_eval",
+        "ParserSelect_eval",
+        "Exprs_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Program_init",
+      "measurement_symbol": "Program_init",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Program_init",
+        "Program_inst",
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "Program_inst",
+      "measurement_symbol": "Program_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Program_inst",
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "SelectCase_match",
+      "measurement_symbol": "SelectCase_match",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "SelectCase_match",
+        "Eval_keyset",
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "SelectCases_match",
+      "measurement_symbol": "SelectCases_match",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "SelectCases_match",
+        "SelectCase_match",
+        "Eval_keyset",
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Stmt_eval",
+      "measurement_symbol": "Stmt_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Stmt_inst",
+      "measurement_symbol": "Stmt_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "SwitchCase_inst",
+      "measurement_symbol": "SwitchCase_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "SwitchCase_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "SwitchCases_general_eval",
+      "measurement_symbol": "SwitchCases_general_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "SwitchCases_general_eval",
+        "SwitchLabel_general_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "SwitchCases_inst",
+      "measurement_symbol": "SwitchCases_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "SwitchCases_inst",
+        "SwitchCase_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "SwitchLabel_general_eval",
+      "measurement_symbol": "SwitchLabel_general_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "SwitchLabel_general_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Switch_general_eval",
+      "measurement_symbol": "Switch_general_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Switch_general_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "Switch_table_eval",
+      "measurement_symbol": "Switch_table_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Switch_table_eval",
+        "Stmt_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "TableKey_eval",
+      "measurement_symbol": "TableKey_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "TableKey_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "TableKeys_eval",
+      "measurement_symbol": "TableKeys_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "TableKeys_eval",
+        "TableKey_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "TableMatch_eval",
+      "measurement_symbol": "TableMatch_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "TableMatch_eval",
+        "Eval_keyset",
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "TableMatches_eval",
+      "measurement_symbol": "TableMatches_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "TableMatches_eval",
+        "TableMatch_eval",
+        "Eval_keyset",
+        "Eval_keysets_simple",
+        "Eval_keyset_simple",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "TableProperties_inst",
+      "measurement_symbol": "TableProperties_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "TableProperties_inst",
+        "TableProperty_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "TableProperty_inst",
+      "measurement_symbol": "TableProperty_inst",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$init_objectState"
+      ],
+      "shortest_path": [
+        "TableProperty_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Table_eval",
+      "measurement_symbol": "Table_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "Table_eval",
+        "$select_action",
+        "$sort_"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    },
+    {
+      "symbol": "VarDecl_eval",
+      "measurement_symbol": "VarDecl_eval",
+      "kind": "relation",
+      "dependency": "transitive",
+      "targets": [
+        "$bitacc_replace",
+        "$eval_extern_function_call",
+        "$eval_extern_method_call",
+        "$max_int",
+        "$sort_"
+      ],
+      "shortest_path": [
+        "VarDecl_eval",
+        "Expr_eval",
+        "Call_eval",
+        "$max_int"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "source_audit_verdict": null,
+      "exclusion_reason": "evaluation_scope:dynamic"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+;; Runtime witnesses for the source-termination audit.  Append this file after
+;; the original SpecTec source; no audited rule is modified.
+
+dec $audit_bare_name : prefixedNameIR
+def $audit_bare_name = _BARE "C"
+
+dec $audit_target : constructorTargetIR
+def $audit_target = $audit_bare_name `< eps `>
+
+dec $audit_child : instantiationIR
+def $audit_child =
+  _EMPTY VOID $audit_target `( eps `) "child" eps ';'
+
+dec $audit_empty_block : blockStatementIR
+def $audit_empty_block = _EMPTY `{ eps `}
+
+dec $audit_recursive_control : constructorDef
+def $audit_recursive_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ ($audit_child :: eps) APPLY $audit_empty_block `}
+
+dec $audit_acyclic_control : constructorDef
+def $audit_acyclic_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ eps APPLY $audit_empty_block `}
+
+dec $audit_recursive_context : instContext
+def $audit_recursive_context =
+  $add_constructorDef_i($empty_instContext, "C" `( eps `),
+                        $audit_recursive_control)
+
+relation Audit_constructor: |- constructorDef
+rule Audit_constructor: |- $audit_recursive_control
+
+relation Audit_context: |- instContext
+rule Audit_context: |- $audit_recursive_context
+
+relation Audit_store: |- store
+rule Audit_store: |- $empty_store
+
+relation Audit_run_Constructor_call: |- AUDIT_OK
+rule Audit_run_Constructor_call: |- AUDIT_OK
+  -- Constructor_call:
+      BLOCK $audit_recursive_context $empty_store
+        |- $audit_recursive_control `< eps `> `( eps '#' eps '#' eps `)
+        : STO_1 object
+
+relation Audit_run_Baseline: |- AUDIT_OK
+rule Audit_run_Baseline: |- AUDIT_OK
+  -- Constructor_call:
+      BLOCK $audit_recursive_context $empty_store
+        |- $audit_acyclic_control `< eps `> `( eps '#' eps '#' eps `)
+        : STO_1 object

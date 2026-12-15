@@ -1,0 +1,29 @@
+{
+  "stage": "completed",
+  "definitions": 398,
+  "representatives": 394,
+  "source_verdicts": {
+    "TRUE": 317,
+    "UNKNOWN": 80,
+    "FALSE": 1
+  },
+  "subagent_model": "gpt-6-sol",
+  "subagent_effort": "high",
+  "subagents_completed": [
+    "audit_batch_01",
+    "audit_batch_02",
+    "audit_batch_03"
+  ],
+  "tmux_session": "confluence-audit-20261215",
+  "monitor_finishing": true,
+  "claude_executed": true,
+  "claude_payload_files": 715,
+  "claude_payload_bytes": 10625740,
+  "overall_complete": true,
+  "updated_at": "2026-12-15T04:20:50.488264+00:00",
+  "claude_tmux_session": "claude-confluence-audit-20261215",
+  "claude_findings_received": 9,
+  "claude_coverage_representatives": 394,
+  "claude_findings_adjudicated": 9,
+  "verification": "verification.json"
+}

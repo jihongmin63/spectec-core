@@ -1,0 +1,188 @@
+[
+  {
+    "case": "acyclic-typecheck-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/acyclic-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 0
+    },
+    "elapsed_seconds": 0.218,
+    "error_excerpt": [],
+    "stdout_tail": [
+      "Typechecker succeeded"
+    ]
+  },
+  {
+    "case": "self-typecheck-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/self-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 1
+    },
+    "elapsed_seconds": 0.229,
+    "error_excerpt": [
+      "error: relation was not matched",
+      "  --> /root/spectec-core/_build/install/default/share/spectec-target-p4/specs/5-typing/5.11-typing-declaration.spectec:111:6",
+      "    |",
+      "111 |   -- ConstructorType_ok:",
+      "    |      ^^^^^^^^^^^^^^^^^^",
+      "    |",
+      "    | source: sl-interp",
+      ""
+    ],
+    "stdout_tail": []
+  },
+  {
+    "case": "acyclic-switch-typecheck-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/acyclic-switch-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 0
+    },
+    "elapsed_seconds": 0.228,
+    "error_excerpt": [],
+    "stdout_tail": [
+      "Typechecker succeeded"
+    ]
+  },
+  {
+    "case": "self-switch-typecheck-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/self-switch-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 1
+    },
+    "elapsed_seconds": 0.228,
+    "error_excerpt": [
+      "error: relation was not matched",
+      "  --> /root/spectec-core/_build/install/default/share/spectec-target-p4/specs/5-typing/5.06.1-typing-expression.spectec:1460:6",
+      "     |",
+      "1460 |   -- ConstructorType_ok: p TC |- constructorTargetIR `( argumentIR* `)",
+      "     |      ^^^^^^^^^^^^^^^^^^",
+      "     |",
+      "     | source: sl-interp",
+      ""
+    ],
+    "stdout_tail": []
+  },
+  {
+    "case": "acyclic-instantiate-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "instantiate",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/acyclic-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 0
+    },
+    "elapsed_seconds": 0.228,
+    "error_excerpt": [],
+    "stdout_tail": [
+      "Instantiation succeeded"
+    ]
+  },
+  {
+    "case": "self-instantiate-sl",
+    "command": [
+      "./spectecx",
+      "p4",
+      "instantiate",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/self-control.p4",
+      "--sl"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 1
+    },
+    "elapsed_seconds": 0.217,
+    "error_excerpt": [
+      "error: relation was not matched",
+      "  --> /root/spectec-core/_build/install/default/share/spectec-target-p4/specs/5-typing/5.11-typing-declaration.spectec:111:6",
+      "    |",
+      "111 |   -- ConstructorType_ok:",
+      "    |      ^^^^^^^^^^^^^^^^^^",
+      "    |",
+      "    | source: sl-interp",
+      ""
+    ],
+    "stdout_tail": []
+  },
+  {
+    "case": "acyclic-typecheck-il",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/acyclic-control.p4"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 0
+    },
+    "elapsed_seconds": 0.193,
+    "error_excerpt": [],
+    "stdout_tail": [
+      "Typechecker succeeded"
+    ]
+  },
+  {
+    "case": "self-typecheck-il",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/whole-program/self-control.p4"
+    ],
+    "status": {
+      "kind": "exit",
+      "code": 1
+    },
+    "elapsed_seconds": 0.189,
+    "error_excerpt": [
+      "error: invocation of relation Program_ok failed",
+      "  --> /root/spectec-core/_build/install/default/share/spectec-target-p4/specs/5-typing/5.11-typing-declaration.spectec:1161:6",
+      "     |",
+      "1161 |   -- Decls_ok: TC_0 |- declaration* : TC_1 declarationIR*",
+      "     |      ^^^^^^^^",
+      "     |",
+      "     | source: il-interp",
+      "     |"
+    ],
+    "stdout_tail": []
+  }
+]

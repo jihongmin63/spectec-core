@@ -1,6 +1,6 @@
 % One column per definition, ordered by its set of proving checkers.
 \begingroup
-\input{data/2026-12-06-134552/proof-matrix-data}
+\input{data/evaluation-2026-12-15/termination/proof-matrix-data}
 \newcommand{\matrixrun}[4]{%
   \path[verdict #4] (#2,{-#1-.36}) rectangle (#3,{-#1+.36});%
 }
@@ -26,15 +26,18 @@
   }
 }
 \pgfmathsetlengthmacro{\matrixxunit}{\linewidth-132pt}
-\begin{tikzpicture}[verdict figure,x=\matrixxunit,y=.31cm]
+% The bounding box is trimmed to the bars, so \centering centers the data
+% region and the legend lines up with it; the labels hang outside.
+\begin{tikzpicture}[verdict figure,x=\matrixxunit,y=.31cm,
+  trim left=0pt,trim right=\matrixxunit]
   \matrixpanel{\functionkind}{\functionmatrixcolumns}
     {\functionmatrixruns\functionmatrixgroups}{\functionmatrixcounts}{1,200,400,600,795}
   \begin{scope}[shift={(0,-9.1)}]
     \matrixpanel{\relationkind}{\relationmatrixcolumns}
-      {\relationmatrixruns\relationmatrixgroups}{\relationmatrixcounts}{1,50,100,150,225}
+      {\relationmatrixruns\relationmatrixgroups}{\relationmatrixcounts}{1,20,40,60,73}
   \end{scope}
   \node[anchor=north] at (.5,-15.95) {Definition index (most to fewest \texttt{YES} checkers)};
 \end{tikzpicture}
 \par\smallskip
-\verdictlegend
+{\scriptsize\color{hInk}\matrixlegend\par}
 \endgroup

@@ -1,0 +1,26 @@
+[
+  {
+    "representative": "$partition_parameterListIR",
+    "verdict": "FALSE",
+    "reason": "The same declared-type input p=_EMPTY IN BOOL \"x\" eps, parameters=[p], D=O=[\"x\"] passes the original input type checker. Original IL and SL determinism checks confirm the default and optional premises both apply. Retaining each original clause in memory yields (eps,[p],eps) and (eps,eps,[p]), distinct irreducible constructor values. These are two source derivations, not two unmodified whole-spec runs. The witness is demonstrated on raw helper inputs; no accepted-P4 defect has been established and all-route unreachability is unproved.",
+    "integration_reason": "The same declared-type input p=_EMPTY IN BOOL \"x\" eps, parameters=[p], D=O=[\"x\"] passes the original input type checker. Original IL and SL determinism checks confirm the default and optional premises both apply. Retaining each original clause in memory yields (eps,[p],eps) and (eps,eps,[p]), distinct irreducible constructor values. These are two source derivations, not two unmodified whole-spec runs. The witness is demonstrated on raw helper inputs; no accepted-P4 defect has been established and all-route unreachability is unproved.",
+    "dependencies": [
+      "Original declaration input type check passed in saved IL and SL runs.",
+      "Default and optional membership premises both hold on the same D=O=[\"x\"].",
+      "Original selected clauses retain their bodies/premises; constructor-only outputs cannot join.",
+      "raw_input_only records the demonstrated witness scope, not global unreachability from accepted P4."
+    ],
+    "evidence": "runtime/README.md",
+    "integration_evidence": [
+      "runtime/verification.json",
+      "claude-adversarial-review/c05-c06-c08-c09-verification.md",
+      "claude-adversarial-review/c06-runtime/results.json"
+    ],
+    "source_refs": [
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:8",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:11",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:13",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:26"
+    ]
+  }
+]

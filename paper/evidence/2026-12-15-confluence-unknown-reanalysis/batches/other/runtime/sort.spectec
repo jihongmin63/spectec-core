@@ -1,0 +1,4 @@
+;; Minimal typed invocation of the original declared sort builtin.
+relation Audit_sort: |- AUDIT_OK
+rule Audit_sort: |- AUDIT_OK
+  -- if (n, i)* = $sort_<int>((1, 20) :: (1, 10) :: eps)

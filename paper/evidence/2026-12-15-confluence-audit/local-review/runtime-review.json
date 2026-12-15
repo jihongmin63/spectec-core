@@ -1,0 +1,52 @@
+{
+  "representative": "$partition_parameterListIR",
+  "disposition": "confirm_FALSE_raw_source_ground_inputs",
+  "classification": "raw_input_only",
+  "same_declared_type_input_confirmed": true,
+  "original_branches_both_feasible": true,
+  "distinct_irreducible_outputs_confirmed": true,
+  "branch_observation_method": "in-memory parsed-AST filtering to base clause plus one original clause; retained source patterns, bodies, premises, and interpreter unchanged",
+  "branch_observation_is_unmodified_whole_spec_execution": false,
+  "normal_caller_disjointness_supported": true,
+  "normal_caller_guards": [
+    "ParameterType_wf/default excludes optional annotation with a default initializer",
+    "ParameterList_ok sequential local-frame insertion rejects duplicate parameter names",
+    "overload matching builds both omission lists from per-parameter predicates"
+  ],
+  "accepted_p4_global_unreachability_proved": false,
+  "accepted_whole_program_defect_established": false,
+  "controls": {
+    "interpreter_runs_inspected": 14,
+    "extern_typecheck_runs_inspected": 8,
+    "plain_default_optional_extern_pass_both_modes": true,
+    "combined_default_optional_extern_rejects_both_modes": true
+  },
+  "independent_checks": {
+    "overlap_input_identical_across_il_sl_and_branch_runs": true,
+    "saved_interpreter_log_hashes_match": true,
+    "wrapper_harness_interpreter_hashes_match_verification_json": true,
+    "current_spec_files_match_installed": "103/103",
+    "runtime_verify_py_not_rerun_because_it_writes_verification_json": true
+  },
+  "limitations": [
+    "The observed outputs come from selected original clauses, not two separate unmodified whole-spec runs.",
+    "The raw_input_only label describes this witness and supported normal-caller invariants, not a complete reachability theorem for every P4 or IR path.",
+    "No arbitrary generated CTRS global confluence or CRC side condition is established."
+  ],
+  "evidence": [
+    "runtime/partition.spectec:2",
+    "runtime/harness/run.ml:65",
+    "runtime/logs/Audit_overlap-IL-all-true.log",
+    "runtime/logs/Audit_overlap-SL-all-true.log",
+    "runtime/logs/Audit_overlap-IL-1-false.log",
+    "runtime/logs/Audit_overlap-IL-2-false.log",
+    "runtime/logs/Audit_overlap-SL-1-false.log",
+    "runtime/logs/Audit_overlap-SL-2-false.log",
+    "runtime/whole-program/extern-both-IL.stderr.log",
+    "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:11",
+    "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:70",
+    "spectec/specs/p4/5-typing/5.03-typing-wellformed.spectec:491",
+    "spectec/specs/p4/5-typing/5.09-typing-parameter.spectec:105",
+    "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:183"
+  ]
+}

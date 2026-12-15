@@ -1,0 +1,296 @@
+;; Runtime witnesses for the source-termination audit.  Append this file after
+;; the original SpecTec source; no audited rule is modified.
+
+dec $audit_bare_name : prefixedNameIR
+def $audit_bare_name = _BARE "C"
+
+dec $audit_target : constructorTargetIR
+def $audit_target = $audit_bare_name `< eps `>
+
+dec $audit_child : instantiationIR
+def $audit_child =
+  _EMPTY VOID $audit_target `( eps `) "child" eps ';'
+
+dec $audit_empty_block : blockStatementIR
+def $audit_empty_block = _EMPTY `{ eps `}
+
+dec $audit_recursive_control : constructorDef
+def $audit_recursive_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ ($audit_child :: eps) APPLY $audit_empty_block `}
+
+dec $audit_acyclic_control : constructorDef
+def $audit_acyclic_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ eps APPLY $audit_empty_block `}
+
+dec $audit_expression : typedExpressionIR
+def $audit_expression = ($audit_target `( eps `)) '#' `( VOID CTK `)
+
+dec $audit_application : directApplicationStatementIR
+def $audit_application = $audit_target '.' APPLY `( eps `) ';'
+
+dec $audit_application_block : blockStatementIR
+def $audit_application_block = _EMPTY `{ ($audit_application :: eps) `}
+
+dec $audit_default_parameter : parameterIR
+def $audit_default_parameter = _EMPTY IN VOID "arg" ('=' $audit_expression)
+
+dec $audit_custom_property : tablePropertyIR
+def $audit_custom_property = _EMPTY eps CUSTOM "p" ('=' $audit_expression) ';'
+
+dec $audit_parser_block : parserBlockStatementIR
+def $audit_parser_block = _EMPTY `{ ($audit_application :: eps) `}
+
+dec $audit_state_expression : stateExpressionIR
+def $audit_state_expression = "accept" ';'
+
+dec $audit_transition : transitionStatementIR
+def $audit_transition = TRANSITION $audit_state_expression
+
+dec $audit_parser_state : parserStateIR
+def $audit_parser_state =
+  _EMPTY STATE "start"
+    `{ ($audit_application :: eps) $audit_transition `}
+
+dec $audit_recursive_context : instContext
+def $audit_recursive_context =
+  $add_constructorDef_i($empty_instContext, "C" `( eps `),
+                        $audit_recursive_control)
+
+relation Audit_constructor: |- constructorDef
+rule Audit_constructor: |- $audit_recursive_control
+
+relation Audit_context: |- instContext
+rule Audit_context: |- $audit_recursive_context
+
+relation Audit_store: |- store
+rule Audit_store: |- $empty_store
+
+relation Audit_run_Constructor_call: |- AUDIT_OK
+rule Audit_run_Constructor_call: |- AUDIT_OK
+  -- Constructor_call:
+      BLOCK $audit_recursive_context $empty_store
+        |- $audit_recursive_control `< eps `> `( eps '#' eps '#' eps `)
+        : STO_1 object
+
+relation Audit_run_Baseline: |- AUDIT_OK
+rule Audit_run_Baseline: |- AUDIT_OK
+  -- Constructor_call:
+      BLOCK $audit_recursive_context $empty_store
+        |- $audit_acyclic_control `< eps `> `( eps '#' eps '#' eps `)
+        : STO_1 object
+
+relation Audit_run_Expr_inst: |- AUDIT_OK
+rule Audit_run_Expr_inst: |- AUDIT_OK
+  -- Expr_inst: LOCAL $audit_recursive_context $empty_store
+                |- $audit_expression : STO_1 value
+
+relation Audit_run_Exprs_inst: |- AUDIT_OK
+rule Audit_run_Exprs_inst: |- AUDIT_OK
+  -- Exprs_inst: LOCAL $audit_recursive_context $empty_store
+                 |- ($audit_expression :: eps) : STO_1 value*
+
+relation Audit_run_Argument_inst: |- AUDIT_OK
+rule Audit_run_Argument_inst: |- AUDIT_OK
+  -- Argument_inst: LOCAL $audit_recursive_context $empty_store
+                    |- $audit_expression : STO_1 value
+
+relation Audit_run_DirectApplicationStmt_inst: |- AUDIT_OK
+rule Audit_run_DirectApplicationStmt_inst: |- AUDIT_OK
+  -- DirectApplicationStmt_inst:
+      LOCAL $audit_recursive_context $empty_store
+      |- $audit_application : STO_1 constantDeclarationIR callStatementIR
+
+relation Audit_run_Stmt_inst: |- AUDIT_OK
+rule Audit_run_Stmt_inst: |- AUDIT_OK
+  -- Stmt_inst: LOCAL $audit_recursive_context $empty_store
+                |- $audit_application : IC_1 STO_1 statementIR
+
+relation Audit_run_BlockElementStmt_inst: |- AUDIT_OK
+rule Audit_run_BlockElementStmt_inst: |- AUDIT_OK
+  -- BlockElementStmt_inst: $audit_recursive_context $empty_store
+      |- $audit_application : IC_1 STO_1 blockElementStatementIR
+
+relation Audit_run_BlockElementStmtList_inst: |- AUDIT_OK
+rule Audit_run_BlockElementStmtList_inst: |- AUDIT_OK
+  -- BlockElementStmtList_inst: $audit_recursive_context $empty_store
+      |- ($audit_application :: eps) : IC_1 STO_1 blockElementStatementIR*
+
+relation Audit_run_Block_inst: |- AUDIT_OK
+rule Audit_run_Block_inst: |- AUDIT_OK
+  -- Block_inst: $audit_recursive_context $empty_store
+      |- $audit_application_block : IC_1 STO_1 blockStatementIR
+
+relation Audit_run_TableProperty_inst: |- AUDIT_OK
+rule Audit_run_TableProperty_inst: |- AUDIT_OK
+  -- TableProperty_inst: $audit_recursive_context $empty_store
+      |- $audit_custom_property : STO_1 tablePropertyIR
+
+relation Audit_run_TableProperties_inst: |- AUDIT_OK
+rule Audit_run_TableProperties_inst: |- AUDIT_OK
+  -- TableProperties_inst: $audit_recursive_context $empty_store
+      |- ($audit_custom_property :: eps) : STO_1 tablePropertyIR*
+
+relation Audit_run_ControlLocalDecl_inst: |- AUDIT_OK
+rule Audit_run_ControlLocalDecl_inst: |- AUDIT_OK
+  -- ControlLocalDecl_inst: $audit_recursive_context $empty_store
+      |- $audit_child : IC_1 STO_1 controlLocalDeclarationIR?
+
+relation Audit_run_ControlLocalDecls_inst: |- AUDIT_OK
+rule Audit_run_ControlLocalDecls_inst: |- AUDIT_OK
+  -- ControlLocalDecls_inst: $audit_recursive_context $empty_store
+      |- ($audit_child :: eps) : IC_1 STO_1 controlLocalDeclarationIR*
+
+relation Audit_run_InstDecl_inst: |- AUDIT_OK
+rule Audit_run_InstDecl_inst: |- AUDIT_OK
+  -- InstDecl_inst: BLOCK $audit_recursive_context $empty_store
+      |- $audit_child : IC_1 STO_1 constantDeclarationIR
+
+relation Audit_run_ObjectDecl_inst: |- AUDIT_OK
+rule Audit_run_ObjectDecl_inst: |- AUDIT_OK
+  -- ObjectDecl_inst: $audit_recursive_context $empty_store
+      |- $audit_child : IC_1 STO_1
+
+relation Audit_run_ObjectDecls_inst: |- AUDIT_OK
+rule Audit_run_ObjectDecls_inst: |- AUDIT_OK
+  -- ObjectDecls_inst: $audit_recursive_context $empty_store
+      |- ($audit_child :: eps) : IC_1 STO_1
+
+relation Audit_run_Decl_inst: |- AUDIT_OK
+rule Audit_run_Decl_inst: |- AUDIT_OK
+  -- Decl_inst: $audit_recursive_context $empty_store
+      |- $audit_child : IC_1 STO_1
+
+relation Audit_run_Decls_inst: |- AUDIT_OK
+rule Audit_run_Decls_inst: |- AUDIT_OK
+  -- Decls_inst: $audit_recursive_context $empty_store
+      |- ($audit_child :: eps) : IC_1 STO_1
+
+relation Audit_run_Copy_in_arg_inst: |- AUDIT_OK
+rule Audit_run_Copy_in_arg_inst: |- AUDIT_OK
+  -- Copy_in_arg_inst:
+      $empty_store LOCAL $audit_recursive_context $audit_expression
+      '@' LOCAL $audit_recursive_context "arg" ~> STO_1 IC_1
+
+relation Audit_run_Copy_in_inst: |- AUDIT_OK
+rule Audit_run_Copy_in_inst: |- AUDIT_OK
+  -- Copy_in_inst:
+      $empty_store LOCAL $audit_recursive_context ($audit_expression :: eps)
+      '@' LOCAL $audit_recursive_context ("arg" :: eps) ~> STO_1 IC_1
+
+relation Audit_run_Copy_in_arg_inst_default: |- AUDIT_OK
+rule Audit_run_Copy_in_arg_inst_default: |- AUDIT_OK
+  -- Copy_in_arg_inst_default:
+      $empty_store LOCAL $audit_recursive_context
+      '@' LOCAL $audit_recursive_context $audit_default_parameter
+      ~> STO_1 IC_1
+
+relation Audit_run_Copy_in_inst_default: |- AUDIT_OK
+rule Audit_run_Copy_in_inst_default: |- AUDIT_OK
+  -- Copy_in_inst_default:
+      $empty_store LOCAL $audit_recursive_context
+      '@' LOCAL $audit_recursive_context ($audit_default_parameter :: eps)
+      ~> STO_1 IC_1
+
+relation Audit_run_ParserStmt_inst: |- AUDIT_OK
+rule Audit_run_ParserStmt_inst: |- AUDIT_OK
+  -- ParserStmt_inst: $audit_recursive_context $empty_store
+      |- $audit_application : IC_1 STO_1 parserStatementIR
+
+relation Audit_run_ParserBlockElementStmt_inst: |- AUDIT_OK
+rule Audit_run_ParserBlockElementStmt_inst: |- AUDIT_OK
+  -- ParserBlockElementStmt_inst: $audit_recursive_context $empty_store
+      |- $audit_application : IC_1 STO_1 parserBlockElementStatementIR
+
+relation Audit_run_ParserBlockElementStmtList_inst: |- AUDIT_OK
+rule Audit_run_ParserBlockElementStmtList_inst: |- AUDIT_OK
+  -- ParserBlockElementStmtList_inst: $audit_recursive_context $empty_store
+      |- ($audit_application :: eps) : IC_1 STO_1 parserBlockElementStatementIR*
+
+relation Audit_run_ParserBlock_inst: |- AUDIT_OK
+rule Audit_run_ParserBlock_inst: |- AUDIT_OK
+  -- ParserBlock_inst: $audit_recursive_context $empty_store
+      |- $audit_parser_block : IC_1 STO_1 parserBlockStatementIR
+
+relation Audit_run_ParserState_inst: |- AUDIT_OK
+rule Audit_run_ParserState_inst: |- AUDIT_OK
+  -- ParserState_inst: $audit_recursive_context $empty_store
+      |- $audit_parser_state : IC_1 STO_1
+
+relation Audit_run_ParserStates_inst: |- AUDIT_OK
+rule Audit_run_ParserStates_inst: |- AUDIT_OK
+  -- ParserStates_inst: $audit_recursive_context $empty_store
+      |- ($audit_parser_state :: eps) : IC_1 STO_1
+
+relation Audit_run_ParserLocalDecl_inst: |- AUDIT_OK
+rule Audit_run_ParserLocalDecl_inst: |- AUDIT_OK
+  -- ParserLocalDecl_inst: $audit_recursive_context $empty_store
+      |- $audit_child : IC_1 STO_1 parserLocalDeclarationIR
+
+relation Audit_run_ParserLocalDecls_inst: |- AUDIT_OK
+rule Audit_run_ParserLocalDecls_inst: |- AUDIT_OK
+  -- ParserLocalDecls_inst: $audit_recursive_context $empty_store
+      |- ($audit_child :: eps) : IC_1 STO_1 parserLocalDeclarationIR*
+
+;; Additional bounded runtime witnesses. Append after witnesses.spectec.
+
+dec $audit_edge_eval_context : evalContext
+def $audit_edge_eval_context =
+  { GLOBAL IC.GLOBAL, BLOCK IC.BLOCK, LOCAL IC.LOCAL }
+  -- if IC = $audit_recursive_context
+
+dec $audit_edge_arch : arch
+def $audit_edge_arch =
+  { STATE $init_archState, STORE $empty_store }
+
+dec $audit_edge_packet_target : constructorTargetIR
+def $audit_edge_packet_target = (_BARE "packet_in") `< eps `>
+
+dec $audit_edge_packet_child : instantiationIR
+def $audit_edge_packet_child =
+  _EMPTY VOID $audit_edge_packet_target `( eps `) "again" eps ';'
+
+dec $audit_edge_packet_control : constructorDef
+def $audit_edge_packet_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ ($audit_edge_packet_child :: eps) APPLY $audit_empty_block `}
+
+dec $audit_edge_packet_context_i : instContext
+def $audit_edge_packet_context_i =
+  $add_constructorDef_i($empty_instContext, "packet_in" `( eps `),
+                        $audit_edge_packet_control)
+
+dec $audit_edge_packet_context_e : evalContext
+def $audit_edge_packet_context_e =
+  { GLOBAL IC.GLOBAL, BLOCK IC.BLOCK, LOCAL IC.LOCAL }
+  -- if IC = $audit_edge_packet_context_i
+
+dec $audit_edge_packet_state : objectState
+def $audit_edge_packet_state = $init_objectState("packet_in", eps, eps, eps)
+
+dec $audit_edge_switch_case : switchCaseIR
+def $audit_edge_switch_case = DEFAULT ':' $audit_application_block
+
+relation Audit_run_Extern_init: |- AUDIT_OK
+rule Audit_run_Extern_init: |- AUDIT_OK
+  -- Extern_init: $audit_edge_eval_context $audit_edge_arch
+                  |- "C" "child" : ARCH_1
+
+relation Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+rule Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+  -- EBPF_init_packet_in:
+      $audit_edge_packet_context_e $audit_edge_arch
+      |- $audit_edge_packet_state : EC_1 ARCH_1
+
+relation Audit_run_SwitchCase_inst: |- AUDIT_OK
+rule Audit_run_SwitchCase_inst: |- AUDIT_OK
+  -- SwitchCase_inst:
+      LOCAL $audit_recursive_context $empty_store
+      |- $audit_edge_switch_case : STO_1 switchCaseIR_1
+
+relation Audit_run_SwitchCases_inst: |- AUDIT_OK
+rule Audit_run_SwitchCases_inst: |- AUDIT_OK
+  -- SwitchCases_inst:
+      LOCAL $audit_recursive_context $empty_store
+      |- ($audit_edge_switch_case :: eps) : STO_1 switchCaseIR_1*

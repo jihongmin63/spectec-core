@@ -1,0 +1,18 @@
+{
+  "user_response": "의도한 정리이므로 현재 상태 유지",
+  "deleted_paths": [
+    "paper/data/2026-12-06-134552/scope-statistics.json",
+    "paper/data/2026-12-06-134552/scoped-source-audit.tsv",
+    "paper/main.aux",
+    "paper/main.bbl",
+    "paper/main.blg",
+    "paper/main.fdb_latexmk",
+    "paper/main.fls",
+    "paper/main.log",
+    "paper/main.out",
+    "paper/main.pdf"
+  ],
+  "modified_path": "paper/.gitignore",
+  "modified_sha256": "76a3cf4c951789bb1b48acfb2c820fbeaa1fa93704876445e290174def4b39f2",
+  "handling": "Preserve user cleanup; archived starting contents remain intact. These are explicitly acknowledged concurrent changes, not audit changes."
+}

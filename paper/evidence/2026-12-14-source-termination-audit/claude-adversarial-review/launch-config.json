@@ -1,0 +1,31 @@
+{
+  "session": "claude-counterexample-review-20261215",
+  "root": "/root/spectec-core",
+  "output": "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/claude-adversarial-review",
+  "session_id": "655b32c9-bc04-408a-9a64-5cb11316c19f",
+  "command": [
+    "/root/.vscode-server/extensions/anthropic.claude-code-2.1.346-linux-x64/resources/native-binary/claude",
+    "--print",
+    "--model",
+    "opus",
+    "--effort",
+    "high",
+    "--restricted",
+    "--tools",
+    "Read,Grep,Glob",
+    "--allowedTools",
+    "Read,Grep,Glob",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/claude-adversarial-review/empty-mcp.json",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--session-id",
+    "655b32c9-bc04-408a-9a64-5cb11316c19f"
+  ]
+}

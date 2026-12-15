@@ -1,6 +1,6 @@
-% One checker, one in-progress snapshot; segment widths count definitions.
+% One checker, completed measurement snapshot; segment widths count definitions.
 \begingroup
-\input{data/confluence-2026-12-07-204454/outcome-data}
+\input{data/evaluation-2026-12-15/confluence/outcome-data}
 \tikzset{verdict Pending/.style={verdict Unrecorded},
   verdict Inconclusive/.style={verdict Other}}
 \newcommand{\crcsegment}[3]{%
@@ -13,7 +13,10 @@
   \node[anchor=west,xshift=6pt] at (1,0) {#4};%
 }
 \pgfmathsetlengthmacro{\crcxunit}{\linewidth-170pt}
-\begin{tikzpicture}[verdict figure,x=\crcxunit,y=.8cm]
+% The bounding box is trimmed to the bars, so \centering centers the data
+% region and the legend lines up with it; the labels hang outside.
+\begin{tikzpicture}[verdict figure,x=\crcxunit,y=.8cm,
+  trim left=0pt,trim right=\crcxunit]
   \node[anchor=west,xshift=6pt] at (1,.55) {CRC YES / total};
   \crcbar{\functionkind}{\crcfunctiontotal}
     {\crcfunctionsegments}{\crcfunctionyeslabel}
@@ -29,5 +32,5 @@
   \node[anchor=north] at (.5,-1.95) {Fraction of all definitions of each kind};
 \end{tikzpicture}
 \par\smallskip
-{\scriptsize\color{hInk}\crclegend}
+{\scriptsize\color{hInk}\crclegend\par}
 \endgroup

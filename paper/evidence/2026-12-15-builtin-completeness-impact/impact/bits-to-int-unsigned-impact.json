@@ -1,0 +1,149 @@
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$bits_to_int_unsigned",
+  "source_root_count": 5,
+  "direct_count": 1,
+  "transitive_count": 4,
+  "termination_868_count": 5,
+  "termination_by_kind": {
+    "function": 5
+  },
+  "confluence_868_member_count": 5,
+  "confluence_766_representative_count": 2,
+  "source_audit_398_member_count": 5,
+  "source_audit_394_representative_count": 2,
+  "exclusion_reasons": {},
+  "roots": [
+    {
+      "symbol": "$write_value_from_bits'",
+      "measurement_symbol": "$write_value_from_bits_prime",
+      "kind": "function",
+      "distance": 1,
+      "dependency": "direct",
+      "path": [
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:141",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:135",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:136",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:142",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:148",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:149",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:181",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:186",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:192",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:197",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:202"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_field_from_bits'",
+      "measurement_symbol": "$write_value_field_from_bits_prime",
+      "kind": "function",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "$write_value_field_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:179",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:175"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_from_bits",
+      "measurement_symbol": "$write_value_from_bits",
+      "kind": "function",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "$write_value_from_bits",
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:133",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:131"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_from_bits",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_from_bits",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_values_from_bits'",
+      "measurement_symbol": "$write_values_from_bits_prime",
+      "kind": "function",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "$write_values_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:162",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:157",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:158"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "$write_value_fields_from_bits'",
+      "measurement_symbol": "$write_value_fields_from_bits_prime",
+      "kind": "function",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "$write_value_fields_from_bits'",
+        "$write_value_field_from_bits'",
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:171",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:166",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:167"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_value_field_from_bits_prime",
+      "confluence_verdict": "MAYBE",
+      "source_audit_398_member": true,
+      "source_audit_representative": "$write_value_field_from_bits_prime",
+      "exclusion_reason": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+;; Wrapper only: original P4 source clauses and builtin bindings stay unchanged.
+dec $Audit_find_map(map<typeId, typeIR>, typeId) : typeIR?
+def $Audit_find_map(theta, typeId)
+  = $find_map<typeId, typeIR>(theta, typeId)
+
+relation Maps_duplicate: |- AUDIT_OK
+rule Maps_duplicate: |- AUDIT_OK
+  -- if typeIR? = $Audit_find_map(`{ ("x" ':' BOOL) :: ("x" ':' INT) :: eps `}, "x")
+
+relation Maps_duplicate_reversed: |- AUDIT_OK
+rule Maps_duplicate_reversed: |- AUDIT_OK
+  -- if typeIR? = $Audit_find_map(`{ ("x" ':' INT) :: ("x" ':' BOOL) :: eps `}, "x")

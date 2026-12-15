@@ -1,0 +1,41 @@
+{
+  "population": 868,
+  "audited": 856,
+  "unaudited": [
+    "$cast_binary",
+    "$cast_unary",
+    "$gen_constraint",
+    "$gen_constraint_pair",
+    "$infer",
+    "$infer_pair",
+    "$lift_p4programIR",
+    "$merge_constraint",
+    "$merge_constraint_prime",
+    "$merge_constraints",
+    "Cast_impl",
+    "Cast_impl_neq"
+  ],
+  "positive_assertion": "YES",
+  "negative_assertion": "NO",
+  "reference": "Source audit of declared SpecTec relation/function inputs; not whole-program bug labels or machine-checked certificates.",
+  "confusion_counts": {
+    "TP": 716,
+    "FP": 0,
+    "FN": 0,
+    "TN": 0
+  },
+  "abstentions": {
+    "MAYBE": {
+      "TRUE": 106,
+      "FALSE": 34
+    },
+    "resource_only_unaudited": 12
+  },
+  "claude_review_state": "awaiting_external_transfer_approval",
+  "sources": {
+    "paper/data/evaluation-2026-12-15/termination/proof-matrix-order.tsv": "e5953aa639ff6fdc13d7bdaad5ab94c532a6a28378a5a89fbada7f178e2fc814",
+    "paper/evidence/2026-12-14-source-termination-audit/results.tsv": "a3e5f201a26decbb275ded895b3ee58c66476c7a8c1a40bb28b3146873484354",
+    "paper/evidence/2026-12-14-source-termination-audit/runtime/verification.json": "f5108ec2b3bb26b3e1078fb7918e0ee05df75acaf58acd2c7d8fb1d43451b0c4",
+    "paper/evidence/2026-12-14-source-termination-audit/claude-adversarial-review/status.json": "1cfd44594d82f221f85d41b1ea2efc5ad5a68a51c0c9ce6777c28b194809bab6"
+  }
+}

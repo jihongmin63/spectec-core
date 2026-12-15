@@ -1,0 +1,82 @@
+{
+  "original-definitions.tsv": {
+    "path": "paper/data/2026-12-06-134552/definitions.tsv",
+    "sha256": "45fbd2e6c931fa7a333e99222a205cb44836689fba3f334dd8ecec71a55749ef"
+  },
+  "original-termination.tsv": {
+    "path": "paper/data/2026-12-06-134552/termination.tsv",
+    "sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37"
+  },
+  "updated-termination.tsv": {
+    "path": "sweeps/remeasure-69145b19/comparison-672-a67b6f90/combined/results.tsv",
+    "sha256": "89a4bedc937f1a847e7e824b66b3d53d4ccf1b2d66c4168eab7a09d41a30b311"
+  },
+  "changeset.tsv": {
+    "path": "sweeps/remeasure-69145b19/comparison-672-a67b6f90/source/changeset/changeset.tsv",
+    "sha256": "c3831340d929da63e1cd9a3a47b723797f80f013205432d86ac34da3c5010fa5"
+  },
+  "update-provenance.json": {
+    "path": "sweeps/remeasure-69145b19/comparison-672-a67b6f90/provenance.json",
+    "sha256": "4b1cdbf0056cf4beb0c4512e82a36e62ae71567616465106db5eefa221084896"
+  },
+  "comparison-summary.json": {
+    "path": "sweeps/remeasure-69145b19/comparison-672-a67b6f90/combined/comparison-summary.json",
+    "sha256": "e16e734433ac6ebd087e717ee56c4322d7cf6d3dace34be3b23f62fb45fa3d2f"
+  },
+  "completed-repairs.tsv": {
+    "path": "sweeps/termination-32g-reruns/run-20261214-224926/results.tsv",
+    "sha256": "90eed0cb5c352bd69fa32ee981f70762c0f94bf10f86d05c1dfcc0c058618dec"
+  },
+  "repair-status.txt": {
+    "path": "sweeps/termination-32g-reruns/run-20261214-224926/STATUS.txt",
+    "sha256": "d342779fda71baf9f5492548a110ec7129b871e380d440299b2887608a22a76d"
+  },
+  "evaluation-scope.json": {
+    "path": "paper/data/p4-evaluation-scope.json",
+    "sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a"
+  },
+  "original-metadata.json": {
+    "path": "paper/data/2026-12-06-134552/metadata.json",
+    "sha256": "42049f40827702367d245b5a6afb910eb59e48c079411c2ab8c9580f138db446"
+  },
+  "feed-comparison.tsv": {
+    "path": "sweeps/confluence-matching-fix/feeddiff/feeds.tsv",
+    "sha256": "4bc1df1c07a078eaf710730ec1ad126e2893499ac8ddeacbd5a0aebf960d9098"
+  },
+  "original-crc-groups.json": {
+    "path": "sweeps/confluence-direct-30m-20261210-155810/groups.json",
+    "sha256": "8f2380c2af3d3c66da69d7921a2ca0e24af23eee4925e18f89af8fa14eed0dae"
+  },
+  "corrected-crc-groups.json": {
+    "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/groups.json",
+    "sha256": "eb7723d71daee9bcb9ef46fbff1356be1f960a33621fcceee908d379029de446"
+  },
+  "original-crc-results.tsv": {
+    "path": "sweeps/confluence-direct-30m-20261210-155810/results.tsv",
+    "sha256": "9c468c8d2df253c29b0b9dfdc39cdafcfd336910decd7a16eeea91379e0d3bfb"
+  },
+  "corrected-crc-results.tsv": {
+    "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/results.tsv",
+    "sha256": "7ea1f016b65f71bbded60e122d3c14da03618b0007798ba6db57387d1501cc7b"
+  },
+  "corrected-crc-config.json": {
+    "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/config.json",
+    "sha256": "d7624dc6499cfe5b01515c5aac74fa0aaede1cade136b1583421de53cdaf6cac"
+  },
+  "corrected-crc-progress.json": {
+    "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/progress.json",
+    "sha256": "173e412b3a6ee0fb7afd33e33d4f0044db9f9a95cb236cceaf4e3fd84add489e"
+  },
+  "original-crc-jobs.tsv": {
+    "path": "sweeps/confluence-matching-fix/before-fix/confluence-2026-12-12-143439/jobs.tsv",
+    "sha256": "555f4ca4f7e5ebe468a499be9654fde4b1964d668d85085ef9d715e83d883851"
+  },
+  "corrected-crc-jobs.tsv": {
+    "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/*/result.json and CLI records",
+    "sha256": "a9756635b79cd4649c8dcde5d9fdad4e6c6bcddfe8b1e398de0ac3dc3e976eaf"
+  },
+  "crc-pending-pairs.tsv": {
+    "path": "MFE pending-pair blocks from the selected direct CRC jobs",
+    "sha256": "4acaca42b88ac84f97a92832b5ceb47d799575001690bb642c3efe7a90b75d37"
+  }
+}

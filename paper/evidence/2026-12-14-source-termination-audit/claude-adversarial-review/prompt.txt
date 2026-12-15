@@ -1,0 +1,36 @@
+원본 SpecTec 종료성 감사의 비종료 반례에 대해 독립적이고 적대적인 검토를 수행하라. 기존 결론에 동의하는 것이 목표가 아니다. 실제로 틀린 입력, 도달 불가능한 규칙 경로, 누락된 전제, 거짓 재현, 과도한 일반화를 구체적으로 찾아 반박하라. 반박할 수 없다면 검토한 범위와 근거를 명시해 유지하고, 근거 없이 흠을 만들어내지는 마라.
+
+작업 디렉터리 /root/spectec-core. 기존 파일은 읽기 전용이다. 도구는 Read/Grep/Glob만 제공된다. 명령 실행이나 파일 변경 권한은 없으므로 직접 재실행했다고 주장하지 마라. 추가 실험이 꼭 필요하면 정확한 최소 입력·명령·예상 구별 결과를 마지막에 제시하라. 별도 하위 에이전트를 생성하지 마라. 인증·비밀정보·다른 프로젝트 파일은 읽지 마라.
+
+검토 자료:
+- paper/evidence/2026-12-14-source-termination-audit/results.tsv : 감사856개 중 FALSE34개, 원래 도구 최선결과는 모두 MAYBE.
+- 같은 디렉터리 runtime/README.md, runtime/summary.md, runtime/verification.json.
+- runtime/inputs/all-witnesses.spectec : 34개 각 직접호출 wrapper와 정상종료 대조군.
+- runtime/harness/run.ml, runtime/run_cases.py, runtime/verify.py : 실제 실행·관측·판정 코드.
+- runtime/runs-all-IL-32.json, runtime/runs-all-SL-32.json 및 대응 logs/ : 68개 실행 기록. 모든34개에 대해 입력·prefix 연결을 직접 대조하고, 동일 cycle에 대한 중복 부분은 공유해 검토해도 된다.
+- runtime/runs-subset-IL-128.json, runtime/runs-subset-SL-128.json, 정상종료 baseline 기록.
+- runtime/review.md : 기존 독립검토. 결론을 신뢰하지 말고 검증하라.
+- runtime/whole-program/README.md, results.json, .p4 입력과 로그: 전체P4에서는 자기생성예제가 타입검사로 거부됐다.
+- 원본 고정명세 sweeps/remeasure-69145b19/spec-69145b19/ (103개 파일), 원본 평가기 spectec/lib/interp/, 내장함수 spectec/targets/p4/builtins/ 및 target spectec/targets/p4/p4.ml.
+
+현재 주장과 검토 쟁점:
+1. 각34개 원본관계의 선언된 입력문법을 만족하는 유한한 입력을 구성했고, 원본 IL·SL평가기에서 Constructor_call32회 진입·0회 반환을 관측했다. 32번째 진입에서 계측기가 의도적으로 중단한다. 핵심만128회 관측했다. 이 유한prefix 자체를 무한실행 증명으로 제시하지 않는다.
+2. 재귀control C와 전역생성자맵을 유지하며 PATH에 child만 덧붙이고, 다음재귀 전 PATH검사가 없어 임의깊이로 반복가능하다는 source불변식을 주장한다. 실제IL선택은 InstDecl_inst/extern이 먼저이며, EXTERN객체여부 검사는 재귀반환 뒤다. 기존 symbolic문서는 non-extern을 지목했지만 실행보고가 보정했다.
+3. 모든내부관계진입에서 원본 Value_typecheck.check_values로 실제값의 선언타입을 검사했다. PATH외의 입력값 동등성은 V.eq로 비교한다. hash는 보조다.
+4. 결론은 raw SpecTec관계입력에 대한 비종료이며, 타입검사된 전체P4에서 도달가능하다고 주장하지 않는다.
+
+특히 공격할 점:
+- syntax상 타입적합과 의미상 허용되는 precondition을 혼동했는가? 함수/관계 정의의 실제 계약에 추가 wellformedness 전제가 있는가?
+- 각 wrapper가 감사대상 원본관계를 정말호출하는가? 34개행을 동일trace 하나로 부풀렸는가? wrapper 자체 recursion이나 builtin stub이 반복을 만든 것은 아닌가?
+- 원본규칙의 전제순서/백트래킹/예외/캐시/타입검사 때문에 반복이 끊기거나 성공경로가 따로있는가? relation의 비종료 의미와 실행전략 의존을 구분하는가?
+- PATH제거 projection에서 종료에 중요한 변화를 숨겼는가? GLOBAL/LOCAL/FRAME/store/namefreshness/objectID유일성 등을 빠뜨렸는가?
+- 임의깊이 귀납불변식에 실제 공백이 있는가? 31/127전이만으로 주장범위를 부풀렸는가?
+- linked binary와 source의 provenance가 충분한가? appended wrapper/helper가 원래규칙을 shadow하거나 elaboration에영향주는가?
+- 전체프로그램 타입검사 거부가 개별관계의 FALSE판정을 무효화하는가, 아니면 주장범위만제한하는가? 정확히판단하라.
+
+보고 형식(최종응답은 그대로 review.md에 저장된다):
+- 첫 단락: 종합판정 유지/반박/미해결 및 가장중요한 이유. 판정의 raw관계/wholeprogram범위를 구분하라.
+- 발견사항을 중요도순으로 기록. 각사항마다 구체source파일·행번호, 문제가되는입력 또는 규칙경로, 기존판정에 미치는영향, 확실성, 최소확인방법을 제시하라.
+- 34개 모두에 대한 간결한4열표: 정의 | 판정(유지/반박/미해결) | 근거 | 남은 확인. 묶음논증은 근거에서 참조하되 각정의행을 빠뜨리지 마라.
+- 마지막에 추가실험이 필요할 때만 실행가능한 최소실험을 제안하라. 읽기전용검토라는 제한과 직접실행한 적없다는 점을 명확히하라.
+최종답변은 한국어. 숨은 사고과정을 출력하지 말고 검증가능한 판단·근거·반례만 작성하라. 도구문서를 읽는계획만 남기지 말고 실제파일을 읽고 전체34개에 대한 검토를 마쳐라.

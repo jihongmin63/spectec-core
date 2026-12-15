@@ -1,0 +1,222 @@
+[
+  {
+    "representative": "$add_callableDef_non_overload_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_callableDef_overload_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_constructorDef_non_overload_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_constructorDef_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_constructorDefs_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_typeDef_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$add_typeDefs_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$find_typeDef_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$find_var_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$find_var_value_t",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "ConstDecl_inst",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "FuncDecl_inst",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "ActionDecl_inst",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "ExternMethod_inst",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "ExternMethods_inst",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "ConstDecl_eval",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "SwitchLabel_table_ok",
+    "verdict": "UNKNOWN",
+    "classification": "unresolved",
+    "integration_reason": "Local cross-review does not establish confluence for all declared raw value inputs: the proof depends on functional unique-key map/context helper contracts, while the source map type is a set of key/value pairs. A unique outer rule or a deterministic interpreter-map implementation does not discharge the original-source map domain and helper closure. No nonjoinable same-input witness has been established for this row.",
+    "integration_evidence": [
+      "local-review/cross-review-01.md",
+      "local-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$un_lnot",
+    "verdict": "TRUE",
+    "integration_reason": "There is one _B Boolean clause and no recursive helper: it constructs _B of classical negation. Unsupported value tags have no applicable source rule, hence no competing reduct. The only feasible ground-call reduction ends in one constructor value.",
+    "integration_evidence": [
+      "local-review/dispositions.md"
+    ],
+    "classification": "no_counterexample"
+  },
+  {
+    "representative": "$un_plus",
+    "verdict": "TRUE",
+    "integration_reason": "The D, W and S constructors are disjoint and each clause returns its input numeric constructor unchanged. There are no conversion calls, width constraints, or recursive RHS reductions in these three clauses; unsupported tags have no source step.",
+    "integration_evidence": [
+      "local-review/dispositions.md"
+    ],
+    "classification": "no_counterexample"
+  },
+  {
+    "representative": "$bin_eq",
+    "verdict": "TRUE",
+    "integration_reason": "Source clauses at 3-operations.spectec:395-473 use primitive equality/Boolean conjunction and $forall_ only, not bit-string conversion builtins. Constructor heads are disjoint except collection length cases, whose equal/unequal guards are complementary. Each recursive equality call consumes a strict component of a finite value; $forall_ consumes a finite Boolean list. Thus all feasible ground-call reductions join, by induction on total value-tree size. Unsupported tag pairs and unsuccessful aligned iteration do not create an alternative rewrite.",
+    "integration_evidence": [
+      "local-review/dispositions.md"
+    ],
+    "classification": "no_counterexample"
+  },
+  {
+    "representative": "$bin_ne",
+    "verdict": "TRUE",
+    "integration_reason": "The only source equation negates $bin_eq; the source ground-call normalization and joinability proof for equality uses finite component induction and primitive tests, with no bit-string conversion builtin. Negation of its unique Boolean normal form is unique; a nonapplicable inner call supplies no competing source derivation.",
+    "integration_evidence": [
+      "local-review/dispositions.md"
+    ],
+    "classification": "no_counterexample"
+  },
+  {
+    "representative": "$match_switchLabelIR_general",
+    "verdict": "TRUE",
+    "scope": "Closed ground original source-call confluence on declared finite value inputs; not arbitrary CTRS global confluence.",
+    "classification": "no_counterexample",
+    "dependencies": [
+      "decidable DEFAULT inequality",
+      "$bin_eq finite value-component normalization and joinability proved in parent L07"
+    ],
+    "integration_reason": "The DEFAULT clause returns true in one step. The other clause explicitly requires a non-DEFAULT second value, so the two source branches cannot overlap. Its sole helper is $bin_eq, whose finite value-component normalization and branch joinability were closed by parent review L07; thus each feasible ground-call path reaches the same Boolean normal form.",
+    "integration_evidence": [
+      "local-review/dispositions.md"
+    ]
+  }
+]

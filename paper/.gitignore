@@ -1,1 +1,33 @@
 /build/
+# latexmk outputs when run without -outdir=build
+/main.aux
+/main.bbl
+/main.blg
+/main.fdb_latexmk
+/main.fls
+/main.log
+/main.out
+/main.pdf
+# Audit harness build products (rebuild with runtime/harness/build.sh; sha256 in verification.json)
+/evidence/*/runtime/harness/run.exe
+/evidence/*/runtime/harness/run.o
+/evidence/*/runtime/harness/run.cmi
+/evidence/*/runtime/harness/run.cmx
+# Audit process byproducts (kept on disk for the local validators; not evidence)
+#  - reviewer input copies: reconstructible from payload-manifest.json (path + sha256)
+/evidence/*/claude-adversarial-review/payload/
+/evidence/*/claude-adversarial-review/review-stream.jsonl
+/evidence/*/claude-adversarial-review/review-stderr.log
+/evidence/*/claude-adversarial-review/runner.log
+/evidence/*/claude-adversarial-review/empty-mcp.json
+#  - batch scheduler state (results.jsonl and assignment.json are kept)
+/evidence/*/batches/*/status.json
+/evidence/*/batches/*/done
+#  - session bookkeeping: start-state snapshots, monitors, paper-update build scratch
+/evidence/*/baseline/
+/evidence/*/runtime/preflight-arity/
+/evidence/*/monitor-status.json
+/evidence/*/LOCAL_REVIEW_FINISHED
+/evidence/*/paper-update/case-study.before.tex
+/evidence/*/paper-update/latexmk.log
+/evidence/*/paper-update/main.txt

@@ -1,0 +1,387 @@
+{
+  "cutoff": "2026-12-15T02:57:49+09:00",
+  "recorded": 5208,
+  "excluded_empty_definitions": [
+    "ExternFunctionCall_eval_lctk"
+  ],
+  "excluded_extern_definitions": [
+    "ActionBody_eval",
+    "ActionDecl_ok",
+    "ArgumentList_ok",
+    "Argument_eval",
+    "Argument_eval_lctk",
+    "Argument_eval_lvalue",
+    "Argument_ok",
+    "BlockElementStmtList_eval",
+    "BlockElementStmtList_ok",
+    "BlockElementStmt_eval",
+    "BlockElementStmt_ok",
+    "BlockElementStmts_ok",
+    "Block_eval",
+    "Block_ok",
+    "Call_action_default_ok",
+    "Call_action_partial_ok",
+    "Call_convention_arg_ok",
+    "Call_convention_expr_ok",
+    "Call_convention_ok",
+    "Call_eval",
+    "Call_ok",
+    "CallableTarget_lvalue_ok",
+    "CallableTarget_ok",
+    "CallableType_ok",
+    "Callee_eval",
+    "ConstDecl_ok",
+    "ConstructorParameterListOpt_ok",
+    "ControlBody_eval",
+    "ControlLocalDeclList_ok",
+    "ControlLocalDecl_eval",
+    "ControlLocalDecl_ok",
+    "ControlLocalDecls_eval",
+    "ControlLocalDecls_ok",
+    "Copy_in",
+    "Copy_in_arg",
+    "Decl_ok",
+    "Decls_ok",
+    "DefinedFunctionBody_eval",
+    "EBPF_filter",
+    "EBPF_init",
+    "EBPF_parse",
+    "Enum_serializable_fieldList_ok",
+    "Enum_serializable_field_ok",
+    "Enum_serializable_fields_ok",
+    "Eval_keyset",
+    "Eval_keyset_simple",
+    "Eval_keysets_simple",
+    "Expr_eval",
+    "Expr_eval_lctk",
+    "Expr_ok",
+    "Exprs_eval",
+    "ExternConstructor_ok",
+    "ExternFunctionCall_eval",
+    "ExternMethodCall_eval",
+    "ExternMethod_ok",
+    "ForCollectionExpr_eval",
+    "ForCollectionExpr_ok",
+    "ForInStmt_eval",
+    "ForInitStmtList_ok",
+    "ForInitStmt_eval",
+    "ForInitStmt_ok",
+    "ForInitStmts_eval",
+    "ForInitStmts_ok",
+    "ForThreeClauseStmt_eval",
+    "ForUpdateStmtList_ok",
+    "ForUpdateStmt_eval",
+    "ForUpdateStmt_ok",
+    "ForUpdateStmts_eval",
+    "FuncDecl_ok",
+    "InstDecl_non_objectInitializer_ok",
+    "InstDecl_objectInitializer_ok",
+    "InstDecl_ok",
+    "Inst_ok",
+    "Lvalue_eval",
+    "Lvalue_ok",
+    "ObjectDeclList_ok",
+    "ObjectDecl_ok",
+    "ObjectDecls_ok",
+    "ParameterList_ok",
+    "Parameter_ok",
+    "Parameters_ok",
+    "ParserBlockElementStmtList_eval",
+    "ParserBlockElementStmtList_ok",
+    "ParserBlockElementStmt_eval",
+    "ParserBlockElementStmt_ok",
+    "ParserBlockElementStmts_ok",
+    "ParserBlock_eval",
+    "ParserBlock_ok",
+    "ParserLocalDeclList_ok",
+    "ParserLocalDecl_eval",
+    "ParserLocalDecl_ok",
+    "ParserLocalDecls_eval",
+    "ParserLocalDecls_ok",
+    "ParserSelect_eval",
+    "ParserSelect_ok",
+    "ParserStateList_ok",
+    "ParserState_eval",
+    "ParserState_ok",
+    "ParserState_trans",
+    "ParserStmt_eval",
+    "ParserStmt_ok",
+    "ParserTransition_eval",
+    "ParserTransition_ok",
+    "Program_init",
+    "Program_inst",
+    "Program_ok",
+    "SelectCase_keyset_ok",
+    "SelectCase_keyset_simple_ok",
+    "SelectCase_match",
+    "SelectCase_ok",
+    "SelectCases_match",
+    "Stmt_eval",
+    "Stmt_ok",
+    "SwitchCaseList_general_ok",
+    "SwitchCaseList_table_ok",
+    "SwitchCase_general_ok",
+    "SwitchCase_table_ok",
+    "SwitchCases_general_eval",
+    "SwitchCases_general_ok",
+    "SwitchCases_table_ok",
+    "SwitchLabel_general_eval",
+    "SwitchLabel_general_ok",
+    "Switch_general_eval",
+    "Switch_general_ok",
+    "Switch_table_eval",
+    "Switch_table_ok",
+    "TableAction_ok",
+    "TableActions_ok",
+    "TableDefaultAction_ok",
+    "TableEntry_action_ok",
+    "TableEntry_keyset_ok",
+    "TableEntry_keyset_simple_ok",
+    "TableEntry_keysets_simple_ok",
+    "TableEntry_ok",
+    "TableEntry_priority_ok",
+    "TableKey_eval",
+    "TableKey_ok",
+    "TableKeys_eval",
+    "TableKeys_ok",
+    "TableMatch_eval",
+    "TableMatches_eval",
+    "TableProperties_ok",
+    "TableProperty_ok",
+    "Table_eval",
+    "Table_ok",
+    "TypeArgumentList_ok",
+    "TypeArgument_ok",
+    "TypeArguments_ok",
+    "Type_ok",
+    "VarDecl_eval",
+    "VarDecl_ok"
+  ],
+  "unrecorded": 0,
+  "conflicts": [],
+  "time_field": "seconds",
+  "memory_limit_gib": 32,
+  "reclassified_over_limit_count": 31,
+  "early_rl_below_limit_count": 0,
+  "kinds": {
+    "function": {
+      "total": 795,
+      "proved": 690,
+      "unproved": 105,
+      "tool_counts": {
+        "aprove": {
+          "YES": 654,
+          "TIMEOUT": 135,
+          "MAYBE": 6
+        },
+        "natt": {
+          "YES": 573,
+          "TIMEOUT": 132,
+          "MEMORY_LIMIT": 55,
+          "MAYBE": 35
+        },
+        "nattpp": {
+          "YES": 689,
+          "MAYBE": 96,
+          "MEMORY_LIMIT": 9,
+          "TIMEOUT": 1
+        },
+        "muterm": {
+          "YES": 534,
+          "MEMORY_LIMIT": 2,
+          "TIMEOUT": 259
+        },
+        "nti": {
+          "YES": 460,
+          "MAYBE": 320,
+          "TIMEOUT": 15
+        },
+        "mint": {
+          "YES": 554,
+          "TIMEOUT": 220,
+          "MAYBE": 10,
+          "MEMORY_LIMIT": 11
+        }
+      },
+      "unproved_with_maybe": 95,
+      "unproved_without_maybe": 10,
+      "censored_timeouts": 10,
+      "untimed_empty": 0,
+      "at_seconds": {
+        "1": 489,
+        "10": 546,
+        "60": 606,
+        "300": 655,
+        "600": 677,
+        "1800": 690
+      },
+      "answered_at_seconds": {
+        "1": 530,
+        "10": 622,
+        "60": 701,
+        "300": 757,
+        "600": 773,
+        "1800": 785
+      },
+      "tool_answered_at_seconds": {
+        "aprove": {
+          "60": 606,
+          "1800": 660
+        },
+        "natt": {
+          "60": 483,
+          "1800": 608
+        },
+        "nattpp": {
+          "60": 672,
+          "1800": 785
+        },
+        "muterm": {
+          "60": 520,
+          "1800": 534
+        },
+        "nti": {
+          "60": 612,
+          "1800": 780
+        },
+        "mint": {
+          "60": 366,
+          "1800": 563
+        }
+      },
+      "tool_proved_at_seconds": {
+        "aprove": {
+          "60": 606,
+          "1800": 654
+        },
+        "natt": {
+          "60": 472,
+          "1800": 573
+        },
+        "nattpp": {
+          "60": 578,
+          "1800": 689
+        },
+        "muterm": {
+          "60": 520,
+          "1800": 534
+        },
+        "nti": {
+          "60": 460,
+          "1800": 460
+        },
+        "mint": {
+          "60": 361,
+          "1800": 553
+        }
+      }
+    },
+    "relation": {
+      "total": 73,
+      "proved": 26,
+      "unproved": 47,
+      "tool_counts": {
+        "aprove": {
+          "YES": 24,
+          "TIMEOUT": 47,
+          "MEMORY_LIMIT": 2
+        },
+        "natt": {
+          "YES": 10,
+          "TIMEOUT": 60,
+          "MEMORY_LIMIT": 3
+        },
+        "nattpp": {
+          "YES": 26,
+          "MAYBE": 43,
+          "MEMORY_LIMIT": 4
+        },
+        "muterm": {
+          "YES": 16,
+          "TIMEOUT": 57
+        },
+        "nti": {
+          "YES": 10,
+          "MAYBE": 27,
+          "TIMEOUT": 36
+        },
+        "mint": {
+          "YES": 15,
+          "TIMEOUT": 58
+        }
+      },
+      "unproved_with_maybe": 45,
+      "unproved_without_maybe": 2,
+      "censored_timeouts": 2,
+      "untimed_empty": 0,
+      "at_seconds": {
+        "1": 11,
+        "10": 16,
+        "60": 17,
+        "300": 25,
+        "600": 26,
+        "1800": 26
+      },
+      "answered_at_seconds": {
+        "1": 13,
+        "10": 21,
+        "60": 28,
+        "300": 36,
+        "600": 71,
+        "1800": 71
+      },
+      "tool_answered_at_seconds": {
+        "aprove": {
+          "60": 17,
+          "1800": 24
+        },
+        "natt": {
+          "60": 10,
+          "1800": 10
+        },
+        "nattpp": {
+          "60": 25,
+          "1800": 69
+        },
+        "muterm": {
+          "60": 13,
+          "1800": 16
+        },
+        "nti": {
+          "60": 18,
+          "1800": 37
+        },
+        "mint": {
+          "60": 9,
+          "1800": 15
+        }
+      },
+      "tool_proved_at_seconds": {
+        "aprove": {
+          "60": 17,
+          "1800": 24
+        },
+        "natt": {
+          "60": 10,
+          "1800": 10
+        },
+        "nattpp": {
+          "60": 16,
+          "1800": 26
+        },
+        "muterm": {
+          "60": 13,
+          "1800": 16
+        },
+        "nti": {
+          "60": 10,
+          "1800": 10
+        },
+        "mint": {
+          "60": 9,
+          "1800": 15
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,988 @@
+[
+  {
+    "representative": "$add_callableDef_non_overload_i",
+    "members": [
+      "$add_callableDef_non_overload_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The callable identifier has one name projection; dom_map projects the fixed raw callable pair list, so its absence test has one Boolean. If true, add_map uniquely inserts; if false no clause succeeds. There is no recursive call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:196",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_non_overload_t",
+    "members": [
+      "$add_callableDef_non_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The name projection and raw-domain absence test have one result, then add_map and one record update fix the context. A failed test has no second branch. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:298",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_overload_i",
+    "members": [
+      "$add_callableDef_overload_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The raw-domain nonmembership premise deterministically permits or rejects the selected clause; add_map and the selected record-field replacement are unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:181",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_overload_t",
+    "members": [
+      "$add_callableDef_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The selected environment, raw-domain nonmembership test, add_map insertion and record replacement are each single-valued; a failed premise leaves one stuck call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:277",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_i",
+    "members": [
+      "$add_constructorDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole clause selects GLOBAL.CONSTRUCTOR, applies add_map once, and replaces exactly that record field. On every finite raw constructor map, even with repeated keys, that insertion has one canonical result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:243",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_non_overload_t",
+    "members": [
+      "$add_constructorDef_non_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole constructor clause projects the name from its callable identifier, tests membership in the raw constructor-key sequence, and inserts only when absent. Both the guard and add_map output are unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:340",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_t",
+    "members": [
+      "$add_constructorDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole constructor clause checks the raw key-domain absence and conditionally performs one add_map insertion into GLOBAL.CONSTRUCTOR. Failure stops; success fixes one context. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:331",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDefs_i",
+    "members": [
+      "$add_constructorDefs_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The empty/empty and cons/cons heads are disjoint. Induction on the paired finite lists: the head add_constructorDef_i has one result, and the strictly shorter tail call has one result. Unequal lengths reach only a stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:249",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_constructorDef_i",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDefs_t",
+    "members": [
+      "$add_constructorDefs_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The empty/empty and cons/cons heads are disjoint. Induction on the aligned finite input lists composes a unique add_constructorDef_t result with the unique shorter tail result. Unequal lists stop at a single stuck call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:351",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_constructorDef_t",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_object_e",
+    "members": [
+      "$add_object_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "One clause selects ARCH.STORE, performs the unique add_map operation for the fixed finite raw store, and replaces only STORE. Duplicate raw keys are canonically collapsed by the builtin in one way. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:20",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_parserState_i",
+    "members": [
+      "$add_parserState_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Its sole clause projects the raw BLOCK.STATE key sequence and checks name absence. If absent it inserts by add_map and changes one field; otherwise it cannot derive. No alternative source clause exists. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:152",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_store",
+    "members": [
+      "$add_store"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The single clause delegates to add_map. On a fixed finite raw store, its map conversion, insertion, and sorted rendering are each deterministic, including repeated object IDs. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.2-dynamic-store.spectec:22",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDef_i",
+    "members": [
+      "$add_typeDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Its sole GLOBAL clause inserts the type definition by add_map and replaces one context field. The fixed raw input map converts to one finite VMap regardless of duplicate keys. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:142",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDef_t",
+    "members": [
+      "$add_typeDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL, BLOCK and LOCAL cursor heads are disjoint. The selected raw type-map domain yields one nonmembership Boolean; if true, add_map and the field replacement have one result, and if false no clause succeeds. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:239",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDefs_t",
+    "members": [
+      "$add_typeDefs_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Empty/empty returns the input. Cons/cons uses one add_typeDef_t outcome followed by a strictly shorter aligned-tail call, establishing uniqueness by induction. Unequal lengths have a single stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:258",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_typeDef_t",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_type_i",
+    "members": [
+      "$add_type_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "BLOCK and LOCAL cursor heads are disjoint. The chosen type map is inserted into by one add_map call and replaces only its corresponding field. GLOBAL has no successful clause. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:165",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_types_i",
+    "members": [
+      "$add_types_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Empty/empty returns IC. Cons/cons first computes one add_type_i result and recurses on shorter aligned tails, so induction gives one normal form; mismatched lengths remain stuck without a competing path. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:170",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_type_i",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_var_e",
+    "members": [
+      "$add_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL qualified and bare heads write the same global field, but their prefix constructors are disjoint. BLOCK and LOCAL heads are distinct; LOCAL requires a uniquely decomposed nonempty frame stack. Each selected add_map result is unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:89",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_var_i",
+    "members": [
+      "$add_var_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "GLOBAL, BLOCK and LOCAL cursor heads are disjoint. The LOCAL frame stack has a unique head/tail split when nonempty. The raw-domain absence guard and add_map insertion are single-valued; a duplicate key makes the guard false. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:121",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_vars_e",
+    "members": [
+      "$add_vars_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Empty/empty returns EC; cons/cons computes one add_var_e result, then recurses on strictly shorter aligned tails. Induction gives one result, while a length mismatch yields one stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:99",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_var_e",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_vars_i",
+    "members": [
+      "$add_vars_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Empty/empty returns IC; cons/cons computes one guarded add_var_i result and recurses on strictly shorter aligned tails. Any failed guard or unequal lengths leaves only a stuck residual, not a divergent result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:132",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_var_i",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$extend_map_typeId_typeIR",
+    "members": [
+      "$extend_map_typeId_typeIR"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole generic instance uniquely decomposes both raw pair lists, extracts aligned key and value lists from the right map, then calls adds_map. Its fold has one result even when either input contains duplicate keys, and length mismatch is impossible because both extracted lists come from the same pair sequence. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:285",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "adds_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_objectState_e",
+    "members": [
+      "$find_objectState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The ordinary clause uses the unique find_object_e option and a fixed EXTERN pattern to project the state. The otherwise clause is eligible only if that ordinary derivation fails. Its eps result therefore cannot compete with a state result; all premises normalize uniquely. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:53",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "find_map",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_object_e",
+    "members": [
+      "$find_object_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole clause calls find_map on ARCH.STORE. Arg.map folds the fixed raw pair sequence with last duplicate key winning; find_opt then fixes one option, present or absent. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:34",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_object_qualified_e",
+    "members": [
+      "$find_object_qualified_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole wrapper calls find_object_e with unchanged arguments. Its dependency has a unique normal form, including absent lookup and raw duplicate-key stores. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:38",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_parserState_e",
+    "members": [
+      "$find_parserState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole clause reads BLOCK.STATE with find_map. The fixed raw pair list is converted with last-key-wins semantics and yields exactly one option. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:273",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_store",
+    "members": [
+      "$find_store"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Its only clause succeeds when the unique find_map option is present and binds that object; absent lookup leaves only a stuck call. Duplicate raw object IDs are settled by the last-wins conversion. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.2-dynamic-store.spectec:32",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_e",
+    "members": [
+      "$find_typeDef_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Bare and dotted prefixed-name constructors are disjoint; both use one global find_map lookup. A fixed raw map and name yield exactly one option after conversion. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:172",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_i",
+    "members": [
+      "$find_typeDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Bare and dotted name constructors are disjoint and each delegates to the same global find_map. The lookup normalizes to one option for every fixed raw map. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:286",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_t",
+    "members": [
+      "$find_typeDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Dotted names use GLOBAL; bare names choose GLOBAL, BLOCK or LOCAL by cursor. At each nearer layer, the present-option clause and absent-option fallback test the same unique find_map or find_maps result and cannot both succeed. Fallback strictly descends LOCAL to BLOCK to GLOBAL; all paths normalize uniquely, including missing values. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:400",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_type_e",
+    "members": [
+      "$find_type_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "BLOCK directly returns one find_map option. For LOCAL, a present local lookup and the eps-triggered BLOCK fallback are exclusive because the same lookup has one result. GLOBAL has no clause; a missing local lookup recursively normalizes once at BLOCK. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:181",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_e",
+    "members": [
+      "$find_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Qualified names use GLOBAL; bare cursor heads partition GLOBAL, BLOCK and LOCAL. A BLOCK or LOCAL hit and its eps fallback inspect the same deterministic find_map/find_maps option, so only one can derive. Fallback decreases the layer depth, and an absent terminal lookup leaves one stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:153",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_i",
+    "members": [
+      "$find_var_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Qualified names use GLOBAL; bare cursor heads partition GLOBAL, BLOCK and LOCAL. BLOCK and LOCAL hit/fallback clauses test one unique optional lookup; present and eps cannot coincide. Recursive fallback shortens LOCAL to BLOCK to GLOBAL, and missing terminal values are uniquely stuck. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:266",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_t",
+    "members": [
+      "$find_var_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "Qualified GLOBAL and bare cursor heads are disjoint. At BLOCK and LOCAL, hit and fallback premises use the same unique optional lookup, so only one branch succeeds. Recursive fallback decreases layer depth, ending in one global option; an absent value cannot create a second result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:368",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_value_t",
+    "members": [
+      "$find_var_value_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The sole clause calls the uniquely normalizing find_var_t and matches the embedded value field of one present varTypeIR. Absent lookup or a nonmatching varTypeIR leaves only a stuck call; a successful projection is uniquely determined. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:392",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_var_t",
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$merge_frames",
+    "members": [
+      "$merge_frames"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The only clause decomposes the second raw frame into one ordered pair sequence and extracts aligned key/value lists. adds_map folds them in that order over the first raw frame, so duplicates are settled deterministically and length mismatch cannot arise. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.07-inst-declaration.spectec:32",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "adds_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_objectState_e",
+    "members": [
+      "$update_objectState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The ordinary clause performs one find_object_e lookup, matches one EXTERN form, rebuilds that object with the supplied state, and performs one add_object_e insertion. Otherwise returns eps only when that entire derivation fails. Thus success and fallback cannot disagree, and each premise/RHS helper has one normal form. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:84",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "$add_object_e",
+      "find_map",
+      "add_map",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_object_unqualified_e",
+    "members": [
+      "$update_object_unqualified_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "There is one source clause. The raw store pair sequence has one decomposition; objectId_ends_with has a unique true/otherwise result for each key; ite and filter recursively traverse fixed finite lists with complementary Boolean heads. Their selected objectId_found pattern either matches uniquely or fails, and a successful add_object_e has one result. Zero or multiple suffix hits may make the premise stuck, but no second reduction result arises. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$objectId_ends_with",
+      "$filter_",
+      "$ite",
+      "$add_object_e",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN also required a unique suffix-selected object ID. The rule does not need that as a precondition for confluence: filtering is deterministic and its subsequent pattern either matches uniquely or fails. The original map conversion discharges the separate raw-map gap.",
+    "old_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_var_e",
+    "members": [
+      "$update_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values of the declared input types, including premise and RHS helper reductions; no unique-key assumption.",
+    "proof": "The qualified head updates GLOBAL uniquely. Bare GLOBAL membership either allows one update or blocks. Bare BLOCK update and fallback have complementary membership tests. Bare LOCAL has disjoint empty-stack, present-head, and absent-head cases; absent-head recursion strictly shortens the frame stack, then possibly falls to BLOCK and GLOBAL. Raw-domain guards and each update_map call are deterministic, so stuck and successful branches cannot diverge. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:115",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "update_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "representative": "$bin_band",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-band",
+    "findings": []
+  },
+  {
+    "representative": "$bin_bor",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-bor",
+    "findings": []
+  },
+  {
+    "representative": "$bin_bxor",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-bxor",
+    "findings": []
+  },
+  {
+    "representative": "$bin_concat",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-concat",
+    "findings": []
+  },
+  {
+    "representative": "$bin_div",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-div",
+    "findings": []
+  },
+  {
+    "representative": "$bin_ge",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-ge",
+    "findings": []
+  },
+  {
+    "representative": "$bin_gt",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-gt",
+    "findings": []
+  },
+  {
+    "representative": "$bin_le",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-le",
+    "findings": []
+  },
+  {
+    "representative": "$bin_lt",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-lt",
+    "findings": []
+  },
+  {
+    "representative": "$bin_minus",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-minus",
+    "findings": []
+  },
+  {
+    "representative": "$bin_mod",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-mod",
+    "findings": []
+  },
+  {
+    "representative": "$bin_mul",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-mul",
+    "findings": []
+  },
+  {
+    "representative": "$bin_plus",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-plus",
+    "findings": []
+  },
+  {
+    "representative": "$bin_satminus",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-satminus",
+    "findings": []
+  },
+  {
+    "representative": "$bin_satplus",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#bin-satplus",
+    "findings": []
+  },
+  {
+    "representative": "$int_of_integerValue",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#int-of-integerValue",
+    "findings": []
+  },
+  {
+    "representative": "$nat_of_integerValue",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#nat-of-integerValue",
+    "findings": []
+  },
+  {
+    "representative": "$strip_prefix_rec",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#strip-prefix-rec",
+    "findings": []
+  },
+  {
+    "representative": "$strip_suffix_rec",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#strip-suffix-rec",
+    "findings": []
+  },
+  {
+    "representative": "$un_bnot",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#un-bnot",
+    "findings": []
+  },
+  {
+    "representative": "$un_minus",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#un-minus",
+    "findings": []
+  },
+  {
+    "representative": "$un_op",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#un-op",
+    "findings": []
+  },
+  {
+    "representative": "$write_value_field_from_bits_prime",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#write-value-field-from-bits-prime",
+    "findings": []
+  },
+  {
+    "representative": "$write_value_from_bits",
+    "reviewer": "maps",
+    "disposition": "accepted",
+    "evidence": "reviews/numeric-by-maps.md#write-value-from-bits",
+    "findings": []
+  }
+]

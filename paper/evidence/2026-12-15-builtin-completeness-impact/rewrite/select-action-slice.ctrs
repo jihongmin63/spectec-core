@@ -1,0 +1,211 @@
+set include BOOL off .
+
+(mod SPEC is
+  sorts AnnotationList ArrayValue Bcmp BoolV BoolValue ConstantInitializerIR DefaultValue EnumValue ErrorValue HeaderStackValue HeaderUnionValue HeaderValue InitializerIR IntV IntegerLiteral IntegerValue InvalidHeaderValue List ListValue MatchKindValue NatV ObjectReferenceValue Opt RecordValue SequenceValue SetValue StringLiteral StructValue TableActionReferenceIR TableActionsPropertyIR TableCustomPropertyIR TableDefaultActionPropertyIR TableEntriesPropertyIR TableKeysPropertyIR TableMatch TableMetadataEnumValue TableMetadataStructValue TableObjectProperty Text TupleValue Value Val .
+  subsorts AnnotationList ArrayValue Bcmp BoolV BoolValue ConstantInitializerIR DefaultValue EnumValue ErrorValue HeaderStackValue HeaderUnionValue HeaderValue InitializerIR IntV IntegerLiteral IntegerValue InvalidHeaderValue List ListValue MatchKindValue NatV ObjectReferenceValue Opt RecordValue SequenceValue SetValue StringLiteral StructValue TableActionReferenceIR TableActionsPropertyIR TableCustomPropertyIR TableDefaultActionPropertyIR TableEntriesPropertyIR TableKeysPropertyIR TableMatch TableMetadataEnumValue TableMetadataStructValue TableObjectProperty Text TupleValue Value < Val .
+  subsort ArrayValue < Value .
+  subsort BoolValue < Value .
+  subsort DefaultValue < Value .
+  subsort EnumValue < Value .
+  subsort ErrorValue < Value .
+  subsort HeaderStackValue < Value .
+  subsort HeaderUnionValue < Value .
+  subsort HeaderValue < Value .
+  subsort IntegerLiteral < IntegerValue .
+  subsort IntegerLiteral < Value .
+  subsort IntegerValue < Value .
+  subsort InvalidHeaderValue < Value .
+  subsort List < Text .
+  subsort ListValue < Value .
+  subsort MatchKindValue < Value .
+  subsort ObjectReferenceValue < Value .
+  subsort RecordValue < Value .
+  subsort SequenceValue < Value .
+  subsort SetValue < Value .
+  subsort StringLiteral < Value .
+  subsort StructValue < Value .
+  subsort TableMetadataEnumValue < Value .
+  subsort TableMetadataStructValue < Value .
+  subsort TupleValue < Value .
+
+  op $filter--tableCustomPropertyIR : List List -> List .
+  op $is-largest-priority-wins : TableCustomPropertyIR -> BoolV .
+  op $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870 : Val -> BoolV .
+  op $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR : Val -> List .
+  op $itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority : Val -> List .
+  op $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1- : Val -> List .
+  op $itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870- : Val Val -> List .
+  op $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted : Val -> List .
+  op $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted : Val -> List .
+  op $largest-priority-wins : TableObjectProperty -> BoolV .
+  op $rev- : Val -> Val .
+  op $rev--go : Val Val -> Val .
+  op $select-action : TableObjectProperty List -> TableActionReferenceIR .
+  op $sort- : Val -> Val .
+  op and : BoolV BoolV -> BoolV .
+  op bcompare : NatV NatV -> Bcmp .
+  op bcompare-cont : Bcmp NatV NatV -> Bcmp .
+  op bd0 : NatV -> NatV [ctor] .
+  op bd1 : NatV -> NatV [ctor] .
+  op beq-kind : -> Bcmp [ctor] .
+  op bgt-kind : -> Bcmp [ctor] .
+  op ble-of-cmp : Bcmp -> BoolV .
+  op bleq : NatV NatV -> BoolV .
+  op blt-kind : -> Bcmp [ctor] .
+  op bone : -> NatV [ctor] .
+  op bsucc : NatV -> NatV .
+  op bzero : -> NatV [ctor] .
+  op chr : NatV -> Val [ctor] .
+  op cons : Val List -> List [ctor] .
+  op eqg : Val Val -> BoolV .
+  op false : -> BoolV [ctor] .
+  op field-tableObjectProperty-CUSTOMS : TableObjectProperty -> List .
+  op field-tableObjectProperty-DEFAULT-ACTION : TableObjectProperty -> TableDefaultActionPropertyIR .
+  op isStuckHead : Val -> Val .
+  op len : Text -> NatV .
+  op leq : NatV NatV -> BoolV .
+  op match-cons : Val -> BoolV .
+  op match-tableCustomPropertyIR-CUSTOM-CONST--semi-4 : TableCustomPropertyIR -> BoolV .
+  op nil : -> List [ctor] .
+  op proj-variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4-2 : Val -> Text .
+  op some : Val -> Opt [ctor] .
+  op struct-tableObjectProperty : TableKeysPropertyIR TableActionsPropertyIR TableDefaultActionPropertyIR TableEntriesPropertyIR List -> TableObjectProperty [ctor] .
+  op subty-boolValue : Value -> BoolV .
+  op true : -> BoolV [ctor] .
+  op tuple : Val Val -> Val [ctor] .
+  op variant-arrayValue-ARRAY--lbrack---rbrack-1 : List -> ArrayValue [ctor] .
+  op variant-boolValue--B-1 : BoolV -> BoolValue [ctor] .
+  op variant-constantInitializerIR-eq---VALUE-1 : Value -> ConstantInitializerIR [ctor] .
+  op variant-defaultValue-DEFAULT-0 : -> DefaultValue [ctor] .
+  op variant-enumValue-dot-2 : Text Text -> EnumValue [ctor] .
+  op variant-enumValue-dot---dot-3 : Text Text Value -> EnumValue [ctor] .
+  op variant-errorValue-ERROR--dot-1 : Text -> ErrorValue [ctor] .
+  op variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2 : List NatV -> HeaderStackValue [ctor] .
+  op variant-headerUnionValue-HEADER-UNION--lbrace---rbrace-2 : Text List -> HeaderUnionValue [ctor] .
+  op variant-headerValue-HEADER--lbrace---semi---rbrace-3 : Text BoolV List -> HeaderValue [ctor] .
+  op variant-integerLiteral-D-1 : IntV -> IntegerLiteral [ctor] .
+  op variant-integerLiteral-S-2 : NatV IntV -> IntegerLiteral [ctor] .
+  op variant-integerLiteral-W-2 : NatV IntV -> IntegerLiteral [ctor] .
+  op variant-integerValue-dot--V-3 : NatV NatV IntV -> IntegerValue [ctor] .
+  op variant-invalidHeaderValue-lbrace-hash-rbrace-0 : -> InvalidHeaderValue [ctor] .
+  op variant-listValue-LIST--lbrack---rbrack-1 : List -> ListValue [ctor] .
+  op variant-matchKindValue-MATCH-KIND--dot-1 : Text -> MatchKindValue [ctor] .
+  op variant-objectReferenceValue-REF-1 : List -> ObjectReferenceValue [ctor] .
+  op variant-recordValue-RECORD--lbrace---comma---dot-dot-dot---rbrace-1 : List -> RecordValue [ctor] .
+  op variant-recordValue-RECORD--lbrace---rbrace-1 : List -> RecordValue [ctor] .
+  op variant-sequenceValue-SEQ--lparen---comma---dot-dot-dot---rparen-1 : List -> SequenceValue [ctor] .
+  op variant-sequenceValue-SEQ--lparen---rparen-1 : List -> SequenceValue [ctor] .
+  op variant-setValue-SET--lbrace---amp-amp-amp---rbrace-2 : Value Value -> SetValue [ctor] .
+  op variant-setValue-SET--lbrace---dot-dot---rbrace-2 : Value Value -> SetValue [ctor] .
+  op variant-setValue-SET--lbrace---dot-dot-dot---rbrace-0 : -> SetValue [ctor] .
+  op variant-setValue-SET--lbrace---lparen---rparen---rbrace-2 : List NatV -> SetValue [ctor] .
+  op variant-setValue-SET--lbrace---rbrace-1 : Value -> SetValue [ctor] .
+  op variant-stringLiteral---1 : Text -> StringLiteral [ctor] .
+  op variant-structValue-STRUCT--lbrace---rbrace-2 : Text List -> StructValue [ctor] .
+  op variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4 : AnnotationList Opt Text ConstantInitializerIR -> TableCustomPropertyIR [ctor] .
+  op variant-tableCustomPropertyIR-CUSTOM--semi-4 : AnnotationList Opt Text InitializerIR -> TableCustomPropertyIR [ctor] .
+  op variant-tableDefaultActionPropertyIR-DEFAULT-ACTION--eq---semi-3 : AnnotationList Opt TableActionReferenceIR -> TableDefaultActionPropertyIR [ctor] .
+  op variant-tableMatch-colon-2 : Opt TableActionReferenceIR -> TableMatch [ctor] .
+  op variant-tableMetadataEnumValue-TABLE-ENUM--dot-2 : Text Text -> TableMetadataEnumValue [ctor] .
+  op variant-tableMetadataStructValue-TABLE-STRUCT--lbrace--HIT--semi--MISS--semi--ACTION-RUN--semi---rbrace-4 : Text BoolValue BoolValue TableMetadataEnumValue -> TableMetadataStructValue [ctor] .
+  op variant-tupleValue-TUPLE--lparen---rparen-1 : List -> TupleValue [ctor] .
+
+  eq and(true, y:BoolV) = y:BoolV .
+  eq and(false, y:BoolV) = false .
+  eq leq(x:NatV, y:NatV) = bleq(x:NatV, y:NatV) .
+  eq bsucc(bzero) = bone .
+  eq bsucc(bone) = bd0(bone) .
+  eq bsucc(bd0(p:NatV)) = bd1(p:NatV) .
+  eq bsucc(bd1(p:NatV)) = bd0(bsucc(p:NatV)) .
+  eq bcompare(x:NatV, y:NatV) = bcompare-cont(beq-kind, x:NatV, y:NatV) .
+  eq bcompare-cont(r:Bcmp, bzero, bzero) = r:Bcmp .
+  eq bcompare-cont(r:Bcmp, bzero, bone) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bzero, bd0(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bzero, bd1(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bone) = r:Bcmp .
+  eq bcompare-cont(r:Bcmp, bone, bd0(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bd1(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bone) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bone) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bd0(q:NatV)) = bcompare-cont(r:Bcmp, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bd1(q:NatV)) = bcompare-cont(blt-kind, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bd0(q:NatV)) = bcompare-cont(bgt-kind, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bd1(q:NatV)) = bcompare-cont(r:Bcmp, p:NatV, q:NatV) .
+  eq ble-of-cmp(blt-kind) = true .
+  eq ble-of-cmp(beq-kind) = true .
+  eq ble-of-cmp(bgt-kind) = false .
+  eq bleq(x:NatV, y:NatV) = ble-of-cmp(bcompare(x:NatV, y:NatV)) .
+  eq len(nil) = bzero .
+  eq len(cons(x:Val, xs:List)) = bsucc(len(xs:List)) .
+  eq match-cons(cons(x:Val, xs:List)) = true .
+  eq match-cons(nil) = false .
+  eq subty-boolValue(variant-boolValue--B-1(x0:BoolV)) = true .
+  eq match-tableCustomPropertyIR-CUSTOM-CONST--semi-4(variant-tableCustomPropertyIR-CUSTOM--semi-4(x0:AnnotationList, x1:Opt, x2:Text, x3:InitializerIR)) = false .
+  eq match-tableCustomPropertyIR-CUSTOM-CONST--semi-4(variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4(x0:AnnotationList, x1:Opt, x2:Text, x3:ConstantInitializerIR)) = true .
+  eq field-tableObjectProperty-DEFAULT-ACTION(struct-tableObjectProperty(x0:TableKeysPropertyIR, x1:TableActionsPropertyIR, x2:TableDefaultActionPropertyIR, x3:TableEntriesPropertyIR, x4:List)) = x2:TableDefaultActionPropertyIR .
+  eq field-tableObjectProperty-CUSTOMS(struct-tableObjectProperty(x0:TableKeysPropertyIR, x1:TableActionsPropertyIR, x2:TableDefaultActionPropertyIR, x3:TableEntriesPropertyIR, x4:List)) = x4:List .
+  eq $itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870-(nil, nil) = nil .
+  eq $itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870-(cons(n-priority--hd:Val, n-priority--tl:List), cons(tuple(nat--hd:Val, tableActionReferenceIR--hd:Val), --rest1:List)) = cons(tuple(n-priority--hd:Val, tableActionReferenceIR--hd:Val), $itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870-(n-priority--tl:List, --rest1:List)) .
+  eq $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870(nil) = true .
+  eq $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870(cons(tuple(some(hoist-0:Val), tableActionReferenceIR--hd:Val), --rest0:List)) = $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870(--rest0:List) .
+  eq $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted(nil) = nil .
+  eq $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted(cons(tuple(n-priority-sorted--hd:Val, tableActionReferenceIR-sorted--hd:Val), --rest:List)) = cons(n-priority-sorted--hd:Val, $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted(--rest:List)) .
+  eq $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1-(nil) = nil .
+  eq $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1-(cons(tableCustomPropertyIR--hd:TableCustomPropertyIR, tableCustomPropertyIR--tl:List)) = cons($is-largest-priority-wins(tableCustomPropertyIR--hd:TableCustomPropertyIR), $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1-(tableCustomPropertyIR--tl:List)) .
+  eq $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(nil) = nil .
+  eq $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(cons(tuple(n-priority-sorted--hd:Val, tableActionReferenceIR-sorted--hd:Val), --rest:List)) = cons(tableActionReferenceIR-sorted--hd:Val, $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(--rest:List)) .
+  eq $itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(nil) = nil .
+  eq $itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(cons(tuple(some(n-priority:Val), tableActionReferenceIR--hd:Val), --rest0:List)) = cons(n-priority:Val, $itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(--rest0:List)) .
+  eq $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR(nil) = nil .
+  eq $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR(cons(variant-tableMatch-colon-2(nat:Opt, tableActionReferenceIR:TableActionReferenceIR), tableMatch--tl:List)) = cons(tuple(nat:Opt, tableActionReferenceIR:TableActionReferenceIR), $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR(tableMatch--tl:List)) .
+  eq subty-boolValue(variant-errorValue-ERROR--dot-1(x0:Text)) = false .
+  eq subty-boolValue(variant-matchKindValue-MATCH-KIND--dot-1(x0:Text)) = false .
+  eq subty-boolValue(variant-stringLiteral---1(x0:Text)) = false .
+  eq subty-boolValue(variant-integerLiteral-D-1(x0:IntV)) = false .
+  eq subty-boolValue(variant-integerLiteral-W-2(x0:NatV, x1:IntV)) = false .
+  eq subty-boolValue(variant-integerLiteral-S-2(x0:NatV, x1:IntV)) = false .
+  eq subty-boolValue(variant-integerValue-dot--V-3(x0:NatV, x1:NatV, x2:IntV)) = false .
+  eq subty-boolValue(variant-listValue-LIST--lbrack---rbrack-1(x0:List)) = false .
+  eq subty-boolValue(variant-tupleValue-TUPLE--lparen---rparen-1(x0:List)) = false .
+  eq subty-boolValue(variant-arrayValue-ARRAY--lbrack---rbrack-1(x0:List)) = false .
+  eq subty-boolValue(variant-headerStackValue-HEADER-STACK--lbrack---lparen---rparen---rbrack-2(x0:List, x1:NatV)) = false .
+  eq subty-boolValue(variant-structValue-STRUCT--lbrace---rbrace-2(x0:Text, x1:List)) = false .
+  eq subty-boolValue(variant-headerValue-HEADER--lbrace---semi---rbrace-3(x0:Text, x1:BoolV, x2:List)) = false .
+  eq subty-boolValue(variant-headerUnionValue-HEADER-UNION--lbrace---rbrace-2(x0:Text, x1:List)) = false .
+  eq subty-boolValue(variant-enumValue-dot-2(x0:Text, x1:Text)) = false .
+  eq subty-boolValue(variant-enumValue-dot---dot-3(x0:Text, x1:Text, x2:Value)) = false .
+  eq subty-boolValue(variant-objectReferenceValue-REF-1(x0:List)) = false .
+  eq subty-boolValue(variant-defaultValue-DEFAULT-0) = false .
+  eq subty-boolValue(variant-invalidHeaderValue-lbrace-hash-rbrace-0) = false .
+  eq subty-boolValue(variant-sequenceValue-SEQ--lparen---rparen-1(x0:List)) = false .
+  eq subty-boolValue(variant-sequenceValue-SEQ--lparen---comma---dot-dot-dot---rparen-1(x0:List)) = false .
+  eq subty-boolValue(variant-recordValue-RECORD--lbrace---rbrace-1(x0:List)) = false .
+  eq subty-boolValue(variant-recordValue-RECORD--lbrace---comma---dot-dot-dot---rbrace-1(x0:List)) = false .
+  eq subty-boolValue(variant-setValue-SET--lbrace---rbrace-1(x0:Value)) = false .
+  eq subty-boolValue(variant-setValue-SET--lbrace---lparen---rparen---rbrace-2(x0:List, x1:NatV)) = false .
+  eq subty-boolValue(variant-setValue-SET--lbrace---amp-amp-amp---rbrace-2(x0:Value, x1:Value)) = false .
+  eq subty-boolValue(variant-setValue-SET--lbrace---dot-dot---rbrace-2(x0:Value, x1:Value)) = false .
+  eq subty-boolValue(variant-setValue-SET--lbrace---dot-dot-dot---rbrace-0) = false .
+  eq subty-boolValue(variant-tableMetadataEnumValue-TABLE-ENUM--dot-2(x0:Text, x1:Text)) = false .
+  eq subty-boolValue(variant-tableMetadataStructValue-TABLE-STRUCT--lbrace--HIT--semi--MISS--semi--ACTION-RUN--semi---rbrace-4(x0:Text, x1:BoolValue, x2:BoolValue, x3:TableMetadataEnumValue)) = false .
+  eq $rev-(xs:Val) = $rev--go(xs:Val, nil) .
+  eq $rev--go(nil, a:Val) = a:Val .
+  eq $rev--go(cons(x:Val, xs:List), a:List) = $rev--go(xs:List, cons(x:Val, a:List)) .
+  eq $filter--tableCustomPropertyIR(nil, nil) = nil .
+  ceq $filter--tableCustomPropertyIR(cons(X-h:TableCustomPropertyIR, X-t:List), cons(b-h:BoolV, b-t:List)) = cons(X-h:TableCustomPropertyIR, $filter--tableCustomPropertyIR(X-t:List, b-t:List)) if b-h:BoolV = true .
+  ceq $filter--tableCustomPropertyIR(cons(X-h:TableCustomPropertyIR, X-t:List), cons(b-h:BoolV, b-t:List)) = $filter--tableCustomPropertyIR(X-t:List, b-t:List) if b-h:BoolV = false .
+  ceq $largest-priority-wins(TBL:TableObjectProperty) = b:BoolV if tableCustomPropertyIR:List := field-tableObjectProperty-CUSTOMS(TBL:TableObjectProperty) /\ tableCustomPropertyIR-prime-prime:List := $filter--tableCustomPropertyIR(tableCustomPropertyIR:List, $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1-(tableCustomPropertyIR:List)) /\ len(tableCustomPropertyIR-prime-prime:List) = bone /\ cons(tableCustomPropertyIR-prime:TableCustomPropertyIR, nil) := tableCustomPropertyIR-prime-prime:List /\ match-tableCustomPropertyIR-CUSTOM-CONST--semi-4(tableCustomPropertyIR-prime:TableCustomPropertyIR) = true /\ variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4(-annotationList:AnnotationList, -constOptIR:Opt, -nameIR:Text, variant-constantInitializerIR-eq---VALUE-1(value:Value)) := tableCustomPropertyIR-prime:TableCustomPropertyIR /\ subty-boolValue(value:Value) = true /\ variant-boolValue--B-1(b:BoolV) := value:Value .
+  ceq $largest-priority-wins(TBL:TableObjectProperty) = true if tableCustomPropertyIR:List := field-tableObjectProperty-CUSTOMS(TBL:TableObjectProperty) /\ $filter--tableCustomPropertyIR(tableCustomPropertyIR:List, $itermap-dollar-is-largest-priority-wins-lparen-t-1e9ee3c3-list-1-(tableCustomPropertyIR:List)) = nil .
+  ceq $is-largest-priority-wins(tableCustomPropertyIR:TableCustomPropertyIR) = true if match-tableCustomPropertyIR-CUSTOM-CONST--semi-4(tableCustomPropertyIR:TableCustomPropertyIR) = true /\ variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4(-annotationList:AnnotationList, -constOptIR:Opt, cons(chr(bd0(bd0(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd0(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd0(bd0(bd1(bone))))))), cons(chr(bd1(bd0(bd1(bd0(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd0(bd0(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd1(bd0(bone))))))), cons(chr(bd0(bd0(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd0(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd1(bd0(bone))))))), cons(chr(bd1(bd1(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd0(bd0(bd1(bd1(bone))))))), nil))))))))))))))))))))), -constantInitializerIR:ConstantInitializerIR) := tableCustomPropertyIR:TableCustomPropertyIR .
+  ceq $is-largest-priority-wins(-tableCustomPropertyIR:TableCustomPropertyIR) = false if and(match-tableCustomPropertyIR-CUSTOM-CONST--semi-4(-tableCustomPropertyIR:TableCustomPropertyIR), eqg(proj-variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4-2(-tableCustomPropertyIR:TableCustomPropertyIR), cons(chr(bd0(bd0(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd0(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd0(bd0(bd1(bone))))))), cons(chr(bd1(bd0(bd1(bd0(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd0(bd0(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd1(bd0(bone))))))), cons(chr(bd0(bd0(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd0(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd0(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd1(bd1(bone))))))), cons(chr(bd1(bd1(bd1(bd1(bd1(bd0(bone))))))), cons(chr(bd1(bd1(bd1(bd0(bd1(bd1(bone))))))), cons(chr(bd1(bd0(bd0(bd1(bd0(bd1(bone))))))), cons(chr(bd0(bd1(bd1(bd1(bd0(bd1(bone))))))), cons(chr(bd1(bd1(bd0(bd0(bd1(bd1(bone))))))), nil))))))))))))))))))))))) = false .
+  ceq $select-action(TBL:TableObjectProperty, nil) = tableActionReferenceIR:TableActionReferenceIR if variant-tableDefaultActionPropertyIR-DEFAULT-ACTION--eq---semi-3(-annotationList:AnnotationList, -constOptIR:Opt, tableActionReferenceIR:TableActionReferenceIR) := field-tableObjectProperty-DEFAULT-ACTION(TBL:TableObjectProperty) .
+  ceq $select-action(TBL:TableObjectProperty, tableMatch-prime:List) = tableActionReferenceIR:TableActionReferenceIR if len(tableMatch-prime:List) = bone /\ cons(variant-tableMatch-colon-2(-nat:Opt, tableActionReferenceIR:TableActionReferenceIR), nil) := tableMatch-prime:List .
+  ceq $select-action(TBL:TableObjectProperty, tableMatch:List) = tableActionReferenceIR-h:TableActionReferenceIR if leq(len(tableMatch:List), bone) = false /\ iterbind-0:List := $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR(tableMatch:List) /\ isStuckHead($itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(iterbind-0:List)) = false /\ $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870(iterbind-0:List) = true /\ iterbind-1:Val := $sort-($itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870-($itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(iterbind-0:List), iterbind-0:List)) /\ isStuckHead($iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(iterbind-1:Val)) = false /\ isStuckHead($iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted(iterbind-1:Val)) = false /\ $largest-priority-wins(TBL:TableObjectProperty) = true /\ tableActionReferenceIR-prime:Val := $rev-($iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(iterbind-1:Val)) /\ match-cons(tableActionReferenceIR-prime:Val) = true /\ cons(tableActionReferenceIR-h:TableActionReferenceIR, -tableActionReferenceIR:List) := tableActionReferenceIR-prime:Val .
+  ceq $select-action(TBL:TableObjectProperty, tableMatch:List) = tableActionReferenceIR-h:TableActionReferenceIR if leq(len(tableMatch:List), bone) = false /\ iterbind-0:List := $itercollect-let-nat-quest-lbrace-nat-lt-minus-nat-qu-7048a06d-list-1-nat-tableActionReferenceIR(tableMatch:List) /\ isStuckHead($itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(iterbind-0:List)) = false /\ $iterall-if-nat-quest-lbrace-nat-lt-minus-nat-que-8f182ec1-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870(iterbind-0:List) = true /\ iterbind-1:Val := $sort-($itermap-lparen-n-priority-comma-tableActionRefer-2edad635-list-2-b-flparen-nat-comma-tableActionReferenceIR--4f6a1870-($itercollect-let-quest-lparen-n-priority-rparen-eq-na-0b755844-list-1-flparen-nat-comma-tableActionReferenceIR--4f6a1870-n-priority(iterbind-0:List), iterbind-0:List)) /\ isStuckHead($iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(iterbind-1:Val)) = false /\ isStuckHead($iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-n-priority-sorted(iterbind-1:Val)) = false /\ $largest-priority-wins(TBL:TableObjectProperty) = false /\ tableActionReferenceIR-prime:List := $iterproj-lparen-n-priority-sorted-comma-tableActi-b011227d-list-tableActionReferenceIR-sorted(iterbind-1:Val) /\ match-cons(tableActionReferenceIR-prime:List) = true /\ cons(tableActionReferenceIR-h:TableActionReferenceIR, -tableActionReferenceIR:List) := tableActionReferenceIR-prime:List .
+  eq eqg(x:Val, x:Val) = true .
+  eq proj-variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4-2(variant-tableCustomPropertyIR-CUSTOM-CONST--semi-4(x0:AnnotationList, x1:Opt, x2:Text, x3:ConstantInitializerIR)) = x2:Text .
+endm)
+

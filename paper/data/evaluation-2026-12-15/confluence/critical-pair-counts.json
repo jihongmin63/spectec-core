@@ -1,0 +1,476 @@
+{
+  "counts": {
+    "jobs": 93,
+    "with_pending_pairs": 93,
+    "pairs": 303
+  },
+  "source": "../inputs/crc-pending-pairs.tsv",
+  "source_sha256": "4acaca42b88ac84f97a92832b5ceb47d799575001690bb642c3efe7a90b75d37",
+  "jobs": [
+    {
+      "representative": "$add_callableDef_overload_t",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$add_constructorDef_t",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$add_constructorDefs_t",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$add_typeDef_t",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$add_typeDefs_t",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$add_var_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$add_var_i",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$add_vars_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$add_vars_i",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$bin_band",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_bor",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_bxor",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_concat",
+      "members": 1,
+      "pending_pairs": 9
+    },
+    {
+      "representative": "$bin_div",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_ge",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$bin_gt",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$bin_le",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$bin_lt",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$bin_minus",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_mod",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_mul",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_plus",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$bin_satminus",
+      "members": 1,
+      "pending_pairs": 9
+    },
+    {
+      "representative": "$bin_satplus",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$callable_externMethod",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$exit_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$exit_i",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$exit_t",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$expression_as_lvalue",
+      "members": 1,
+      "pending_pairs": 6
+    },
+    {
+      "representative": "$extend_map_typeId_typeIR",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_action",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_action_prime",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_callableDef_non_overload_i",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$find_callableDef_non_overloaded_t",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$find_name_annotation_opt",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_non_overloaded_callableDef",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_non_overloaded_callableTypeDefIR",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_non_overloaded_externMethodTypeDefIR",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_objectState_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_store",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_typeDef_t",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_type_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$find_var_e",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$find_var_i",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$find_var_t",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$find_var_value_t",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$get_tableEntryPriority",
+      "members": 1,
+      "pending_pairs": 6
+    },
+    {
+      "representative": "$init_",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$int_of_integerValue",
+      "members": 1,
+      "pending_pairs": 4
+    },
+    {
+      "representative": "$is_singleton_list_expression",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$join_text",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$joins_ctk",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$largest_priority_wins",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_errorDeclarationIR",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$lift_matchKindDeclarationIR",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$lift_nameListIR_as_nonTypeNameList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_nameTypeIR",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_namedValueListIR",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_prefixedNameIR_as_prefixedTypeName",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_referenceExpressionIR",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_typeParameterIR",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$lift_typeParameterListIR",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$lvalue_as_expression",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$modulo_42",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$name_annotation_opt",
+      "members": 1,
+      "pending_pairs": 3
+    },
+    {
+      "representative": "$nat_of_integerValue",
+      "members": 1,
+      "pending_pairs": 5
+    },
+    {
+      "representative": "$partition_parameterListIR",
+      "members": 1,
+      "pending_pairs": 9
+    },
+    {
+      "representative": "$resolve_constraint",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$select_action",
+      "members": 1,
+      "pending_pairs": 2
+    },
+    {
+      "representative": "$set_priorities_of_tableEntryListIR",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$set_priorities_of_tableEntryListIR_prime",
+      "members": 1,
+      "pending_pairs": 6
+    },
+    {
+      "representative": "$split_dataplane_parameters",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$split_externConstructorOrMethodPrototypeList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$typedLvalueIR_as_typedExpressionIR",
+      "members": 1,
+      "pending_pairs": 6
+    },
+    {
+      "representative": "$un_minus",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$un_op",
+      "members": 1,
+      "pending_pairs": 8
+    },
+    {
+      "representative": "$unflatten_argumentList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_argumentListNonEmpty",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_namedExpressionList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_nonEmptyParameterList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_parameterList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_simpleKeysetExpressionList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_typeParameterList",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$unflatten_typeParameterListOpt",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$update_objectState_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$update_object_unqualified_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$update_var_e",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "$write_value_field_from_bits_prime",
+      "members": 4,
+      "pending_pairs": 10
+    },
+    {
+      "representative": "$write_value_from_bits",
+      "members": 1,
+      "pending_pairs": 11
+    },
+    {
+      "representative": "ConstDecl_eval",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "ConstDecl_inst",
+      "members": 1,
+      "pending_pairs": 1
+    },
+    {
+      "representative": "SwitchLabel_table_ok",
+      "members": 1,
+      "pending_pairs": 10
+    }
+  ]
+}

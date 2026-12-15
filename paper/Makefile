@@ -11,6 +11,7 @@ all: figures
 figures:
 	python3 scripts/render_verification_figures.py
 	python3 scripts/render_confluence_figures.py
+	python3 scripts/summarize_evaluation_scope.py
 
 watch:
 	$(LATEXMK) $(LATEX_FLAGS) -pvc -view=none main.tex

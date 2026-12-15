@@ -1,0 +1,21 @@
+{
+  "cutoff": "2026-12-14T23:19:29+09:00",
+  "state": "complete",
+  "recorded_rows": 6120,
+  "planned_rows": 6120,
+  "checker_limit_seconds": 1800,
+  "memory_limit_bytes": 34359738368,
+  "definitions_sha256": "c8b87ac4aaf57ab3f3d182a683cdc9e1352dedf736fd62752b7356d476f99531",
+  "results_sha256": "9acec9fee2cb999b6fa338ac1046fc7c89188ee5ce135a5ced77adff317c3da5",
+  "raw_results_sha256": "24b701a66b51739717d58e059aa4ed9371e8c9d5324b57b044977cbf6edcdbae",
+  "spec_sha256": "3e599321e56fa561eaf3a1c6b72f3a5f20a726ed5cc92bc7de80f73303f5498d",
+  "provenance": "../inputs/sources.json",
+  "translator_revision": "69145b19",
+  "source_commit": "a67b6f905aa099e7d6ab83468e01d17876413d31",
+  "changed_pairs": 672,
+  "in_scope_changed_pairs": 90,
+  "completed_repair_pairs": 1,
+  "pending_repair_pairs": 13,
+  "natt_note": "Part A: source build e007995e; original binary da1e2caa. All 67 verdicts agree.",
+  "reporting_rule": "MEMORY_LIMIT for peak RSS >= 32 GiB or a recorded memory-monitor cancellation; raw verdicts retained."
+}

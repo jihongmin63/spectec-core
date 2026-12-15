@@ -1,0 +1,1095 @@
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$init_objectState",
+  "source_root_count": 37,
+  "direct_count": 1,
+  "transitive_count": 36,
+  "termination_868_count": 34,
+  "termination_by_kind": {
+    "relation": 34
+  },
+  "confluence_868_member_count": 34,
+  "confluence_766_representative_count": 5,
+  "source_audit_398_member_count": 0,
+  "source_audit_394_representative_count": 0,
+  "exclusion_reasons": {
+    "evaluation_scope:static": 3
+  },
+  "roots": [
+    {
+      "symbol": "Constructor_call",
+      "measurement_symbol": "Constructor_call",
+      "kind": "relation",
+      "distance": 1,
+      "dependency": "direct",
+      "path": [
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:127",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:86",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:144",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:198",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:252"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "DirectApplicationStmt_inst",
+      "measurement_symbol": "DirectApplicationStmt_inst",
+      "kind": "relation",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:37",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:26"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Expr_inst",
+      "measurement_symbol": "Expr_inst",
+      "kind": "relation",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:290",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:17",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:22",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:25",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:32",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:38",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:44",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:53",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:60",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:65",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:71",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:76",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:88",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:95",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:106",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:117",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:126",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:131",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:143",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:148",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:160",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:172",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:179",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:192",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:199",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:206",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:213",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:226",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:236",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:246",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:263",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:270",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:283",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:310",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:317",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:326",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:339",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:351"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Extern_init",
+      "measurement_symbol": "Extern_init",
+      "kind": "relation",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "Extern_init",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/9-arch/9.0-eval-arch.spectec:45",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/9-arch/9.0-eval-arch.spectec:35"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Extern_init",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "InstDecl_inst",
+      "measurement_symbol": "InstDecl_inst",
+      "kind": "relation",
+      "distance": 2,
+      "dependency": "transitive",
+      "path": [
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:110",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:100",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:140"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Argument_inst",
+      "measurement_symbol": "Argument_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:10",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:8",
+        "spectec/specs/p4/7-instantiation/7.05-inst-argument.spectec:12"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ControlLocalDecl_inst",
+      "measurement_symbol": "ControlLocalDecl_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "ControlLocalDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:20",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:9",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:17",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:26",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:32",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:43",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:71"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_arg_inst_default",
+      "measurement_symbol": "Copy_in_arg_inst_default",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "Copy_in_arg_inst_default",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:42",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:36",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:47"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Decl_inst",
+      "measurement_symbol": "Decl_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:170",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:16",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:167",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:193",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:210",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:218",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:228",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:240",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:296",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:319",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:355",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:377",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:404",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:417",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:437",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:453",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:469",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:490",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:497",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:516",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:539",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:552",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:569",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:586"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Decl_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "EBPF_init_packet_in",
+      "measurement_symbol": "EBPF_init_packet_in",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "EBPF_init_packet_in",
+        "Extern_init",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/9-arch/9.B-ebpf.spectec:31",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/9-arch/9.B-ebpf.spectec:28"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "EBPF_init_packet_in",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Exprs_inst",
+      "measurement_symbol": "Exprs_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "Exprs_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:368",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:362",
+        "spectec/specs/p4/7-instantiation/7.04-inst-expression.spectec:365"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ObjectDecl_inst",
+      "measurement_symbol": "ObjectDecl_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "ObjectDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:75",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:67",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:72"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserLocalDecl_inst",
+      "measurement_symbol": "ParserLocalDecl_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "ParserLocalDecl_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:39",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:9",
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:17",
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:26",
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:34"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserStmt_inst",
+      "measurement_symbol": "ParserStmt_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:41",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:9",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:18",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:27",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:38",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:49",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:65",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:72"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Stmt_inst",
+      "measurement_symbol": "Stmt_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:61",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:9",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:14",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:19",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:58",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:69",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:74",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:80",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:97",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:104",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:124",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:143",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:153",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:166",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:171",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:225"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "TableProperty_inst",
+      "measurement_symbol": "TableProperty_inst",
+      "kind": "relation",
+      "distance": 3,
+      "dependency": "transitive",
+      "path": [
+        "TableProperty_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:132",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:101",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:106",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:115",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:120",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:127",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:136"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "BlockElementStmt_inst",
+      "measurement_symbol": "BlockElementStmt_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:258",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:245",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:251",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:255"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ControlLocalDecls_inst",
+      "measurement_symbol": "ControlLocalDecls_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "ControlLocalDecls_inst",
+        "ControlLocalDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:115",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:109",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:112",
+        "spectec/specs/p4/7-instantiation/7.10.2-inst-control-declaration.spectec:122"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_arg_inst",
+      "measurement_symbol": "Copy_in_arg_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "Copy_in_arg_inst",
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:10",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:5"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_inst_default",
+      "measurement_symbol": "Copy_in_inst_default",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "Copy_in_inst_default",
+        "Copy_in_arg_inst_default",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:65",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:56",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:61"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Decls_inst",
+      "measurement_symbol": "Decls_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:613",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:607",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:610"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Decls_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ObjectDecls_inst",
+      "measurement_symbol": "ObjectDecls_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "ObjectDecls_inst",
+        "ObjectDecl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:93",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:87",
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:90"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlockElementStmt_inst",
+      "measurement_symbol": "ParserBlockElementStmt_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:112",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:99",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:105",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:109"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserLocalDecls_inst",
+      "measurement_symbol": "ParserLocalDecls_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "ParserLocalDecls_inst",
+        "ParserLocalDecl_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:69",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:62",
+        "spectec/specs/p4/7-instantiation/7.09.3-parser-declaration.spectec:65"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "SwitchCase_inst",
+      "measurement_symbol": "SwitchCase_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "SwitchCase_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:194",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:191",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:197"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "TableProperties_inst",
+      "measurement_symbol": "TableProperties_inst",
+      "kind": "relation",
+      "distance": 4,
+      "dependency": "transitive",
+      "path": [
+        "TableProperties_inst",
+        "TableProperty_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:156",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:150",
+        "spectec/specs/p4/7-instantiation/7.10.1-inst-control-table.spectec:153"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "BlockElementStmtList_inst",
+      "measurement_symbol": "BlockElementStmtList_inst",
+      "kind": "relation",
+      "distance": 5,
+      "dependency": "transitive",
+      "path": [
+        "BlockElementStmtList_inst",
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:274",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:267",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:270"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Copy_in_inst",
+      "measurement_symbol": "Copy_in_inst",
+      "kind": "relation",
+      "distance": 5,
+      "dependency": "transitive",
+      "path": [
+        "Copy_in_inst",
+        "Copy_in_arg_inst",
+        "Argument_inst",
+        "Expr_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:25",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:16",
+        "spectec/specs/p4/7-instantiation/7.11.2-inst-constructor-call.spectec:21"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlockElementStmtList_inst",
+      "measurement_symbol": "ParserBlockElementStmtList_inst",
+      "kind": "relation",
+      "distance": 5,
+      "dependency": "transitive",
+      "path": [
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:128",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:121",
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:124"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Program_inst",
+      "measurement_symbol": "Program_inst",
+      "kind": "relation",
+      "distance": 5,
+      "dependency": "transitive",
+      "path": [
+        "Program_inst",
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:628",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:621"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "SwitchCases_inst",
+      "measurement_symbol": "SwitchCases_inst",
+      "kind": "relation",
+      "distance": 5,
+      "dependency": "transitive",
+      "path": [
+        "SwitchCases_inst",
+        "SwitchCase_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:219",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:213",
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:216"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Block_inst",
+      "measurement_symbol": "Block_inst",
+      "kind": "relation",
+      "distance": 6,
+      "dependency": "transitive",
+      "path": [
+        "Block_inst",
+        "BlockElementStmtList_inst",
+        "BlockElementStmt_inst",
+        "Stmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:291",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.06-inst-statement.spectec:288"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserBlock_inst",
+      "measurement_symbol": "ParserBlock_inst",
+      "kind": "relation",
+      "distance": 6,
+      "dependency": "transitive",
+      "path": [
+        "ParserBlock_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:146",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.1-inst-parser-statement.spectec:143"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "ParserState_inst",
+      "measurement_symbol": "ParserState_inst",
+      "kind": "relation",
+      "distance": 6,
+      "dependency": "transitive",
+      "path": [
+        "ParserState_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:17",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:9"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    },
+    {
+      "symbol": "Program_init",
+      "measurement_symbol": "Program_init",
+      "kind": "relation",
+      "distance": 6,
+      "dependency": "transitive",
+      "path": [
+        "Program_init",
+        "Program_inst",
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/9-arch/9.0-eval-arch.spectec:66",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/9-arch/9.0-eval-arch.spectec:64"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "EBPF_init",
+      "measurement_symbol": "EBPF_init",
+      "kind": "relation",
+      "distance": 7,
+      "dependency": "transitive",
+      "path": [
+        "EBPF_init",
+        "Program_init",
+        "Program_inst",
+        "Decls_inst",
+        "Decl_inst",
+        "InstDecl_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/9-arch/9.B-ebpf.spectec:16",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/9-arch/9.B-ebpf.spectec:12"
+      ],
+      "termination_868": false,
+      "confluence_868_member": false,
+      "confluence_representative": null,
+      "confluence_verdict": null,
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": "evaluation_scope:static"
+    },
+    {
+      "symbol": "ParserStates_inst",
+      "measurement_symbol": "ParserStates_inst",
+      "kind": "relation",
+      "distance": 7,
+      "dependency": "transitive",
+      "path": [
+        "ParserStates_inst",
+        "ParserState_inst",
+        "ParserBlockElementStmtList_inst",
+        "ParserBlockElementStmt_inst",
+        "ParserStmt_inst",
+        "DirectApplicationStmt_inst",
+        "Constructor_call",
+        "$init_objectState"
+      ],
+      "edge_source": "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:41",
+      "edge_form": "labelled_relation",
+      "definition_refs": [
+        "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:35",
+        "spectec/specs/p4/7-instantiation/7.09.2-inst-parser-state.spectec:38"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "Argument_inst",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "latexmk",
+    "-pdf",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-outdir=build",
+    "main.tex"
+  ],
+  "cwd": "/root/spectec-core/paper",
+  "started_utc": "2026-12-15T05:00:55.115790+00:00",
+  "state": "finished",
+  "exit_code": 0,
+  "finished_utc": "2026-12-15T05:01:03.167885+00:00",
+  "pdf": "paper/build/main.pdf",
+  "pdf_sha256": "e778d041b877ec7963f58949b35a655d43f41f7c0570157db4323d5cf1c45654"
+}

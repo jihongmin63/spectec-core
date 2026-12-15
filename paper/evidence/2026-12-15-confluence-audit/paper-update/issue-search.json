@@ -1,0 +1,30 @@
+{
+  "queried_at": "2026-12-15T04:28:48.906732+00:00",
+  "repository": "kaist-plrg/p4-spectec",
+  "command": [
+    "gh",
+    "issue",
+    "list",
+    "--repo",
+    "kaist-plrg/p4-spectec",
+    "--state",
+    "all",
+    "--limit",
+    "1000",
+    "--json",
+    "number,title,body,url,state,createdAt,updatedAt"
+  ],
+  "issues_read": 201,
+  "candidate_count": 5,
+  "exact_symbol_matches": [
+    480
+  ],
+  "note": "All-state issue titles/bodies; comments queried separately.",
+  "exact_issue": 480,
+  "exact_issue_state": "CLOSED",
+  "closed_at": "2026-11-24T08:36:07Z",
+  "comment_search_matches": [
+    480
+  ],
+  "attribution": "Issue #480 was authored by KunJeong. The user clarified that this is not their discovery. The paper attributes the prior report to KunJeong and describes this audit as a reproduction."
+}

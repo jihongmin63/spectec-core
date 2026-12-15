@@ -1,0 +1,891 @@
+[
+  {
+    "representative": "$bin_band",
+    "members": [
+      {
+        "symbol": "$bin_band",
+        "source_symbol": "$bin_band",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:494",
+        "definition_starts": [
+          494,
+          496
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_band",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_band",
+        "$bitstr_to_int"
+      ],
+      "$band": [
+        "$bin_band",
+        "$band"
+      ]
+    },
+    "reachable_symbols": [
+      "$band",
+      "$bin_band",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_bor",
+    "members": [
+      {
+        "symbol": "$bin_bor",
+        "source_symbol": "$bin_bor",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:524",
+        "definition_starts": [
+          524,
+          526
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_bor",
+        "$int_to_bitstr"
+      ],
+      "$bor": [
+        "$bin_bor",
+        "$bor"
+      ],
+      "$bitstr_to_int": [
+        "$bin_bor",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_bor",
+      "$bitstr_to_int",
+      "$bor",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_bxor",
+    "members": [
+      {
+        "symbol": "$bin_bxor",
+        "source_symbol": "$bin_bxor",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:509",
+        "definition_starts": [
+          509,
+          511
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_bxor",
+        "$int_to_bitstr"
+      ],
+      "$bxor": [
+        "$bin_bxor",
+        "$bxor"
+      ],
+      "$bitstr_to_int": [
+        "$bin_bxor",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_bxor",
+      "$bitstr_to_int",
+      "$bxor",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_concat",
+    "members": [
+      {
+        "symbol": "$bin_concat",
+        "source_symbol": "$bin_concat",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:539",
+        "definition_starts": [
+          539,
+          540,
+          545,
+          550,
+          556
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$shl": [
+        "$bin_concat",
+        "$shl"
+      ],
+      "$int_to_bitstr": [
+        "$bin_concat",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_concat",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_concat",
+      "$bitstr_to_int",
+      "$int_to_bitstr",
+      "$shl"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "String concatenation and the four W/S width-tag combinations have disjoint heads; each width case computes one shifted payload and one combined width. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_div",
+    "members": [
+      {
+        "symbol": "$bin_div",
+        "source_symbol": "$bin_div",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:218",
+        "definition_starts": [
+          218,
+          219
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_div",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_div",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_div",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_ge",
+    "members": [
+      {
+        "symbol": "$bin_ge",
+        "source_symbol": "$bin_ge",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:350",
+        "definition_starts": [
+          350,
+          351,
+          352
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$bin_ge",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_ge",
+      "$bitstr_to_int"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_gt",
+    "members": [
+      {
+        "symbol": "$bin_gt",
+        "source_symbol": "$bin_gt",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:380",
+        "definition_starts": [
+          380,
+          381,
+          382
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$bin_gt",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_gt",
+      "$bitstr_to_int"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_le",
+    "members": [
+      {
+        "symbol": "$bin_le",
+        "source_symbol": "$bin_le",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:335",
+        "definition_starts": [
+          335,
+          336,
+          337
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$bin_le",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_le",
+      "$bitstr_to_int"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_lt",
+    "members": [
+      {
+        "symbol": "$bin_lt",
+        "source_symbol": "$bin_lt",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:365",
+        "definition_starts": [
+          365,
+          366,
+          367
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$bin_lt",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_lt",
+      "$bitstr_to_int"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_minus",
+    "members": [
+      {
+        "symbol": "$bin_minus",
+        "source_symbol": "$bin_minus",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:152",
+        "definition_starts": [
+          152,
+          153,
+          157
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_minus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_minus",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_minus",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_mod",
+    "members": [
+      {
+        "symbol": "$bin_mod",
+        "source_symbol": "$bin_mod",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:232",
+        "definition_starts": [
+          232,
+          233
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_mod",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_mod",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_mod",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_mul",
+    "members": [
+      {
+        "symbol": "$bin_mul",
+        "source_symbol": "$bin_mul",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:200",
+        "definition_starts": [
+          200,
+          201,
+          205
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_mul",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_mul",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_mul",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_plus",
+    "members": [
+      {
+        "symbol": "$bin_plus",
+        "source_symbol": "$bin_plus",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:103",
+        "definition_starts": [
+          103,
+          104,
+          108
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$bin_plus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_plus",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_plus",
+      "$bitstr_to_int",
+      "$int_to_bitstr"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_satminus",
+    "members": [
+      {
+        "symbol": "$bin_satminus",
+        "source_symbol": "$bin_satminus",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:170",
+        "definition_starts": [
+          170,
+          173,
+          182
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$pow2": [
+        "$bin_satminus",
+        "$pow2"
+      ],
+      "$int_to_bitstr": [
+        "$bin_satminus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_satminus",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_satminus",
+      "$bitstr_to_int",
+      "$int_to_bitstr",
+      "$ite",
+      "$pow2"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$bin_satplus",
+    "members": [
+      {
+        "symbol": "$bin_satplus",
+        "source_symbol": "$bin_satplus",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:121",
+        "definition_starts": [
+          121,
+          125,
+          134
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$pow2": [
+        "$bin_satplus",
+        "$pow2"
+      ],
+      "$int_to_bitstr": [
+        "$bin_satplus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$bin_satplus",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bin_satplus",
+      "$bitstr_to_int",
+      "$int_to_bitstr",
+      "$ite",
+      "$pow2"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$int_of_integerValue",
+    "members": [
+      {
+        "symbol": "$int_of_integerValue",
+        "source_symbol": "$int_of_integerValue",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:36",
+        "definition_starts": [
+          36,
+          37,
+          38,
+          39
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$int_of_integerValue",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bitstr_to_int",
+      "$int_of_integerValue"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The D, S, W and V integer-value constructors are distinct. Each branch either projects its stored integer or applies bitstr_to_int once; assuming that builtin is functional, a single input cannot choose different integer results. Local head/premise analysis does not complete a source result uniqueness proof because $bitstr_to_int is a builtin declaration with no source rule proof in this batch."
+  },
+  {
+    "representative": "$nat_of_integerValue",
+    "members": [
+      {
+        "symbol": "$nat_of_integerValue",
+        "source_symbol": "$nat_of_integerValue",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:44",
+        "definition_starts": [
+          44,
+          46
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$bitstr_to_int": [
+        "$nat_of_integerValue",
+        "$int_of_integerValue",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bitstr_to_int",
+      "$int_of_integerValue",
+      "$nat_of_integerValue"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "If int_of_integerValue yields a natural, the first clause returns that unique n; otherwise returns absent. The otherwise guard excludes overlap, including negative integer representations. Local head/premise analysis does not complete a source result uniqueness proof because $int_of_integerValue depends on unproved $bitstr_to_int."
+  },
+  {
+    "representative": "$strip_prefix_rec",
+    "members": [
+      {
+        "symbol": "$strip_prefix_rec",
+        "source_symbol": "$strip_prefix_rec",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:117",
+        "definition_starts": [
+          117,
+          122
+        ],
+        "source_sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$strip_prefix": [
+        "$strip_prefix_rec",
+        "$strip_prefix"
+      ]
+    },
+    "reachable_symbols": [
+      "$starts_with",
+      "$strip_prefix",
+      "$strip_prefix_rec"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The recursive $strip_prefix_rec rule requires a nonempty affix and a true $starts_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_prefix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_prefix is a builtin declaration with no source rule proof in this batch."
+  },
+  {
+    "representative": "$strip_suffix_rec",
+    "members": [
+      {
+        "symbol": "$strip_suffix_rec",
+        "source_symbol": "$strip_suffix_rec",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:127",
+        "definition_starts": [
+          127,
+          132
+        ],
+        "source_sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$strip_suffix": [
+        "$strip_suffix_rec",
+        "$strip_suffix"
+      ]
+    },
+    "reachable_symbols": [
+      "$ends_with",
+      "$strip_suffix",
+      "$strip_suffix_rec"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The recursive $strip_suffix_rec rule requires a nonempty affix and a true $ends_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_suffix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_suffix is a builtin declaration with no source rule proof in this batch."
+  },
+  {
+    "representative": "$un_bnot",
+    "members": [
+      {
+        "symbol": "$un_bnot",
+        "source_symbol": "$un_bnot",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:43",
+        "definition_starts": [
+          43,
+          47
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$pow2": [
+        "$un_bnot",
+        "$pow2"
+      ],
+      "$bneg": [
+        "$un_bnot",
+        "$bneg"
+      ]
+    },
+    "reachable_symbols": [
+      "$bneg",
+      "$ite",
+      "$pow2",
+      "$un_bnot"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$un_minus",
+    "members": [
+      {
+        "symbol": "$un_minus",
+        "source_symbol": "$un_minus",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81",
+        "definition_starts": [
+          81,
+          82,
+          84
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$pow2": [
+        "$un_minus",
+        "$pow2"
+      ],
+      "$int_to_bitstr": [
+        "$un_minus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$un_minus",
+        "$bitstr_to_int"
+      ]
+    },
+    "reachable_symbols": [
+      "$bitstr_to_int",
+      "$int_to_bitstr",
+      "$pow2",
+      "$un_minus"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$un_op",
+    "members": [
+      {
+        "symbol": "$un_op",
+        "source_symbol": "$un_op",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:51",
+        "definition_starts": [
+          51,
+          61,
+          73,
+          87
+        ],
+        "source_sha256": "d5710afef9ebe201e5b02390995cc02f5c307e205651480fc99f5c68398fccbe",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$pow2": [
+        "$un_op",
+        "$un_minus",
+        "$pow2"
+      ],
+      "$int_to_bitstr": [
+        "$un_op",
+        "$un_minus",
+        "$int_to_bitstr"
+      ],
+      "$bitstr_to_int": [
+        "$un_op",
+        "$un_minus",
+        "$bitstr_to_int"
+      ],
+      "$bneg": [
+        "$un_op",
+        "$un_bnot",
+        "$bneg"
+      ]
+    },
+    "reachable_symbols": [
+      "$bitstr_to_int",
+      "$bneg",
+      "$int_to_bitstr",
+      "$ite",
+      "$pow2",
+      "$un_bnot",
+      "$un_lnot",
+      "$un_minus",
+      "$un_op",
+      "$un_plus"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "$un_op dispatches on the four distinct operator tokens ~, !, + and -; each delegates to its named unary helper. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain."
+  },
+  {
+    "representative": "$write_value_field_from_bits_prime",
+    "members": [
+      {
+        "symbol": "$write_value_field_from_bits_prime",
+        "source_symbol": "$write_value_field_from_bits'",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:175",
+        "definition_starts": [
+          175
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_fields_from_bits_prime",
+        "source_symbol": "$write_value_fields_from_bits'",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:166",
+        "definition_starts": [
+          166,
+          167
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_from_bits_prime",
+        "source_symbol": "$write_value_from_bits'",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+        "definition_starts": [
+          135,
+          136,
+          142,
+          148,
+          149,
+          181,
+          186,
+          192,
+          197,
+          202
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_values_from_bits_prime",
+        "source_symbol": "$write_values_from_bits'",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:157",
+        "definition_starts": [
+          157,
+          158
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$write_value_from_bits'",
+        "$int_to_bitstr"
+      ],
+      "$bits_to_int_unsigned": [
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "$bits_to_int_signed": [
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ]
+    },
+    "reachable_symbols": [
+      "$bits_to_int_signed",
+      "$bits_to_int_unsigned",
+      "$int_to_bitstr",
+      "$write_value_field_from_bits'",
+      "$write_value_fields_from_bits'",
+      "$write_value_from_bits'",
+      "$write_values_from_bits'"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "All four mapped helper definitions were checked separately: write_value_from_bits' branches on disjoint value constructors (B, W, S, V, STRUCT, HEADER, enum, ARRAY, HEADER_STACK), with V width zero versus positive excluded by guards; write_values_from_bits' and write_value_fields_from_bits' split empty versus cons and thread the unique residual bits through strict tails; write_value_field_from_bits' has one field pattern and delegates once. Functional bit conversion and slicing plus structural induction on the value/list trees give one pair (updated value, residual bits) whenever feasible. Insufficient bits block a branch; they do not create a second result. Local head/premise analysis does not complete a source result uniqueness proof because bit conversion builtins have no source rule proofs in this batch."
+  },
+  {
+    "representative": "$write_value_from_bits",
+    "members": [
+      {
+        "symbol": "$write_value_from_bits",
+        "source_symbol": "$write_value_from_bits",
+        "source": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:131",
+        "definition_starts": [
+          131
+        ],
+        "source_sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+        "mapping_verified": true
+      }
+    ],
+    "builtin_paths": {
+      "$int_to_bitstr": [
+        "$write_value_from_bits",
+        "$write_value_from_bits'",
+        "$int_to_bitstr"
+      ],
+      "$bits_to_int_unsigned": [
+        "$write_value_from_bits",
+        "$write_value_from_bits'",
+        "$bits_to_int_unsigned"
+      ],
+      "$bits_to_int_signed": [
+        "$write_value_from_bits",
+        "$write_value_from_bits'",
+        "$bits_to_int_signed"
+      ]
+    },
+    "reachable_symbols": [
+      "$bits_to_int_signed",
+      "$bits_to_int_unsigned",
+      "$int_to_bitstr",
+      "$write_value_field_from_bits'",
+      "$write_value_fields_from_bits'",
+      "$write_value_from_bits",
+      "$write_value_from_bits'",
+      "$write_values_from_bits'"
+    ],
+    "prior_verdict": "UNKNOWN",
+    "prior_reason": "The wrapper has one rule: it accepts only a helper result with an empty residual bit list, then projects the updated value. If the helper is single-valued, a fixed input yields at most one such value; excess bits merely block a result. Local head/premise analysis does not complete a source result uniqueness proof because $write_value_from_bits' depends on unproved bit conversion builtins."
+  }
+]

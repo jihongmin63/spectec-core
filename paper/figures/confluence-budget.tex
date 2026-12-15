@@ -1,0 +1,35 @@
+% CRC counterpart of termination-budget.tex. One checker, so a single curve
+% in the style of the termination Union curve; it counts every definition
+% whose check ended with a YES or MAYBE within the threshold.
+\begingroup
+\input{data/evaluation-2026-12-15/confluence/crc-timing-data}
+\newcommand{\crccurve}[1]{%
+  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=decided]
+    {data/evaluation-2026-12-15/confluence/crc-coverage-#1.tsv};
+}
+% The bounding box is trimmed to the panel group, so \centering centers the
+% plot areas; the y labels hang left.
+\begin{tikzpicture}[trim axis group left,trim axis group right]
+  \begin{groupplot}[
+    group style={group size=2 by 1,horizontal sep=30pt},
+    scale only axis,width=.40\linewidth,height=.36\linewidth,
+    xmode=log,xmin=.3,xmax=1800,ymin=0,ymax=100,
+    xtick={1,10,60,1800},xticklabels={1,10,60,{1,800}},
+    ytick={0,25,50,75,100},
+    xlabel={Time threshold (s)},
+    tick label style={font=\scriptsize,text=hInk},
+    label style={font=\scriptsize,text=hInk},
+    title style={font=\small,text=hInk},grid=major,grid style={hInk!12},
+    axis line style={hInk!50},tick style={hInk!50},
+    no marks,unbounded coords=discard,
+    every axis plot/.append style={/tikz/const plot}
+  ]
+    \nextgroupplot[title={\functionkind\ ($n=795$)},ylabel={Definitions with a verdict (\%)}]
+      \crccurve{function}
+      \node[anchor=south east,font=\scriptsize,yshift=3pt] at (axis cs:1800,\crcfunctionfinal) {\crcfunctionfinallabel};
+    \nextgroupplot[title={\relationkind\ ($n=73$)}]
+      \crccurve{relation}
+      \node[anchor=south east,font=\scriptsize,yshift=3pt] at (axis cs:1800,\crcrelationfinal) {\crcrelationfinallabel};
+  \end{groupplot}
+\end{tikzpicture}
+\endgroup

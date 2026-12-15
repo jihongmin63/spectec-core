@@ -1,0 +1,14 @@
+CONFIG	mode=SL	clauses=all	determinism=false
+INPUT_TYPECHECK	OK
+INPUT	0	Some(priority = d -1 :)
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	false
+RESULT	EVALUATION_ERROR
+error: function was not matched
+  --> paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/review-probe-attempts/priority-typed-wrapper.spectec:6:16
+  |
+6 |   -- if eps = $get_tableEntryPriority(tableEntryPriorityIR)
+  |                ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  | source: sl-interp
+INPUT_CHECKS	1

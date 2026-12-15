@@ -1,0 +1,68 @@
+{
+  "measurement_population": {
+    "termination_definitions": 868,
+    "confluence_definitions": 868,
+    "current_crc_representatives": 766,
+    "source_call_audit_definitions": 398,
+    "source_call_audit_representatives": 394
+  },
+  "interpreter": {
+    "declarations": 50,
+    "registrations": 44,
+    "matched": 44,
+    "missing": 6,
+    "extra": 0,
+    "arity_mismatch": 0,
+    "duplicate_declarations": 0,
+    "duplicate_registrations": 0
+  },
+  "analysis_rewrite": {
+    "modeled": 35,
+    "without_rule": 15
+  },
+  "missing_interpreter_names": [
+    "sum_int",
+    "min_int",
+    "split_text",
+    "sort_",
+    "int_to_bits_unsigned",
+    "int_to_bits_signed"
+  ],
+  "scenarios": [
+    {
+      "change": "interpreter registration/implementation only; source and analysis translator unchanged",
+      "termination_functions": 0,
+      "termination_relations": 0,
+      "confluence_functions": 0,
+      "confluence_relations": 0,
+      "current_crc_representatives": 0
+    },
+    {
+      "change": "sort_ rewrite support",
+      "termination_functions": 1,
+      "termination_relations": 0,
+      "confluence_functions": 1,
+      "confluence_relations": 0,
+      "current_crc_representatives": 1
+    },
+    {
+      "change": "all 6 missing interpreter builtins plus matching rewrite support",
+      "termination_functions": 2,
+      "termination_relations": 0,
+      "confluence_functions": 2,
+      "confluence_relations": 0,
+      "current_crc_representatives": 2
+    },
+    {
+      "change": "all 15 analysis-no-rule builtins, keeping current scope",
+      "termination_functions": 9,
+      "termination_relations": 38,
+      "confluence_functions": 9,
+      "confluence_relations": 38,
+      "current_crc_representatives": 15
+    }
+  ],
+  "qualification": "Current dependency-based impact sets, preserving scope. Regenerate slices, compare hashes and regroup after implementation before fixing the exact job list. New builtin standalone proof obligations are not counted as existing definition roots.",
+  "original_sources_changed": false,
+  "measurement_performed": false
+}

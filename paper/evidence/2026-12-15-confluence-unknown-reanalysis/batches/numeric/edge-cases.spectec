@@ -1,0 +1,40 @@
+;; Original source declarations/rules are loaded first; these relations only call them.
+relation Audit_sat_s0: |- AUDIT_OK
+rule Audit_sat_s0: |- AUDIT_OK
+  -- if value_r = $bin_satplus(0 S 0, 0 S 0)
+
+relation Audit_sat_w0: |- AUDIT_OK
+rule Audit_sat_w0: |- AUDIT_OK
+  -- if value_r = $bin_satplus(0 W $(-2), 0 W 7)
+
+relation Audit_satminus_s0: |- AUDIT_OK
+rule Audit_satminus_s0: |- AUDIT_OK
+  -- if value_r = $bin_satminus(0 S 0, 0 S 0)
+
+relation Audit_nat_negative: |- AUDIT_OK
+rule Audit_nat_negative: |- AUDIT_OK
+  -- if eps = $nat_of_integerValue(D $(-1))
+
+relation Audit_nat_s0: |- AUDIT_OK
+rule Audit_nat_s0: |- AUDIT_OK
+  -- if 0 = $nat_of_integerValue(0 S $(-9))
+
+relation Audit_div_zero: |- AUDIT_OK
+rule Audit_div_zero: |- AUDIT_OK
+  -- if value_r = $bin_div(D 1, D 0)
+
+relation Audit_div_nonexact: |- AUDIT_OK
+rule Audit_div_nonexact: |- AUDIT_OK
+  -- if value_r = $bin_div(D 1, D 2)
+
+relation Audit_div_exact: |- AUDIT_OK
+rule Audit_div_exact: |- AUDIT_OK
+  -- if value_r = $bin_div(D 4, D 2)
+
+relation Audit_write_s0: |- AUDIT_OK
+rule Audit_write_s0: |- AUDIT_OK
+  -- if (value_r, b_rest*) = $write_value_from_bits'(0 S 0, 0, eps)
+
+relation Audit_write_w0: |- AUDIT_OK
+rule Audit_write_w0: |- AUDIT_OK
+  -- if (value_r, b_rest*) = $write_value_from_bits'(0 W $(-5), 0, eps)

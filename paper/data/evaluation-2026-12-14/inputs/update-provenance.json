@@ -1,0 +1,61 @@
+{
+  "source_commit": "a67b6f905aa099e7d6ab83468e01d17876413d31",
+  "inputs": {
+    "source/termination-part-a/results.tsv": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/results.tsv",
+      "sha256": "0aeb24e7e6f9ee9ab4622ff564679ae3a916e65b308af74d6f9473cb3ba2f084"
+    },
+    "source/termination-part-a/config.json": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/config.json",
+      "sha256": "5bc0fd69e0aab624f2e248ef64e405f3a02fea473341ecdf16290a2de6f51405"
+    },
+    "source/termination-part-a/progress.json": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/progress.json",
+      "sha256": "3e34268d2fb88cb967185ccf17dd4260a978f7047abcfd0ff011333a944748c9"
+    },
+    "source/termination-part-a/comparison-summary.json": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/comparison-summary.json",
+      "sha256": "ebf1c96c9f7a582ec4a17b1f943a544da4b4198213e50680dc6e6ebcbb27ea12"
+    },
+    "source/termination-part-a/rss-32gib-summary.json": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/rss-32gib-summary.json",
+      "sha256": "509bbb45fddf656998a6bb63be3fad33dc7faec4655dbd71a737c278d8fa0d8b"
+    },
+    "source/termination-part-a/scripts/rss_32gib_check.py": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/scripts/rss_32gib_check.py",
+      "sha256": "b38cb13b9824d06285c5934f668ce9280050afc2b993ba51f75d1ebb244cbcd2"
+    },
+    "source/termination-part-a/scripts/summarize_partial_termination.py": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/scripts/summarize_partial_termination.py",
+      "sha256": "d396efedeca1afa6cf606bcf3162dbe5bd55b93e309941324897f82251bb2188"
+    },
+    "source/changeset/changeset.tsv": {
+      "git_path": "paper/data/remeasure-69145b19/changeset/changeset.tsv",
+      "sha256": "c3831340d929da63e1cd9a3a47b723797f80f013205432d86ac34da3c5010fa5"
+    },
+    "source/HANDOFF-part-a.md": {
+      "git_path": "paper/data/remeasure-69145b19/HANDOFF-part-a.md",
+      "sha256": "29441ba78623cfa9d1a9472d7b11b85e043b544b6399c2c0356c0f8717cf7c7e"
+    },
+    "source/termination-part-a/README.md": {
+      "git_path": "paper/data/remeasure-69145b19/termination-part-a/README.md",
+      "sha256": "721a7bafc30f679a8ce2572935feb023d260743c9f7e269167842f5397aca687"
+    },
+    "source/paper-termination.tsv": {
+      "path": "/root/spectec-core/paper/data/2026-12-06-134552/termination.tsv",
+      "sha256": "57fdc4e361af62d51859d9632c3a5aa1f56ac75250596014b0f9ad6296da6b37"
+    },
+    "source/termination-part-b/results.tsv": {
+      "path": "/root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033/results.tsv",
+      "sha256": "00d7c3b734fb2ba57d5b5fbc7873d1487ebefc945c8af1f7b512970d8f0a5a52"
+    },
+    "source/termination-part-b/config.json": {
+      "path": "/root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033/config.json",
+      "sha256": "06b3119c824c8fc57c2ab2f0c909ddeb6b8ae6ce049479ba71049a2e2368b6e6"
+    },
+    "source/termination-part-b/progress.json": {
+      "path": "/root/spectec-core/sweeps/remeasure-69145b19/termination-30m-part-b-20261212-133033/progress.json",
+      "sha256": "4255b37dd04c2c98ba28fb17793433c063f3597f720b7e0cfe933a890cb7186b"
+    }
+  }
+}

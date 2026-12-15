@@ -1,0 +1,42 @@
+;; Finite raw-relation contract probes. Append after the unmodified P4 spec.
+
+dec $edge_control : constructorDef
+def $edge_control =
+  CONTROL `< eps `> `( eps `) `( eps `) `{ eps APPLY (_EMPTY `{ eps `}) `}
+
+dec $edge_ic : instContext
+def $edge_ic =
+  $add_constructorDef_i($empty_instContext, "packet_in" `( eps `), $edge_control)
+
+dec $edge_ec : evalContext
+def $edge_ec =
+  { GLOBAL $edge_ic.GLOBAL,
+    BLOCK $edge_ic.BLOCK,
+    LOCAL $edge_ic.LOCAL }
+
+dec $edge_arch : arch
+def $edge_arch = { STATE $init_archState, STORE $empty_store }
+
+dec $edge_target : constructorTargetIR
+def $edge_target = (_BARE "packet_in") `< eps `>
+
+dec $edge_inst : instantiationIR
+def $edge_inst = _EMPTY VOID $edge_target `( eps `) "child" eps ';'
+
+relation Audit_run_Extern_init: |- AUDIT_OK
+rule Audit_run_Extern_init: |- AUDIT_OK
+  -- Extern_init:
+      $edge_ec $edge_arch |- "packet_in" "packet_in" : ARCH_OUT
+
+relation Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+rule Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+  -- EBPF_init_packet_in:
+      $edge_ec $edge_arch |- $init_objectState("packet_in", eps, eps, eps)
+                           : EC_OUT ARCH_OUT
+
+relation Audit_run_InstDecl_inst: |- AUDIT_OK
+rule Audit_run_InstDecl_inst: |- AUDIT_OK
+  -- InstDecl_inst:
+      BLOCK $edge_ic $empty_store
+        |- $edge_inst
+        : IC_1 STO_1 constantDeclarationIR

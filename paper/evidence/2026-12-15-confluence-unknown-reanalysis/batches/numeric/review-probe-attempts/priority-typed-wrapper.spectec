@@ -1,0 +1,6 @@
+;; Isolated reviewer probe; never loaded by the numeric edge matrix.
+relation Audit_get_negative: |- AUDIT_OK
+rule Audit_get_negative: |- AUDIT_OK
+  -- if integerLiteral = D $(-1)
+  -- if tableEntryPriorityIR = PRIORITY '=' integerLiteral ':'
+  -- if eps = $get_tableEntryPriority(tableEntryPriorityIR)

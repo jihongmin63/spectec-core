@@ -1,0 +1,36 @@
+;; Probe relations only. Original source and interpreter remain unchanged.
+relation Audit_replace_valid: |- AUDIT_OK
+rule Audit_replace_valid: |- AUDIT_OK
+  -- if "xb" = $replace_text("ab", "a", "x")
+
+relation Audit_replace_empty_match: |- AUDIT_OK
+rule Audit_replace_empty_match: |- AUDIT_OK
+  -- if "b" = $replace_text("ab", "a", "")
+
+relation Audit_replace_empty_mismatch: |- AUDIT_OK
+rule Audit_replace_empty_mismatch: |- AUDIT_OK
+  -- if "ab" = $replace_text("ab", "z", "")
+
+relation Audit_except_valid: |- AUDIT_OK
+rule Audit_except_valid: |- AUDIT_OK
+  -- if "ax" = $replace_text_except("ab", "a", "x")
+
+relation Audit_except_empty_match: |- AUDIT_OK
+rule Audit_except_empty_match: |- AUDIT_OK
+  -- if "ab" = $replace_text_except("ab", "a", "")
+
+relation Audit_prime_valid: |- AUDIT_OK
+rule Audit_prime_valid: |- AUDIT_OK
+  -- if "xb" = $replace_text'(0, 2, "ab", "a", "x")
+
+relation Audit_prime_empty: |- AUDIT_OK
+rule Audit_prime_empty: |- AUDIT_OK
+  -- if "b" = $replace_text'(0, 2, "ab", "a", "")
+
+relation Audit_except_prime_valid: |- AUDIT_OK
+rule Audit_except_prime_valid: |- AUDIT_OK
+  -- if "ax" = $replace_text_except'(0, 2, "ab", "a", "x")
+
+relation Audit_except_prime_empty: |- AUDIT_OK
+rule Audit_except_prime_empty: |- AUDIT_OK
+  -- if "ab" = $replace_text_except'(0, 2, "ab", "a", "")

@@ -1,0 +1,51 @@
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$int_to_bits_signed",
+  "source_root_count": 1,
+  "direct_count": 1,
+  "transitive_count": 0,
+  "termination_868_count": 1,
+  "termination_by_kind": {
+    "function": 1
+  },
+  "confluence_868_member_count": 1,
+  "confluence_766_representative_count": 1,
+  "source_audit_398_member_count": 0,
+  "source_audit_394_representative_count": 0,
+  "exclusion_reasons": {},
+  "roots": [
+    {
+      "symbol": "$write_bits_from_value",
+      "measurement_symbol": "$write_bits_from_value",
+      "kind": "function",
+      "distance": 1,
+      "dependency": "direct",
+      "path": [
+        "$write_bits_from_value",
+        "$int_to_bits_signed"
+      ],
+      "edge_source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:215",
+      "edge_form": "function",
+      "definition_refs": [
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:213",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:214",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:216",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:218",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:221",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:225",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:229",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:232",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:235",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:236",
+        "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:240"
+      ],
+      "termination_868": true,
+      "confluence_868_member": true,
+      "confluence_representative": "$write_bits_from_value",
+      "confluence_verdict": "TIMEOUT",
+      "source_audit_398_member": false,
+      "source_audit_representative": null,
+      "exclusion_reason": null
+    }
+  ]
+}

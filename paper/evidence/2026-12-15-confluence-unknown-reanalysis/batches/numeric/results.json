@@ -1,0 +1,734 @@
+[
+  {
+    "representative": "$bin_band",
+    "members": [
+      {
+        "symbol": "$bin_band",
+        "source_symbol": "$bin_band",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:494",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision AND then encodes at the width; the S branch decodes both raw payloads, applies the same AND, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:494",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "and",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-band",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_bor",
+    "members": [
+      {
+        "symbol": "$bin_bor",
+        "source_symbol": "$bin_bor",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:524",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision OR then encodes at the width; the S branch decodes both raw payloads, applies the same OR, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:524",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "or",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-bor",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_bxor",
+    "members": [
+      {
+        "symbol": "$bin_bxor",
+        "source_symbol": "$bin_bxor",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:509",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision XOR then encodes at the width; the S branch decodes both raw payloads, applies the same XOR, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:509",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "xor",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-bxor",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_concat",
+    "members": [
+      {
+        "symbol": "$bin_concat",
+        "source_symbol": "$bin_concat",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:539",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The text/text clause and W/W, W/S, S/W, S/S numeric clauses have disjoint constructor heads. Text concatenation has one result. Each numeric branch deterministically shifts the left raw or decoded payload by the right width, adds the right RAW payload and the two widths, then encodes. This is true even when a signed-right payload is negative or outside its nominal range; that changes the value, not the number of paths. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:539",
+      "spectec/targets/p4/builtins/numerics.ml:6",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69"
+    ],
+    "dependencies": [
+      "text concatenation",
+      "shl",
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "integer/nat addition"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-concat",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: String concatenation and the four W/S width-tag combinations have disjoint heads; each width case computes one shifted payload and one combined width. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_div",
+    "members": [
+      {
+        "symbol": "$bin_div",
+        "source_symbol": "$bin_div",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:218",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "Only D/D and equal-width W/W heads exist, and they are disjoint. The W branch decodes both payloads, performs division, then encodes the result. Division additionally requires an exact quotient; a zero divisor or nonexact quotient has no value-producing arithmetic step. At width zero the decoded divisor is zero; an out-of-range raw divisor may also decode to zero. Those cases fail or remain stuck in the sole branch, rather than choosing a second result. S and mismatched-width calls have no rule. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:218",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "division",
+      "partial core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-div",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_ge",
+    "members": [
+      {
+        "symbol": "$bin_ge",
+        "source_symbol": "$bin_ge",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:350",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with >=; S decodes both payloads first and compares with >=. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:350",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-ge",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_gt",
+    "members": [
+      {
+        "symbol": "$bin_gt",
+        "source_symbol": "$bin_gt",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:380",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with >; S decodes both payloads first and compares with >. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:380",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-gt",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_le",
+    "members": [
+      {
+        "symbol": "$bin_le",
+        "source_symbol": "$bin_le",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:335",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with <=; S decodes both payloads first and compares with <=. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:335",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-le",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_lt",
+    "members": [
+      {
+        "symbol": "$bin_lt",
+        "source_symbol": "$bin_lt",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:365",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with <; S decodes both payloads first and compares with <. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:365",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-lt",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_minus",
+    "members": [
+      {
+        "symbol": "$bin_minus",
+        "source_symbol": "$bin_minus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:152",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact subtraction; each fixed-width branch decodes both payloads, performs that subtraction, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:152",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "subtraction",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-minus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_mod",
+    "members": [
+      {
+        "symbol": "$bin_mod",
+        "source_symbol": "$bin_mod",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:232",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "Only D/D and equal-width W/W heads exist, and they are disjoint. The W branch decodes both payloads, performs modulo, then encodes the result. A zero divisor has no value-producing modulo step. At width zero the decoded divisor is zero; an out-of-range raw divisor may also decode to zero. Those cases fail or remain stuck in the sole branch, rather than choosing a second result. S and mismatched-width calls have no rule. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:232",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "modulo",
+      "partial core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-mod",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_mul",
+    "members": [
+      {
+        "symbol": "$bin_mul",
+        "source_symbol": "$bin_mul",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:200",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact multiplication; each fixed-width branch decodes both payloads, performs that multiplication, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:200",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "multiplication",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-mul",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_plus",
+    "members": [
+      {
+        "symbol": "$bin_plus",
+        "source_symbol": "$bin_plus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:103",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact addition; each fixed-width branch decodes both payloads, performs that addition, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:103",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "addition",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-plus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_satminus",
+    "members": [
+      {
+        "symbol": "$bin_satminus",
+        "source_symbol": "$bin_satminus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:170",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W rule is separate from the S rules. For S, the decoded difference is either strictly positive or nonpositive, never both; the two guards exhaust every successfully computed integer result. Within either selected branch the bound, clamp ($ite on complementary booleans), and encoding are deterministic. For w=0, the signed computation of w-1 raises the core nat-subtraction assertion in both original IL and SL probes; it cannot activate the other guard. W raw payloads may be negative/out of range but still follow the sole deterministic clamp expression. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:170",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18",
+      "spectec/lib/lang/xl/num.ml:72"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "pow2",
+      "int_to_bitstr",
+      "ite",
+      "partial nat subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-satminus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$bin_satplus",
+    "members": [
+      {
+        "symbol": "$bin_satplus",
+        "source_symbol": "$bin_satplus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:121",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W rule is separate from the S rules. For S, the decoded sum is either strictly positive or nonpositive, never both; the two guards exhaust every successfully computed integer result. Within either selected branch the bound, clamp ($ite on complementary booleans), and encoding are deterministic. For w=0, the signed computation of w-1 raises the core nat-subtraction assertion in both original IL and SL probes; it cannot activate the other guard. W raw payloads may be negative/out of range but still follow the sole deterministic clamp expression. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:121",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18",
+      "spectec/lib/lang/xl/num.ml:72"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "pow2",
+      "int_to_bitstr",
+      "ite",
+      "partial nat subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-satplus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$int_of_integerValue",
+    "members": [
+      {
+        "symbol": "$int_of_integerValue",
+        "source_symbol": "$int_of_integerValue",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:36",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "D, W, S, and V are four distinct integerValue constructors. D/W/V project the stored integer exactly once; S invokes bitstr_to_int once. That conversion returns zero for width zero and otherwise corrects by +/-2^w into the signed interval; each correction strictly decreases distance to this finite interval, so it terminates even for very negative or out-of-range raw payloads. No two clauses can fire on the same input. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:36",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:21"
+    ],
+    "dependencies": [
+      "bitstr_to_int"
+    ],
+    "evidence": "batches/numeric/evidence.md#int-of-integervalue",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, S, W and V integer-value constructors are distinct. Each branch either projects its stored integer or applies bitstr_to_int once; assuming that builtin is functional, a single input cannot choose different integer results. Local head/premise analysis does not complete a source result uniqueness proof because $bitstr_to_int is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$nat_of_integerValue",
+    "members": [
+      {
+        "symbol": "$nat_of_integerValue",
+        "source_symbol": "$nat_of_integerValue",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:44",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The only non-fallback clause calls the single-valued int_of_integerValue and binds its result as a nat. If that binding succeeds it yields that unique nat; if it fails (in particular for a negative D/W/V payload or negative signed decode), the otherwise clause alone yields eps. The fallback is not simultaneously applicable with a successful first clause. Width zero S decodes to zero, not an ambiguous value. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:44",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "int_of_integerValue",
+      "bitstr_to_int",
+      "otherwise fallback",
+      "nat type binding"
+    ],
+    "evidence": "batches/numeric/evidence.md#nat-of-integervalue",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: If int_of_integerValue yields a natural, the first clause returns that unique n; otherwise returns absent. The otherwise guard excludes overlap, including negative integer representations. Local head/premise analysis does not complete a source result uniqueness proof because $int_of_integerValue depends on unproved $bitstr_to_int. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$strip_prefix_rec",
+    "members": [
+      {
+        "symbol": "$strip_prefix_rec",
+        "source_symbol": "$strip_prefix_rec",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:117",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The recursive clause requires a nonempty prefix and a true corresponding starts_with test. The text builtin then removes exactly that matching prefix, strictly decreasing the finite text length. Induction on text length gives a unique recursive result; the otherwise clause applies exactly when the recursive clause cannot apply, including an empty affix. If the builtin reports a nonmatch/error, the recursive clause has no successful premises and the fallback is the sole source result. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:117",
+      "spectec/targets/p4/builtins/texts.ml:20",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "starts_with/ends_with",
+      "strip_prefix",
+      "otherwise fallback",
+      "text slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#strip-prefix-rec",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The recursive $strip_prefix_rec rule requires a nonempty affix and a true $starts_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_prefix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_prefix is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$strip_suffix_rec",
+    "members": [
+      {
+        "symbol": "$strip_suffix_rec",
+        "source_symbol": "$strip_suffix_rec",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:127",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The recursive clause requires a nonempty suffix and a true corresponding ends_with test. The text builtin then removes exactly that matching suffix, strictly decreasing the finite text length. Induction on text length gives a unique recursive result; the otherwise clause applies exactly when the recursive clause cannot apply, including an empty affix. If the builtin reports a nonmatch/error, the recursive clause has no successful premises and the fallback is the sole source result. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:127",
+      "spectec/targets/p4/builtins/texts.ml:33",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "starts_with/ends_with",
+      "strip_suffix",
+      "otherwise fallback",
+      "text slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#strip-suffix-rec",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The recursive $strip_suffix_rec rule requires a nonempty affix and a true $ends_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_suffix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_suffix is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$un_bnot",
+    "members": [
+      {
+        "symbol": "$un_bnot",
+        "source_symbol": "$un_bnot",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:43",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The W and S heads are disjoint and have the same fixed calculation: bneg(i), compare with zero, and either keep it or add pow2(w). bneg and pow2 are total deterministic primitives for every finite raw integer and natural width. At width zero an arbitrary raw payload may yield a negative or out-of-range result because this clause does not re-encode it; that still has a unique source reduction. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:43",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:79",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18"
+    ],
+    "dependencies": [
+      "bneg",
+      "pow2",
+      "ite",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-bnot",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$un_minus",
+    "members": [
+      {
+        "symbol": "$un_minus",
+        "source_symbol": "$un_minus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The D, W, and S heads are disjoint. D negates once; W computes pow2(w)-i and encodes; S first decodes -i and then encodes. All these operations have one result for arbitrary finite raw integers, including negative/out-of-range i and width zero; any absent constructor rule stays stuck. Independent nested arithmetic reductions commute. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:57"
+    ],
+    "dependencies": [
+      "pow2",
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "integer negation/subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-minus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$un_op",
+    "members": [
+      {
+        "symbol": "$un_op",
+        "source_symbol": "$un_op",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:51",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The four source operator tokens ~, !, +, - are pairwise distinct and each dispatches once to un_bnot, un_lnot, un_plus, or un_minus respectively. The latter helpers have disjoint constructor clauses; logical not is Boolean negation, plus returns the numeric input, and the two other helpers are proved here. Any input outside those helper heads is stuck on its sole dispatch path. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:51",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:59",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81"
+    ],
+    "dependencies": [
+      "un_bnot",
+      "un_lnot",
+      "un_plus",
+      "un_minus",
+      "numeric builtins"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-op",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: $un_op dispatches on the four distinct operator tokens ~, !, + and -; each delegates to its named unary helper. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$write_value_field_from_bits_prime",
+    "members": [
+      {
+        "symbol": "$write_value_field_from_bits_prime",
+        "source_symbol": "$write_value_field_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:175",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_fields_from_bits_prime",
+        "source_symbol": "$write_value_fields_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:166",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_from_bits_prime",
+        "source_symbol": "$write_value_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_values_from_bits_prime",
+        "source_symbol": "$write_values_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:157",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "For every finite ground value tree, recurse by a lexicographic measure of tree depth and list length. The bool, W, S, V, STRUCT, HEADER, enum, ARRAY, and HEADER_STACK heads of write_value_from_bits' are disjoint; V with n_var=0 and V with n_var>0 are complementary. All guarded slices have deterministic indices and disjoint consumed/residual parts. The W zero-width case encodes unsigned empty bits as zero; the S zero-width case reaches the signed-empty primitive error, with no alternative clause. n_var may exceed n_max, and raw payloads may be arbitrary; neither creates an overlap. The list helpers split eps/cons; the field helper has one field pattern and delegates to the strictly smaller contained value. Each recursive call returns a unique value/residual pair or fails, and residual bits are threaded without branching. A shortage of bits fails the only matching clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:175",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:166",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:157",
+      "spectec/targets/p4/builtins/numerics.ml:151",
+      "spectec/targets/p4/builtins/numerics.ml:164"
+    ],
+    "dependencies": [
+      "write_value_from_bits'",
+      "write_values_from_bits'",
+      "write_value_fields_from_bits'",
+      "write_value_field_from_bits'",
+      "bits_to_int_unsigned",
+      "bits_to_int_signed",
+      "int_to_bitstr",
+      "list slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#write-value-field-from-bits-prime",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: All four mapped helper definitions were checked separately: write_value_from_bits' branches on disjoint value constructors (B, W, S, V, STRUCT, HEADER, enum, ARRAY, HEADER_STACK), with V width zero versus positive excluded by guards; write_values_from_bits' and write_value_fields_from_bits' split empty versus cons and thread the unique residual bits through strict tails; write_value_field_from_bits' has one field pattern and delegates once. Functional bit conversion and slicing plus structural induction on the value/list trees give one pair (updated value, residual bits) whenever feasible. Insufficient bits block a branch; they do not create a second result. Local head/premise analysis does not complete a source result uniqueness proof because bit conversion builtins have no source rule proofs in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  },
+  {
+    "representative": "$write_value_from_bits",
+    "members": [
+      {
+        "symbol": "$write_value_from_bits",
+        "source_symbol": "$write_value_from_bits",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:131",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on all finite ground declared-typed inputs, including premises and RHS helpers; not global CTRS confluence.",
+    "proof": "The wrapper has one clause. By the structural induction for the four primed helpers, its helper call yields at most one updated-value/residual pair; the wrapper accepts it exactly when the residual is eps. An excess suffix prevents that sole clause from applying, and a signed zero-width or short-bit-list error likewise cannot select another clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:131",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+      "spectec/targets/p4/builtins/numerics.ml:164"
+    ],
+    "dependencies": [
+      "write_value_from_bits'",
+      "four primed helper functions",
+      "exact residual match"
+    ],
+    "evidence": "batches/numeric/evidence.md#write-value-from-bits",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The wrapper has one rule: it accepts only a helper result with an empty residual bit list, then projects the updated value. If the helper is single-valued, a fixed input yields at most one such value; excess bits merely block a result. Local head/premise analysis does not complete a source result uniqueness proof because $write_value_from_bits' depends on unproved bit conversion builtins. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim."
+  }
+]

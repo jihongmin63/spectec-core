@@ -1,23 +1,23 @@
-% Review sketches: color encodes the role of data, not implementation location.
+% Shared palette and diagram styles: color encodes data role.
 \definecolor{hInput}{HTML}{AA7711}
 \definecolor{hArtifact}{HTML}{336C99}
 \definecolor{hProof}{HTML}{176B64}
 \definecolor{hTest}{HTML}{78518C}
 \definecolor{hInk}{HTML}{333B43}
 \tikzset{
- h/.style={font=\sffamily\fontsize{9}{11}\selectfont},
- n/.style={rectangle,rounded corners=2pt,draw=hInk!50,fill=white,line width=.6pt,align=center,text width=2.6cm,minimum height=1cm,inner sep=5pt},
- hin/.style={n,draw=hInput,fill=hInput!12,line width=.9pt},
- art/.style={n,chamfered rectangle,chamfered rectangle corners=north east,chamfered rectangle xsep=1.8mm,rounded corners=0pt,draw=hArtifact,fill=hArtifact!10,line width=.9pt},
- ext/.style={n,double,double distance=.7pt},
- proof/.style={n,draw=hProof,fill=hProof,text=white,line width=.9pt},
- test/.style={n,draw=hTest,fill=hTest,text=white,line width=.9pt},
- flow/.style={-{Stealth[length=2mm]},draw=hInk!85,line width=.7pt,rounded corners=3pt},
+ h/.style={font=\footnotesize,text=hInk},
+ n/.style={rectangle,rounded corners=1.2pt,draw=hInk!60,fill=white,line width=.55pt,align=center,inner sep=4.5pt},
+ hin/.style={n,draw=hInput!85,fill=hInput!8,line width=.65pt},
+ art/.style={n,draw=hArtifact!85,fill=hArtifact!8,line width=.65pt},
+ ext/.style={n,draw=hInk!65,fill=white,double,double distance=.8pt,line width=.45pt},
+ proof/.style={n,draw=hProof!85,fill=hProof!10,line width=.65pt},
+ test/.style={n,draw=hTest!85,fill=hTest!10,line width=.65pt},
+ flow/.style={-{Stealth[length=1.6mm,width=1.1mm]},draw=hInk!80,line width=.55pt,rounded corners=1.5pt},
  trans/.style={flow,dashed},
- note/.style={font=\sffamily\fontsize{8}{10}\selectfont,align=center,inner sep=2pt,text=hInk},
- hcap/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont,anchor=north west,text=hInk},
- area/.style={draw=hInk!20,fill=hInk!3,rounded corners=4pt,line width=.5pt},
- external/.style={area,fill=white,dashed,draw=hInk!60},
+ note/.style={font=\scriptsize,align=center,inner sep=1.5pt,text=hInk!85},
+ hcap/.style={font=\scriptsize\scshape,anchor=north west,text=hInk!85},
+ area/.style={draw=hInk!30,densely dashed,fill=hInk!2,rounded corners=1.5pt,line width=.45pt},
+ external/.style={area,fill=white,dashed,draw=hInk!55},
  proofarea/.style={area,draw=hProof!35,fill=hProof!5},
  testarea/.style={area,draw=hTest!35,fill=hTest!5}
 }

@@ -1,0 +1,33 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwNDc3MDA0",
+    "is_bot": false,
+    "login": "KunJeong",
+    "name": "Seokhun Jeong"
+  },
+  "body": "## Problem\n\nAt 731621c5e3c8, `$partition_parameterListIR([p], [\"a\"], [\"a\"])`, where `p` is named `a`, matches clauses 1 and 2. They give different results: clause 1 puts `p` in the default list, giving `([], [p], [])`, while clause 2 puts it in the optional list, giving `([], [], [p])`.\n\nI found no P4 program that reaches this input, opening the issue just in case.\n\n## Cause\n\nClause 2 does not exclude the names in the default list (handled by clause 1).\n\nhttps://github.com/kaist-plrg/p4-spectec/blob/731621c5e3c8eb94323c112898364624fc03ce9d/spec/4-p4-ir/4.1-ir-call-helper.watsup#L13-L37\n\nAdding `-- if ~(nameIR_h <- nameIR_default*)` to clause 2 would keep the clauses apart.\n",
+  "closedAt": "2026-11-24T08:36:07Z",
+  "comments": [
+    {
+      "id": "IC_kwDOPfxgtM8AAAABqL363A",
+      "author": {
+        "login": "jaehyun1ee"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Also a sloppy way to specify things ... but parameters are already checked that their names do *not* overlap. Thus, `nameIR_default*` and `nameIR_optional*` should have no intersection. That said, `nameIR <- nameIR_default*` implies `~(nameIR <- nameIR_optional*)`.\n\nI can't guarantee, but I'm pretty sure that such global invariant holds... Yet I'll add the `-- if ~(nameIR_h <- nameIR_default*)` case here for clarity.",
+      "createdAt": "2026-11-24T08:19:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kaist-plrg/p4-spectec/issues/480#issuecomment-7125990108",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2026-11-23T02:32:02Z",
+  "number": 480,
+  "state": "CLOSED",
+  "title": "`$partition_parameterListIR` has two clauses for a parameter that is both defaulted and optional",
+  "updatedAt": "2026-11-24T08:36:07Z",
+  "url": "https://github.com/kaist-plrg/p4-spectec/issues/480"
+}

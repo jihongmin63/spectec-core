@@ -1,0 +1,30 @@
+BRANCH_OBSERVER	kept original clauses 0,1; bodies and premises unchanged
+CONFIG	mode=SL	clauses=1	determinism=false
+INPUT_TYPECHECK	OK
+INPUT	0	[
+  in bool x None
+]
+INPUT	1	[
+  x
+]
+INPUT	2	[
+  x
+]
+CLAUSE_ENTER	0
+INPUT_TYPECHECK	OK
+INPUT	0	[]
+INPUT	1	[
+  x
+]
+INPUT	2	[
+  x
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	([], [], [])
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	([], [
+    in bool x None
+  ], [])
+RESULT	RETURNED	
+INPUT_CHECKS	2

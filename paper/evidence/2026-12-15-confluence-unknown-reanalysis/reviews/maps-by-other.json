@@ -1,0 +1,275 @@
+[
+  {
+    "representative": "$add_callableDef_non_overload_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-001",
+    "findings": []
+  },
+  {
+    "representative": "$add_callableDef_non_overload_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-002",
+    "findings": []
+  },
+  {
+    "representative": "$add_callableDef_overload_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-003",
+    "findings": []
+  },
+  {
+    "representative": "$add_callableDef_overload_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-004",
+    "findings": []
+  },
+  {
+    "representative": "$add_constructorDef_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-005",
+    "findings": []
+  },
+  {
+    "representative": "$add_constructorDef_non_overload_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-006",
+    "findings": []
+  },
+  {
+    "representative": "$add_constructorDef_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-007",
+    "findings": []
+  },
+  {
+    "representative": "$add_constructorDefs_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-008",
+    "findings": []
+  },
+  {
+    "representative": "$add_constructorDefs_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-009",
+    "findings": []
+  },
+  {
+    "representative": "$add_object_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-010",
+    "findings": []
+  },
+  {
+    "representative": "$add_parserState_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-011",
+    "findings": []
+  },
+  {
+    "representative": "$add_store",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-012",
+    "findings": []
+  },
+  {
+    "representative": "$add_typeDef_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-013",
+    "findings": []
+  },
+  {
+    "representative": "$add_typeDef_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-014",
+    "findings": []
+  },
+  {
+    "representative": "$add_typeDefs_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-015",
+    "findings": []
+  },
+  {
+    "representative": "$add_type_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-016",
+    "findings": []
+  },
+  {
+    "representative": "$add_types_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-017",
+    "findings": []
+  },
+  {
+    "representative": "$add_var_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-018",
+    "findings": []
+  },
+  {
+    "representative": "$add_var_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-019",
+    "findings": []
+  },
+  {
+    "representative": "$add_vars_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-020",
+    "findings": []
+  },
+  {
+    "representative": "$add_vars_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-021",
+    "findings": []
+  },
+  {
+    "representative": "$extend_map_typeId_typeIR",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-022",
+    "findings": []
+  },
+  {
+    "representative": "$find_objectState_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-023",
+    "findings": []
+  },
+  {
+    "representative": "$find_object_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-024",
+    "findings": []
+  },
+  {
+    "representative": "$find_object_qualified_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-025",
+    "findings": []
+  },
+  {
+    "representative": "$find_parserState_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-026",
+    "findings": []
+  },
+  {
+    "representative": "$find_store",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-027",
+    "findings": []
+  },
+  {
+    "representative": "$find_typeDef_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-028",
+    "findings": []
+  },
+  {
+    "representative": "$find_typeDef_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-029",
+    "findings": []
+  },
+  {
+    "representative": "$find_typeDef_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-030",
+    "findings": []
+  },
+  {
+    "representative": "$find_type_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-031",
+    "findings": []
+  },
+  {
+    "representative": "$find_var_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-032",
+    "findings": []
+  },
+  {
+    "representative": "$find_var_i",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-033",
+    "findings": []
+  },
+  {
+    "representative": "$find_var_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-034",
+    "findings": []
+  },
+  {
+    "representative": "$find_var_value_t",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-035",
+    "findings": []
+  },
+  {
+    "representative": "$merge_frames",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-036",
+    "findings": []
+  },
+  {
+    "representative": "$update_objectState_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-037",
+    "findings": []
+  },
+  {
+    "representative": "$update_object_unqualified_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-038",
+    "findings": []
+  },
+  {
+    "representative": "$update_var_e",
+    "reviewer": "other",
+    "disposition": "accepted",
+    "evidence": "reviews/maps-by-other.md#rep-039",
+    "findings": []
+  }
+]

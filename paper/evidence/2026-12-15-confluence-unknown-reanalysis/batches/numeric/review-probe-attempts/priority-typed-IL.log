@@ -1,0 +1,22 @@
+CONFIG	mode=IL	clauses=all	determinism=false
+INPUT_TYPECHECK	OK
+INPUT	0	Some(priority = d -1 :)
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	false
+CLAUSE_ENTER	1
+CLAUSE_EXIT	1	false
+RESULT	EVALUATION_ERROR
+error: invocation of function $get_tableEntryPriority(?(tableEntryPriorityIR)) failed
+  --> paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/review-probe-attempts/priority-typed-wrapper.spectec:6:16
+  |
+6 |   -- if eps = $get_tableEntryPriority(tableEntryPriorityIR)
+  |                ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  | source: il-interp
+  |
+  | trace:
+  | paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/review-probe-attempts/priority-typed-wrapper.spectec:6:16-6:39:
+  | application of clause get_tableEntryPriority(tableEntryPriorityIR?{tableEntryPriorityIR <- tableEntryPriorityIR?}) failed
+  | └── sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.09.1-eval-control-table.spectec:86:9-86:10:
+  |     condition nat?{nat <- nat?} matches (_) was not met
+INPUT_CHECKS	1

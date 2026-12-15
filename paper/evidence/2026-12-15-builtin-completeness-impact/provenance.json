@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-12-15T05:21:25.755622+00:00",
+  "head": "17746b7bee694c6a5f68c84e3c090171b8490bef",
+  "branch": "new-rewrite-paper",
+  "scope": "P4 source builtin completeness, original interpreter and generated rewrite coverage, measured dependency impact. No implementation change or remeasurement.",
+  "model": "Existing subagents explicitly configured gpt-6-sol/high; coordinator model/effort not exposed for verification.",
+  "input_files_hashed": 4731,
+  "external_claude_transfer": false
+}

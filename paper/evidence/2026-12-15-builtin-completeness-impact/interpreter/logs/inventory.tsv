@@ -1,0 +1,145 @@
+COUNTS	50	44
+DECL	sum_nat	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:27:14-27:22
+DECL	max_nat	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:30:14-30:22
+DECL	min_nat	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:33:14-33:22
+DECL	sum_int	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:40:14-40:22
+DECL	max_int	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:43:14-43:22
+DECL	min_int	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:46:14-46:22
+DECL	text_to_int	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:53:14-53:26
+DECL	int_to_text	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:54:14-54:26
+DECL	split_text	0	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:55:14-55:25
+DECL	strip_prefix	0	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:91:14-91:27
+DECL	strip_suffix	0	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:93:14-93:27
+DECL	strip_all_whitespace	0	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:95:14-95:35
+DECL	rev_	1	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:190:14-190:19
+DECL	concat_	1	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:193:14-193:22
+DECL	partition_	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:195:14-195:25
+DECL	assoc_	2	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:207:14-207:21
+DECL	sort_	1	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:210:14-210:20
+DECL	distinct_	1	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:212:14-212:24
+DECL	intersect_set	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:229:14-229:28
+DECL	union_set	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:232:14-232:24
+DECL	unions_set	1	1	spectec/specs/p4/0-aux/0.0-stdlib.spectec:235:14-235:25
+DECL	diff_set	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:238:14-238:23
+DECL	sub_set	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:241:14-241:22
+DECL	eq_set	1	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:245:14-245:21
+DECL	find_map	2	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:269:14-269:23
+DECL	find_maps	2	2	spectec/specs/p4/0-aux/0.0-stdlib.spectec:272:14-272:24
+DECL	add_map	2	3	spectec/specs/p4/0-aux/0.0-stdlib.spectec:275:14-275:22
+DECL	adds_map	2	3	spectec/specs/p4/0-aux/0.0-stdlib.spectec:278:14-278:23
+DECL	update_map	2	3	spectec/specs/p4/0-aux/0.0-stdlib.spectec:281:14-281:25
+DECL	fresh_typeId	0	0	spectec/specs/p4/2-static-runtime/2.0-domain.spectec:49:14-49:27
+DECL	bitstr_to_int	0	2	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:5:14-5:28
+DECL	int_to_bitstr	0	2	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:13:14-13:28
+DECL	bits_to_int_unsigned	0	1	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:23:14-23:35
+DECL	bits_to_int_signed	0	1	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:24:14-24:33
+DECL	int_to_bits_unsigned	0	2	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:26:14-26:35
+DECL	int_to_bits_signed	0	2	spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:27:14-27:33
+DECL	pow2	0	1	spectec/specs/p4/3-operations/3-operations.spectec:5:14-5:19
+DECL	shl	0	2	spectec/specs/p4/3-operations/3-operations.spectec:8:14-8:18
+DECL	shr	0	2	spectec/specs/p4/3-operations/3-operations.spectec:10:14-10:18
+DECL	shr_arith	0	3	spectec/specs/p4/3-operations/3-operations.spectec:12:14-12:24
+DECL	bneg	0	1	spectec/specs/p4/3-operations/3-operations.spectec:15:14-15:19
+DECL	band	0	2	spectec/specs/p4/3-operations/3-operations.spectec:17:14-17:19
+DECL	bxor	0	2	spectec/specs/p4/3-operations/3-operations.spectec:19:14-19:19
+DECL	bor	0	2	spectec/specs/p4/3-operations/3-operations.spectec:21:14-21:18
+DECL	bitacc	0	3	spectec/specs/p4/3-operations/3-operations.spectec:24:14-24:21
+DECL	bitacc_replace	0	4	spectec/specs/p4/3-operations/3-operations.spectec:26:14-26:29
+DECL	init_objectState	0	4	spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15:14-15:31
+DECL	init_archState	0	0	spectec/specs/p4/8-dynamic/8.01.2-eval-arch.spectec:6:14-6:28
+DECL	eval_extern_function_call	0	4	spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec:11:14-11:40
+DECL	eval_extern_method_call	0	5	spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec:25:14-25:38
+REG	sum_nat
+REG	max_nat
+REG	min_nat
+REG	max_int
+REG	text_to_int
+REG	int_to_text
+REG	strip_prefix
+REG	strip_suffix
+REG	strip_all_whitespace
+REG	rev_
+REG	concat_
+REG	distinct_
+REG	partition_
+REG	assoc_
+REG	intersect_set
+REG	union_set
+REG	unions_set
+REG	diff_set
+REG	sub_set
+REG	eq_set
+REG	find_map
+REG	find_maps
+REG	add_map
+REG	adds_map
+REG	update_map
+REG	shl
+REG	shr
+REG	shr_arith
+REG	pow2
+REG	bitstr_to_int
+REG	int_to_bitstr
+REG	bneg
+REG	band
+REG	bxor
+REG	bor
+REG	bitacc
+REG	bitacc_replace
+REG	bits_to_int_unsigned
+REG	bits_to_int_signed
+REG	fresh_typeId
+REG	init_objectState
+REG	init_archState
+REG	eval_extern_function_call
+REG	eval_extern_method_call
+HAS	sum_nat	true
+HAS	max_nat	true
+HAS	min_nat	true
+HAS	sum_int	false
+HAS	max_int	true
+HAS	min_int	false
+HAS	text_to_int	true
+HAS	int_to_text	true
+HAS	split_text	false
+HAS	strip_prefix	true
+HAS	strip_suffix	true
+HAS	strip_all_whitespace	true
+HAS	rev_	true
+HAS	concat_	true
+HAS	partition_	true
+HAS	assoc_	true
+HAS	sort_	false
+HAS	distinct_	true
+HAS	intersect_set	true
+HAS	union_set	true
+HAS	unions_set	true
+HAS	diff_set	true
+HAS	sub_set	true
+HAS	eq_set	true
+HAS	find_map	true
+HAS	find_maps	true
+HAS	add_map	true
+HAS	adds_map	true
+HAS	update_map	true
+HAS	fresh_typeId	true
+HAS	bitstr_to_int	true
+HAS	int_to_bitstr	true
+HAS	bits_to_int_unsigned	true
+HAS	bits_to_int_signed	true
+HAS	int_to_bits_unsigned	false
+HAS	int_to_bits_signed	false
+HAS	pow2	true
+HAS	shl	true
+HAS	shr	true
+HAS	shr_arith	true
+HAS	bneg	true
+HAS	band	true
+HAS	bxor	true
+HAS	bor	true
+HAS	bitacc	true
+HAS	bitacc_replace	true
+HAS	init_objectState	true
+HAS	init_archState	true
+HAS	eval_extern_function_call	true
+HAS	eval_extern_method_call	true

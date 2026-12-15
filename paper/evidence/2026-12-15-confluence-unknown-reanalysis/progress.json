@@ -1,0 +1,34 @@
+{
+  "stage": "reanalysis, independent reviews, paper update and PDF build complete; two semantic obligations unresolved",
+  "groups": 77,
+  "definitions": 80,
+  "reanalysis_counts": {
+    "TRUE": 78,
+    "UNKNOWN": 2
+  },
+  "combined_counts": {
+    "TRUE": 395,
+    "UNKNOWN": 2,
+    "FALSE": 1
+  },
+  "remaining_obligations": [
+    {
+      "definition": "$fresh_typeIds",
+      "representative": "$fresh_typeIds",
+      "remaining_obligations": [
+        "Define whether source-call paths compare configurations carrying the same fresh-provider state and whether interpreter head-before-tail order is normative for RHS reductions; alternatively explicitly authorize a state-explicit theorem. Do not identify different initial counters or alpha-renamed outputs."
+      ]
+    },
+    {
+      "definition": "$select_action",
+      "representative": "$select_action",
+      "remaining_obligations": [
+        "Establish original $sort_<tableActionReferenceIR> semantics for all finite typed pair lists, including equal-priority tie order and partial/stuck behavior; then prove all multiple-match paths join or provide an original same-input IL/SL nonjoinable witness."
+      ]
+    }
+  ],
+  "external_claude_transfer": false,
+  "scope_change_applied": false,
+  "pending_user_decision": "Only alternatives changing state/equality or denominator; current paper preserves original scope",
+  "completed_utc": "2026-12-15T05:14:59.845412+00:00"
+}

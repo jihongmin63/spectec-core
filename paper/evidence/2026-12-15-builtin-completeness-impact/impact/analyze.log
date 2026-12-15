@@ -1,0 +1,135 @@
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$sort_",
+  "source_root_count": 53,
+  "direct_count": 1,
+  "transitive_count": 52,
+  "termination_868_count": 1,
+  "termination_by_kind": {
+    "function": 1
+  },
+  "confluence_398_member_count": 1,
+  "confluence_394_representative_count": 1,
+  "exclusion_reasons": {
+    "evaluation_scope:dynamic": 52
+  }
+}
+$select_action function direct term crc $select_action -> $sort_
+Table_eval relation transitive excluded no-crc Table_eval -> $select_action -> $sort_
+Call_eval relation transitive excluded no-crc Call_eval -> Table_eval -> $select_action -> $sort_
+Expr_eval relation transitive excluded no-crc Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Stmt_eval relation transitive excluded no-crc Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Argument_eval relation transitive excluded no-crc Argument_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+BlockElementStmt_eval relation transitive excluded no-crc BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+EBPF_filter relation transitive excluded no-crc EBPF_filter -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+EBPF_parse relation transitive excluded no-crc EBPF_parse -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Eval_keyset_simple relation transitive excluded no-crc Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Exprs_eval relation transitive excluded no-crc Exprs_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForCollectionExpr_eval relation transitive excluded no-crc ForCollectionExpr_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForInStmt_eval relation transitive excluded no-crc ForInStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForInitStmt_eval relation transitive excluded no-crc ForInitStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForThreeClauseStmt_eval relation transitive excluded no-crc ForThreeClauseStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForUpdateStmt_eval relation transitive excluded no-crc ForUpdateStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Lvalue_eval relation transitive excluded no-crc Lvalue_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserStmt_eval relation transitive excluded no-crc ParserStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+SwitchLabel_general_eval relation transitive excluded no-crc SwitchLabel_general_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Switch_general_eval relation transitive excluded no-crc Switch_general_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Switch_table_eval relation transitive excluded no-crc Switch_table_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+TableKey_eval relation transitive excluded no-crc TableKey_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+VarDecl_eval relation transitive excluded no-crc VarDecl_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Argument_eval_lvalue relation transitive excluded no-crc Argument_eval_lvalue -> Lvalue_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+BlockElementStmtList_eval relation transitive excluded no-crc BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Callee_eval relation transitive excluded no-crc Callee_eval -> Lvalue_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ControlLocalDecl_eval relation transitive excluded no-crc ControlLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Copy_in_arg relation transitive excluded no-crc Copy_in_arg -> Argument_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Eval_keysets_simple relation transitive excluded no-crc Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForInitStmts_eval relation transitive excluded no-crc ForInitStmts_eval -> ForInitStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ForUpdateStmts_eval relation transitive excluded no-crc ForUpdateStmts_eval -> ForUpdateStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserBlockElementStmt_eval relation transitive excluded no-crc ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserLocalDecl_eval relation transitive excluded no-crc ParserLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserSelect_eval relation transitive excluded no-crc ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+SwitchCases_general_eval relation transitive excluded no-crc SwitchCases_general_eval -> SwitchLabel_general_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+TableKeys_eval relation transitive excluded no-crc TableKeys_eval -> TableKey_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Block_eval relation transitive excluded no-crc Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ControlLocalDecls_eval relation transitive excluded no-crc ControlLocalDecls_eval -> ControlLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Copy_in relation transitive excluded no-crc Copy_in -> Copy_in_arg -> Argument_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+Eval_keyset relation transitive excluded no-crc Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserBlockElementStmtList_eval relation transitive excluded no-crc ParserBlockElementStmtList_eval -> ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserLocalDecls_eval relation transitive excluded no-crc ParserLocalDecls_eval -> ParserLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserTransition_eval relation transitive excluded no-crc ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ActionBody_eval relation transitive excluded no-crc ActionBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ControlBody_eval relation transitive excluded no-crc ControlBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+DefinedFunctionBody_eval relation transitive excluded no-crc DefinedFunctionBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserBlock_eval relation transitive excluded no-crc ParserBlock_eval -> ParserBlockElementStmtList_eval -> ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserState_eval relation transitive excluded no-crc ParserState_eval -> ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+SelectCase_match relation transitive excluded no-crc SelectCase_match -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+TableMatch_eval relation transitive excluded no-crc TableMatch_eval -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+ParserState_trans relation transitive excluded no-crc ParserState_trans -> ParserState_eval -> ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+SelectCases_match relation transitive excluded no-crc SelectCases_match -> SelectCase_match -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+TableMatches_eval relation transitive excluded no-crc TableMatches_eval -> TableMatch_eval -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> Table_eval -> $select_action -> $sort_
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$min_nat",
+  "source_root_count": 52,
+  "direct_count": 1,
+  "transitive_count": 51,
+  "termination_868_count": 0,
+  "termination_by_kind": {},
+  "confluence_398_member_count": 0,
+  "confluence_394_representative_count": 0,
+  "exclusion_reasons": {
+    "evaluation_scope:dynamic": 52
+  }
+}
+Call_eval relation direct excluded no-crc Call_eval -> $min_nat
+Expr_eval relation transitive excluded no-crc Expr_eval -> Call_eval -> $min_nat
+Stmt_eval relation transitive excluded no-crc Stmt_eval -> Call_eval -> $min_nat
+Argument_eval relation transitive excluded no-crc Argument_eval -> Expr_eval -> Call_eval -> $min_nat
+BlockElementStmt_eval relation transitive excluded no-crc BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+EBPF_filter relation transitive excluded no-crc EBPF_filter -> Stmt_eval -> Call_eval -> $min_nat
+EBPF_parse relation transitive excluded no-crc EBPF_parse -> Stmt_eval -> Call_eval -> $min_nat
+Eval_keyset_simple relation transitive excluded no-crc Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+Exprs_eval relation transitive excluded no-crc Exprs_eval -> Expr_eval -> Call_eval -> $min_nat
+ForCollectionExpr_eval relation transitive excluded no-crc ForCollectionExpr_eval -> Expr_eval -> Call_eval -> $min_nat
+ForInStmt_eval relation transitive excluded no-crc ForInStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+ForInitStmt_eval relation transitive excluded no-crc ForInitStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ForThreeClauseStmt_eval relation transitive excluded no-crc ForThreeClauseStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ForUpdateStmt_eval relation transitive excluded no-crc ForUpdateStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+Lvalue_eval relation transitive excluded no-crc Lvalue_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserStmt_eval relation transitive excluded no-crc ParserStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+SwitchLabel_general_eval relation transitive excluded no-crc SwitchLabel_general_eval -> Expr_eval -> Call_eval -> $min_nat
+Switch_general_eval relation transitive excluded no-crc Switch_general_eval -> Stmt_eval -> Call_eval -> $min_nat
+Switch_table_eval relation transitive excluded no-crc Switch_table_eval -> Stmt_eval -> Call_eval -> $min_nat
+TableKey_eval relation transitive excluded no-crc TableKey_eval -> Expr_eval -> Call_eval -> $min_nat
+Table_eval relation transitive excluded no-crc Table_eval -> Stmt_eval -> Call_eval -> $min_nat
+VarDecl_eval relation transitive excluded no-crc VarDecl_eval -> Expr_eval -> Call_eval -> $min_nat
+Argument_eval_lvalue relation transitive excluded no-crc Argument_eval_lvalue -> Lvalue_eval -> Expr_eval -> Call_eval -> $min_nat
+BlockElementStmtList_eval relation transitive excluded no-crc BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+Callee_eval relation transitive excluded no-crc Callee_eval -> Lvalue_eval -> Expr_eval -> Call_eval -> $min_nat
+ControlLocalDecl_eval relation transitive excluded no-crc ControlLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> $min_nat
+Copy_in_arg relation transitive excluded no-crc Copy_in_arg -> Argument_eval -> Expr_eval -> Call_eval -> $min_nat
+Eval_keysets_simple relation transitive excluded no-crc Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+ForInitStmts_eval relation transitive excluded no-crc ForInitStmts_eval -> ForInitStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ForUpdateStmts_eval relation transitive excluded no-crc ForUpdateStmts_eval -> ForUpdateStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+ParserBlockElementStmt_eval relation transitive excluded no-crc ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserLocalDecl_eval relation transitive excluded no-crc ParserLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserSelect_eval relation transitive excluded no-crc ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> $min_nat
+SwitchCases_general_eval relation transitive excluded no-crc SwitchCases_general_eval -> SwitchLabel_general_eval -> Expr_eval -> Call_eval -> $min_nat
+TableKeys_eval relation transitive excluded no-crc TableKeys_eval -> TableKey_eval -> Expr_eval -> Call_eval -> $min_nat
+Block_eval relation transitive excluded no-crc Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+ControlLocalDecls_eval relation transitive excluded no-crc ControlLocalDecls_eval -> ControlLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> $min_nat
+Copy_in relation transitive excluded no-crc Copy_in -> Copy_in_arg -> Argument_eval -> Expr_eval -> Call_eval -> $min_nat
+Eval_keyset relation transitive excluded no-crc Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+ParserBlockElementStmtList_eval relation transitive excluded no-crc ParserBlockElementStmtList_eval -> ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserLocalDecls_eval relation transitive excluded no-crc ParserLocalDecls_eval -> ParserLocalDecl_eval -> VarDecl_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserTransition_eval relation transitive excluded no-crc ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> $min_nat
+ActionBody_eval relation transitive excluded no-crc ActionBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+ControlBody_eval relation transitive excluded no-crc ControlBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+DefinedFunctionBody_eval relation transitive excluded no-crc DefinedFunctionBody_eval -> Block_eval -> BlockElementStmtList_eval -> BlockElementStmt_eval -> Stmt_eval -> Call_eval -> $min_nat
+ParserBlock_eval relation transitive excluded no-crc ParserBlock_eval -> ParserBlockElementStmtList_eval -> ParserBlockElementStmt_eval -> ParserStmt_eval -> Expr_eval -> Call_eval -> $min_nat
+ParserState_eval relation transitive excluded no-crc ParserState_eval -> ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> $min_nat
+SelectCase_match relation transitive excluded no-crc SelectCase_match -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+TableMatch_eval relation transitive excluded no-crc TableMatch_eval -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+ParserState_trans relation transitive excluded no-crc ParserState_trans -> ParserState_eval -> ParserTransition_eval -> ParserSelect_eval -> Exprs_eval -> Expr_eval -> Call_eval -> $min_nat
+SelectCases_match relation transitive excluded no-crc SelectCases_match -> SelectCase_match -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat
+TableMatches_eval relation transitive excluded no-crc TableMatches_eval -> TableMatch_eval -> Eval_keyset -> Eval_keysets_simple -> Eval_keyset_simple -> Expr_eval -> Call_eval -> $min_nat

@@ -1,0 +1,2551 @@
+{
+  "scope": "Explicit $function calls in original source definitions, recursively followed from every assembled TRUE representative; primitive expression operations are checked separately in C07.",
+  "true_roots": 316,
+  "roots_with_reachable_builtins": 3,
+  "rows": [
+    {
+      "representative": "$callableId",
+      "roots": [
+        "$callableId"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callableId_of_externConstructorPrototypeIR",
+      "roots": [
+        "$callableId_of_externConstructorPrototypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callableId_of_externMethodPrototype",
+      "roots": [
+        "$callableId_of_externMethodPrototype"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callableId_of_externMethodPrototypeIR",
+      "roots": [
+        "$callableId_of_externMethodPrototypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callableId_prime",
+      "roots": [
+        "$callableId'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callable_externMethod",
+      "roots": [
+        "$callable_externMethod"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$constructorId",
+      "roots": [
+        "$constructorId"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$constructorId_of_externConstructorPrototype",
+      "roots": [
+        "$constructorId_of_externConstructorPrototype"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$constructor_of_externConstructorPrototypeIR",
+      "roots": [
+        "$constructor_of_externConstructorPrototypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$copy_e",
+      "roots": [
+        "$copy_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$directionless_trailing",
+      "roots": [
+        "$directionless_trailing"
+      ],
+      "reachable_builtins": {
+        "$rev_": [
+          "$directionless_trailing",
+          "$rev_"
+        ]
+      },
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$directionless_trailing_prime",
+      "roots": [
+        "$directionless_trailing'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_store",
+      "roots": [
+        "$empty_store"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$enter_e",
+      "roots": [
+        "$enter_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$exit_e",
+      "roots": [
+        "$exit_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_archState_e",
+      "roots": [
+        "$find_archState_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$inherit_e",
+      "roots": [
+        "$inherit_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_non_fallthrough_switchCaseIR",
+      "roots": [
+        "$is_non_fallthrough_switchCaseIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$join_flow",
+      "roots": [
+        "$join_flow"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_baseTypeIR",
+      "roots": [
+        "$lift_baseTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_breakStatementIR",
+      "roots": [
+        "$lift_breakStatementIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_constOptIR",
+      "roots": [
+        "$lift_constOptIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_constantInitializerIR_as_initializer",
+      "roots": [
+        "$lift_constantInitializerIR_as_initializer"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_constantInitializerOptIR_as_initializerOpt",
+      "roots": [
+        "$lift_constantInitializerOptIR_as_initializerOpt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_continueStatementIR",
+      "roots": [
+        "$lift_continueStatementIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_defaultExpressionIR",
+      "roots": [
+        "$lift_defaultExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_emptyStatementIR",
+      "roots": [
+        "$lift_emptyStatementIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_errorAccessExpressionIR",
+      "roots": [
+        "$lift_errorAccessExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_errorDeclarationIR",
+      "roots": [
+        "$lift_errorDeclarationIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_exitStatementIR",
+      "roots": [
+        "$lift_exitStatementIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_literalExpressionIR",
+      "roots": [
+        "$lift_literalExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_matchKindDeclarationIR",
+      "roots": [
+        "$lift_matchKindDeclarationIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_identifier",
+      "roots": [
+        "$lift_nameIR_as_identifier"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_member",
+      "roots": [
+        "$lift_nameIR_as_member"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_nonTypeName",
+      "roots": [
+        "$lift_nameIR_as_nonTypeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_tableCustomName",
+      "roots": [
+        "$lift_nameIR_as_tableCustomName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_typeIdentifier",
+      "roots": [
+        "$lift_nameIR_as_typeIdentifier"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameIR_as_typeName",
+      "roots": [
+        "$lift_nameIR_as_typeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameListIR_as_nonTypeNameList",
+      "roots": [
+        "$lift_nameListIR_as_nonTypeNameList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_nameTypeIR",
+      "roots": [
+        "$lift_nameTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_namedValueIR",
+      "roots": [
+        "$lift_namedValueIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_namedValueListIR",
+      "roots": [
+        "$lift_namedValueListIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+      "roots": [
+        "$lift_prefixedNameIR_as_prefixedNonTypeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_prefixedNameIR_as_prefixedTypeName",
+      "roots": [
+        "$lift_prefixedNameIR_as_prefixedTypeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_referenceExpressionIR",
+      "roots": [
+        "$lift_referenceExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_tableEntryPriorityIR",
+      "roots": [
+        "$lift_tableEntryPriorityIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_typeParameterIR",
+      "roots": [
+        "$lift_typeParameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_typeParameterListIR",
+      "roots": [
+        "$lift_typeParameterListIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lift_value",
+      "roots": [
+        "$lift_value"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$match_switchLabelIR_general",
+      "roots": [
+        "$match_switchLabelIR_general"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$name",
+      "roots": [
+        "$name"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$objectId_ends_with",
+      "roots": [
+        "$objectId_ends_with"
+      ],
+      "reachable_builtins": {
+        "$rev_": [
+          "$objectId_ends_with",
+          "$rev_"
+        ]
+      },
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_actionDef",
+      "roots": [
+        "$parameterListIR_of_actionDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_constructorTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_constructorTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_controlApplyMethodDef",
+      "roots": [
+        "$parameterListIR_of_controlApplyMethodDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_definedFunctionDef",
+      "roots": [
+        "$parameterListIR_of_definedFunctionDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_externFunctionDef",
+      "roots": [
+        "$parameterListIR_of_externFunctionDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_externMethodDef",
+      "roots": [
+        "$parameterListIR_of_externMethodDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_parserApplyMethodDef",
+      "roots": [
+        "$parameterListIR_of_parserApplyMethodDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_tableApplyMethodDef",
+      "roots": [
+        "$parameterListIR_of_tableApplyMethodDef"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$tableCustomName",
+      "roots": [
+        "$tableCustomName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$type_of_externMethodPrototypeIR",
+      "roots": [
+        "$type_of_externMethodPrototypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_argumentList",
+      "roots": [
+        "$unflatten_argumentList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_argumentListNonEmpty",
+      "roots": [
+        "$unflatten_argumentListNonEmpty"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_argumentListNonEmpty_prime",
+      "roots": [
+        "$unflatten_argumentListNonEmpty'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_blockElementStatementList",
+      "roots": [
+        "$unflatten_blockElementStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_blockElementStatementList_prime",
+      "roots": [
+        "$unflatten_blockElementStatementList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_controlLocalDeclarationList",
+      "roots": [
+        "$unflatten_controlLocalDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_controlLocalDeclarationList_prime",
+      "roots": [
+        "$unflatten_controlLocalDeclarationList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_expressionList",
+      "roots": [
+        "$unflatten_expressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_expressionList_prime",
+      "roots": [
+        "$unflatten_expressionList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_externConstructorOrMethodPrototypeList",
+      "roots": [
+        "$unflatten_externConstructorOrMethodPrototypeList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_externConstructorOrMethodPrototypeList_prime",
+      "roots": [
+        "$unflatten_externConstructorOrMethodPrototypeList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_nameList",
+      "roots": [
+        "$unflatten_nameList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_nameList_prime",
+      "roots": [
+        "$unflatten_nameList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_namedExpressionList",
+      "roots": [
+        "$unflatten_namedExpressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_namedExpressionList_prime",
+      "roots": [
+        "$unflatten_namedExpressionList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_nonEmptyParameterList",
+      "roots": [
+        "$unflatten_nonEmptyParameterList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_nonEmptyParameterList_prime",
+      "roots": [
+        "$unflatten_nonEmptyParameterList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_objectDeclarationList",
+      "roots": [
+        "$unflatten_objectDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_objectDeclarationList_prime",
+      "roots": [
+        "$unflatten_objectDeclarationList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_p4program",
+      "roots": [
+        "$unflatten_p4program"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_p4program_prime",
+      "roots": [
+        "$unflatten_p4program'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parameterList",
+      "roots": [
+        "$unflatten_parameterList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserBlockElementStatementList",
+      "roots": [
+        "$unflatten_parserBlockElementStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserBlockElementStatementList_prime",
+      "roots": [
+        "$unflatten_parserBlockElementStatementList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserLocalDeclarationList",
+      "roots": [
+        "$unflatten_parserLocalDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserLocalDeclarationList_prime",
+      "roots": [
+        "$unflatten_parserLocalDeclarationList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserStateList",
+      "roots": [
+        "$unflatten_parserStateList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_parserStateList_prime",
+      "roots": [
+        "$unflatten_parserStateList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_realTypeArgumentList",
+      "roots": [
+        "$unflatten_realTypeArgumentList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_realTypeArgumentList_prime",
+      "roots": [
+        "$unflatten_realTypeArgumentList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_selectCaseList",
+      "roots": [
+        "$unflatten_selectCaseList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_selectCaseList_prime",
+      "roots": [
+        "$unflatten_selectCaseList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_simpleKeysetExpressionList",
+      "roots": [
+        "$unflatten_simpleKeysetExpressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_simpleKeysetExpressionList_prime",
+      "roots": [
+        "$unflatten_simpleKeysetExpressionList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_switchCaseList",
+      "roots": [
+        "$unflatten_switchCaseList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_switchCaseList_prime",
+      "roots": [
+        "$unflatten_switchCaseList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableActionList",
+      "roots": [
+        "$unflatten_tableActionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableActionList_prime",
+      "roots": [
+        "$unflatten_tableActionList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableEntryList",
+      "roots": [
+        "$unflatten_tableEntryList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableEntryList_prime",
+      "roots": [
+        "$unflatten_tableEntryList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableKeyList",
+      "roots": [
+        "$unflatten_tableKeyList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tableKeyList_prime",
+      "roots": [
+        "$unflatten_tableKeyList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tablePropertyList",
+      "roots": [
+        "$unflatten_tablePropertyList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_tablePropertyList_prime",
+      "roots": [
+        "$unflatten_tablePropertyList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeArgumentList",
+      "roots": [
+        "$unflatten_typeArgumentList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeArgumentList_prime",
+      "roots": [
+        "$unflatten_typeArgumentList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeFieldList",
+      "roots": [
+        "$unflatten_typeFieldList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeFieldList_prime",
+      "roots": [
+        "$unflatten_typeFieldList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeParameterList",
+      "roots": [
+        "$unflatten_typeParameterList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeParameterListOpt",
+      "roots": [
+        "$unflatten_typeParameterListOpt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$unflatten_typeParameterList_prime",
+      "roots": [
+        "$unflatten_typeParameterList'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$update_archState_e",
+      "roots": [
+        "$update_archState_e"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$add_annotationList",
+      "roots": [
+        "$add_annotationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$apply_cast",
+      "roots": [
+        "$apply_cast"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$callableId_IR",
+      "roots": [
+        "$callableId_IR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$chain_casts_prime",
+      "roots": [
+        "$chain_casts'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$codom_map",
+      "roots": [
+        "$codom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$concat_text",
+      "roots": [
+        "$concat_text"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$contains",
+      "roots": [
+        "$contains"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$contains_prime",
+      "roots": [
+        "$contains'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ctk_of_typedExpressionIR",
+      "roots": [
+        "$ctk_of_typedExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_callableId_callableDef",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_callableId_callableTypeDefIR",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_callableId_constructorTypeDefIR",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_id_value",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_id_varTypeIR",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_nameIR_parserStateIR",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_typeId_infer",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$dom_map_typeId_typeDefIR",
+      "roots": [
+        "$dom_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_callableDefEnv",
+      "roots": [
+        "$empty_callableDefEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_constraint",
+      "roots": [
+        "$empty_constraint"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_constructorDefEnv",
+      "roots": [
+        "$empty_constructorDefEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_frame",
+      "roots": [
+        "$empty_frame"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_instContext",
+      "roots": [
+        "$empty_instContext"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_callableId_callableDef",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_callableId_callableTypeDefIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_callableId_constructorDef",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_constructorId_constructorTypeDefIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_id_parserStateIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_id_value",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_id_varTypeIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_objectId_object",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_typeId_typeDefIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_map_typeId_typeIR",
+      "roots": [
+        "$empty_map"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_set",
+      "roots": [
+        "$empty_set"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_stateEnv",
+      "roots": [
+        "$empty_stateEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_strictness",
+      "roots": [
+        "$empty_strictness"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_theta",
+      "roots": [
+        "$empty_theta"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ends_with",
+      "roots": [
+        "$ends_with"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$enter_i",
+      "roots": [
+        "$enter_i"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$enter_path_i",
+      "roots": [
+        "$enter_path_i"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$exists_",
+      "roots": [
+        "$exists_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$exit_i",
+      "roots": [
+        "$exit_i"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__externConstructorOrMethodPrototype",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__fieldValue",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__id",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__objectId_quest",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__object_quest",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__switchCaseIR",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__tableCustomPropertyIR",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__tableKeyIR",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__tableProperty",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$filter__tablePropertyIR",
+      "roots": [
+        "$filter_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_callableDef_non_overload_i",
+      "roots": [
+        "$find_callableDef_non_overload_i"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_name_annotation_opt",
+      "roots": [
+        "$find_name_annotation_opt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloaded_callableDef",
+      "roots": [
+        "$find_non_overloaded"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloaded_callableTypeDefIR",
+      "roots": [
+        "$find_non_overloaded"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloaded_externMethodTypeDefIR",
+      "roots": [
+        "$find_non_overloaded"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloadeds_callableDef",
+      "roots": [
+        "$find_non_overloadeds"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloadeds_callableTypeDefIR",
+      "roots": [
+        "$find_non_overloadeds"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_non_overloadeds_externMethodTypeDefIR",
+      "roots": [
+        "$find_non_overloadeds"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_objectInitializerOptIR",
+      "roots": [
+        "$flatten_objectInitializerOptIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_prefixedNameIR",
+      "roots": [
+        "$flatten_prefixedNameIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$forall_",
+      "roots": [
+        "$forall_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$in_set_callableId",
+      "roots": [
+        "$in_set"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$in_set_id",
+      "roots": [
+        "$in_set"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$in_set_nameIR",
+      "roots": [
+        "$in_set"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$in_set_typeId",
+      "roots": [
+        "$in_set"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$inherit_i",
+      "roots": [
+        "$inherit_i"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$init_",
+      "roots": [
+        "$init_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$invalidate_header",
+      "roots": [
+        "$invalidate_header"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$invalidate_headerUnion",
+      "roots": [
+        "$invalidate_headerUnion",
+        "$invalidate_value"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$isValid_header",
+      "roots": [
+        "$isValid_header"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_concrete_extern_object_prime_prime",
+      "roots": [
+        "$is_concrete_extern_object''"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_some_",
+      "roots": [
+        "$is_some_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_boolValue",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_callTargetMatch",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_controlPlaneNameIR",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_int",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_objectId_quest",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_object_quest",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$ite_text",
+      "roots": [
+        "$ite"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$join_text",
+      "roots": [
+        "$join_text"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$modulo",
+      "roots": [
+        "$modulo"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$modulo_42",
+      "roots": [
+        "$modulo_42"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$name_annotation_opt",
+      "roots": [
+        "$name_annotation_opt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$opt_as_seq__nameIR",
+      "roots": [
+        "$opt_as_seq_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$opt_as_seq__tableMatch",
+      "roots": [
+        "$opt_as_seq_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_actionTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_actionTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_controlApplyMethodTypeIR",
+      "roots": [
+        "$parameterListIR_of_controlApplyMethodTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_definedFunctionTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_definedFunctionTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_externFunctionTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_externFunctionTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_externMethodTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_externMethodTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_parserApplyMethodTypeIR",
+      "roots": [
+        "$parameterListIR_of_parserApplyMethodTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+      "roots": [
+        "$parameterListIR_of_tableApplyMethodTypeDefIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$prefixedNonTypeName",
+      "roots": [
+        "$prefixedNonTypeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$prefixedTypeName",
+      "roots": [
+        "$prefixedTypeName"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$repeat__strict",
+      "roots": [
+        "$repeat_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$repeat__value",
+      "roots": [
+        "$repeat_"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$replace_text",
+      "roots": [
+        "$replace_text"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$replace_text_except",
+      "roots": [
+        "$replace_text_except"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$replace_text_except_prime",
+      "roots": [
+        "$replace_text_except'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$replace_text_prime",
+      "roots": [
+        "$replace_text'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$starts_with",
+      "roots": [
+        "$starts_with"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$switchLabelIR_of_switchCaseIR",
+      "roots": [
+        "$switchLabelIR_of_switchCaseIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$tableActionReferenceIR_of_tableActionIR",
+      "roots": [
+        "$tableActionReferenceIR_of_tableActionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$tableEntryPriorityOptIR_of_tableEntryIR",
+      "roots": [
+        "$tableEntryPriorityOptIR_of_tableEntryIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$type_of_typedExpressionIR",
+      "roots": [
+        "$type_of_typedExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$type_of_typedLvalueIR",
+      "roots": [
+        "$type_of_typedLvalueIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$typedLvalueIR_as_typedExpressionIR",
+      "roots": [
+        "$typedLvalueIR_as_typedExpressionIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$update_fieldValue",
+      "roots": [
+        "$update_fieldValue"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$update_headerUnion",
+      "roots": [
+        "$update_headerUnion"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$width_of_integerTypeIR",
+      "roots": [
+        "$width_of_integerTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$add_action_tbl",
+      "roots": [
+        "$add_action_tbl"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$add_key_tbl",
+      "roots": [
+        "$add_key_tbl"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$annotationList_of_parameterIR",
+      "roots": [
+        "$annotationList_of_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$assignop_as_binop",
+      "roots": [
+        "$assignop_as_binop"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$bin_eq",
+      "roots": [
+        "$bin_eq"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$bin_ne",
+      "roots": [
+        "$bin_ne"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$bound",
+      "roots": [
+        "$bound"
+      ],
+      "reachable_builtins": {
+        "$union_set": [
+          "$bound",
+          "$union_set"
+        ]
+      },
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$cast_string",
+      "roots": [
+        "$cast_string"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$constructorTypeDef_of_externConstructorPrototypeIR",
+      "roots": [
+        "$constructorTypeDef_of_externConstructorPrototypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$direction_of_parameterIR",
+      "roots": [
+        "$direction_of_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_callableTypeDefEnv",
+      "roots": [
+        "$empty_callableTypeDefEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_constructorTypeDefEnv",
+      "roots": [
+        "$empty_constructorTypeDefEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_tableContext",
+      "roots": [
+        "$empty_tableContext"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_typeDefEnv",
+      "roots": [
+        "$empty_typeDefEnv"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_typeFrame",
+      "roots": [
+        "$empty_typeFrame"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$empty_typingContext",
+      "roots": [
+        "$empty_typingContext"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$enter_loop_t",
+      "roots": [
+        "$enter_loop_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$enter_t",
+      "roots": [
+        "$enter_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$exit_t",
+      "roots": [
+        "$exit_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$expression_as_lvalue",
+      "roots": [
+        "$expression_as_lvalue"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_action",
+      "roots": [
+        "$find_action"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_action_prime",
+      "roots": [
+        "$find_action'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$find_callableDef_non_overloaded_t",
+      "roots": [
+        "$find_callableDef_non_overloaded_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_annotationList",
+      "roots": [
+        "$flatten_annotationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_blockElementStatementList",
+      "roots": [
+        "$flatten_blockElementStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_constOpt",
+      "roots": [
+        "$flatten_constOpt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_constructorParameterListOpt",
+      "roots": [
+        "$flatten_constructorParameterListOpt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_controlLocalDeclarationList",
+      "roots": [
+        "$flatten_controlLocalDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_expressionList",
+      "roots": [
+        "$flatten_expressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_externConstructorOrMethodPrototypeList",
+      "roots": [
+        "$flatten_externConstructorOrMethodPrototypeList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_forInitStatementList",
+      "roots": [
+        "$flatten_forInitStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_forUpdateStatementList",
+      "roots": [
+        "$flatten_forUpdateStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_nameList",
+      "roots": [
+        "$flatten_nameList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_namedExpressionList",
+      "roots": [
+        "$flatten_namedExpressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_objectDeclarationList",
+      "roots": [
+        "$flatten_objectDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_p4program",
+      "roots": [
+        "$flatten_p4program"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_parameterList",
+      "roots": [
+        "$flatten_parameterList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_parserBlockElementStatementList",
+      "roots": [
+        "$flatten_parserBlockElementStatementList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_parserLocalDeclarationList",
+      "roots": [
+        "$flatten_parserLocalDeclarationList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_realTypeArgumentList",
+      "roots": [
+        "$flatten_realTypeArgumentList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_selectCaseList",
+      "roots": [
+        "$flatten_selectCaseList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_simpleKeysetExpressionList",
+      "roots": [
+        "$flatten_simpleKeysetExpressionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_switchCaseList",
+      "roots": [
+        "$flatten_switchCaseList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_tableActionList",
+      "roots": [
+        "$flatten_tableActionList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_tableEntryList",
+      "roots": [
+        "$flatten_tableEntryList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_tableKeyList",
+      "roots": [
+        "$flatten_tableKeyList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_tablePropertyList",
+      "roots": [
+        "$flatten_tablePropertyList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_typeArgumentList",
+      "roots": [
+        "$flatten_typeArgumentList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_typeFieldList",
+      "roots": [
+        "$flatten_typeFieldList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_typeParameterList",
+      "roots": [
+        "$flatten_typeParameterList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$flatten_typeParameterListOpt",
+      "roots": [
+        "$flatten_typeParameterListOpt"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$id_of_parameterIR",
+      "roots": [
+        "$id_of_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$instantiable_extern",
+      "roots": [
+        "$instantiable_extern"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$instantiable_package",
+      "roots": [
+        "$instantiable_package"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$instantiable_table",
+      "roots": [
+        "$instantiable_table"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_default_parameterIR",
+      "roots": [
+        "$is_default_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_externConstructorPrototype",
+      "roots": [
+        "$is_externConstructorPrototype"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_externMethodPrototype",
+      "roots": [
+        "$is_externMethodPrototype"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_largest_priority_wins",
+      "roots": [
+        "$is_largest_priority_wins"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_lpm_key",
+      "roots": [
+        "$is_lpm_key"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_lpm_key_prime",
+      "roots": [
+        "$is_lpm_key'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_optional_parameterIR",
+      "roots": [
+        "$is_optional_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_singleton_list_expression",
+      "roots": [
+        "$is_singleton_list_expression"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_tableActionsProperty",
+      "roots": [
+        "$is_tableActionsProperty"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_tableDefaultActionProperty",
+      "roots": [
+        "$is_tableDefaultActionProperty"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_tableKeysProperty",
+      "roots": [
+        "$is_tableKeysProperty"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$is_tableLargestPriorityWinsProperty",
+      "roots": [
+        "$is_tableLargestPriorityWinsProperty"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$join_control_t",
+      "roots": [
+        "$join_control_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$join_ctk",
+      "roots": [
+        "$join_ctk"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$join_tableEntryState",
+      "roots": [
+        "$join_tableEntryState"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$joins_ctk",
+      "roots": [
+        "$joins_ctk"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$largest_priority_wins",
+      "roots": [
+        "$largest_priority_wins"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$lvalue_as_expression",
+      "roots": [
+        "$lvalue_as_expression"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$name_of_parserState",
+      "roots": [
+        "$name_of_parserState"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$name_sliceop",
+      "roots": [
+        "$name_sliceop"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$optional_annotation_of_parameterIR",
+      "roots": [
+        "$optional_annotation_of_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$optional_annotation_of_parameterIR_prime",
+      "roots": [
+        "$optional_annotation_of_parameterIR'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$optional_annotation_of_parameterIR_prime_prime",
+      "roots": [
+        "$optional_annotation_of_parameterIR''"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$requires_priority",
+      "roots": [
+        "$requires_priority"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$requires_priority_prime",
+      "roots": [
+        "$requires_priority'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$set_control_t",
+      "roots": [
+        "$set_control_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$set_loop_t",
+      "roots": [
+        "$set_loop_t"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$set_priority_of_tableEntryIR",
+      "roots": [
+        "$set_priority_of_tableEntryIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$signature_of_builtinMethodTypeIR",
+      "roots": [
+        "$signature_of_builtinMethodTypeIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$split_dataplane_parameters",
+      "roots": [
+        "$split_dataplane_parameters"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$split_externConstructorOrMethodPrototypeList",
+      "roots": [
+        "$split_externConstructorOrMethodPrototypeList"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$tableEntry_lpm_prefix",
+      "roots": [
+        "$tableEntry_lpm_prefix"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$tableEntry_lpm_prefix_prime",
+      "roots": [
+        "$tableEntry_lpm_prefix'"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$typeIR_of_parameterIR",
+      "roots": [
+        "$typeIR_of_parameterIR"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$un_lnot",
+      "roots": [
+        "$un_lnot"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    },
+    {
+      "representative": "$un_plus",
+      "roots": [
+        "$un_plus"
+      ],
+      "reachable_builtins": {},
+      "unclassified_called_symbols": []
+    }
+  ]
+}

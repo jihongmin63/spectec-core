@@ -1,0 +1,29 @@
+{
+  "state": "completed",
+  "executed": true,
+  "reason": "Explicitly approved read-only Claude review finished successfully; every finding has an evidence-linked local disposition.",
+  "prior_status": "paper/evidence/2026-12-14-source-termination-audit/claude-adversarial-review/status.json",
+  "requested_scope": [
+    "398-row audit table",
+    "source rule excerpts needed to challenge verdicts",
+    "candidate counterexamples and local execution evidence"
+  ],
+  "review_mode": "read-only",
+  "payload_manifest": "payload-manifest.json",
+  "payload_files": 715,
+  "payload_bytes": 10625740,
+  "payload_prepared": true,
+  "approval": "approval.json",
+  "started_at": "2026-12-15T03:53:44.363497+00:00",
+  "tmux_session": "claude-confluence-audit-20261215",
+  "session_id": "23317301-5ace-4618-810f-b673f47847fe",
+  "pid": 2696488,
+  "exit_code": 0,
+  "finished_at": "2026-12-15T04:05:46.190360+00:00",
+  "result_received": true,
+  "adjudicated_at": "2026-12-15T04:19:10.594616+00:00",
+  "findings_received": 9,
+  "findings_dispositioned": 9,
+  "coverage_representatives": 394,
+  "coverage_definitions": 398
+}

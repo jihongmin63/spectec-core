@@ -1,0 +1,1389 @@
+[
+  {
+    "representative": "$expression_as_lvalue",
+    "verdict": "TRUE",
+    "reason": "Reference, member, index, colon slice, plus-colon slice, and parenthesized constructors are distinct in the parsed AST. Each recursive branch removes one outer lvalue/expression constructor and rebuilds the same uniquely selected shape; missing reverse mappings are undefined rather than conflicting. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructors",
+      "inductive single-valuedness on subexpression",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:703",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:704",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:706",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:709",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:712",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:715",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "Reference, member, index, colon slice, plus-colon slice, and parenthesized constructors are distinct in the parsed AST. Each recursive branch removes one outer lvalue/expression constructor and rebuilds the same uniquely selected shape; missing reverse mappings are undefined rather than conflicting. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_annotationList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1488",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1489",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1490",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_blockElementStatementList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:945",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:946",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_constOpt",
+    "verdict": "TRUE",
+    "reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1280",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1281",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_constructorParameterListOpt",
+    "verdict": "TRUE",
+    "reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:244",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:245",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_controlLocalDeclarationList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1391",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1392",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_expressionList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:429",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:430",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:431",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_externConstructorOrMethodPrototypeList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1113",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1114",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_forInitStatementList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:844",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:845",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:846",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_forUpdateStatementList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:823",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:824",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:826",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_nameList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:93",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:94",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_namedExpressionList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:260",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:261",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_objectDeclarationList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:992",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:993",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_p4program",
+    "verdict": "TRUE",
+    "reason": "The empty, declaration-append, and semicolon-append constructors are distinct; each recursive call removes the final constructor and declaration append has one ordered result. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1504",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1505",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1507",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The empty, declaration-append, and semicolon-append constructors are distinct; each recursive call removes the final constructor and declaration append has one ordered result. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_parameterList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:224",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:225",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:226",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_parserBlockElementStatementList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1197",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1198",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_parserLocalDeclarationList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1253",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1254",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_realTypeArgumentList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:627",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:628",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_selectCaseList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1145",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1146",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_simpleKeysetExpressionList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:594",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:596",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_switchCaseList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:881",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:882",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_tableActionList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1315",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1316",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_tableEntryList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1337",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1338",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_tableKeyList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1295",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1296",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_tablePropertyList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1357",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1358",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_typeArgumentList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:642",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:643",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:644",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_typeFieldList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1034",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1035",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_typeParameterList",
+    "verdict": "TRUE",
+    "reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:191",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:192",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The source clauses separate empty (where present), singleton (where present), and recursive append constructors of this named grammar category. The recursive branch removes the outer list constructor and appends exactly the captured last element. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$flatten_typeParameterListOpt",
+    "verdict": "TRUE",
+    "reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructor tags",
+      "deterministic list append",
+      "inductive single-valuedness of smaller list call",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:201",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:202",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The empty and present constructors are disjoint; the present branch either returns its payload or delegates to a smaller list. This establishes a unique result for each derivable parsed AST, assuming that the declared grammar constructors retain their tags. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$is_externMethodPrototype",
+    "verdict": "TRUE",
+    "reason": "Its sole clause negates the constructor-prototype test. That test matches the constructor prototype AST and returns false otherwise, giving one Boolean for each parsed prototype. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "constructor/method prototype AST disjointness",
+      "single-valued constructor-prototype test",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:1099",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "Its sole clause negates the constructor-prototype test. That test matches the constructor prototype AST and returns false otherwise, giving one Boolean for each parsed prototype. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$is_singleton_list_expression",
+    "verdict": "TRUE",
+    "reason": "A singleton brace-list with an _EMPTY tail returns true; the otherwise clause covers every other expression AST and is excluded for that exact constructor. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST list constructor",
+      "otherwise excludes singleton",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.14.1-typing-control-table.spectec:347",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.14.1-typing-control-table.spectec:349",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "A singleton brace-list with an _EMPTY tail returns true; the otherwise clause covers every other expression AST and is excluded for that exact constructor. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$lvalue_as_expression",
+    "verdict": "TRUE",
+    "reason": "Reference, member, index, colon slice, plus-colon slice, and parenthesized constructors are distinct in the parsed AST. Each recursive branch removes one outer lvalue/expression constructor and rebuilds the same uniquely selected shape; missing reverse mappings are undefined rather than conflicting. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "unique parsed AST constructors",
+      "inductive single-valuedness on subexpression",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:685",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:686",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:689",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:692",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:695",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:698",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "Reference, member, index, colon slice, plus-colon slice, and parenthesized constructors are distinct in the parsed AST. Each recursive branch removes one outer lvalue/expression constructor and rebuilds the same uniquely selected shape; missing reverse mappings are undefined rather than conflicting. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$split_externConstructorOrMethodPrototypeList",
+    "verdict": "TRUE",
+    "reason": "The sole clause flattens the source list, then filters it once for constructor prototypes and once for method prototypes. The two tests classify distinct grammar constructors, yielding a fixed ordered pair of sequences. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required.",
+    "dependencies": [
+      "single-valued flatten and filter",
+      "constructor/method AST disjointness",
+      "C01 raw typed-value lemma: exact CaseV mixops, recursively checked children, elaborator duplicate-mixop rejection, and generated CaseP/SubE guards."
+    ],
+    "integration_evidence": [
+      "claude-adversarial-review/c01-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.11-typing-declaration.spectec:557",
+      "spectec/lib/interp/value_typecheck/value_typecheck.ml:21",
+      "spectec/lib/pass/elaborate/elaborate.ml:404",
+      "spectec/lib/pass/algo/partialbind.ml:105",
+      "spectec/lib/interp/runtime/expression.ml:154"
+    ],
+    "integration_reason": "The sole clause flattens the source list, then filters it once for constructor prototypes and once for method prototypes. The two tests classify distinct grammar constructors, yielding a fixed ordered pair of sequences. On ground input values, the cited constructor/guard partition leaves at most one feasible source branch; its stated terminating deterministic dependencies make every such derivation join at the same result. C01 discharges the constructor-tag assumption for all raw values accepted at the declared types: exact mixop input checks and generated subtype guards preserve the branch partition; finite constructor-size induction normalizes helper calls. Parser provenance is not required."
+  },
+  {
+    "representative": "$find_action",
+    "verdict": "TRUE",
+    "reason": "One source clause reduces to finite $find_action' traversal. Its ground list head tests are exclusive and recursive calls shorten the tail; each feasible reduction joins at the same first match or eps.",
+    "dependencies": [
+      "finite ground action list",
+      "constructor-disjoint exact-name equality",
+      "$find_action' length-induction normalization"
+    ],
+    "integration_reason": "One source clause reduces to finite $find_action' traversal. Its ground list head tests are exclusive and recursive calls shorten the tail; each feasible reduction joins at the same first match or eps.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:156",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:159",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:161",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:163",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:167"
+    ],
+    "claude_disposition_note": "C03: remove nonexistent map/unique-key dependency; retain TRUE for closed ground source calls.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$find_action_prime",
+    "verdict": "TRUE",
+    "reason": "Empty, matching-head, and unequal-head source cases are disjoint. The unequal-head call consumes one list cell, so finite normalization returns the fixed first match or eps.",
+    "dependencies": [
+      "finite ground action list",
+      "exact-name equality is deterministic",
+      "induction on action-list length"
+    ],
+    "integration_reason": "Empty, matching-head, and unequal-head source cases are disjoint. The unequal-head call consumes one list cell, so finite normalization returns the fixed first match or eps.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:157",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:161",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:163",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:167",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:170"
+    ],
+    "claude_disposition_note": "C03: replace copied map dependencies with list recursion proof; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$find_callableDef_non_overloaded_t",
+    "verdict": "TRUE",
+    "reason": "Qualified/bare constructors separate the outer cases. BLOCK pair-result and eps-result premises use the same terminating source $find_non_overloaded call and are disjoint; LOCAL and fallback descend at most two layers. Finite filtering and the outer singleton/otherwise split normalize to a unique pair or eps even when several same-name entries exist.",
+    "dependencies": [
+      "finite ground callable environment representation",
+      "source $find_non_overloadeds tail recursion",
+      "source $find_non_overloaded singleton/otherwise partition",
+      "disjoint pair versus eps optional results"
+    ],
+    "integration_reason": "Qualified/bare constructors separate the outer cases. BLOCK pair-result and eps-result premises use the same terminating source $find_non_overloaded call and are disjoint; LOCAL and fallback descend at most two layers. Finite filtering and the outer singleton/otherwise split normalize to a unique pair or eps even when several same-name entries exist.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:464",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:466",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:468",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:472",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:476",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:356",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:361",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:366",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:367",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:373"
+    ],
+    "claude_disposition_note": "C03: remove $find_map/$find_maps and unique-key assumptions; document the actual source helper closure; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$join_tableEntryState",
+    "verdict": "TRUE",
+    "reason": "The three source heads are distinct constructor pairs and all right-hand sides are ground subterms or constructors. Each applicable call normalizes in one step; the uncovered LPM/LPM input cannot fork.",
+    "dependencies": [
+      "distinct NON_LPM and LPM constructors",
+      "ground constructor fields"
+    ],
+    "integration_reason": "The three source heads are distinct constructor pairs and all right-hand sides are ground subterms or constructors. Each applicable call normalizes in one step; the uncovered LPM/LPM input cannot fork.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:289",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:291",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:292",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:293"
+    ],
+    "claude_disposition_note": "C03: remove nat-conversion, $ite, and recursive-setter dependencies; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$set_priority_of_tableEntryIR",
+    "verdict": "TRUE",
+    "reason": "The sole clause decomposes a ground table entry and reconstructs it with D n. No helper call or recursion occurs; the defined reduction is a single joinable constructor step.",
+    "dependencies": [
+      "unique decomposition of ground table-entry constructor",
+      "D n is constructor syntax"
+    ],
+    "integration_reason": "The sole clause decomposes a ground table entry and reconstructs it with D n. No helper call or recursion occurs; the defined reduction is a single joinable constructor step.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:276",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:277",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:280",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:282"
+    ],
+    "claude_disposition_note": "C03: remove nat-conversion and recursive-setter dependencies; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$tableEntry_lpm_prefix",
+    "verdict": "TRUE",
+    "reason": "The sole clause delegates to $tableEntry_lpm_prefix' with zero accumulator. Its finite width-decreasing normal form is unique for every applicable ground bit-string input.",
+    "dependencies": [
+      "source $tableEntry_lpm_prefix' width-induction normalization",
+      "ground natural arithmetic on defined operands"
+    ],
+    "integration_reason": "The sole clause delegates to $tableEntry_lpm_prefix' with zero accumulator. Its finite width-decreasing normal form is unique for every applicable ground bit-string input.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:295",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:298",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:299",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:300",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:307"
+    ],
+    "claude_disposition_note": "C03: replace unrelated nat-conversion/$ite/priority dependencies with actual prime-helper closure; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$tableEntry_lpm_prefix_prime",
+    "verdict": "TRUE",
+    "reason": "Zero width and positive-width odd/even branches are exclusive; the even branch additionally requires zero accumulator. Positive-width recursive calls decrease natural width by one, so all defined ground reductions normalize and join by width induction.",
+    "dependencies": [
+      "finite ground natural width",
+      "deterministic ground parity, division, subtraction, addition",
+      "induction on bit-string width"
+    ],
+    "integration_reason": "Zero width and positive-width odd/even branches are exclusive; the even branch additionally requires zero accumulator. Positive-width recursive calls decrease natural width by one, so all defined ground reductions normalize and join by width induction.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:299",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:300",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:302",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:303",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:304",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:305",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:307",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:309",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:310",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:311",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:312"
+    ],
+    "claude_disposition_note": "C03: remove unrelated nat-conversion/$ite/priority dependencies; retain TRUE on defined closed calls.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$bin_eq",
+    "verdict": "TRUE",
+    "reason": "Constructor/length guards separate the applicable value cases. Recursive comparisons use proper subvalues and source $forall_ consumes finite Boolean lists; ground equality and Boolean operations are fixed. Every applicable closed ground call therefore normalizes and joins.",
+    "dependencies": [
+      "ground declared value constructors",
+      "induction on compared value size",
+      "source $forall_ length-induction normalization",
+      "deterministic primitive equality and Boolean operations"
+    ],
+    "integration_reason": "Constructor/length guards separate the applicable value cases. Recursive comparisons use proper subvalues and source $forall_ consumes finite Boolean lists; ground equality and Boolean operations are fixed. Every applicable closed ground call therefore normalizes and joins.",
+    "source_refs": [
+      "spectec/specs/p4/3-operations/3-operations.spectec:390",
+      "spectec/specs/p4/3-operations/3-operations.spectec:395",
+      "spectec/specs/p4/3-operations/3-operations.spectec:401",
+      "spectec/specs/p4/3-operations/3-operations.spectec:409",
+      "spectec/specs/p4/3-operations/3-operations.spectec:412",
+      "spectec/specs/p4/3-operations/3-operations.spectec:415",
+      "spectec/specs/p4/3-operations/3-operations.spectec:418",
+      "spectec/specs/p4/3-operations/3-operations.spectec:421",
+      "spectec/specs/p4/3-operations/3-operations.spectec:424",
+      "spectec/specs/p4/3-operations/3-operations.spectec:427",
+      "spectec/specs/p4/3-operations/3-operations.spectec:440",
+      "spectec/specs/p4/3-operations/3-operations.spectec:449",
+      "spectec/specs/p4/3-operations/3-operations.spectec:458",
+      "spectec/specs/p4/3-operations/3-operations.spectec:467",
+      "spectec/specs/p4/3-operations/3-operations.spectec:469",
+      "spectec/specs/p4/3-operations/3-operations.spectec:473",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:170",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:173",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:174"
+    ],
+    "claude_disposition_note": "C03: remove conversion-builtin dependency; retain TRUE for defined closed ground source calls, without claiming totality.",
+    "integration_evidence": [
+      "local-review/dispositions.md",
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$bin_ne",
+    "verdict": "TRUE",
+    "reason": "Its sole source clause negates $bin_eq on the same values. The $bin_eq structural normalization proof and deterministic Boolean negation close every defined ground reduction.",
+    "dependencies": [
+      "source $bin_eq structural normalization",
+      "deterministic Boolean negation"
+    ],
+    "integration_reason": "Its sole source clause negates $bin_eq on the same values. The $bin_eq structural normalization proof and deterministic Boolean negation close every defined ground reduction.",
+    "source_refs": [
+      "spectec/specs/p4/3-operations/3-operations.spectec:479",
+      "spectec/specs/p4/3-operations/3-operations.spectec:484",
+      "spectec/specs/p4/3-operations/3-operations.spectec:390",
+      "spectec/specs/p4/3-operations/3-operations.spectec:395",
+      "spectec/specs/p4/3-operations/3-operations.spectec:409",
+      "spectec/specs/p4/3-operations/3-operations.spectec:412",
+      "spectec/specs/p4/3-operations/3-operations.spectec:440",
+      "spectec/specs/p4/3-operations/3-operations.spectec:473",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:173",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:174"
+    ],
+    "claude_disposition_note": "C03: replace conversion-builtin dependency with $bin_eq closure; retain TRUE on defined closed calls.",
+    "integration_evidence": [
+      "local-review/dispositions.md",
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$init_",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero source clauses are disjoint. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique constructed list of predecessor naturals.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "constructor list assembly"
+    ],
+    "integration_reason": "Zero and nonzero source clauses are disjoint. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique constructed list of predecessor naturals.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:176",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:178",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:179",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:180",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:181"
+    ],
+    "claude_disposition_note": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$repeat__strict",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for strict elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "ground element parameter"
+    ],
+    "integration_reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for strict elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:183",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:185",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:186",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:187",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:188"
+    ],
+    "claude_disposition_note": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$repeat__value",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for value elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "ground element parameter"
+    ],
+    "integration_reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for value elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:183",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:185",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:186",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:187",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:188"
+    ],
+    "claude_disposition_note": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_typingContext",
+    "verdict": "TRUE",
+    "reason": "Its only nullary source clause builds fixed GLOBAL, BLOCK, and LOCAL records. Four one-rule empty-environment constructors each reduce to source $empty_map = {eps}; this acyclic finite call graph joins at one TC term.",
+    "dependencies": [
+      "source $empty_map literal-empty-set rule",
+      "source $empty_constructorTypeDefEnv/$empty_typeDefEnv/$empty_callableTypeDefEnv/$empty_typeFrame one-rule constructors",
+      "fixed record construction"
+    ],
+    "integration_reason": "Its only nullary source clause builds fixed GLOBAL, BLOCK, and LOCAL records. Four one-rule empty-environment constructors each reduce to source $empty_map = {eps}; this acyclic finite call graph joins at one TC term.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:80",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:83",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:84",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:89",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:94",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:98",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:13",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:20",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:27",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:34",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:257",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ],
+    "claude_disposition_note": "C04: explicitly retract the broad cross-review map-dependency flag; $empty_map is source-defined, not builtin. Retain TRUE.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_callableTypeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:27",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ],
+    "integration_reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_constructorTypeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:34",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ],
+    "integration_reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_tableContext",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source rule constructs fixed KEYS/ACTIONS empty lists, PRIORITIES/ENTRIES records, and MODE NONE. Its two premise records contain only fixed literals; the finite acyclic construction yields the same normal form in every evaluation order, with no helper or builtin call.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:51"
+    ],
+    "integration_reason": "The sole nullary source rule constructs fixed KEYS/ACTIONS empty lists, PRIORITIES/ENTRIES records, and MODE NONE. Its two premise records contain only fixed literals; the finite acyclic construction yields the same normal form in every evaluation order, with no helper or builtin call.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_typeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:20",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ],
+    "integration_reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$empty_typeFrame",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:13",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ],
+    "integration_reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "integration_evidence": [
+      "claude-adversarial-review/c03-c04-verification.md",
+      "claude-adversarial-review/dispositions.md"
+    ]
+  },
+  {
+    "representative": "$partition_parameterListIR",
+    "verdict": "FALSE",
+    "reason": "The same declared-type input p=_EMPTY IN BOOL \"x\" eps, parameters=[p], D=O=[\"x\"] passes the original input type checker. Original IL and SL determinism checks confirm the default and optional premises both apply. Retaining each original clause in memory yields (eps,[p],eps) and (eps,eps,[p]), distinct irreducible constructor values. These are two source derivations, not two unmodified whole-spec runs. The witness is demonstrated on raw helper inputs; no accepted-P4 defect has been established and all-route unreachability is unproved.",
+    "integration_reason": "The same declared-type input p=_EMPTY IN BOOL \"x\" eps, parameters=[p], D=O=[\"x\"] passes the original input type checker. Original IL and SL determinism checks confirm the default and optional premises both apply. Retaining each original clause in memory yields (eps,[p],eps) and (eps,eps,[p]), distinct irreducible constructor values. These are two source derivations, not two unmodified whole-spec runs. The witness is demonstrated on raw helper inputs; no accepted-P4 defect has been established and all-route unreachability is unproved.",
+    "dependencies": [
+      "Original declaration input type check passed in saved IL and SL runs.",
+      "Default and optional membership premises both hold on the same D=O=[\"x\"].",
+      "Original selected clauses retain their bodies/premises; constructor-only outputs cannot join.",
+      "raw_input_only records the demonstrated witness scope, not global unreachability from accepted P4."
+    ],
+    "evidence": "runtime/README.md",
+    "integration_evidence": [
+      "runtime/README.md",
+      "runtime/verification.json",
+      "claude-adversarial-review/c05-c06-c08-c09-verification.md",
+      "claude-adversarial-review/c06-runtime/results.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "source_refs": [
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:8",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:11",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:13",
+      "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:26"
+    ],
+    "claude_disposition_note": "The same declared-type input p=_EMPTY IN BOOL \"x\" eps, parameters=[p], D=O=[\"x\"] passes the original input type checker. Original IL and SL determinism checks confirm the default and optional premises both apply. Retaining each original clause in memory yields (eps,[p],eps) and (eps,eps,[p]), distinct irreducible constructor values. These are two source derivations, not two unmodified whole-spec runs. The witness is demonstrated on raw helper inputs; no accepted-P4 defect has been established and all-route unreachability is unproved."
+  },
+  {
+    "representative": "$bound",
+    "verdict": "TRUE",
+    "reason": "The GLOBAL, BLOCK and LOCAL cursor heads are disjoint. GLOBAL returns the empty set; BLOCK's sole $dom_map rule projects a fixed key sequence from the ground map; LOCAL combines that fixed projection with the BLOCK result. The $union_set builtin parses each raw set list with VSet.of_list, eliminating duplicate and order variation, then returns canonical VSet.elements of VSet.union. typeId is text and Value.compare uses String.compare for it. Each applicable finite ground source call thus reduces through deterministic premises to one normal form, so all source-call reductions join, including when the raw map or set contains duplicates.",
+    "dependencies": [
+      "finite ground declared-type cursor, typingContext, map and set values",
+      "disjoint GLOBAL/BLOCK/LOCAL cursor constructors",
+      "sole source $dom_map projection rule",
+      "Arg.set/VSet.of_list normalization of raw syntactic sets",
+      "VSet.union/VSet.elements canonical output and total text ordering"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.0-domain.spectec:5",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:109",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:112",
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:114",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:263",
+      "spectec/lib/interp/builtins/arg.ml:79",
+      "spectec/targets/p4/builtins/sets.ml:17",
+      "spectec/targets/p4/builtins/sets.ml:39",
+      "spectec/lib/lang/il/value.ml:27"
+    ],
+    "integration_reason": "The GLOBAL, BLOCK and LOCAL cursor heads are disjoint. GLOBAL returns the empty set; BLOCK's sole $dom_map rule projects a fixed key sequence from the ground map; LOCAL combines that fixed projection with the BLOCK result. The $union_set builtin parses each raw set list with VSet.of_list, eliminating duplicate and order variation, then returns canonical VSet.elements of VSet.union. typeId is text and Value.compare uses String.compare for it. Each applicable finite ground source call thus reduces through deterministic premises to one normal form, so all source-call reductions join, including when the raw map or set contains duplicates.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c02-builtin-sweep.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "claude_disposition_note": "C02: builtin and raw-set contract discharged; retain TRUE for source calls. Full TRUE-row explicit-builtin sweep is in c02-builtin-sweep.json."
+  },
+  {
+    "representative": "$replace_text",
+    "verdict": "TRUE",
+    "reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a single-character indexed update that preserves text length. The index rises to the fixed bound, giving one joinable normal form for every successful finite ground call. Empty input returns immediately; a nonempty call with replacement length other than one can raise an evaluation error even when the old character does not match. This partiality is not a second result or a nonjoinable source peak.",
+    "dependencies": [
+      "finite ground text inputs and natural index bound",
+      "disjoint base versus step clauses of $replace_text'",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strictly decreasing n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:72",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:75",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:567",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a single-character indexed update that preserves text length. The index rises to the fixed bound, giving one joinable normal form for every successful finite ground call. Empty input returns immediately; a nonempty call with replacement length other than one can raise an evaluation error even when the old character does not match. This partiality is not a second result or a nonjoinable source peak.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c07-runtime/results.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "claude_disposition_note": "C07: document eager-update partiality and bounded joinability; retain TRUE, without claiming totality."
+  },
+  {
+    "representative": "$replace_text_prime",
+    "verdict": "TRUE",
+    "reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "dependencies": [
+      "finite ground natural indices and text inputs",
+      "exclusive n=n_len and n<n_len source clauses",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strict decrease of n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:75",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/runtime/expression.ml:714",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c07-runtime/results.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "claude_disposition_note": "C07: document eager-update partiality and bounded joinability for direct prime calls; retain TRUE, without claiming totality."
+  },
+  {
+    "representative": "$replace_text_except",
+    "verdict": "TRUE",
+    "reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text_except'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a one-character indexed update preserving text length. The index rises to the fixed bound, so all successful reductions join at one final text. Empty input returns immediately; a nonempty call with replacement length other than one can error even when the old character matches, because the update expression is evaluated as an unused $ite argument. Partiality does not create a second result.",
+    "dependencies": [
+      "finite ground text inputs and natural index bound",
+      "disjoint base versus step clauses of $replace_text_except'",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strictly decreasing n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:83",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:85",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:86",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "Its sole wrapper clause fixes index zero and the original text length, then calls $replace_text_except'. The prime's base and step tests are disjoint; each successful step uses deterministic indexing, eager $ite argument evaluation, and a one-character indexed update preserving text length. The index rises to the fixed bound, so all successful reductions join at one final text. Empty input returns immediately; a nonempty call with replacement length other than one can error even when the old character matches, because the update expression is evaluated as an unused $ite argument. Partiality does not create a second result.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c07-runtime/results.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "claude_disposition_note": "C07: document eager-update partiality and bounded joinability; retain TRUE, without claiming totality."
+  },
+  {
+    "representative": "$replace_text_except_prime",
+    "verdict": "TRUE",
+    "reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "dependencies": [
+      "finite ground natural indices and text inputs",
+      "exclusive n=n_len and n<n_len source clauses",
+      "deterministic bounded text indexing and single-character indexed update",
+      "eager evaluation of all $ite arguments",
+      "strict decrease of n_len-n on successful recursive steps"
+    ],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:85",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:86",
+      "spectec/lib/interp/runtime/expression.ml:315",
+      "spectec/lib/interp/runtime/expression.ml:578",
+      "spectec/lib/interp/runtime/expression.ml:714",
+      "spectec/lib/interp/eval_il/interp.ml:254"
+    ],
+    "integration_reason": "For finite ground natural n and n_len, the base clause n=n_len and step clause n<n_len are disjoint. A successful step evaluates both $ite arguments eagerly, so text indexing and indexed update must be defined even when the update branch is not selected. Indexed update requires a one-character replacement and preserves length. Each successful step increments n, strictly decreasing n_len-n; deterministic subexpressions and exclusive clauses join at the same final text. An out-of-bounds index or wrong-length replacement errors, and n>n_len has no rule: these are partial calls, not alternate results.",
+    "integration_evidence": [
+      "claude-adversarial-review/c02-c07-verification.md",
+      "claude-adversarial-review/c07-runtime/results.json",
+      "claude-adversarial-review/dispositions.md"
+    ],
+    "claude_disposition_note": "C07: document eager-update partiality and bounded joinability for direct prime calls; retain TRUE, without claiming totality."
+  }
+]

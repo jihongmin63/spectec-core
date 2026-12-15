@@ -1,0 +1,50 @@
+[
+  {
+    "path": "logs/progress.jsonl",
+    "exists": true,
+    "bytes": 9112,
+    "sha256_at_check": "67b893e9c57c43f617b59e058655291edf87afa5855264ff1fe24ddcdeefbff1"
+  },
+  {
+    "path": "logs/crc-inspection.log",
+    "exists": true,
+    "bytes": 1126,
+    "sha256_at_check": "8384ee410a80e2e252a508ea09ae48740285103bb97a4c5bc14c50446e2cfdfd"
+  },
+  {
+    "path": "logs/partition-runner.jsonl",
+    "exists": true,
+    "bytes": 9862,
+    "sha256_at_check": "3950a6f6f1de6de80bf4f3918090f723f5641f8280bb6f45e26b82ca96428dd0"
+  },
+  {
+    "path": "logs/p4-extern-runner.jsonl",
+    "exists": true,
+    "bytes": 2637,
+    "sha256_at_check": "f2e0971d02b352503e80cad899e7af20141e76350a8180f279a4e853c878de48"
+  },
+  {
+    "path": "runtime/preflight-arity/README.txt",
+    "exists": true,
+    "bytes": 265,
+    "sha256_at_check": "418721c7eb0280a8f07d16362f7b9d3b3a66469f47c42c026bba7b84616570fc"
+  },
+  {
+    "path": "claude-adversarial-review/prompt.txt",
+    "exists": true,
+    "bytes": 2816,
+    "sha256_at_check": "0655aad5fef3b06f89de206917cbe12defe0de919e4ec6a674bbe13968f870a8"
+  },
+  {
+    "path": "claude-adversarial-review/status.json",
+    "exists": true,
+    "bytes": 908,
+    "sha256_at_check": "f43f6e809e3d0f9b8ce5817efe5741906dfc8422d0d54fbbab9111d302944a55"
+  },
+  {
+    "path": "claude-adversarial-review/findings.json",
+    "exists": true,
+    "bytes": 13323,
+    "sha256_at_check": "77b1e5aa37f59ef871317f9d0c7df100393b6e171b40a4a5db48d9d238dcaa40"
+  }
+]

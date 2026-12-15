@@ -1,0 +1,4 @@
+{
+  "scope": "Lexically explicit function calls and labelled relation premises; comments may overapproximate, implicit operators/dynamic dispatch and relation syntactic sugar require manual verification. Not alone a proof of closure.",
+  "true_groups_with_explicit_dependency_on_unknown": []
+}

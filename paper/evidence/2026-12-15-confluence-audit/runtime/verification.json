@@ -1,0 +1,607 @@
+{
+  "passed": true,
+  "original_interpreter_runs": 14,
+  "same_declared_type_inputs": true,
+  "different_ground_normal_forms": true,
+  "original_determinism_check_rejects_both": true,
+  "branch_selection": "in-memory target clause filtering; original retained clause bodies and premises untouched; not a second unmodified whole-spec execution",
+  "extern_typecheck_runs": 8,
+  "extern_plain_default_optional_accept": true,
+  "extern_both_rejects": true,
+  "source_files_match_installed": 103,
+  "classification": "raw_input_only",
+  "accepted_whole_program_defect_established": false,
+  "sha256": {
+    "paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec": "3d23732e302deb68b319e0ea3d24f35107b6fc3419d43aa44084acb92d261286",
+    "paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.ml": "b7d42b794d17e2900b8cf190ff7c4be76198fc9909f05513d56b3542b21e27e0",
+    "paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe": "573d72e05f258d0d307cec76efad7d1bd74d74a768a0965db7f8c3860409d9ad",
+    "spectec/lib/interp/eval_il/interp.ml": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751",
+    "spectec/lib/interp/eval_sl/interp.ml": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b",
+    "_build/install/default/lib/spectec/spectec.cmxa": "b85010ed696c72cb28c3d235ebd5168ab10d2623a0b4dba1af1fafb4dfe7ac4f",
+    "_build/install/default/lib/spectec/instrumentation_static/instrumentation_static.cmxa": "4103c172802cdfab5b65f3337bc07a7b6cf518434f4d1e030dc68477b3997f3e",
+    "_build/install/default/lib/spectec/rewrite_cli/rewrite_cli.cmxa": "c1b17e498a2e9224f638d7c22a31f145f9676351e5d1ff6bfbe68964ba28f77b",
+    "_build/install/default/lib/spectec/rewrite/rewrite.cmxa": "a2af93225d34cc84cacb5383f54f68106575a95e8f99d43c091de658c52518ce",
+    "_build/install/default/lib/spectec/hints/hints.cmxa": "51c714d58b172021541030d25482b4310ee2b4a20f9a8104cd5eb83591842efd",
+    "_build/install/default/lib/spectec/cli/cli.cmxa": "e79a29076293df7a9042fdd076387932a1d4e272200b4d6ff0ab8c6c458cec01",
+    "_build/install/default/lib/spectec/pass/pass.cmxa": "fcc7f7d1a64c6dff1622380dc5c73a650a52e080b2399361ad55620138c51602",
+    "_build/install/default/lib/spectec/batch/batch.cmxa": "e3271f47c34014df63a34b7572a5940ad062a0370a39980ac8cd744399df4034",
+    "_build/install/default/lib/spectec/interp/interp.cmxa": "52643d6a3722d0cb5f7e046261c199fbb50020e8ac616c5fd27408c7cf86a37c",
+    "_build/install/default/lib/spectec/parsegen/parsegen.cmxa": "856f98936626d5fc8c1e0fa161826eb5aded496b572810d07e302de6ebacffe8",
+    "_build/install/default/lib/spectec/instrumentation/instrumentation.cmxa": "f0bad0da3d46e66be13ab2ea1b235e88154a37dd2b3baaf48e15882a42f715c8",
+    "_build/install/default/lib/spectec/common/common.cmxa": "6e69bd6dc2568cb5f71da7498fa49c5c108ac759a083b1afd7d1df6ee872f109",
+    "_build/install/default/lib/spectec/grammar/grammar.cmxa": "e2fe06efacdb6c75d084b3908b47f1cda0251634ad6e80af04b937ebe173fbb0",
+    "_build/install/default/lib/spectec/interface/interface.cmxa": "cb5bb453b2863dee3502a3c9a78be3744d418a7500216ee13ace062a364e2b5a",
+    "_build/install/default/lib/spectec/lang/lang.cmxa": "1a96f61560eb2d41d4d4be3cf908174cc2d0752fb36752a3efcc688ebe34778e",
+    "_build/install/default/lib/spectec/lsp/spectec_lsp.cmxa": "2fe5a334b31f16a8c0729c7c31af8187b957cda7428b6cd2f2a9f2d1d12bdf5f",
+    "_build/install/default/lib/spectec/envs/envs.cmxa": "25fd2f7df9f542e6ab5d942bb48823d868280249e5dcf80bd22e13f1cf5d0d21",
+    "_build/install/default/lib/spectec/diagnostic/diag.cmxa": "225ed56df64fdadca84583f8c11f5f3881ad4c26a1e7d0716af584f980ef84bd",
+    "_build/install/default/lib/spectec/envs/make/envs_make.cmxa": "d84c9cf40cc8bd5dd36b310ade63d43ed7843ec606dfedabbfe61ab2a865b770",
+    "_build/install/default/lib/spectec/envs/interp/envs_interp.cmxa": "2f7f3c6ac5b3ad40dbafd582181d24072eca1c2060d4a2bce05042aff4407035",
+    "_build/install/default/lib/spectec/envs/il/envs_il.cmxa": "9f86f418c2debe297455d4a6790491012f63c871578412f988ef620ac6cdc8f4",
+    "_build/install/default/lib/spectec/backend/splice/splice.cmxa": "959b2cfad56fd6445c29113cef9aa1fb892604040e2f1f5af3334c5d953eee40",
+    "_build/install/default/lib/spectec/lang/al/al.cmxa": "4c22cf81587caa0b7c666876c4db84b701f172d5976f7d448d0f03a9adeb783c",
+    "_build/install/default/lib/spectec/lang/xl/xl.cmxa": "c87fde181264bc91bd23d5eb27a77567d0a9ff8a9eaa1a27edd8741879c84cb5",
+    "_build/install/default/lib/spectec/lang/sl/sl.cmxa": "58b8de481ed64ba8ac0cad66a9fdfae8fed1edc3f41605366a67767e6a3c7227",
+    "_build/install/default/lib/spectec/lang/pl/pl.cmxa": "a1698c8bad41e94f5bb16888b803750f12b06fedd7490386400cd24673a3e7ba",
+    "_build/install/default/lib/spectec/lang/il/il.cmxa": "63b14b64eadf3e10e374bb1e8879d37679ae1b0efcfa69d7d21b3057e8eee995",
+    "_build/install/default/lib/spectec/lang/el/el.cmxa": "49d08d36111cbfaec730ed38c835341709f786d0e70540f69f2a2c432c236d2f",
+    "_build/install/default/lib/spectec/interface/concrete/concrete.cmxa": "c7e505b21946d8e37be098c617d09a7b57d53559d2093a313040b8e0cb706555",
+    "_build/install/default/lib/spectec/pipeline/frontend/parse.cmxa": "c28e689c978d69ed0d93581cbbb9a790603cea71c6e8cc7b5d82b0d3a81231bb",
+    "_build/install/default/lib/spectec/instrumentation/handlers/instrumentation_handlers.cmxa": "607b3d997815f34eb56e9777b63cd986da74039608a925cfaf456d5b910f3c7a",
+    "_build/install/default/lib/spectec/instrumentation/config/instrumentation_config.cmxa": "651f6731ddc73c6c0198f17b44413af1a7901c1618c7941dfbbcbb1a57b82e34",
+    "_build/install/default/lib/spectec/instrumentation/api/instrumentation_api.cmxa": "06adf6f6f837611b96c12e1aaa8a2c584f9bbc7725396f6a193eaa6943174653",
+    "_build/install/default/lib/spectec/instrumentation/dispatcher/instrumentation_dispatcher.cmxa": "6a8e05ccf154e254986e3cb600d27bf46dc91724ab7205864c37624699fbbd2a",
+    "_build/install/default/lib/spectec/instrumentation/common/instrumentation_common.cmxa": "bed92a71d85319a03554d85671cb604e931f8e8d07f0717a0de1b880bd7a8e8a",
+    "_build/install/default/lib/spectec/instrumentation/spec/instrumentation_spec.cmxa": "44a59b19d4f249251745535578987ec11edaa6bebf45b153e909581f4c935953",
+    "_build/install/default/lib/spectec/interp/eval_il/eval_il.cmxa": "f99c3e9a09d8887d83aabad70bb7e0d4902b9e0bedf34e2263caec0547615ac9",
+    "_build/install/default/lib/spectec/interp/opaque_types/opaque_types.cmxa": "e837aaacfee3f18e77b42f6859427fbd17f6f48e03a1044751698a234d3890f1",
+    "_build/install/default/lib/spectec/interp/eval_pl/eval_pl.cmxa": "a75f114c7b00369a68bd4890ea10cce1712e071d43e0441d427afa26a22ac416",
+    "_build/install/default/lib/spectec/interp/eval_sl/eval_sl.cmxa": "8da577e37184d63156936fb84213c3c2821b15859810d49a2dbb49a10e13d906",
+    "_build/install/default/lib/spectec/interp/target/target.cmxa": "eeb90836cc3782ffb2f51cc3bb98d56f0dd5b78bb6ba6546af58547b937d668b",
+    "_build/install/default/lib/spectec/interp/value_typecheck/value_typecheck.cmxa": "5401e803fc7a28cbb00b917017219d05a52eb7f0bdc3a995c49e2df9d13aa3dc",
+    "_build/install/default/lib/spectec/interp/builtins/builtins.cmxa": "253a4562d87cd9c76c172a3233f566b1730bae1ed13171f0d7033cbc4b2c2f6c",
+    "_build/install/default/lib/spectec/interp/runtime/interp_runtime.cmxa": "ff0866335995b9642d7e9532c303a0e043e939293288fb74ca3889682257036d",
+    "_build/install/default/lib/spectec/pass/elaborate/elaborate.cmxa": "3a0f77638fdc012575c58c37f976bb9c3f1d1b82ff0d8fc619c2ff3f67003904",
+    "_build/install/default/lib/spectec/pass/algo/algo.cmxa": "a681b7d50e1c494acf3c86aff28a3c9f2d1ad21e6de9ce4905ca3599623dc12d",
+    "_build/install/default/lib/spectec/pass/annotate/annotate.cmxa": "7560e40fc4b7c231d2bbe100e63029bad2a2dd3d83fd80d2cc0534e4f37d5ad7",
+    "_build/install/default/lib/spectec/pass/structure/structure.cmxa": "181598186e32bc2409086591206a2a85bde20c35691d9b7f1fbc98b206ece0d3",
+    "_build/install/default/lib/spectec/pass/annotate/ll/ll.cmxa": "1aac4987d8fea4a7c95ebb7b19024da1e2279505010896b3625e6131bf4e85f1"
+  },
+  "whole_program_source_checks": {
+    "5-typing/5.15.3-typing-constructor-call.spectec": true,
+    "5-typing/5.07-typing-argument.spectec": true,
+    "5-typing/5.00.2-loop.spectec": true,
+    "5-typing/5.13.3-typing-parser-declaration.spectec": true,
+    "5-typing/5.15.1-typing-call-convention.spectec": true,
+    "5-typing/5.09-typing-parameter.spectec": true,
+    "5-typing/5.10-typing-statement.spectec": true,
+    "5-typing/5.13.2-typing-parser-state.spectec": true,
+    "5-typing/5.15.2-typing-call-inference.spectec": true,
+    "5-typing/5.11-typing-declaration.spectec": true,
+    "5-typing/5.12-typing-extern-method.spectec": true,
+    "5-typing/5.14.1-typing-control-table.spectec": true,
+    "5-typing/5.05.4-typing-type-parameter.spectec": true,
+    "5-typing/5.03-typing-wellformed.spectec": true,
+    "5-typing/5.01-static-env.spectec": true,
+    "5-typing/5.05.2-typing-casting.spectec": true,
+    "5-typing/5.00.1-flow.spectec": true,
+    "5-typing/5.05.1-typing-type.spectec": true,
+    "5-typing/5.13.1-typing-parser-statement.spectec": true,
+    "5-typing/5.15.4-typing-callable-call.spectec": true,
+    "5-typing/5.08-typing-lvalue.spectec": true,
+    "5-typing/5.06.2-typing-expression-eval.spectec": true,
+    "5-typing/5.14.2-typing-control-declaration.spectec": true,
+    "5-typing/5.04-typing-relation.spectec": true,
+    "5-typing/5.02.2-typing-table-context.spectec": true,
+    "5-typing/5.05.3-typing-type-argument.spectec": true,
+    "5-typing/5.06.1-typing-expression.spectec": true,
+    "5-typing/5.02.1-typing-context.spectec": true,
+    "3-operations/3-operations.spectec": true,
+    "6-dynamic-runtime/6.4.1-object.spectec": true,
+    "6-dynamic-runtime/6.2.2-callable-def-aux.spectec": true,
+    "6-dynamic-runtime/6.2.3-callable-callee.spectec": true,
+    "6-dynamic-runtime/6.2.1-callable-def.spectec": true,
+    "6-dynamic-runtime/6.0-domain.spectec": true,
+    "6-dynamic-runtime/6.3.1-constructor-def.spectec": true,
+    "6-dynamic-runtime/6.1-storage-reference.spectec": true,
+    "6-dynamic-runtime/6.3.2-constructor-def-aux.spectec": true,
+    "8-dynamic/8.05-eval-lvalue.spectec": true,
+    "8-dynamic/8.09.2-eval-control-statement.spectec": true,
+    "8-dynamic/8.02-evaluation-relation.spectec": true,
+    "8-dynamic/8.11-eval-extern.spectec": true,
+    "8-dynamic/8.10.2-eval-call-copyin.spectec": true,
+    "8-dynamic/8.09.3-eval-control-declaration.spectec": true,
+    "8-dynamic/8.10.3-eval-call-copyout.spectec": true,
+    "8-dynamic/8.06-eval-statement.spectec": true,
+    "8-dynamic/8.08.1-eval-parser-statement.spectec": true,
+    "8-dynamic/8.08.2-eval-parser-declaration.spectec": true,
+    "8-dynamic/8.10.4-eval-call.spectec": true,
+    "8-dynamic/8.07-eval-declaration.spectec": true,
+    "8-dynamic/8.03.1-eval-expression.spectec": true,
+    "8-dynamic/8.01.2-eval-arch.spectec": true,
+    "8-dynamic/8.04-eval-argument.spectec": true,
+    "8-dynamic/8.10.1-eval-call-callee.spectec": true,
+    "8-dynamic/8.08.3-eval-parser-state.spectec": true,
+    "8-dynamic/8.09.1-eval-control-table.spectec": true,
+    "8-dynamic/8.01.1-eval-context.spectec": true,
+    "8-dynamic/8.03.2-eval-keyset-expression.spectec": true,
+    "7-instantiation/7.01.1-dynamic-env.spectec": true,
+    "7-instantiation/7.11.1-inst-constructor.spectec": true,
+    "7-instantiation/7.03-inst-relation.spectec": true,
+    "7-instantiation/7.02-inst-context.spectec": true,
+    "7-instantiation/7.07-inst-declaration.spectec": true,
+    "7-instantiation/7.10.2-inst-control-declaration.spectec": true,
+    "7-instantiation/7.04-inst-expression.spectec": true,
+    "7-instantiation/7.08-inst-extern-method.spectec": true,
+    "7-instantiation/7.10.1-inst-control-table.spectec": true,
+    "7-instantiation/7.01.2-dynamic-store.spectec": true,
+    "7-instantiation/7.09.1-inst-parser-statement.spectec": true,
+    "7-instantiation/7.09.2-inst-parser-state.spectec": true,
+    "7-instantiation/7.05-inst-argument.spectec": true,
+    "7-instantiation/7.06-inst-statement.spectec": true,
+    "7-instantiation/7.11.2-inst-constructor-call.spectec": true,
+    "7-instantiation/7.09.3-parser-declaration.spectec": true,
+    "0-aux/0.2-example.spectec": true,
+    "0-aux/0.0-stdlib.spectec": true,
+    "4-p4-ir/4.4-ir-subexpression.spectec": true,
+    "4-p4-ir/4.3-annotation.spectec": true,
+    "4-p4-ir/4.0-ir-syntax.spectec": true,
+    "4-p4-ir/4.2-ir-call-overload.spectec": true,
+    "4-p4-ir/4.5-ir-to-surface.spectec": true,
+    "4-p4-ir/4.1-ir-call-helper.spectec": true,
+    "2-static-runtime/2.1.1-value.spectec": true,
+    "2-static-runtime/2.0-domain.spectec": true,
+    "2-static-runtime/2.6-type-alpha.spectec": true,
+    "2-static-runtime/2.3.3-type-callable-def.spectec": true,
+    "2-static-runtime/2.5.2-type-subst.spectec": true,
+    "2-static-runtime/2.2.1-type.spectec": true,
+    "2-static-runtime/2.5.3-type-specialization.spectec": true,
+    "2-static-runtime/2.2.2-type-def.spectec": true,
+    "2-static-runtime/2.5.1-type-free.spectec": true,
+    "2-static-runtime/2.3.4-type-callable-def-aux.spectec": true,
+    "2-static-runtime/2.3.2-type-callable-aux.spectec": true,
+    "2-static-runtime/2.4.1-type-constructor.spectec": true,
+    "2-static-runtime/2.2.4-type-def-aux.spectec": true,
+    "2-static-runtime/2.4.3-type-constructor-def-aux.spectec": true,
+    "2-static-runtime/2.2.3-type-aux.spectec": true,
+    "2-static-runtime/2.1.2-value-aux.spectec": true,
+    "2-static-runtime/2.7-compile-time-known.spectec": true,
+    "2-static-runtime/2.4.2-type-constructor-def.spectec": true,
+    "2-static-runtime/2.3.1-type-callable.spectec": true,
+    "9-arch/9.0-eval-arch.spectec": true,
+    "9-arch/9.B-ebpf.spectec": true,
+    "1-p4-surface/1-syntax.spectec": true
+  },
+  "result_details": [
+    {
+      "label": "Audit_overlap-IL-all-false",
+      "mode": "IL",
+      "wrapper": "Audit_overlap",
+      "selection": "all",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "IL",
+        "all",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2140279239974916,
+      "log": "logs/Audit_overlap-IL-all-false.log",
+      "log_sha256": "e86fd35f9964f0ae4a8ac2a003ced0218db78a920b7e656ece1f029bbebdfb87",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-IL-all-true",
+      "mode": "IL",
+      "wrapper": "Audit_overlap",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "IL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21382498322054744,
+      "log": "logs/Audit_overlap-IL-all-true.log",
+      "log_sha256": "7d14990615aed550858415aefd1e7f6a778c7c9b52e12b8d82ff6c9684315870",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "RESULT\tEVALUATION_ERROR",
+        "INPUT_CHECKS\t3"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-IL-1-false",
+      "mode": "IL",
+      "wrapper": "Audit_overlap",
+      "selection": "1",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "IL",
+        "1",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21387683367356658,
+      "log": "logs/Audit_overlap-IL-1-false.log",
+      "log_sha256": "d68035d85d88221c030590bfb2806842e9b406781084215a999abda192368035",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-IL-2-false",
+      "mode": "IL",
+      "wrapper": "Audit_overlap",
+      "selection": "2",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "IL",
+        "2",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2139029041863978,
+      "log": "logs/Audit_overlap-IL-2-false.log",
+      "log_sha256": "b6861f8bf28f6047b8eb7672e34d8019b67235aa2ed85e100f46409f379b0bbe",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [\n    in bool x None\n  ])"
+      ]
+    },
+    {
+      "label": "Audit_default-IL-all-true",
+      "mode": "IL",
+      "wrapper": "Audit_default",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_default",
+        "IL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21393405413255095,
+      "log": "logs/Audit_default-IL-all-true.log",
+      "log_sha256": "c54e46b003580ffab3e1c6d16e669844a3d0390c152b44766f290f7bd6e7dd5d",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t4"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [])",
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_optional-IL-all-true",
+      "mode": "IL",
+      "wrapper": "Audit_optional",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_optional",
+        "IL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2139043342322111,
+      "log": "logs/Audit_optional-IL-all-true.log",
+      "log_sha256": "998401546dc65a3be9d91b12bc8b7ce64cca60dd855dd80356a4d79fdf6de099",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t4"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [])",
+        "([], [], [])",
+        "([], [], [\n    in bool x None\n  ])"
+      ]
+    },
+    {
+      "label": "Audit_given-IL-all-true",
+      "mode": "IL",
+      "wrapper": "Audit_given",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_given",
+        "IL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21390071418136358,
+      "log": "logs/Audit_given-IL-all-true.log",
+      "log_sha256": "9e93a1dba1177e1f451f349ce00610070333f531824e3233dcafe52587b30e39",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t4"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [])",
+        "([], [], [])",
+        "([\n    in bool x None\n  ], [], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-SL-all-false",
+      "mode": "SL",
+      "wrapper": "Audit_overlap",
+      "selection": "all",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "SL",
+        "all",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.263930959161371,
+      "log": "logs/Audit_overlap-SL-all-false.log",
+      "log_sha256": "1c38f44beb19519ba7ef451d7019118af9b5eb11bb5a8d47dda885ae3728730e",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-SL-all-true",
+      "mode": "SL",
+      "wrapper": "Audit_overlap",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "SL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2639216589741409,
+      "log": "logs/Audit_overlap-SL-all-true.log",
+      "log_sha256": "7773905dd12e4e6cedca53c8c929fdda5785b71ffbd76020d4d5785b1ca73b7b",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "RESULT\tEVALUATION_ERROR",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-SL-1-false",
+      "mode": "SL",
+      "wrapper": "Audit_overlap",
+      "selection": "1",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "SL",
+        "1",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21393766440451145,
+      "log": "logs/Audit_overlap-SL-1-false.log",
+      "log_sha256": "dc58382cd501a84dd5261555e87400d46af5969c9f64ee1cea99040e22fc3f90",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_overlap-SL-2-false",
+      "mode": "SL",
+      "wrapper": "Audit_overlap",
+      "selection": "2",
+      "determinism_check": false,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_overlap",
+        "SL",
+        "2",
+        "false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21389417396858335,
+      "log": "logs/Audit_overlap-SL-2-false.log",
+      "log_sha256": "51ad9bbecafc4f15cd3b67cef6e3ad41ffada03bbb126f1dcc3b35206604e72a",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [\n    in bool x None\n  ])"
+      ]
+    },
+    {
+      "label": "Audit_default-SL-all-true",
+      "mode": "SL",
+      "wrapper": "Audit_default",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_default",
+        "SL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21389534417539835,
+      "log": "logs/Audit_default-SL-all-true.log",
+      "log_sha256": "ef88037f2e06f9e7c78e0df4fadcdf01b62509fb568f54db23d2487718418a53",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [\n    in bool x None\n  ], [])"
+      ]
+    },
+    {
+      "label": "Audit_optional-SL-all-true",
+      "mode": "SL",
+      "wrapper": "Audit_optional",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_optional",
+        "SL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2140107941813767,
+      "log": "logs/Audit_optional-SL-all-true.log",
+      "log_sha256": "515a81222db49013564e8a3502ba40d2dcdaf5e24cd79feea1dc54b37de25469",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([], [], [",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([], [], [\n    in bool x None\n  ])"
+      ]
+    },
+    {
+      "label": "Audit_given-SL-all-true",
+      "mode": "SL",
+      "wrapper": "Audit_given",
+      "selection": "all",
+      "determinism_check": true,
+      "command": [
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/harness/run.exe",
+        "/root/spectec-core/spectec/specs/p4",
+        "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/partition.spectec",
+        "Audit_given",
+        "SL",
+        "all",
+        "true"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21393260406330228,
+      "log": "logs/Audit_given-SL-all-true.log",
+      "log_sha256": "eeec798336a10f2fb363dab6e1ada3e01bae25d70a9835398dff0dc7e02a10f2",
+      "result_lines": [
+        "FUNCTION_RESULT\t([], [], [])",
+        "FUNCTION_RESULT\t([",
+        "RESULT\tRETURNED\t",
+        "INPUT_CHECKS\t2"
+      ],
+      "full_function_results": [
+        "([], [], [])",
+        "([\n    in bool x None\n  ], [], [])"
+      ]
+    }
+  ]
+}

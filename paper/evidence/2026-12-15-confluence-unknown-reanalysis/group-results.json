@@ -1,0 +1,3048 @@
+[
+  {
+    "representative": "$add_callableDef_non_overload_i",
+    "members": [
+      "$add_callableDef_non_overload_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The callable identifier has one name projection; dom_map projects the fixed raw callable pair list, so its absence test has one Boolean. If true, add_map uniquely inserts; if false no clause succeeds. There is no recursive call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:196",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_callableDef_non_overload_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-001",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_non_overload_t",
+    "members": [
+      "$add_callableDef_non_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The name projection and raw-domain absence test have one result, then add_map and one record update fix the context. A failed test has no second branch. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:298",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_callableDef_non_overload_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-002",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_overload_i",
+    "members": [
+      "$add_callableDef_overload_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The raw-domain nonmembership premise deterministically permits or rejects the selected clause; add_map and the selected record-field replacement are unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:181",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_callableDef_overload_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-003",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_callableDef_overload_t",
+    "members": [
+      "$add_callableDef_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL and BLOCK heads are disjoint. The selected environment, raw-domain nonmembership test, add_map insertion and record replacement are each single-valued; a failed premise leaves one stuck call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:277",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_callableDef_overload_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-004",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_i",
+    "members": [
+      "$add_constructorDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole clause selects GLOBAL.CONSTRUCTOR, applies add_map once, and replaces exactly that record field. On every finite raw constructor map, even with repeated keys, that insertion has one canonical result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:243",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_constructorDef_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-005",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_non_overload_t",
+    "members": [
+      "$add_constructorDef_non_overload_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole constructor clause projects the name from its callable identifier, tests membership in the raw constructor-key sequence, and inserts only when absent. Both the guard and add_map output are unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:340",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_constructorDef_non_overload_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-006",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDef_t",
+    "members": [
+      "$add_constructorDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole constructor clause checks the raw key-domain absence and conditionally performs one add_map insertion into GLOBAL.CONSTRUCTOR. Failure stops; success fixes one context. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:331",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_constructorDef_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-007",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDefs_i",
+    "members": [
+      "$add_constructorDefs_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The empty/empty and cons/cons heads are disjoint. Induction on the paired finite lists: the head add_constructorDef_i has one result, and the strictly shorter tail call has one result. Unequal lengths reach only a stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:249",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_constructorDef_i",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_constructorDefs_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-008",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_constructorDefs_t",
+    "members": [
+      "$add_constructorDefs_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The empty/empty and cons/cons heads are disjoint. Induction on the aligned finite input lists composes a unique add_constructorDef_t result with the unique shorter tail result. Unequal lists stop at a single stuck call. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:351",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_constructorDef_t",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_constructorDefs_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-009",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_object_e",
+    "members": [
+      "$add_object_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "One clause selects ARCH.STORE, performs the unique add_map operation for the fixed finite raw store, and replaces only STORE. Duplicate raw keys are canonically collapsed by the builtin in one way. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:20",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_object_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-010",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_parserState_i",
+    "members": [
+      "$add_parserState_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Its sole clause projects the raw BLOCK.STATE key sequence and checks name absence. If absent it inserts by add_map and changes one field; otherwise it cannot derive. No alternative source clause exists. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:152",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_parserState_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-011",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_store",
+    "members": [
+      "$add_store"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The single clause delegates to add_map. On a fixed finite raw store, its map conversion, insertion, and sorted rendering are each deterministic, including repeated object IDs. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.2-dynamic-store.spectec:22",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_store",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-012",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDef_i",
+    "members": [
+      "$add_typeDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Its sole GLOBAL clause inserts the type definition by add_map and replaces one context field. The fixed raw input map converts to one finite VMap regardless of duplicate keys. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:142",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_typeDef_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-013",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDef_t",
+    "members": [
+      "$add_typeDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL, BLOCK and LOCAL cursor heads are disjoint. The selected raw type-map domain yields one nonmembership Boolean; if true, add_map and the field replacement have one result, and if false no clause succeeds. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:239",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_typeDef_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-014",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_typeDefs_t",
+    "members": [
+      "$add_typeDefs_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Empty/empty returns the input. Cons/cons uses one add_typeDef_t outcome followed by a strictly shorter aligned-tail call, establishing uniqueness by induction. Unequal lengths have a single stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:258",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_typeDef_t",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_typeDefs_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-015",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_type_i",
+    "members": [
+      "$add_type_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "BLOCK and LOCAL cursor heads are disjoint. The chosen type map is inserted into by one add_map call and replaces only its corresponding field. GLOBAL has no successful clause. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:165",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_type_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-016",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_types_i",
+    "members": [
+      "$add_types_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Empty/empty returns IC. Cons/cons first computes one add_type_i result and recurses on shorter aligned tails, so induction gives one normal form; mismatched lengths remain stuck without a competing path. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:170",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_type_i",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_types_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-017",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_var_e",
+    "members": [
+      "$add_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL qualified and bare heads write the same global field, but their prefix constructors are disjoint. BLOCK and LOCAL heads are distinct; LOCAL requires a uniquely decomposed nonempty frame stack. Each selected add_map result is unique. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:89",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_var_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-018",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_var_i",
+    "members": [
+      "$add_var_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "GLOBAL, BLOCK and LOCAL cursor heads are disjoint. The LOCAL frame stack has a unique head/tail split when nonempty. The raw-domain absence guard and add_map insertion are single-valued; a duplicate key makes the guard false. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:121",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_var_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-019",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_vars_e",
+    "members": [
+      "$add_vars_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Empty/empty returns EC; cons/cons computes one add_var_e result, then recurses on strictly shorter aligned tails. Induction gives one result, while a length mismatch yields one stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:99",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_var_e",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_vars_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-020",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$add_vars_i",
+    "members": [
+      "$add_vars_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Empty/empty returns IC; cons/cons computes one guarded add_var_i result and recurses on strictly shorter aligned tails. Any failed guard or unequal lengths leaves only a stuck residual, not a divergent result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:132",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$add_var_i",
+      "dom_map",
+      "in_set",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$add_vars_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-021",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$extend_map_typeId_typeIR",
+    "members": [
+      "$extend_map_typeId_typeIR"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole generic instance uniquely decomposes both raw pair lists, extracts aligned key and value lists from the right map, then calls adds_map. Its fold has one result even when either input contains duplicate keys, and length mismatch is impossible because both extracted lists come from the same pair sequence. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:285",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "adds_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$extend_map_typeId_typeIR",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-022",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_objectState_e",
+    "members": [
+      "$find_objectState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The ordinary clause uses the unique find_object_e option and a fixed EXTERN pattern to project the state. The otherwise clause is eligible only if that ordinary derivation fails. Its eps result therefore cannot compete with a state result; all premises normalize uniquely. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:53",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "find_map",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_objectState_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-023",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_object_e",
+    "members": [
+      "$find_object_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole clause calls find_map on ARCH.STORE. Arg.map folds the fixed raw pair sequence with last duplicate key winning; find_opt then fixes one option, present or absent. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:34",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_object_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-024",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_object_qualified_e",
+    "members": [
+      "$find_object_qualified_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole wrapper calls find_object_e with unchanged arguments. Its dependency has a unique normal form, including absent lookup and raw duplicate-key stores. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:38",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_object_qualified_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-025",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_parserState_e",
+    "members": [
+      "$find_parserState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole clause reads BLOCK.STATE with find_map. The fixed raw pair list is converted with last-key-wins semantics and yields exactly one option. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:273",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_parserState_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-026",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_store",
+    "members": [
+      "$find_store"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Its only clause succeeds when the unique find_map option is present and binds that object; absent lookup leaves only a stuck call. Duplicate raw object IDs are settled by the last-wins conversion. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.01.2-dynamic-store.spectec:32",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_store",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-027",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_e",
+    "members": [
+      "$find_typeDef_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Bare and dotted prefixed-name constructors are disjoint; both use one global find_map lookup. A fixed raw map and name yield exactly one option after conversion. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:172",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_typeDef_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-028",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_i",
+    "members": [
+      "$find_typeDef_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Bare and dotted name constructors are disjoint and each delegates to the same global find_map. The lookup normalizes to one option for every fixed raw map. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:286",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_typeDef_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-029",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_typeDef_t",
+    "members": [
+      "$find_typeDef_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Dotted names use GLOBAL; bare names choose GLOBAL, BLOCK or LOCAL by cursor. At each nearer layer, the present-option clause and absent-option fallback test the same unique find_map or find_maps result and cannot both succeed. Fallback strictly descends LOCAL to BLOCK to GLOBAL; all paths normalize uniquely, including missing values. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:400",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_typeDef_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-030",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_type_e",
+    "members": [
+      "$find_type_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "BLOCK directly returns one find_map option. For LOCAL, a present local lookup and the eps-triggered BLOCK fallback are exclusive because the same lookup has one result. GLOBAL has no clause; a missing local lookup recursively normalizes once at BLOCK. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:181",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_type_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-031",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_e",
+    "members": [
+      "$find_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Qualified names use GLOBAL; bare cursor heads partition GLOBAL, BLOCK and LOCAL. A BLOCK or LOCAL hit and its eps fallback inspect the same deterministic find_map/find_maps option, so only one can derive. Fallback decreases the layer depth, and an absent terminal lookup leaves one stuck residual. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:153",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_var_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-032",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_i",
+    "members": [
+      "$find_var_i"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Qualified names use GLOBAL; bare cursor heads partition GLOBAL, BLOCK and LOCAL. BLOCK and LOCAL hit/fallback clauses test one unique optional lookup; present and eps cannot coincide. Recursive fallback shortens LOCAL to BLOCK to GLOBAL, and missing terminal values are uniquely stuck. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.02-inst-context.spectec:266",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_var_i",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-033",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_t",
+    "members": [
+      "$find_var_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Qualified GLOBAL and bare cursor heads are disjoint. At BLOCK and LOCAL, hit and fallback premises use the same unique optional lookup, so only one branch succeeds. Recursive fallback decreases layer depth, ending in one global option; an absent value cannot create a second result. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:368",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_var_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-034",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$find_var_value_t",
+    "members": [
+      "$find_var_value_t"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The sole clause calls the uniquely normalizing find_var_t and matches the embedded value field of one present varTypeIR. Absent lookup or a nonmatching varTypeIR leaves only a stuck call; a successful projection is uniquely determined. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.02.1-typing-context.spectec:392",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_var_t",
+      "find_map",
+      "find_maps"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$find_var_value_t",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-035",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$merge_frames",
+    "members": [
+      "$merge_frames"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The only clause decomposes the second raw frame into one ordered pair sequence and extracts aligned key/value lists. adds_map folds them in that order over the first raw frame, so duplicates are settled deterministically and length mismatch cannot arise. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/7-instantiation/7.07-inst-declaration.spectec:32",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "adds_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$merge_frames",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-036",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_objectState_e",
+    "members": [
+      "$update_objectState_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The ordinary clause performs one find_object_e lookup, matches one EXTERN form, rebuilds that object with the supplied state, and performs one add_object_e insertion. Otherwise returns eps only when that entire derivation fails. Thus success and fallback cannot disagree, and each premise/RHS helper has one normal form. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:84",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$find_object_e",
+      "$add_object_e",
+      "find_map",
+      "add_map",
+      "otherwise"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$update_objectState_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-037",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_object_unqualified_e",
+    "members": [
+      "$update_object_unqualified_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "There is one source clause. The raw store pair sequence has one decomposition; objectId_ends_with has a unique true/otherwise result for each key; ite and filter recursively traverse fixed finite lists with complementary Boolean heads. Their selected objectId_found pattern either matches uniquely or fails, and a successful add_object_e has one result. Zero or multiple suffix hits may make the premise stuck, but no second reduction result arises. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.2-eval-arch.spectec:74",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "$objectId_ends_with",
+      "$filter_",
+      "$ite",
+      "$add_object_e",
+      "add_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN also required a unique suffix-selected object ID. The rule does not need that as a precondition for confluence: filtering is deterministic and its subsequent pattern either matches uniquely or fails. The original map conversion discharges the separate raw-map gap.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$update_object_unqualified_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-038",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$update_var_e",
+    "members": [
+      "$update_var_e"
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The qualified head updates GLOBAL uniquely. Bare GLOBAL membership either allows one update or blocks. Bare BLOCK update and fallback have complementary membership tests. Bare LOCAL has disjoint empty-stack, present-head, and absent-head cases; absent-head recursion strictly shortens the frame stack, then possibly falls to BLOCK and GLOBAL. Raw-domain guards and each update_map call are deterministic, so stuck and successful branches cannot diverge. The common map-normalization and terminating-helper argument in evidence.md applies to the whole declared ground domain, not merely the observed examples.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/8-dynamic/8.01.1-eval-context.spectec:115",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:220",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:11",
+      "spectec/lib/interp/eval_il/interp.ml:340"
+    ],
+    "dependencies": [
+      "dom_map",
+      "in_set",
+      "update_map"
+    ],
+    "evidence": "batches/maps/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "The prior UNKNOWN retained the raw-map unique-key/normalization gap. This proof uses the original interpreter's explicit VMap.of_list conversion on every finite typed raw pair list, including duplicate keys, and analyzes all source clauses and recursively reduced helpers.",
+    "old_verdict": "UNKNOWN",
+    "batch": "maps",
+    "reviews": [
+      {
+        "representative": "$update_var_e",
+        "reviewer": "other",
+        "disposition": "accepted",
+        "evidence": "reviews/maps-by-other.md#rep-039",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_band",
+    "members": [
+      {
+        "symbol": "$bin_band",
+        "source_symbol": "$bin_band",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:494",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision AND then encodes at the width; the S branch decodes both raw payloads, applies the same AND, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:494",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "and",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-band",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_band",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-band",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_bor",
+    "members": [
+      {
+        "symbol": "$bin_bor",
+        "source_symbol": "$bin_bor",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:524",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision OR then encodes at the width; the S branch decodes both raw payloads, applies the same OR, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:524",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "or",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-bor",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_bor",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-bor",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_bxor",
+    "members": [
+      {
+        "symbol": "$bin_bxor",
+        "source_symbol": "$bin_bxor",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:509",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W/W and S/S heads are disjoint; unequal widths or other constructors have no clause. The W branch applies one arbitrary-precision XOR then encodes at the width; the S branch decodes both raw payloads, applies the same XOR, then encodes. Bitwise operations and both conversions have one terminating result for every finite integer and natural width, including width zero and negative/out-of-range payloads. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:509",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/targets/p4/builtins/numerics.ml:85"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "xor",
+      "integer arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-bxor",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The W and S bit-value heads are disjoint. Each delegates to one bitwise builtin and a single width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_bxor",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-bxor",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_concat",
+    "members": [
+      {
+        "symbol": "$bin_concat",
+        "source_symbol": "$bin_concat",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:539",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The text/text clause and W/W, W/S, S/W, S/S numeric clauses have disjoint constructor heads. Text concatenation has one result. Each numeric branch deterministically shifts the left raw or decoded payload by the right width, adds the right RAW payload and the two widths, then encodes. This is true even when a signed-right payload is negative or outside its nominal range; that changes the value, not the number of paths. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:539",
+      "spectec/targets/p4/builtins/numerics.ml:6",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69"
+    ],
+    "dependencies": [
+      "text concatenation",
+      "shl",
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "integer/nat addition"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-concat",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: String concatenation and the four W/S width-tag combinations have disjoint heads; each width case computes one shifted payload and one combined width. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_concat",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-concat",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_div",
+    "members": [
+      {
+        "symbol": "$bin_div",
+        "source_symbol": "$bin_div",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:218",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Only D/D and equal-width W/W heads exist, and they are disjoint. The W branch decodes both payloads, performs division, then encodes the result. Division additionally requires an exact quotient; a zero divisor or nonexact quotient has no value-producing arithmetic step. At width zero the decoded divisor is zero; an out-of-range raw divisor may also decode to zero. Those cases fail or remain stuck in the sole branch, rather than choosing a second result. S and mismatched-width calls have no rule. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:218",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "division",
+      "partial core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-div",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_div",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-div",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_ge",
+    "members": [
+      {
+        "symbol": "$bin_ge",
+        "source_symbol": "$bin_ge",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:350",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with >=; S decodes both payloads first and compares with >=. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:350",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-ge",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_ge",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-ge",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_gt",
+    "members": [
+      {
+        "symbol": "$bin_gt",
+        "source_symbol": "$bin_gt",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:380",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with >; S decodes both payloads first and compares with >. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:380",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-gt",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_gt",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-gt",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_le",
+    "members": [
+      {
+        "symbol": "$bin_le",
+        "source_symbol": "$bin_le",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:335",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with <=; S decodes both payloads first and compares with <=. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:335",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-le",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_le",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-le",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_lt",
+    "members": [
+      {
+        "symbol": "$bin_lt",
+        "source_symbol": "$bin_lt",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:365",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. D and W compare the stored integers with <; S decodes both payloads first and compares with <. Comparison and signed decoding are total and single-valued on finite ground values, including width zero and arbitrary raw payloads. Mismatched constructors or widths have no clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:365",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/lang/xl/num.ml:94"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-lt",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S integer-value heads are disjoint; each uses exactly one comparison after the signed S conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_lt",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-lt",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_minus",
+    "members": [
+      {
+        "symbol": "$bin_minus",
+        "source_symbol": "$bin_minus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:152",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact subtraction; each fixed-width branch decodes both payloads, performs that subtraction, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:152",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "subtraction",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-minus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_minus",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-minus",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_mod",
+    "members": [
+      {
+        "symbol": "$bin_mod",
+        "source_symbol": "$bin_mod",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:232",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "Only D/D and equal-width W/W heads exist, and they are disjoint. The W branch decodes both payloads, performs modulo, then encodes the result. A zero divisor has no value-producing modulo step. At width zero the decoded divisor is zero; an out-of-range raw divisor may also decode to zero. Those cases fail or remain stuck in the sole branch, rather than choosing a second result. S and mismatched-width calls have no rule. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:232",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "modulo",
+      "partial core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-mod",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D and W numeric heads are disjoint, and each performs one quotient/remainder operation. Zero divisor or undefined builtin arithmetic yields no derivation, not two results. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_mod",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-mod",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_mul",
+    "members": [
+      {
+        "symbol": "$bin_mul",
+        "source_symbol": "$bin_mul",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:200",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact multiplication; each fixed-width branch decodes both payloads, performs that multiplication, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:200",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "multiplication",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-mul",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_mul",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-mul",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_plus",
+    "members": [
+      {
+        "symbol": "$bin_plus",
+        "source_symbol": "$bin_plus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:103",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D/D, equal-width W/W, and equal-width S/S heads are pairwise disjoint. The D branch performs one exact addition; each fixed-width branch decodes both payloads, performs that addition, and encodes once. Core arithmetic is single-valued and the conversions terminate for every finite width and arbitrary raw integer, including width zero and negative/out-of-range payloads. Constructor or width mismatch leaves the original call stuck without an alternate branch. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:103",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:65"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "addition",
+      "core arithmetic"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-plus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, W, and S numeric heads are disjoint; each performs a fixed arithmetic expression and at most one width conversion. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_plus",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-plus",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_satminus",
+    "members": [
+      {
+        "symbol": "$bin_satminus",
+        "source_symbol": "$bin_satminus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:170",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W rule is separate from the S rules. For S, the decoded difference is either strictly positive or nonpositive, never both; the two guards exhaust every successfully computed integer result. Within either selected branch the bound, clamp ($ite on complementary booleans), and encoding are deterministic. For w=0, the signed computation of w-1 raises the core nat-subtraction assertion in both original IL and SL probes; it cannot activate the other guard. W raw payloads may be negative/out of range but still follow the sole deterministic clamp expression. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:170",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18",
+      "spectec/lib/lang/xl/num.ml:72"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "pow2",
+      "int_to_bitstr",
+      "ite",
+      "partial nat subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-satminus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_satminus",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-satminus",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$bin_satplus",
+    "members": [
+      {
+        "symbol": "$bin_satplus",
+        "source_symbol": "$bin_satplus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:121",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W rule is separate from the S rules. For S, the decoded sum is either strictly positive or nonpositive, never both; the two guards exhaust every successfully computed integer result. Within either selected branch the bound, clamp ($ite on complementary booleans), and encoding are deterministic. For w=0, the signed computation of w-1 raises the core nat-subtraction assertion in both original IL and SL probes; it cannot activate the other guard. W raw payloads may be negative/out of range but still follow the sole deterministic clamp expression. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:121",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18",
+      "spectec/lib/lang/xl/num.ml:72"
+    ],
+    "dependencies": [
+      "bitstr_to_int",
+      "pow2",
+      "int_to_bitstr",
+      "ite",
+      "partial nat subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#bin-satplus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unsigned W branch is separate from the signed S branches. For signed operands, the guards sum/difference > 0 and <= 0 are complementary, and each computes one bounded bit string. Single-valuedness is conditional on deterministic arithmetic and conversion builtins on defined operands. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$bin_satplus",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#bin-satplus",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$int_of_integerValue",
+    "members": [
+      {
+        "symbol": "$int_of_integerValue",
+        "source_symbol": "$int_of_integerValue",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:36",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "D, W, S, and V are four distinct integerValue constructors. D/W/V project the stored integer exactly once; S invokes bitstr_to_int once. That conversion returns zero for width zero and otherwise corrects by +/-2^w into the signed interval; each correction strictly decreases distance to this finite interval, so it terminates even for very negative or out-of-range raw payloads. No two clauses can fire on the same input. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:36",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "sweeps/remeasure-69145b19/spec-69145b19/1-p4-surface/1-syntax.spectec:21"
+    ],
+    "dependencies": [
+      "bitstr_to_int"
+    ],
+    "evidence": "batches/numeric/evidence.md#int-of-integervalue",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The D, S, W and V integer-value constructors are distinct. Each branch either projects its stored integer or applies bitstr_to_int once; assuming that builtin is functional, a single input cannot choose different integer results. Local head/premise analysis does not complete a source result uniqueness proof because $bitstr_to_int is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$int_of_integerValue",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#int-of-integerValue",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$nat_of_integerValue",
+    "members": [
+      {
+        "symbol": "$nat_of_integerValue",
+        "source_symbol": "$nat_of_integerValue",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:44",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The only non-fallback clause calls the single-valued int_of_integerValue and binds its result as a nat. If that binding succeeds it yields that unique nat; if it fails (in particular for a negative D/W/V payload or negative signed decode), the otherwise clause alone yields eps. The fallback is not simultaneously applicable with a successful first clause. Width zero S decodes to zero, not an ambiguous value. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:44",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "int_of_integerValue",
+      "bitstr_to_int",
+      "otherwise fallback",
+      "nat type binding"
+    ],
+    "evidence": "batches/numeric/evidence.md#nat-of-integervalue",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: If int_of_integerValue yields a natural, the first clause returns that unique n; otherwise returns absent. The otherwise guard excludes overlap, including negative integer representations. Local head/premise analysis does not complete a source result uniqueness proof because $int_of_integerValue depends on unproved $bitstr_to_int. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$nat_of_integerValue",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#nat-of-integerValue",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$strip_prefix_rec",
+    "members": [
+      {
+        "symbol": "$strip_prefix_rec",
+        "source_symbol": "$strip_prefix_rec",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:117",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The recursive clause requires a nonempty prefix and a true corresponding starts_with test. The text builtin then removes exactly that matching prefix, strictly decreasing the finite text length. Induction on text length gives a unique recursive result; the otherwise clause applies exactly when the recursive clause cannot apply, including an empty affix. If the builtin reports a nonmatch/error, the recursive clause has no successful premises and the fallback is the sole source result. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:117",
+      "spectec/targets/p4/builtins/texts.ml:20",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "starts_with/ends_with",
+      "strip_prefix",
+      "otherwise fallback",
+      "text slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#strip-prefix-rec",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The recursive $strip_prefix_rec rule requires a nonempty affix and a true $starts_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_prefix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_prefix is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$strip_prefix_rec",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#strip-prefix-rec",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$strip_suffix_rec",
+    "members": [
+      {
+        "symbol": "$strip_suffix_rec",
+        "source_symbol": "$strip_suffix_rec",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:127",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The recursive clause requires a nonempty suffix and a true corresponding ends_with test. The text builtin then removes exactly that matching suffix, strictly decreasing the finite text length. Induction on text length gives a unique recursive result; the otherwise clause applies exactly when the recursive clause cannot apply, including an empty affix. If the builtin reports a nonmatch/error, the recursive clause has no successful premises and the fallback is the sole source result. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:127",
+      "spectec/targets/p4/builtins/texts.ml:33",
+      "spectec/lib/pass/elaborate/elaborate.ml:1995"
+    ],
+    "dependencies": [
+      "starts_with/ends_with",
+      "strip_suffix",
+      "otherwise fallback",
+      "text slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#strip-suffix-rec",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The recursive $strip_suffix_rec rule requires a nonempty affix and a true $ends_with result; otherwise returns the unchanged text only when that rule is infeasible. A faithful $strip_suffix removes the fixed nonempty affix, making the recursive text shorter. This is locally exclusive but the builtin is unresolved. Local head/premise analysis does not complete a source result uniqueness proof because $strip_suffix is a builtin declaration with no source rule proof in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$strip_suffix_rec",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#strip-suffix-rec",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$un_bnot",
+    "members": [
+      {
+        "symbol": "$un_bnot",
+        "source_symbol": "$un_bnot",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:43",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The W and S heads are disjoint and have the same fixed calculation: bneg(i), compare with zero, and either keep it or add pow2(w). bneg and pow2 are total deterministic primitives for every finite raw integer and natural width. At width zero an arbitrary raw payload may yield a negative or out-of-range result because this clause does not re-encode it; that still has a unique source reduction. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:43",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:79",
+      "sweeps/remeasure-69145b19/spec-69145b19/0-aux/0.0-stdlib.spectec:18"
+    ],
+    "dependencies": [
+      "bneg",
+      "pow2",
+      "ite",
+      "integer comparison"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-bnot",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$un_bnot",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#un-bnot",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$un_minus",
+    "members": [
+      {
+        "symbol": "$un_minus",
+        "source_symbol": "$un_minus",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The D, W, and S heads are disjoint. D negates once; W computes pow2(w)-i and encodes; S first decodes -i and then encodes. All these operations have one result for arbitrary finite raw integers, including negative/out-of-range i and width zero; any absent constructor rule stays stuck. Independent nested arithmetic reductions commute. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81",
+      "spectec/targets/p4/builtins/numerics.ml:41",
+      "spectec/targets/p4/builtins/numerics.ml:51",
+      "spectec/targets/p4/builtins/numerics.ml:69",
+      "spectec/lib/lang/xl/num.ml:57"
+    ],
+    "dependencies": [
+      "pow2",
+      "bitstr_to_int",
+      "int_to_bitstr",
+      "integer negation/subtraction"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-minus",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The unary clauses split by Boolean or D/W/S value constructors; the chosen branch has one fixed expression and one fixed conversion sequence. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$un_minus",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#un-minus",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$un_op",
+    "members": [
+      {
+        "symbol": "$un_op",
+        "source_symbol": "$un_op",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:51",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The four source operator tokens ~, !, +, - are pairwise distinct and each dispatches once to un_bnot, un_lnot, un_plus, or un_minus respectively. The latter helpers have disjoint constructor clauses; logical not is Boolean negation, plus returns the numeric input, and the two other helpers are proved here. Any input outside those helper heads is stuck on its sole dispatch path. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:51",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:59",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:69",
+      "sweeps/remeasure-69145b19/spec-69145b19/3-operations/3-operations.spectec:81"
+    ],
+    "dependencies": [
+      "un_bnot",
+      "un_lnot",
+      "un_plus",
+      "un_minus",
+      "numeric builtins"
+    ],
+    "evidence": "batches/numeric/evidence.md#un-op",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: $un_op dispatches on the four distinct operator tokens ~, !, + and -; each delegates to its named unary helper. Thus every defined call has one result under deterministic builtins. The source branch partition rules out a direct root conflict, but the W/S branch closure uses unproved bit-string conversion or bitwise builtins. Without their termination and unique-result contract, feasible reductions below the root are not yet proved joinable; the D-only case does not settle the whole declared domain. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$un_op",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#un-op",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$write_value_field_from_bits_prime",
+    "members": [
+      {
+        "symbol": "$write_value_field_from_bits_prime",
+        "source_symbol": "$write_value_field_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:175",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_fields_from_bits_prime",
+        "source_symbol": "$write_value_fields_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:166",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_value_from_bits_prime",
+        "source_symbol": "$write_value_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+        "mapping_verified": true
+      },
+      {
+        "symbol": "$write_values_from_bits_prime",
+        "source_symbol": "$write_values_from_bits'",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:157",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "For every finite ground value tree, recurse by a lexicographic measure of tree depth and list length. The bool, W, S, V, STRUCT, HEADER, enum, ARRAY, and HEADER_STACK heads of write_value_from_bits' are disjoint; V with n_var=0 and V with n_var>0 are complementary. All guarded slices have deterministic indices and disjoint consumed/residual parts. The W zero-width case encodes unsigned empty bits as zero; the S zero-width case reaches the signed-empty primitive error, with no alternative clause. n_var may exceed n_max, and raw payloads may be arbitrary; neither creates an overlap. The list helpers split eps/cons; the field helper has one field pattern and delegates to the strictly smaller contained value. Each recursive call returns a unique value/residual pair or fails, and residual bits are threaded without branching. A shortage of bits fails the only matching clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:175",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:166",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:157",
+      "spectec/targets/p4/builtins/numerics.ml:151",
+      "spectec/targets/p4/builtins/numerics.ml:164"
+    ],
+    "dependencies": [
+      "write_value_from_bits'",
+      "write_values_from_bits'",
+      "write_value_fields_from_bits'",
+      "write_value_field_from_bits'",
+      "bits_to_int_unsigned",
+      "bits_to_int_signed",
+      "int_to_bitstr",
+      "list slicing"
+    ],
+    "evidence": "batches/numeric/evidence.md#write-value-field-from-bits-prime",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: All four mapped helper definitions were checked separately: write_value_from_bits' branches on disjoint value constructors (B, W, S, V, STRUCT, HEADER, enum, ARRAY, HEADER_STACK), with V width zero versus positive excluded by guards; write_values_from_bits' and write_value_fields_from_bits' split empty versus cons and thread the unique residual bits through strict tails; write_value_field_from_bits' has one field pattern and delegates once. Functional bit conversion and slicing plus structural induction on the value/list trees give one pair (updated value, residual bits) whenever feasible. Insufficient bits block a branch; they do not create a second result. Local head/premise analysis does not complete a source result uniqueness proof because bit conversion builtins have no source rule proofs in this batch. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$write_value_field_from_bits_prime",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#write-value-field-from-bits-prime",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$write_value_from_bits",
+    "members": [
+      {
+        "symbol": "$write_value_from_bits",
+        "source_symbol": "$write_value_from_bits",
+        "source_ref": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:131",
+        "mapping_verified": true
+      }
+    ],
+    "verdict": "TRUE",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence.",
+    "proof": "The wrapper has one clause. By the structural induction for the four primed helpers, its helper call yields at most one updated-value/residual pair; the wrapper accepts it exactly when the residual is eps. An excess suffix prevents that sole clause from applying, and a signed zero-width or short-bit-list error likewise cannot select another clause. Ground declared-typed inputs are constructor values, so no reduction in an input can change the top-level case. Each applicable source clause has a fixed RHS; its independent nested reductions commute. The helper facts and the ground-context joining argument are proved in evidence.md. A failed premise is not a source rewrite step, and a primitive error has no competing value or second residual branch. This covers arbitrary finite raw payloads and widths.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:131",
+      "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.1.2-value-aux.spectec:135",
+      "spectec/targets/p4/builtins/numerics.ml:164"
+    ],
+    "dependencies": [
+      "write_value_from_bits'",
+      "four primed helper functions",
+      "exact residual match"
+    ],
+    "evidence": "batches/numeric/evidence.md#write-value-from-bits",
+    "counterexample": null,
+    "old_reason_comparison": "Prior audit: The wrapper has one rule: it accepts only a helper result with an empty residual bit list, then projects the updated value. If the helper is single-valued, a fixed input yields at most one such value; excess bits merely block a result. Local head/premise analysis does not complete a source result uniqueness proof because $write_value_from_bits' depends on unproved bit conversion builtins. This reanalysis closes the builtin functionality, partial/error, and ground RHS joining obligations at original source-call scope; it makes no generated-CTRS claim.",
+    "batch": "numeric",
+    "reviews": [
+      {
+        "representative": "$write_value_from_bits",
+        "reviewer": "maps",
+        "disposition": "accepted",
+        "evidence": "reviews/numeric-by-maps.md#write-value-from-bits",
+        "findings": []
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN"
+  },
+  {
+    "representative": "$eBPF_setup_headers_argument",
+    "verdict": "TRUE",
+    "proof": "One source clause. The fixed ARCH.STORE lookup, PACKAGE projection, fixed theta lookup, and argument constructor are single-valued on every finite ground input, including duplicate-key raw maps after deterministic VMap.of_list conversion. A missing/wrong main or missing H blocks the only clause.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/9-arch/9.B-ebpf.spectec:70",
+      "spectec/specs/p4/8-dynamic/8.01.2-eval-arch.spectec:32",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:45"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "deterministic PACKAGE and theta constructor projections"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN depended on an unproved raw-map uniqueness invariant. The original interpreter instead gives every fixed raw pair list a deterministic last-wins VMap conversion, even with repeated keys; no uniqueness invariant is needed for source-call functionality.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$eBPF_setup_headers_argument",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#ebpf-setup-headers-argument",
+        "findings": [
+          "**Accepted.** `9.B-ebpf.spectec:70-76` has one clause. Its two lookups pass through `find_object_e` and `find_map`; the original `Arg.map` converts a fixed ordered raw pair list to one `VMap` (`lib/interp/builtins/arg.ml:93-106`), and `targets/p4/builtins/maps.ml:45-75` produces one lookup outcome. Missing or malformed projections only block the sole clause."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$fresh_typeIds",
+    "verdict": "UNKNOWN",
+    "proof": "The zero and positive nat clauses are disjoint. With a fixed initial provider counter and original interpreter cons scheduling, induction gives one list: head fresh call precedes recursive tail. This conditional operational theorem does not settle bare source-call confluence under a hidden state not named in the declared signature.",
+    "remaining_obligations": [
+      "Define whether source-call paths compare configurations carrying the same fresh-provider state and whether interpreter head-before-tail order is normative for RHS reductions; alternatively explicitly authorize a state-explicit theorem. Do not identify different initial counters or alpha-renamed outputs."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/2-static-runtime/2.0-domain.spectec:49",
+      "spectec/specs/p4/2-static-runtime/2.0-domain.spectec:54",
+      "spectec/targets/p4/builtins/fresh.ml:9",
+      "spectec/targets/p4/p4.ml:76",
+      "spectec/lib/interp/runtime/expression.ml:481",
+      "spectec/lib/interp/runtime/cache.ml:45"
+    ],
+    "dependencies": [
+      "hidden fresh-ID provider state",
+      "original RHS evaluation scheduling",
+      "no implicit alpha-equivalence quotient"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN cited output changes with hidden counter. Different counter starts are not a same-input witness. Same-state head-before-tail evaluation is deterministic; the exact bare source-call state/scheduling contract remains unapproved and unresolved.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$fresh_typeIds",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#fresh-typeids",
+        "findings": [
+          "**Accepted UNKNOWN.** `2.0-domain.spectec:49-57` has zero and positive nat cases, but `fresh_typeId` uses a hidden provider (`targets/p4/builtins/fresh.ml:9-30`). Fixed-state runs show one sequence under interpreter order; the signature itself does not specify the state/path comparison. The other batch correctly avoids treating different starting counters as a same-input FALSE witness."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$get_tableEntryPriority",
+    "verdict": "TRUE",
+    "proof": "Absent and PRIORITY constructors are disjoint. The present branch calls terminating, single-valued $nat_of_integerValue, including signed bit-string conversion and otherwise fallback. The original metavariable declaration is n:nat (0-aux/0.0-stdlib.spectec:9), so negative conversion yielding eps cannot bind n, despite the getter return sort nat?; this blocks its sole present-priority clause without a competing result.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:82",
+      "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:33",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed $bitstr_to_int closure unresolved. The original numeric builtin terminates with a unique integer for every finite width and payload; otherwise is exclusive and deterministic.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$get_tableEntryPriority",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#get-tableentrypriority",
+        "findings": [
+          "**Accepted; initial finding resolved.** I initially questioned the claim that negative conversion to `eps` blocks the present PRIORITY clause, since the getter returns `nat?`. The original global declaration is `var n : nat` (`0.0-stdlib.spectec:9`), and the present clause binds that `n` from `$nat_of_integerValue` (`8.09.1-eval-control-table.spectec:82-87`). Thus `eps` cannot bind `n`; there is no competing result. An isolated, typed wrapper with `D $(-1)` as the priority input typechecked in both original IL and SL modes and returned an evaluation error for the getter (`batches/numeric/review-probe-attempts/priority-typed-{IL,SL}.log`). The earlier nested-literal wrapper failed during elaboration (`batches/numeric/review-probe-attempts/get_negative-{IL,SL}.log`), so it was not evidence about getter behavior. The TRUE verdict and revised proof are accepted."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$resolve_constraint",
+    "verdict": "TRUE",
+    "proof": "Induction on finite constraint entries. Empty returns empty. KNOWN and UNKNOWN/LAX heads are disjoint; each successful case has one head result and recurses on the strict tail. Fixed raw strictness map converts deterministically before lookup; STRICT/absent only blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:297",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:45"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "structural recursion on constraint entries"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN required duplicate-key map normalization. Original Arg.map/VMap.of_list has one ordered last-wins result for each fixed raw pair list, so the lookup dependency closes for source calls.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$resolve_constraint",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#resolve-constraint",
+        "findings": [
+          "**Accepted.** The empty, KNOWN-head, and UNKNOWN-head clauses at `5.15.2-typing-call-inference.spectec:297-309` are disjoint. For a fixed raw strictness map, `find_map` has one result; the cons cases recurse on the strict tail. A failed LAX test blocks only the UNKNOWN clause."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$select_action",
+    "verdict": "UNKNOWN",
+    "proof": "The zero, singleton, and multiple-match cases are separated by list length, and multiple-match branches by largest-wins Boolean. Filtering raw custom-property lists is deterministic: zero matches yields true, one Boolean _VALUE match yields its Boolean, and multiple or malformed matches block both branches. The remaining multiple-match result depends on declared builtin $sort_, whose equal-key tie ordering is unspecified and whose implementation is absent from the P4 target.",
+    "remaining_obligations": [
+      "Establish original $sort_<tableActionReferenceIR> semantics for all finite typed pair lists, including equal-priority tie order and partial/stuck behavior; then prove all multiple-match paths join or provide an original same-input IL/SL nonjoinable witness."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:202",
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:226",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:210"
+    ],
+    "dependencies": [
+      "sort builtin totality and tie-order contract"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN correctly identified equal-priority tie order as unspecified. Fresh inspection closes $largest_priority_wins for all raw custom-property lists, but finds no registered P4 sort builtin; missing implementation is not a vacuous confluence proof.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$select_action",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#select-action",
+        "findings": [
+          "**Accepted UNKNOWN.** The zero/singleton/multiple-match root partition is real (`8.09.1-eval-control-table.spectec:226-255`). Multiple matches depend on `$sort_<tableActionReferenceIR>`, declared at `0.0-stdlib.spectec:210`; the other batch's original IL/SL generic sort probe reports no P4 builtin implementation. Equal-priority tie order and any intended source result remain unspecified. No FALSE witness is claimed."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$set_priorities_of_tableEntryListIR",
+    "verdict": "TRUE",
+    "proof": "MODE NONE/LPM/PRI splits the outer cases. PRI empty, all-absent cons, and explicit-head cons are disjoint. Fixed projections, list iterations, arithmetic, $ite, priority constructor, and numeric conversion give a unique result or uniformly block. The primed helper is single-valued by strict-tail induction.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:176",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:189",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:246",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "primed helper strict-tail induction",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed literal conversion unresolved. The original $bitstr_to_int implementation supplies deterministic terminating conversion; an eps nat result blocks rather than competes.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$set_priorities_of_tableEntryListIR",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#set-priorities-of-tableentrylistir",
+        "findings": [
+          "**Accepted.** MODE NONE/LPM/PRI and PRI empty/cons heads separate the clauses (`5.02.2-typing-table-context.spectec:176-245`). Within PRI cons, all-absent priorities and an explicit head are disjoint. `nat_of_integerValue` is single-valued even on negative/signed/zero-width inputs; failed nat bindings, eager arithmetic, and malformed state projections cannot select another root clause. Recursive primed helper is on a strict tail."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "$set_priorities_of_tableEntryListIR_prime",
+    "verdict": "TRUE",
+    "proof": "Induct on finite entry-list length. Empty is fixed; absent and explicit-priority cons heads are disjoint. Each computes a fixed next priority or blocks, rewrites the head with one rule, then recurses on a strict tail.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:246",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:248",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:263",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "strict-tail induction",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed literal conversion unresolved. The original terminating signed conversion and exclusive otherwise branch close this source-call dependency.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "$set_priorities_of_tableEntryListIR_prime",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#set-priorities-of-tableentrylistir-prime",
+        "findings": [
+          "**Accepted.** Empty and cons separate, and the two cons clauses split absent and explicit priority (`5.02.2-typing-table-context.spectec:246-282`). Computation and `set_priority_of_tableEntryIR` are fixed, then the recursive list is strictly shorter. Partial arithmetic or conversion leaves no alternate clause."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "ActionDecl_inst",
+    "verdict": "TRUE",
+    "proof": "The one ACTION rule computes one callable ID via fixed parameter projections. GLOBAL/BLOCK non-overload insertion cases are disjoint; name collision or unavailable cursor blocks, otherwise the original map update is single-valued even for raw duplicate keys.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:246",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:202",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:196",
+      "spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration rejected a TRUE proof because map/context helper closure was unproved for raw maps. Fixed-list Arg.map/VMap.of_list and deterministic raw-domain guard close it for original source calls.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "ActionDecl_inst",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#actiondecl-inst",
+        "findings": [
+          "**Accepted.** One ACTION relation rule (`7.07-inst-declaration.spectec:202-211`); `callableId_IR` derives its list of parameter IDs through a single projection (`6.0-domain.spectec:5-10`, `2.3.2-type-callable-aux.spectec:5-7`). GLOBAL/BLOCK insertion clauses are disjoint and use a deterministic fixed raw-map conversion/update (`7.02-inst-context.spectec:196-210`)."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "ConstDecl_eval",
+    "verdict": "TRUE",
+    "proof": "One relation rule. Cursor/name-prefix $add_var_e cases are disjoint and each applies one deterministic original map update; unavailable local frame blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.02-evaluation-relation.spectec:328",
+      "spectec/specs/p4/8-dynamic/8.07-eval-declaration.spectec:44",
+      "spectec/specs/p4/8-dynamic/8.01.1-eval-context.spectec:85"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left raw-map helper closure unproved. Original Arg.map parses the fixed list and VMap.add has one result, including duplicate-key inputs.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "ConstDecl_eval",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#constdecl-eval",
+        "findings": [
+          "**Accepted.** One relation rule and four `add_var_e` cursor/name-head cases (`8.01.1-eval-context.spectec:85-99`). The GLOBAL dotted/bare heads are disjoint; map update is single-valued for a fixed raw map. Empty LOCAL frame blocks the sole applicable case."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "ConstDecl_inst",
+    "verdict": "TRUE",
+    "proof": "One relation rule. GLOBAL/BLOCK/LOCAL $add_var_i branches are disjoint; fixed raw-domain membership either permits one deterministic map insert or blocks. Empty LOCAL frames block the only eligible branch.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:224",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:11",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:116"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "deterministic raw dom_map/in_set guard"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left map/context helper closure unproved. Raw-domain projection and canonicalized map update are each deterministic for a fixed input.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "ConstDecl_inst",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#constdecl-inst",
+        "findings": [
+          "**Accepted.** One relation rule; `add_var_i` has disjoint GLOBAL/BLOCK/LOCAL heads (`7.02-inst-context.spectec:116-131`). Raw-domain membership on a fixed ordered pair list and the subsequent map update are deterministic. Duplicate raw keys cannot create two results for the same input."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "ExternMethod_inst",
+    "verdict": "TRUE",
+    "proof": "ABSTRACT and non-ABSTRACT prototype constructors separate its two rules. Each derives one callable ID and fixed method definition, then inserts in BLOCK with a single duplicate-key guard and map update.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:81",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:11",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:24",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left raw-map insertion closure unproved; original ordered-pair parsing and VMap.add provide it for each fixed input.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "ExternMethod_inst",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#externmethod-inst",
+        "findings": [
+          "**Accepted.** ABSTRACT and non-ABSTRACT prototype heads are disjoint (`7.08-inst-extern-method.spectec:11-39`). Both use the same deterministic callable-key projection and BLOCK insertion; collision blocks the only selected branch."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "ExternMethods_inst",
+    "verdict": "TRUE",
+    "proof": "Nil and cons are disjoint. Induct on list length: the head has one result or fails by ExternMethod_inst, and the tail is invoked only with that fixed resulting context and a strictly shorter list.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:85",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:45",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:48"
+    ],
+    "dependencies": [
+      "ExternMethod_inst source-call result",
+      "strict-tail list induction"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration inherited unresolved map closure from ExternMethod_inst. That dependency is now closed under original ordered raw-map conversion.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "ExternMethods_inst",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#externmethods-inst",
+        "findings": [
+          "**Accepted.** Nil and cons rules are disjoint (`7.08-inst-extern-method.spectec:45-51`). The cons premise runs the independently checked head relation, then recurses on the strictly shorter tail in its fixed output context."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "FuncDecl_inst",
+    "verdict": "TRUE",
+    "proof": "One relation rule. Parameter ID projection, type-parameter concatenation, fixed definition construction, and guarded GLOBAL/BLOCK overload insertion each have one result or fixed failure.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:239",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:178",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181",
+      "spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left map/context helper closure unproved; fixed raw pair order and original VMap insertion close that source-call dependency.",
+    "tool_result": "YES",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "FuncDecl_inst",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#funcdecl-inst",
+        "findings": [
+          "**Accepted.** One relation rule (`7.07-inst-declaration.spectec:178-195`); parameter ID projection and list concatenation are deterministic, and GLOBAL/BLOCK overloaded insertion is split by cursor (`7.02-inst-context.spectec:181-194`). Duplicate-key guard failure provides no competing rule."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  },
+  {
+    "representative": "SwitchLabel_table_ok",
+    "verdict": "TRUE",
+    "proof": "DEFAULT and prefixed-name heads are disjoint. Prefix conversion and text concatenation are fixed. $find_var_t primary and fallback cases are separated by present/absent map lookup at each cursor layer; final TABLE_ENUM shape check either gives one label or blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:576",
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:587",
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:590",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:365",
+      "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:9"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "deterministic name/text helpers"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left lookup closure unproved for raw maps; original Arg.map/VMap.of_list and fixed-order find_maps close it for source calls.",
+    "tool_result": "MAYBE",
+    "batch": "other",
+    "reviews": [
+      {
+        "representative": "SwitchLabel_table_ok",
+        "reviewer": "numeric",
+        "disposition": "accepted",
+        "evidence": "reviews/other-by-numeric.md#switchlabel-table-ok",
+        "findings": [
+          "**Accepted.** DEFAULT and prefixed-name heads are distinct (`5.10-typing-statement.spectec:576-602`). In the name branch, `find_var_t` BLOCK/LOCAL primary and fallback cases split on present versus absent lookup (`5.02.1-typing-context.spectec:365-386`); final TABLE_ENUM shape checking only succeeds or blocks."
+        ]
+      }
+    ],
+    "input_scope": "finite_ground_declared_typed_values",
+    "semantic_scope": "original_source_ground_call",
+    "global_ctrs_verdict": "UNKNOWN",
+    "scope": "Original source-call reductions on finite ground values accepted at the declared input types, including premise and RHS helper reductions; not totality, accepted-P4 reachability, or arbitrary global CTRS confluence."
+  }
+]

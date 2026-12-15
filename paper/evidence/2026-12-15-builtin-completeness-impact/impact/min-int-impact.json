@@ -1,0 +1,15 @@
+{
+  "method": "all original p4 .spectec def/rule bodies, including indented rules; explicit $function tokens and labelled relation premises; then reverse transitive closure",
+  "target": "$min_int",
+  "source_root_count": 0,
+  "direct_count": 0,
+  "transitive_count": 0,
+  "termination_868_count": 0,
+  "termination_by_kind": {},
+  "confluence_868_member_count": 0,
+  "confluence_766_representative_count": 0,
+  "source_audit_398_member_count": 0,
+  "source_audit_394_representative_count": 0,
+  "exclusion_reasons": {},
+  "roots": []
+}

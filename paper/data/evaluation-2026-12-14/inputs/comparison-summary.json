@@ -1,0 +1,231 @@
+{
+  "source_commit": "a67b6f905aa099e7d6ab83468e01d17876413d31",
+  "comparison_basis": "Unmodified recorded verdicts in paper/data/2026-12-06-134552/termination.tsv; no RSS reclassification.",
+  "target_symbols": 112,
+  "target_pairs": 672,
+  "recorded_pairs": 672,
+  "pending_pairs": 0,
+  "same": 671,
+  "differs": 1,
+  "differences": [
+    {
+      "symbol": "$chain_casts_recordTypeIR_default",
+      "tool": "natt",
+      "paper_verdict": "RESOURCE_LIMIT",
+      "new_verdict": "TIMEOUT"
+    }
+  ],
+  "verdicts_by_tool": {
+    "aprove": {
+      "TIMEOUT": 112
+    },
+    "mint": {
+      "TIMEOUT": 110,
+      "RESOURCE_LIMIT": 2
+    },
+    "muterm": {
+      "TIMEOUT": 112
+    },
+    "natt": {
+      "TIMEOUT": 112
+    },
+    "nattpp": {
+      "RESOURCE_LIMIT": 110,
+      "MAYBE": 2
+    },
+    "nti": {
+      "TIMEOUT": 11,
+      "MAYBE": 101
+    }
+  },
+  "verdict_totals": {
+    "TIMEOUT": 457,
+    "MAYBE": 103,
+    "RESOURCE_LIMIT": 112
+  },
+  "parts": {
+    "a": {
+      "comparison": {
+        "state": "complete",
+        "target_symbols": 67,
+        "tools": [
+          "aprove",
+          "natt",
+          "nattpp",
+          "muterm",
+          "nti",
+          "mint"
+        ],
+        "target_pairs": 402,
+        "recorded_pairs": 402,
+        "pending_pairs": 0,
+        "recorded_by_kind": {
+          "relation": 402
+        },
+        "verdicts_by_tool": {
+          "aprove": {
+            "TIMEOUT": 67
+          },
+          "natt": {
+            "TIMEOUT": 67
+          },
+          "nattpp": {
+            "RESOURCE_LIMIT": 67
+          },
+          "muterm": {
+            "TIMEOUT": 67
+          },
+          "nti": {
+            "TIMEOUT": 2,
+            "MAYBE": 65
+          },
+          "mint": {
+            "TIMEOUT": 67
+          }
+        },
+        "verdict_totals": {
+          "TIMEOUT": 270,
+          "RESOURCE_LIMIT": 67,
+          "MAYBE": 65
+        },
+        "unproven_recorded": 335,
+        "resource_limit_recorded": 67,
+        "symbols_with_yes_or_no": [],
+        "comparison_status": {
+          "same": 402
+        },
+        "changed_transitions": {},
+        "pending_with_resource_limit_attempts": 0,
+        "pending_interrupted_at_stop": []
+      },
+      "rss": {
+        "threshold_bytes": 34359738368,
+        "run_rows": 402,
+        "run_rule_changes": 0,
+        "run_transitions": {
+          "MAYBE->MAYBE": 65,
+          "RESOURCE_LIMIT->RESOURCE_LIMIT": 67,
+          "TIMEOUT->TIMEOUT": 270
+        },
+        "paper_same_pairs_transitions": {
+          "MAYBE->MAYBE": 65,
+          "RESOURCE_LIMIT->RESOURCE_LIMIT": 38,
+          "RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 29,
+          "TIMEOUT->TIMEOUT": 270
+        },
+        "rule_same_as_paper_rule": 373,
+        "rule_differs_from_paper_rule": 29,
+        "paper_corpus_rows": 6120,
+        "paper_corpus_rule_changes": 76,
+        "paper_corpus_transitions": {
+          "aprove:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+          "aprove:TIMEOUT->RESOURCE_LIMIT": 3,
+          "mint:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+          "muterm:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+          "natt:ERROR->RESOURCE_LIMIT": 3,
+          "natt:MAYBE->RESOURCE_LIMIT": 4,
+          "natt:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+          "natt:TIMEOUT->RESOURCE_LIMIT": 21,
+          "nattpp:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 35
+        }
+      },
+      "finished_at": "2026-12-13T21:46:54+09:00"
+    },
+    "b": {
+      "comparison": {
+        "state": "complete",
+        "target_symbols": 45,
+        "tools": [
+          "aprove",
+          "natt",
+          "nattpp",
+          "muterm",
+          "nti",
+          "mint"
+        ],
+        "target_pairs": 270,
+        "recorded_pairs": 270,
+        "pending_pairs": 0,
+        "recorded_by_kind": {
+          "relation": 204,
+          "function": 66
+        },
+        "verdicts_by_tool": {
+          "aprove": {
+            "TIMEOUT": 45
+          },
+          "natt": {
+            "TIMEOUT": 45
+          },
+          "nattpp": {
+            "RESOURCE_LIMIT": 43,
+            "MAYBE": 2
+          },
+          "muterm": {
+            "TIMEOUT": 45
+          },
+          "nti": {
+            "MAYBE": 36,
+            "TIMEOUT": 9
+          },
+          "mint": {
+            "TIMEOUT": 43,
+            "RESOURCE_LIMIT": 2
+          }
+        },
+        "verdict_totals": {
+          "TIMEOUT": 187,
+          "RESOURCE_LIMIT": 45,
+          "MAYBE": 38
+        },
+        "unproven_recorded": 225,
+        "resource_limit_recorded": 45,
+        "symbols_with_yes_or_no": [],
+        "comparison_status": {
+          "same": 269,
+          "differs": 1
+        },
+        "changed_transitions": {
+          "RESOURCE_LIMIT->TIMEOUT": 1
+        },
+        "pending_with_resource_limit_attempts": 0,
+        "pending_interrupted_at_stop": []
+      },
+      "rss": {
+        "threshold_bytes": 34359738368,
+        "run_rows": 270,
+        "run_rule_changes": 2,
+        "run_transitions": {
+          "MAYBE->MAYBE": 38,
+          "RESOURCE_LIMIT->RESOURCE_LIMIT": 45,
+          "TIMEOUT->RESOURCE_LIMIT": 2,
+          "TIMEOUT->TIMEOUT": 185
+        },
+        "paper_same_pairs_transitions": {
+          "MAYBE->MAYBE": 38,
+          "RESOURCE_LIMIT->RESOURCE_LIMIT": 40,
+          "RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 6,
+          "TIMEOUT->RESOURCE_LIMIT": 1,
+          "TIMEOUT->TIMEOUT": 185
+        },
+        "rule_same_as_paper_rule": 264,
+        "rule_differs_from_paper_rule": 6,
+        "paper_corpus_rows": 6120,
+        "paper_corpus_rule_changes": 76,
+        "paper_corpus_transitions": {
+          "aprove:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+          "aprove:TIMEOUT->RESOURCE_LIMIT": 3,
+          "mint:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+          "muterm:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 3,
+          "natt:ERROR->RESOURCE_LIMIT": 3,
+          "natt:MAYBE->RESOURCE_LIMIT": 4,
+          "natt:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 2,
+          "natt:TIMEOUT->RESOURCE_LIMIT": 21,
+          "nattpp:RESOURCE_LIMIT->STOPPED_BELOW_32GIB": 35
+        }
+      },
+      "finished_at": "2026-12-13T23:37:27+09:00"
+    }
+  },
+  "natt_provenance_note": "Part A uses source-built NaTT e007995e instead of paper binary da1e2caa; all 67 NaTT verdicts agree."
+}

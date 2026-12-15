@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "errors": [],
+  "definition_count": 80,
+  "group_count": 77,
+  "combined_counts": {
+    "TRUE": 395,
+    "UNKNOWN": 2,
+    "FALSE": 1
+  },
+  "baseline_archive_verified": true,
+  "preexisting_changed_files": [
+    "paper/data/2026-12-06-134552/scope-statistics.json",
+    "paper/data/2026-12-06-134552/scoped-source-audit.tsv",
+    "paper/main.aux",
+    "paper/main.bbl",
+    "paper/main.blg",
+    "paper/main.fdb_latexmk",
+    "paper/main.fls",
+    "paper/main.log",
+    "paper/main.out",
+    "paper/main.pdf",
+    "paper/sections/case-study.tex"
+  ],
+  "user_acknowledged_cleanup": {
+    "user_response": "\uc758\ub3c4\ud55c \uc815\ub9ac\uc774\ubbc0\ub85c \ud604\uc7ac \uc0c1\ud0dc \uc720\uc9c0",
+    "deleted_paths": [
+      "paper/data/2026-12-06-134552/scope-statistics.json",
+      "paper/data/2026-12-06-134552/scoped-source-audit.tsv",
+      "paper/main.aux",
+      "paper/main.bbl",
+      "paper/main.blg",
+      "paper/main.fdb_latexmk",
+      "paper/main.fls",
+      "paper/main.log",
+      "paper/main.out",
+      "paper/main.pdf"
+    ],
+    "modified_path": "paper/.gitignore",
+    "modified_sha256": "76a3cf4c951789bb1b48acfb2c820fbeaa1fa93704876445e290174def4b39f2",
+    "handling": "Preserve user cleanup; archived starting contents remain intact. These are explicitly acknowledged concurrent changes, not audit changes."
+  },
+  "audit_changed_existing_files": [
+    "paper/sections/case-study.tex"
+  ],
+  "termination_prefix_preserved": true,
+  "old_false_and_later_text_preserved": true
+}

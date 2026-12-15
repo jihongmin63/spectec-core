@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checked_at": "2026-12-15T04:33:05.203388+00:00",
+  "section": "4.5",
+  "original_section_content_preserved": true,
+  "all_prior_termination_text_preserved": true,
+  "other_preexisting_tracked_modifications_preserved": 32,
+  "confluence_counts": {
+    "TRUE": 317,
+    "UNKNOWN": 80,
+    "FALSE": 1
+  },
+  "prior_issue": {
+    "number": 480,
+    "reporter": "KunJeong",
+    "state": "CLOSED"
+  },
+  "latex_exit_code": 0,
+  "latex_warnings": 0,
+  "confluence_table_pdf_pages": [
+    14
+  ],
+  "paper_file": "paper/sections/case-study.tex",
+  "before_sha256": "c98d071fffdecbb333ee70c1d64be9de1e034619b4caefffc13d7e5a96164e57",
+  "after_sha256": "b80ae6cc19d9eadf5226f62309492dcb43953860057b048c90ea4260bc76b0ee",
+  "pdf_sha256": "65d4c5bf4805a96f6a5814297ab3defd1ad166486934922f9a29d39ddcb6c850"
+}

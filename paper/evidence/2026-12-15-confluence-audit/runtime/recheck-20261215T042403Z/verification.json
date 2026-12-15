@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "completed_at": "2026-12-15T04:24:49.059248+00:00",
+  "runs": 14,
+  "modes": [
+    "IL",
+    "SL"
+  ],
+  "all_new_logs_byte_identical_to_previously_verified_runs": true,
+  "original_interpreter_and_harness_hashes_match": true,
+  "both_original_clauses_enabled": true,
+  "different_constructor_normal_forms": true,
+  "branch_observation": "The original full-rule determinism checker detects both clauses; output observations retain base clause plus each chosen original clause in memory. Original retained bodies and premises are unchanged.",
+  "classification": "raw_input_only",
+  "accepted_p4_defect_established": false
+}

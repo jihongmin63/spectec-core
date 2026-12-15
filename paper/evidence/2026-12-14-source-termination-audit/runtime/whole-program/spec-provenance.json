@@ -1,0 +1,10 @@
+{
+  "audit_measured_files": 103,
+  "frozen_files": 103,
+  "installed_files": 103,
+  "file_sets_equal": true,
+  "sha256_mismatches": [],
+  "all_match": true,
+  "frozen_root": "/root/spectec-core/sweeps/remeasure-69145b19/spec-69145b19",
+  "installed_root": "/root/spectec-core/_build/install/default/share/spectec-target-p4/specs"
+}

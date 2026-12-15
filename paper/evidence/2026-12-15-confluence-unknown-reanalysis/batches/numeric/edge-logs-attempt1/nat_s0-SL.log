@@ -1,0 +1,1 @@
+HARNESS_ERROR	Failure("error[parse/unexpected-token]: syntax error: unexpected token\n  --> paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/edge-cases.spectec:8:36\n  |\n8 |   -- if value_r = $bin_satplus(0 W -2, 0 W 7)\n  |                                    ^")

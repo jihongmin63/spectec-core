@@ -1,0 +1,12 @@
+CONFIG	mode=SL	clauses=all	determinism=false
+INPUT_TYPECHECK	OK
+INPUT	0	{ [
+    x : int,
+    x : bool
+  ] }
+INPUT	1	x
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	Some(bool)
+RESULT	RETURNED	
+INPUT_CHECKS	1

@@ -1,0 +1,43 @@
+Batch 10: repeating constructor-instantiation path (source-level IR witness)
+
+Admissible finite raw relation inputs (not a claim about a whole program
+passing the typing phase):
+* An instantiation context IC whose GLOBAL constructor environment contains the
+  zero-argument control constructor C. Its constructor definition is the finite
+  IR term CONTROL <eps> (eps) (eps) { [D] APPLY B }, where B is an empty
+  control block. Decl_inst/controlDeclarationIR (7.07-inst-declaration.spectec:
+  377-391) supplies this constructor binding; it does not install a type
+  definition. Keep the type-definition environment empty, so Constructor_inst/
+  non-aliased-none-type (7.11.1-inst-constructor.spectec:6-13) finds C by its
+  constructor binding.
+* Let T be the finite typeIR `CONTROL "C" <eps> (eps)` (the controlObjectTypeIR
+  constructor in 2.2.1-type.spectec:121-123). Let N be `_BARE "C" <eps>`, a
+  constructorTargetIR. The local instantiationIR D is
+  `_EMPTY T N (eps) "child" eps ';'`; the initial objectDeclarationIR D0 is
+  `_EMPTY T N (eps) "root" eps ';'`. Their six fields are annotationList,
+  typeIR, constructorTargetIR, argumentListIR, nameIR, and
+  objectInitializerOptIR, followed by semicolon (4.0-ir-syntax.spectec:
+  538-543). The initial object-declaration list is [D0]; the store is empty.
+
+Bounded prefix (a diagnostic trace; no timeout claim):
+0. ObjectDecls_inst([D0]) -> ObjectDecl_inst(D0)
+1. ObjectDecl_inst(D0) -> InstDecl_inst(D0) -> Constructor_inst(C)
+   -> Constructor_call(C)
+2. Constructor_call/controlConstructorDef enters ControlLocalDecls_inst([D]);
+   ControlLocalDecl_inst/instantiationIR invokes InstDecl_inst(D).
+3. InstDecl_inst(D) resolves the same C from the inherited GLOBAL environment,
+   then invokes Constructor_call(C) again with path root.child.
+4. The same constructor body has local list [D], so steps 2-3 repeat at paths
+   root.child.child, root.child.child.child, and so on.
+
+No rule removes D from C's stored constructor definition, and the callee's
+GLOBAL constructor environment survives $inherit_i(GLOBAL, IC). Each nested
+call starts with a fresh local-list traversal of length one. Thus no
+well-founded decrease exists across the dependency cycle.
+
+Source anchors:
+7-instantiation/7.07-inst-declaration.spectec:72-77, 90-96, 140-164, 377-391
+7-instantiation/7.11.1-inst-constructor.spectec:6-13
+7-instantiation/7.11.2-inst-constructor-call.spectec:198-231
+7-instantiation/7.10.2-inst-control-declaration.spectec:17-22, 122-132
+7-instantiation/7.02-inst-context.spectec:97-108

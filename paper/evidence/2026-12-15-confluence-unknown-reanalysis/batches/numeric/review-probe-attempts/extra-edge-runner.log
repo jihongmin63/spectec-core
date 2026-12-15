@@ -1,0 +1,4 @@
+RUN satminus_s0 IL bin_satminus
+EXIT satminus_s0 IL 2
+RUN satminus_s0 SL bin_satminus
+EXIT satminus_s0 SL 2

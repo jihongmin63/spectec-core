@@ -1,0 +1,39 @@
+[
+  {
+    "symbol": "Constructor_call",
+    "witness_sha256": "776ee8e295f6ab2bf0f93e621452a753742da86945953ea40d1bb440d9ab5972",
+    "binary_sha256": "5341de6ed549ddd7cff0ed488a78a4569f267772f03a93e29c80fce36d5bbe19",
+    "mode": "IL",
+    "limit": 128,
+    "exit_code": 0,
+    "outcome": "BOUNDED_REPEAT",
+    "repeat_validated": true,
+    "equal_projection_last_8": true,
+    "exact_value_equality_last_7": true,
+    "stable_call_sequence_last_7": true,
+    "last_path_lengths": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127
+    ],
+    "input_checks": 891,
+    "constructor_calls": 128,
+    "counts": "COUNTS\tconstructor_entries=128\tconstructor_exits=0\trelation_entries=891",
+    "seconds": 0.583,
+    "log": "logs/Constructor_call-IL-128.log",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/harness/run.exe",
+      "/root/spectec-core/sweeps/remeasure-69145b19/spec-69145b19",
+      "/root/spectec-core/paper/evidence/2026-12-14-source-termination-audit/runtime/inputs/all-witnesses.spectec",
+      "Audit_run_Constructor_call",
+      "Constructor_call",
+      "IL",
+      "128"
+    ]
+  }
+]

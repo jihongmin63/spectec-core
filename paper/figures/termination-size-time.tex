@@ -1,13 +1,15 @@
 % Shared axes for functions and relations; shape identifies kind, color verdict.
 \begingroup
-\input{data/2026-12-06-134552/proof-size-time-data}
-\begin{tikzpicture}[text=hInk,font=\scriptsize]
+\input{data/evaluation-2026-12-15/termination/proof-size-time-data}
+% The bounding box is trimmed to the axis box, so \centering centers the
+% plot area and the legend below lines up with it; the y labels hang left.
+\begin{tikzpicture}[text=hInk,font=\scriptsize,trim axis left,trim axis right]
 \begin{axis}[
   scale only axis,width=.80\linewidth,height=.43\linewidth,
-  xmin=-.08,xmax=4.58,
-  xtick={0,1.041392685,2.004321374,3.000434077,4.000043427},
-  xticklabels={0,10,$10^2$,$10^3$,$10^4$},
-  xlabel={CTRS slice rules, $|R|$ (scale: $\log_{10}(1+|R|)$)},
+  xmin=-.08,xmax=4.08,
+  xtick={0,1,2,3,4},
+  xticklabels={1,10,$10^2$,$10^3$,$10^4$},
+  xlabel={CTRS slice rules, $|R|$ (scale: $\log_{10}|R|$)},
   ymode=log,ymin=.001,ymax=2600,ytick={.01,1,100,1800},
   yticklabels={0.01,1,100,{1,800}},
   ylabel={Selected checker outcome time (s)},
@@ -17,7 +19,7 @@
   label style={font=\scriptsize,text=hInk},
 ]
   \addplot[no marks,color=hInk!45,densely dashed,line width=.45pt]
-    coordinates {(-.08,1800) (4.58,1800)};
+    coordinates {(-.08,1800) (4.08,1800)};
   \addplot[only marks,color=hInput,mark=square*,mark size=1.55pt,opacity=.55]
     coordinates {\relationmaybepoints};
   \addplot[only marks,color=hInput,mark=*,mark size=1.25pt,opacity=.55]
@@ -38,8 +40,8 @@
 {\scriptsize\color{hInk}
   \tikz[baseline=-.5ex]{\fill[hInk] (0,0) circle (1.5pt);}\,Function\qquad
   \tikz[baseline=-.5ex]{\fill[hInk] (-1.5pt,-1.5pt) rectangle (1.5pt,1.5pt);}\,Relation
-  \par\smallskip
+  \par\vspace{1pt}
   \tikz[baseline=-.5ex]{\fill[hProof] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,YES\qquad
   \tikz[baseline=-.5ex]{\fill[hInput] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,MAYBE\qquad
-  \tikz[baseline=-.5ex]{\draw[hInk!80,line width=.6pt] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,TIMEOUT (censored at 1,800 s)}
+  \tikz[baseline=-.5ex]{\draw[hInk!80,line width=.6pt] (-2pt,-1.3pt) rectangle (2pt,1.3pt);}\,TIMEOUT (censored at 1,800 s)\par}
 \endgroup

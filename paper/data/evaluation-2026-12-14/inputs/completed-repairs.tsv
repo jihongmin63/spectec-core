@@ -1,0 +1,2 @@
+symbol	tool	verdict	seconds	wall_seconds	peak_rss_bytes	finished_at	slot
+$cast_tuple	aprove	TIMEOUT	1800.546	1802.5313078770414	27844476928	2026-12-14T23:19:29+09:00	0

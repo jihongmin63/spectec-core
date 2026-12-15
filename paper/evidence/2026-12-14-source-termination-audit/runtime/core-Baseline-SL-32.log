@@ -1,0 +1,60 @@
+COMPILED	104	SL
+REL_ENTER	Audit_run_Baseline
+RULE_ENTER	Audit_run_Baseline	0
+REL_ENTER	Constructor_call
+CONSTRUCTOR	1	exits=0	path_length=0	without_PATH=afc4f06a5b55fe5709b6a14462ae4f01
+CONSTRUCTOR_INPUT	1	0	block
+CONSTRUCTOR_INPUT	1	1	{
+  path [];
+  global {
+    constructor { [
+        C ( [] ) : control < [] > ( [] ) ( [] ) { [
+              void C < [] > ( [] ) child None ;
+            ] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+CONSTRUCTOR_INPUT	1	2	{ [] }
+CONSTRUCTOR_INPUT	1	3	control < [] > ( [] ) ( [] ) { [] apply { [] } }
+CONSTRUCTOR_INPUT	1	4	[]
+CONSTRUCTOR_INPUT	1	5	[]
+CONSTRUCTOR_INPUT	1	6	[]
+CONSTRUCTOR_INPUT	1	7	[]
+RULE_ENTER	Constructor_call	0
+REL_ENTER	Copy_in_inst
+RULE_ENTER	Copy_in_inst	0
+REL_EXIT	Copy_in_inst	true
+REL_ENTER	Copy_in_inst_default
+RULE_ENTER	Copy_in_inst_default	0
+REL_EXIT	Copy_in_inst_default	true
+REL_ENTER	ControlLocalDecls_inst
+RULE_ENTER	ControlLocalDecls_inst	0
+REL_EXIT	ControlLocalDecls_inst	true
+REL_ENTER	Block_inst
+RULE_ENTER	Block_inst	0
+REL_ENTER	BlockElementStmtList_inst
+RULE_ENTER	BlockElementStmtList_inst	0
+REL_EXIT	BlockElementStmtList_inst	true
+REL_EXIT	Block_inst	true
+REL_EXIT	Constructor_call	true
+REL_EXIT	Audit_run_Baseline	true
+RESULT	RETURNED	
+INPUT_CHECKS	7
+COUNTS	constructor_entries=1	constructor_exits=1	relation_entries=7
+FINGERPRINTS	afc4f06a5b55fe5709b6a14462ae4f01
+PATH_LENGTHS	0

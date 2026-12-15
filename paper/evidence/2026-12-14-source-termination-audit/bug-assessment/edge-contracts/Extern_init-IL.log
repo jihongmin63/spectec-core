@@ -1,0 +1,95 @@
+COMPILED	104	IL
+REL_ENTER	Audit_run_Extern_init
+RULE_ENTER	Audit_run_Extern_init	
+REL_ENTER	Extern_init
+TARGET_INPUT	0	{
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+TARGET_INPUT	1	{
+  state <opaque archState>;
+  store { [] }
+}
+TARGET_INPUT	2	packet_in
+TARGET_INPUT	3	packet_in
+RULE_ENTER	Extern_init	
+REL_ENTER	Constructor_inst
+RULE_ENTER	Constructor_inst	non-aliased-none-type
+REL_EXIT	Constructor_inst	true
+REL_ENTER	Constructor_call
+PROJECTION_EQUAL_PREVIOUS	false
+CONSTRUCTOR	1	exits=0	path_length=0	without_PATH=4c6b0a21c8d2b7a7ff41f08049021557
+CONSTRUCTOR_INPUT	1	0	global
+CONSTRUCTOR_INPUT	1	1	{
+  path [];
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+CONSTRUCTOR_INPUT	1	2	{ [] }
+CONSTRUCTOR_INPUT	1	3	control < [] > ( [] ) ( [] ) { [] apply { [] } }
+CONSTRUCTOR_INPUT	1	4	[]
+CONSTRUCTOR_INPUT	1	5	[]
+CONSTRUCTOR_INPUT	1	6	[]
+CONSTRUCTOR_INPUT	1	7	[]
+RULE_ENTER	Constructor_call	externConstructorDef
+RULE_ENTER	Constructor_call	parserConstructorDef
+RULE_ENTER	Constructor_call	controlConstructorDef
+REL_ENTER	Copy_in_inst
+RULE_ENTER	Copy_in_inst	nil
+REL_EXIT	Copy_in_inst	true
+REL_ENTER	Copy_in_inst_default
+RULE_ENTER	Copy_in_inst_default	nil
+REL_EXIT	Copy_in_inst_default	true
+REL_ENTER	ControlLocalDecls_inst
+RULE_ENTER	ControlLocalDecls_inst	nil
+REL_EXIT	ControlLocalDecls_inst	true
+REL_ENTER	Block_inst
+RULE_ENTER	Block_inst	
+REL_ENTER	BlockElementStmtList_inst
+RULE_ENTER	BlockElementStmtList_inst	nil
+REL_EXIT	BlockElementStmtList_inst	true
+REL_EXIT	Block_inst	true
+REL_EXIT	Constructor_call	true
+REL_EXIT	Extern_init	true
+REL_EXIT	Audit_run_Extern_init	true
+RESULT	RETURNED	
+INPUT_CHECKS	9
+COUNTS	constructor_entries=1	constructor_exits=1	relation_entries=9
+FINGERPRINTS	4c6b0a21c8d2b7a7ff41f08049021557
+PATH_LENGTHS	0

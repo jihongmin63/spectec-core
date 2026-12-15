@@ -1,0 +1,19 @@
+;; Additional wrappers only. All audited source files stay unchanged.
+dec $confluence_parameter : parameterIR
+def $confluence_parameter = _EMPTY IN BOOL "x" eps
+
+relation Audit_overlap: |- AUDIT_OK
+rule Audit_overlap: |- AUDIT_OK
+  -- if (parameterIR_g*, parameterIR_d*, parameterIR_o*) = $partition_parameterListIR(($confluence_parameter :: eps), ("x" :: eps), ("x" :: eps))
+
+relation Audit_default: |- AUDIT_OK
+rule Audit_default: |- AUDIT_OK
+  -- if (parameterIR_g*, parameterIR_d*, parameterIR_o*) = $partition_parameterListIR(($confluence_parameter :: eps), ("x" :: eps), eps)
+
+relation Audit_optional: |- AUDIT_OK
+rule Audit_optional: |- AUDIT_OK
+  -- if (parameterIR_g*, parameterIR_d*, parameterIR_o*) = $partition_parameterListIR(($confluence_parameter :: eps), eps, ("x" :: eps))
+
+relation Audit_given: |- AUDIT_OK
+rule Audit_given: |- AUDIT_OK
+  -- if (parameterIR_g*, parameterIR_d*, parameterIR_o*) = $partition_parameterListIR(($confluence_parameter :: eps), eps, eps)

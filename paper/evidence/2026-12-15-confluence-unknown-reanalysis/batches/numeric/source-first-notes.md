@@ -1,0 +1,29 @@
+# Numeric batch: source-first notes
+
+These notes were written before opening the earlier audit's `group-results.json`. The assignment contains 24 groups and 27 member definitions. The original source is `sweeps/remeasure-69145b19/spec-69145b19`; the corresponding live source is `spectec/specs/p4`.
+
+## Declared domain and evaluation dependencies
+
+`integerLiteral` admits `D int`, `nat W int`, and `nat S int`, with no payload range restriction in that grammar (`1-p4-surface/1-syntax.spectec:21-24`). `integerValue` also admits `nat '.' nat V int` (`2-static-runtime/2.1.1-value.spectec:14-17`). Thus the analysis must include zero widths, negative raw payloads, out-of-range payloads, and all finite ground values of the declared sorts. A P4 program's accepted-value subset is insufficient.
+
+The numeric builtins are specified as declarations and implemented in `spectec/targets/p4/builtins/numerics.ml`. `bitstr_to_int(w,n)` returns 0 for `w <= 0`; for positive width it repeatedly adds or subtracts `2^w` until `n` is in the signed interval. `int_to_bitstr(w,n)` repeatedly adds `2^w` to negative `n`, and uses remainder for `n >= 2^w`; at width 0 the modulus is 1. `pow2` shifts 1 left `w` times, with nonpositive offset behaving as zero shift. `bneg`, `band`, `bxor`, and `bor` are arbitrary-precision bitwise operations. `bits_to_int_unsigned` folds from most significant bit; `bits_to_int_signed` errors on an empty bit list and otherwise subtracts `2^length` when the first bit is true. These implementation facts, including the empty-list error, need separate comparison with the rewrite helpers.
+
+The interpreter core `spectec/lib/lang/xl/num.ml:65-91` computes exact arbitrary-precision arithmetic. Division is defined only for a nonzero divisor and an exact quotient; modulo is defined only for a nonzero divisor. Both zero-divisor and nonexact division therefore have an error/stuck obligation in source calls. The source `-- otherwise` clauses must be treated as fallback, subject to original IL/SL behavior, and cannot be read as an unconditional competing branch.
+
+## Source rule partition
+
+`3-operations/3-operations.spectec:43-86` has one W and one S clause for `un_bnot` and `un_minus`, and `un_op` dispatches `~`, `!`, `+`, `-` to four distinct functions. `un_bnot` applies `bneg` then conditional `pow2(w)` correction; `un_minus` uses `int_to_bitstr` and, for S, decodes `-i` before encoding. None of these clauses directly imposes a raw payload range.
+
+`3-operations/3-operations.spectec:103-236` defines `bin_plus`, `bin_minus`, `bin_mul`, `bin_div`, and `bin_mod` on same-constructor and same-width D/W/S pairs, except division and modulo lack S rules. The W/S rules use `bitstr_to_int` then `int_to_bitstr`; D uses core arithmetic. `bin_satplus` and `bin_satminus` have W rules and two S rules partitioned by computed result `> 0` versus `<= 0`; the S branches clamp to signed bounds calculated from `w - 1`. For width 0, `w - 1` and the `pow2` argument's nat/int sort behavior need checking. `bin_le/ge/lt/gt` each have disjoint D/W/S constructors, and S compares decoded payloads (`:335-385`). W compares raw payloads, including negative/out-of-range ones.
+
+`3-operations/3-operations.spectec:494-562` has separate W and S clauses for each of `bin_band`, `bin_bxor`, `bin_bor`; each goes through a final `int_to_bitstr`. `bin_concat` has a text/text clause and four fixed-width combinations. All four numeric clauses shift the left payload, add the right *raw* payload, add widths, and encode; signed left payloads are decoded first. Thus raw signed-right payloads outside the expected bit range matter. These constructor cases are syntactically disjoint, but confluence still depends on helper normalization and any internal reduction overlaps.
+
+`2-static-runtime/2.1.2-value-aux.spectec:36-50` defines `int_of_integerValue` by four disjoint constructors. `nat_of_integerValue` has a first `n = int_of_integerValue(...)` branch and `eps -- otherwise`; deciding when the first branch fails and whether it is constrained to nat is crucial, especially for negative integers.
+
+`2-static-runtime/2.1.2-value-aux.spectec:131-205` defines one exact-consumption wrapper `write_value_from_bits`, four mutually recursive primed functions, and structural cases for bool, W, S, V, struct, header, enum payload, array, and header stack. In `write_value_from_bits'`, V has a zero-variable-width clause and a positive-variable-width clause; signed bit conversion errors on an empty slice, so the zero clause avoids it. W/S widths are `nat`, and a zero-width S branch reaches the empty-list error. Nested recursion descends through finite lists and values; exact-consumption wrapper can remain stuck where the prime function returns leftover bits. Check all overlaps across the four member definitions individually.
+
+`0-aux/0.0-stdlib.spectec:117-132` gives recursive strip-prefix and strip-suffix clauses guarded by a nonempty affix and positive `starts_with`/`ends_with`, followed by `otherwise`. The text builtins in `spectec/targets/p4/builtins/texts.ml:20-46` remove exactly one matching prefix/suffix or return runtime error. The nonempty guard makes each successful recursive call shorten the finite text; the fallback condition needs original IL/SL confirmation. The rewrite translation in `spectec/lib/rewrite/translate/builtin.ml:258-264` uses generic list `drop`/`take` and needs comparison in the branch where the builtin is called.
+
+## Initial proof obligations
+
+For each group: identify every translated rule and helper overlap, prove every successful same-input reduction pair joins, include helper calls occurring in premises and RHS, account for stuck/error branches and all ground sort values, and corroborate any alleged divergence with original IL and SL execution. Deterministic source evaluation, search exhaustions, and an automatic CRC YES are useful evidence but cannot alone establish a universal confluence claim.

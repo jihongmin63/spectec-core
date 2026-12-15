@@ -1,47 +1,45 @@
 \subsection{Execution Validation of the Translation}
 \label{sec:validation}
 
-Because static verification checks translated rewriting systems rather
-than AL directly, we complement our analysis with empirical execution
-validation comparing the SpecTecX interpreter against the separately
-compiled executable CTRS (Figure~\ref{fig:pipeline-overview}).
-This executable CTRS shares specialization and clause translation with
-Section~\ref{sec:translation}, but wraps Maude's built-in scalars, uses
-Maude's \texttt{owise} attribute for fallbacks, and omits the analysis
-adaptation of Section~\ref{sec:automated-analysis}.
-Execution agreement therefore validates core translation on tested
-programs, not the adapted analysis systems checked in
-Sections~\ref{sec:termination-results} and~\ref{sec:confluence-results}.
-Both engines run the same evaluated P4 specification revision of
-Section~\ref{sec:setup}
-on the compiler test corpus drawn from \path{p4_16_samples} and
-\path{p4_16_errors} under \path{spectec/testdata/interp/p4/p4c/}.
+We validate the core translation by comparing the SpecTecX interpreter
+with the CTRS for execution validation in Figure~\ref{fig:pipeline-overview}.
+This CTRS shares specialization and clause translation with
+Section~\ref{sec:translation}.
+It uses Maude's built-in scalars and \texttt{owise} attribute for fallbacks.
+It omits the adaptations of Section~\ref{sec:automated-analysis}.
+Execution agreement therefore provides evidence for core translation on
+the tested programs but does not validate the systems used for
+termination and confluence checking.
+Both engines run the P4 specification revision of Section~\ref{sec:setup}.
+
+We use 1,568 test programs from the p4c compiler
+repository~\cite{p4cTestCorpus}.
+The corpus contains 1,258 programs from \path{p4_16_samples} and 310
+from \path{p4_16_errors}.
+Their contents match p4c revision \texttt{f028707}.
+Each interpreter run has a 300-second time limit.
+% Provenance checked against p4lang/p4c f0287076621bbbbc7f31cae98c330d54ada0a301.
+% All 1,568 top-level .p4 programs match. Five upstream symbolic links are
+% copied as regular files whose contents match their upstream targets.
 
 We partition test programs by the interpreter's outcome and report
 successful-value agreement and ordinary-rejection agreement separately
-(Table~\ref{tab:validation}).
-When the interpreter succeeds, agreement requires the Maude reduction to
+in Table~\ref{tab:validation}.
+Agreement on a successful execution requires the Maude reduction to
 return the same value after canonicalizing generated fresh names and
 map-entry order.
-When the interpreter produces an ordinary rejection, agreement requires
-the executable CTRS to reject the program as well.
-Timeouts and execution errors on the CTRS side remain in their
-interpreter group without counting as agreements, while interpreter
-timeouts, parse errors, and execution errors are tracked separately as
-unresolved rather than classified as ordinary rejections.
+Agreement on an ordinary rejection requires the CTRS to reject the
+program as well.
+Interpreter timeouts and errors are classified as unresolved.
 
-The corpus comprises all 1,568 programs at the top level of the two
-directories (1,258 in \path{p4_16_samples} and 310 in
-\path{p4_16_errors}), with a 300-second limit per interpreter run.
-All 1,239 programs on which the interpreter succeeds reduce in Maude to
-the same value, and the executable CTRS also rejects all 297 programs
-that the interpreter rejects ordinarily; neither group contains a
-CTRS-side timeout or execution error (Table~\ref{tab:validation}).
-The remaining 32 programs are unresolved on the interpreter side: the
-P4 front end rejects the source text of 29, the interpreter exceeds its
-time limit on 2, and it fails with an execution error on 1.
-Agreement therefore holds for all 1,536 programs with a resolved
+Execution agreement holds for all 1,536 programs with a resolved
 interpreter outcome.
+All 1,239 programs on which the interpreter succeeds reduce in Maude to
+the same value.
+The CTRS also rejects all 297 programs that the interpreter rejects
+ordinarily.
+The remaining 32 programs have unresolved interpreter outcomes.
+These comprise 29 parse errors, two timeouts and one execution error.
 
 % Populate counts only from a joint, per-program record for the interpreter
 % and the executable CTRS at the same specification revision.
@@ -61,10 +59,8 @@ interpreter outcome.
 % (9dd4044e6939). Binary: new-rewrite 69145b19 (depth-2 iteration fix),
 % main.exe sha256 39914de4c71c; summary.json git_commit d0171415 is the
 % harness tree, whose spectec/specs and spectec/testdata equal 69145b19's.
-% spec_tree_sha256 3e599321e56f equals paper/data/2026-12-06-134552, but the
-% termination and confluence inputs are those of 2b913d6c (= d3c94122, byte
-% for byte); 69145b19 changes the inputs of 112 of 1,020 definitions
-% (paper/data/remeasure-69145b19/changeset, branch remeasure/69145b19).
+% spec_tree_sha256 3e599321e56f also identifies the specification used by
+% data/evaluation-2026-12-15; its manifests record the analysis inputs.
 % Server: Docker d0b9b806ef52, AMD Ryzen 9 9950X, 32 logical CPUs, 121 GiB
 % (not the termination server). Unresolved, interpreter/Maude:
 % p4_16_errors/issue1944.p4 TIMEOUT/OK, p4_16_errors/width_e.p4
@@ -77,8 +73,8 @@ interpreter outcome.
 \begin{table}[htbp]
   \centering
   \small
-  \caption{Interpreter--CTRS execution agreement, separating successful
-    values from ordinary rejections.}
+  \caption{Agreement between the interpreter and the CTRS for execution
+    validation on successful values and ordinary rejections.}
   \label{tab:validation}
   \begin{tabular}{@{}lcc@{}}
     \toprule

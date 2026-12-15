@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "pdf_sha256": "e778d041b877ec7963f58949b35a655d43f41f7c0570157db4323d5cf1c45654",
+  "pdf_pages": 17,
+  "tracked_at_start": 34,
+  "tracked_now": 35,
+  "new_tracked_change": "paper/.gitignore (user acknowledged cleanup)",
+  "head_unchanged": true
+}

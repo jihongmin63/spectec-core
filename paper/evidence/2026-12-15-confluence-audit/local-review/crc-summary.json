@@ -1,0 +1,38 @@
+{
+  "input_manifest_checks": {
+    "original-definitions.tsv": true,
+    "original-termination.tsv": true,
+    "updated-termination.tsv": true,
+    "changeset.tsv": true,
+    "update-provenance.json": true,
+    "comparison-summary.json": true,
+    "evaluation-scope.json": true,
+    "original-metadata.json": true,
+    "feed-comparison.tsv": true,
+    "original-crc-groups.json": true,
+    "corrected-crc-groups.json": true,
+    "original-crc-results.tsv": true,
+    "corrected-crc-results.tsv": true,
+    "corrected-crc-config.json": true,
+    "corrected-crc-progress.json": true,
+    "original-crc-jobs.tsv": true,
+    "corrected-crc-jobs.tsv": true,
+    "crc-pending-pairs.tsv": true,
+    "completed-repairs.tsv": true,
+    "repair-status.txt": true
+  },
+  "groups": 394,
+  "yes_groups": 301,
+  "maybe_groups": 93,
+  "yes_flags": {
+    "crc_confluent_text": 0,
+    "crc_local_text": 301,
+    "sort_decreasing": 235,
+    "church_rosser_success": 0
+  },
+  "transcript_caveats": {
+    "The sufficient-completeness , termination and Church-Rosser properties must": 301
+  },
+  "source_files": 103,
+  "source_files_match": 103
+}

@@ -1,0 +1,32 @@
+{
+  "definitions": 398,
+  "representatives": 394,
+  "definition_verdicts": {
+    "TRUE": 317,
+    "UNKNOWN": 80,
+    "FALSE": 1
+  },
+  "representative_verdicts": {
+    "UNKNOWN": 77,
+    "TRUE": 316,
+    "FALSE": 1
+  },
+  "tool_by_verdict": {
+    "YES": {
+      "TRUE": 275,
+      "UNKNOWN": 27
+    },
+    "MAYBE": {
+      "UNKNOWN": 53,
+      "TRUE": 42,
+      "FALSE": 1
+    }
+  },
+  "global_ctrs_confluence": "UNKNOWN for all targets; no global proof inferred",
+  "confirmed_counterexample_groups": [
+    "$partition_parameterListIR"
+  ],
+  "actual_accepted_p4_defects_established": 0,
+  "claude_review": "completed",
+  "overall_complete": true
+}

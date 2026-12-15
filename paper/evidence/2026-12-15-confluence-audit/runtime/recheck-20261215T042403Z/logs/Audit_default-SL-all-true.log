@@ -1,0 +1,25 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	[
+  in bool x None
+]
+INPUT	1	[
+  x
+]
+INPUT	2	[]
+CLAUSE_ENTER	0
+INPUT_TYPECHECK	OK
+INPUT	0	[]
+INPUT	1	[
+  x
+]
+INPUT	2	[]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	([], [], [])
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	([], [
+    in bool x None
+  ], [])
+RESULT	RETURNED	
+INPUT_CHECKS	2

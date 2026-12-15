@@ -4,59 +4,95 @@
 Mechanized language specifications, such as those written in SpecTec, reduce
 ambiguity in language definitions by expressing syntax and semantics in a
 formal notation \cite{youn2024spectec}.
-SpecTec supports documents and execution through Backus--Naur form and inference rules,
-including WebAssembly~\cite{youn2024spectec} and
-P4~\cite{lee2026p4spectec}. Wasm-SpecTec animates declarative rules;
-P4-SpecTec uses algorithmic rules with explicit inputs, outputs, and
-ordered premises.
+When natural-language documents, implementations, and tests are maintained
+separately, they can disagree about the behavior prescribed by a language
+definition.
+SpecTec supports documents and execution through a common notation based
+on Backus--Naur form and inference rules.
+Applications of this notation include the WebAssembly
+specification~\cite{youn2024spectec} and the P4
+specification~\cite{lee2026p4spectec}.
+Wasm-SpecTec animates declarative reduction rules into an algorithmic
+representation, while P4-SpecTec uses algorithmic inference rules with
+explicit inputs, outputs, and ordered premises.
+These representations allow concrete programs to be run according to the
+rules of the language definition, making the specification itself
+executable.
 
 However, mechanization alone does not establish a specification's
 metatheoretic properties.
-Tests cover selected inputs; proof assistants require per-definition
-obligations~\cite{krauss2006functions} whose proofs may need revision as
-definitions change. This motivates automatic analysis of termination and
-determinism without separate author-supplied proofs.
+The properties of interest are termination, requiring all computations to
+finish, including premise evaluation, and determinism, requiring successful
+computations on the same inputs to agree on their outputs.
+Interpreter executions and tests observe computations only for selected
+inputs, leaving the behavior of the specification on other inputs
+unchecked.
+Establishing these properties with a proof assistant requires proofs of
+the obligations associated with each
+definition~\cite{krauss2006functions}.
+Changes to the definitions can require corresponding proofs to be revised,
+adding proof maintenance to the work of maintaining the specification.
+This motivates automatic analysis that can establish properties without
+requiring the specification author to supply a separate proof for each
+definition.
 
 Existing checkers for term rewriting systems analyze termination and confluence
 \cite{giesl2017aprove,yamada2014natt,duran2010crc}.
-A \texttt{MAYBE} or \texttt{TIMEOUT} leaves the property unproved within
-the time limit, without establishing a bug.
-Rewriting already represents executable language definitions in
-ASF+SDF~\cite{vandenbrand2002asfsdf}, rewriting-logic
+They search for proofs about a supplied term rewriting system without requiring
+users to direct a proof for each of its definitions.
+A \texttt{MAYBE} or \texttt{TIMEOUT} verdict leaves the property unproved
+within the time limit and does not establish a specification bug.
+Reusing these checkers avoids the substantial work of designing proof
+procedures and implementing dedicated checkers for executable language
+specifications.
+Term rewriting systems already serve as a representation for executable language
+definitions in ASF+SDF~\cite{vandenbrand2002asfsdf}, rewriting-logic
 semantics~\cite{meseguer2007rls}, and K~\cite{rosu2010k}.
-Reusing these checkers for SpecTecX requires translating its functions and
-relations with premises into rewriting systems.
+Applying these checkers to SpecTecX requires a translation: they accept
+term rewriting systems, whereas SpecTecX specifications consist of functions and
+relations with premises.
 
 We translate functions and relations in SpecTecX's algorithmic language (AL)
 into conditional term rewriting systems (CTRSs) to make these tools
 applicable.
-AL supplies explicit inputs, outputs, and bindings for conditional rules.
-The Maude Formal Environment (MFE)'s Church-Rosser Checker (CRC) receives
-an order-sorted CTRS with
-explicit fallback guards; unraveling and sort erasure produce the
-unsorted term rewriting system (TRS) for termination checkers.
-Transferring TRS termination to CTRS operational termination requires
-simulation of condition evaluation, still unproved for normalized rules.
-A separately compiled executable CTRS shares specialization and clause
-translation, but uses Maude's built-in scalars and omits analysis
-adaptation. Agreement between its Maude executions and the
-SpecTecX interpreter provides evidence on tested executions, without
-establishing general semantic correspondence with AL.
+AL's explicit relation input and output positions, variable bindings, and
+iteration inputs and outputs supply the information needed to translate
+each function clause or relation rule into a conditional rule with inputs
+on the left, outputs on the right, and premises as conditions.
+The CTRS for confluence checking includes guards over preceding clauses'
+patterns and premises.
+These guards allow the Church-Rosser Checker (CRC) in the Maude Formal
+Environment (MFE) to examine overlaps under the conditions that enable
+\texttt{otherwise} clauses.
+The term rewriting system (TRS) for termination checking exposes condition
+evaluation as unconditional rewrite steps through unraveling and sort erasure.
+It provides a common input to AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI.
+The verdicts concern the generated systems.
+Transferring TRS termination to CTRS operational termination requires a
+simulation of condition evaluation that remains unproved for normalized rules.
+Differential tests compare success and returned values between the CTRS for
+execution validation and the SpecTecX interpreter on the same P4 programs.
+They provide evidence about tested executions without establishing a
+general semantic correspondence with AL.
 
 Using the P4 specification as a case study~\cite{lee2026p4spectec}, we examine
 how far these checkers can verify termination and confluence of
 the generated systems.
-We analyze the specification as of November 2026.
-With a thirty-minute limit per problem and checker, we analyze each
-function and relation with its transitive dependencies.
-We report verification coverage by budget and definition kind, and
-termination coverage per checker and for their union.
-Confluence counts as verified only when CRC succeeds and its side
-conditions, including operational termination, are
-established~\cite{duran2012churchrosser}.
-We investigate \texttt{MAYBE} and \texttt{NO} for bugs without inferring
-source nontermination or extrapolating diagnosed frequencies to all
-unverified definitions.
+P4 provides a large, real-world specification from P4-SpecTec whose
+programs can be run with the SpecTecX interpreter.
+We analyze the functions and relations within the evaluation scope defined
+in Section~\ref{sec:setup} with a thirty-minute limit per problem and checker.
+Each definition is analyzed with its transitive dependencies.
+We report verification coverage as the proportion of functions and
+relations whose generated systems are verified within each time budget,
+separately for functions and relations and, for termination, both per
+checker and for the union of their successes.
+We report CRC success separately from global confluence because the latter
+also requires operational termination and CRC's other side
+conditions~\cite{duran2012churchrosser}.
+We inspect definitions with a \texttt{MAYBE} result and no termination proof
+for specification defects.
+The diagnosed defect frequencies do not characterize all unverified definitions.
 % TODO(intro): summarize verified proportions and confirmed bugs once the evaluation is final.
 
 Our contributions are:

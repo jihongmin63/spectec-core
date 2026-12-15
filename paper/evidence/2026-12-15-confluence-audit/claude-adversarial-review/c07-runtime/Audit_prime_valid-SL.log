@@ -1,0 +1,3 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+RESULT	RETURNED	
+INPUT_CHECKS	0

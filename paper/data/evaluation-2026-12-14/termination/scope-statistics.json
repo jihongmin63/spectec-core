@@ -1,0 +1,60 @@
+{
+  "results_sha256": "9acec9fee2cb999b6fa338ac1046fc7c89188ee5ce135a5ced77adff317c3da5",
+  "scope_sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a",
+  "population": 868,
+  "checks": 5208,
+  "any_maybe": 382,
+  "maybe_with_yes": 242,
+  "audit_definitions": 140,
+  "audit_by_kind": {
+    "function": 95,
+    "relation": 45
+  },
+  "audited_source_definitions": 139,
+  "all_six_yes": 443,
+  "raw_memory_cancellations": 59,
+  "reported_seconds": 2176532.949,
+  "reported_seconds_by_verdict": {
+    "ERROR": 1834.362,
+    "MAYBE": 101178.352,
+    "MEMORY_LIMIT": 48705.891,
+    "TIMEOUT": 1825362.196,
+    "YES": 199452.148
+  },
+  "maybe_median_seconds": {
+    "aprove": 1380.8135,
+    "mint": 60.1545,
+    "natt": 148.9395,
+    "nattpp": 3.648,
+    "nti": 91.317
+  },
+  "aprove_log_flags": {
+    "missing_yices": {
+      "attempts": 422,
+      "yes": 358
+    },
+    "java_heap_or_other_oom": {
+      "attempts": 186,
+      "yes": 20
+    },
+    "both": 56
+  },
+  "slice_rule_ranges": {
+    "function_proved": [
+      1,
+      3938
+    ],
+    "function_unproved": [
+      55,
+      7076
+    ],
+    "relation_proved": [
+      55,
+      4318
+    ],
+    "relation_unproved": [
+      742,
+      6826
+    ]
+  }
+}

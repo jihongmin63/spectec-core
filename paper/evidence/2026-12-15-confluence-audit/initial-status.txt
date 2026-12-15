@@ -1,0 +1,60 @@
+ M paper/Makefile
+ M paper/data/2026-12-06-134552/coverage-relation.tsv
+ M paper/data/2026-12-06-134552/fastest-proofs.tsv
+ M paper/data/2026-12-06-134552/proof-matrix-data.tex
+ M paper/data/2026-12-06-134552/proof-matrix-order.tsv
+ M paper/data/2026-12-06-134552/proof-size-time-data.tex
+ M paper/data/2026-12-06-134552/size-time-outcomes.tsv
+ M paper/data/2026-12-06-134552/verification-figures.json
+ M paper/data/confluence-2026-12-07-204454/definition-outcomes.tsv
+ M paper/data/confluence-2026-12-07-204454/outcome-data.tex
+ M paper/data/confluence-2026-12-07-204454/outcome-summary.json
+ M paper/figures/confluence-outcomes.tex
+ M paper/figures/pipeline-hierarchy-style.tex
+ M paper/figures/pipeline-overview-style.tex
+ M paper/figures/pipeline-overview.tex
+ M paper/figures/termination-budget.tex
+ M paper/figures/termination-matrix.tex
+ M paper/figures/termination-size-time.tex
+ M paper/figures/termination-style.tex
+ M paper/figures/translation-row-b.tex
+ M paper/main.tex
+ M paper/references.bib
+ M paper/scripts/render_confluence_figures.py
+ M paper/scripts/render_verification_figures.py
+ M paper/sections/abstract.tex
+ M paper/sections/background.tex
+ M paper/sections/case-study.tex
+ M paper/sections/conclusion.tex
+ M paper/sections/discussion.tex
+ M paper/sections/introduction.tex
+ M paper/sections/pipeline.tex
+ M paper/sections/related-work.tex
+ M paper/sections/validation.tex
+?? changeset-raw.tar.gz
+?? paper/data/2026-12-06-134552/scope-statistics.json
+?? paper/data/2026-12-06-134552/scoped-source-audit.tsv
+?? paper/data/evaluation-2026-12-14/
+?? paper/data/evaluation-2026-12-15/
+?? paper/data/p4-evaluation-scope.json
+?? paper/evidence/2026-12-14-source-termination-audit/
+?? paper/evidence/2026-12-15-confluence-audit/
+?? paper/figures/confluence-budget.tex
+?? paper/figures/confluence-size-time.tex
+?? paper/main.aux
+?? paper/main.bbl
+?? paper/main.blg
+?? paper/main.fdb_latexmk
+?? paper/main.fls
+?? paper/main.log
+?? paper/main.out
+?? paper/main.pdf
+?? paper/scripts/assemble_evaluation.py
+?? paper/scripts/derive_extern_exclusions.py
+?? paper/scripts/evaluation_results.py
+?? paper/scripts/evaluation_scope.py
+?? paper/scripts/summarize_evaluation_scope.py
+?? paper/scripts/test_evaluation_results.py
+?? paper/scripts/test_evaluation_scope.py
+?? termination-raw.tar.gz
+?? validation-raw.tar.gz

@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-12-15T04:36:18.981858+00:00",
+  "branch": "new-rewrite-paper",
+  "head": "17746b7bee694c6a5f68c84e3c090171b8490bef",
+  "requested_coordinator": {
+    "model": "gpt-6-sol",
+    "reasoning_effort": "xhigh"
+  },
+  "actual_coordinator": "Not exposed by available tools; cannot verify or change in-session.",
+  "requested_subagents": {
+    "model": "gpt-6-sol",
+    "reasoning_effort": "high"
+  },
+  "applicable_agents_md": [],
+  "scope": "original source-call reductions on finite ground declared typed values, including premise and RHS helper reductions; no assumed unique keys or implicit alpha quotient",
+  "prior_audit": "../2026-12-15-confluence-audit",
+  "external_transmission": "No new Claude transmission authorized or performed.",
+  "actual_subagent_tool_configuration": {
+    "model": "gpt-6-sol",
+    "reasoning_effort": "high",
+    "agents": [
+      "/root/maps",
+      "/root/numeric",
+      "/root/other"
+    ],
+    "verification": "Explicit spawn tool arguments; no independent backend attestation"
+  }
+}

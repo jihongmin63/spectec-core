@@ -1,0 +1,19 @@
+{
+  "run": "paper/data/evaluation-2026-12-15",
+  "cutoff": "2026-12-14T22:49:01+09:00",
+  "state": "complete",
+  "recorded_jobs": 766,
+  "planned_jobs": 766,
+  "recorded_definitions": 868,
+  "definitions": 868,
+  "checker_limit_seconds": 1800,
+  "memory_limit_bytes": 34359738368,
+  "termination_snapshot": "paper/data/evaluation-2026-12-15/termination",
+  "normalization_mode": "direct",
+  "translator_revision": "634eece0",
+  "provenance": "../inputs/sources.json",
+  "definitions_sha256": "ba03daf327f77eb4590a10ff49ad5649abbcabdb246228511ac4edfe087b3d56",
+  "results_sha256": "28b8c09aa9cb98c050383bfb34efecf1500ed0377bfdc0db8272428dcf3385ff",
+  "groups_sha256": "a3ca53c13a5a1b8c641e743034fe16cb32927d87ffce058fa1d72f88cbd41894",
+  "jobs_sha256": "5274c713d9604565fb169cf7765d36f199ad3de7bbd22bcd9cda37ed5e7446a0"
+}

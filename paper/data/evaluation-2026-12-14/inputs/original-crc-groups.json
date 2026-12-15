@@ -1,0 +1,2678 @@
+{
+  "ExternFunctionCall_eval_lctk": [
+    "ExternFunctionCall_eval_lctk"
+  ],
+  "ExternFunctionCall_eval": [
+    "ExternFunctionCall_eval"
+  ],
+  "ExternMethodCall_eval": [
+    "ExternMethodCall_eval"
+  ],
+  "ConstDecl_eval": [
+    "ConstDecl_eval"
+  ],
+  "ConstDecl_inst": [
+    "ConstDecl_inst"
+  ],
+  "FuncDecl_inst": [
+    "FuncDecl_inst"
+  ],
+  "ExternMethod_inst": [
+    "ExternMethod_inst"
+  ],
+  "ActionDecl_inst": [
+    "ActionDecl_inst"
+  ],
+  "ExternMethods_inst": [
+    "ExternMethods_inst"
+  ],
+  "SwitchLabel_table_ok": [
+    "SwitchLabel_table_ok"
+  ],
+  "TypeParameterListOpt_ok": [
+    "TypeParameterListOpt_ok"
+  ],
+  "Copy_in_default": [
+    "Copy_in_default"
+  ],
+  "Lvalue_read": [
+    "Lvalue_read"
+  ],
+  "Lvalue_write": [
+    "Lvalue_write"
+  ],
+  "Copy_out_argument": [
+    "Copy_out_argument"
+  ],
+  "Copy_out_inner": [
+    "Copy_out_inner"
+  ],
+  "Copy_out": [
+    "Copy_out"
+  ],
+  "SwitchCases_table_eval": [
+    "SwitchCases_table_eval"
+  ],
+  "TableType_ok": [
+    "TableType_ok"
+  ],
+  "TableAction_inst": [
+    "TableAction_inst"
+  ],
+  "TableActions_inst": [
+    "TableActions_inst"
+  ],
+  "Constructor_inst": [
+    "Constructor_inst"
+  ],
+  "Var_init": [
+    "Var_init"
+  ],
+  "EBPF_init_globals": [
+    "EBPF_init_globals"
+  ],
+  "ParameterType_alpha": [
+    "ParameterType_alpha"
+  ],
+  "ExternMethodType_alpha": [
+    "ExternMethodType_alpha"
+  ],
+  "Type_alpha": [
+    "Type_alpha"
+  ],
+  "ConstructorType_ok": [
+    "ConstructorType_ok"
+  ],
+  "CallableTypeDef_wf": [
+    "CallableTypeDef_wf",
+    "CallableType_wf",
+    "ParameterType_wf",
+    "ReturnType_wf",
+    "Type_wf"
+  ],
+  "ConstructorParameterType_wf": [
+    "ConstructorParameterType_wf"
+  ],
+  "TypeDef_wf": [
+    "TypeDef_wf"
+  ],
+  "ConstructorType_wf": [
+    "ConstructorType_wf"
+  ],
+  "ExternMethodTypeDef_alpha": [
+    "ExternMethodTypeDef_alpha"
+  ],
+  "ConstructorTypeDef_wf": [
+    "ConstructorTypeDef_wf"
+  ],
+  "Argument_inst": [
+    "Argument_inst",
+    "BlockElementStmtList_inst",
+    "BlockElementStmt_inst",
+    "Block_inst",
+    "Constructor_call",
+    "ControlLocalDecl_inst",
+    "ControlLocalDecls_inst",
+    "Copy_in_arg_inst",
+    "Copy_in_arg_inst_default",
+    "Copy_in_inst",
+    "Copy_in_inst_default",
+    "DirectApplicationStmt_inst",
+    "Expr_inst",
+    "Exprs_inst",
+    "InstDecl_inst",
+    "ObjectDecl_inst",
+    "ObjectDecls_inst",
+    "ParserBlockElementStmtList_inst",
+    "ParserBlockElementStmt_inst",
+    "ParserBlock_inst",
+    "ParserLocalDecl_inst",
+    "ParserLocalDecls_inst",
+    "ParserState_inst",
+    "ParserStates_inst",
+    "ParserStmt_inst",
+    "Stmt_inst",
+    "SwitchCase_inst",
+    "SwitchCases_inst",
+    "TableProperties_inst",
+    "TableProperty_inst"
+  ],
+  "Extern_init": [
+    "Extern_init"
+  ],
+  "EBPF_init_packet_in": [
+    "EBPF_init_packet_in"
+  ],
+  "Decl_inst": [
+    "Decl_inst"
+  ],
+  "Decls_inst": [
+    "Decls_inst"
+  ],
+  "Cast_impl": [
+    "Cast_impl",
+    "Cast_impl_neq"
+  ],
+  "ActionBody_eval": [
+    "ActionBody_eval",
+    "Argument_eval",
+    "Argument_eval_lvalue",
+    "BlockElementStmtList_eval",
+    "BlockElementStmt_eval",
+    "Block_eval",
+    "Call_eval",
+    "Callee_eval",
+    "ControlBody_eval",
+    "ControlLocalDecl_eval",
+    "ControlLocalDecls_eval",
+    "Copy_in",
+    "Copy_in_arg",
+    "DefinedFunctionBody_eval",
+    "Eval_keyset",
+    "Eval_keyset_simple",
+    "Eval_keysets_simple",
+    "Expr_eval",
+    "Exprs_eval",
+    "ForCollectionExpr_eval",
+    "ForInStmt_eval",
+    "ForInitStmt_eval",
+    "ForInitStmts_eval",
+    "ForThreeClauseStmt_eval",
+    "ForUpdateStmt_eval",
+    "ForUpdateStmts_eval",
+    "Lvalue_eval",
+    "ParserBlockElementStmtList_eval",
+    "ParserBlockElementStmt_eval",
+    "ParserBlock_eval",
+    "ParserLocalDecl_eval",
+    "ParserLocalDecls_eval",
+    "ParserSelect_eval",
+    "ParserState_eval",
+    "ParserState_trans",
+    "ParserStmt_eval",
+    "ParserTransition_eval",
+    "SelectCase_match",
+    "SelectCases_match",
+    "Stmt_eval",
+    "SwitchCases_general_eval",
+    "SwitchLabel_general_eval",
+    "Switch_general_eval",
+    "Switch_table_eval",
+    "TableKey_eval",
+    "TableKeys_eval",
+    "TableMatch_eval",
+    "TableMatches_eval",
+    "Table_eval",
+    "VarDecl_eval"
+  ],
+  "EBPF_filter": [
+    "EBPF_filter"
+  ],
+  "EBPF_parse": [
+    "EBPF_parse"
+  ],
+  "Cast_expl": [
+    "Cast_expl",
+    "Cast_expl_neq"
+  ],
+  "ArgumentList_ok": [
+    "ArgumentList_ok",
+    "Argument_eval_lctk",
+    "Argument_ok",
+    "Call_convention_arg_ok",
+    "Call_convention_expr_ok",
+    "Call_convention_ok",
+    "Call_ok",
+    "CallableTarget_ok",
+    "CallableType_ok",
+    "Expr_eval_lctk",
+    "Expr_ok",
+    "Inst_ok",
+    "Lvalue_ok",
+    "TypeArgumentList_ok",
+    "TypeArgument_ok",
+    "TypeArguments_ok",
+    "Type_ok"
+  ],
+  "ConstDecl_ok": [
+    "ConstDecl_ok"
+  ],
+  "Enum_serializable_field_ok": [
+    "Enum_serializable_field_ok"
+  ],
+  "TableEntry_priority_ok": [
+    "TableEntry_priority_ok"
+  ],
+  "Enum_serializable_fields_ok": [
+    "Enum_serializable_fields_ok"
+  ],
+  "Parameter_ok": [
+    "Parameter_ok"
+  ],
+  "Enum_serializable_fieldList_ok": [
+    "Enum_serializable_fieldList_ok"
+  ],
+  "Parameters_ok": [
+    "Parameters_ok"
+  ],
+  "ParameterList_ok": [
+    "ParameterList_ok"
+  ],
+  "CallableTarget_lvalue_ok": [
+    "CallableTarget_lvalue_ok"
+  ],
+  "ConstructorParameterListOpt_ok": [
+    "ConstructorParameterListOpt_ok"
+  ],
+  "ExternMethod_ok": [
+    "ExternMethod_ok"
+  ],
+  "VarDecl_ok": [
+    "VarDecl_ok"
+  ],
+  "Call_action_default_ok": [
+    "Call_action_default_ok"
+  ],
+  "Call_action_partial_ok": [
+    "Call_action_partial_ok"
+  ],
+  "ExternConstructor_ok": [
+    "ExternConstructor_ok"
+  ],
+  "TableEntry_action_ok": [
+    "TableEntry_action_ok"
+  ],
+  "TableDefaultAction_ok": [
+    "TableDefaultAction_ok"
+  ],
+  "TableAction_ok": [
+    "TableAction_ok"
+  ],
+  "TableActions_ok": [
+    "TableActions_ok"
+  ],
+  "SwitchLabel_general_ok": [
+    "SwitchLabel_general_ok"
+  ],
+  "InstDecl_non_objectInitializer_ok": [
+    "InstDecl_non_objectInitializer_ok"
+  ],
+  "TableKey_ok": [
+    "TableKey_ok"
+  ],
+  "TableKeys_ok": [
+    "TableKeys_ok"
+  ],
+  "ForCollectionExpr_ok": [
+    "ForCollectionExpr_ok"
+  ],
+  "BlockElementStmtList_ok": [
+    "BlockElementStmtList_ok",
+    "BlockElementStmt_ok",
+    "BlockElementStmts_ok",
+    "Block_ok",
+    "ForInitStmtList_ok",
+    "ForInitStmt_ok",
+    "ForInitStmts_ok",
+    "ForUpdateStmtList_ok",
+    "ForUpdateStmt_ok",
+    "Stmt_ok",
+    "SwitchCaseList_general_ok",
+    "SwitchCaseList_table_ok",
+    "SwitchCase_general_ok",
+    "SwitchCase_table_ok",
+    "SwitchCases_general_ok",
+    "SwitchCases_table_ok",
+    "Switch_general_ok",
+    "Switch_table_ok"
+  ],
+  "FuncDecl_ok": [
+    "FuncDecl_ok"
+  ],
+  "ParserBlockElementStmtList_ok": [
+    "ParserBlockElementStmtList_ok",
+    "ParserBlockElementStmt_ok",
+    "ParserBlockElementStmts_ok",
+    "ParserBlock_ok",
+    "ParserStmt_ok"
+  ],
+  "ActionDecl_ok": [
+    "ActionDecl_ok"
+  ],
+  "SelectCase_keyset_simple_ok": [
+    "SelectCase_keyset_simple_ok"
+  ],
+  "TableEntry_keyset_simple_ok": [
+    "TableEntry_keyset_simple_ok"
+  ],
+  "TableEntry_keysets_simple_ok": [
+    "TableEntry_keysets_simple_ok"
+  ],
+  "InstDecl_objectInitializer_ok": [
+    "InstDecl_objectInitializer_ok",
+    "InstDecl_ok",
+    "ObjectDeclList_ok",
+    "ObjectDecl_ok",
+    "ObjectDecls_ok"
+  ],
+  "ParserLocalDecl_ok": [
+    "ParserLocalDecl_ok"
+  ],
+  "ParserLocalDecls_ok": [
+    "ParserLocalDecls_ok"
+  ],
+  "ParserLocalDeclList_ok": [
+    "ParserLocalDeclList_ok"
+  ],
+  "SelectCase_keyset_ok": [
+    "SelectCase_keyset_ok"
+  ],
+  "SelectCase_ok": [
+    "SelectCase_ok"
+  ],
+  "ParserSelect_ok": [
+    "ParserSelect_ok"
+  ],
+  "ParserTransition_ok": [
+    "ParserTransition_ok"
+  ],
+  "TableEntry_keyset_ok": [
+    "TableEntry_keyset_ok"
+  ],
+  "TableEntry_ok": [
+    "TableEntry_ok"
+  ],
+  "ParserState_ok": [
+    "ParserState_ok"
+  ],
+  "ParserStateList_ok": [
+    "ParserStateList_ok"
+  ],
+  "TableProperty_ok": [
+    "TableProperty_ok"
+  ],
+  "TableProperties_ok": [
+    "TableProperties_ok"
+  ],
+  "Table_ok": [
+    "Table_ok"
+  ],
+  "ControlLocalDecl_ok": [
+    "ControlLocalDecl_ok"
+  ],
+  "ControlLocalDecls_ok": [
+    "ControlLocalDecls_ok"
+  ],
+  "ControlLocalDeclList_ok": [
+    "ControlLocalDeclList_ok"
+  ],
+  "Decl_ok": [
+    "Decl_ok"
+  ],
+  "Decls_ok": [
+    "Decls_ok"
+  ],
+  "Program_ok": [
+    "Program_ok"
+  ],
+  "Program_inst": [
+    "Program_inst"
+  ],
+  "Program_init": [
+    "Program_init"
+  ],
+  "EBPF_init": [
+    "EBPF_init"
+  ],
+  "$annotationList_of_parameterIR": [
+    "$annotationList_of_parameterIR"
+  ],
+  "$cast_string": [
+    "$cast_string"
+  ],
+  "$ctk_of_typedExpressionIR": [
+    "$ctk_of_typedExpressionIR"
+  ],
+  "$direction_of_parameterIR": [
+    "$direction_of_parameterIR"
+  ],
+  "$empty_map_callableId_callableDef": [
+    "$empty_map_callableId_callableDef"
+  ],
+  "$empty_map_callableId_callableTypeDefIR": [
+    "$empty_map_callableId_callableTypeDefIR"
+  ],
+  "$empty_map_callableId_constructorDef": [
+    "$empty_map_callableId_constructorDef"
+  ],
+  "$empty_map_constructorId_constructorTypeDefIR": [
+    "$empty_map_constructorId_constructorTypeDefIR"
+  ],
+  "$empty_map_id_parserStateIR": [
+    "$empty_map_id_parserStateIR"
+  ],
+  "$empty_map_id_value": [
+    "$empty_map_id_value"
+  ],
+  "$empty_map_id_varTypeIR": [
+    "$empty_map_id_varTypeIR"
+  ],
+  "$empty_map_objectId_object": [
+    "$empty_map_objectId_object"
+  ],
+  "$empty_map_typeId_typeDefIR": [
+    "$empty_map_typeId_typeDefIR"
+  ],
+  "$empty_map_typeId_typeIR": [
+    "$empty_map_typeId_typeIR"
+  ],
+  "$empty_set": [
+    "$empty_set"
+  ],
+  "$empty_tableContext": [
+    "$empty_tableContext"
+  ],
+  "$id_of_parameterIR": [
+    "$id_of_parameterIR"
+  ],
+  "$invalidate_header": [
+    "$invalidate_header"
+  ],
+  "$lift_breakStatementIR": [
+    "$lift_breakStatementIR"
+  ],
+  "$lift_continueStatementIR": [
+    "$lift_continueStatementIR"
+  ],
+  "$lift_defaultExpressionIR": [
+    "$lift_defaultExpressionIR"
+  ],
+  "$lift_emptyStatementIR": [
+    "$lift_emptyStatementIR"
+  ],
+  "$lift_exitStatementIR": [
+    "$lift_exitStatementIR"
+  ],
+  "$lift_literalExpressionIR": [
+    "$lift_literalExpressionIR"
+  ],
+  "$lift_nameIR_as_identifier": [
+    "$lift_nameIR_as_identifier"
+  ],
+  "$lift_nameIR_as_typeIdentifier": [
+    "$lift_nameIR_as_typeIdentifier"
+  ],
+  "$lift_tableEntryPriorityIR": [
+    "$lift_tableEntryPriorityIR"
+  ],
+  "$lift_value": [
+    "$lift_value"
+  ],
+  "$name_of_parserState": [
+    "$name_of_parserState"
+  ],
+  "$parameterListIR_of_actionDef": [
+    "$parameterListIR_of_actionDef"
+  ],
+  "$parameterListIR_of_actionTypeDefIR": [
+    "$parameterListIR_of_actionTypeDefIR"
+  ],
+  "$parameterListIR_of_constructorTypeDefIR": [
+    "$parameterListIR_of_constructorTypeDefIR"
+  ],
+  "$parameterListIR_of_controlApplyMethodDef": [
+    "$parameterListIR_of_controlApplyMethodDef"
+  ],
+  "$parameterListIR_of_controlApplyMethodTypeIR": [
+    "$parameterListIR_of_controlApplyMethodTypeIR"
+  ],
+  "$parameterListIR_of_definedFunctionDef": [
+    "$parameterListIR_of_definedFunctionDef"
+  ],
+  "$parameterListIR_of_definedFunctionTypeDefIR": [
+    "$parameterListIR_of_definedFunctionTypeDefIR"
+  ],
+  "$parameterListIR_of_externFunctionDef": [
+    "$parameterListIR_of_externFunctionDef"
+  ],
+  "$parameterListIR_of_externFunctionTypeDefIR": [
+    "$parameterListIR_of_externFunctionTypeDefIR"
+  ],
+  "$parameterListIR_of_externMethodDef": [
+    "$parameterListIR_of_externMethodDef"
+  ],
+  "$parameterListIR_of_parserApplyMethodDef": [
+    "$parameterListIR_of_parserApplyMethodDef"
+  ],
+  "$parameterListIR_of_parserApplyMethodTypeIR": [
+    "$parameterListIR_of_parserApplyMethodTypeIR"
+  ],
+  "$parameterListIR_of_tableApplyMethodDef": [
+    "$parameterListIR_of_tableApplyMethodDef"
+  ],
+  "$parameterListIR_of_tableApplyMethodTypeDefIR": [
+    "$parameterListIR_of_tableApplyMethodTypeDefIR"
+  ],
+  "$set_priority_of_tableEntryIR": [
+    "$set_priority_of_tableEntryIR"
+  ],
+  "$tableActionReferenceIR_of_tableActionIR": [
+    "$tableActionReferenceIR_of_tableActionIR"
+  ],
+  "$tableEntryPriorityOptIR_of_tableEntryIR": [
+    "$tableEntryPriorityOptIR_of_tableEntryIR"
+  ],
+  "$typeIR_of_parameterIR": [
+    "$typeIR_of_parameterIR"
+  ],
+  "$type_of_typedExpressionIR": [
+    "$type_of_typedExpressionIR"
+  ],
+  "$type_of_typedLvalueIR": [
+    "$type_of_typedLvalueIR"
+  ],
+  "$apply_cast": [
+    "$apply_cast"
+  ],
+  "$chain_casts_prime": [
+    "$chain_casts_prime"
+  ],
+  "$empty_callableDefEnv": [
+    "$empty_callableDefEnv"
+  ],
+  "$empty_callableTypeDefEnv": [
+    "$empty_callableTypeDefEnv"
+  ],
+  "$empty_constructorDefEnv": [
+    "$empty_constructorDefEnv"
+  ],
+  "$empty_constructorTypeDefEnv": [
+    "$empty_constructorTypeDefEnv"
+  ],
+  "$empty_frame": [
+    "$empty_frame"
+  ],
+  "$empty_stateEnv": [
+    "$empty_stateEnv"
+  ],
+  "$empty_store": [
+    "$empty_store"
+  ],
+  "$empty_theta": [
+    "$empty_theta"
+  ],
+  "$empty_typeDefEnv": [
+    "$empty_typeDefEnv"
+  ],
+  "$empty_typeFrame": [
+    "$empty_typeFrame"
+  ],
+  "$enter_loop_t": [
+    "$enter_loop_t"
+  ],
+  "$find_archState_e": [
+    "$find_archState_e"
+  ],
+  "$flatten_constOpt": [
+    "$flatten_constOpt"
+  ],
+  "$flatten_objectInitializerOptIR": [
+    "$flatten_objectInitializerOptIR"
+  ],
+  "$is_non_fallthrough_switchCaseIR": [
+    "$is_non_fallthrough_switchCaseIR"
+  ],
+  "$is_some_": [
+    "$is_some_"
+  ],
+  "$ite_boolValue": [
+    "$ite_boolValue"
+  ],
+  "$ite_callTargetMatch": [
+    "$ite_callTargetMatch"
+  ],
+  "$ite_controlPlaneNameIR": [
+    "$ite_controlPlaneNameIR"
+  ],
+  "$ite_int": [
+    "$ite_int"
+  ],
+  "$ite_objectId_quest": [
+    "$ite_objectId_quest"
+  ],
+  "$ite_object_quest": [
+    "$ite_object_quest"
+  ],
+  "$ite_text": [
+    "$ite_text"
+  ],
+  "$lift_constOptIR": [
+    "$lift_constOptIR"
+  ],
+  "$lift_nameIR_as_typeName": [
+    "$lift_nameIR_as_typeName"
+  ],
+  "$name_sliceop": [
+    "$name_sliceop"
+  ],
+  "$opt_as_seq__nameIR": [
+    "$opt_as_seq__nameIR"
+  ],
+  "$opt_as_seq__tableMatch": [
+    "$opt_as_seq__tableMatch"
+  ],
+  "$parameterListIR_of_externMethodTypeDefIR": [
+    "$parameterListIR_of_externMethodTypeDefIR"
+  ],
+  "$set_control_t": [
+    "$set_control_t"
+  ],
+  "$set_loop_t": [
+    "$set_loop_t"
+  ],
+  "$switchLabelIR_of_switchCaseIR": [
+    "$switchLabelIR_of_switchCaseIR"
+  ],
+  "$type_of_externMethodPrototypeIR": [
+    "$type_of_externMethodPrototypeIR"
+  ],
+  "$unflatten_argumentListNonEmpty_prime": [
+    "$unflatten_argumentListNonEmpty_prime"
+  ],
+  "$unflatten_blockElementStatementList_prime": [
+    "$unflatten_blockElementStatementList_prime"
+  ],
+  "$unflatten_controlLocalDeclarationList_prime": [
+    "$unflatten_controlLocalDeclarationList_prime"
+  ],
+  "$unflatten_expressionList_prime": [
+    "$unflatten_expressionList_prime"
+  ],
+  "$unflatten_externConstructorOrMethodPrototypeList_prime": [
+    "$unflatten_externConstructorOrMethodPrototypeList_prime"
+  ],
+  "$unflatten_nameList_prime": [
+    "$unflatten_nameList_prime"
+  ],
+  "$unflatten_namedExpressionList_prime": [
+    "$unflatten_namedExpressionList_prime"
+  ],
+  "$unflatten_nonEmptyParameterList_prime": [
+    "$unflatten_nonEmptyParameterList_prime"
+  ],
+  "$unflatten_objectDeclarationList_prime": [
+    "$unflatten_objectDeclarationList_prime"
+  ],
+  "$unflatten_p4program_prime": [
+    "$unflatten_p4program_prime"
+  ],
+  "$unflatten_parserBlockElementStatementList_prime": [
+    "$unflatten_parserBlockElementStatementList_prime"
+  ],
+  "$unflatten_parserLocalDeclarationList_prime": [
+    "$unflatten_parserLocalDeclarationList_prime"
+  ],
+  "$unflatten_parserStateList_prime": [
+    "$unflatten_parserStateList_prime"
+  ],
+  "$unflatten_realTypeArgumentList_prime": [
+    "$unflatten_realTypeArgumentList_prime"
+  ],
+  "$unflatten_selectCaseList_prime": [
+    "$unflatten_selectCaseList_prime"
+  ],
+  "$unflatten_simpleKeysetExpressionList_prime": [
+    "$unflatten_simpleKeysetExpressionList_prime"
+  ],
+  "$unflatten_switchCaseList_prime": [
+    "$unflatten_switchCaseList_prime"
+  ],
+  "$unflatten_tableActionList_prime": [
+    "$unflatten_tableActionList_prime"
+  ],
+  "$unflatten_tableEntryList_prime": [
+    "$unflatten_tableEntryList_prime"
+  ],
+  "$unflatten_tableKeyList_prime": [
+    "$unflatten_tableKeyList_prime"
+  ],
+  "$unflatten_tablePropertyList_prime": [
+    "$unflatten_tablePropertyList_prime"
+  ],
+  "$unflatten_typeArgumentList_prime": [
+    "$unflatten_typeArgumentList_prime"
+  ],
+  "$unflatten_typeFieldList_prime": [
+    "$unflatten_typeFieldList_prime"
+  ],
+  "$unflatten_typeParameterList_prime": [
+    "$unflatten_typeParameterList_prime"
+  ],
+  "$update_archState_e": [
+    "$update_archState_e"
+  ],
+  "$constructorTypeDef_of_externConstructorPrototypeIR": [
+    "$constructorTypeDef_of_externConstructorPrototypeIR"
+  ],
+  "$constructor_of_externConstructorPrototypeIR": [
+    "$constructor_of_externConstructorPrototypeIR"
+  ],
+  "$empty_constraint": [
+    "$empty_constraint"
+  ],
+  "$empty_strictness": [
+    "$empty_strictness"
+  ],
+  "$filter__externConstructorOrMethodPrototype": [
+    "$filter__externConstructorOrMethodPrototype"
+  ],
+  "$filter__fieldValue": [
+    "$filter__fieldValue"
+  ],
+  "$filter__id": [
+    "$filter__id"
+  ],
+  "$filter__objectId_quest": [
+    "$filter__objectId_quest"
+  ],
+  "$filter__object_quest": [
+    "$filter__object_quest"
+  ],
+  "$filter__switchCaseIR": [
+    "$filter__switchCaseIR"
+  ],
+  "$filter__tableCustomPropertyIR": [
+    "$filter__tableCustomPropertyIR"
+  ],
+  "$filter__tableKeyIR": [
+    "$filter__tableKeyIR"
+  ],
+  "$filter__tableProperty": [
+    "$filter__tableProperty"
+  ],
+  "$filter__tablePropertyIR": [
+    "$filter__tablePropertyIR"
+  ],
+  "$instantiable_extern": [
+    "$instantiable_extern"
+  ],
+  "$is_lpm_key_prime": [
+    "$is_lpm_key_prime"
+  ],
+  "$join_tableEntryState": [
+    "$join_tableEntryState"
+  ],
+  "$un_lnot": [
+    "$un_lnot"
+  ],
+  "$unflatten_blockElementStatementList": [
+    "$unflatten_blockElementStatementList"
+  ],
+  "$unflatten_controlLocalDeclarationList": [
+    "$unflatten_controlLocalDeclarationList"
+  ],
+  "$unflatten_externConstructorOrMethodPrototypeList": [
+    "$unflatten_externConstructorOrMethodPrototypeList"
+  ],
+  "$unflatten_nameList": [
+    "$unflatten_nameList"
+  ],
+  "$unflatten_objectDeclarationList": [
+    "$unflatten_objectDeclarationList"
+  ],
+  "$unflatten_p4program": [
+    "$unflatten_p4program"
+  ],
+  "$unflatten_parserBlockElementStatementList": [
+    "$unflatten_parserBlockElementStatementList"
+  ],
+  "$unflatten_parserLocalDeclarationList": [
+    "$unflatten_parserLocalDeclarationList"
+  ],
+  "$unflatten_parserStateList": [
+    "$unflatten_parserStateList"
+  ],
+  "$unflatten_realTypeArgumentList": [
+    "$unflatten_realTypeArgumentList"
+  ],
+  "$unflatten_selectCaseList": [
+    "$unflatten_selectCaseList"
+  ],
+  "$unflatten_switchCaseList": [
+    "$unflatten_switchCaseList"
+  ],
+  "$unflatten_tableActionList": [
+    "$unflatten_tableActionList"
+  ],
+  "$unflatten_tableEntryList": [
+    "$unflatten_tableEntryList"
+  ],
+  "$unflatten_tableKeyList": [
+    "$unflatten_tableKeyList"
+  ],
+  "$unflatten_tablePropertyList": [
+    "$unflatten_tablePropertyList"
+  ],
+  "$unflatten_typeFieldList": [
+    "$unflatten_typeFieldList"
+  ],
+  "$callableId_IR": [
+    "$callableId_IR"
+  ],
+  "$concat_text": [
+    "$concat_text"
+  ],
+  "$exists_": [
+    "$exists_"
+  ],
+  "$flatten_blockElementStatementList": [
+    "$flatten_blockElementStatementList"
+  ],
+  "$flatten_controlLocalDeclarationList": [
+    "$flatten_controlLocalDeclarationList"
+  ],
+  "$flatten_externConstructorOrMethodPrototypeList": [
+    "$flatten_externConstructorOrMethodPrototypeList"
+  ],
+  "$flatten_objectDeclarationList": [
+    "$flatten_objectDeclarationList"
+  ],
+  "$flatten_parserBlockElementStatementList": [
+    "$flatten_parserBlockElementStatementList"
+  ],
+  "$flatten_parserLocalDeclarationList": [
+    "$flatten_parserLocalDeclarationList"
+  ],
+  "$flatten_prefixedNameIR": [
+    "$flatten_prefixedNameIR"
+  ],
+  "$flatten_selectCaseList": [
+    "$flatten_selectCaseList"
+  ],
+  "$flatten_switchCaseList": [
+    "$flatten_switchCaseList"
+  ],
+  "$flatten_tableActionList": [
+    "$flatten_tableActionList"
+  ],
+  "$flatten_tableEntryList": [
+    "$flatten_tableEntryList"
+  ],
+  "$flatten_tableKeyList": [
+    "$flatten_tableKeyList"
+  ],
+  "$flatten_tablePropertyList": [
+    "$flatten_tablePropertyList"
+  ],
+  "$flatten_typeFieldList": [
+    "$flatten_typeFieldList"
+  ],
+  "$forall_": [
+    "$forall_"
+  ],
+  "$is_concrete_extern_object_prime_prime": [
+    "$is_concrete_extern_object_prime_prime"
+  ],
+  "$is_default_parameterIR": [
+    "$is_default_parameterIR"
+  ],
+  "$is_lpm_key": [
+    "$is_lpm_key"
+  ],
+  "$join_flow": [
+    "$join_flow"
+  ],
+  "$lift_constantInitializerIR_as_initializer": [
+    "$lift_constantInitializerIR_as_initializer"
+  ],
+  "$unflatten_expressionList": [
+    "$unflatten_expressionList"
+  ],
+  "$unflatten_typeArgumentList": [
+    "$unflatten_typeArgumentList"
+  ],
+  "$add_action_tbl": [
+    "$add_action_tbl"
+  ],
+  "$add_key_tbl": [
+    "$add_key_tbl"
+  ],
+  "$callableId_of_externConstructorPrototypeIR": [
+    "$callableId_of_externConstructorPrototypeIR"
+  ],
+  "$codom_map": [
+    "$codom_map"
+  ],
+  "$dom_map_callableId_callableDef": [
+    "$dom_map_callableId_callableDef"
+  ],
+  "$dom_map_callableId_callableTypeDefIR": [
+    "$dom_map_callableId_callableTypeDefIR"
+  ],
+  "$dom_map_callableId_constructorTypeDefIR": [
+    "$dom_map_callableId_constructorTypeDefIR"
+  ],
+  "$dom_map_id_value": [
+    "$dom_map_id_value"
+  ],
+  "$dom_map_id_varTypeIR": [
+    "$dom_map_id_varTypeIR"
+  ],
+  "$dom_map_nameIR_parserStateIR": [
+    "$dom_map_nameIR_parserStateIR"
+  ],
+  "$dom_map_typeId_infer": [
+    "$dom_map_typeId_infer"
+  ],
+  "$dom_map_typeId_typeDefIR": [
+    "$dom_map_typeId_typeDefIR"
+  ],
+  "$enter_e": [
+    "$enter_e"
+  ],
+  "$enter_path_i": [
+    "$enter_path_i"
+  ],
+  "$exit_e": [
+    "$exit_e"
+  ],
+  "$flatten_p4program": [
+    "$flatten_p4program"
+  ],
+  "$lift_nameTypeIR": [
+    "$lift_nameTypeIR"
+  ],
+  "$lift_typeParameterIR": [
+    "$lift_typeParameterIR"
+  ],
+  "$unflatten_argumentListNonEmpty": [
+    "$unflatten_argumentListNonEmpty"
+  ],
+  "$unflatten_namedExpressionList": [
+    "$unflatten_namedExpressionList"
+  ],
+  "$unflatten_nonEmptyParameterList": [
+    "$unflatten_nonEmptyParameterList"
+  ],
+  "$unflatten_simpleKeysetExpressionList": [
+    "$unflatten_simpleKeysetExpressionList"
+  ],
+  "$unflatten_typeParameterList": [
+    "$unflatten_typeParameterList"
+  ],
+  "$callableId_of_externMethodPrototypeIR": [
+    "$callableId_of_externMethodPrototypeIR"
+  ],
+  "$is_tableActionsProperty": [
+    "$is_tableActionsProperty"
+  ],
+  "$is_tableKeysProperty": [
+    "$is_tableKeysProperty"
+  ],
+  "$join_control_t": [
+    "$join_control_t"
+  ],
+  "$lift_constantInitializerOptIR_as_initializerOpt": [
+    "$lift_constantInitializerOptIR_as_initializerOpt"
+  ],
+  "$lift_prefixedNameIR_as_prefixedTypeName": [
+    "$lift_prefixedNameIR_as_prefixedTypeName"
+  ],
+  "$signature_of_builtinMethodTypeIR": [
+    "$signature_of_builtinMethodTypeIR"
+  ],
+  "$tableCustomName": [
+    "$tableCustomName"
+  ],
+  "$enter_i": [
+    "$enter_i"
+  ],
+  "$enter_t": [
+    "$enter_t"
+  ],
+  "$exit_i": [
+    "$exit_i"
+  ],
+  "$exit_t": [
+    "$exit_t"
+  ],
+  "$requires_priority_prime": [
+    "$requires_priority_prime"
+  ],
+  "$unflatten_argumentList": [
+    "$unflatten_argumentList"
+  ],
+  "$unflatten_parameterList": [
+    "$unflatten_parameterList"
+  ],
+  "$unflatten_typeParameterListOpt": [
+    "$unflatten_typeParameterListOpt"
+  ],
+  "$is_largest_priority_wins": [
+    "$is_largest_priority_wins"
+  ],
+  "$lift_nameIR_as_tableCustomName": [
+    "$lift_nameIR_as_tableCustomName"
+  ],
+  "$requires_priority": [
+    "$requires_priority"
+  ],
+  "$copy_e": [
+    "$copy_e"
+  ],
+  "$empty_typingContext": [
+    "$empty_typingContext"
+  ],
+  "$join_ctk": [
+    "$join_ctk"
+  ],
+  "$name": [
+    "$name"
+  ],
+  "$width_of_integerTypeIR": [
+    "$width_of_integerTypeIR"
+  ],
+  "$lift_nameIR_as_nonTypeName": [
+    "$lift_nameIR_as_nonTypeName"
+  ],
+  "$objectId_ends_with": [
+    "$objectId_ends_with"
+  ],
+  "$un_plus": [
+    "$un_plus"
+  ],
+  "$lift_nameIR_as_member": [
+    "$lift_nameIR_as_member"
+  ],
+  "$prefixedTypeName": [
+    "$prefixedTypeName"
+  ],
+  "$typedLvalueIR_as_typedExpressionIR": [
+    "$typedLvalueIR_as_typedExpressionIR"
+  ],
+  "$assignop_as_binop": [
+    "$assignop_as_binop"
+  ],
+  "$empty_instContext": [
+    "$empty_instContext"
+  ],
+  "$flatten_nameList": [
+    "$flatten_nameList"
+  ],
+  "$flatten_typeParameterList": [
+    "$flatten_typeParameterList"
+  ],
+  "$inherit_e": [
+    "$inherit_e"
+  ],
+  "$inherit_i": [
+    "$inherit_i"
+  ],
+  "$join_text": [
+    "$join_text"
+  ],
+  "$flatten_typeParameterListOpt": [
+    "$flatten_typeParameterListOpt"
+  ],
+  "$lift_baseTypeIR": [
+    "$lift_baseTypeIR"
+  ],
+  "$lift_errorAccessExpressionIR": [
+    "$lift_errorAccessExpressionIR"
+  ],
+  "$lift_namedValueIR": [
+    "$lift_namedValueIR"
+  ],
+  "$lift_prefixedNameIR_as_prefixedNonTypeName": [
+    "$lift_prefixedNameIR_as_prefixedNonTypeName"
+  ],
+  "$is_tableDefaultActionProperty": [
+    "$is_tableDefaultActionProperty"
+  ],
+  "$is_tableLargestPriorityWinsProperty": [
+    "$is_tableLargestPriorityWinsProperty"
+  ],
+  "$lift_typeParameterListIR": [
+    "$lift_typeParameterListIR"
+  ],
+  "$prefixedNonTypeName": [
+    "$prefixedNonTypeName"
+  ],
+  "$optional_annotation_of_parameterIR_prime_prime": [
+    "$optional_annotation_of_parameterIR_prime_prime"
+  ],
+  "$lift_nameListIR_as_nonTypeNameList": [
+    "$lift_nameListIR_as_nonTypeNameList"
+  ],
+  "$lift_errorDeclarationIR": [
+    "$lift_errorDeclarationIR"
+  ],
+  "$lift_matchKindDeclarationIR": [
+    "$lift_matchKindDeclarationIR"
+  ],
+  "$lvalue_as_expression": [
+    "$lvalue_as_expression"
+  ],
+  "$lift_namedValueListIR": [
+    "$lift_namedValueListIR"
+  ],
+  "$joins_ctk": [
+    "$joins_ctk"
+  ],
+  "$update_fieldValue": [
+    "$update_fieldValue"
+  ],
+  "$in_set_nameIR": [
+    "$in_set_nameIR"
+  ],
+  "$find_parserState_e": [
+    "$find_parserState_e"
+  ],
+  "$in_set_id": [
+    "$in_set_id"
+  ],
+  "$in_set_typeId": [
+    "$in_set_typeId"
+  ],
+  "$find_action_prime": [
+    "$find_action_prime"
+  ],
+  "$find_non_overloadeds_callableDef": [
+    "$find_non_overloadeds_callableDef"
+  ],
+  "$find_non_overloadeds_callableTypeDefIR": [
+    "$find_non_overloadeds_callableTypeDefIR"
+  ],
+  "$find_non_overloadeds_externMethodTypeDefIR": [
+    "$find_non_overloadeds_externMethodTypeDefIR"
+  ],
+  "$find_typeDef_e": [
+    "$find_typeDef_e"
+  ],
+  "$partition_parameterListIR": [
+    "$partition_parameterListIR"
+  ],
+  "$find_action": [
+    "$find_action"
+  ],
+  "$find_typeDef_i": [
+    "$find_typeDef_i"
+  ],
+  "$add_store": [
+    "$add_store"
+  ],
+  "$add_typeDef_i": [
+    "$add_typeDef_i"
+  ],
+  "$find_object_e": [
+    "$find_object_e"
+  ],
+  "$add_object_e": [
+    "$add_object_e"
+  ],
+  "$find_object_qualified_e": [
+    "$find_object_qualified_e"
+  ],
+  "$find_store": [
+    "$find_store"
+  ],
+  "$find_type_e": [
+    "$find_type_e"
+  ],
+  "$in_set_callableId": [
+    "$in_set_callableId"
+  ],
+  "$merge_frames": [
+    "$merge_frames"
+  ],
+  "$starts_with": [
+    "$starts_with"
+  ],
+  "$add_type_i": [
+    "$add_type_i"
+  ],
+  "$add_constructorDef_i": [
+    "$add_constructorDef_i"
+  ],
+  "$extend_map_typeId_typeIR": [
+    "$extend_map_typeId_typeIR"
+  ],
+  "$instantiable_package": [
+    "$instantiable_package"
+  ],
+  "$instantiable_table": [
+    "$instantiable_table"
+  ],
+  "$largest_priority_wins": [
+    "$largest_priority_wins"
+  ],
+  "$lift_referenceExpressionIR": [
+    "$lift_referenceExpressionIR"
+  ],
+  "$resolve_constraint": [
+    "$resolve_constraint"
+  ],
+  "$split_dataplane_parameters": [
+    "$split_dataplane_parameters"
+  ],
+  "$add_types_i": [
+    "$add_types_i"
+  ],
+  "$add_var_e": [
+    "$add_var_e"
+  ],
+  "$directionless_trailing_prime": [
+    "$directionless_trailing_prime"
+  ],
+  "$add_constructorDefs_i": [
+    "$add_constructorDefs_i"
+  ],
+  "$callable_externMethod": [
+    "$callable_externMethod"
+  ],
+  "$strip_prefix_rec": [
+    "$strip_prefix_rec"
+  ],
+  "$add_parserState_i": [
+    "$add_parserState_i"
+  ],
+  "$add_vars_e": [
+    "$add_vars_e"
+  ],
+  "$find_var_e": [
+    "$find_var_e"
+  ],
+  "$directionless_trailing": [
+    "$directionless_trailing"
+  ],
+  "$bound": [
+    "$bound"
+  ],
+  "$find_typeDef_t": [
+    "$find_typeDef_t"
+  ],
+  "$find_var_i": [
+    "$find_var_i"
+  ],
+  "$find_var_t": [
+    "$find_var_t"
+  ],
+  "$find_var_value_t": [
+    "$find_var_value_t"
+  ],
+  "$add_constructorDef_t": [
+    "$add_constructorDef_t"
+  ],
+  "$find_non_overloaded_callableDef": [
+    "$find_non_overloaded_callableDef"
+  ],
+  "$find_non_overloaded_callableTypeDefIR": [
+    "$find_non_overloaded_callableTypeDefIR"
+  ],
+  "$find_non_overloaded_externMethodTypeDefIR": [
+    "$find_non_overloaded_externMethodTypeDefIR"
+  ],
+  "$add_constructorDefs_t": [
+    "$add_constructorDefs_t"
+  ],
+  "$add_constructorDef_non_overload_t": [
+    "$add_constructorDef_non_overload_t"
+  ],
+  "$add_typeDef_t": [
+    "$add_typeDef_t"
+  ],
+  "$add_callableDef_overload_i": [
+    "$add_callableDef_overload_i"
+  ],
+  "$add_callableDef_overload_t": [
+    "$add_callableDef_overload_t"
+  ],
+  "$update_var_e": [
+    "$update_var_e"
+  ],
+  "$add_typeDefs_t": [
+    "$add_typeDefs_t"
+  ],
+  "$add_var_i": [
+    "$add_var_i"
+  ],
+  "$eBPF_setup_headers_argument": [
+    "$eBPF_setup_headers_argument"
+  ],
+  "$add_vars_i": [
+    "$add_vars_i"
+  ],
+  "$add_callableDef_non_overload_i": [
+    "$add_callableDef_non_overload_i"
+  ],
+  "$add_callableDef_non_overload_t": [
+    "$add_callableDef_non_overload_t"
+  ],
+  "$add_typeParameters_t": [
+    "$add_typeParameters_t"
+  ],
+  "$find_callableDef_non_overloaded_t": [
+    "$find_callableDef_non_overloaded_t"
+  ],
+  "$find_callableDef_non_overload_i": [
+    "$find_callableDef_non_overload_i"
+  ],
+  "$find_objectState_e": [
+    "$find_objectState_e"
+  ],
+  "$init_": [
+    "$init_"
+  ],
+  "$repeat__strict": [
+    "$repeat__strict"
+  ],
+  "$repeat__value": [
+    "$repeat__value"
+  ],
+  "$fresh_typeIds": [
+    "$fresh_typeIds"
+  ],
+  "$update_objectState_e": [
+    "$update_objectState_e"
+  ],
+  "$ends_with": [
+    "$ends_with"
+  ],
+  "$update_object_unqualified_e": [
+    "$update_object_unqualified_e"
+  ],
+  "$strip_suffix_rec": [
+    "$strip_suffix_rec"
+  ],
+  "$select_action": [
+    "$select_action"
+  ],
+  "$contains_prime": [
+    "$contains_prime"
+  ],
+  "$contains": [
+    "$contains"
+  ],
+  "$replace_text_except_prime": [
+    "$replace_text_except_prime"
+  ],
+  "$replace_text_prime": [
+    "$replace_text_prime"
+  ],
+  "$replace_text": [
+    "$replace_text"
+  ],
+  "$replace_text_except": [
+    "$replace_text_except"
+  ],
+  "$isValid_header": [
+    "$isValid_header"
+  ],
+  "$invalidate_headerUnion": [
+    "$invalidate_headerUnion",
+    "$invalidate_value"
+  ],
+  "$modulo": [
+    "$modulo"
+  ],
+  "$modulo_42": [
+    "$modulo_42"
+  ],
+  "$write_bits_from_value": [
+    "$write_bits_from_value"
+  ],
+  "$un_bnot": [
+    "$un_bnot"
+  ],
+  "$tableEntry_lpm_prefix_prime": [
+    "$tableEntry_lpm_prefix_prime"
+  ],
+  "$tableEntry_lpm_prefix": [
+    "$tableEntry_lpm_prefix"
+  ],
+  "$update_headerUnion": [
+    "$update_headerUnion"
+  ],
+  "$bin_ge": [
+    "$bin_ge"
+  ],
+  "$bin_le": [
+    "$bin_le"
+  ],
+  "$bin_gt": [
+    "$bin_gt"
+  ],
+  "$bin_lt": [
+    "$bin_lt"
+  ],
+  "$int_of_integerValue": [
+    "$int_of_integerValue"
+  ],
+  "$nat_of_integerValue": [
+    "$nat_of_integerValue"
+  ],
+  "$get_tableEntryPriority": [
+    "$get_tableEntryPriority"
+  ],
+  "$bin_div": [
+    "$bin_div"
+  ],
+  "$bin_mod": [
+    "$bin_mod"
+  ],
+  "$bin_minus": [
+    "$bin_minus"
+  ],
+  "$bin_mul": [
+    "$bin_mul"
+  ],
+  "$bin_plus": [
+    "$bin_plus"
+  ],
+  "$un_minus": [
+    "$un_minus"
+  ],
+  "$bin_bxor": [
+    "$bin_bxor"
+  ],
+  "$bin_concat": [
+    "$bin_concat"
+  ],
+  "$set_priorities_of_tableEntryListIR_prime": [
+    "$set_priorities_of_tableEntryListIR_prime"
+  ],
+  "$bin_satminus": [
+    "$bin_satminus"
+  ],
+  "$bin_satplus": [
+    "$bin_satplus"
+  ],
+  "$bin_shl": [
+    "$bin_shl"
+  ],
+  "$bin_band": [
+    "$bin_band"
+  ],
+  "$bin_bor": [
+    "$bin_bor"
+  ],
+  "$un_op": [
+    "$un_op"
+  ],
+  "$bin_eq": [
+    "$bin_eq"
+  ],
+  "$bin_ne": [
+    "$bin_ne"
+  ],
+  "$bin_shr": [
+    "$bin_shr"
+  ],
+  "$set_priorities_of_tableEntryListIR": [
+    "$set_priorities_of_tableEntryListIR"
+  ],
+  "$name_annotation_opt": [
+    "$name_annotation_opt"
+  ],
+  "$bitacc_range_op": [
+    "$bitacc_range_op"
+  ],
+  "$bitacc_offset_op": [
+    "$bitacc_offset_op"
+  ],
+  "$match_switchLabelIR_general": [
+    "$match_switchLabelIR_general"
+  ],
+  "$write_value_field_from_bits_prime": [
+    "$write_value_field_from_bits_prime",
+    "$write_value_fields_from_bits_prime",
+    "$write_value_from_bits_prime",
+    "$write_values_from_bits_prime"
+  ],
+  "$write_value_from_bits": [
+    "$write_value_from_bits"
+  ],
+  "$bitacc_range_replace_op": [
+    "$bitacc_range_replace_op"
+  ],
+  "$bitacc_offset_replace_op": [
+    "$bitacc_offset_replace_op"
+  ],
+  "$match_keyset": [
+    "$match_keyset"
+  ],
+  "$match_keysets": [
+    "$match_keysets"
+  ],
+  "$bin_op": [
+    "$bin_op"
+  ],
+  "$flatten_namedExpressionList": [
+    "$flatten_namedExpressionList"
+  ],
+  "$flatten_realTypeArgumentList": [
+    "$flatten_realTypeArgumentList"
+  ],
+  "$flatten_expressionList": [
+    "$flatten_expressionList"
+  ],
+  "$flatten_typeArgumentList": [
+    "$flatten_typeArgumentList"
+  ],
+  "$expression_as_lvalue": [
+    "$expression_as_lvalue"
+  ],
+  "$flatten_argumentList": [
+    "$flatten_argumentList"
+  ],
+  "$flatten_simpleKeysetExpressionList": [
+    "$flatten_simpleKeysetExpressionList"
+  ],
+  "$flatten_forUpdateStatementList": [
+    "$flatten_forUpdateStatementList"
+  ],
+  "$expression_as_expressionNonBrace": [
+    "$expression_as_expressionNonBrace"
+  ],
+  "$is_singleton_list_expression": [
+    "$is_singleton_list_expression"
+  ],
+  "$add_annotationList": [
+    "$add_annotationList"
+  ],
+  "$flatten_annotationList": [
+    "$flatten_annotationList"
+  ],
+  "$flatten_parameterList": [
+    "$flatten_parameterList"
+  ],
+  "$flatten_constructorParameterListOpt": [
+    "$flatten_constructorParameterListOpt"
+  ],
+  "$is_externConstructorPrototype": [
+    "$is_externConstructorPrototype"
+  ],
+  "$is_externMethodPrototype": [
+    "$is_externMethodPrototype"
+  ],
+  "$callableId_prime": [
+    "$callableId_prime"
+  ],
+  "$callableId": [
+    "$callableId"
+  ],
+  "$constructorId_of_externConstructorPrototype": [
+    "$constructorId_of_externConstructorPrototype"
+  ],
+  "$callableId_of_externMethodPrototype": [
+    "$callableId_of_externMethodPrototype"
+  ],
+  "$constructorId": [
+    "$constructorId"
+  ],
+  "$expressionNonBrace_as_expression": [
+    "$expressionNonBrace_as_expression"
+  ],
+  "$optional_annotation_of_parameterIR_prime": [
+    "$optional_annotation_of_parameterIR_prime"
+  ],
+  "$optional_annotation_of_parameterIR": [
+    "$optional_annotation_of_parameterIR"
+  ],
+  "$is_optional_parameterIR": [
+    "$is_optional_parameterIR"
+  ],
+  "$flatten_forInitStatementList": [
+    "$flatten_forInitStatementList"
+  ],
+  "$find_name_annotation_opt": [
+    "$find_name_annotation_opt"
+  ],
+  "$split_externConstructorOrMethodPrototypeList": [
+    "$split_externConstructorOrMethodPrototypeList"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR": [
+    "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef": [
+    "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR": [
+    "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef": [
+    "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef": [
+    "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR": [
+    "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR": [
+    "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR": [
+    "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef": [
+    "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR": [
+    "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef": [
+    "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef": [
+    "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR": [
+    "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR": [
+    "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+  ],
+  "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR": [
+    "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+  ],
+  "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef": [
+    "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+  ],
+  "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR": [
+    "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+  ],
+  "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef": [
+    "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef"
+  ],
+  "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef": [
+    "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+  ],
+  "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR": [
+    "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+  ],
+  "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR": [
+    "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR": [
+    "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef": [
+    "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR": [
+    "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef": [
+    "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef": [
+    "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR": [
+    "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR": [
+    "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+  ],
+  "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR": [
+    "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+  ],
+  "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef": [
+    "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+  ],
+  "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR": [
+    "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+  ],
+  "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef": [
+    "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef"
+  ],
+  "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef": [
+    "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+  ],
+  "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR": [
+    "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+  ],
+  "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR": [
+    "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+  ],
+  "$flatten_parserStateList": [
+    "$flatten_parserStateList"
+  ],
+  "$unflatten_recordElementExpression": [
+    "$unflatten_recordElementExpression"
+  ],
+  "$unflatten_recordElementExpression_with_default": [
+    "$unflatten_recordElementExpression_with_default"
+  ],
+  "$name_expression": [
+    "$name_expression"
+  ],
+  "$name_annotation": [
+    "$name_annotation"
+  ],
+  "$name_annotation_default": [
+    "$name_annotation_default"
+  ],
+  "$has_at_most_one_name_annotation": [
+    "$has_at_most_one_name_annotation"
+  ],
+  "$cast_array": [
+    "$cast_array"
+  ],
+  "$cast_header_stack": [
+    "$cast_header_stack"
+  ],
+  "$cast_header": [
+    "$cast_header"
+  ],
+  "$cast_header_union": [
+    "$cast_header_union"
+  ],
+  "$cast_struct": [
+    "$cast_struct"
+  ],
+  "$resolve_type_alias": [
+    "$resolve_type_alias"
+  ],
+  "$callTargetKey_prime": [
+    "$callTargetKey_prime"
+  ],
+  "$lift_aliasTypeIR": [
+    "$lift_aliasTypeIR"
+  ],
+  "$parameterListIR_of_functionTypeDefIR": [
+    "$parameterListIR_of_functionTypeDefIR"
+  ],
+  "$callTargetKey": [
+    "$callTargetKey"
+  ],
+  "$typedExpressionIR_as_typedLvalueIR": [
+    "$typedExpressionIR_as_typedLvalueIR"
+  ],
+  "$callableTypeIR_of_callableTypeDefIR": [
+    "$callableTypeIR_of_callableTypeDefIR"
+  ],
+  "$typeParameterListIR_of_callableTypeDefIR": [
+    "$typeParameterListIR_of_callableTypeDefIR"
+  ],
+  "$flatten_keysetExpressionIR": [
+    "$flatten_keysetExpressionIR"
+  ],
+  "$parameterListIR_of_methodTypeDefIR": [
+    "$parameterListIR_of_methodTypeDefIR"
+  ],
+  "$is_static_assert_callableTypeIR": [
+    "$is_static_assert_callableTypeIR"
+  ],
+  "$is_static_callableTypeIR": [
+    "$is_static_callableTypeIR"
+  ],
+  "$typeId_of_typeDefIR": [
+    "$typeId_of_typeDefIR"
+  ],
+  "$typeParameterListIR_of_typeDefIR": [
+    "$typeParameterListIR_of_typeDefIR"
+  ],
+  "$is_monomorphic_typeDefIR": [
+    "$is_monomorphic_typeDefIR"
+  ],
+  "$is_polymorphic_typeDefIR": [
+    "$is_polymorphic_typeDefIR"
+  ],
+  "$typeIR_of_typeDefIR": [
+    "$typeIR_of_typeDefIR"
+  ],
+  "$init_tableKeys": [
+    "$init_tableKeys"
+  ],
+  "$match_switchLabelIR_table": [
+    "$match_switchLabelIR_table"
+  ],
+  "$parameterListIR_of_callableTypeDefIR": [
+    "$parameterListIR_of_callableTypeDefIR"
+  ],
+  "$lift_typeDefIR_as_typeName": [
+    "$lift_typeDefIR_as_typeName"
+  ],
+  "$compat_lnot": [
+    "$compat_lnot"
+  ],
+  "$unroll_typeIR": [
+    "$unroll_typeIR"
+  ],
+  "$nestable_constructor_package": [
+    "$nestable_constructor_package"
+  ],
+  "$nestable_headerUnion": [
+    "$nestable_headerUnion"
+  ],
+  "$unroll_aliasTypeIR": [
+    "$unroll_aliasTypeIR"
+  ],
+  "$compat_array_index": [
+    "$compat_array_index"
+  ],
+  "$compat_bitslice_offset_index": [
+    "$compat_bitslice_offset_index"
+  ],
+  "$compat_bitslice_offset_width": [
+    "$compat_bitslice_offset_width"
+  ],
+  "$compat_bitslice_range_index": [
+    "$compat_bitslice_range_index"
+  ],
+  "$compat_bnot": [
+    "$compat_bnot"
+  ],
+  "$compat_uplusminus": [
+    "$compat_uplusminus"
+  ],
+  "$is_table_application": [
+    "$is_table_application"
+  ],
+  "$nestable_headerStack": [
+    "$nestable_headerStack"
+  ],
+  "$nestable_constructor_control": [
+    "$nestable_constructor_control"
+  ],
+  "$nestable_constructor_parser": [
+    "$nestable_constructor_parser"
+  ],
+  "$nestable_controlApplyMethod": [
+    "$nestable_controlApplyMethod"
+  ],
+  "$nestable_new": [
+    "$nestable_new"
+  ],
+  "$nestable_new_in_enum_serializable": [
+    "$nestable_new_in_enum_serializable"
+  ],
+  "$compat_switch": [
+    "$compat_switch"
+  ],
+  "$compat_table_lpm_ternary_range_key": [
+    "$compat_table_lpm_ternary_range_key"
+  ],
+  "$definable_constructor": [
+    "$definable_constructor"
+  ],
+  "$nestable_constructor_extern": [
+    "$nestable_constructor_extern"
+  ],
+  "$nestable_externFunction": [
+    "$nestable_externFunction"
+  ],
+  "$nestable_externMethod": [
+    "$nestable_externMethod"
+  ],
+  "$nestable_parserApplyMethod": [
+    "$nestable_parserApplyMethod"
+  ],
+  "$compat_table_exact_optional_key": [
+    "$compat_table_exact_optional_key"
+  ],
+  "$nestable_array_in_header": [
+    "$nestable_array_in_header"
+  ],
+  "$nestable_array_in_tuple": [
+    "$nestable_array_in_tuple"
+  ],
+  "$nestable_array": [
+    "$nestable_array"
+  ],
+  "$is_castable_typeIR": [
+    "$is_castable_typeIR"
+  ],
+  "$nestable_struct_in_header": [
+    "$nestable_struct_in_header"
+  ],
+  "$nestable_tuple_in_set": [
+    "$nestable_tuple_in_set"
+  ],
+  "$nestable_list": [
+    "$nestable_list"
+  ],
+  "$nestable_sequence_in_set": [
+    "$nestable_sequence_in_set"
+  ],
+  "$is_assignable_typeIR": [
+    "$is_assignable_typeIR"
+  ],
+  "$is_equalable_typeIR": [
+    "$is_equalable_typeIR"
+  ],
+  "$nestable_action": [
+    "$nestable_action"
+  ],
+  "$nestable_definedFunction": [
+    "$nestable_definedFunction"
+  ],
+  "$nestable_typedef": [
+    "$nestable_typedef"
+  ],
+  "$compat_bitslice_base": [
+    "$compat_bitslice_base"
+  ],
+  "$align_parameterListIR_given": [
+    "$align_parameterListIR_given"
+  ],
+  "$is_serializable_typeIR": [
+    "$is_serializable_typeIR"
+  ],
+  "$callable_definedFunction": [
+    "$callable_definedFunction"
+  ],
+  "$is_defaultable_typeIR": [
+    "$is_defaultable_typeIR"
+  ],
+  "$align_parameterListIR": [
+    "$align_parameterListIR"
+  ],
+  "$nestable_enum_serializable": [
+    "$nestable_enum_serializable"
+  ],
+  "$find_local_return_type_t": [
+    "$find_local_return_type_t"
+  ],
+  "$result_concat": [
+    "$result_concat"
+  ],
+  "$subexpressions_of_argumentIR": [
+    "$subexpressions_of_argumentIR",
+    "$subexpressions_of_argumentListIR",
+    "$subexpressions_of_expressionIR",
+    "$subexpressions_of_typedExpressionIR",
+    "$subexpressions_of_typedExpressionListIR"
+  ],
+  "$is_concrete_extern_object_prime": [
+    "$is_concrete_extern_object_prime"
+  ],
+  "$unflatten_constructorParameterList": [
+    "$unflatten_constructorParameterList"
+  ],
+  "$nestable_tuple": [
+    "$nestable_tuple"
+  ],
+  "$nestable_struct": [
+    "$nestable_struct"
+  ],
+  "$update_mode_tbl": [
+    "$update_mode_tbl"
+  ],
+  "$resolve_inference_prime": [
+    "$resolve_inference_prime"
+  ],
+  "$parameterListIR_of_functionDef": [
+    "$parameterListIR_of_functionDef"
+  ],
+  "$resolve_inference": [
+    "$resolve_inference"
+  ],
+  "$reduce_serenum": [
+    "$reduce_serenum"
+  ],
+  "$is_concrete_extern_object": [
+    "$is_concrete_extern_object"
+  ],
+  "$compat_table_key": [
+    "$compat_table_key"
+  ],
+  "$init_tableEntries": [
+    "$init_tableEntries"
+  ],
+  "$is_valid_bitslice": [
+    "$is_valid_bitslice"
+  ],
+  "$nestable_header": [
+    "$nestable_header"
+  ],
+  "$add_var_t": [
+    "$add_var_t"
+  ],
+  "$nestable_set": [
+    "$nestable_set"
+  ],
+  "$add_constructorParameter_t": [
+    "$add_constructorParameter_t"
+  ],
+  "$add_vars_t": [
+    "$add_vars_t"
+  ],
+  "$add_constructorParameters_t": [
+    "$add_constructorParameters_t"
+  ],
+  "$free_callableTypeDefIR": [
+    "$free_callableTypeDefIR",
+    "$free_callableTypeIR",
+    "$free_parameterIR",
+    "$free_typeIR"
+  ],
+  "$free_parameterIRs": [
+    "$free_parameterIRs"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR": [
+    "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+  ],
+  "$reduce_serenum_unary_compat_lnot": [
+    "$reduce_serenum_unary_compat_lnot"
+  ],
+  "$add_parameter_t": [
+    "$add_parameter_t"
+  ],
+  "$reduce_serenum_unary_compat_array_index": [
+    "$reduce_serenum_unary_compat_array_index"
+  ],
+  "$reduce_serenum_unary_compat_bitslice_offset_index": [
+    "$reduce_serenum_unary_compat_bitslice_offset_index"
+  ],
+  "$reduce_serenum_unary_compat_bitslice_offset_width": [
+    "$reduce_serenum_unary_compat_bitslice_offset_width"
+  ],
+  "$reduce_serenum_unary_compat_bitslice_range_index": [
+    "$reduce_serenum_unary_compat_bitslice_range_index"
+  ],
+  "$reduce_serenum_unary_compat_bnot": [
+    "$reduce_serenum_unary_compat_bnot"
+  ],
+  "$reduce_serenum_unary_compat_uplusminus": [
+    "$reduce_serenum_unary_compat_uplusminus"
+  ],
+  "$add_parameters_t": [
+    "$add_parameters_t"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR": [
+    "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+  ],
+  "$merge_externMethodDefEnvs": [
+    "$merge_externMethodDefEnvs"
+  ],
+  "$reduce_serenum_unary_compat_bitslice_base": [
+    "$reduce_serenum_unary_compat_bitslice_base"
+  ],
+  "$free_typeDefIR": [
+    "$free_typeDefIR"
+  ],
+  "$init_table": [
+    "$init_table"
+  ],
+  "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR": [
+    "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR": [
+    "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+  ],
+  "$capture_avoiding_": [
+    "$capture_avoiding_"
+  ],
+  "$find_constructorDef_overloaded_t": [
+    "$find_constructorDef_overloaded_t"
+  ],
+  "$capture_avoiding": [
+    "$capture_avoiding"
+  ],
+  "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR": [
+    "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+  ],
+  "$find_callableDef_overloaded_t": [
+    "$find_callableDef_overloaded_t"
+  ],
+  "$parameterListIR_of_methodDef": [
+    "$parameterListIR_of_methodDef"
+  ],
+  "$parameterListIR_of_callableDef": [
+    "$parameterListIR_of_callableDef"
+  ],
+  "$parameterListIR_of_constructorDef": [
+    "$parameterListIR_of_constructorDef"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef": [
+    "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef"
+  ],
+  "$check_switchLabelIR_default": [
+    "$check_switchLabelIR_default"
+  ],
+  "$chain_casts": [
+    "$chain_casts"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef": [
+    "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef"
+  ],
+  "$chain_casts_sequenceTypeIR": [
+    "$chain_casts_sequenceTypeIR"
+  ],
+  "$chain_casts_sequenceTypeIR_default": [
+    "$chain_casts_sequenceTypeIR_default"
+  ],
+  "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef": [
+    "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef"
+  ],
+  "$callable_controlApplyMethod": [
+    "$callable_controlApplyMethod"
+  ],
+  "$callable_parserApplyMethod": [
+    "$callable_parserApplyMethod"
+  ],
+  "$callable_action": [
+    "$callable_action"
+  ],
+  "$callable_tableApplyMethod": [
+    "$callable_tableApplyMethod"
+  ],
+  "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef": [
+    "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef"
+  ],
+  "$chain_casts_recordTypeIR": [
+    "$chain_casts_recordTypeIR"
+  ],
+  "$chain_casts_recordTypeIR_default": [
+    "$chain_casts_recordTypeIR_default"
+  ],
+  "$match_overloaded_named_parameterListIR_of_callableDef_callableDef": [
+    "$match_overloaded_named_parameterListIR_of_callableDef_callableDef"
+  ],
+  "$callable_externFunction": [
+    "$callable_externFunction"
+  ],
+  "$instantiable_control": [
+    "$instantiable_control"
+  ],
+  "$instantiable_parser": [
+    "$instantiable_parser"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef": [
+    "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef"
+  ],
+  "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef": [
+    "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef"
+  ],
+  "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef": [
+    "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef"
+  ],
+  "$find_overloaded_parameterListIR_of_callableDef_callableDef": [
+    "$find_overloaded_parameterListIR_of_callableDef_callableDef"
+  ],
+  "$find_overloaded_parameterListIR_of_constructorDef_constructorDef": [
+    "$find_overloaded_parameterListIR_of_constructorDef_constructorDef"
+  ],
+  "$find_callableDef_overloaded_e": [
+    "$find_callableDef_overloaded_e"
+  ],
+  "$find_constructorDef_e": [
+    "$find_constructorDef_e"
+  ],
+  "$find_constructorDef_i": [
+    "$find_constructorDef_i"
+  ],
+  "$cast_bool": [
+    "$cast_bool",
+    "$cast_default",
+    "$cast_enum",
+    "$cast_error",
+    "$cast_int",
+    "$cast_invalid_header",
+    "$cast_list",
+    "$cast_op",
+    "$cast_record",
+    "$cast_record_field",
+    "$cast_sequence",
+    "$cast_set",
+    "$cast_to_enum",
+    "$cast_to_enum_prime",
+    "$cast_tuple",
+    "$default"
+  ],
+  "$values_of_setValue": [
+    "$values_of_setValue"
+  ],
+  "$update_object_qualified_e": [
+    "$update_object_qualified_e"
+  ],
+  "$find_object_unqualified_e": [
+    "$find_object_unqualified_e"
+  ],
+  "$compat_logical": [
+    "$compat_logical"
+  ],
+  "$compat_concat": [
+    "$compat_concat"
+  ],
+  "$compat_shift": [
+    "$compat_shift"
+  ],
+  "$compat_divmod": [
+    "$compat_divmod"
+  ],
+  "$compat_bitwise": [
+    "$compat_bitwise"
+  ],
+  "$compat_compare": [
+    "$compat_compare"
+  ],
+  "$compat_mask": [
+    "$compat_mask"
+  ],
+  "$compat_plusminusmult": [
+    "$compat_plusminusmult"
+  ],
+  "$compat_range": [
+    "$compat_range"
+  ],
+  "$compat_satplusminus": [
+    "$compat_satplusminus"
+  ],
+  "$reduce_serenum_binary_compat_logical": [
+    "$reduce_serenum_binary_compat_logical"
+  ],
+  "$reduce_serenum_binary_compat_concat": [
+    "$reduce_serenum_binary_compat_concat"
+  ],
+  "$reduce_serenum_binary_compat_shift": [
+    "$reduce_serenum_binary_compat_shift"
+  ],
+  "$reduce_serenum_binary_compat_divmod": [
+    "$reduce_serenum_binary_compat_divmod"
+  ],
+  "$reduce_serenum_binary_compat_bitwise": [
+    "$reduce_serenum_binary_compat_bitwise"
+  ],
+  "$reduce_serenum_binary_compat_compare": [
+    "$reduce_serenum_binary_compat_compare"
+  ],
+  "$reduce_serenum_binary_compat_mask": [
+    "$reduce_serenum_binary_compat_mask"
+  ],
+  "$reduce_serenum_binary_compat_plusminusmult": [
+    "$reduce_serenum_binary_compat_plusminusmult"
+  ],
+  "$reduce_serenum_binary_compat_range": [
+    "$reduce_serenum_binary_compat_range"
+  ],
+  "$reduce_serenum_binary_compat_satplusminus": [
+    "$reduce_serenum_binary_compat_satplusminus"
+  ],
+  "$insert_NoAction_tablePropertyIR": [
+    "$insert_NoAction_tablePropertyIR"
+  ],
+  "$lift_dataTypeIR": [
+    "$lift_dataTypeIR",
+    "$lift_typeArgumentIR",
+    "$lift_typeArgumentIR_as_realTypeArgument",
+    "$lift_typeArgumentListIR",
+    "$lift_typeIR"
+  ],
+  "$lift_typeIR_as_typeOrVoid": [
+    "$lift_typeIR_as_typeOrVoid"
+  ],
+  "$sizeof_maxSizeInBits_prime": [
+    "$sizeof_maxSizeInBits_prime"
+  ],
+  "$sizeof_minSizeInBits_prime": [
+    "$sizeof_minSizeInBits_prime"
+  ],
+  "$sizeof_maxSizeInBits": [
+    "$sizeof_maxSizeInBits"
+  ],
+  "$sizeof_minSizeInBits": [
+    "$sizeof_minSizeInBits"
+  ],
+  "$lift_typeArgumentListIR_as_realTypeArgumentList": [
+    "$lift_typeArgumentListIR_as_realTypeArgumentList"
+  ],
+  "$lift_typeFieldIR": [
+    "$lift_typeFieldIR"
+  ],
+  "$lift_constantDeclarationIR": [
+    "$lift_constantDeclarationIR"
+  ],
+  "$lift_parameterIR": [
+    "$lift_parameterIR"
+  ],
+  "$lift_constructorParameterIR": [
+    "$lift_constructorParameterIR"
+  ],
+  "$lift_typeFieldListIR": [
+    "$lift_typeFieldListIR"
+  ],
+  "$lift_parameterListIR": [
+    "$lift_parameterListIR"
+  ],
+  "$lift_externConstructorPrototypeIR": [
+    "$lift_externConstructorPrototypeIR"
+  ],
+  "$lift_enumTypeDeclarationIR": [
+    "$lift_enumTypeDeclarationIR"
+  ],
+  "$lift_headerTypeDeclarationIR": [
+    "$lift_headerTypeDeclarationIR"
+  ],
+  "$lift_headerUnionTypeDeclarationIR": [
+    "$lift_headerUnionTypeDeclarationIR"
+  ],
+  "$lift_structTypeDeclarationIR": [
+    "$lift_structTypeDeclarationIR"
+  ],
+  "$lift_constructorParameterListIR": [
+    "$lift_constructorParameterListIR"
+  ],
+  "$lift_typeIR_as_valueSetType": [
+    "$lift_typeIR_as_valueSetType"
+  ],
+  "$lift_controlTypeDeclarationIR": [
+    "$lift_controlTypeDeclarationIR"
+  ],
+  "$lift_packageTypeDeclarationIR": [
+    "$lift_packageTypeDeclarationIR"
+  ],
+  "$lift_parserTypeDeclarationIR": [
+    "$lift_parserTypeDeclarationIR"
+  ],
+  "$lift_functionPrototypeIR": [
+    "$lift_functionPrototypeIR"
+  ],
+  "$lift_externFunctionDeclarationIR": [
+    "$lift_externFunctionDeclarationIR"
+  ],
+  "$lift_externMethodPrototypeIR": [
+    "$lift_externMethodPrototypeIR"
+  ],
+  "$lift_externObjectDeclarationIR": [
+    "$lift_externObjectDeclarationIR"
+  ],
+  "$sizeof_maxSizeInBytes": [
+    "$sizeof_maxSizeInBytes"
+  ],
+  "$sizeof_minSizeInBytes": [
+    "$sizeof_minSizeInBytes"
+  ],
+  "$lift_derivedTypeDeclarationIR": [
+    "$lift_derivedTypeDeclarationIR"
+  ],
+  "$lift_externDeclarationIR": [
+    "$lift_externDeclarationIR"
+  ],
+  "$lift_typedefIR": [
+    "$lift_typedefIR"
+  ],
+  "$sizeof": [
+    "$sizeof"
+  ],
+  "$lift_typedefDeclarationIR": [
+    "$lift_typedefDeclarationIR"
+  ],
+  "$instantiable": [
+    "$instantiable"
+  ],
+  "$lift_typeDeclarationIR": [
+    "$lift_typeDeclarationIR"
+  ],
+  "$lift_accessExpressionIR": [
+    "$lift_accessExpressionIR",
+    "$lift_argumentIR",
+    "$lift_argumentListIR",
+    "$lift_binaryExpressionIR",
+    "$lift_callExpressionIR",
+    "$lift_callableTargetIR_as_expression",
+    "$lift_castExpressionIR",
+    "$lift_dataExpressionIR",
+    "$lift_expressionIR",
+    "$lift_indexAccessExpressionIR",
+    "$lift_memberAccessBaseIR",
+    "$lift_memberAccessExpressionIR",
+    "$lift_namedExpressionIR",
+    "$lift_parenthesizedExpressionIR",
+    "$lift_sliceAccessExpressionIR",
+    "$lift_ternaryExpressionIR",
+    "$lift_typedExpressionIR",
+    "$lift_typedExpressionListIR",
+    "$lift_unaryExpressionIR"
+  ],
+  "$lift_initializerIR": [
+    "$lift_initializerIR"
+  ],
+  "$lift_namedExpressionListIR": [
+    "$lift_namedExpressionListIR"
+  ],
+  "$lift_tableKeyIR": [
+    "$lift_tableKeyIR"
+  ],
+  "$lift_returnStatementIR": [
+    "$lift_returnStatementIR"
+  ],
+  "$lift_initializerOptIR": [
+    "$lift_initializerOptIR"
+  ],
+  "$lift_tableActionReferenceIR": [
+    "$lift_tableActionReferenceIR"
+  ],
+  "$lift_tableActionReferenceIR_as_expression": [
+    "$lift_tableActionReferenceIR_as_expression"
+  ],
+  "$lift_tableActionIR": [
+    "$lift_tableActionIR"
+  ],
+  "$lift_variableDeclarationIR": [
+    "$lift_variableDeclarationIR"
+  ],
+  "$lift_simpleKeysetExpressionIR": [
+    "$lift_simpleKeysetExpressionIR"
+  ],
+  "$lift_tableDefaultActionPropertyIR": [
+    "$lift_tableDefaultActionPropertyIR"
+  ],
+  "$lift_tableCustomPropertyIR": [
+    "$lift_tableCustomPropertyIR"
+  ],
+  "$lift_typedLvalueIR": [
+    "$lift_typedLvalueIR"
+  ],
+  "$lift_assignmentStatementIR": [
+    "$lift_assignmentStatementIR"
+  ],
+  "$lift_tableKeyListIR": [
+    "$lift_tableKeyListIR"
+  ],
+  "$lift_tableKeysPropertyIR": [
+    "$lift_tableKeysPropertyIR"
+  ],
+  "$lift_tableActionListIR": [
+    "$lift_tableActionListIR"
+  ],
+  "$lift_simpleKeysetExpressionListIR": [
+    "$lift_simpleKeysetExpressionListIR"
+  ],
+  "$lift_tableActionsPropertyIR": [
+    "$lift_tableActionsPropertyIR"
+  ],
+  "$lift_directApplicationStatementIR": [
+    "$lift_directApplicationStatementIR"
+  ],
+  "$lift_callableTargetIR_as_lvalue": [
+    "$lift_callableTargetIR_as_lvalue"
+  ],
+  "$lift_callStatementIR": [
+    "$lift_callStatementIR"
+  ],
+  "$lift_valueSetDeclarationIR": [
+    "$lift_valueSetDeclarationIR"
+  ],
+  "$subst_callableTypeDefIR": [
+    "$subst_callableTypeDefIR",
+    "$subst_callableTypeDefIR_prime",
+    "$subst_callableTypeIR_prime",
+    "$subst_parameterIR",
+    "$subst_parameterIR_prime",
+    "$subst_typeIR",
+    "$subst_typeIR_prime"
+  ],
+  "$subst_callableTypeIR": [
+    "$subst_callableTypeIR"
+  ],
+  "$subst_constructorTypeIR_prime": [
+    "$subst_constructorTypeIR_prime"
+  ],
+  "$lift_switchLabelIR": [
+    "$lift_switchLabelIR"
+  ],
+  "$lift_tupleKeysetExpressionIR": [
+    "$lift_tupleKeysetExpressionIR"
+  ],
+  "$subst_constructorTypeIR": [
+    "$subst_constructorTypeIR"
+  ],
+  "$subst_type_e": [
+    "$subst_type_e"
+  ],
+  "$subst_type_i": [
+    "$subst_type_i"
+  ],
+  "$lift_keysetExpressionIR": [
+    "$lift_keysetExpressionIR"
+  ],
+  "$lift_selectCaseIR": [
+    "$lift_selectCaseIR"
+  ],
+  "$lift_tableEntryIR": [
+    "$lift_tableEntryIR"
+  ],
+  "$lift_selectCaseListIR": [
+    "$lift_selectCaseListIR"
+  ],
+  "$lift_selectExpressionIR": [
+    "$lift_selectExpressionIR"
+  ],
+  "$specialize_typeDefIR": [
+    "$specialize_typeDefIR"
+  ],
+  "$specialize_callableTypeDefIR": [
+    "$specialize_callableTypeDefIR"
+  ],
+  "$lift_tableEntryListIR": [
+    "$lift_tableEntryListIR"
+  ],
+  "$lift_tableEntriesPropertyIR": [
+    "$lift_tableEntriesPropertyIR"
+  ],
+  "$eBPF_setup_packet_in_argument": [
+    "$eBPF_setup_packet_in_argument"
+  ],
+  "$specialize_constructorTypeDefIR": [
+    "$specialize_constructorTypeDefIR"
+  ],
+  "$lift_stateExpressionIR": [
+    "$lift_stateExpressionIR"
+  ],
+  "$lift_transitionStatementIR": [
+    "$lift_transitionStatementIR"
+  ],
+  "$eBPF_setup_filter_callee": [
+    "$eBPF_setup_filter_callee"
+  ],
+  "$eBPF_setup_main_callee": [
+    "$eBPF_setup_main_callee"
+  ],
+  "$eBPF_setup_parse_callee": [
+    "$eBPF_setup_parse_callee"
+  ],
+  "$lift_parserBlockElementStatementIR": [
+    "$lift_parserBlockElementStatementIR",
+    "$lift_parserBlockElementStatementListIR",
+    "$lift_parserBlockStatementIR",
+    "$lift_parserConditionalStatementIR",
+    "$lift_parserStatementIR"
+  ],
+  "$lift_parserStateIR": [
+    "$lift_parserStateIR"
+  ],
+  "$lift_parserStateListIR": [
+    "$lift_parserStateListIR"
+  ],
+  "$lift_tablePropertyIR": [
+    "$lift_tablePropertyIR"
+  ],
+  "$lift_tablePropertyListIR": [
+    "$lift_tablePropertyListIR"
+  ],
+  "$lift_tableDeclarationIR": [
+    "$lift_tableDeclarationIR"
+  ],
+  "$lift_blockElementStatementIR": [
+    "$lift_blockElementStatementIR",
+    "$lift_blockStatementIR",
+    "$lift_conditionalStatementIR",
+    "$lift_statementIR",
+    "$lift_switchCaseIR",
+    "$lift_switchCaseListIR",
+    "$lift_switchStatementIR"
+  ],
+  "$lift_blockElementStatementListIR": [
+    "$lift_blockElementStatementListIR"
+  ],
+  "$lift_controlBodyIR": [
+    "$lift_controlBodyIR"
+  ],
+  "$lift_actionDeclarationIR": [
+    "$lift_actionDeclarationIR"
+  ],
+  "$lift_functionDeclarationIR": [
+    "$lift_functionDeclarationIR"
+  ],
+  "$lift_instantiationIR": [
+    "$lift_instantiationIR",
+    "$lift_objectDeclarationIR",
+    "$lift_objectDeclarationListIR"
+  ],
+  "$lift_parserLocalDeclarationIR": [
+    "$lift_parserLocalDeclarationIR"
+  ],
+  "$lift_parserLocalDeclarationListIR": [
+    "$lift_parserLocalDeclarationListIR"
+  ],
+  "$lift_parserDeclarationIR": [
+    "$lift_parserDeclarationIR"
+  ],
+  "$lift_controlLocalDeclarationIR": [
+    "$lift_controlLocalDeclarationIR"
+  ],
+  "$lift_controlLocalDeclarationListIR": [
+    "$lift_controlLocalDeclarationListIR"
+  ],
+  "$lift_controlDeclarationIR": [
+    "$lift_controlDeclarationIR"
+  ],
+  "$lift_declarationIR": [
+    "$lift_declarationIR"
+  ],
+  "$lift_p4programIR": [
+    "$lift_p4programIR"
+  ],
+  "$subst_externMethodTypeDefEnv": [
+    "$subst_externMethodTypeDefEnv"
+  ],
+  "$cast_unary": [
+    "$cast_unary"
+  ],
+  "$merge_constraint_prime": [
+    "$merge_constraint_prime"
+  ],
+  "$merge_constraint": [
+    "$merge_constraint"
+  ],
+  "$merge_constraints": [
+    "$merge_constraints"
+  ],
+  "$cast_binary": [
+    "$cast_binary"
+  ],
+  "$gen_constraint": [
+    "$gen_constraint",
+    "$gen_constraint_pair"
+  ],
+  "$infer_pair": [
+    "$infer_pair"
+  ],
+  "$infer": [
+    "$infer"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "state": "awaiting_external_transfer_approval",
+  "tmux_session": "claude-counterexample-review-20261215",
+  "session_exists": false,
+  "reason": "Automatic approval review rejected sending private repository source, witnesses, and execution logs to the external Claude service without explicit data-transfer approval.",
+  "scope": [
+    "34 counterexamples and their source definitions",
+    "interpreter and builtin source needed to assess the witnesses",
+    "audit harness and saved execution logs"
+  ],
+  "tools": [
+    "Read",
+    "Grep",
+    "Glob"
+  ],
+  "requested_model": "opus",
+  "effort": "high"
+}

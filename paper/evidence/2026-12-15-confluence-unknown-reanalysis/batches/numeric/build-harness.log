@@ -1,0 +1,4 @@
+[WARNING] Running as root is not recommended
+findlib: [WARNING] Package spectec has multiple definitions in /root/spectec-core/_build/install/default/lib/spectec/META, /root/.opam/spectecx/lib/spectec/META
+File "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/numeric-harness.ml", line 1:
+Warning 24 [bad-module-name]: bad source file name: "Numeric-harness" is not a valid module name.

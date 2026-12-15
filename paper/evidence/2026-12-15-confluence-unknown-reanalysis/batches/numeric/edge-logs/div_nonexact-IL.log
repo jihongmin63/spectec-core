@@ -1,0 +1,6 @@
+CONFIG	mode=IL	clauses=all	determinism=false
+INPUT_TYPECHECK	OK
+INPUT	0	d 1
+INPUT	1	d 2
+CLAUSE_ENTER	0
+HARNESS_ERROR	File "spectec/lib/lang/xl/num.ml", line 91, characters 15-21: Assertion failed

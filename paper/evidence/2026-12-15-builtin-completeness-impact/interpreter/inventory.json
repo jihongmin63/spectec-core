@@ -1,0 +1,674 @@
+{
+  "counts": {
+    "declarations": 50,
+    "registrations": 44,
+    "matched": 44,
+    "missing": 6,
+    "extra": 0,
+    "arity_mismatch": 0,
+    "duplicate_declarations": 0,
+    "duplicate_registrations": 0
+  },
+  "declarations": [
+    {
+      "name": "sum_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:27:14-27:22"
+    },
+    {
+      "name": "max_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:30:14-30:22"
+    },
+    {
+      "name": "min_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:33:14-33:22"
+    },
+    {
+      "name": "sum_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:40:14-40:22"
+    },
+    {
+      "name": "max_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:43:14-43:22"
+    },
+    {
+      "name": "min_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:46:14-46:22"
+    },
+    {
+      "name": "text_to_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:53:14-53:26"
+    },
+    {
+      "name": "int_to_text",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:54:14-54:26"
+    },
+    {
+      "name": "split_text",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:55:14-55:25"
+    },
+    {
+      "name": "strip_prefix",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:91:14-91:27"
+    },
+    {
+      "name": "strip_suffix",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:93:14-93:27"
+    },
+    {
+      "name": "strip_all_whitespace",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:95:14-95:35"
+    },
+    {
+      "name": "rev_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:190:14-190:19"
+    },
+    {
+      "name": "concat_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:193:14-193:22"
+    },
+    {
+      "name": "partition_",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:195:14-195:25"
+    },
+    {
+      "name": "assoc_",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:207:14-207:21"
+    },
+    {
+      "name": "sort_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:210:14-210:20"
+    },
+    {
+      "name": "distinct_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:212:14-212:24"
+    },
+    {
+      "name": "intersect_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:229:14-229:28"
+    },
+    {
+      "name": "union_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:232:14-232:24"
+    },
+    {
+      "name": "unions_set",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:235:14-235:25"
+    },
+    {
+      "name": "diff_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:238:14-238:23"
+    },
+    {
+      "name": "sub_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:241:14-241:22"
+    },
+    {
+      "name": "eq_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:245:14-245:21"
+    },
+    {
+      "name": "find_map",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:269:14-269:23"
+    },
+    {
+      "name": "find_maps",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:272:14-272:24"
+    },
+    {
+      "name": "add_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:275:14-275:22"
+    },
+    {
+      "name": "adds_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:278:14-278:23"
+    },
+    {
+      "name": "update_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:281:14-281:25"
+    },
+    {
+      "name": "fresh_typeId",
+      "type_arity": 0,
+      "value_arity": 0,
+      "source": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec:49:14-49:27"
+    },
+    {
+      "name": "bitstr_to_int",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:5:14-5:28"
+    },
+    {
+      "name": "int_to_bitstr",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:13:14-13:28"
+    },
+    {
+      "name": "bits_to_int_unsigned",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:23:14-23:35"
+    },
+    {
+      "name": "bits_to_int_signed",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:24:14-24:33"
+    },
+    {
+      "name": "int_to_bits_unsigned",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:26:14-26:35"
+    },
+    {
+      "name": "int_to_bits_signed",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:27:14-27:33"
+    },
+    {
+      "name": "pow2",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:5:14-5:19"
+    },
+    {
+      "name": "shl",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:8:14-8:18"
+    },
+    {
+      "name": "shr",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:10:14-10:18"
+    },
+    {
+      "name": "shr_arith",
+      "type_arity": 0,
+      "value_arity": 3,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:12:14-12:24"
+    },
+    {
+      "name": "bneg",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:15:14-15:19"
+    },
+    {
+      "name": "band",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:17:14-17:19"
+    },
+    {
+      "name": "bxor",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:19:14-19:19"
+    },
+    {
+      "name": "bor",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:21:14-21:18"
+    },
+    {
+      "name": "bitacc",
+      "type_arity": 0,
+      "value_arity": 3,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:24:14-24:21"
+    },
+    {
+      "name": "bitacc_replace",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/specs/p4/3-operations/3-operations.spectec:26:14-26:29"
+    },
+    {
+      "name": "init_objectState",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/specs/p4/6-dynamic-runtime/6.4.1-object.spectec:15:14-15:31"
+    },
+    {
+      "name": "init_archState",
+      "type_arity": 0,
+      "value_arity": 0,
+      "source": "spectec/specs/p4/8-dynamic/8.01.2-eval-arch.spectec:6:14-6:28"
+    },
+    {
+      "name": "eval_extern_function_call",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec:11:14-11:40"
+    },
+    {
+      "name": "eval_extern_method_call",
+      "type_arity": 0,
+      "value_arity": 5,
+      "source": "spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec:25:14-25:38"
+    }
+  ],
+  "registrations": [
+    {
+      "name": "sum_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/nats.ml:34"
+    },
+    {
+      "name": "max_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/nats.ml:35"
+    },
+    {
+      "name": "min_nat",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/nats.ml:36"
+    },
+    {
+      "name": "max_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/ints.ml:11"
+    },
+    {
+      "name": "text_to_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/texts.ml:56"
+    },
+    {
+      "name": "int_to_text",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/texts.ml:57"
+    },
+    {
+      "name": "strip_prefix",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/texts.ml:58"
+    },
+    {
+      "name": "strip_suffix",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/texts.ml:59"
+    },
+    {
+      "name": "strip_all_whitespace",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/texts.ml:60"
+    },
+    {
+      "name": "rev_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/lists.ml:60"
+    },
+    {
+      "name": "concat_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/lists.ml:61"
+    },
+    {
+      "name": "distinct_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/lists.ml:62"
+    },
+    {
+      "name": "partition_",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/lists.ml:63"
+    },
+    {
+      "name": "assoc_",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/lists.ml:64"
+    },
+    {
+      "name": "intersect_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/sets.ml:72"
+    },
+    {
+      "name": "union_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/sets.ml:73"
+    },
+    {
+      "name": "unions_set",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/sets.ml:74"
+    },
+    {
+      "name": "diff_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/sets.ml:75"
+    },
+    {
+      "name": "sub_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/sets.ml:76"
+    },
+    {
+      "name": "eq_set",
+      "type_arity": 1,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/sets.ml:77"
+    },
+    {
+      "name": "find_map",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/maps.ml:95"
+    },
+    {
+      "name": "find_maps",
+      "type_arity": 2,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/maps.ml:96"
+    },
+    {
+      "name": "add_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/targets/p4/builtins/maps.ml:97"
+    },
+    {
+      "name": "adds_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/targets/p4/builtins/maps.ml:98"
+    },
+    {
+      "name": "update_map",
+      "type_arity": 2,
+      "value_arity": 3,
+      "source": "spectec/targets/p4/builtins/maps.ml:101"
+    },
+    {
+      "name": "shl",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:176"
+    },
+    {
+      "name": "shr",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:177"
+    },
+    {
+      "name": "shr_arith",
+      "type_arity": 0,
+      "value_arity": 3,
+      "source": "spectec/targets/p4/builtins/numerics.ml:178"
+    },
+    {
+      "name": "pow2",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/numerics.ml:179"
+    },
+    {
+      "name": "bitstr_to_int",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:180"
+    },
+    {
+      "name": "int_to_bitstr",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:181"
+    },
+    {
+      "name": "bneg",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/numerics.ml:182"
+    },
+    {
+      "name": "band",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:183"
+    },
+    {
+      "name": "bxor",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:184"
+    },
+    {
+      "name": "bor",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/targets/p4/builtins/numerics.ml:185"
+    },
+    {
+      "name": "bitacc",
+      "type_arity": 0,
+      "value_arity": 3,
+      "source": "spectec/targets/p4/builtins/numerics.ml:186"
+    },
+    {
+      "name": "bitacc_replace",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/targets/p4/builtins/numerics.ml:187"
+    },
+    {
+      "name": "bits_to_int_unsigned",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/numerics.ml:189"
+    },
+    {
+      "name": "bits_to_int_signed",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/targets/p4/builtins/numerics.ml:191"
+    },
+    {
+      "name": "fresh_typeId",
+      "type_arity": 0,
+      "value_arity": 0,
+      "source": "spectec/targets/p4/builtins/fresh.ml:30"
+    },
+    {
+      "name": "init_objectState",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/targets/p4/builtins/ebpf.ml:147"
+    },
+    {
+      "name": "init_archState",
+      "type_arity": 0,
+      "value_arity": 0,
+      "source": "spectec/targets/p4/builtins/ebpf.ml:150"
+    },
+    {
+      "name": "eval_extern_function_call",
+      "type_arity": 0,
+      "value_arity": 4,
+      "source": "spectec/targets/p4/builtins/ebpf.ml:152"
+    },
+    {
+      "name": "eval_extern_method_call",
+      "type_arity": 0,
+      "value_arity": 5,
+      "source": "spectec/targets/p4/builtins/ebpf.ml:156"
+    }
+  ],
+  "missing": [
+    {
+      "name": "sum_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:40:14-40:22"
+    },
+    {
+      "name": "min_int",
+      "type_arity": 0,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:46:14-46:22"
+    },
+    {
+      "name": "split_text",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:55:14-55:25"
+    },
+    {
+      "name": "sort_",
+      "type_arity": 1,
+      "value_arity": 1,
+      "source": "spectec/specs/p4/0-aux/0.0-stdlib.spectec:210:14-210:20"
+    },
+    {
+      "name": "int_to_bits_unsigned",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:26:14-26:35"
+    },
+    {
+      "name": "int_to_bits_signed",
+      "type_arity": 0,
+      "value_arity": 2,
+      "source": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:27:14-27:33"
+    }
+  ],
+  "extra": [],
+  "arity_mismatch": [],
+  "duplicate_declarations": [],
+  "duplicate_registrations": [],
+  "runtime_membership": {
+    "sum_nat": true,
+    "max_nat": true,
+    "min_nat": true,
+    "sum_int": false,
+    "max_int": true,
+    "min_int": false,
+    "text_to_int": true,
+    "int_to_text": true,
+    "split_text": false,
+    "strip_prefix": true,
+    "strip_suffix": true,
+    "strip_all_whitespace": true,
+    "rev_": true,
+    "concat_": true,
+    "partition_": true,
+    "assoc_": true,
+    "sort_": false,
+    "distinct_": true,
+    "intersect_set": true,
+    "union_set": true,
+    "unions_set": true,
+    "diff_set": true,
+    "sub_set": true,
+    "eq_set": true,
+    "find_map": true,
+    "find_maps": true,
+    "add_map": true,
+    "adds_map": true,
+    "update_map": true,
+    "fresh_typeId": true,
+    "bitstr_to_int": true,
+    "int_to_bitstr": true,
+    "bits_to_int_unsigned": true,
+    "bits_to_int_signed": true,
+    "int_to_bits_unsigned": false,
+    "int_to_bits_signed": false,
+    "pow2": true,
+    "shl": true,
+    "shr": true,
+    "shr_arith": true,
+    "bneg": true,
+    "band": true,
+    "bxor": true,
+    "bor": true,
+    "bitacc": true,
+    "bitacc_replace": true,
+    "init_objectState": true,
+    "init_archState": true,
+    "eval_extern_function_call": true,
+    "eval_extern_method_call": true
+  }
+}

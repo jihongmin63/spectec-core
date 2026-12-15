@@ -1,0 +1,134 @@
+COMPILED	104	IL
+REL_ENTER	Audit_run_InstDecl_inst
+RULE_ENTER	Audit_run_InstDecl_inst	
+REL_ENTER	InstDecl_inst
+TARGET_INPUT	0	block
+TARGET_INPUT	1	{
+  path [];
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+TARGET_INPUT	2	{ [] }
+TARGET_INPUT	3	void packet_in < [] > ( [] ) child None ;
+RULE_ENTER	InstDecl_inst	extern
+REL_ENTER	Constructor_inst
+RULE_ENTER	Constructor_inst	non-aliased-none-type
+REL_EXIT	Constructor_inst	true
+REL_ENTER	Constructor_call
+PROJECTION_EQUAL_PREVIOUS	false
+CONSTRUCTOR	1	exits=0	path_length=1	without_PATH=8ae387d3c396ee928ae8889a7763dda3
+CONSTRUCTOR_INPUT	1	0	block
+CONSTRUCTOR_INPUT	1	1	{
+  path [
+    child
+  ];
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+CONSTRUCTOR_INPUT	1	2	{ [] }
+CONSTRUCTOR_INPUT	1	3	control < [] > ( [] ) ( [] ) { [] apply { [] } }
+CONSTRUCTOR_INPUT	1	4	[]
+CONSTRUCTOR_INPUT	1	5	[]
+CONSTRUCTOR_INPUT	1	6	[]
+CONSTRUCTOR_INPUT	1	7	[]
+RULE_ENTER	Constructor_call	externConstructorDef
+RULE_ENTER	Constructor_call	parserConstructorDef
+RULE_ENTER	Constructor_call	controlConstructorDef
+REL_ENTER	Copy_in_inst
+RULE_ENTER	Copy_in_inst	nil
+REL_EXIT	Copy_in_inst	true
+REL_ENTER	Copy_in_inst_default
+RULE_ENTER	Copy_in_inst_default	nil
+REL_EXIT	Copy_in_inst_default	true
+REL_ENTER	ControlLocalDecls_inst
+RULE_ENTER	ControlLocalDecls_inst	nil
+REL_EXIT	ControlLocalDecls_inst	true
+REL_ENTER	Block_inst
+RULE_ENTER	Block_inst	
+REL_ENTER	BlockElementStmtList_inst
+RULE_ENTER	BlockElementStmtList_inst	nil
+REL_EXIT	BlockElementStmtList_inst	true
+REL_EXIT	Block_inst	true
+REL_EXIT	Constructor_call	true
+RULE_ENTER	InstDecl_inst	non-extern
+REL_ENTER	Constructor_inst
+REL_EXIT	Constructor_inst	true
+REL_ENTER	Constructor_call
+PROJECTION_EQUAL_PREVIOUS	true
+CONSTRUCTOR	2	exits=1	path_length=1	without_PATH=8ae387d3c396ee928ae8889a7763dda3
+CONSTRUCTOR_INPUT	2	0	block
+CONSTRUCTOR_INPUT	2	1	{
+  path [
+    child
+  ];
+  global {
+    constructor { [
+        packet_in ( [] ) : control < [] > ( [] ) ( [] ) { [] apply { [] } }
+      ] };
+    type { [] };
+    callable { [] };
+    frame { [] }
+  };
+  block {
+    type { [] };
+    callable { [] };
+    state { [] };
+    frame { [] }
+  };
+  local {
+    type { [] };
+    frames [
+      { [] }
+    ]
+  }
+}
+CONSTRUCTOR_INPUT	2	2	{ [] }
+CONSTRUCTOR_INPUT	2	3	control < [] > ( [] ) ( [] ) { [] apply { [] } }
+CONSTRUCTOR_INPUT	2	4	[]
+CONSTRUCTOR_INPUT	2	5	[]
+CONSTRUCTOR_INPUT	2	6	[]
+CONSTRUCTOR_INPUT	2	7	[]
+REL_EXIT	Constructor_call	true
+REL_EXIT	InstDecl_inst	true
+REL_EXIT	Audit_run_InstDecl_inst	true
+RESULT	RETURNED	
+INPUT_CHECKS	11
+COUNTS	constructor_entries=2	constructor_exits=2	relation_entries=11
+FINGERPRINTS	8ae387d3c396ee928ae8889a7763dda3,8ae387d3c396ee928ae8889a7763dda3
+PATH_LENGTHS	1,1

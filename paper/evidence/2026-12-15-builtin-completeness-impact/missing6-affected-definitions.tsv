@@ -1,0 +1,3 @@
+source_symbol	measurement_symbol	kind	crc_representative	crc_previous_verdict
+$select_action	$select_action	function	$select_action	MAYBE
+$write_bits_from_value	$write_bits_from_value	function	$write_bits_from_value	TIMEOUT

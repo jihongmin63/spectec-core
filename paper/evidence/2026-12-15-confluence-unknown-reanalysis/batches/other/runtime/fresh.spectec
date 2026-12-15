@@ -1,0 +1,4 @@
+;; Observation wrapper only. Original specification is unchanged.
+relation Audit_fresh: |- AUDIT_OK
+rule Audit_fresh: |- AUDIT_OK
+  -- if typeId* = $fresh_typeIds(3)

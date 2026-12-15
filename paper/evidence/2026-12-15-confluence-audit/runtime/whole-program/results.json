@@ -1,0 +1,126 @@
+[
+  {
+    "case": "plain",
+    "mode": "IL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/plain.p4"
+    ],
+    "exit_code": 0,
+    "seconds": 0.20522085530683398,
+    "stdout": "plain-IL.stdout.log",
+    "stderr": "plain-IL.stderr.log"
+  },
+  {
+    "case": "default",
+    "mode": "IL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/default.p4"
+    ],
+    "exit_code": 0,
+    "seconds": 0.21392946410924196,
+    "stdout": "default-IL.stdout.log",
+    "stderr": "default-IL.stderr.log"
+  },
+  {
+    "case": "optional",
+    "mode": "IL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/optional.p4"
+    ],
+    "exit_code": 1,
+    "seconds": 0.21391203394159675,
+    "stdout": "optional-IL.stdout.log",
+    "stderr": "optional-IL.stderr.log"
+  },
+  {
+    "case": "both",
+    "mode": "IL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/both.p4"
+    ],
+    "exit_code": 1,
+    "seconds": 0.22429448133334517,
+    "stdout": "both-IL.stdout.log",
+    "stderr": "both-IL.stderr.log"
+  },
+  {
+    "case": "plain",
+    "mode": "SL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/plain.p4",
+      "--sl"
+    ],
+    "exit_code": 0,
+    "seconds": 0.2529196492396295,
+    "stdout": "plain-SL.stdout.log",
+    "stderr": "plain-SL.stderr.log"
+  },
+  {
+    "case": "default",
+    "mode": "SL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/default.p4",
+      "--sl"
+    ],
+    "exit_code": 0,
+    "seconds": 0.24694729270413518,
+    "stdout": "default-SL.stdout.log",
+    "stderr": "default-SL.stderr.log"
+  },
+  {
+    "case": "optional",
+    "mode": "SL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/optional.p4",
+      "--sl"
+    ],
+    "exit_code": 1,
+    "seconds": 0.24584138672798872,
+    "stdout": "optional-SL.stdout.log",
+    "stderr": "optional-SL.stderr.log"
+  },
+  {
+    "case": "both",
+    "mode": "SL",
+    "command": [
+      "./spectecx",
+      "p4",
+      "typecheck",
+      "-p",
+      "/root/spectec-core/paper/evidence/2026-12-15-confluence-audit/runtime/whole-program/both.p4",
+      "--sl"
+    ],
+    "exit_code": 1,
+    "seconds": 0.24925878271460533,
+    "stdout": "both-SL.stdout.log",
+    "stderr": "both-SL.stderr.log"
+  }
+]

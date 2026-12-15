@@ -7,7 +7,6 @@
 
 \usepackage{tikz}
 \usepackage{pgfplots}
-\usepackage{placeins}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 \usetikzlibrary{arrows.meta,backgrounds,calc,shapes.misc}
@@ -17,7 +16,8 @@
 
 % Keep spare space at the page bottom instead of stretching headings and lists.
 \raggedbottom
-\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+% Allow long displays to continue on the next page instead of leaving a gap.
+\allowdisplaybreaks[4]
 
 \title[Automated Metatheory Verification of SpecTec Specifications]%
 {Automated Metatheory Verification of SpecTec Specifications via Term Rewriting Systems}

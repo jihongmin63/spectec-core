@@ -1,0 +1,15 @@
+{
+  "command": [
+    "latexmk",
+    "-pdf",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-outdir=build",
+    "main.tex"
+  ],
+  "started_at": "2026-12-15T04:32:00.740967+00:00",
+  "state": "finished",
+  "exit_code": 0,
+  "finished_at": "2026-12-15T04:32:08.812021+00:00"
+}

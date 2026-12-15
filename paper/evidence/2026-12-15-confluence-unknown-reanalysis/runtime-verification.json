@@ -1,0 +1,464 @@
+{
+  "ok": true,
+  "observations": 32,
+  "source_counterexamples_claimed": 0,
+  "scope": "Full original rules with observation-only wrappers; map/number signatures dynamically checked, sort wrapper statically elaborated; no selected-clause witness. Fixed-state fresh repeats do not establish bare-input confluence. Expected runtime errors are partiality observations, not FALSE judgments.",
+  "rows": [
+    {
+      "label": "maps-Maps_duplicate-IL",
+      "log": "batches/maps/logs/Maps_duplicate-IL.log",
+      "sha256": "0c750024c14c6ece5192fcd9caabcbde92f309abcabc9452be7965a7173c27cb",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "FUNCTION_RESULT\tSome(int)",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    },
+    {
+      "label": "maps-Maps_duplicate_reversed-IL",
+      "log": "batches/maps/logs/Maps_duplicate_reversed-IL.log",
+      "sha256": "5a16e628d286504a37f948c84d60e66cba8a21a6d5dc4d01660a3d8d0e64758e",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "FUNCTION_RESULT\tSome(bool)",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    },
+    {
+      "label": "fresh-IL-1",
+      "log": "batches/other/runtime/fresh-IL-1.log",
+      "sha256": "8638ab698e8ab05b263985c2a5b3824bc6be7abe654333154b7d315b86f02ca7",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "FRESH__0,",
+        "FRESH__1,",
+        "FRESH__2",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t4"
+      ],
+      "verified": true
+    },
+    {
+      "label": "fresh-IL-2",
+      "log": "batches/other/runtime/fresh-IL-2.log",
+      "sha256": "8638ab698e8ab05b263985c2a5b3824bc6be7abe654333154b7d315b86f02ca7",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "FRESH__0,",
+        "FRESH__1,",
+        "FRESH__2",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t4"
+      ],
+      "verified": true
+    },
+    {
+      "label": "sort-IL",
+      "log": "batches/other/runtime/sort-IL.log",
+      "sha256": "aa5f4c8bdfcd6607b2b79f4d8471802207982433e92193fdda8ccfb8f66bf6fc",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "RESULT\tEVALUATION_ERROR",
+        "builtin $sort_ is declared in the spec but not implemented"
+      ],
+      "verified": true
+    },
+    {
+      "label": "maps-Maps_duplicate-SL",
+      "log": "batches/maps/logs/Maps_duplicate-SL.log",
+      "sha256": "8c3ed6eb7316efea1f3f0d9ffa0162fb2ee0a03bc59870529d254df70677a6ea",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "FUNCTION_RESULT\tSome(int)",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    },
+    {
+      "label": "maps-Maps_duplicate_reversed-SL",
+      "log": "batches/maps/logs/Maps_duplicate_reversed-SL.log",
+      "sha256": "db39d8d5386af61c49880d46a432612e86bb9f837468492484d4e10c7c40cb07",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "FUNCTION_RESULT\tSome(bool)",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    },
+    {
+      "label": "fresh-SL-1",
+      "log": "batches/other/runtime/fresh-SL-1.log",
+      "sha256": "f6d7dd0c55e879d1561d98ba3e254e354275974f258a19c5ad1a770eee5ea848",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "FRESH__0,",
+        "FRESH__1,",
+        "FRESH__2",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t4"
+      ],
+      "verified": true
+    },
+    {
+      "label": "fresh-SL-2",
+      "log": "batches/other/runtime/fresh-SL-2.log",
+      "sha256": "f6d7dd0c55e879d1561d98ba3e254e354275974f258a19c5ad1a770eee5ea848",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "FRESH__0,",
+        "FRESH__1,",
+        "FRESH__2",
+        "RESULT\tRETURNED",
+        "INPUT_CHECKS\t4"
+      ],
+      "verified": true
+    },
+    {
+      "label": "sort-SL",
+      "log": "batches/other/runtime/sort-SL.log",
+      "sha256": "831f408f4ee26c44ab1580ff14a76c208436496dda0b96ed738ffdfa62acb4b3",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "RESULT\tEVALUATION_ERROR",
+        "builtin $sort_ is declared in the spec but not implemented"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-sat_s0-IL",
+      "log": "batches/numeric/edge-logs/sat_s0-IL.log",
+      "sha256": "7d23bf369049d7ccdc0f166022664d8889e8d0ae693d2d982be82eeecbc0afb1",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-sat_s0-SL",
+      "log": "batches/numeric/edge-logs/sat_s0-SL.log",
+      "sha256": "1563fddad862191ac97302ef9b0bfc0c54db888363ae4a5be7c4f3aec09d6d00",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-sat_w0-IL",
+      "log": "batches/numeric/edge-logs/sat_w0-IL.log",
+      "sha256": "224fa9bdbc02c13f8f3fc862adf48240b318510963a7d70d23d8d539b1b26297",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-sat_w0-SL",
+      "log": "batches/numeric/edge-logs/sat_w0-SL.log",
+      "sha256": "489be25f4aa5d24952560f3f005d5808029951cea007ebdd4a0f6eb286abc28a",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-satminus_s0-IL",
+      "log": "batches/numeric/edge-logs/satminus_s0-IL.log",
+      "sha256": "7d23bf369049d7ccdc0f166022664d8889e8d0ae693d2d982be82eeecbc0afb1",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-satminus_s0-SL",
+      "log": "batches/numeric/edge-logs/satminus_s0-SL.log",
+      "sha256": "1563fddad862191ac97302ef9b0bfc0c54db888363ae4a5be7c4f3aec09d6d00",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-nat_negative-IL",
+      "log": "batches/numeric/edge-logs/nat_negative-IL.log",
+      "sha256": "b42416b3cede221ad0f688347a287104d293f14ffe7a59d198947ae5e2d5a5f0",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\tNone"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-nat_negative-SL",
+      "log": "batches/numeric/edge-logs/nat_negative-SL.log",
+      "sha256": "607e315e2d45db5a1a21170ca6d34c9ff1cdfec25d98710073a61caec64bbb14",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\tNone"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-nat_s0-IL",
+      "log": "batches/numeric/edge-logs/nat_s0-IL.log",
+      "sha256": "ef296d21fb79c5a6d36fb07cc3028ea2816fad3c4e81856577d900ce70de53f3",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\tSome(0)"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-nat_s0-SL",
+      "log": "batches/numeric/edge-logs/nat_s0-SL.log",
+      "sha256": "42c78482cfe2bfe8a56c992550dc2f926f8047ac06f934660717e4c7b488c7ce",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\tSome(0)"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_zero-IL",
+      "log": "batches/numeric/edge-logs/div_zero-IL.log",
+      "sha256": "aa9bac54c1c52d6b37527dcf437ce1c6fd5d23ff3597d379f80bf55184cadd82",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_zero-SL",
+      "log": "batches/numeric/edge-logs/div_zero-SL.log",
+      "sha256": "3fa2633900dd352db24e8058ed61c96ea2b825f4c31dc62cb7c05f725405a643",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_nonexact-IL",
+      "log": "batches/numeric/edge-logs/div_nonexact-IL.log",
+      "sha256": "28639e79f7b20401e45edad657b3ab0f879c842d7d331860d5fe1e26b1e18cf8",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_nonexact-SL",
+      "log": "batches/numeric/edge-logs/div_nonexact-SL.log",
+      "sha256": "e80102a41a73e7b8ac7b1b83b6544caad585a1e9f3f09e081cd5c916fa0d5563",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "HARNESS_ERROR",
+        "Assertion failed"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_exact-IL",
+      "log": "batches/numeric/edge-logs/div_exact-IL.log",
+      "sha256": "67c90284aeb2ff00eec58934a3ffa36fbe3142d7c6a6872ec5ffa23680b94723",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\td 2"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-div_exact-SL",
+      "log": "batches/numeric/edge-logs/div_exact-SL.log",
+      "sha256": "1c60d429ef6d38c4b865fc6fc806c82ec3777d206ab90e7a0a7285f31c712a9e",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED",
+        "FUNCTION_RESULT\td 2"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-write_s0-IL",
+      "log": "batches/numeric/edge-logs/write_s0-IL.log",
+      "sha256": "04db6f6b09379bc4b6d1ebc923dab695c3d82b4453ffe61754b57ee92fbf6058",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tEVALUATION_ERROR",
+        "bits_to_int_signed: empty bit list"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-write_s0-SL",
+      "log": "batches/numeric/edge-logs/write_s0-SL.log",
+      "sha256": "3b9377480b38c2c16761a0c85773bf2ac3432b9a168907bcaeba74b44cbe2173",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tEVALUATION_ERROR",
+        "bits_to_int_signed: empty bit list"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-write_w0-IL",
+      "log": "batches/numeric/edge-logs/write_w0-IL.log",
+      "sha256": "96237c56ae38e1d53b66e527dd6971468f31619a0d2e7c0559e8bc7159446298",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED"
+      ],
+      "verified": true
+    },
+    {
+      "label": "numeric-write_w0-SL",
+      "log": "batches/numeric/edge-logs/write_w0-SL.log",
+      "sha256": "6509edb2b0cee9aa6254ce1517007d3483452cc9b1cef132d72173052839c25e",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tRETURNED"
+      ],
+      "verified": true
+    },
+    {
+      "label": "priority-typed-IL",
+      "log": "batches/numeric/review-probe-attempts/priority-typed-IL.log",
+      "sha256": "1a6b80d4f37060f8d801cba5a24ee8aeda843775b78daf2457d6bcdabed4777b",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tEVALUATION_ERROR",
+        "invocation of function $get_tableEntryPriority",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    },
+    {
+      "label": "priority-typed-SL",
+      "log": "batches/numeric/review-probe-attempts/priority-typed-SL.log",
+      "sha256": "01b7397294c83039c3913bd911f0d2ec74ba99cf3e35339a0ef4010ad8844f92",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_observations": [
+        "clauses=all",
+        "INPUT_TYPECHECK\tOK",
+        "RESULT\tEVALUATION_ERROR",
+        "error: function was not matched",
+        "INPUT_CHECKS\t1"
+      ],
+      "verified": true
+    }
+  ]
+}

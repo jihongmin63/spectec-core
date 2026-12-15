@@ -1,0 +1,272 @@
+[
+  {
+    "representative": "$find_action",
+    "verdict": "TRUE",
+    "reason": "One source clause reduces to finite $find_action' traversal. Its ground list head tests are exclusive and recursive calls shorten the tail; each feasible reduction joins at the same first match or eps.",
+    "dependencies": [
+      "finite ground action list",
+      "constructor-disjoint exact-name equality",
+      "$find_action' length-induction normalization"
+    ],
+    "integration_reason": "C03: remove nonexistent map/unique-key dependency; retain TRUE for closed ground source calls.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:156",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:159",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:161",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:163",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:167"
+    ]
+  },
+  {
+    "representative": "$find_action_prime",
+    "verdict": "TRUE",
+    "reason": "Empty, matching-head, and unequal-head source cases are disjoint. The unequal-head call consumes one list cell, so finite normalization returns the fixed first match or eps.",
+    "dependencies": [
+      "finite ground action list",
+      "exact-name equality is deterministic",
+      "induction on action-list length"
+    ],
+    "integration_reason": "C03: replace copied map dependencies with list recursion proof; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:157",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:161",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:163",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:167",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:170"
+    ]
+  },
+  {
+    "representative": "$find_callableDef_non_overloaded_t",
+    "verdict": "TRUE",
+    "reason": "Qualified/bare constructors separate the outer cases. BLOCK pair-result and eps-result premises use the same terminating source $find_non_overloaded call and are disjoint; LOCAL and fallback descend at most two layers. Finite filtering and the outer singleton/otherwise split normalize to a unique pair or eps even when several same-name entries exist.",
+    "dependencies": [
+      "finite ground callable environment representation",
+      "source $find_non_overloadeds tail recursion",
+      "source $find_non_overloaded singleton/otherwise partition",
+      "disjoint pair versus eps optional results"
+    ],
+    "integration_reason": "C03: remove $find_map/$find_maps and unique-key assumptions; document the actual source helper closure; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:464",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:466",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:468",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:472",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:476",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:356",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:361",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:366",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:367",
+      "spectec/specs/p4/4-p4-ir/4.2-ir-call-overload.spectec:373"
+    ]
+  },
+  {
+    "representative": "$join_tableEntryState",
+    "verdict": "TRUE",
+    "reason": "The three source heads are distinct constructor pairs and all right-hand sides are ground subterms or constructors. Each applicable call normalizes in one step; the uncovered LPM/LPM input cannot fork.",
+    "dependencies": [
+      "distinct NON_LPM and LPM constructors",
+      "ground constructor fields"
+    ],
+    "integration_reason": "C03: remove nat-conversion, $ite, and recursive-setter dependencies; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:289",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:291",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:292",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:293"
+    ]
+  },
+  {
+    "representative": "$set_priority_of_tableEntryIR",
+    "verdict": "TRUE",
+    "reason": "The sole clause decomposes a ground table entry and reconstructs it with D n. No helper call or recursion occurs; the defined reduction is a single joinable constructor step.",
+    "dependencies": [
+      "unique decomposition of ground table-entry constructor",
+      "D n is constructor syntax"
+    ],
+    "integration_reason": "C03: remove nat-conversion and recursive-setter dependencies; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:276",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:277",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:280",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:282"
+    ]
+  },
+  {
+    "representative": "$tableEntry_lpm_prefix",
+    "verdict": "TRUE",
+    "reason": "The sole clause delegates to $tableEntry_lpm_prefix' with zero accumulator. Its finite width-decreasing normal form is unique for every applicable ground bit-string input.",
+    "dependencies": [
+      "source $tableEntry_lpm_prefix' width-induction normalization",
+      "ground natural arithmetic on defined operands"
+    ],
+    "integration_reason": "C03: replace unrelated nat-conversion/$ite/priority dependencies with actual prime-helper closure; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:295",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:298",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:299",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:300",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:307"
+    ]
+  },
+  {
+    "representative": "$tableEntry_lpm_prefix_prime",
+    "verdict": "TRUE",
+    "reason": "Zero width and positive-width odd/even branches are exclusive; the even branch additionally requires zero accumulator. Positive-width recursive calls decrease natural width by one, so all defined ground reductions normalize and join by width induction.",
+    "dependencies": [
+      "finite ground natural width",
+      "deterministic ground parity, division, subtraction, addition",
+      "induction on bit-string width"
+    ],
+    "integration_reason": "C03: remove unrelated nat-conversion/$ite/priority dependencies; retain TRUE on defined closed calls.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:299",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:300",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:302",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:303",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:304",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:305",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:307",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:309",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:310",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:311",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:312"
+    ]
+  },
+  {
+    "representative": "$bin_eq",
+    "verdict": "TRUE",
+    "reason": "Constructor/length guards separate the applicable value cases. Recursive comparisons use proper subvalues and source $forall_ consumes finite Boolean lists; ground equality and Boolean operations are fixed. Every applicable closed ground call therefore normalizes and joins.",
+    "dependencies": [
+      "ground declared value constructors",
+      "induction on compared value size",
+      "source $forall_ length-induction normalization",
+      "deterministic primitive equality and Boolean operations"
+    ],
+    "integration_reason": "C03: remove conversion-builtin dependency; retain TRUE for defined closed ground source calls, without claiming totality.",
+    "source_refs": [
+      "spectec/specs/p4/3-operations/3-operations.spectec:390",
+      "spectec/specs/p4/3-operations/3-operations.spectec:395",
+      "spectec/specs/p4/3-operations/3-operations.spectec:401",
+      "spectec/specs/p4/3-operations/3-operations.spectec:409",
+      "spectec/specs/p4/3-operations/3-operations.spectec:412",
+      "spectec/specs/p4/3-operations/3-operations.spectec:415",
+      "spectec/specs/p4/3-operations/3-operations.spectec:418",
+      "spectec/specs/p4/3-operations/3-operations.spectec:421",
+      "spectec/specs/p4/3-operations/3-operations.spectec:424",
+      "spectec/specs/p4/3-operations/3-operations.spectec:427",
+      "spectec/specs/p4/3-operations/3-operations.spectec:440",
+      "spectec/specs/p4/3-operations/3-operations.spectec:449",
+      "spectec/specs/p4/3-operations/3-operations.spectec:458",
+      "spectec/specs/p4/3-operations/3-operations.spectec:467",
+      "spectec/specs/p4/3-operations/3-operations.spectec:469",
+      "spectec/specs/p4/3-operations/3-operations.spectec:473",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:170",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:173",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:174"
+    ]
+  },
+  {
+    "representative": "$bin_ne",
+    "verdict": "TRUE",
+    "reason": "Its sole source clause negates $bin_eq on the same values. The $bin_eq structural normalization proof and deterministic Boolean negation close every defined ground reduction.",
+    "dependencies": [
+      "source $bin_eq structural normalization",
+      "deterministic Boolean negation"
+    ],
+    "integration_reason": "C03: replace conversion-builtin dependency with $bin_eq closure; retain TRUE on defined closed calls.",
+    "source_refs": [
+      "spectec/specs/p4/3-operations/3-operations.spectec:479",
+      "spectec/specs/p4/3-operations/3-operations.spectec:484",
+      "spectec/specs/p4/3-operations/3-operations.spectec:390",
+      "spectec/specs/p4/3-operations/3-operations.spectec:395",
+      "spectec/specs/p4/3-operations/3-operations.spectec:409",
+      "spectec/specs/p4/3-operations/3-operations.spectec:412",
+      "spectec/specs/p4/3-operations/3-operations.spectec:440",
+      "spectec/specs/p4/3-operations/3-operations.spectec:473",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:173",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:174"
+    ]
+  },
+  {
+    "representative": "$init_",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero source clauses are disjoint. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique constructed list of predecessor naturals.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "constructor list assembly"
+    ],
+    "integration_reason": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:176",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:178",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:179",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:180",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:181"
+    ]
+  },
+  {
+    "representative": "$repeat__strict",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for strict elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "ground element parameter"
+    ],
+    "integration_reason": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:183",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:185",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:186",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:187",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:188"
+    ]
+  },
+  {
+    "representative": "$repeat__value",
+    "verdict": "TRUE",
+    "reason": "Zero and nonzero generic $repeat_<X> clauses are disjoint for value elements. The nonzero premise fixes n-1 and the recursive call consumes that smaller natural; induction on n gives a finite unique list of copies.",
+    "dependencies": [
+      "finite ground natural n",
+      "deterministic natural subtraction",
+      "induction on decreasing natural argument",
+      "ground element parameter"
+    ],
+    "integration_reason": "C03: correct stale list-tail measure to decreasing natural argument; retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:183",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:185",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:186",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:187",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:188"
+    ]
+  },
+  {
+    "representative": "$empty_typingContext",
+    "verdict": "TRUE",
+    "reason": "Its only nullary source clause builds fixed GLOBAL, BLOCK, and LOCAL records. Four one-rule empty-environment constructors each reduce to source $empty_map = {eps}; this acyclic finite call graph joins at one TC term.",
+    "dependencies": [
+      "source $empty_map literal-empty-set rule",
+      "source $empty_constructorTypeDefEnv/$empty_typeDefEnv/$empty_callableTypeDefEnv/$empty_typeFrame one-rule constructors",
+      "fixed record construction"
+    ],
+    "integration_reason": "C04: explicitly retract the broad cross-review map-dependency flag; $empty_map is source-defined, not builtin. Retain TRUE.",
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:80",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:83",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:84",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:89",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:94",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:98",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:13",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:20",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:27",
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:34",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:257",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ]
+  }
+]

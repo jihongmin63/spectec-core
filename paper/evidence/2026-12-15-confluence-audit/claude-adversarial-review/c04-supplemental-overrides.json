@@ -1,0 +1,61 @@
+[
+  {
+    "representative": "$empty_callableTypeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:27",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ]
+  },
+  {
+    "representative": "$empty_constructorTypeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:34",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ]
+  },
+  {
+    "representative": "$empty_tableContext",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source rule constructs fixed KEYS/ACTIONS empty lists, PRIORITIES/ENTRIES records, and MODE NONE. Its two premise records contain only fixed literals; the finite acyclic construction yields the same normal form in every evaluation order, with no helper or builtin call.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:51"
+    ]
+  },
+  {
+    "representative": "$empty_typeDefEnv",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:20",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ]
+  },
+  {
+    "representative": "$empty_typeFrame",
+    "verdict": "TRUE",
+    "reason": "The sole nullary source clause calls source $empty_map at a fixed type specialization. That helper has one nonrecursive rule returning the literal empty pair set; the two-step acyclic reduction has one normal form and calls no builtin.",
+    "dependencies": [
+      "Finite fixed source construction; no builtin dependency."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.01-static-env.spectec:13",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:259"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "review_executed": false,
+  "state": "awaiting_external_transfer_approval",
+  "findings": null,
+  "dispositions": null,
+  "note": "No Claude findings exist yet; null is not a completed review with zero findings."
+}

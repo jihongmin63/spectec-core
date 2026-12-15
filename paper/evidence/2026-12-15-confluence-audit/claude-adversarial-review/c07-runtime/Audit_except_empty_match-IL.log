@@ -1,0 +1,10 @@
+CONFIG	mode=IL	clauses=all	determinism=true
+RESULT	EVALUATION_ERROR
+error: updating a character requires a single-character text, but got 
+  --> /root/spectec-core/spectec/specs/p4/0-aux/0.0-stdlib.spectec:89:54
+   |
+89 |   -- if t_replaced = $ite<text>(t[n] = t_old, t, t[ [n] = t_new ])
+   |                                                      ^
+   |
+   | source: il-interp
+INPUT_CHECKS	0

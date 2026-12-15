@@ -1,0 +1,86 @@
+--- before-current-task
++++ after-current-task
+@@ -397,6 +397,83 @@
+ % SOURCE: evidence/2026-12-14-source-termination-audit/bug-assessment/README.md
+ % and runtime/whole-program/results.json.
+ 
++We separately audit confluence for the 398 definitions with a CRC
++\texttt{YES} or \texttt{MAYBE}, covering 394 distinct checking groups.
++The 470 definitions with only time or memory limits are outside this audit.
++Table~\ref{tab:confluence-source-audit} distinguishes the checker outcome
++from the source judgment: \texttt{TRUE} is supported by a source argument,
++\texttt{FALSE} by a nonjoinable same-input witness, and \texttt{UNKNOWN}
++means that neither has been established.
++These judgments concern closed source calls on finite ground values of
++the declared SpecTec input types, including their premises and helper
++calls; they do not assert totality or global confluence of the generated CTRSs.
++We reviewed clause overlaps, feasible premises, and branch joinability,
++then subjected the table and selected evidence to an adversarial Claude
++review and addressed its nine findings through local checks.
++The resulting arguments and interpreter traces are not machine-checked
++proof certificates.
++% SOURCE: evidence/2026-12-15-confluence-audit/{summary,results,verification}.json;
++% claude-adversarial-review/{coverage,findings}.json and dispositions.md.
++
++\begin{table}[htbp]
++  \centering
++  \small
++  \caption{CRC outcomes against the source-call confluence audit.
++    \texttt{UNKNOWN} is an unresolved audit judgment, not nonconfluence.}
++  \label{tab:confluence-source-audit}
++  \begin{tabular}{@{}lrrr@{}}
++    \toprule
++    CRC outcome & \texttt{TRUE} & \texttt{FALSE} & \texttt{UNKNOWN} \\
++    \midrule
++    \texttt{YES} & 275 & 0 & 27 \\
++    \texttt{MAYBE} & 42 & 1 & 53 \\
++    \midrule
++    Total & 317 & 1 & 80 \\
++    \bottomrule
++  \end{tabular}
++\end{table}
++
++The 80 unresolved judgments include unproved contracts for map and
++numeric helpers, hidden state in fresh-name generation, and tie ordering
++in priority selection.
++They are not 80 detected defects.
++In particular, the 27 unresolved \texttt{YES} cases are not established
++false positives: CRC success checks critical pairs, whereas this audit
++must also discharge the source-call domain and helper dependencies.
++Likewise, the 53 unresolved \texttt{MAYBE} cases are not negative assertions.
++
++The single \texttt{FALSE} is \texttt{\$partition\_parameterListIR}.
++Let \(p=\texttt{\_EMPTY IN BOOL "x" eps}\).
++The declared-type input \(([p],[\texttt{"x"}],[\texttt{"x"}])\) enables
++both the default and optional clauses, producing
++\((\epsilon,[p],\epsilon)\) and \((\epsilon,\epsilon,[p])\), respectively.
++These are distinct constructor normal forms and cannot join.
++Both original IL and SL interpreters detect the overlap with determinism
++checking enabled.
++Since ordinary execution selects the first successful clause, we observe
++each result by retaining the base clause and one chosen original clause
++in memory, without changing its pattern, premises, or body.
++The full-rule overlap checks and the selected-clause observations together
++support the two source derivations; the latter are not two unrestricted
++whole-spec executions.
++% SOURCE: evidence/2026-12-15-confluence-audit/runtime/README.md,
++% verification.json, partition.spectec, and recheck-20261215T042403Z/verification.json.
++
++This overlap was previously reported upstream by KunJeong.\footnote{\url{https://github.com/kaist-plrg/p4-spectec/issues/480}}
++The present audit reproduces it in the evaluated specification.
++It is a counterexample on raw helper inputs, not an established defect
++reachable from a type-checked P4 program.
++The normal caller derives the two name lists from parameter properties;
++parameter well-formedness rejects a default initializer together with
++\texttt{@optional}, and parameter insertion rejects duplicate names.
++Whole-program extern tests in both interpreters accept the separate
++properties and distinct names, but reject the conflicting properties and
++duplicate names.
++These checks support the intended caller invariant without proving its
++preservation along every P4 path.
++% SOURCE: evidence/2026-12-15-confluence-audit/runtime/whole-program/extern-results.json;
++% claude-adversarial-review/c06-runtime/results.json and paper-update/issue-480.json.
++
+ Earlier analyses identified two nontermination mechanisms and one clause
+ overlap that are corrected in the evaluated specification.
+ % SOURCE: paper/evidence/2026-12-06-termination-diagnosis/historical-*.

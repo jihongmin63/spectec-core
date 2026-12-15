@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "builtin_declarations": 50,
+  "interpreter_registered": 44,
+  "interpreter_missing": [
+    "int_to_bits_signed",
+    "int_to_bits_unsigned",
+    "min_int",
+    "sort_",
+    "split_text",
+    "sum_int"
+  ],
+  "analysis_no_rule_count": 15,
+  "impact_scenarios": [
+    {
+      "scenario": "missing-interpreter-6-union.json",
+      "definitions": 2,
+      "kinds": {
+        "function": 2
+      },
+      "current_crc_groups": 2
+    },
+    {
+      "scenario": "missing-analysis-rules-15-union.json",
+      "definitions": 47,
+      "kinds": {
+        "function": 9,
+        "relation": 38
+      },
+      "current_crc_groups": 15
+    }
+  ],
+  "preserved_start_files": 4731,
+  "changed_preexisting_files": [],
+  "frozen_select_action_slice_hash_verified": true,
+  "report_links_resolve": true
+}

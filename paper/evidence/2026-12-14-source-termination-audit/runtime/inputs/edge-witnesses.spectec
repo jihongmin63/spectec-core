@@ -1,0 +1,61 @@
+;; Additional bounded runtime witnesses. Append after witnesses.spectec.
+
+dec $audit_edge_eval_context : evalContext
+def $audit_edge_eval_context =
+  { GLOBAL IC.GLOBAL, BLOCK IC.BLOCK, LOCAL IC.LOCAL }
+  -- if IC = $audit_recursive_context
+
+dec $audit_edge_arch : arch
+def $audit_edge_arch =
+  { STATE $init_archState, STORE $empty_store }
+
+dec $audit_edge_packet_target : constructorTargetIR
+def $audit_edge_packet_target = (_BARE "packet_in") `< eps `>
+
+dec $audit_edge_packet_child : instantiationIR
+def $audit_edge_packet_child =
+  _EMPTY VOID $audit_edge_packet_target `( eps `) "again" eps ';'
+
+dec $audit_edge_packet_control : constructorDef
+def $audit_edge_packet_control =
+  CONTROL `< eps `> `( eps `) `( eps `)
+    `{ ($audit_edge_packet_child :: eps) APPLY $audit_empty_block `}
+
+dec $audit_edge_packet_context_i : instContext
+def $audit_edge_packet_context_i =
+  $add_constructorDef_i($empty_instContext, "packet_in" `( eps `),
+                        $audit_edge_packet_control)
+
+dec $audit_edge_packet_context_e : evalContext
+def $audit_edge_packet_context_e =
+  { GLOBAL IC.GLOBAL, BLOCK IC.BLOCK, LOCAL IC.LOCAL }
+  -- if IC = $audit_edge_packet_context_i
+
+dec $audit_edge_packet_state : objectState
+def $audit_edge_packet_state = $init_objectState("packet_in", eps, eps, eps)
+
+dec $audit_edge_switch_case : switchCaseIR
+def $audit_edge_switch_case = DEFAULT ':' $audit_application_block
+
+relation Audit_run_Extern_init: |- AUDIT_OK
+rule Audit_run_Extern_init: |- AUDIT_OK
+  -- Extern_init: $audit_edge_eval_context $audit_edge_arch
+                  |- "C" "child" : ARCH_1
+
+relation Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+rule Audit_run_EBPF_init_packet_in: |- AUDIT_OK
+  -- EBPF_init_packet_in:
+      $audit_edge_packet_context_e $audit_edge_arch
+      |- $audit_edge_packet_state : EC_1 ARCH_1
+
+relation Audit_run_SwitchCase_inst: |- AUDIT_OK
+rule Audit_run_SwitchCase_inst: |- AUDIT_OK
+  -- SwitchCase_inst:
+      LOCAL $audit_recursive_context $empty_store
+      |- $audit_edge_switch_case : STO_1 switchCaseIR_1
+
+relation Audit_run_SwitchCases_inst: |- AUDIT_OK
+rule Audit_run_SwitchCases_inst: |- AUDIT_OK
+  -- SwitchCases_inst:
+      LOCAL $audit_recursive_context $empty_store
+      |- ($audit_edge_switch_case :: eps) : STO_1 switchCaseIR_1*

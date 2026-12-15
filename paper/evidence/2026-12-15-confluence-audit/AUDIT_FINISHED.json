@@ -1,0 +1,7 @@
+{
+  "completed_at": "2026-12-15T04:20:50.488264+00:00",
+  "verification_sha256": "5a150f109a7954aa63227ffefb2485d9ae29a89ad5bd3ae161dca6aa85f04c97",
+  "summary_sha256": "42e555d087966c9e582fc6b4b4178d6ca9ae2217ed2b04bd443320b8e8d1a463",
+  "findings_sha256": "d4b9534a4a501895b73011fc078892aa007f29e6eee8efc57c9f55a3a5e1eafc",
+  "note": "Workflow and evidence-integrity completion; UNKNOWN verdicts and stated semantic scope remain."
+}

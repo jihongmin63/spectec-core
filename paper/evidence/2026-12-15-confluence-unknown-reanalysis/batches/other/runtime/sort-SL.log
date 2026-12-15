@@ -1,0 +1,10 @@
+CONFIG	mode=SL	clauses=all	determinism=false
+RESULT	EVALUATION_ERROR
+error: builtin $sort_ is declared in the spec but not implemented
+  --> paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/sort.spectec:4:20
+  |
+4 |   -- if (n, i)* = $sort_<int>((1, 20) :: (1, 10) :: eps)
+  |                    ^^^^^^
+  |
+  | source: sl-interp
+INPUT_CHECKS	0

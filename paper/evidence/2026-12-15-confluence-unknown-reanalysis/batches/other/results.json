@@ -1,0 +1,287 @@
+[
+  {
+    "representative": "$eBPF_setup_headers_argument",
+    "verdict": "TRUE",
+    "proof": "One source clause. The fixed ARCH.STORE lookup, PACKAGE projection, fixed theta lookup, and argument constructor are single-valued on every finite ground input, including duplicate-key raw maps after deterministic VMap.of_list conversion. A missing/wrong main or missing H blocks the only clause.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/9-arch/9.B-ebpf.spectec:70",
+      "spectec/specs/p4/8-dynamic/8.01.2-eval-arch.spectec:32",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:45"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "deterministic PACKAGE and theta constructor projections"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN depended on an unproved raw-map uniqueness invariant. The original interpreter instead gives every fixed raw pair list a deterministic last-wins VMap conversion, even with repeated keys; no uniqueness invariant is needed for source-call functionality.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "$fresh_typeIds",
+    "verdict": "UNKNOWN",
+    "proof": "The zero and positive nat clauses are disjoint. With a fixed initial provider counter and original interpreter cons scheduling, induction gives one list: head fresh call precedes recursive tail. This conditional operational theorem does not settle bare source-call confluence under a hidden state not named in the declared signature.",
+    "remaining_obligations": [
+      "Define whether source-call paths compare configurations carrying the same fresh-provider state and whether interpreter head-before-tail order is normative for RHS reductions; alternatively explicitly authorize a state-explicit theorem. Do not identify different initial counters or alpha-renamed outputs."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/2-static-runtime/2.0-domain.spectec:49",
+      "spectec/specs/p4/2-static-runtime/2.0-domain.spectec:54",
+      "spectec/targets/p4/builtins/fresh.ml:9",
+      "spectec/targets/p4/p4.ml:76",
+      "spectec/lib/interp/runtime/expression.ml:481",
+      "spectec/lib/interp/runtime/cache.ml:45"
+    ],
+    "dependencies": [
+      "hidden fresh-ID provider state",
+      "original RHS evaluation scheduling",
+      "no implicit alpha-equivalence quotient"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN cited output changes with hidden counter. Different counter starts are not a same-input witness. Same-state head-before-tail evaluation is deterministic; the exact bare source-call state/scheduling contract remains unapproved and unresolved.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "$get_tableEntryPriority",
+    "verdict": "TRUE",
+    "proof": "Absent and PRIORITY constructors are disjoint. The present branch calls terminating, single-valued $nat_of_integerValue, including signed bit-string conversion and otherwise fallback. The original metavariable declaration is n:nat (0-aux/0.0-stdlib.spectec:9), so negative conversion yielding eps cannot bind n, despite the getter return sort nat?; this blocks its sole present-priority clause without a competing result.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:82",
+      "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec:33",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed $bitstr_to_int closure unresolved. The original numeric builtin terminates with a unique integer for every finite width and payload; otherwise is exclusive and deterministic.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "$resolve_constraint",
+    "verdict": "TRUE",
+    "proof": "Induction on finite constraint entries. Empty returns empty. KNOWN and UNKNOWN/LAX heads are disjoint; each successful case has one head result and recurses on the strict tail. Fixed raw strictness map converts deterministically before lookup; STRICT/absent only blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.15.2-typing-call-inference.spectec:297",
+      "spectec/lib/interp/builtins/arg.ml:100",
+      "spectec/targets/p4/builtins/maps.ml:45"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "structural recursion on constraint entries"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN required duplicate-key map normalization. Original Arg.map/VMap.of_list has one ordered last-wins result for each fixed raw pair list, so the lookup dependency closes for source calls.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "$select_action",
+    "verdict": "UNKNOWN",
+    "proof": "The zero, singleton, and multiple-match cases are separated by list length, and multiple-match branches by largest-wins Boolean. Filtering raw custom-property lists is deterministic: zero matches yields true, one Boolean _VALUE match yields its Boolean, and multiple or malformed matches block both branches. The remaining multiple-match result depends on declared builtin $sort_, whose equal-key tie ordering is unspecified and whose implementation is absent from the P4 target.",
+    "remaining_obligations": [
+      "Establish original $sort_<tableActionReferenceIR> semantics for all finite typed pair lists, including equal-priority tie order and partial/stuck behavior; then prove all multiple-match paths join or provide an original same-input IL/SL nonjoinable witness."
+    ],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:202",
+      "spectec/specs/p4/8-dynamic/8.09.1-eval-control-table.spectec:226",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:210"
+    ],
+    "dependencies": [
+      "sort builtin totality and tie-order contract"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN correctly identified equal-priority tie order as unspecified. Fresh inspection closes $largest_priority_wins for all raw custom-property lists, but finds no registered P4 sort builtin; missing implementation is not a vacuous confluence proof.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "$set_priorities_of_tableEntryListIR",
+    "verdict": "TRUE",
+    "proof": "MODE NONE/LPM/PRI splits the outer cases. PRI empty, all-absent cons, and explicit-head cons are disjoint. Fixed projections, list iterations, arithmetic, $ite, priority constructor, and numeric conversion give a unique result or uniformly block. The primed helper is single-valued by strict-tail induction.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:176",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:189",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:246",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "primed helper strict-tail induction",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed literal conversion unresolved. The original $bitstr_to_int implementation supplies deterministic terminating conversion; an eps nat result blocks rather than competes.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "$set_priorities_of_tableEntryListIR_prime",
+    "verdict": "TRUE",
+    "proof": "Induct on finite entry-list length. Empty is fixed; absent and explicit-priority cons heads are disjoint. Each computes a fixed next priority or blocks, rewrites the head with one rule, then recurses on a strict tail.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:246",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:248",
+      "spectec/specs/p4/5-typing/5.02.2-typing-table-context.spectec:263",
+      "spectec/targets/p4/builtins/numerics.ml:49",
+      "spectec/specs/p4/0-aux/0.0-stdlib.spectec:9"
+    ],
+    "dependencies": [
+      "numeric conversion/otherwise source-functionality lemma",
+      "strict-tail induction",
+      "original n:nat metavariable binding"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior UNKNOWN left signed literal conversion unresolved. The original terminating signed conversion and exclusive otherwise branch close this source-call dependency.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "ActionDecl_inst",
+    "verdict": "TRUE",
+    "proof": "The one ACTION rule computes one callable ID via fixed parameter projections. GLOBAL/BLOCK non-overload insertion cases are disjoint; name collision or unavailable cursor blocks, otherwise the original map update is single-valued even for raw duplicate keys.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:246",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:202",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:196",
+      "spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration rejected a TRUE proof because map/context helper closure was unproved for raw maps. Fixed-list Arg.map/VMap.of_list and deterministic raw-domain guard close it for original source calls.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "ConstDecl_eval",
+    "verdict": "TRUE",
+    "proof": "One relation rule. Cursor/name-prefix $add_var_e cases are disjoint and each applies one deterministic original map update; unavailable local frame blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/8-dynamic/8.02-evaluation-relation.spectec:328",
+      "spectec/specs/p4/8-dynamic/8.07-eval-declaration.spectec:44",
+      "spectec/specs/p4/8-dynamic/8.01.1-eval-context.spectec:85"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left raw-map helper closure unproved. Original Arg.map parses the fixed list and VMap.add has one result, including duplicate-key inputs.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "ConstDecl_inst",
+    "verdict": "TRUE",
+    "proof": "One relation rule. GLOBAL/BLOCK/LOCAL $add_var_i branches are disjoint; fixed raw-domain membership either permits one deterministic map insert or blocks. Empty LOCAL frames block the only eligible branch.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:224",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:11",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:116"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "deterministic raw dom_map/in_set guard"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left map/context helper closure unproved. Raw-domain projection and canonicalized map update are each deterministic for a fixed input.",
+    "tool_result": "MAYBE"
+  },
+  {
+    "representative": "ExternMethod_inst",
+    "verdict": "TRUE",
+    "proof": "ABSTRACT and non-ABSTRACT prototype constructors separate its two rules. Each derives one callable ID and fixed method definition, then inserts in BLOCK with a single duplicate-key guard and map update.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:81",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:11",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:24",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left raw-map insertion closure unproved; original ordered-pair parsing and VMap.add provide it for each fixed input.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "ExternMethods_inst",
+    "verdict": "TRUE",
+    "proof": "Nil and cons are disjoint. Induct on list length: the head has one result or fails by ExternMethod_inst, and the tail is invoked only with that fixed resulting context and a strictly shorter list.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:85",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:45",
+      "spectec/specs/p4/7-instantiation/7.08-inst-extern-method.spectec:48"
+    ],
+    "dependencies": [
+      "ExternMethod_inst source-call result",
+      "strict-tail list induction"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration inherited unresolved map closure from ExternMethod_inst. That dependency is now closed under original ordered raw-map conversion.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "FuncDecl_inst",
+    "verdict": "TRUE",
+    "proof": "One relation rule. Parameter ID projection, type-parameter concatenation, fixed definition construction, and guarded GLOBAL/BLOCK overload insertion each have one result or fixed failure.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/7-instantiation/7.03-inst-relation.spectec:239",
+      "spectec/specs/p4/7-instantiation/7.07-inst-declaration.spectec:178",
+      "spectec/specs/p4/7-instantiation/7.02-inst-context.spectec:181",
+      "spectec/specs/p4/6-dynamic-runtime/6.0-domain.spectec:5"
+    ],
+    "dependencies": [
+      "original finite-map conversion/update lemma",
+      "callable-ID parameter projection"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left map/context helper closure unproved; fixed raw pair order and original VMap insertion close that source-call dependency.",
+    "tool_result": "YES"
+  },
+  {
+    "representative": "SwitchLabel_table_ok",
+    "verdict": "TRUE",
+    "proof": "DEFAULT and prefixed-name heads are disjoint. Prefix conversion and text concatenation are fixed. $find_var_t primary and fallback cases are separated by present/absent map lookup at each cursor layer; final TABLE_ENUM shape check either gives one label or blocks.",
+    "remaining_obligations": [],
+    "source_refs": [
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:576",
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:587",
+      "spectec/specs/p4/5-typing/5.10-typing-statement.spectec:590",
+      "spectec/specs/p4/5-typing/5.02.1-typing-context.spectec:365",
+      "spectec/specs/p4/4-p4-ir/4.0-ir-syntax.spectec:9"
+    ],
+    "dependencies": [
+      "original finite-map conversion/lookup lemma",
+      "deterministic name/text helpers"
+    ],
+    "evidence": "batches/other/evidence.md",
+    "counterexample": null,
+    "old_reason_comparison": "Prior integration left lookup closure unproved for raw maps; original Arg.map/VMap.of_list and fixed-order find_maps close it for source calls.",
+    "tool_result": "MAYBE"
+  }
+]

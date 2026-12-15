@@ -1,0 +1,25 @@
+{
+  "integrity_checks_passed": true,
+  "definitions": 398,
+  "representatives": 394,
+  "missing": 0,
+  "duplicates": 0,
+  "four_column_rows": 398,
+  "definition_verdicts": {
+    "TRUE": 317,
+    "UNKNOWN": 80,
+    "FALSE": 1
+  },
+  "baseline_tracked_files_preserved": 33,
+  "source_files_preserved": 103,
+  "input_manifest_hashes_verified": 20,
+  "runtime_verification_passed": true,
+  "claude_executed": true,
+  "claude_representatives_reviewed": 394,
+  "post_review_p4_probes_verified": 4,
+  "post_review_text_probes_verified": 18,
+  "claude_findings_adjudicated": 9,
+  "overall_task_complete": true,
+  "note": "Coverage and evidence integrity only; mathematical verdicts retain their stated scope and uncertainty.",
+  "evidence_links_checked": 1078
+}

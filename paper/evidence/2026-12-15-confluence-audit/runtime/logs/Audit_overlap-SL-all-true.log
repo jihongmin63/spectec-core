@@ -1,0 +1,32 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	[
+  in bool x None
+]
+INPUT	1	[
+  x
+]
+INPUT	2	[
+  x
+]
+CLAUSE_ENTER	0
+INPUT_TYPECHECK	OK
+INPUT	0	[]
+INPUT	1	[
+  x
+]
+INPUT	2	[
+  x
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	([], [], [])
+RESULT	EVALUATION_ERROR
+error: this alternative applies, and so does the alternative at /root/spectec-core/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:24:6-24:36
+  --> /root/spectec-core/spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec:37:6
+   |
+37 |   -- if nameIR_h <- nameIR_optional*
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   | source: sl-interp
+INPUT_CHECKS	2

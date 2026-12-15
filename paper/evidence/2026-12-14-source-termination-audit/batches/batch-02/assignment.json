@@ -1,0 +1,860 @@
+[
+  {
+    "symbol": "$callTargetKey",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$callTargetKey",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 24
+    }
+  },
+  {
+    "symbol": "$callTargetKey_prime",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$callTargetKey'",
+    "mapping": "prime",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 28
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 47
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$match_overloaded_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 118
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_named",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 201
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloadeds_unnamed",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 247
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableDef_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 295
+    }
+  },
+  {
+    "symbol": "$find_non_overloaded_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 356
+    }
+  },
+  {
+    "symbol": "$find_non_overloaded_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 356
+    }
+  },
+  {
+    "symbol": "$find_non_overloaded_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloaded",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 356
+    }
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloadeds",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 366
+    }
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloadeds",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 366
+    }
+  },
+  {
+    "symbol": "$find_non_overloadeds_externMethodTypeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$find_non_overloadeds",
+    "mapping": "specialized-prefix",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/4-p4-ir/4.2-ir-call-overload.spectec",
+      "line": 366
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_actionDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_actionDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 11
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_callableDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_callableDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 15
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_definedFunctionDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_definedFunctionDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 25
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_externFunctionDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_externFunctionDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 31
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_functionDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_functionDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 35
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_externMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_externMethodDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 50
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_parserApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_parserApplyMethodDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 56
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_controlApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_controlApplyMethodDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 62
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_tableApplyMethodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_tableApplyMethodDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 68
+    }
+  },
+  {
+    "symbol": "$parameterListIR_of_methodDef",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$parameterListIR_of_methodDef",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/6-dynamic-runtime/6.2.2-callable-def-aux.spectec",
+      "line": 71
+    }
+  },
+  {
+    "symbol": "$typeId_of_typeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$typeId_of_typeDefIR",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "line": 10
+    }
+  },
+  {
+    "symbol": "$typeIR_of_typeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$typeIR_of_typeDefIR",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "line": 42
+    }
+  },
+  {
+    "symbol": "$typeParameterListIR_of_typeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$typeParameterListIR_of_typeDefIR",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "line": 99
+    }
+  },
+  {
+    "symbol": "$is_monomorphic_typeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$is_monomorphic_typeDefIR",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "line": 152
+    }
+  },
+  {
+    "symbol": "$is_polymorphic_typeDefIR",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$is_polymorphic_typeDefIR",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/2-static-runtime/2.2.4-type-def-aux.spectec",
+      "line": 159
+    }
+  },
+  {
+    "symbol": "$empty_typeFrame",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$empty_typeFrame",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.01-static-env.spectec",
+      "line": 13
+    }
+  },
+  {
+    "symbol": "$empty_typeDefEnv",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$empty_typeDefEnv",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.01-static-env.spectec",
+      "line": 20
+    }
+  },
+  {
+    "symbol": "$empty_callableTypeDefEnv",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$empty_callableTypeDefEnv",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.01-static-env.spectec",
+      "line": 27
+    }
+  },
+  {
+    "symbol": "$empty_constructorTypeDefEnv",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$empty_constructorTypeDefEnv",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.01-static-env.spectec",
+      "line": 34
+    }
+  },
+  {
+    "symbol": "$join_flow",
+    "kind": "function",
+    "best": "YES",
+    "source_symbol": "$join_flow",
+    "mapping": "exact",
+    "source": {
+      "path": "sweeps/remeasure-69145b19/spec-69145b19/5-typing/5.00.1-flow.spectec",
+      "line": 11
+    }
+  }
+]
