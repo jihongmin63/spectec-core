@@ -1,0 +1,35 @@
+Toolchain for termination part A (prepared 2026-12-11 KST on d0b9b806ef52)
+
+Tools root: /work/runs/remeasure-69145b19/tools-part-a-20261211
+  = copy of /work/wt-nr69/spectec/tools (cp -a, the tools of termination-20261210-201011; the original is untouched)
+    overlaid with tools/ of to-lambda10-20261211.tar.gz from the original server
+    (tar sha256 eea4bfd3b642f8cfdb94596fa0a2debd5ceeeeca302d741562233f51e79bb13b, SHA256SUMS 8/8 OK).
+
+Changed against the previous run (termination-20261210-201011):
+- nti/bin/nti.jar  b7ca40d1... -> e62e5105... (tar; equals paper metadata.json)
+- aprove/runme     cfb22cb2... -> 63051f36... (tar; original server's runme, `java -Xss512m -jar aprove.jar -u cli -t $2 -p plain -m wst $1`,
+                   tools/z3 on PATH)
+- natt/bin/NaTT.exe 7bda6e08... (NaTT 2.3) -> e007995e... (built here, see below). Paper metadata.json: da1e2caa... (original server's
+                   build of the same sources; it needs glibc 2.42 and does not run here).
+- natt/bin/provenance.json (new, from tar; describes the sources)
+Unchanged (sha256 equal to the previous run): nti/runme 73977934..., z3/z3 e15df59f... (Z3 5.0.0; the tar's z3 is the same file),
+  aprove.jar 8b9ee0c9..., natt++ c2c3038a..., mint 36a41d32..., muterm/bin/* (muterm a588ed23...). aprove.jar, natt++, mint, muterm and
+  nti.jar equal paper metadata.json.
+
+NaTT build (2026-12-11 13:19-13:20 KST):
+- natt  https://codeload.github.com/AkihisaYamada/natt/tar.gz/777ebc52e46a8d1a9e70a843196fdc94737e0a97 (ver.2.3.3)
+        downloaded here, sha256 d08129f0212218fc6fddd30991a24c2daed0743d5a964881f4f6b2a737df0591 (equals provenance.json)
+- ocamlgraph 2.2.0, xml-light 2.5: the opam switch natt-build (ocaml-base-compiler 5.1.1) built them from the tarballs whose sha256
+        b0956210... and f58c2b3d... equal provenance.json (both are in ~/.opam/download-cache; the opam files carry no patches).
+- Also linked: re 1.14.0 (opam, natt-build switch), ocamlfind 1.9.8, unix/str of OCaml 5.1.1.
+        NaTT's Makefile links re (PACKS=unix,str,re,ocamlgraph,xml-light; used only in txtr.ml). provenance.json does not name a
+        re version, so the original server's re version is unknown.
+- Command: eval $(opam env --switch natt-build); mkdir -p _build; make -j8 bin/NaTT.exe   (NaTT's own Makefile, no changes)
+  Log: natt-build.log. Build tree: /work/runs/remeasure-69145b19/natt-777ebc52-build
+- Check: samples/L06.xml -> YES with both the old NaTT 2.3 build and this build.
+
+Smoke (2026-12-11 13:20:52-13:21:00 KST, /work/runs/remeasure-69145b19/smoke-part-a-20261211):
+  ExternFunctionCall_eval, verify termination --timeout 20, each of the 6 tools with SPECTEC_*_BIN pointing at the tools root above:
+  aprove YES, natt YES, muterm YES, nti YES, mint YES, nattpp YES (paper: 6/6 YES).
+
+Java: Ubuntu openjdk-25-jdk-headless 25.0.5.1+2-1~24.04.1 (same as the previous run).

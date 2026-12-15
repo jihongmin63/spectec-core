@@ -1,0 +1,40 @@
+ocamldep *.mli *.ml | sed -E 's~(^[ \t]*)([A-Za-z])~\1_build/\2~' > .depend
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/io.cmx -c io.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/mset.cmx -c mset.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/util.cmx -c util.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/myXML.cmx -c myXML.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/txtr.cmx -c txtr.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/matrix.cmx -c matrix.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/proc.cmx -c proc.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/abbrev.cmx -c abbrev.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/sym.cmx -c sym.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/term.cmx -c term.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/smt.cmx -c smt.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/subst.cmx -c subst.ml
+File "subst.ml", lines 12-60, characters 2-5:
+12 | ..object (x:'x)
+13 |     val table : (string, 'a term) Hashtbl.t = Hashtbl.create 16
+14 |     method private get_table = table
+15 |     method mem : 'b. (#named as 'b) -> bool =
+16 |       fun f -> Hashtbl.mem table f#name
+...
+57 |         Hashtbl.iter iterer table;
+58 |         pr#putc ']';
+59 |       end;
+60 |   end..
+Warning 15 [implicit-public-methods]: the following private methods were made public implicitly:
+ get_table.
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/strategy.cmx -c strategy.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/preorder.cmx -c preorder.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/params.cmx -c params.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/trs.cmx -c trs.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/estimator.cmx -c estimator.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/wpo_info.cmx -c wpo_info.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/dp.cmx -c dp.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/freezing.cmx -c freezing.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/weight.cmx -c weight.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/nonterm.cmx -c nonterm.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/wpo_printer.cmx -c wpo_printer.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/wpo.cmx -c wpo.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8  -o _build/main.cmx -c main.ml
+ocamlfind ocamlopt -package unix,str,re,ocamlgraph,xml-light -linkpkg -I _build -g -w -8 -o bin/NaTT.exe  _build/io.cmx _build/util.cmx _build/txtr.cmx _build/myXML.cmx _build/matrix.cmx _build/proc.cmx _build/smt.cmx _build/strategy.cmx _build/preorder.cmx _build/mset.cmx _build/abbrev.cmx _build/sym.cmx _build/term.cmx _build/params.cmx _build/subst.cmx _build/trs.cmx _build/estimator.cmx _build/dp.cmx _build/freezing.cmx _build/weight.cmx _build/wpo_info.cmx _build/wpo_printer.cmx _build/wpo.cmx _build/nonterm.cmx _build/main.cmx

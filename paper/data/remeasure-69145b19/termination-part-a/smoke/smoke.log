@@ -1,0 +1,6 @@
+aprove exit=0 ExternFunctionCall_eval	aprove	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.370	
+natt exit=0 ExternFunctionCall_eval	natt	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.009	
+muterm exit=0 ExternFunctionCall_eval	muterm	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.022	
+nti exit=0 ExternFunctionCall_eval	nti	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.069	
+mint exit=0 ExternFunctionCall_eval	mint	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.002	
+nattpp exit=0 ExternFunctionCall_eval	nattpp	YES	eqs=1 rules=2 u=1 vars=7 owise=0	0.007	

@@ -1,0 +1,53 @@
+{
+  "state": "complete",
+  "target_symbols": 67,
+  "tools": [
+    "aprove",
+    "natt",
+    "nattpp",
+    "muterm",
+    "nti",
+    "mint"
+  ],
+  "target_pairs": 402,
+  "recorded_pairs": 402,
+  "pending_pairs": 0,
+  "recorded_by_kind": {
+    "relation": 402
+  },
+  "verdicts_by_tool": {
+    "aprove": {
+      "TIMEOUT": 67
+    },
+    "natt": {
+      "TIMEOUT": 67
+    },
+    "nattpp": {
+      "RESOURCE_LIMIT": 67
+    },
+    "muterm": {
+      "TIMEOUT": 67
+    },
+    "nti": {
+      "TIMEOUT": 2,
+      "MAYBE": 65
+    },
+    "mint": {
+      "TIMEOUT": 67
+    }
+  },
+  "verdict_totals": {
+    "TIMEOUT": 270,
+    "RESOURCE_LIMIT": 67,
+    "MAYBE": 65
+  },
+  "unproven_recorded": 335,
+  "resource_limit_recorded": 67,
+  "symbols_with_yes_or_no": [],
+  "comparison_status": {
+    "same": 402
+  },
+  "changed_transitions": {},
+  "pending_with_resource_limit_attempts": 0,
+  "pending_interrupted_at_stop": []
+}

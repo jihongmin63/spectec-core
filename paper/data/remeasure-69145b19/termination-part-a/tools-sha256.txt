@@ -1,0 +1,29 @@
+# sha256  path  change   (tools copy for part A, 2026-12-11 KST, d0b9b806ef52)
+# change: same = identical to /work/wt-nr69/spectec/tools (used by termination-20261210-201011);
+#         tar = replaced from to-lambda10-20261211.tar.gz (original server); built = NaTT built here from provenance.json sources; new = absent before
+8b9ee0c9255cbde2c514306997fb9347afc3bb6d9c39b18763053088f671178a  /work/runs/remeasure-69145b19/tools-part-a-20261211/aprove/aprove.jar  same
+63051f36fecefee9a5640cda90fec9ad2f87c50a3bfa7eecbb6e165c58ee0e37  /work/runs/remeasure-69145b19/tools-part-a-20261211/aprove/runme  tar
+e007995e775cad6b9ab3e53fba362719701bb7cd5a020200deec1e27a14e92fd  /work/runs/remeasure-69145b19/tools-part-a-20261211/natt/bin/NaTT.exe  built
+0b64f513052ccb2bc5a0a943392322466df4cdfe4c29f7b621614b11887963ac  /work/runs/remeasure-69145b19/tools-part-a-20261211/natt/bin/provenance.json  new
+c2c3038abb215702e2dd506e6d82610dbf7fa39ec4acc1be2d97e4d28758f021  /work/runs/remeasure-69145b19/tools-part-a-20261211/nattpp/bin/natt++  same
+36a41d3203c84dedb381b1f614d34034de0547490456b1c953d8dba81eb26653  /work/runs/remeasure-69145b19/tools-part-a-20261211/mint/bin/mint  same
+e62e51055a609c646f762fe9bfa9a0c6ae4b480ad3c9a79457bfe4b18a819f18  /work/runs/remeasure-69145b19/tools-part-a-20261211/nti/bin/nti.jar  tar
+73977934677502411efb3589c76316180b3dbda7c107dcd0f3cc3e0559dfc1a5  /work/runs/remeasure-69145b19/tools-part-a-20261211/nti/runme  same
+e15df59f37c9d939af8370cf57cadb4928551e349e10b14eeb5d4859bdc663c3  /work/runs/remeasure-69145b19/tools-part-a-20261211/z3/z3  same
+13b570339ae39aab7506f2ef8e42e5c7c644f6579d9d4fbdc34955d584cde8e5  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/barcelogicNIA  same
+d5246689a2a63b997bda03efff43a837296a7dce1c685fddb7c9d492deab7bea  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/callyices.sh  same
+a7fc9fbf7ec7febfbb5030be1ee2dd15d22099ac2fcd8a2a684bb72ab0857b8b  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/callyicesDen.sh  same
+e81ce6a954444aa036a776147fa91e4f99390b83bae3ef41e1974cc2d26de955  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/interpformat  same
+491f93fd75cbe6c06d05c6a4e7aab382b8265d84d6ddd4b41d2fa9f3e6583086  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/invocanlsol.sh  same
+9cee8c7560380b9113f5d5efbbec7fe79c66558aa7979bd4c48dc7627890f982  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/invocayicesIPOL.sh  same
+fe47fac57faece7d2244f366164858c022bcd18cdb9ef8a21a1ca3deca9e5ef3  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/invocayicesIPOLDC.sh  same
+e98c12ee1516ec4082488f26d41726a31fdc2b25106d4c2b1315664a4fd28d1c  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/mace4  same
+a588ed23447185369cfcb54a45378bba5b1464868b82286c762ffff0dee7f665  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/muterm  same
+24ed18cbd8c97ada7ee3698daaa692a3d9e81949fa7b9f710a4a90cdd4c8783b  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/nlsol  same
+5f19d468d786339d7217374e45fb9f8c3c4f12797ac03e81656a2ebe0f14f8c6  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/sources.toml  same
+201fe800ce4fcb342209cc7de4003dcb450fe3a7cd54183a5a4e3b4c919a9d6f  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/timelimit  same
+21160d4519d7afd6b911fec3db431ef1039986ca5a42b3f748b54eaf2092d72b  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/transYicesOut  same
+ca65b2c0253e7e511330f2adecad9e134fec87ffe5ba931527e5e5273d1ebad5  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/transYicesOutDen  same
+dc4a007f0adc291a54b100f8b840eaef27b553828cbfaeacfe6526b0e676697e  /work/runs/remeasure-69145b19/tools-part-a-20261211/muterm/bin/yices  same
+39914de4c71c562477eed0acfed1a04b308b181627f5d652f15c60fc52f71c60  /work/runs/remeasure-69145b19/bin/spectec-69145b19  binary
+1fe1b94f614f2d2c217438efa67116dd3b12844c7b4e7306606585338a80a32e  /usr/lib/jvm/java-25-openjdk-amd64/bin/java  same
