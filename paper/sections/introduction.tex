@@ -61,7 +61,7 @@ each function clause or relation rule into a conditional rule with inputs
 on the left, outputs on the right, and premises as conditions.
 The CTRS for confluence checking includes guards over preceding clauses'
 patterns and premises.
-These guards allow the Church-Rosser Checker (CRC) in the Maude Formal
+These guards allow the Church--Rosser Checker (CRC) in the Maude Formal
 Environment (MFE) to examine overlaps under the conditions that enable
 \texttt{otherwise} clauses.
 The term rewriting system (TRS) for termination checking exposes condition
@@ -90,10 +90,19 @@ checker and for the union of their successes.
 We report CRC success separately from global confluence because the latter
 also requires operational termination and CRC's other side
 conditions~\cite{duran2012churchrosser}.
-We inspect definitions with a \texttt{MAYBE} result and no termination proof
-for specification defects.
-The diagnosed defect frequencies do not characterize all unverified definitions.
-% TODO(intro): summarize verified proportions and confirmed bugs once the evaluation is final.
+We also audit all definitions receiving a \texttt{YES} or \texttt{MAYBE}
+verdict for both properties to check for false positives and specification
+defects.
+The diagnosed defect counts do not characterize definitions that reach the
+time or memory limit.
+Across the \builtinPopulation\ in-scope definitions, the six termination
+checkers prove \builtinTermUnion\ generated TRSs (\builtinTermCoverage\%)
+and CRC succeeds on \builtinCrcYes\ (\builtinCrcCoverage\%).
+Execution validation agrees with the interpreter on all 1,536 resolved P4
+programs.
+Source audits find no false positives among resolved checker successes and
+identify 34 nonterminating definitions and one nonconfluent definition on
+declared-type inputs alongside three defects fixed in earlier revisions.
 
 Our contributions are:
 \begin{itemize}

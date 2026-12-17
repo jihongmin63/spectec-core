@@ -1,35 +1,40 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented a translation from SpecTecX's algorithmic language to term
+We presented a translation from SpecTecX's algorithmic language into term
 rewriting systems for automated termination and confluence checking.
-The translation specializes higher-order and polymorphic definitions
-and represents scalar operations by rewrite rules.
+The translation specializes higher-order and polymorphic definitions and
+represents supported scalar and built-in operations by rewrite rules.
 It makes fallback conditions explicit and extracts each definition with
 its transitive dependencies.
-The resulting CTRSs for confluence checking are passed to MFE's CRC.
-The TRSs for termination checking are passed to six checkers.
-A separate CTRS for execution validation supports comparison with the
-SpecTecX interpreter.
+MFE's Church--Rosser Checker receives the resulting CTRSs for confluence
+checking.
+Six termination checkers receive the resulting TRSs for termination
+checking.
+A separate CTRS for execution validation enables differential comparison
+against the SpecTecX interpreter.
 
-The P4 evaluation demonstrates the coverage and limitations of this
-translation.
+The P4 evaluation quantifies both the coverage and the current limits of
+this translation.
 The six termination checkers collectively prove termination of the
 generated TRSs for \builtinTermUnion\ of \builtinPopulation\ definitions
-(\builtinTermCoverage\%), including \builtinTermFunctionProved\ functions
-and \builtinTermRelationProved\ relations.
-The source audits find no false positives among the resolved checker successes
-(one CRC \texttt{YES} definition remains \texttt{UNKNOWN} in the table) and
-identify 34 nonterminating definitions and one nonconfluent definition
-among the inconclusive results.
-Earlier analyses identified two nontermination mechanisms and one clause
-overlap that are corrected in the evaluated specification.
-Execution validation agrees with the SpecTecX interpreter on all 1,536
-programs with resolved interpreter outcomes (1,239 successful values and
-297 ordinary rejections).
+(\builtinTermCoverage\%).
+These proofs cover \builtinTermFunctionProved\ functions and
+\builtinTermRelationProved\ relations.
 CRC succeeds for \builtinCrcYes\ of \builtinPopulation\ definitions
-(\builtinCrcCoverage\%), comprising \builtinCrcFunctionYes\ functions and
-five relations.
-Transferring these proofs to AL still requires a proof of semantic
-correspondence and preservation of condition evaluation during unraveling.
-Global confluence also requires discharging CRC's remaining side conditions.
+(\builtinCrcCoverage\%).
+These successes cover \builtinCrcFunctionYes\ functions and five relations.
+Execution validation agrees with the SpecTecX interpreter on all 1,536
+programs with resolved interpreter outcomes.
+These agreements cover 1,239 successful values and 297 ordinary rejections.
+The source audits find no false positives among the resolved checker
+successes while leaving one CRC \texttt{YES} definition (\texttt{\$fresh\_typeIds})
+as \texttt{UNKNOWN} in the audit table.
+Among the inconclusive outcomes they identify 34 nonterminating
+definitions and one nonconfluent definition on declared-type inputs.
+Earlier analyses also identified two nontermination mechanisms and one
+clause overlap that are corrected in the evaluated specification.
+Transferring these results to AL requires proving semantic correspondence
+and preserving condition evaluation during unraveling.
+Establishing global confluence also requires discharging CRC's remaining
+side conditions.

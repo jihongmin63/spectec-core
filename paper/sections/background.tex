@@ -3,21 +3,22 @@
 
 \subsection{From SpecTec to SpecTecX}
 \label{sec:background-spectec}
-SpecTec is a toolchain that provides a domain-specific language for writing
+SpecTec provides a single domain-specific language for writing executable
 formal language specifications.
-The language expresses syntax using Backus--Naur form and semantics using
+It expresses syntax using Backus--Naur form and expresses semantics using
 inference rules and auxiliary functions.
 The toolchain generates specification documents and supports execution from
-the same source.
-It has been used to specify WebAssembly~\cite{youn2024spectec} and
-P4~\cite{lee2026p4spectec}.
+that shared source.
+This unified design has been used to specify both
+WebAssembly~\cite{youn2024spectec} and P4~\cite{lee2026p4spectec}.
 
-Figure~\ref{fig:spectec-typing} illustrates this notation with an excerpt
-from impty, the small imperative language used in
-Section~\ref{sec:translation}.
+Figure~\ref{fig:spectec-typing} illustrates this notation with a typing
+excerpt from impty.
+Section~\ref{sec:translation} uses this small imperative language as its
+running example.
 The \texttt{syntax} declarations define types and expressions.
 The \texttt{relation} declaration specifies the form of the typing relation.
-Each \texttt{rule} declaration defines an inference rule for that relation.
+Each \texttt{rule} declaration defines one inference rule for that relation.
 The addition rule assigns \texttt{INT} to a sum when both operands have
 that type.
 The source places the conclusion first and introduces each premise with
@@ -26,6 +27,8 @@ Premises can invoke a relation or test an expression with \texttt{if}.
 Auxiliary functions are declared with \texttt{dec} and defined by
 \texttt{def} clauses.
 The environment lookup in Section~\ref{sec:translation} is one such function.
+Together these declarations supply the inference rules and auxiliary
+functions that our translation processes.
 
 \begin{figure}[htbp]
   \centering
@@ -55,86 +58,97 @@ rule Check_expr/add:
   \label{fig:spectec-typing}
 \end{figure}
 
-We use SpecTecX as the frontend for CTRS translation~\cite{spectecx}.
-SpecTecX derives from P4-SpecTec and executes premises in
+SpecTecX supplies the frontend and algorithmic representation for our CTRS
+translation~\cite{spectecx}.
+It derives from P4-SpecTec and executes premises in
 order~\cite{lee2026p4spectec}.
 Both functions and relations compute outputs from inputs under this
 execution model.
-Input hints specify a relation's input positions.
-The hint in Figure~\ref{fig:spectec-typing} designates the environment and
-expression as inputs and the type as output.
-An \texttt{otherwise} clause is tried only if all ordinary clauses fail.
-Elaboration and algorithmization produce AL with explicit bindings and
-iteration inputs and outputs.
-Our translator consumes AL and its interpreter provides reference executions
-for validation.
+Input hints designate a relation's input positions.
+The hint in Figure~\ref{fig:spectec-typing} marks the environment and
+expression as inputs and marks the type as output.
+An \texttt{otherwise} clause runs only if all ordinary clauses fail.
+Elaboration and algorithmization produce AL with explicit variable bindings
+and explicit iteration inputs and outputs.
+Our translator consumes AL while the SpecTecX interpreter provides
+reference executions for validation in Section~\ref{sec:validation}.
 
 \subsection{Properties of Executable Specifications}
 \label{sec:background-metatheory}
 We study termination and determinism as requirements for specification
-computations that are intended to finish with at most one result.
-The environment lookup in Section~\ref{sec:translation} illustrates
-these requirements.
-The search should finish whether or not the queried identifier occurs
-in the finite environment.
-Computations on the same environment and identifier should agree on
+computations intended to finish with at most one result.
+The environment lookup in Section~\ref{sec:translation} illustrates both
+requirements.
+The search should finish whether or not the queried identifier occurs in
+the finite environment.
+Computations on the same environment and identifier should agree either on
 the type found or on its absence.
+Both properties must hold across the entire stated input domain rather
+than only on tested inputs.
 
 Termination requires every computation in the stated input domain to finish.
 Each recursive lookup call searches the tail of the environment.
-The number of remaining bindings decreases until the search finds a
-matching identifier or reaches the empty environment.
-Termination also includes premise evaluation and recursive calls in
+The number of remaining bindings strictly decreases until the search finds
+a matching identifier or reaches the empty environment.
+Termination also covers premise evaluation and recursive calls inside
 failed rule attempts.
-An execution relation that represents a nonterminating program need
+An execution relation that models a potentially nonterminating program need
 not satisfy this requirement.
 
-Determinism requires all successful computations on the same inputs to return
-the same outputs.
-For lookup this excludes returning different types for the same
-identifier in the same environment.
-It also excludes reporting both a matching type and its absence for
-that input.
+Determinism requires all successful computations on the same inputs to
+return identical outputs.
+For lookup this excludes returning different types for the same identifier
+in the same environment.
+It also excludes reporting both a matching type and its absence for that
+input.
 Determinism does not require a computation to succeed.
-A computation that rejects its input therefore does not violate
-this property.
+A computation that rejects its input therefore does not violate this
+property.
 
 \subsection{Checking Properties through Term Rewriting Systems}
 \label{sec:background-ctrs}
-Building dedicated metatheory checkers requires substantial work on proof
-procedures and their implementation.
+Reusing existing term rewriting checkers avoids building dedicated
+metatheory proof procedures from scratch.
 Termination analysis needs arguments that exclude infinite computation.
-Determinism analysis must establish that overlapping rules cannot produce
+Determinism analysis must establish that overlapping rules cannot yield
 conflicting results.
-Reuse replaces these proof procedures with translation to an existing
+Implementing and maintaining those proof procedures for each specification
+language demands substantial effort.
+Reuse replaces custom proof procedures with translation into an existing
 analysis formalism.
 
-Term rewriting systems provide an established representation for executable
-language specifications
+Term rewriting systems provide an established formalism for representing
+executable language specifications
 \cite{vandenbrand2002asfsdf,martioliet1996framework,meseguer2007rls,rosu2010k,goguen2000obj,clavel2002maude}.
 A CTRS consists of conditional rules
 $\ell\to r\mid s_1=p_1,\ldots,s_k=p_k$.
 Under the matching conditions used in Section~\ref{sec:translation},
-applying a rule matches $\ell$ and sequentially evaluates each $s_i$ to
-an instance of $p_i$, extending variable bindings before replacing the
-matched term with $r$.
-A TRS has no conditions, and an order-sorted system restricts variables,
-operator arguments, and results to declared sorts and their subsorts.
+applying a rule first matches $\ell$ and then evaluates each $s_i$ in order
+to an instance of $p_i$.
+Each successful match extends the variable bindings before the matched term
+is replaced with $r$.
+A TRS contains no conditions.
+An order-sorted system restricts variables, operator arguments, and results
+to declared sorts and their subsorts.
+These standard variants supply the target formalisms for our confluence and
+termination analyses.
 
-Operational termination and confluence are properties of term rewriting
-systems that correspond to our requirements, and existing checkers can analyze
-both~\cite{giesl2017aprove,duran2010crc}.
-Operational termination includes condition evaluation~\cite{lucas2005operational}:
-with distinct constants, $\mathsf{a}\to\mathsf{b}\mid\mathsf{a}=\mathsf{c}$
-has an empty rewrite relation but repeats condition evaluation indefinitely.
-Confluence requires that $t\to^{*}u$ and $t\to^{*}v$ admit $w$ with
-$u\to^{*}w$ and $v\to^{*}w$.
-Translated values are constructor normal forms, so confluence makes
-values reached from the same call coincide.
-Section~\ref{sec:discussion} addresses correspondence with AL.
+Operational termination and confluence capture our target properties in the
+rewriting setting~\cite{giesl2017aprove,duran2010crc}.
+Operational termination includes condition
+evaluation~\cite{lucas2005operational}.
+With distinct constants the rule $\mathsf{a}\to\mathsf{b}\mid\mathsf{a}=\mathsf{c}$
+induces an empty rewrite relation yet repeats condition evaluation
+indefinitely.
+Confluence requires that any derivations $t\to^{*}u$ and $t\to^{*}v$ admit
+a common term $w$ with $u\to^{*}w$ and $v\to^{*}w$.
+Because translated values are constructor normal forms, confluence forces
+values reached from the same call to coincide.
 The Church--Rosser Checker (CRC) in the Maude Formal Environment (MFE)
 checks confluence subject to side conditions that include operational
 termination~\cite{duran2010crc,duran2012churchrosser}.
 Termination checkers such as AProVE and NaTT analyze TRS
 termination~\cite{giesl2017aprove,yamada2014natt}.
-Section~\ref{sec:automated-analysis} describes how we prepare their input.
+Section~\ref{sec:pipeline} explains how we build the inputs for these
+checkers and Section~\ref{sec:discussion} examines their correspondence
+with AL.

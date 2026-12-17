@@ -2,48 +2,54 @@
 \label{sec:validation}
 
 We validate the core translation by comparing the SpecTecX interpreter
-with the CTRS for execution validation in Figure~\ref{fig:pipeline-overview}.
+against the CTRS for execution validation in Figure~\ref{fig:pipeline-overview}.
 This CTRS shares specialization and clause translation with
 Section~\ref{sec:translation}.
-It uses Maude's built-in scalars and \texttt{owise} attribute for fallbacks.
-It omits the adaptations of Section~\ref{sec:automated-analysis}.
-Execution agreement therefore provides evidence for core translation on
-the tested programs but does not validate the systems used for
-termination and confluence checking.
+It uses Maude's built-in scalars and the \texttt{owise} attribute for
+fallbacks while omitting the adaptations of Section~\ref{sec:automated-analysis}.
 Both engines run the P4 specification revision of Section~\ref{sec:setup}.
+Execution agreement therefore supports the core translation on tested
+programs without validating the adapted systems used for termination and
+confluence checking.
 
-We use 1,568 test programs from the p4c compiler
-repository~\cite{p4cTestCorpus}.
-The corpus contains 1,258 programs from \path{p4_16_samples} and 310
-from \path{p4_16_errors}.
+Our validation benchmark consists of 1,568 test programs from the p4c
+compiler repository~\cite{p4cTestCorpus}.
+The corpus contains 1,258 programs from \path{p4_16_samples} and 310 from
+\path{p4_16_errors}.
 Their contents match p4c revision \texttt{f028707}.
-Each interpreter run has a 300-second time limit.
+Each interpreter run uses a 300-second time limit.
+This fixed corpus provides a reproducible set of accepted and rejected P4
+inputs for differential comparison.
 % Provenance checked against p4lang/p4c f0287076621bbbbc7f31cae98c330d54ada0a301.
 % All 1,568 top-level .p4 programs match. Five upstream symbolic links are
 % copied as regular files whose contents match their upstream targets.
 
 We partition test programs by the interpreter's outcome and report
-successful-value agreement and ordinary-rejection agreement separately
-in Table~\ref{tab:validation}.
-Agreement on a successful execution requires the Maude reduction to
-return the same value after canonicalizing generated fresh names and
-map-entry order.
-Agreement on an ordinary rejection requires the CTRS to reject the
-program as well.
-Interpreter timeouts and errors are classified as unresolved.
+successful-value agreement separately from ordinary-rejection agreement in
+Table~\ref{tab:validation}.
+Agreement on a successful execution requires the Maude reduction to return
+the same value after canonicalizing generated fresh names and map-entry
+order.
+Agreement on an ordinary rejection requires the CTRS to reject the program
+as well.
+Interpreter timeouts and errors are classified as unresolved rather than
+as rejections.
+Keeping these populations separate prevents inconclusive interpreter runs
+from inflating rejection agreement.
 
 Execution agreement holds for all 1,536 programs with a resolved
 interpreter outcome.
 All 1,239 programs on which the interpreter succeeds reduce in Maude to
-the same value.
+the same canonicalized value.
 The CTRS also rejects all 297 programs that the interpreter rejects
 ordinarily.
 The remaining 32 programs have unresolved interpreter outcomes.
-These comprise 29 parse errors, two timeouts and one execution error.
-Every per-program outcome matches the prior validation run before the
-built-in-rule update of Section~\ref{sec:setup}.
-Because the corpus runs only P4 type checking, these tests do not separately
-measure whether the newly added built-in rules execute.
+These comprise 29 parse errors, two timeouts, and one execution error.
+Every per-program outcome matches the prior validation run performed
+before the built-in-rule update of Section~\ref{sec:setup}.
+Because the corpus executes only P4 type checking, these tests establish
+differential agreement on type checking without separately measuring
+whether the newly added built-in rules execute.
 
 % Populate counts only from a joint, per-program record for the interpreter
 % and the executable CTRS at the same specification revision.

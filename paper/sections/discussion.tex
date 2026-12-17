@@ -3,43 +3,56 @@
 \label{sec:discussion-correspondence}
 
 The reported proofs establish properties of the generated term rewriting
-systems.
-A general correspondence with AL remains unproved because AL uses
-ordered rule evaluation.
-The execution tests establish agreement only for the tested programs.
+systems rather than of AL directly.
+A general semantic correspondence with AL remains unproved because AL
+uses ordered rule evaluation and eager argument evaluation.
+Execution validation provides empirical evidence only for the tested P4
+programs and does not exercise the adapted analysis systems.
+Without a mechanized correspondence proof each checker result must be
+interpreted as a property of the exported rewriting system.
 
-Unraveling does not yet preserve condition evaluation for all normalized
-rules.
-Inlined function calls can block a continuation in the generated TRS.
-Termination of that TRS therefore does not establish operational
-termination of the CTRS or discharge CRC's corresponding side condition.
+Unraveling also does not yet preserve condition evaluation for all
+normalized rules.
+Inlined function calls inside condition patterns can block a continuation
+in the generated TRS.
+Termination of that TRS therefore does not guarantee operational
+termination of the corresponding CTRS.
+Because global confluence depends on operational termination, a TRS proof
+does not by itself discharge CRC's corresponding side
+condition~\cite{duran2012churchrosser}.
 % SOURCE: paper/evidence/2026-12-06-termination-diagnosis/equality-*-probe.*
 
-A separate static audit of the post-patch translation boundary identifies two
-additional pre-existing gaps alongside three previously known built-in
-mismatches (\texttt{min\_nat} returning zero instead of the minimum or failing
-on empty input, and \texttt{strip\_prefix} and \texttt{strip\_suffix}
-succeeding on non-matching inputs).
+A separate static audit of the post-patch translation boundary identifies
+two pre-existing gaps alongside three previously known built-in
+mismatches.
 First, primitive-type subtyping expressions (\texttt{SubE}) collapse to
-\texttt{true} without evaluating their operand, which can erase a failing call
-and its dependency slice.
-Second, ordinary translated left-hand sides do not guard against irreducible
-subterms from failing calls, so a rule that discards an argument can rewrite
-where the eager interpreter fails.
-These findings come from static source inspection only; we have not yet
-measured their reachability in the 868 evaluated P4 definitions or run their
-regression checks.
+\texttt{true} without evaluating their operand.
+This simplification can erase a failing call and remove its definition
+from the dependency slice.
+Second, ordinary translated left-hand sides do not guard against
+irreducible subterms produced by failing calls.
+A rule that discards an argument can therefore rewrite even when the eager
+interpreter would fail.
+In addition, three previously known built-in mismatches remain unresolved.
+The translation of \texttt{min\_nat} returns zero instead of computing the
+minimum or failing on empty input.
+The translations of \texttt{strip\_prefix} and \texttt{strip\_suffix}
+succeed on non-matching inputs where the interpreter fails.
+All of these findings come from static source inspection only.
+We have not yet measured their reachability within the 868 evaluated P4
+definitions or executed their regression checks.
 % SOURCE: paper/evidence/2026-12-15-translation-gap-audit-gpt6sol/report.md;
 % paper/evidence/2026-12-15-builtin-rule-contract-review/report.md.
 
-Other practical limitations also remain.
+Two practical limitations remain in the oracle and the source audits.
 The execution oracle's decoder cannot yet convert the new eBPF opaque
-constructors back into OCaml opaque values, so direct eBPF opaque tests compare
-reduced Maude terms instead of decoded values.
-In addition, the source-audit classifications rely on manual arguments and
-interpreter traces rather than machine-checked certificates, and the planned
-independent adversarial review for termination remains pending.
-
-Future work should establish semantic correspondence, preserve condition
-evaluation during unraveling, and test and resolve the static translation gaps
-and built-in mismatches.
+constructors back into OCaml opaque values.
+Direct eBPF opaque tests therefore compare reduced Maude terms rather than
+decoded interpreter values.
+Moreover, the source-audit classifications rely on manual arguments and
+interpreter traces instead of machine-checked certificates.
+The planned independent adversarial review for termination also remains
+pending.
+Future work should establish semantic correspondence with AL, preserve
+condition evaluation during unraveling, and test and resolve these static
+translation gaps and built-in mismatches.

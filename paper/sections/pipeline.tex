@@ -4,21 +4,22 @@
 \subsection{Translation Overview}
 \label{sec:pipeline-overview}
 
-A shared translation pipeline converts SpecTecX's AL into term rewriting
-systems for static analysis and execution validation as shown in
+A shared translation pipeline converts SpecTecX's AL into rewriting systems
+for both static analysis and execution validation as shown in
 Figure~\ref{fig:pipeline-overview}.
 % SOURCE: figures/pipeline-overview.tex; Sections 3.2 and 3.3 below.
-The CTRS used to construct the inputs for static analysis represents
-scalar values as constructor terms and defines scalar operations by
-rewrite rules.
-Adaptation produces a CTRS for confluence checking in Maude format and a
-TRS for termination checking in tool-specific formats (TPDB, XML, and ARI).
-The CTRS for execution validation uses the same specialization and clause
-translation with Maude's built-in scalars and skips analysis adaptation.
-Sections~\ref{sec:translation} and~\ref{sec:automated-analysis} detail
-core translation and analysis adaptation, respectively.
-Section~\ref{sec:validation} compares the CTRS for execution validation
-with the SpecTecX interpreter on whole P4 programs.
+The CTRS feeding static analysis represents scalar values as constructor
+terms and defines scalar operations using rewrite rules.
+Analysis adaptation then derives an order-sorted CTRS for confluence
+checking in Maude format and a TRS for termination checking in tool-specific
+formats (TPDB, XML, and ARI).
+The CTRS for execution validation reuses the same specialization and clause
+translation with Maude's built-in scalars and omits analysis adaptation.
+Sections~\ref{sec:translation} and~\ref{sec:automated-analysis} detail core
+translation and analysis adaptation.
+Section~\ref{sec:validation} validates the core translation by comparing
+the CTRS for execution validation against the SpecTecX interpreter on whole
+P4 programs.
 
 \begin{figure}[htbp]
   \centering
@@ -39,9 +40,11 @@ with the SpecTecX interpreter on whole P4 programs.
 
 The first two stages in Figure~\ref{fig:translation-stages} translate AL
 into a CTRS.
-Specialization first removes function and type parameters.
-Term and rule generation then represents values as constructor terms
-and clauses as conditional rewrite rules.
+Specialization first eliminates function and type parameters.
+Term and rule generation then encodes values as constructor terms and
+clauses as conditional rewrite rules.
+Both the static-analysis path and the execution-validation path begin from
+this core translation.
 
 \begin{figure}[htbp]
   \centering
@@ -57,7 +60,7 @@ and clauses as conditional rewrite rules.
   \label{fig:translation-stages}
 \end{figure}
 
-We follow impty's environment lookup through all five stages.
+We trace impty's environment lookup through all five stages.
 The function returns the type associated with the first matching identifier:
 \begin{equation}
 \label{eq:lookup-source}
@@ -72,14 +75,17 @@ The function returns the type associated with the first matching identifier:
 For distinct identifiers $a$ and $b$ the call
 $\mathsf{lookup}([(a,\mathsf{INT}),(b,\mathsf{BOOL})],b)$
 returns $\mathsf{Some}(\mathsf{BOOL})$.
-We abbreviate generated names and identifier constructors.
+We abbreviate generated names and identifier constructors throughout the
+example.
 The displayed list tail $\Gamma$ also abbreviates impty's iterated tail
 pattern and its generated list helpers.
+This single function exhibits type parameters, pattern matching, a guarded
+clause, and an \texttt{otherwise} fallback.
 % SOURCE: spectec/specs/impty/base/spec.spectec, lookup declaration and clauses.
 
 The first stage specializes each call's function and type arguments.
-It creates a dedicated definition for the concrete arguments and
-redirects the call to that definition.
+It creates a dedicated definition for the concrete arguments and redirects
+the call to that definition.
 For our example the type arguments are identifiers and types:
 \begin{equation}
 \label{eq:lookup-specialization}
@@ -92,9 +98,11 @@ For our example the type arguments are identifiers and types:
      \times\mathit{id}\to\mathit{type}?.
 \end{aligned}
 \end{equation}
-The type parameters are fixed in the definition's name and source type.
-Its two runtime arguments remain the environment and identifier.
+The type parameters become fixed in the definition's name and source type.
+Its two runtime arguments remain the environment and the identifier.
 We write $\mathsf{lookup}$ for this specialized symbol below.
+Specialization thus reduces polymorphic and higher-order definitions to
+monomorphic first-order declarations.
 
 The second stage represents source values as first-order constructor terms.
 Each source constructor becomes a symbol applied to its translated components:
@@ -110,20 +118,25 @@ Each source constructor becomes a symbol applied to its translated components:
 \mathsf{BOOL} &\longmapsto \mathsf{boolTy}.
 \end{aligned}
 \end{equation}
-Scalar values also use constructors with rewrite rules for their operations.
+Scalar values also use constructors paired with rewrite rules for their
+operations on the static-analysis path.
+On that path every translated value is a constructor term.
 
-Each function or input-moded relation becomes an operator whose arguments
-are its inputs and whose result encodes its outputs.
+Functions and input-moded relations become defined operators over these
+terms.
+Each operator takes its inputs as arguments and returns its encoded outputs.
 A single output is returned directly.
 Multiple outputs form a tuple and an output-free relation returns
 $\mathsf{true}$ on success.
-The lookup operator takes an environment and an identifier and returns
-an optional type.
+The lookup operator takes an environment and an identifier and returns an
+optional type.
+This uniform encoding lets a single rule generator handle both functions
+and relations.
 
 Each source clause becomes a conditional rewrite rule over these symbols.
-Input patterns form the left-hand side and the result forms the
-right-hand side.
-Premises become conditions:
+Input patterns form the left-hand side and the result forms the right-hand
+side.
+Premises become matching conditions:
 \begin{equation}
 \label{eq:lookup-ctrs}
 \begin{aligned}
@@ -136,35 +149,42 @@ Premises become conditions:
 \end{aligned}
 \end{equation}
 The equality $k=x$ compares variables bound by the input pattern.
-The fallback annotation remains until the third stage replaces it
+The fallback annotation stays attached until the third stage replaces it
 with an explicit guard.
 
 Conditions make premise evaluation and variable binding explicit.
 A \texttt{let} premise evaluates an expression and matches its result
 against the target pattern.
 A Boolean guard requires its expression to evaluate to $\mathsf{true}$.
-Conditions are oriented and scheduled so that each evaluated expression
-uses variables bound by the rule's input pattern or earlier conditions.
+The translator orients and schedules conditions so that every evaluated
+expression uses only variables bound by the input pattern or earlier
+conditions.
+Each rule therefore orders its conditions strictly from inputs to outputs
+without unbound evaluated variables.
 
-Rule generation extends the signature for AL features that require
-additional computations.
+Rule generation extends the signature for AL features that require extra
+state or recursion.
 Iterations introduce recursive helper symbols.
-Fresh-name generation adds an explicit state argument and returns the
-result with the updated state.
-This state transformation also applies to transitive callers.
+Fresh-name generation adds an explicit state argument and returns both the
+result and the updated state.
+This state transformation propagates to all transitive callers.
+Fresh-name generation thus becomes explicit state threading rather than
+hidden mutable state.
 
-For supported P4 built-ins, including numeric, bit-conversion, text, sorting,
-and eBPF object-state and callback declarations, the translation emits
-structural rewrite rules for static analysis and uses native Maude delegations
-for selected scalar operations on the execution path.
+Built-in and extern declarations are handled according to their target
+support.
+Supported P4 built-ins cover collection, numeric, bit-conversion, text,
+sorting, and eBPF object-state and callback declarations.
+The translator emits structural rewrite rules for these declarations on the
+static-analysis path and delegates selected scalar operations to native
+Maude rules on the execution path.
 Unsupported architecture-provided extern operations remain uninterpreted
 symbols without defining rewrite rules.
-The dynamic extern relations retain the rules that invoke these operations.
-The compile-time extern relation has no source rules and therefore
-produces no rewrite rules.
-To preserve a fixed evaluation scope across revisions, definitions that depend
-on extern evaluation remain excluded from property checking as described in
-Section~\ref{sec:setup}.
+The dynamic extern relations retain the rules that invoke those operations.
+The compile-time extern relation has no source rules and produces no
+rewrite rules.
+To keep a fixed evaluation scope across revisions, Section~\ref{sec:setup}
+excludes definitions whose dependency slices depend on extern evaluation.
 % SOURCE: spectec/lib/rewrite/translate/to_ctrs.ml, rules_of_def;
 % spectec/lib/rewrite/translate/builtin.ml;
 % spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec;
@@ -173,28 +193,29 @@ Section~\ref{sec:setup}.
 \subsection{Adapting the CTRS for Static Analysis}
 \label{sec:automated-analysis}
 
-The remaining three stages in Figure~\ref{fig:translation-stages} prepare
-the generated rules for confluence and termination checking.
-Normalization and fallback reflection first simplify the rules and
-make clause applicability explicit.
-Slicing and sort recovery produce the CTRS for confluence checking
-for each definition.
-Unraveling and sort erasure produce the TRS for termination checking.
+The remaining three stages in Figure~\ref{fig:translation-stages} adapt the
+core CTRS for confluence and termination checking.
+Normalization and fallback reflection first simplify rules and make clause
+applicability explicit.
+Slicing and sort recovery then produce a dedicated order-sorted CTRS for
+confluence checking of each definition.
+Unraveling and sort erasure finally produce an unconditional TRS for
+termination checking.
 
 The third stage normalizes rule heads and conditions.
-It folds eligible constructor-pattern bindings into rule heads and
-inlines intermediate bindings.
+It folds eligible constructor-pattern bindings into rule heads and inlines
+intermediate bindings.
 Evaluation guards test whether an inlined call reduces beyond a defined
 function head.
-The displayed lookup rules already expose their constructor patterns
-and contain no intermediate output bindings so this normalization
-leaves them unchanged.
+The displayed lookup rules already expose their constructor patterns and
+contain no intermediate output bindings.
+Normalization therefore leaves them unchanged.
 
-Fallback reflection replaces the \texttt{otherwise} annotation with a
+Fallback reflection replaces each \texttt{otherwise} annotation with a
 condition excluding the preceding clauses.
-On a nonempty constructor list the successful and recursive lookup
-clauses have complementary guards.
-Writing the identifier comparison as $\mathsf{eq}$ gives
+On a nonempty constructor list the successful and recursive lookup clauses
+receive complementary guards.
+Writing the identifier comparison as $\mathsf{eq}$ yields
 \begin{equation}
 \label{eq:lookup-guards}
 \begin{aligned}
@@ -207,32 +228,36 @@ Writing the identifier comparison as $\mathsf{eq}$ gives
 \end{aligned}
 \end{equation}
 The empty-list rule remains $\mathsf{lookup}(\mathsf{nil},x)\to\mathsf{none}$.
-For our input $\mathsf{eq}(a,b)$ reduces to $\mathsf{false}$ and permits
-the recursive call on the remaining entry for $b$.
+For our input $\mathsf{eq}(a,b)$ reduces to $\mathsf{false}$ and enables
+the recursive call on the entry for $b$.
 The next comparison $\mathsf{eq}(b,b)$ reduces to $\mathsf{true}$ and
 selects $\mathsf{some}(\mathsf{boolTy})$.
+Explicit guards let CRC test overlaps without relying on Maude's
+\texttt{owise} attribute.
 
-Reflection extends the signature with predicates needed to evaluate
-the guards.
+Reflection extends the signature with auxiliary predicates needed to
+evaluate those guards.
 The displayed guards use $\mathsf{eq}$ to compare identifiers and return
 $\mathsf{true}$ or $\mathsf{false}$.
-More complex guards can require additional predicate and projection symbols.
-Their rules are added when needed.
-Reflection translates supported pattern, equality, relation and iteration
+More complex guards require additional predicate and projection symbols
+whose rules are added on demand.
+Reflection translates supported pattern, equality, relation, and iteration
 premises into such predicates.
 Unsupported fallbacks are reported and retain their annotations.
 
-The fourth stage retains the lookup rules and their transitive dependencies.
+The fourth stage slices each definition to its reachable rules.
 Dependency traversal follows symbols in conditions and right-hand sides.
-The resulting slice includes the comparison rules required by
-Equation~\ref{eq:lookup-guards}.
+The resulting slice for lookup retains its own rules together with the
+comparison rules required by Equation~\ref{eq:lookup-guards}.
 Definitions unreachable from lookup are omitted.
-The retained signature includes the symbols in these rules and the
-sort declarations needed to type them.
+The retained signature keeps only the symbols occurring in those rules and
+the sort declarations needed to type them.
+Per-definition slicing reduces checker problem size before analysis begins.
 
 Sort recovery assigns argument and result sorts to the retained symbols.
-It uses the specialized AL declarations and the full set of rules after
-normalization and reflection before restricting the declarations to the slice.
+It inspects the specialized AL declarations together with the full rule set
+after normalization and reflection before restricting declarations to the
+slice.
 For lookup the recovered signature is
 \begin{equation}
 \label{eq:lookup-sorted-signature}
@@ -240,14 +265,15 @@ For lookup the recovered signature is
 \end{equation}
 Different source list types share $\mathsf{List}$ and different option
 types share $\mathsf{Opt}$.
-Thus the specialized source result type $\mathit{type}?$ becomes
+The specialized source result type $\mathit{type}?$ therefore becomes
 $\mathsf{Opt}$.
-MFE's CRC receives the rules with this order-sorted signature.
+MFE's CRC receives the sliced rules together with this order-sorted
+signature.
 
 The fifth stage removes conditions and sort restrictions for termination
 checking.
-It first converts eligible evaluation guards into binding conditions
-with fresh variables without undoing other inlining.
+It first converts eligible evaluation guards into binding conditions with
+fresh variables without undoing other inlining.
 Unraveling then replaces each condition with an auxiliary rule
 chain~\cite{marchiori1996unravelings}.
 For the reflected fallback in Equation~\ref{eq:lookup-guards} the chain is
@@ -260,32 +286,38 @@ u(\mathsf{false},k,t,\Gamma,x)
   &\to \mathsf{lookup}(\Gamma,x).
 \end{aligned}
 \end{equation}
-The recursive step becomes available when the comparison reduces to
+The recursive step becomes available once the comparison reduces to
 $\mathsf{false}$.
-Each conditional rule receives its own auxiliary symbols.
-Unconditional rules such as the empty-list clause remain unchanged.
+Each conditional rule receives its own auxiliary symbols while unconditional
+rules such as the empty-list clause remain unchanged.
+This transformation makes condition evaluation visible as ordinary
+unconditional rewrite steps.
 
-Unraveling extends the signature with auxiliary symbols such as $u$
-that carry condition results and the variables bound so far.
-For a rule with several conditions these symbols form a chain that
-evaluates the conditions in order.
+Auxiliary symbols encode both condition results and sequential evaluation.
+Each symbol such as $u$ carries the condition expression alongside the
+variables bound so far.
+When a rule has several conditions these symbols form a chain that evaluates
+the conditions in order.
 In our example $\mathsf{eq}(a,b)$ reduces to $\mathsf{false}$ and the
 second rule continues the search at the binding for $b$.
 The next comparison succeeds and produces $\mathsf{some}(\mathsf{boolTy})$.
+The unraveled chain thus tracks intermediate variable bindings across
+multiple premises without conditional syntax.
 
-Sort erasure removes the
-argument and result sorts used for confluence checking.
-The terms keep their symbols and arguments but the exported TRS has
-no sort restrictions on lookup calls or the auxiliary rules.
-It also drops residual fallback annotations that reflection could not
-replace with explicit guards.
+Sort erasure strips the argument and result sorts used for confluence
+checking.
+Terms retain their symbols and arguments while the exported TRS removes
+sort restrictions on lookup calls and auxiliary rules.
+This step also drops residual fallback annotations that reflection could
+not replace with explicit guards.
+The output is an unsorted TRS accepted by standard termination checkers.
 
-This example illustrates the translation but does not establish proof
-transfer for arbitrary AL definitions.
-Sort erasure and removal of residual fallback annotations can admit
+These adaptation steps make external checkers applicable without
+establishing proof transfer for arbitrary AL definitions.
+Sort erasure and the removal of residual fallback annotations can admit
 additional reductions.
-Inlined function calls in condition patterns can also block the
-generated rule chain.
-A termination proof for the TRS therefore does not in general establish
-operational termination of the CTRS or termination of AL.
-Section~\ref{sec:discussion} discusses this limitation.
+Inlined function calls in condition patterns can also block the generated
+rule chain.
+A termination proof for the exported TRS therefore does not in general
+establish operational termination of the CTRS or termination of AL.
+Section~\ref{sec:discussion} returns to this limitation.
