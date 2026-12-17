@@ -171,6 +171,34 @@ let bits_to_int_signed ~at (bits : bool list) : Value.t result =
       in
       Ok (Value.int n)
 
+(* The pinned later-upstream contract caps array widths at 2048. Widths are
+   nats at the declaration, so no negative case reaches these functions. *)
+let bit_array_width ~at (width : Bigint.t) : int result =
+  if Bigint.(width > of_int 2048) then
+    Error (Error.runtime at "bitstr width too large")
+  else Ok (Bigint.to_int_exn width)
+
+let int_to_bits' (width : int) (value : Bigint.t) : bool list =
+  List.init width (fun i ->
+      let shift = width - i - 1 in
+      Bigint.(bit_and (value asr shift) one > zero))
+
+let int_to_bits_unsigned ~at (width : Bigint.t) (value : Bigint.t) :
+    Value.t result =
+  match bit_array_width ~at width with
+  | Error _ as error -> error
+  | Ok width -> Ok (P4_values.value_of_bits (int_to_bits' width value))
+
+let int_to_bits_signed ~at (width : Bigint.t) (value : Bigint.t) :
+    Value.t result =
+  match bit_array_width ~at width with
+  | Error _ as error -> error
+  | Ok width ->
+      let mask = Bigint.(one lsl width - one) in
+      Ok
+        (P4_values.value_of_bits
+           (int_to_bits' width Bigint.(bit_and value mask)))
+
 let builtins : (string * Define.t) list =
   [
     ("shl", Define.T0.a2 Arg.int Arg.int shl);
@@ -190,4 +218,7 @@ let builtins : (string * Define.t) list =
       Define.T0.a1 (Arg.list_of Arg.bool) bits_to_int_unsigned );
     ( "bits_to_int_signed",
       Define.T0.a1 (Arg.list_of Arg.bool) bits_to_int_signed );
+    ( "int_to_bits_unsigned",
+      Define.T0.a2 Arg.nat Arg.int int_to_bits_unsigned );
+    ("int_to_bits_signed", Define.T0.a2 Arg.nat Arg.int int_to_bits_signed);
   ]

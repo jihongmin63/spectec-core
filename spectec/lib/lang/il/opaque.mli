@@ -13,12 +13,28 @@ type typdef_as_any = Typdef : 'a typdef -> typdef_as_any
     hidden. *)
 type value
 
+(** Target-neutral, injective term data for targets that support native rewrite
+    execution. Constructor symbols must be fresh within the rewrite signature. *)
+type reified =
+  | Ctor of string * reified list
+  | List of reified list
+  | Bool of bool
+  | Nat of int
+  | Int of int
+
 (** Each call creates a distinct definition for [name]. [compare] must
     consistently order values. Values that compare equal must be interchangeable
     in target operations and have the same hash, since the interpreter may reuse
     cached results. *)
 val make_typdef :
   name:string -> compare:('a -> 'a -> int) -> hash:('a -> int) -> 'a typdef
+
+val make_reified_typdef :
+  reify:('a -> reified) ->
+  name:string -> compare:('a -> 'a -> int) -> hash:('a -> int) -> 'a typdef
+
+(** [None] keeps an unsupported target opaque value unencodable. *)
+val reify : value -> reified option
 
 (** The declaration name supplied to [make_typdef]. *)
 val typdef_name : 'a typdef -> string
