@@ -33,3 +33,27 @@
  (name test_termination_results)
  (modules test_termination_results)
  (libraries spectec.rewrite spectec.rewrite_cli unix))
+
+(test
+ (name test_builtin_numbers)
+ (modules test_builtin_numbers)
+ (libraries spectec spectec.rewrite spectec-target-p4.builtins unix)
+ (deps (source_tree ../../specs/p4) (source_tree ../../tools/maude) (source_tree ../../tools/mfe) builtin-numbers.spectec))
+
+(test
+ (name test_builtin_ebpf)
+ (modules test_builtin_ebpf)
+ (libraries spectec spectec.rewrite spectec-target-p4.builtins unix)
+ (deps (source_tree ../../specs/p4) (source_tree ../../tools/maude) (source_tree ../../tools/mfe)))
+
+(test
+ (name test_builtin_text_sort)
+ (modules test_builtin_text_sort)
+ (libraries spectec spectec.rewrite spectec-target-p4.builtins unix)
+ (deps (source_tree ../../specs/p4) (source_tree ../../tools/maude)))
+
+(test
+ (name test_struct_alias)
+ (modules test_struct_alias)
+ (libraries spectec spectec.rewrite unix)
+ (deps (source_tree ../../tools/maude)))

@@ -1,6 +1,7 @@
 module Xl = Lang.Xl
 open Lang.Il
 open Builtins
+open Common.Annotated
 
 (* dec $text_to_int(text) : int *)
 
@@ -8,6 +9,18 @@ let text_to_int ~at (text : string) : Value.t result =
   at |> ignore;
   let i = text |> int_of_string |> Bigint.of_int in
   Ok (Value.int i)
+
+(* The upstream result constructor is mistakenly tagged bool*. The declared
+   result is text*, as approved for this implementation. A separator is exactly
+   one byte; String.split_on_char retains leading, adjacent and trailing empties. *)
+let split_text ~at (text : string) (separator : string) : Value.t result =
+  if String.length separator <> 1 then
+    Error (Error.runtime at "split_text: separator must be one byte")
+  else
+    let parts =
+      String.split_on_char separator.[0] text |> List.map Value.text
+    in
+    Ok (Value.list (Lang.Il.Typ.text $ Common.Location.Unknown) parts)
 
 (* dec $int_to_text(int) : text *)
 
@@ -54,6 +67,7 @@ let strip_all_whitespace ~at (text : string) : Value.t result =
 let builtins =
   [
     ("text_to_int", Define.T0.a1 Arg.text text_to_int);
+    ("split_text", Define.T0.a2 Arg.text Arg.text split_text);
     ("int_to_text", Define.T0.a1 Arg.num int_to_text);
     ("strip_prefix", Define.T0.a2 Arg.text Arg.text strip_prefix);
     ("strip_suffix", Define.T0.a2 Arg.text Arg.text strip_suffix);

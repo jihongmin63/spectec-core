@@ -46,13 +46,14 @@ let shared_list_defs ~scalars ~mem suffix : R.rule list =
       (T.and_t (mem x ys) (T.app_t list_submem_sym [ xs; ys ]));
   ]
 
-(* The CTRS rules implementing one collection builtin [id] (map/set/list/text),
+(* The CTRS rules implementing one builtin [id],
    the structural recursion the interpreter's OCaml does ([targets/p4/builtins/]).
    A [`$<id>_<suffix>] symbol names each builtin-private recursive helper. The
    map/set builtins need the [set]/[pair] constructors the spec defines; when
    either is absent ([orig] has no such type), the builtin emits no rule -- the
-   spec cannot have built a value to reduce anyway. An [id] outside this table
-   (numeric/naming builtins, still unsupported) emits no rule. *)
+   spec cannot have built a value to reduce anyway. Numeric, text/sort and
+   eBPF state/callback families are dispatched to their modules below. Gensym
+   is handled by state threading; an unrecognized [id] emits no rule. *)
 let rules_of_builtin ~scalars ~eq ~mem ~suffix (orig : spec) (id : id) :
     R.rule list =
   let sym = T.func_sym id ^ suffix in
@@ -396,10 +397,9 @@ let rules_of_builtin ~scalars ~eq ~mem ~suffix (orig : spec) (id : id) :
      [2^o]) rather than an equivalent-looking shortcut, specifically so a
      rounding subtlety (how truncating division interacts with repeated
      halving of a negative number) can never make this oracle disagree with
-     the interpreter it exists to be checked against. [$bitacc_replace] (also
-     a [builtin dec] in the spec) has no OCaml implementation in
-     [numerics.ml] either -- not covered here, left exactly as unimplemented
-     as the interpreter itself leaves it. *)
+     the interpreter it exists to be checked against. [$bitacc_replace] is
+     implemented in [numerics.ml]; its matching analysis rules live in
+     {!Builtin_numbers}. *)
   | "pow2", _, _ ->
       (* [pow2 w = 2^w] -- a direct power, not hand-rolled doubling:
          {!Rewrite.Prelude}'s [bpow_nat] already has real equations. This is
@@ -737,7 +737,16 @@ let rules_of_builtin ~scalars ~eq ~mem ~suffix (orig : spec) (id : id) :
               (T.app_t sym [ xs ])
               [ (T.leq_t (T.app_t sym [ xs ]) x, T.bool_t ~scalars false) ];
           ])
-  | _ -> []
+  | _ -> (
+      match Builtin_numbers.rules ~scalars ~orig ~sym id.it with
+      | Some rules -> rules
+      | None -> (
+          match Builtin_text_sort.rules ~scalars ~orig ~sym id.it with
+          | Some rules -> rules
+          | None -> (
+              match Builtin_ebpf.rules ~scalars ~orig ~sym id.it with
+              | Some rules -> rules
+              | None -> [])))
 
 (* The builtins the Maude backend re-emits as one-line delegations over Maude's
    built-in Bool/Nat/Int/String ({!To_maude.delegation_eqs}); emitting their
@@ -758,6 +767,16 @@ let delegated_in_native =
     "strip_prefix";
     "strip_suffix";
     "strip_all_whitespace";
+    "text_to_int";
+    "split_text";
+    "sum_int";
+    "max_int";
+    "min_int";
+    "bits_to_int_unsigned";
+    "bits_to_int_signed";
+    "int_to_bits_unsigned";
+    "int_to_bits_signed";
+    "bitacc_replace";
     (* fixed-width numeric + bitwise *)
     "pow2";
     "shl";

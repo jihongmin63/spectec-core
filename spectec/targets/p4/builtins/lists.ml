@@ -1,5 +1,6 @@
 open Lang.Il
 open Builtins
+open Common.Annotated
 
 (* dec $rev_<X>(X* ) : X* *)
 
@@ -55,6 +56,24 @@ let assoc_ ~at (_typ_x : targ) (typ_y : targ) (key_query : Value.t)
   in
   Ok (Value.opt typ_y value_opt)
 
+(* Keep the original tuple values; List.stable_sort retains their input order
+   when the natural keys compare equal. *)
+let sort_ ~at (typ : targ) (pairs : Value.t list) : Value.t result =
+  let open Result in
+  let decode pair =
+    let* key, _payload = Arg.pair at pair in
+    let* key = Arg.nat at key in
+    Ok (key, pair)
+  in
+  let* keyed = Arg.result_all (List.map decode pairs) in
+  let keyed =
+    List.stable_sort
+      (fun (a, _) (b, _) -> Bigint.compare a b)
+      keyed
+  in
+  let pair_typ = Typ.tuple [ Typ.nat $ Common.Location.Unknown; typ ] $ Common.Location.Unknown in
+  Ok (Value.list pair_typ (List.map snd keyed))
+
 let builtins =
   [
     ("rev_", Define.T1.a1 (Arg.list_of Arg.value) rev_);
@@ -62,4 +81,5 @@ let builtins =
     ("distinct_", Define.T1.a1 (Arg.list_of Arg.value) distinct_);
     ("partition_", Define.T1.a2 (Arg.list_of Arg.value) Arg.nat partition_);
     ("assoc_", Define.T2.a2 Arg.value (Arg.list_of Arg.pair) assoc_);
+    ("sort_", Define.T1.a1 (Arg.list_of Arg.value) sort_);
   ]

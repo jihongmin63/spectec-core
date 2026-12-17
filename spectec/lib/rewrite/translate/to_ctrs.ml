@@ -900,8 +900,8 @@ let eq_rules_of_deftyp ~scalars ~(name : string) (key : string) (dt : deftyp') :
           (app_t (eq_sym key) [ var_t "x"; var_t "y" ])
           (eq_pred u.it (var_t "x") (var_t "y"));
       ]
-  (* Only builtins construct an opaque value, and they have no rules, so
-     equal results need not be equal terms: leave the equality undefined. *)
+  (* Generic opaque payloads have no structural equality. A target may add
+     rules for its concrete reified constructors, as eBPF does. *)
   | OpaqueT -> []
 
 (* Definition rules contributed by one [TypD]. For a variant type [T]:
@@ -2032,9 +2032,39 @@ let prune_unused (defs : R.rule list) (body : R.rule list) : R.rule list =
       | None -> false)
     defs
 
+(* A field expression retains its declared alias name, while a struct value
+   uses the underlying record constructor. Supply the alias's access/update
+   operations without changing the value representation or its equality. *)
+let struct_alias_defs (spec : spec) : R.rule list =
+  List.concat_map
+    (fun (def : def) ->
+      match def.it with
+      | TypD { synid; deftyp = { it = PlainT u; _ }; _ } -> (
+          match typ_name_of (unalias spec u.it) with
+          | None -> []
+          | Some target ->
+              List.concat_map
+                (fun (d : def) ->
+                  match d.it with
+                  | TypD { synid = tid; deftyp = { it = StructT fields; _ }; _ }
+                    when tid.it = target ->
+                      List.concat_map
+                        (fun (a, _) ->
+                          let x = var_t "x" and v = var_t "v" in
+                          [ rule (app_t (field_sym synid.it a) [x])
+                              (app_t (field_sym target a) [x]);
+                            rule (app_t (upd_field_sym synid.it a) [x; v])
+                              (app_t (upd_field_sym target a) [x; v]) ])
+                        fields
+                  | _ -> [])
+                spec)
+      | _ -> [])
+    spec
+
 let of_spec ?(scalars = Structural) ?(extra_defs = []) (spec : spec) : R.t =
   let type_rules =
     Prelude.rules ~scalars @ List.concat_map (defs_of_typ ~scalars) spec
+    @ struct_alias_defs spec
   in
   let body_rules = List.concat_map (rules_of_def ~scalars spec) spec in
   let iter_rules = iter_helper_defs ~scalars spec in

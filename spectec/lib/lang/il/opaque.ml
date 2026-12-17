@@ -3,16 +3,28 @@ type 'a typdef = {
   identity : 'a Type.Id.t;
   compare : 'a -> 'a -> int;
   hash : 'a -> int;
+  reify : ('a -> reified) option;
 }
+
+and reified =
+  | Ctor of string * reified list
+  | List of reified list
+  | Bool of bool
+  | Nat of int
+  | Int of int
 
 type typdef_as_any = Typdef : 'a typdef -> typdef_as_any
 type value = Value : 'a typdef * 'a -> value
 
+let make_reified_typdef ~reify ~name ~compare ~hash =
+  { name; identity = Type.Id.make (); compare; hash; reify = Some reify }
+
 let make_typdef ~name ~compare ~hash =
-  { name; identity = Type.Id.make (); compare; hash }
+  { name; identity = Type.Id.make (); compare; hash; reify = None }
 
 let typdef_name typdef = typdef.name
 let name (Value (td, _)) = td.name
+let reify (Value (td, v)) = Option.map (fun f -> f v) td.reify
 let of_ocaml ~typdef value = Value (typdef, value)
 
 let to_ocaml_opt (type a) ~(typdef : a typdef) (Value (td_actual, v)) : a option

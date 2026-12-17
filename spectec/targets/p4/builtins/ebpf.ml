@@ -9,14 +9,26 @@ type object_state =
   (* [array_table] and [hash_table] only configure a table and keep no state. *)
   | TableImplementation
 
+let reify_object_state = function
+  | TableImplementation -> Opaque.Ctor ("ebpf_table_implementation", [])
+  | PacketIn packet ->
+      Opaque.Ctor
+        ( "ebpf_packet_in",
+          [ Opaque.List
+              (Array.to_list (Packet_in.bits packet) |> List.map (fun b -> Opaque.Bool b));
+            Opaque.Nat (Packet_in.cursor packet) ] )
+  | CounterArray values ->
+      Opaque.Ctor
+        ("ebpf_counter_array", [ Opaque.List (List.map (fun n -> Opaque.Int n) values) ])
+
 let typdef_object_state =
-  Opaque.make_typdef ~name:"objectState" ~compare:Stdlib.compare
-    ~hash:Hashtbl.hash
+  Opaque.make_reified_typdef ~name:"objectState" ~compare:Stdlib.compare
+    ~hash:Hashtbl.hash ~reify:reify_object_state
 
 (* The eBPF architecture keeps no state of its own. *)
 let typdef_arch_state =
-  Opaque.make_typdef ~name:"archState" ~compare:Stdlib.compare
-    ~hash:Hashtbl.hash
+  Opaque.make_reified_typdef ~name:"archState" ~compare:Stdlib.compare
+    ~hash:Hashtbl.hash ~reify:(fun () -> Opaque.Ctor ("ebpf_arch_unit", []))
 
 let opaque_types =
   [ Opaque.Typdef typdef_object_state; Opaque.Typdef typdef_arch_state ]
@@ -50,6 +62,9 @@ let init_object_state ~at name type_args ids values =
 
 let packet_in_state bits =
   Value.opaque typdef_object_state (PacketIn (Packet_in.make bits))
+
+let packet_in_state_at ~bits ~cursor =
+  Value.opaque typdef_object_state (PacketIn (Packet_in.make_at bits cursor))
 
 (* Counter arrays *)
 

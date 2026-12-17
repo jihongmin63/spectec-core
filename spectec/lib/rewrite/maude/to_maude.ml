@@ -656,16 +656,9 @@ let delegation_eqs : (string * (int * string list * string list)) list =
     nat_fold "$max_nat" "max(N:Nat, M:Nat)";
     nat_fold "$min" "min(N:Nat, M:Nat)";
     nat_fold "$min_nat" "min(N:Nat, M:Nat)";
-    (* new-spec-only: decimal text to int (the interpreter's int_of_string) *)
-    ( "$text_to_int",
-      ( 1,
-        [],
-        [
-          deleg_line "$text_to_int"
-            [ txtp "S:String" ]
-            (intp "rat(S:String, 10)");
-        ] ) );
   ]
+  @ Builtin_native_numbers.delegations ~id:MI.id ~natp ~intp ~boolp
+  @ Builtin_text_sort.native_delegations ~id:MI.id ~intp ~txtp
 
 (* Equations the [eq] symbol gains over the wrapped scalars (its structural
    rules over options/lists/user types are kept as CTRS rules). Different
@@ -1085,6 +1078,15 @@ let encode_index (orig : spec) : encode_index =
 let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
     =
   let idx = encode_index orig in
+  let rec enc_opaque = function
+    | Opaque.Ctor (sym, args) -> T.app_t sym (List.map enc_opaque args)
+    | Opaque.List vs ->
+        List.fold_right (fun v rest -> T.cons_t (enc_opaque v) rest) vs T.nil_t
+    | Opaque.Bool b -> T.bool_t ~scalars b
+    | Opaque.Nat n when n >= 0 -> T.bnat_lit ~scalars n
+    | Opaque.Int n -> T.int_lit ~scalars n
+    | Opaque.Nat _ -> invalid_arg "opaque reifier produced negative natural"
+  in
   (* The declared field types of the variant case [origin]/[mixop], so a numeric
      leaf can be coerced to the [int]/[nat] the case expects. *)
   let case_field_typs (origin : string) (mixop : Lang.Il.mixop) :
@@ -1182,10 +1184,14 @@ let encode_value ~(scalars : T.scalar_theory) (orig : spec) (v : value) : R.term
         T.variant_t origin mixop (List.map2 enc ftyps args)
     | FuncV _ -> T.nil_t
     (* impty base has no function values *)
-    | OpaqueV o ->
-        invalid_arg
-          (Printf.sprintf "meta_term_of_value: an opaque %s value has no term"
-             (Opaque.name o))
+    | OpaqueV o -> (
+        match Opaque.reify o with
+        | Some data -> enc_opaque data
+        | None ->
+            invalid_arg
+              (Printf.sprintf
+                 "meta_term_of_value: an opaque %s value has no term"
+                 (Opaque.name o)))
   in
   enc None v
 

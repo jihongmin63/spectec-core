@@ -1,0 +1,26 @@
+;; Test-only roots make all eight builtin rules reachable during pruning.
+;; These clauses are observations, not original local interpreter definitions.
+
+dec $numeric_anchor_sum() : int
+def $numeric_anchor_sum() = $sum_int([ 1 ])
+
+dec $numeric_anchor_max() : int
+def $numeric_anchor_max() = $max_int([ 1 ])
+
+dec $numeric_anchor_min() : int
+def $numeric_anchor_min() = $min_int([ 1 ])
+
+dec $numeric_anchor_bits_unsigned() : int
+def $numeric_anchor_bits_unsigned() = $bits_to_int_unsigned([ true ])
+
+dec $numeric_anchor_bits_signed() : int
+def $numeric_anchor_bits_signed() = $bits_to_int_signed([ true ])
+
+dec $numeric_anchor_to_bits_unsigned() : bits
+def $numeric_anchor_to_bits_unsigned() = $int_to_bits_unsigned(1, 0)
+
+dec $numeric_anchor_to_bits_signed() : bits
+def $numeric_anchor_to_bits_signed() = $int_to_bits_signed(1, 0)
+
+dec $numeric_anchor_replace() : int
+def $numeric_anchor_replace() = $bitacc_replace(0, 0, 0, 0)

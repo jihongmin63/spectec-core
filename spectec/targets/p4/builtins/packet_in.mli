@@ -2,6 +2,9 @@ type t
 
 (** Copy the input bits. *)
 val make : bool array -> t
+val make_at : bool array -> int -> t
+val bits : t -> bool array
+val cursor : t -> int
 
 (** [ctx] must bind type [T] and header [hdr]. Return the updated packet,
     context, and P4 call result. For a short packet, return [Ok] with a

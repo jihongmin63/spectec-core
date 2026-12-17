@@ -5,7 +5,13 @@ let ( let* ) = Result.bind
 type t = { bits : bool array; cursor : int }
 
 let make (bits : bool array) : t = { bits = Array.copy bits; cursor = 0 }
+let make_at (bits : bool array) (cursor : int) : t =
+  if cursor < 0 || cursor > Array.length bits then
+    invalid_arg "Packet_in.make_at: cursor outside packet";
+  { bits = Array.copy bits; cursor }
 let length (packet : t) : int = Array.length packet.bits
+let bits (packet : t) : bool array = Array.copy packet.bits
+let cursor (packet : t) : int = packet.cursor
 
 (* [void extract<T>(out T hdr)] *)
 
