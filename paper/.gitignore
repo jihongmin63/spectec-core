@@ -1,4 +1,5 @@
 /build/
+/build-*/
 # latexmk outputs when run without -outdir=build
 /main.aux
 /main.bbl
@@ -9,10 +10,10 @@
 /main.out
 /main.pdf
 # Audit harness build products (rebuild with runtime/harness/build.sh; sha256 in verification.json)
-/evidence/*/runtime/harness/run.exe
-/evidence/*/runtime/harness/run.o
-/evidence/*/runtime/harness/run.cmi
-/evidence/*/runtime/harness/run.cmx
+/evidence/**/*.exe
+/evidence/**/*.o
+/evidence/**/*.cmi
+/evidence/**/*.cmx
 # Audit process byproducts (kept on disk for the local validators; not evidence)
 #  - reviewer input copies: reconstructible from payload-manifest.json (path + sha256)
 /evidence/*/claude-adversarial-review/payload/
@@ -31,3 +32,9 @@
 /evidence/*/paper-update/case-study.before.tex
 /evidence/*/paper-update/latexmk.log
 /evidence/*/paper-update/main.txt
+# Reconstructible audit input snapshot copy (598 files in input-manifest.json) and raw stream log
+/evidence/2026-12-15-translation-gap-audit-claude/input/
+/evidence/2026-12-15-translation-gap-audit-claude/events.jsonl
+# Local host process and tmux snapshots captured as session bookkeeping
+/evidence/*/start-processes.txt
+/evidence/*/start-tmux.txt
