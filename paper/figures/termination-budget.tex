@@ -2,15 +2,15 @@
 % independent budget. Same measure as confluence-budget.tex. The headroom
 % above 100% keeps the end labels clear of the curves near the top.
 \begingroup
-\input{data/evaluation-2026-12-15/termination/coverage-data}
+\input{\evaluationData/termination/coverage-data}
 \newcommand{\coverageplots}[1]{%
-  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
-  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {data/evaluation-2026-12-15/termination/coverage-#1.tsv};
+  \addplot[color=hArtifact,solid] table[x=seconds,y=aprove] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=hInput,dashed] table[x=seconds,y=natt] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=hProof,solid] table[x=seconds,y=nattpp] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=hTest,dashdotted] table[x=seconds,y=muterm] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=hInk,dotted] table[x=seconds,y=nti] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=hArtifact!65,densely dashed] table[x=seconds,y=mint] {\evaluationData/termination/coverage-#1.tsv};
+  \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=union] {\evaluationData/termination/coverage-#1.tsv};
 }
 % The bounding box is trimmed to the panel group, so \centering centers the
 % plot areas; the y labels hang left.

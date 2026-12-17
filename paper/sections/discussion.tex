@@ -15,5 +15,31 @@ Termination of that TRS therefore does not establish operational
 termination of the CTRS or discharge CRC's corresponding side condition.
 % SOURCE: paper/evidence/2026-12-06-termination-diagnosis/equality-*-probe.*
 
-Future work should establish semantic correspondence and preserve
-condition evaluation during unraveling.
+A separate static audit of the post-patch translation boundary identifies two
+additional pre-existing gaps alongside three previously known built-in
+mismatches (\texttt{min\_nat} returning zero instead of the minimum or failing
+on empty input, and \texttt{strip\_prefix} and \texttt{strip\_suffix}
+succeeding on non-matching inputs).
+First, primitive-type subtyping expressions (\texttt{SubE}) collapse to
+\texttt{true} without evaluating their operand, which can erase a failing call
+and its dependency slice.
+Second, ordinary translated left-hand sides do not guard against irreducible
+subterms from failing calls, so a rule that discards an argument can rewrite
+where the eager interpreter fails.
+These findings come from static source inspection only; we have not yet
+measured their reachability in the 868 evaluated P4 definitions or run their
+regression checks.
+% SOURCE: paper/evidence/2026-12-15-translation-gap-audit-gpt6sol/report.md;
+% paper/evidence/2026-12-15-builtin-rule-contract-review/report.md.
+
+Other practical limitations also remain.
+The execution oracle's decoder cannot yet convert the new eBPF opaque
+constructors back into OCaml opaque values, so direct eBPF opaque tests compare
+reduced Maude terms instead of decoded values.
+In addition, the source-audit classifications rely on manual arguments and
+interpreter traces rather than machine-checked certificates, and the planned
+independent adversarial review for termination remains pending.
+
+Future work should establish semantic correspondence, preserve condition
+evaluation during unraveling, and test and resolve the static translation gaps
+and built-in mismatches.

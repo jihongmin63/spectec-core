@@ -40,6 +40,10 @@ The CTRS also rejects all 297 programs that the interpreter rejects
 ordinarily.
 The remaining 32 programs have unresolved interpreter outcomes.
 These comprise 29 parse errors, two timeouts and one execution error.
+Every per-program outcome matches the prior validation run before the
+built-in-rule update of Section~\ref{sec:setup}.
+Because the corpus runs only P4 type checking, these tests do not separately
+measure whether the newly added built-in rules execute.
 
 % Populate counts only from a joint, per-program record for the interpreter
 % and the executable CTRS at the same specification revision.
@@ -51,18 +55,18 @@ These comprise 29 parse errors, two timeouts and one execution error.
 % eval/validation/check_diff_p4.sh (joint.tsv per program, summary.json for
 % this table).
 % SOURCE: canonicalization in maude/of_maude.ml.
-% Counts: paper/data/remeasure-69145b19/validation/summary.json (per program:
-% joint.tsv; crosstab: status-crosstab.tsv), the final joint run. Run
-% 2026-12-10 19:37:00--20:08:53 KST, exit 0, harness check_diff_p4.sh at
-% d0171415 with defaults (ITIMEOUT 300 s, also the per-program Maude retry
-% limit; BATCH_TIMEOUT 1800 s; CHUNK 30; RESCHUNK 20), Maude 3.5.1
-% (9dd4044e6939). Binary: new-rewrite 69145b19 (depth-2 iteration fix),
-% main.exe sha256 39914de4c71c; summary.json git_commit d0171415 is the
-% harness tree, whose spectec/specs and spectec/testdata equal 69145b19's.
+% Counts: paper/data/validation-2026-12-17-builtin-rules/summary.json (per
+% program: joint.tsv; crosstab: status-crosstab.tsv). Run 2026-12-17
+% 09:35:30--10:09:12 KST, exit 0, harness check_diff_p4.sh with defaults
+% (ITIMEOUT 300 s, also the per-program Maude retry limit; BATCH_TIMEOUT
+% 1800 s; CHUNK 30; RESCHUNK 20), Maude 3.5.1 (9dd4044e6939). Binary sha256
+% eefbd84522aa, the build used by sweeps/builtin-rules-20261215 (d36f570f plus
+% the builtin-rule change). Every per-program status equals the 2026-12-10 run
+% of 69145b19 in paper/data/remeasure-69145b19/validation.
 % spec_tree_sha256 3e599321e56f also identifies the specification used by
-% data/evaluation-2026-12-15; its manifests record the analysis inputs.
-% Server: Docker d0b9b806ef52, AMD Ryzen 9 9950X, 32 logical CPUs, 121 GiB
-% (not the termination server). Unresolved, interpreter/Maude:
+% data/evaluation-2026-12-15-builtin-rules.
+% Server: Docker d8af7f18d0ae, AMD Ryzen 9 9950X, 32 logical CPUs, 121 GiB.
+% Unresolved, interpreter/Maude:
 % p4_16_errors/issue1944.p4 TIMEOUT/OK, p4_16_errors/width_e.p4
 % TIMEOUT/ERROR, p4_16_errors/init-entries-error3-bmv2.p4 ERROR/STUCK
 % (interpreter Assert_failure in Xl.Num.bin: nat n_last - n_delta = 2 - 10

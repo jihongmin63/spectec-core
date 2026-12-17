@@ -2,10 +2,10 @@
 % in the style of the termination Union curve; it counts every definition
 % whose check ended with a YES or MAYBE within the threshold.
 \begingroup
-\input{data/evaluation-2026-12-15/confluence/crc-timing-data}
+\input{\evaluationData/confluence/crc-timing-data}
 \newcommand{\crccurve}[1]{%
   \addplot[color=black,dashed,line width=1.15pt] table[x=seconds,y=decided]
-    {data/evaluation-2026-12-15/confluence/crc-coverage-#1.tsv};
+    {\evaluationData/confluence/crc-coverage-#1.tsv};
 }
 % The bounding box is trimmed to the panel group, so \centering centers the
 % plot areas; the y labels hang left.

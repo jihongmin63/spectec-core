@@ -9,14 +9,12 @@ specification~\cite{lee2026p4spectec}.
 Each evaluated definition is analyzed together with its transitive
 dependencies.
 For each definition the six checkers in Table~\ref{tab:checker-versions}
-receive the same TRS for termination checking.
+receive tool-specific encodings of the same TRS for termination checking.
 MFE's CRC receives the corresponding CTRS for confluence checking.
 Each check has a 1,800-second time limit.
 
-% SOURCE: data/evaluation-2026-12-15/{termination,confluence};
-% scripts/assemble_evaluation.py freezes sources and records their hashes.
-% Specification tree 3e599321e56f; termination translation 69145b19;
-% MFE matching-condition translation 634eece0.
+% SOURCE: data/evaluation-2026-12-15-builtin-rules/inputs/sources.json;
+% scripts/assemble_builtin_evaluation.py records mixed per-result provenance.
 We evaluate a fixed revision of the P4 specification.
 After specialization the evaluation includes 795 functions and 73 relations.
 We exclude 151 definitions whose dependency slices contain unsupported
@@ -26,8 +24,26 @@ Specialization can produce multiple definitions from a single source
 declaration.
 We count each specialized definition separately even when two definitions
 produce identical slices.
-The evaluated revision includes the fixes mentioned in
+The evaluated revision includes the three earlier fixes mentioned in
 Section~\ref{sec:diagnosis}.
+
+% The snapshot merges 72 definitions remeasured after the builtin-rule change
+% (432 termination and 40 CRC jobs) with 796 whose input hashes are unchanged.
+% SOURCE: sweeps/builtin-rules-20261215/postpatch/{impact-summary.json,
+% validation-approved.json}; evidence/2026-12-15-builtin-rule-contract-review.
+Following an audit of P4 built-in coverage, we completed rewrite rules for
+15 built-ins, registered six previously missing interpreter built-ins
+(adopting the upstream 2,048-bit width cap for bit conversions, a
+\texttt{text*} result for \texttt{\$split\_text}, and stable ascending sorting
+for \texttt{\$sort\_}), and added struct-alias field forwarders and opaque
+reification for eBPF state.
+Comparing encoded analysis inputs against the baseline snapshot shows that
+72 of the 868 definitions change (29 functions and 43 relations), while the
+other 796 definitions retain identical inputs and keep the same 766-group CRC
+partition.
+We remeasured those 72 definitions (432 termination checks and 40 CRC checks)
+and merged them with the reused results for the 796 unchanged definitions.
+The 151 extern-evaluation exclusions remain fixed across this update.
 
 % Tool hashes and per-record provenance are retained in the replication data.
 The analyses run on servers with an AMD Ryzen 9 9950X processor with
@@ -88,7 +104,7 @@ Each checker receives its own budget $b$.
     \toprule
     Tool & Property & Input formalism & Budget / threshold \\
     \midrule
-    AProVE, NaTT, NaTT++, & Termination & TRS in TPDB format & 1,800\,s solver \\
+    AProVE, NaTT, NaTT++, & Termination & TRS in tool format & 1,800\,s solver \\
     Mint, MU-TERM, NTI & & & 32\,GiB RSS \\
     MFE CRC & Confluence & CTRS in Maude format & 1,800\,s checker \\
     & & & 32\,GiB RSS \\
@@ -102,25 +118,29 @@ Each checker receives its own budget $b$.
 \label{sec:termination-results}
 
 We apply six termination checkers to the TRS generated for each of the
-868 evaluated definitions.
-The runs include 86 \texttt{MEMORY\_LIMIT} outcomes.
+\builtinPopulation\ evaluated definitions.
+Across the 5,208 termination checks, \builtinTermMemory\ end in
+\texttt{MEMORY\_LIMIT}.
 No checker proves nontermination of any generated TRS.
 Figures~\ref{fig:termination-matrix}--\ref{fig:termination-size-time}
 report the results.
 
-% SOURCE: data/evaluation-2026-12-15/termination, rendered with the
-% inclusive 32 GiB reporting threshold by render_verification_figures.py.
+% SOURCE: \evaluationData/termination/verification-figures.json and
+% proof-matrix-order.tsv; scripts/render_builtin_manuscript_statistics.py.
 
 The six checkers collectively prove termination of the generated TRSs
-for 716 of 868 definitions as shown in Figure~\ref{fig:termination-matrix}.
-This is 82.5\% of the evaluation scope.
-The proofs cover 690 of 795 functions and 26 of 73 relations.
-The corresponding coverage is 86.8\% for functions and 35.6\% for relations.
-All six checkers succeed on 443 definitions.
+for \builtinTermUnion\ of \builtinPopulation\ definitions as shown in
+Figure~\ref{fig:termination-matrix}.
+This is \builtinTermCoverage\% of the evaluation scope.
+The proofs cover \builtinTermFunctionProved\ of \builtinFunctionPopulation\
+functions and \builtinTermRelationProved\ of \builtinRelationPopulation\
+relations.
+The corresponding coverage is 86.7\% for functions and 35.6\% for relations.
+All six checkers succeed on \builtinTermAllSix\ definitions.
 
 NaTT++ proves almost every definition proved by any checker.
-It proves 715 definitions including 689 functions and 26 relations.
-This is 82.4\% of all evaluated definitions and 99.9\% of the union.
+It proves 714 definitions including 688 functions and 26 relations.
+This is 82.3\% of all evaluated definitions and 99.9\% of the union.
 It is the only checker to prove 31 definitions.
 The sole definition proved by another checker but not by NaTT++ is
 \texttt{\$un\_bnot}.
@@ -151,8 +171,8 @@ Figure~\ref{fig:budget} shows how many definitions receive a termination
 verdict within each checker time budget.
 Within 60 seconds at least one checker returns a verdict for 701 functions
 and 28 relations.
-The union proves 623 of these definitions, or 71.8\% of the evaluation
-scope: 606 functions and 17 relations.
+The union proves \builtinTermProvedAtSixty\ of these definitions, or 71.7\%
+of the evaluation scope: 605 functions and 17 relations.
 AProVE alone proves the same definitions within that budget.
 At 1,800 seconds 785 functions (98.7\%) and 71 relations (97.3\%) have
 a verdict.
@@ -160,11 +180,15 @@ NaTT++ alone returns a verdict for all 785 of these functions and for
 69 of the relations.
 The remaining 12 definitions reach the time or memory limit with every
 checker.
-At 1,800 seconds the union proves 716 definitions.
-NaTT++ proves 715 definitions and AProVE proves 678.
+At 1,800 seconds the union proves \builtinTermProvedAtLimit\ definitions.
+NaTT++ proves 714 definitions and AProVE proves 677.
 All 26 proved relations finish within 300.8 checker seconds.
-The curves exclude results reported beyond each time threshold.
-% SOURCE: data/evaluation-2026-12-15/termination/verification-figures.json
+The curves exclude results reported beyond each time threshold; Mint reports
+one additional \texttt{YES} (\texttt{\$find\_constructorDef\_i}) at
+1,800.079 seconds, which remains in Figure~\ref{fig:termination-matrix} but
+lies outside the curve without changing the union because AProVE and NaTT++
+prove it within the limit.
+% SOURCE: \evaluationData/termination/verification-figures.json
 % (at_seconds, answered_at_seconds, tool_{answered,proved}_at_seconds).
 % Mint reports YES for $find_constructorDef_i at 1800.079 s.
 % This remains in the outcome matrix but is outside the budget curve.
@@ -194,12 +218,15 @@ Slice size includes transitive dependencies.
 Each proved definition contributes its fastest \texttt{YES}.
 Each unproved definition contributes its fastest \texttt{MAYBE} if one
 exists.
-Definitions with neither result appear at the 1,800-second timeout limit.
+All 12 definitions with neither result time out on at least five checkers
+(with NaTT++ hitting \texttt{MEMORY\_LIMIT} on 11 of them) and appear at the
+1,800-second timeout limit, with none omitted.
 A fast \texttt{MAYBE} indicates a quick inconclusive end to proof search.
 Proved definitions span slice sizes from 1 to 4,318 rules.
-The 47 unproved relations span 742 to 6,826 rules.
-The 105 unproved functions span 55 to 7,076 rules.
+The 47 unproved relations span 748 to 6,826 rules.
+The 106 unproved functions span 55 to 7,076 rules.
 These observations do not isolate slice size as the cause of proof difficulty.
+% SOURCE: \evaluationData/termination/size-time-outcomes.tsv.
 
 \begin{figure}[!htbp]
   \centering
@@ -223,16 +250,19 @@ These observations do not isolate slice size as the cause of proof difficulty.
 \subsection{Confluence Verification}
 \label{sec:confluence-results}
 
-The confluence experiment applies MFE's CRC to the same 868 definitions.
+The confluence experiment applies MFE's CRC to the same
+\builtinPopulation\ definitions.
 Definitions with identical CTRSs for confluence checking share a check.
-This yields 766 distinct checks.
-% SOURCE: data/evaluation-2026-12-15/confluence/outcome-summary.json.
+This yields \builtinCrcGroups\ distinct checks.
+% SOURCE: \evaluationData/confluence/outcome-summary.json and
+% definition-outcomes.tsv; scripts/render_builtin_manuscript_statistics.py.
 
-CRC succeeds for 302 of 868 definitions (34.8\%).
-These comprise 298 of 795 functions (37.5\%) and four of 73 relations
-(5.5\%).
-It returns \texttt{MAYBE} for 96 definitions, reaches the time limit for
-465, and reaches the memory limit for five.
+CRC succeeds for \builtinCrcYes\ of \builtinPopulation\ definitions
+(\builtinCrcCoverage\%).
+These comprise \builtinCrcFunctionYes\ of \builtinFunctionPopulation\
+functions (38.2\%) and five of \builtinRelationPopulation\ relations (6.8\%).
+It returns \texttt{MAYBE} for \builtinCrcMaybe\ definitions, reaches the
+time limit for \builtinCrcTimeout, and reaches the memory limit for five.
 Figure~\ref{fig:confluence-outcomes} shows these outcomes by definition kind.
 
 \begin{figure}[!htbp]
@@ -242,29 +272,33 @@ Figure~\ref{fig:confluence-outcomes} shows these outcomes by definition kind.
     Segment widths count definitions; definitions with identical CTRSs share
     a check. Dark gray denotes \texttt{MEMORY\_LIMIT}.}
   \Description{Two stacked bars show outcomes for 795 functions and 73
-    relations. The function bar contains 298 YES, 93 MAYBE, 400 TIMEOUT,
-    and 4 MEMORY\_LIMIT outcomes. The relation bar contains 4 YES,
-    3 MAYBE, 65 TIMEOUT, and 1 MEMORY\_LIMIT outcome.}
+    relations. The function bar contains 304 YES, 87 MAYBE, 400 TIMEOUT,
+    and 4 MEMORY\_LIMIT outcomes. The relation bar contains 5 YES,
+    2 MAYBE, 65 TIMEOUT, and 1 MEMORY\_LIMIT outcome.}
   \label{fig:confluence-outcomes}
 \end{figure}
 
-The 96 definitions with a \texttt{MAYBE} outcome share 93 distinct CTRSs.
-Across these checks, CRC leaves 303 critical pairs unproved.
+The \builtinCrcMaybe\ definitions with a \texttt{MAYBE} outcome share
+\builtinCrcMaybeGroups\ distinct CTRSs.
+Across these checks, CRC leaves 294 critical pairs unproved.
 A \texttt{MAYBE} does not establish nonconfluence: the checker has not
 proved these pairs joinable.
 CRC does not decide nonconfluence, so no check returns \texttt{NO}.
-% SOURCE: data/evaluation-2026-12-15/confluence/critical-pair-counts.json.
+% SOURCE: \evaluationData/confluence/critical-pair-counts.json.
 
 Figure~\ref{fig:confluence-budget} shows how many definitions receive a
 CRC verdict within each time budget.
-Within one second CRC returns a verdict for 214 functions, 204 of them
+Within one second CRC returns a verdict for 212 functions, 203 of them
 \texttt{YES}.
-Within 60 seconds it returns a verdict for 351 functions and five
+Within 60 seconds it returns a verdict for 352 functions and five
 relations.
 At 1,800 seconds 391 functions (49.2\%) and seven relations (9.6\%)
 have a verdict.
+This count includes two function \texttt{MAYBE} verdicts recorded at
+1,801.2 seconds of total MFE runtime, which finished within the 1,800-second
+checker limit after Full Maude loading and are plotted at the cap.
 The remaining definitions reach the time or memory limit.
-% SOURCE: data/evaluation-2026-12-15/confluence/outcome-summary.json (timing).
+% SOURCE: \evaluationData/confluence/outcome-summary.json (timing).
 
 \begin{figure}[!htbp]
   \centering
@@ -288,9 +322,10 @@ Figure~\ref{fig:confluence-size-time} relates CTRS slice size to the
 recorded CRC check time.
 CRC succeeds only on slices of at most 777 rules.
 All 453 definitions with more than 807 rules reach the time limit.
-Timeouts start at 137 rules.
+Timeouts start at 196 rules.
 These observations do not isolate slice size as the cause of the
 timeouts.
+% SOURCE: \evaluationData/confluence/definition-outcomes.tsv.
 
 \begin{figure}[!htbp]
   \centering
@@ -325,172 +360,189 @@ The recorded CRC successes therefore do not establish global confluence.
 \subsection{Source Audit and Specification Defects}
 \label{sec:diagnosis}
 
-We audit the source definitions for which at least one termination checker
-returns \texttt{YES} or \texttt{MAYBE}.
-Combining the six checkers gives 716 definitions with a \texttt{YES} and
-140 with a \texttt{MAYBE} but no \texttt{YES}.
-The other 12 definitions have only resource-bounded inconclusive outcomes
-and are outside this audit.
-The audit examines finite inputs of the declared SpecTec types and
-classifies 822 definitions as terminating and 34 as nonterminating.
-These classifications are based on source arguments and counterexamples,
-not machine-checked certificates; the planned independent adversarial
-review is pending.
-% SOURCE: evidence/2026-12-14-source-termination-audit/results.tsv;
-% termination-classification.json reconciles this audit with the latest snapshot.
+We reconcile the source audits with the measured snapshot used above.
+The audited populations and all 103 P4 specification files are unchanged.
+We reanalyse the two definitions that call newly registered interpreter
+builtins, check preservation of the source arguments for the other changed
+slices, and reuse the remaining judgments.
+Both audits examine source calls on finite ground values of the declared
+SpecTec input types, including their premises and helper calls.
+We use \texttt{TRUE} for a property supported by a source argument and
+\texttt{FALSE} for a property refuted by a source-level counterexample.
+The audits assess two questions: whether checker successes (\texttt{YES})
+agree with source judgments without false positives, and whether
+inconclusive results (\texttt{MAYBE}) surface genuine counterexamples.
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \caption{Combined termination-checker outcomes against the source audit.
-    A positive assertion is \texttt{YES}; a negative assertion is
-    \texttt{NO}. Inconclusive outcomes are kept separate.}
-  \label{tab:termination-source-audit}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    Checker outcome & Terminating & Nonterminating & Not audited \\
-    \midrule
-    \texttt{YES} & 716 (TP) & 0 (FP) & 0 \\
-    \texttt{NO} & 0 (FN) & 0 (TN) & 0 \\
-    \texttt{MAYBE}, no \texttt{YES} & 106 & 34 & 0 \\
-    Only time/memory limits & 0 & 0 & 12 \\
-    \midrule
-    Total & 822 & 34 & 12 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Table~\ref{tab:termination-source-audit} records 716 true positives and
-no false positives relative to the source audit.
-No checker returns \texttt{NO}, so the observed true-negative and
-false-negative counts are both zero; there are no negative assertions
-whose accuracy can be assessed.
-The 106 terminating definitions with only a \texttt{MAYBE} among their
-non-resource outcomes are unproved cases, not false negatives.
-Likewise, the 34 nonterminating definitions with a \texttt{MAYBE} are
-not successful nontermination detections.
-
-All 34 counterexamples concern relations and share a constructor-recursion
-mechanism.
-A finite global environment contains a control constructor whose local
-declarations instantiate that same constructor.
-The recursive call preserves the constructor, arguments, and store while
-extending the instance path; no premise before the next recursive call
-bounds that path.
-Each relation reproduces this path in both the original IL and SL
-interpreters, with a bounded observer recording 32 constructor entries
-and no returns.
-The repeated source premises, rather than the finite trace alone, support
-the nontermination argument.
-% SOURCE: evidence/2026-12-14-source-termination-audit/runtime/README.md,
-% verification.json, and review.md.
-
-These raw relation inputs do not establish 34 specification defects.
-They satisfy the declared SpecTec input types but need not be outputs of
-P4 type checking.
-The direct self-instantiation and self-application examples are rejected
-when expressed as whole P4 programs: a control's body is checked before
-its constructor is registered.
-The checks therefore establish no unintended nontermination of a
-type-checked P4 program, without excluding all such cases.
-Intentional divergence in P4 execution is not a specification defect.
-% SOURCE: evidence/2026-12-14-source-termination-audit/bug-assessment/README.md
-% and runtime/whole-program/results.json.
-
-We separately audit confluence for the 398 definitions with a CRC
-\texttt{YES} or \texttt{MAYBE}, covering 394 distinct checking groups.
-The 470 definitions with only time or memory limits are outside this audit.
-Table~\ref{tab:confluence-source-audit} distinguishes the checker outcome
-from the source judgment: \texttt{TRUE} is supported by a source argument,
-\texttt{FALSE} by a nonjoinable same-input witness, and \texttt{UNKNOWN}
-means that neither has been established.
-These judgments concern closed source calls on finite ground values of
-the declared SpecTec input types, including their premises and helper
-calls; they do not assert totality or global confluence of the generated CTRSs.
-We reviewed clause overlaps, feasible premises, and branch joinability.
-The initial table and selected evidence underwent an adversarial Claude
-review, whose nine findings were addressed through local checks.
-We then reanalysed all 80 initially unresolved definitions (77 groups)
-from the original rules and builtin implementations, followed by independent
-local cross-review of every group. This established 78 additional
-\texttt{TRUE} judgments while retaining two \texttt{UNKNOWN}s.
-The resulting arguments and interpreter traces are not machine-checked
-proof certificates.
-% SOURCE: evidence/2026-12-15-confluence-unknown-reanalysis/
+For termination, we audit the 856 source definitions for which at least
+one checker returns \texttt{YES} (715) or \texttt{MAYBE} with no
+\texttt{YES} (141), classifying 822 as \texttt{TRUE} and 34 as
+\texttt{FALSE}.
+The only best-outcome change under the updated snapshot is
+\texttt{\$write\_bits\_from\_value}, which moves from \texttt{YES} to
+\texttt{MAYBE} while retaining its \texttt{TRUE} judgment (the newly
+registered bit conversions perform finite work or fail at the width bound,
+and recursion traverses finite value structure).
+For confluence, we audit the 398 definitions (394 checking groups) with a
+CRC \texttt{YES} or \texttt{MAYBE}, reviewing clause overlaps, feasible
+premises, and branch joinability.
+An initial adversarial Claude review (nine findings addressed locally) and
+a subsequent reanalysis of all 80 initially unresolved definitions (77
+groups) with independent local cross-review established 78 additional
+\texttt{TRUE} judgments.
+Under the updated snapshot, 18 audited definitions have changed inputs:
+preservation checks retain 17 \texttt{TRUE} judgments (including all seven
+definitions that shift from CRC \texttt{MAYBE} to \texttt{YES}:
+\texttt{ConstDecl\_eval}, \texttt{\$exit\_e}, \texttt{\$find\_type\_e},
+\texttt{\$add\_var\_e}, \texttt{\$add\_vars\_e}, \texttt{\$find\_var\_e},
+and \texttt{\$update\_var\_e}), and
+\texttt{\$select\_action} becomes \texttt{TRUE} under the newly registered
+stable-sort contract (its empty, singleton, and multiple-match cases are
+disjoint, and complementary guards select a unique match including ties).
+This yields 397 resolved confluence judgments (396 \texttt{TRUE} and one
+\texttt{FALSE}). For \texttt{\$fresh\_typeIds} (CRC \texttt{YES}), we prove
+a separate operational result: from the same initial provider, counter,
+and cache state, its disjoint zero and positive clauses and the
+interpreter's head-before-tail evaluation yield at most one successful
+result and final state by induction, considering every feasible source clause.
+This does not resolve the original audit's unspecified treatment of
+hidden state and RHS scheduling, so its table judgment remains
+\texttt{UNKNOWN}. If stateful RHS reductions may instead occur in either
+order, length two gives distinct literal-name lists
+\texttt{[FRESH\_\_0,FRESH\_\_1]} and
+\texttt{[FRESH\_\_1,FRESH\_\_0]} from the same initial counter.
+That counterexample concerns the unrestricted model, not an alternative
+execution admitted by the interpreter. No further experiment is needed
+to distinguish these two properties.
+These classifications rely on source arguments and interpreter traces
+rather than machine-checked certificates; the planned independent
+adversarial review for termination is pending.
+% SOURCE: evidence/2026-12-17-section45-incremental/
+% {reconciliation,summary,termination-results,confluence-results}.json,
+% termination/evidence.md, confluence/evidence.md, select-action/evidence.md,
+% and fresh-typeids/evidence.md.
+% Prior source arguments: evidence/2026-12-14-source-termination-audit/results.tsv;
+% evidence/2026-12-15-confluence-unknown-reanalysis/
 % {summary,results,combined-results,verification}.json and reviews/;
 % initial review: evidence/2026-12-15-confluence-audit/claude-adversarial-review/.
 
 \begin{table}[htbp]
   \centering
-  \small
-  \caption{CRC outcomes against the source-call confluence audit.
-    \texttt{UNKNOWN} is an unresolved audit judgment, not nonconfluence.}
-  \label{tab:confluence-source-audit}
-  \begin{tabular}{@{}lrrr@{}}
+  \renewcommand{\arraystretch}{1.3}
+  \caption{Checker outcomes against the updated source audit for
+    termination and confluence. For termination, \texttt{MAYBE} denotes at
+    least one \texttt{MAYBE} and no \texttt{YES} across the six checkers.
+    Confluence counts report resolved source judgments and omit one
+    \texttt{UNKNOWN} under CRC \texttt{YES} (\texttt{\$fresh\_typeIds}), as
+    well as the 12 termination and 470 confluence definitions with only time
+    or memory limits.}
+  \label{tab:source-audit}
+  \begin{tabular*}{0.78\linewidth}{@{\extracolsep{\fill}}llrr@{}}
     \toprule
-    CRC outcome & \texttt{TRUE} & \texttt{FALSE} & \texttt{UNKNOWN} \\
+    Property & Checker outcome & \texttt{TRUE} & \texttt{FALSE} \\
     \midrule
-    \texttt{YES} & 301 & 0 & 1 \\
-    \texttt{MAYBE} & 94 & 1 & 1 \\
+    Termination & \texttt{YES} & 715 & 0 \\
+                & \texttt{MAYBE} & 107 & 34 \\
     \midrule
-    Total & 395 & 1 & 2 \\
+    Confluence  & \texttt{YES} & 308 & 0 \\
+                & \texttt{MAYBE} & 88 & 1 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+Table~\ref{tab:source-audit} summarizes both audits in a unified layout.
+Across both properties, every resolved definition with a checker
+\texttt{YES} (715 for termination and 308 for confluence) receives a
+source judgment of \texttt{TRUE} with zero \texttt{FALSE} cases.
+Conversely, all source-level counterexamples appear under \texttt{MAYBE}:
+34 nonterminating definitions out of 141 for termination, and one
+nonconfluent definition out of 89 for confluence.
+The confluence \texttt{TRUE} arguments cover maps with duplicate keys
+(retaining the last binding) and numeric values with zero widths or
+out-of-range payloads (accounting for partial operations and failed
+premises).
+% SOURCE: evidence/2026-12-15-confluence-unknown-reanalysis/batches/
+% {maps,numeric,other}/evidence.md.
+
+\paragraph{Verified Counterexamples and Specification Defects.}
+Table~\ref{tab:defect-classification} summarizes the nontermination and
+nonconfluence cases found in the evaluated P4 specification, matching the
+\texttt{FALSE} counts in Table~\ref{tab:source-audit}.
+Intentional P4 runtime divergence (such as parser state-machine loops)
+lies outside the evaluated scope due to the extern-evaluation exclusion.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.4}
+  \caption{Nontermination and nonconfluence cases found in the evaluated P4
+    specification (corresponding to the \texttt{FALSE} column of
+    Table~\ref{tab:source-audit}).}
+  \label{tab:defect-classification}
+  \begin{tabular}{@{}llrl@{}}
+    \toprule
+    Property & Case & Defs & Status \\
+    \midrule
+    Termination & Cyclic constructor instantiation & 34 & Unreported; unfixed \\
+    \addlinespace[3pt]
+    Confluence & \texttt{\$partition\_parameterListIR} overlap & 1 &
+      Previously reported (\href{https://github.com/kaist-plrg/p4-spectec/issues/480}{\#480}); fixed later \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-The reanalysis covers raw maps with duplicate keys and numeric values
-with zero widths or out-of-range payloads; it does not restrict inputs to
-values produced by accepted P4 programs. The original map conversion
-retains the last binding of each key, and the numeric proofs include
-partial operations and failed premises. These implementation contracts
-support the source-call arguments; they do not establish preservation
-by the generated rewrite helpers or global CTRS confluence.
+In the evaluated revision, all 34 termination \texttt{FALSE} cases concern
+relations sharing one constructor-recursion mechanism.
+A finite global environment contains a control constructor whose local
+declarations instantiate that same constructor.
+The recursive call preserves the constructor, arguments, and store while
+extending the instance path; no premise before the next recursive call
+bounds that path.
+Archived runs reproduce this path for each relation in both the IL and SL
+interpreters, with a bounded observer recording 32 constructor entries
+and no returns, and the repeated source premises support nontermination.
+The relevant source premises and interpreter behavior are unchanged, so
+we retain these counterexamples without repeating the runs.
+On whole P4 programs, direct self-instantiation and self-application are
+rejected because \texttt{Program\_ok} type-checks a control's body before
+registering its constructor.
+% SOURCE: evidence/2026-12-14-source-termination-audit/runtime/README.md,
+% verification.json, review.md, bug-assessment/README.md, and
+% runtime/whole-program/results.json.
 
-The two unresolved definitions remain in the 398-definition denominator.
-For \texttt{\$fresh\_typeIds} (CRC \texttt{YES}), the original interpreters
-produce the same sequence from the same initial counter using their fixed
-evaluation order, but the source-call treatment of hidden state and
-reduction scheduling remains to be specified. Different initial counters
-are not a same-input counterexample, and no alpha-equivalence quotient
-is assumed. For \texttt{\$select\_action} (CRC \texttt{MAYBE}), the multiple-match
-case calls the declared but unimplemented \texttt{\$sort\_} builtin;
-its intended contract, including equal-priority ordering, is unresolved.
-Neither judgment asserts nonconfluence or a detected P4 defect.
-% SOURCE: evidence/2026-12-15-confluence-unknown-reanalysis/batches/
-% {maps,numeric,other}/evidence.md; other/runtime/{fresh,sort}-*.log.
-
-The single \texttt{FALSE} is \texttt{\$partition\_parameterListIR}.
+The single confluence \texttt{FALSE} in the evaluated revision is
+\texttt{\$partition\_parameterListIR}.
 Let \(p=\texttt{\_EMPTY IN BOOL "x" eps}\).
 The declared-type input \(([p],[\texttt{"x"}],[\texttt{"x"}])\) enables
 both the default and optional clauses, producing
 \((\epsilon,[p],\epsilon)\) and \((\epsilon,\epsilon,[p])\), respectively.
 These are distinct constructor normal forms and cannot join.
 Both original IL and SL interpreters detect the overlap with determinism
-checking enabled.
-Since ordinary execution selects the first successful clause, we observe
-each result by retaining the base clause and one chosen original clause
-in memory, without changing its pattern, premises, or body.
-The full-rule overlap checks and the selected-clause observations together
-support the two source derivations; the latter are not two unrestricted
-whole-spec executions.
-% SOURCE: evidence/2026-12-15-confluence-audit/runtime/README.md,
-% verification.json, partition.spectec, and recheck-20261215T042403Z/verification.json.
-
-This overlap was previously reported upstream by KunJeong.\footnote{\url{https://github.com/kaist-plrg/p4-spectec/issues/480}}
-The present audit reproduces it in the evaluated specification.
-It is a counterexample on raw helper inputs, not an established defect
+checking enabled; retaining the base clause and one chosen original clause
+in memory confirms each derivation without altering its pattern,
+premises, or body.
+This overlap is witnessed on a raw declared-type helper input rather than shown
 reachable from a type-checked P4 program.
-The normal caller derives the two name lists from parameter properties;
-parameter well-formedness rejects a default initializer together with
-\texttt{@optional}, and parameter insertion rejects duplicate names.
-Whole-program extern tests in both interpreters accept the separate
-properties and distinct names, but reject the conflicting properties and
-duplicate names.
-These checks support the intended caller invariant without proving its
-preservation along every P4 path.
-% SOURCE: evidence/2026-12-15-confluence-audit/runtime/whole-program/extern-results.json;
-% claude-adversarial-review/c06-runtime/results.json and paper-update/issue-480.json.
+It was reported upstream and fixed with an explicit
+disjointness premise;\footnote{\url{https://github.com/kaist-plrg/p4-spectec/issues/480}}
+the evaluated snapshot predates that fix.
+% SOURCE: evidence/2026-12-15-confluence-audit/runtime/README.md,
+% verification.json, partition.spectec, recheck-20261215T042403Z/verification.json,
+% whole-program/extern-results.json, and paper-update/issue-480.json.
 
-Earlier analyses identified two nontermination mechanisms and one clause
-overlap that are corrected in the evaluated specification.
-% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/historical-*.
+Earlier analyses of prior revisions also identified three defects that
+are corrected in the evaluated specification:
+(1)~width-0 decoding in \texttt{\$bitstr\_to\_int} (which oscillates
+\(0 \to -1 \to 0\) in the interpreter and hangs \texttt{Program\_ok} on
+a two-line P4 program adding \texttt{bit<0>} constants, fixed upstream
+together with unsigned \texttt{\$un\_minus}
+wrapping);\footnote{\url{https://github.com/kaist-plrg/p4-spectec/pull/287}}
+(2)~empty-pattern divergence in \texttt{\$strip\_prefix\_rec} and
+\texttt{\$strip\_suffix\_rec} (which loop in the SpecTec interpreter on
+\texttt{""}, reported upstream and guarded in the evaluated
+specification);\footnote{\url{https://github.com/kaist-plrg/p4-spectec/pull/293}}
+and
+(3)~an overlapping zero-width clause in \texttt{\$write\_value\_from\_bits'}
+in \path{2.1.2-value-aux.spectec} (fixed upstream with an explicit
+non-zero guard).\footnote{\url{https://github.com/kaist-plrg/p4-spectec/issues/168}; \url{https://github.com/kaist-plrg/p4-spectec/pull/169}}
+% SOURCE: paper/evidence/2026-12-06-termination-diagnosis/historical-*,
+% upstream-reports.json.

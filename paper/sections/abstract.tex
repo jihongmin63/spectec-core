@@ -6,7 +6,20 @@ We translate functions and relations in SpecTecX's algorithmic language
 (AL) into conditional term rewriting systems (CTRSs).
 The translation produces CTRSs for confluence checking and term rewriting
 systems for termination checking.
-We measure verification coverage across time budgets on the P4
-specification and investigate unresolved cases for specification defects.
+We measure verification coverage across time budgets on the \builtinPopulation\
+specialized definitions in the P4 evaluation scope and audit definitions
+receiving a \texttt{YES} or \texttt{MAYBE} verdict for specification defects.
+Six termination checkers collectively prove termination for \builtinTermUnion\
+of \builtinPopulation\ generated TRSs (\builtinTermCoverage\%:
+\builtinTermFunctionProved\ of \builtinFunctionPopulation\ functions and
+\builtinTermRelationProved\ of \builtinRelationPopulation\ relations), while
+MFE's Church--Rosser Checker succeeds on \builtinCrcYes\
+(\builtinCrcCoverage\%: \builtinCrcFunctionYes\ functions and
+\builtinCrcRelationYes\ relations).
+Source audits find no false positives among resolved checker successes and
+identify 34 nonterminating definitions and one nonconfluent definition on
+declared-type inputs among inconclusive outcomes.
 We also compare the CTRS for execution validation with the SpecTecX
-interpreter on P4 programs to validate the core translation.
+interpreter on 1,568 P4 programs, observing agreement on all 1,536 programs
+with resolved interpreter outcomes (1,239 value matches and 297 ordinary
+rejections).

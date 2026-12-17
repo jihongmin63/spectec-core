@@ -12,8 +12,7 @@ The CTRS used to construct the inputs for static analysis represents
 scalar values as constructor terms and defines scalar operations by
 rewrite rules.
 Adaptation produces a CTRS for confluence checking in Maude format and a
-TRS for termination checking in the Termination Problem Data Base (TPDB)
-format.
+TRS for termination checking in tool-specific formats (TPDB, XML, and ARI).
 The CTRS for execution validation uses the same specialization and clause
 translation with Maude's built-in scalars and skips analysis adaptation.
 Sections~\ref{sec:translation} and~\ref{sec:automated-analysis} detail
@@ -154,14 +153,18 @@ Fresh-name generation adds an explicit state argument and returns the
 result with the updated state.
 This state transformation also applies to transitive callers.
 
-The translation does not define the behavior of architecture-provided
-extern operations.
-Calls to these operations become symbols without defining rewrite rules.
+For supported P4 built-ins, including numeric, bit-conversion, text, sorting,
+and eBPF object-state and callback declarations, the translation emits
+structural rewrite rules for static analysis and uses native Maude delegations
+for selected scalar operations on the execution path.
+Unsupported architecture-provided extern operations remain uninterpreted
+symbols without defining rewrite rules.
 The dynamic extern relations retain the rules that invoke these operations.
 The compile-time extern relation has no source rules and therefore
 produces no rewrite rules.
-Definitions that depend on these operations are excluded from property
-checking as described in Section~\ref{sec:setup}.
+To preserve a fixed evaluation scope across revisions, definitions that depend
+on extern evaluation remain excluded from property checking as described in
+Section~\ref{sec:setup}.
 % SOURCE: spectec/lib/rewrite/translate/to_ctrs.ml, rules_of_def;
 % spectec/lib/rewrite/translate/builtin.ml;
 % spectec/specs/p4/8-dynamic/8.11-eval-extern.spectec;

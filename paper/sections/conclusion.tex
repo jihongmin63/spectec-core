@@ -15,16 +15,21 @@ SpecTecX interpreter.
 The P4 evaluation demonstrates the coverage and limitations of this
 translation.
 The six termination checkers collectively prove termination of the
-generated TRSs for 716 of 868 definitions.
-This is 82.5\% of the evaluation scope and includes 690 functions and
-26 relations.
-Source inspection found no new termination or confluence defects among
-the 140 audited definitions.
+generated TRSs for \builtinTermUnion\ of \builtinPopulation\ definitions
+(\builtinTermCoverage\%), including \builtinTermFunctionProved\ functions
+and \builtinTermRelationProved\ relations.
+The source audits find no false positives among the resolved checker successes
+(one CRC \texttt{YES} definition remains \texttt{UNKNOWN} in the table) and
+identify 34 nonterminating definitions and one nonconfluent definition
+among the inconclusive results.
 Earlier analyses identified two nontermination mechanisms and one clause
 overlap that are corrected in the evaluated specification.
 Execution validation agrees with the SpecTecX interpreter on all 1,536
-programs with resolved interpreter outcomes.
-CRC succeeds for 302 of 868 definitions (34.8\%).
+programs with resolved interpreter outcomes (1,239 successful values and
+297 ordinary rejections).
+CRC succeeds for \builtinCrcYes\ of \builtinPopulation\ definitions
+(\builtinCrcCoverage\%), comprising \builtinCrcFunctionYes\ functions and
+five relations.
 Transferring these proofs to AL still requires a proof of semantic
 correspondence and preservation of condition evaluation during unraveling.
 Global confluence also requires discharging CRC's remaining side conditions.
