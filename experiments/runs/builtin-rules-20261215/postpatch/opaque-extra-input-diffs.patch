@@ -1,0 +1,84 @@
+--- prepatch/$find_objectState_e
++++ postpatch/$find_objectState_e
+@@ -23,4 +23,7 @@
+   op chr : NatV -> Val [ctor] .
+   op cons : Val List -> List [ctor] .
++  op ebpf-counter-array : Val -> Val .
++  op ebpf-packet-in : Val Val -> Val .
++  op ebpf-table-implementation : -> Val .
+   op eq : Val Val -> BoolV .
+   op eq-list-nameIR : Val Val -> BoolV .
+@@ -120,4 +123,7 @@
+   eq eq-list-nameIR(cons(xh:Val, xt:List), nil) = false .
+   eq eq-list-nameIR(cons(xh:Val, xt:List), cons(yh:Val, yt:List)) = and(eq-nameIR(xh:Val, yh:Val), eq-list-nameIR(xt:List, yt:List)) .
++  eq subty-objectState(ebpf-table-implementation) = true .
++  eq subty-objectState(ebpf-packet-in(bits:Val, cursor:Val)) = true .
++  eq subty-objectState(ebpf-counter-array(counts:Val)) = true .
+   eq $find-map-objectId(variant-set-lbrace---rbrace-1(ps:List), k:Val) = $find-map-objectId-walk(k:Val, ps:List) .
+   eq $find-map-objectId-walk(k:Val, nil) = none .
+--- prepatch/$update_objectState_e
++++ postpatch/$update_objectState_e
+@@ -26,4 +26,7 @@
+   op chr : NatV -> Val [ctor] .
+   op cons : Val List -> List [ctor] .
++  op ebpf-counter-array : Val -> Val .
++  op ebpf-packet-in : Val Val -> Val .
++  op ebpf-table-implementation : -> Val .
+   op eq : Val Val -> BoolV .
+   op eq-list-nameIR : Val Val -> BoolV .
+@@ -133,4 +136,7 @@
+   eq eq-list-nameIR(cons(xh:Val, xt:List), nil) = false .
+   eq eq-list-nameIR(cons(xh:Val, xt:List), cons(yh:Val, yt:List)) = and(eq-nameIR(xh:Val, yh:Val), eq-list-nameIR(xt:List, yt:List)) .
++  eq subty-objectState(ebpf-table-implementation) = true .
++  eq subty-objectState(ebpf-packet-in(bits:Val, cursor:Val)) = true .
++  eq subty-objectState(ebpf-counter-array(counts:Val)) = true .
+   eq $find-map-objectId(variant-set-lbrace---rbrace-1(ps:List), k:Val) = $find-map-objectId-walk(k:Val, ps:List) .
+   eq $find-map-objectId-walk(k:Val, nil) = none .
+--- prepatch/$update_object_qualified_e
++++ postpatch/$update_object_qualified_e
+@@ -397,4 +397,7 @@
+   op chr : NatV -> Val [ctor] .
+   op cons : Val List -> List [ctor] .
++  op ebpf-counter-array : Val -> Val .
++  op ebpf-packet-in : Val Val -> Val .
++  op ebpf-table-implementation : -> Val .
+   op eq : Val Val -> BoolV .
+   op eq-actionDef : Val Val -> BoolV .
+@@ -3033,4 +3036,13 @@
+   eq eq-list-tableEntryIR(cons(xh:Val, xt:List), cons(yh:Val, yt:List)) = and(eq-tableEntryIR(xh:Val, yh:Val), eq-list-tableEntryIR(xt:List, yt:List)) .
+   eq eq-set-lt-pair-lt-typeId-comma-typeIR-gt-gt(variant-set-lbrace---rbrace-1(x0:List), variant-set-lbrace---rbrace-1(y0:List)) = eq-list-pair-lt-typeId-comma-typeIR-gt(x0:List, y0:List) .
++  eq eq-objectState(ebpf-table-implementation, ebpf-table-implementation) = true .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-packet-in(y:Val, b:Val)) = and(eq(x:Val, y:Val), eq(a:Val, b:Val)) .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-counter-array(y:Val)) = eq(x:Val, y:Val) .
++  eq eq-objectState(ebpf-table-implementation, ebpf-packet-in(y:Val, b:Val)) = false .
++  eq eq-objectState(ebpf-table-implementation, ebpf-counter-array(y:Val)) = false .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-table-implementation) = false .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-counter-array(y:Val)) = false .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-table-implementation) = false .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-packet-in(y:Val, b:Val)) = false .
+   eq $find-map-objectId(variant-set-lbrace---rbrace-1(ps:List), k:Val) = $find-map-objectId-walk(k:Val, ps:List) .
+   eq $find-map-objectId-walk(k:Val, nil) = none .
+--- prepatch/$find_object_unqualified_e
++++ postpatch/$find_object_unqualified_e
+@@ -402,4 +402,7 @@
+   op chr : NatV -> Val [ctor] .
+   op cons : Val List -> List [ctor] .
++  op ebpf-counter-array : Val -> Val .
++  op ebpf-packet-in : Val Val -> Val .
++  op ebpf-table-implementation : -> Val .
+   op eq : Val Val -> BoolV .
+   op eq-actionDef : Val Val -> BoolV .
+@@ -3070,4 +3073,13 @@
+   eq $rev--go(nil, a:Val) = a:Val .
+   eq $rev--go(cons(x:Val, xs:List), a:List) = $rev--go(xs:List, cons(x:Val, a:List)) .
++  eq eq-objectState(ebpf-table-implementation, ebpf-table-implementation) = true .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-packet-in(y:Val, b:Val)) = and(eq(x:Val, y:Val), eq(a:Val, b:Val)) .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-counter-array(y:Val)) = eq(x:Val, y:Val) .
++  eq eq-objectState(ebpf-table-implementation, ebpf-packet-in(y:Val, b:Val)) = false .
++  eq eq-objectState(ebpf-table-implementation, ebpf-counter-array(y:Val)) = false .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-table-implementation) = false .
++  eq eq-objectState(ebpf-packet-in(x:Val, a:Val), ebpf-counter-array(y:Val)) = false .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-table-implementation) = false .
++  eq eq-objectState(ebpf-counter-array(x:Val), ebpf-packet-in(y:Val, b:Val)) = false .
+   eq $ite-object-quest(true, X-t:Opt, X-f:Opt) = X-t:Opt .
+   eq $ite-object-quest(false, X-t:Opt, X-f:Opt) = X-f:Opt .

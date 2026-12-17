@@ -1,0 +1,4 @@
+Raw outputs stay on the original server (d8af7f18d0ae): /root/spectec-core/sweeps/builtin-rules-20261215/termination
+Run directory: 1.12 GiB, 3630 files (at copy time).
+Not copied: spec/, bin/ (SHA-256 in manifest.json) and tools/<tool>/jobs/<index>/attempt-*/ (raw.tsv, stdout/stderr, proofs, MFE input/output).
+jobs.jsonl: 452 verdict records from tools/<tool>/jobs/<index>/.

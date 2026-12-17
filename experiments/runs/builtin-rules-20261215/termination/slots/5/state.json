@@ -1,0 +1,43 @@
+{
+  "slot": 5,
+  "cpus": [
+    12,
+    13,
+    28,
+    29
+  ],
+  "pid": 3115240,
+  "start_ticks": "386465810",
+  "tool": "mint",
+  "index": 58,
+  "symbol": "$write_value_from_bits_prime",
+  "job_id": "attempt-1797392482461487656-58",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-16T12:41:22+09:00",
+  "updated_at": "2026-12-16T13:11:24+09:00",
+  "cli_pid": 3115241,
+  "peak_rss_bytes": 944889856,
+  "elapsed_seconds": 1800.7875692993402,
+  "last_result": {
+    "symbol": "$write_value_from_bits_prime",
+    "tool": "mint",
+    "verdict": "TIMEOUT",
+    "stats": "eqs=312 rules=356 u=44 vars=58 owise=0",
+    "seconds": 1800.03,
+    "detail": "",
+    "wall_seconds": 1801.7916762721725,
+    "peak_rss_bytes": 944889856,
+    "started_at": "2026-12-16T12:41:22+09:00",
+    "finished_at": "2026-12-16T13:11:24+09:00",
+    "exit_code": 1,
+    "attempt": "tools/mint/jobs/0058/attempt-1797392482461487656",
+    "slot": 5,
+    "cpus": [
+      12,
+      13,
+      28,
+      29
+    ]
+  }
+}

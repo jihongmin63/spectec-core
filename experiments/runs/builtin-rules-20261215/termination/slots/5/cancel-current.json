@@ -1,0 +1,17 @@
+{
+  "job_id": "attempt-1797388062379126358-57",
+  "tool": "natt",
+  "symbol": "$write_value_fields_from_bits_prime",
+  "reason": "estimated cgroup memory headroom below reserve",
+  "preempted": true,
+  "deficit_bytes": 4044428416,
+  "requested_at": "2026-12-16T11:29:48+09:00",
+  "system_memory": {
+    "cgroup_max_bytes": 103079215104,
+    "cgroup_current_bytes": 101125156864,
+    "inactive_file_bytes": 5111951360,
+    "slab_reclaimable_bytes": 3921947520,
+    "host_available_bytes": 32109510656
+  },
+  "rss_bytes": 19940319232
+}

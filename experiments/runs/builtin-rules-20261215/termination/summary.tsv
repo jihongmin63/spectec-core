@@ -1,0 +1,7 @@
+tool	state	completed	remaining	YES	NO	MAYBE	TIMEOUT	ERROR	DEGENERATE	RESOURCE_LIMIT	HARNESS_TIMEOUT	symbol
+aprove	complete	72	0	18	0	0	51	0	0	3	0	None
+natt	complete	72	0	14	0	1	42	0	0	15	0	None
+muterm	complete	72	0	16	0	0	56	0	0	0	0	None
+nti	complete	72	0	13	0	25	34	0	0	0	0	None
+mint	complete	72	0	17	0	0	55	0	0	0	0	None
+nattpp	complete	72	0	18	0	54	0	0	0	0	0	None

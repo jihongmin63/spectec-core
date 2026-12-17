@@ -1,0 +1,5466 @@
+[
+  {
+    "old_representative": "ConstDecl_eval",
+    "new_representative": "ConstDecl_eval",
+    "members": [
+      "ConstDecl_eval"
+    ]
+  },
+  {
+    "old_representative": "ConstDecl_inst",
+    "new_representative": "ConstDecl_inst",
+    "members": [
+      "ConstDecl_inst"
+    ]
+  },
+  {
+    "old_representative": "FuncDecl_inst",
+    "new_representative": "FuncDecl_inst",
+    "members": [
+      "FuncDecl_inst"
+    ]
+  },
+  {
+    "old_representative": "ExternMethod_inst",
+    "new_representative": "ExternMethod_inst",
+    "members": [
+      "ExternMethod_inst"
+    ]
+  },
+  {
+    "old_representative": "ActionDecl_inst",
+    "new_representative": "ActionDecl_inst",
+    "members": [
+      "ActionDecl_inst"
+    ]
+  },
+  {
+    "old_representative": "ExternMethods_inst",
+    "new_representative": "ExternMethods_inst",
+    "members": [
+      "ExternMethods_inst"
+    ]
+  },
+  {
+    "old_representative": "SwitchLabel_table_ok",
+    "new_representative": "SwitchLabel_table_ok",
+    "members": [
+      "SwitchLabel_table_ok"
+    ]
+  },
+  {
+    "old_representative": "TypeParameterListOpt_ok",
+    "new_representative": "TypeParameterListOpt_ok",
+    "members": [
+      "TypeParameterListOpt_ok"
+    ]
+  },
+  {
+    "old_representative": "Copy_in_default",
+    "new_representative": "Copy_in_default",
+    "members": [
+      "Copy_in_default"
+    ]
+  },
+  {
+    "old_representative": "Lvalue_read",
+    "new_representative": "Lvalue_read",
+    "members": [
+      "Lvalue_read"
+    ]
+  },
+  {
+    "old_representative": "Lvalue_write",
+    "new_representative": "Lvalue_write",
+    "members": [
+      "Lvalue_write"
+    ]
+  },
+  {
+    "old_representative": "Copy_out_argument",
+    "new_representative": "Copy_out_argument",
+    "members": [
+      "Copy_out_argument"
+    ]
+  },
+  {
+    "old_representative": "Copy_out_inner",
+    "new_representative": "Copy_out_inner",
+    "members": [
+      "Copy_out_inner"
+    ]
+  },
+  {
+    "old_representative": "Copy_out",
+    "new_representative": "Copy_out",
+    "members": [
+      "Copy_out"
+    ]
+  },
+  {
+    "old_representative": "SwitchCases_table_eval",
+    "new_representative": "SwitchCases_table_eval",
+    "members": [
+      "SwitchCases_table_eval"
+    ]
+  },
+  {
+    "old_representative": "TableType_ok",
+    "new_representative": "TableType_ok",
+    "members": [
+      "TableType_ok"
+    ]
+  },
+  {
+    "old_representative": "TableAction_inst",
+    "new_representative": "TableAction_inst",
+    "members": [
+      "TableAction_inst"
+    ]
+  },
+  {
+    "old_representative": "TableActions_inst",
+    "new_representative": "TableActions_inst",
+    "members": [
+      "TableActions_inst"
+    ]
+  },
+  {
+    "old_representative": "Constructor_inst",
+    "new_representative": "Constructor_inst",
+    "members": [
+      "Constructor_inst"
+    ]
+  },
+  {
+    "old_representative": "Var_init",
+    "new_representative": "Var_init",
+    "members": [
+      "Var_init"
+    ]
+  },
+  {
+    "old_representative": "EBPF_init_globals",
+    "new_representative": "EBPF_init_globals",
+    "members": [
+      "EBPF_init_globals"
+    ]
+  },
+  {
+    "old_representative": "ParameterType_alpha",
+    "new_representative": "ParameterType_alpha",
+    "members": [
+      "ParameterType_alpha"
+    ]
+  },
+  {
+    "old_representative": "ExternMethodType_alpha",
+    "new_representative": "ExternMethodType_alpha",
+    "members": [
+      "ExternMethodType_alpha"
+    ]
+  },
+  {
+    "old_representative": "Type_alpha",
+    "new_representative": "Type_alpha",
+    "members": [
+      "Type_alpha"
+    ]
+  },
+  {
+    "old_representative": "ConstructorType_ok",
+    "new_representative": "ConstructorType_ok",
+    "members": [
+      "ConstructorType_ok"
+    ]
+  },
+  {
+    "old_representative": "CallableTypeDef_wf",
+    "new_representative": "CallableTypeDef_wf",
+    "members": [
+      "CallableTypeDef_wf",
+      "CallableType_wf",
+      "ParameterType_wf",
+      "ReturnType_wf",
+      "Type_wf"
+    ]
+  },
+  {
+    "old_representative": "ConstructorParameterType_wf",
+    "new_representative": "ConstructorParameterType_wf",
+    "members": [
+      "ConstructorParameterType_wf"
+    ]
+  },
+  {
+    "old_representative": "TypeDef_wf",
+    "new_representative": "TypeDef_wf",
+    "members": [
+      "TypeDef_wf"
+    ]
+  },
+  {
+    "old_representative": "ConstructorType_wf",
+    "new_representative": "ConstructorType_wf",
+    "members": [
+      "ConstructorType_wf"
+    ]
+  },
+  {
+    "old_representative": "ExternMethodTypeDef_alpha",
+    "new_representative": "ExternMethodTypeDef_alpha",
+    "members": [
+      "ExternMethodTypeDef_alpha"
+    ]
+  },
+  {
+    "old_representative": "ConstructorTypeDef_wf",
+    "new_representative": "ConstructorTypeDef_wf",
+    "members": [
+      "ConstructorTypeDef_wf"
+    ]
+  },
+  {
+    "old_representative": "Argument_inst",
+    "new_representative": "Argument_inst",
+    "members": [
+      "Argument_inst",
+      "BlockElementStmtList_inst",
+      "BlockElementStmt_inst",
+      "Block_inst",
+      "Constructor_call",
+      "ControlLocalDecl_inst",
+      "ControlLocalDecls_inst",
+      "Copy_in_arg_inst",
+      "Copy_in_arg_inst_default",
+      "Copy_in_inst",
+      "Copy_in_inst_default",
+      "DirectApplicationStmt_inst",
+      "Expr_inst",
+      "Exprs_inst",
+      "InstDecl_inst",
+      "ObjectDecl_inst",
+      "ObjectDecls_inst",
+      "ParserBlockElementStmtList_inst",
+      "ParserBlockElementStmt_inst",
+      "ParserBlock_inst",
+      "ParserLocalDecl_inst",
+      "ParserLocalDecls_inst",
+      "ParserState_inst",
+      "ParserStates_inst",
+      "ParserStmt_inst",
+      "Stmt_inst",
+      "SwitchCase_inst",
+      "SwitchCases_inst",
+      "TableProperties_inst",
+      "TableProperty_inst"
+    ]
+  },
+  {
+    "old_representative": "Extern_init",
+    "new_representative": "Extern_init",
+    "members": [
+      "Extern_init"
+    ]
+  },
+  {
+    "old_representative": "EBPF_init_packet_in",
+    "new_representative": "EBPF_init_packet_in",
+    "members": [
+      "EBPF_init_packet_in"
+    ]
+  },
+  {
+    "old_representative": "Decl_inst",
+    "new_representative": "Decl_inst",
+    "members": [
+      "Decl_inst"
+    ]
+  },
+  {
+    "old_representative": "Decls_inst",
+    "new_representative": "Decls_inst",
+    "members": [
+      "Decls_inst"
+    ]
+  },
+  {
+    "old_representative": "Cast_impl",
+    "new_representative": "Cast_impl",
+    "members": [
+      "Cast_impl",
+      "Cast_impl_neq"
+    ]
+  },
+  {
+    "old_representative": "Cast_expl",
+    "new_representative": "Cast_expl",
+    "members": [
+      "Cast_expl",
+      "Cast_expl_neq"
+    ]
+  },
+  {
+    "old_representative": "$annotationList_of_parameterIR",
+    "new_representative": "$annotationList_of_parameterIR",
+    "members": [
+      "$annotationList_of_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$cast_string",
+    "new_representative": "$cast_string",
+    "members": [
+      "$cast_string"
+    ]
+  },
+  {
+    "old_representative": "$ctk_of_typedExpressionIR",
+    "new_representative": "$ctk_of_typedExpressionIR",
+    "members": [
+      "$ctk_of_typedExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$direction_of_parameterIR",
+    "new_representative": "$direction_of_parameterIR",
+    "members": [
+      "$direction_of_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_callableId_callableDef",
+    "new_representative": "$empty_map_callableId_callableDef",
+    "members": [
+      "$empty_map_callableId_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_callableId_callableTypeDefIR",
+    "new_representative": "$empty_map_callableId_callableTypeDefIR",
+    "members": [
+      "$empty_map_callableId_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_callableId_constructorDef",
+    "new_representative": "$empty_map_callableId_constructorDef",
+    "members": [
+      "$empty_map_callableId_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_constructorId_constructorTypeDefIR",
+    "new_representative": "$empty_map_constructorId_constructorTypeDefIR",
+    "members": [
+      "$empty_map_constructorId_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_id_parserStateIR",
+    "new_representative": "$empty_map_id_parserStateIR",
+    "members": [
+      "$empty_map_id_parserStateIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_id_value",
+    "new_representative": "$empty_map_id_value",
+    "members": [
+      "$empty_map_id_value"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_id_varTypeIR",
+    "new_representative": "$empty_map_id_varTypeIR",
+    "members": [
+      "$empty_map_id_varTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_objectId_object",
+    "new_representative": "$empty_map_objectId_object",
+    "members": [
+      "$empty_map_objectId_object"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_typeId_typeDefIR",
+    "new_representative": "$empty_map_typeId_typeDefIR",
+    "members": [
+      "$empty_map_typeId_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_map_typeId_typeIR",
+    "new_representative": "$empty_map_typeId_typeIR",
+    "members": [
+      "$empty_map_typeId_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_set",
+    "new_representative": "$empty_set",
+    "members": [
+      "$empty_set"
+    ]
+  },
+  {
+    "old_representative": "$empty_tableContext",
+    "new_representative": "$empty_tableContext",
+    "members": [
+      "$empty_tableContext"
+    ]
+  },
+  {
+    "old_representative": "$id_of_parameterIR",
+    "new_representative": "$id_of_parameterIR",
+    "members": [
+      "$id_of_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$invalidate_header",
+    "new_representative": "$invalidate_header",
+    "members": [
+      "$invalidate_header"
+    ]
+  },
+  {
+    "old_representative": "$lift_breakStatementIR",
+    "new_representative": "$lift_breakStatementIR",
+    "members": [
+      "$lift_breakStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_continueStatementIR",
+    "new_representative": "$lift_continueStatementIR",
+    "members": [
+      "$lift_continueStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_defaultExpressionIR",
+    "new_representative": "$lift_defaultExpressionIR",
+    "members": [
+      "$lift_defaultExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_emptyStatementIR",
+    "new_representative": "$lift_emptyStatementIR",
+    "members": [
+      "$lift_emptyStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_exitStatementIR",
+    "new_representative": "$lift_exitStatementIR",
+    "members": [
+      "$lift_exitStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_literalExpressionIR",
+    "new_representative": "$lift_literalExpressionIR",
+    "members": [
+      "$lift_literalExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_identifier",
+    "new_representative": "$lift_nameIR_as_identifier",
+    "members": [
+      "$lift_nameIR_as_identifier"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_typeIdentifier",
+    "new_representative": "$lift_nameIR_as_typeIdentifier",
+    "members": [
+      "$lift_nameIR_as_typeIdentifier"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableEntryPriorityIR",
+    "new_representative": "$lift_tableEntryPriorityIR",
+    "members": [
+      "$lift_tableEntryPriorityIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_value",
+    "new_representative": "$lift_value",
+    "members": [
+      "$lift_value"
+    ]
+  },
+  {
+    "old_representative": "$name_of_parserState",
+    "new_representative": "$name_of_parserState",
+    "members": [
+      "$name_of_parserState"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_actionDef",
+    "new_representative": "$parameterListIR_of_actionDef",
+    "members": [
+      "$parameterListIR_of_actionDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_actionTypeDefIR",
+    "new_representative": "$parameterListIR_of_actionTypeDefIR",
+    "members": [
+      "$parameterListIR_of_actionTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_constructorTypeDefIR",
+    "new_representative": "$parameterListIR_of_constructorTypeDefIR",
+    "members": [
+      "$parameterListIR_of_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_controlApplyMethodDef",
+    "new_representative": "$parameterListIR_of_controlApplyMethodDef",
+    "members": [
+      "$parameterListIR_of_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "new_representative": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "members": [
+      "$parameterListIR_of_controlApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_definedFunctionDef",
+    "new_representative": "$parameterListIR_of_definedFunctionDef",
+    "members": [
+      "$parameterListIR_of_definedFunctionDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "new_representative": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "members": [
+      "$parameterListIR_of_definedFunctionTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_externFunctionDef",
+    "new_representative": "$parameterListIR_of_externFunctionDef",
+    "members": [
+      "$parameterListIR_of_externFunctionDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_externFunctionTypeDefIR",
+    "new_representative": "$parameterListIR_of_externFunctionTypeDefIR",
+    "members": [
+      "$parameterListIR_of_externFunctionTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_externMethodDef",
+    "new_representative": "$parameterListIR_of_externMethodDef",
+    "members": [
+      "$parameterListIR_of_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_parserApplyMethodDef",
+    "new_representative": "$parameterListIR_of_parserApplyMethodDef",
+    "members": [
+      "$parameterListIR_of_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "new_representative": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "members": [
+      "$parameterListIR_of_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_tableApplyMethodDef",
+    "new_representative": "$parameterListIR_of_tableApplyMethodDef",
+    "members": [
+      "$parameterListIR_of_tableApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "new_representative": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "members": [
+      "$parameterListIR_of_tableApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$set_priority_of_tableEntryIR",
+    "new_representative": "$set_priority_of_tableEntryIR",
+    "members": [
+      "$set_priority_of_tableEntryIR"
+    ]
+  },
+  {
+    "old_representative": "$tableActionReferenceIR_of_tableActionIR",
+    "new_representative": "$tableActionReferenceIR_of_tableActionIR",
+    "members": [
+      "$tableActionReferenceIR_of_tableActionIR"
+    ]
+  },
+  {
+    "old_representative": "$tableEntryPriorityOptIR_of_tableEntryIR",
+    "new_representative": "$tableEntryPriorityOptIR_of_tableEntryIR",
+    "members": [
+      "$tableEntryPriorityOptIR_of_tableEntryIR"
+    ]
+  },
+  {
+    "old_representative": "$typeIR_of_parameterIR",
+    "new_representative": "$typeIR_of_parameterIR",
+    "members": [
+      "$typeIR_of_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$type_of_typedExpressionIR",
+    "new_representative": "$type_of_typedExpressionIR",
+    "members": [
+      "$type_of_typedExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$type_of_typedLvalueIR",
+    "new_representative": "$type_of_typedLvalueIR",
+    "members": [
+      "$type_of_typedLvalueIR"
+    ]
+  },
+  {
+    "old_representative": "$apply_cast",
+    "new_representative": "$apply_cast",
+    "members": [
+      "$apply_cast"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts_prime",
+    "new_representative": "$chain_casts_prime",
+    "members": [
+      "$chain_casts_prime"
+    ]
+  },
+  {
+    "old_representative": "$empty_callableDefEnv",
+    "new_representative": "$empty_callableDefEnv",
+    "members": [
+      "$empty_callableDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_callableTypeDefEnv",
+    "new_representative": "$empty_callableTypeDefEnv",
+    "members": [
+      "$empty_callableTypeDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_constructorDefEnv",
+    "new_representative": "$empty_constructorDefEnv",
+    "members": [
+      "$empty_constructorDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_constructorTypeDefEnv",
+    "new_representative": "$empty_constructorTypeDefEnv",
+    "members": [
+      "$empty_constructorTypeDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_frame",
+    "new_representative": "$empty_frame",
+    "members": [
+      "$empty_frame"
+    ]
+  },
+  {
+    "old_representative": "$empty_stateEnv",
+    "new_representative": "$empty_stateEnv",
+    "members": [
+      "$empty_stateEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_store",
+    "new_representative": "$empty_store",
+    "members": [
+      "$empty_store"
+    ]
+  },
+  {
+    "old_representative": "$empty_theta",
+    "new_representative": "$empty_theta",
+    "members": [
+      "$empty_theta"
+    ]
+  },
+  {
+    "old_representative": "$empty_typeDefEnv",
+    "new_representative": "$empty_typeDefEnv",
+    "members": [
+      "$empty_typeDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$empty_typeFrame",
+    "new_representative": "$empty_typeFrame",
+    "members": [
+      "$empty_typeFrame"
+    ]
+  },
+  {
+    "old_representative": "$enter_loop_t",
+    "new_representative": "$enter_loop_t",
+    "members": [
+      "$enter_loop_t"
+    ]
+  },
+  {
+    "old_representative": "$find_archState_e",
+    "new_representative": "$find_archState_e",
+    "members": [
+      "$find_archState_e"
+    ]
+  },
+  {
+    "old_representative": "$flatten_constOpt",
+    "new_representative": "$flatten_constOpt",
+    "members": [
+      "$flatten_constOpt"
+    ]
+  },
+  {
+    "old_representative": "$flatten_objectInitializerOptIR",
+    "new_representative": "$flatten_objectInitializerOptIR",
+    "members": [
+      "$flatten_objectInitializerOptIR"
+    ]
+  },
+  {
+    "old_representative": "$is_non_fallthrough_switchCaseIR",
+    "new_representative": "$is_non_fallthrough_switchCaseIR",
+    "members": [
+      "$is_non_fallthrough_switchCaseIR"
+    ]
+  },
+  {
+    "old_representative": "$is_some_",
+    "new_representative": "$is_some_",
+    "members": [
+      "$is_some_"
+    ]
+  },
+  {
+    "old_representative": "$ite_boolValue",
+    "new_representative": "$ite_boolValue",
+    "members": [
+      "$ite_boolValue"
+    ]
+  },
+  {
+    "old_representative": "$ite_callTargetMatch",
+    "new_representative": "$ite_callTargetMatch",
+    "members": [
+      "$ite_callTargetMatch"
+    ]
+  },
+  {
+    "old_representative": "$ite_controlPlaneNameIR",
+    "new_representative": "$ite_controlPlaneNameIR",
+    "members": [
+      "$ite_controlPlaneNameIR"
+    ]
+  },
+  {
+    "old_representative": "$ite_int",
+    "new_representative": "$ite_int",
+    "members": [
+      "$ite_int"
+    ]
+  },
+  {
+    "old_representative": "$ite_objectId_quest",
+    "new_representative": "$ite_objectId_quest",
+    "members": [
+      "$ite_objectId_quest"
+    ]
+  },
+  {
+    "old_representative": "$ite_object_quest",
+    "new_representative": "$ite_object_quest",
+    "members": [
+      "$ite_object_quest"
+    ]
+  },
+  {
+    "old_representative": "$ite_text",
+    "new_representative": "$ite_text",
+    "members": [
+      "$ite_text"
+    ]
+  },
+  {
+    "old_representative": "$lift_constOptIR",
+    "new_representative": "$lift_constOptIR",
+    "members": [
+      "$lift_constOptIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_typeName",
+    "new_representative": "$lift_nameIR_as_typeName",
+    "members": [
+      "$lift_nameIR_as_typeName"
+    ]
+  },
+  {
+    "old_representative": "$name_sliceop",
+    "new_representative": "$name_sliceop",
+    "members": [
+      "$name_sliceop"
+    ]
+  },
+  {
+    "old_representative": "$opt_as_seq__nameIR",
+    "new_representative": "$opt_as_seq__nameIR",
+    "members": [
+      "$opt_as_seq__nameIR"
+    ]
+  },
+  {
+    "old_representative": "$opt_as_seq__tableMatch",
+    "new_representative": "$opt_as_seq__tableMatch",
+    "members": [
+      "$opt_as_seq__tableMatch"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_externMethodTypeDefIR",
+    "new_representative": "$parameterListIR_of_externMethodTypeDefIR",
+    "members": [
+      "$parameterListIR_of_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$set_control_t",
+    "new_representative": "$set_control_t",
+    "members": [
+      "$set_control_t"
+    ]
+  },
+  {
+    "old_representative": "$set_loop_t",
+    "new_representative": "$set_loop_t",
+    "members": [
+      "$set_loop_t"
+    ]
+  },
+  {
+    "old_representative": "$switchLabelIR_of_switchCaseIR",
+    "new_representative": "$switchLabelIR_of_switchCaseIR",
+    "members": [
+      "$switchLabelIR_of_switchCaseIR"
+    ]
+  },
+  {
+    "old_representative": "$type_of_externMethodPrototypeIR",
+    "new_representative": "$type_of_externMethodPrototypeIR",
+    "members": [
+      "$type_of_externMethodPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_argumentListNonEmpty_prime",
+    "new_representative": "$unflatten_argumentListNonEmpty_prime",
+    "members": [
+      "$unflatten_argumentListNonEmpty_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_blockElementStatementList_prime",
+    "new_representative": "$unflatten_blockElementStatementList_prime",
+    "members": [
+      "$unflatten_blockElementStatementList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_controlLocalDeclarationList_prime",
+    "new_representative": "$unflatten_controlLocalDeclarationList_prime",
+    "members": [
+      "$unflatten_controlLocalDeclarationList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_expressionList_prime",
+    "new_representative": "$unflatten_expressionList_prime",
+    "members": [
+      "$unflatten_expressionList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_externConstructorOrMethodPrototypeList_prime",
+    "new_representative": "$unflatten_externConstructorOrMethodPrototypeList_prime",
+    "members": [
+      "$unflatten_externConstructorOrMethodPrototypeList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_nameList_prime",
+    "new_representative": "$unflatten_nameList_prime",
+    "members": [
+      "$unflatten_nameList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_namedExpressionList_prime",
+    "new_representative": "$unflatten_namedExpressionList_prime",
+    "members": [
+      "$unflatten_namedExpressionList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_nonEmptyParameterList_prime",
+    "new_representative": "$unflatten_nonEmptyParameterList_prime",
+    "members": [
+      "$unflatten_nonEmptyParameterList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_objectDeclarationList_prime",
+    "new_representative": "$unflatten_objectDeclarationList_prime",
+    "members": [
+      "$unflatten_objectDeclarationList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_p4program_prime",
+    "new_representative": "$unflatten_p4program_prime",
+    "members": [
+      "$unflatten_p4program_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserBlockElementStatementList_prime",
+    "new_representative": "$unflatten_parserBlockElementStatementList_prime",
+    "members": [
+      "$unflatten_parserBlockElementStatementList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserLocalDeclarationList_prime",
+    "new_representative": "$unflatten_parserLocalDeclarationList_prime",
+    "members": [
+      "$unflatten_parserLocalDeclarationList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserStateList_prime",
+    "new_representative": "$unflatten_parserStateList_prime",
+    "members": [
+      "$unflatten_parserStateList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_realTypeArgumentList_prime",
+    "new_representative": "$unflatten_realTypeArgumentList_prime",
+    "members": [
+      "$unflatten_realTypeArgumentList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_selectCaseList_prime",
+    "new_representative": "$unflatten_selectCaseList_prime",
+    "members": [
+      "$unflatten_selectCaseList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_simpleKeysetExpressionList_prime",
+    "new_representative": "$unflatten_simpleKeysetExpressionList_prime",
+    "members": [
+      "$unflatten_simpleKeysetExpressionList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_switchCaseList_prime",
+    "new_representative": "$unflatten_switchCaseList_prime",
+    "members": [
+      "$unflatten_switchCaseList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableActionList_prime",
+    "new_representative": "$unflatten_tableActionList_prime",
+    "members": [
+      "$unflatten_tableActionList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableEntryList_prime",
+    "new_representative": "$unflatten_tableEntryList_prime",
+    "members": [
+      "$unflatten_tableEntryList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableKeyList_prime",
+    "new_representative": "$unflatten_tableKeyList_prime",
+    "members": [
+      "$unflatten_tableKeyList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tablePropertyList_prime",
+    "new_representative": "$unflatten_tablePropertyList_prime",
+    "members": [
+      "$unflatten_tablePropertyList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeArgumentList_prime",
+    "new_representative": "$unflatten_typeArgumentList_prime",
+    "members": [
+      "$unflatten_typeArgumentList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeFieldList_prime",
+    "new_representative": "$unflatten_typeFieldList_prime",
+    "members": [
+      "$unflatten_typeFieldList_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeParameterList_prime",
+    "new_representative": "$unflatten_typeParameterList_prime",
+    "members": [
+      "$unflatten_typeParameterList_prime"
+    ]
+  },
+  {
+    "old_representative": "$update_archState_e",
+    "new_representative": "$update_archState_e",
+    "members": [
+      "$update_archState_e"
+    ]
+  },
+  {
+    "old_representative": "$constructorTypeDef_of_externConstructorPrototypeIR",
+    "new_representative": "$constructorTypeDef_of_externConstructorPrototypeIR",
+    "members": [
+      "$constructorTypeDef_of_externConstructorPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$constructor_of_externConstructorPrototypeIR",
+    "new_representative": "$constructor_of_externConstructorPrototypeIR",
+    "members": [
+      "$constructor_of_externConstructorPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$empty_constraint",
+    "new_representative": "$empty_constraint",
+    "members": [
+      "$empty_constraint"
+    ]
+  },
+  {
+    "old_representative": "$empty_strictness",
+    "new_representative": "$empty_strictness",
+    "members": [
+      "$empty_strictness"
+    ]
+  },
+  {
+    "old_representative": "$filter__externConstructorOrMethodPrototype",
+    "new_representative": "$filter__externConstructorOrMethodPrototype",
+    "members": [
+      "$filter__externConstructorOrMethodPrototype"
+    ]
+  },
+  {
+    "old_representative": "$filter__fieldValue",
+    "new_representative": "$filter__fieldValue",
+    "members": [
+      "$filter__fieldValue"
+    ]
+  },
+  {
+    "old_representative": "$filter__id",
+    "new_representative": "$filter__id",
+    "members": [
+      "$filter__id"
+    ]
+  },
+  {
+    "old_representative": "$filter__objectId_quest",
+    "new_representative": "$filter__objectId_quest",
+    "members": [
+      "$filter__objectId_quest"
+    ]
+  },
+  {
+    "old_representative": "$filter__object_quest",
+    "new_representative": "$filter__object_quest",
+    "members": [
+      "$filter__object_quest"
+    ]
+  },
+  {
+    "old_representative": "$filter__switchCaseIR",
+    "new_representative": "$filter__switchCaseIR",
+    "members": [
+      "$filter__switchCaseIR"
+    ]
+  },
+  {
+    "old_representative": "$filter__tableCustomPropertyIR",
+    "new_representative": "$filter__tableCustomPropertyIR",
+    "members": [
+      "$filter__tableCustomPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$filter__tableKeyIR",
+    "new_representative": "$filter__tableKeyIR",
+    "members": [
+      "$filter__tableKeyIR"
+    ]
+  },
+  {
+    "old_representative": "$filter__tableProperty",
+    "new_representative": "$filter__tableProperty",
+    "members": [
+      "$filter__tableProperty"
+    ]
+  },
+  {
+    "old_representative": "$filter__tablePropertyIR",
+    "new_representative": "$filter__tablePropertyIR",
+    "members": [
+      "$filter__tablePropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$instantiable_extern",
+    "new_representative": "$instantiable_extern",
+    "members": [
+      "$instantiable_extern"
+    ]
+  },
+  {
+    "old_representative": "$is_lpm_key_prime",
+    "new_representative": "$is_lpm_key_prime",
+    "members": [
+      "$is_lpm_key_prime"
+    ]
+  },
+  {
+    "old_representative": "$join_tableEntryState",
+    "new_representative": "$join_tableEntryState",
+    "members": [
+      "$join_tableEntryState"
+    ]
+  },
+  {
+    "old_representative": "$un_lnot",
+    "new_representative": "$un_lnot",
+    "members": [
+      "$un_lnot"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_blockElementStatementList",
+    "new_representative": "$unflatten_blockElementStatementList",
+    "members": [
+      "$unflatten_blockElementStatementList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_controlLocalDeclarationList",
+    "new_representative": "$unflatten_controlLocalDeclarationList",
+    "members": [
+      "$unflatten_controlLocalDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_externConstructorOrMethodPrototypeList",
+    "new_representative": "$unflatten_externConstructorOrMethodPrototypeList",
+    "members": [
+      "$unflatten_externConstructorOrMethodPrototypeList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_nameList",
+    "new_representative": "$unflatten_nameList",
+    "members": [
+      "$unflatten_nameList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_objectDeclarationList",
+    "new_representative": "$unflatten_objectDeclarationList",
+    "members": [
+      "$unflatten_objectDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_p4program",
+    "new_representative": "$unflatten_p4program",
+    "members": [
+      "$unflatten_p4program"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserBlockElementStatementList",
+    "new_representative": "$unflatten_parserBlockElementStatementList",
+    "members": [
+      "$unflatten_parserBlockElementStatementList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserLocalDeclarationList",
+    "new_representative": "$unflatten_parserLocalDeclarationList",
+    "members": [
+      "$unflatten_parserLocalDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parserStateList",
+    "new_representative": "$unflatten_parserStateList",
+    "members": [
+      "$unflatten_parserStateList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_realTypeArgumentList",
+    "new_representative": "$unflatten_realTypeArgumentList",
+    "members": [
+      "$unflatten_realTypeArgumentList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_selectCaseList",
+    "new_representative": "$unflatten_selectCaseList",
+    "members": [
+      "$unflatten_selectCaseList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_switchCaseList",
+    "new_representative": "$unflatten_switchCaseList",
+    "members": [
+      "$unflatten_switchCaseList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableActionList",
+    "new_representative": "$unflatten_tableActionList",
+    "members": [
+      "$unflatten_tableActionList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableEntryList",
+    "new_representative": "$unflatten_tableEntryList",
+    "members": [
+      "$unflatten_tableEntryList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tableKeyList",
+    "new_representative": "$unflatten_tableKeyList",
+    "members": [
+      "$unflatten_tableKeyList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_tablePropertyList",
+    "new_representative": "$unflatten_tablePropertyList",
+    "members": [
+      "$unflatten_tablePropertyList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeFieldList",
+    "new_representative": "$unflatten_typeFieldList",
+    "members": [
+      "$unflatten_typeFieldList"
+    ]
+  },
+  {
+    "old_representative": "$callableId_IR",
+    "new_representative": "$callableId_IR",
+    "members": [
+      "$callableId_IR"
+    ]
+  },
+  {
+    "old_representative": "$concat_text",
+    "new_representative": "$concat_text",
+    "members": [
+      "$concat_text"
+    ]
+  },
+  {
+    "old_representative": "$exists_",
+    "new_representative": "$exists_",
+    "members": [
+      "$exists_"
+    ]
+  },
+  {
+    "old_representative": "$flatten_blockElementStatementList",
+    "new_representative": "$flatten_blockElementStatementList",
+    "members": [
+      "$flatten_blockElementStatementList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_controlLocalDeclarationList",
+    "new_representative": "$flatten_controlLocalDeclarationList",
+    "members": [
+      "$flatten_controlLocalDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_externConstructorOrMethodPrototypeList",
+    "new_representative": "$flatten_externConstructorOrMethodPrototypeList",
+    "members": [
+      "$flatten_externConstructorOrMethodPrototypeList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_objectDeclarationList",
+    "new_representative": "$flatten_objectDeclarationList",
+    "members": [
+      "$flatten_objectDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_parserBlockElementStatementList",
+    "new_representative": "$flatten_parserBlockElementStatementList",
+    "members": [
+      "$flatten_parserBlockElementStatementList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_parserLocalDeclarationList",
+    "new_representative": "$flatten_parserLocalDeclarationList",
+    "members": [
+      "$flatten_parserLocalDeclarationList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_prefixedNameIR",
+    "new_representative": "$flatten_prefixedNameIR",
+    "members": [
+      "$flatten_prefixedNameIR"
+    ]
+  },
+  {
+    "old_representative": "$flatten_selectCaseList",
+    "new_representative": "$flatten_selectCaseList",
+    "members": [
+      "$flatten_selectCaseList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_switchCaseList",
+    "new_representative": "$flatten_switchCaseList",
+    "members": [
+      "$flatten_switchCaseList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_tableActionList",
+    "new_representative": "$flatten_tableActionList",
+    "members": [
+      "$flatten_tableActionList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_tableEntryList",
+    "new_representative": "$flatten_tableEntryList",
+    "members": [
+      "$flatten_tableEntryList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_tableKeyList",
+    "new_representative": "$flatten_tableKeyList",
+    "members": [
+      "$flatten_tableKeyList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_tablePropertyList",
+    "new_representative": "$flatten_tablePropertyList",
+    "members": [
+      "$flatten_tablePropertyList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_typeFieldList",
+    "new_representative": "$flatten_typeFieldList",
+    "members": [
+      "$flatten_typeFieldList"
+    ]
+  },
+  {
+    "old_representative": "$forall_",
+    "new_representative": "$forall_",
+    "members": [
+      "$forall_"
+    ]
+  },
+  {
+    "old_representative": "$is_concrete_extern_object_prime_prime",
+    "new_representative": "$is_concrete_extern_object_prime_prime",
+    "members": [
+      "$is_concrete_extern_object_prime_prime"
+    ]
+  },
+  {
+    "old_representative": "$is_default_parameterIR",
+    "new_representative": "$is_default_parameterIR",
+    "members": [
+      "$is_default_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$is_lpm_key",
+    "new_representative": "$is_lpm_key",
+    "members": [
+      "$is_lpm_key"
+    ]
+  },
+  {
+    "old_representative": "$join_flow",
+    "new_representative": "$join_flow",
+    "members": [
+      "$join_flow"
+    ]
+  },
+  {
+    "old_representative": "$lift_constantInitializerIR_as_initializer",
+    "new_representative": "$lift_constantInitializerIR_as_initializer",
+    "members": [
+      "$lift_constantInitializerIR_as_initializer"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_expressionList",
+    "new_representative": "$unflatten_expressionList",
+    "members": [
+      "$unflatten_expressionList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeArgumentList",
+    "new_representative": "$unflatten_typeArgumentList",
+    "members": [
+      "$unflatten_typeArgumentList"
+    ]
+  },
+  {
+    "old_representative": "$add_action_tbl",
+    "new_representative": "$add_action_tbl",
+    "members": [
+      "$add_action_tbl"
+    ]
+  },
+  {
+    "old_representative": "$add_key_tbl",
+    "new_representative": "$add_key_tbl",
+    "members": [
+      "$add_key_tbl"
+    ]
+  },
+  {
+    "old_representative": "$callableId_of_externConstructorPrototypeIR",
+    "new_representative": "$callableId_of_externConstructorPrototypeIR",
+    "members": [
+      "$callableId_of_externConstructorPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$codom_map",
+    "new_representative": "$codom_map",
+    "members": [
+      "$codom_map"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_callableId_callableDef",
+    "new_representative": "$dom_map_callableId_callableDef",
+    "members": [
+      "$dom_map_callableId_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_callableId_callableTypeDefIR",
+    "new_representative": "$dom_map_callableId_callableTypeDefIR",
+    "members": [
+      "$dom_map_callableId_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_callableId_constructorTypeDefIR",
+    "new_representative": "$dom_map_callableId_constructorTypeDefIR",
+    "members": [
+      "$dom_map_callableId_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_id_value",
+    "new_representative": "$dom_map_id_value",
+    "members": [
+      "$dom_map_id_value"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_id_varTypeIR",
+    "new_representative": "$dom_map_id_varTypeIR",
+    "members": [
+      "$dom_map_id_varTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_nameIR_parserStateIR",
+    "new_representative": "$dom_map_nameIR_parserStateIR",
+    "members": [
+      "$dom_map_nameIR_parserStateIR"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_typeId_infer",
+    "new_representative": "$dom_map_typeId_infer",
+    "members": [
+      "$dom_map_typeId_infer"
+    ]
+  },
+  {
+    "old_representative": "$dom_map_typeId_typeDefIR",
+    "new_representative": "$dom_map_typeId_typeDefIR",
+    "members": [
+      "$dom_map_typeId_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$enter_e",
+    "new_representative": "$enter_e",
+    "members": [
+      "$enter_e"
+    ]
+  },
+  {
+    "old_representative": "$enter_path_i",
+    "new_representative": "$enter_path_i",
+    "members": [
+      "$enter_path_i"
+    ]
+  },
+  {
+    "old_representative": "$exit_e",
+    "new_representative": "$exit_e",
+    "members": [
+      "$exit_e"
+    ]
+  },
+  {
+    "old_representative": "$flatten_p4program",
+    "new_representative": "$flatten_p4program",
+    "members": [
+      "$flatten_p4program"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameTypeIR",
+    "new_representative": "$lift_nameTypeIR",
+    "members": [
+      "$lift_nameTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeParameterIR",
+    "new_representative": "$lift_typeParameterIR",
+    "members": [
+      "$lift_typeParameterIR"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_argumentListNonEmpty",
+    "new_representative": "$unflatten_argumentListNonEmpty",
+    "members": [
+      "$unflatten_argumentListNonEmpty"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_namedExpressionList",
+    "new_representative": "$unflatten_namedExpressionList",
+    "members": [
+      "$unflatten_namedExpressionList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_nonEmptyParameterList",
+    "new_representative": "$unflatten_nonEmptyParameterList",
+    "members": [
+      "$unflatten_nonEmptyParameterList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_simpleKeysetExpressionList",
+    "new_representative": "$unflatten_simpleKeysetExpressionList",
+    "members": [
+      "$unflatten_simpleKeysetExpressionList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeParameterList",
+    "new_representative": "$unflatten_typeParameterList",
+    "members": [
+      "$unflatten_typeParameterList"
+    ]
+  },
+  {
+    "old_representative": "$callableId_of_externMethodPrototypeIR",
+    "new_representative": "$callableId_of_externMethodPrototypeIR",
+    "members": [
+      "$callableId_of_externMethodPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$is_tableActionsProperty",
+    "new_representative": "$is_tableActionsProperty",
+    "members": [
+      "$is_tableActionsProperty"
+    ]
+  },
+  {
+    "old_representative": "$is_tableKeysProperty",
+    "new_representative": "$is_tableKeysProperty",
+    "members": [
+      "$is_tableKeysProperty"
+    ]
+  },
+  {
+    "old_representative": "$join_control_t",
+    "new_representative": "$join_control_t",
+    "members": [
+      "$join_control_t"
+    ]
+  },
+  {
+    "old_representative": "$lift_constantInitializerOptIR_as_initializerOpt",
+    "new_representative": "$lift_constantInitializerOptIR_as_initializerOpt",
+    "members": [
+      "$lift_constantInitializerOptIR_as_initializerOpt"
+    ]
+  },
+  {
+    "old_representative": "$lift_prefixedNameIR_as_prefixedTypeName",
+    "new_representative": "$lift_prefixedNameIR_as_prefixedTypeName",
+    "members": [
+      "$lift_prefixedNameIR_as_prefixedTypeName"
+    ]
+  },
+  {
+    "old_representative": "$signature_of_builtinMethodTypeIR",
+    "new_representative": "$signature_of_builtinMethodTypeIR",
+    "members": [
+      "$signature_of_builtinMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$tableCustomName",
+    "new_representative": "$tableCustomName",
+    "members": [
+      "$tableCustomName"
+    ]
+  },
+  {
+    "old_representative": "$enter_i",
+    "new_representative": "$enter_i",
+    "members": [
+      "$enter_i"
+    ]
+  },
+  {
+    "old_representative": "$enter_t",
+    "new_representative": "$enter_t",
+    "members": [
+      "$enter_t"
+    ]
+  },
+  {
+    "old_representative": "$exit_i",
+    "new_representative": "$exit_i",
+    "members": [
+      "$exit_i"
+    ]
+  },
+  {
+    "old_representative": "$exit_t",
+    "new_representative": "$exit_t",
+    "members": [
+      "$exit_t"
+    ]
+  },
+  {
+    "old_representative": "$requires_priority_prime",
+    "new_representative": "$requires_priority_prime",
+    "members": [
+      "$requires_priority_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_argumentList",
+    "new_representative": "$unflatten_argumentList",
+    "members": [
+      "$unflatten_argumentList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_parameterList",
+    "new_representative": "$unflatten_parameterList",
+    "members": [
+      "$unflatten_parameterList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_typeParameterListOpt",
+    "new_representative": "$unflatten_typeParameterListOpt",
+    "members": [
+      "$unflatten_typeParameterListOpt"
+    ]
+  },
+  {
+    "old_representative": "$is_largest_priority_wins",
+    "new_representative": "$is_largest_priority_wins",
+    "members": [
+      "$is_largest_priority_wins"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_tableCustomName",
+    "new_representative": "$lift_nameIR_as_tableCustomName",
+    "members": [
+      "$lift_nameIR_as_tableCustomName"
+    ]
+  },
+  {
+    "old_representative": "$requires_priority",
+    "new_representative": "$requires_priority",
+    "members": [
+      "$requires_priority"
+    ]
+  },
+  {
+    "old_representative": "$copy_e",
+    "new_representative": "$copy_e",
+    "members": [
+      "$copy_e"
+    ]
+  },
+  {
+    "old_representative": "$empty_typingContext",
+    "new_representative": "$empty_typingContext",
+    "members": [
+      "$empty_typingContext"
+    ]
+  },
+  {
+    "old_representative": "$join_ctk",
+    "new_representative": "$join_ctk",
+    "members": [
+      "$join_ctk"
+    ]
+  },
+  {
+    "old_representative": "$name",
+    "new_representative": "$name",
+    "members": [
+      "$name"
+    ]
+  },
+  {
+    "old_representative": "$width_of_integerTypeIR",
+    "new_representative": "$width_of_integerTypeIR",
+    "members": [
+      "$width_of_integerTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_nonTypeName",
+    "new_representative": "$lift_nameIR_as_nonTypeName",
+    "members": [
+      "$lift_nameIR_as_nonTypeName"
+    ]
+  },
+  {
+    "old_representative": "$objectId_ends_with",
+    "new_representative": "$objectId_ends_with",
+    "members": [
+      "$objectId_ends_with"
+    ]
+  },
+  {
+    "old_representative": "$un_plus",
+    "new_representative": "$un_plus",
+    "members": [
+      "$un_plus"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameIR_as_member",
+    "new_representative": "$lift_nameIR_as_member",
+    "members": [
+      "$lift_nameIR_as_member"
+    ]
+  },
+  {
+    "old_representative": "$prefixedTypeName",
+    "new_representative": "$prefixedTypeName",
+    "members": [
+      "$prefixedTypeName"
+    ]
+  },
+  {
+    "old_representative": "$typedLvalueIR_as_typedExpressionIR",
+    "new_representative": "$typedLvalueIR_as_typedExpressionIR",
+    "members": [
+      "$typedLvalueIR_as_typedExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$assignop_as_binop",
+    "new_representative": "$assignop_as_binop",
+    "members": [
+      "$assignop_as_binop"
+    ]
+  },
+  {
+    "old_representative": "$empty_instContext",
+    "new_representative": "$empty_instContext",
+    "members": [
+      "$empty_instContext"
+    ]
+  },
+  {
+    "old_representative": "$flatten_nameList",
+    "new_representative": "$flatten_nameList",
+    "members": [
+      "$flatten_nameList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_typeParameterList",
+    "new_representative": "$flatten_typeParameterList",
+    "members": [
+      "$flatten_typeParameterList"
+    ]
+  },
+  {
+    "old_representative": "$inherit_e",
+    "new_representative": "$inherit_e",
+    "members": [
+      "$inherit_e"
+    ]
+  },
+  {
+    "old_representative": "$inherit_i",
+    "new_representative": "$inherit_i",
+    "members": [
+      "$inherit_i"
+    ]
+  },
+  {
+    "old_representative": "$join_text",
+    "new_representative": "$join_text",
+    "members": [
+      "$join_text"
+    ]
+  },
+  {
+    "old_representative": "$flatten_typeParameterListOpt",
+    "new_representative": "$flatten_typeParameterListOpt",
+    "members": [
+      "$flatten_typeParameterListOpt"
+    ]
+  },
+  {
+    "old_representative": "$lift_baseTypeIR",
+    "new_representative": "$lift_baseTypeIR",
+    "members": [
+      "$lift_baseTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_errorAccessExpressionIR",
+    "new_representative": "$lift_errorAccessExpressionIR",
+    "members": [
+      "$lift_errorAccessExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_namedValueIR",
+    "new_representative": "$lift_namedValueIR",
+    "members": [
+      "$lift_namedValueIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+    "new_representative": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+    "members": [
+      "$lift_prefixedNameIR_as_prefixedNonTypeName"
+    ]
+  },
+  {
+    "old_representative": "$is_tableDefaultActionProperty",
+    "new_representative": "$is_tableDefaultActionProperty",
+    "members": [
+      "$is_tableDefaultActionProperty"
+    ]
+  },
+  {
+    "old_representative": "$is_tableLargestPriorityWinsProperty",
+    "new_representative": "$is_tableLargestPriorityWinsProperty",
+    "members": [
+      "$is_tableLargestPriorityWinsProperty"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeParameterListIR",
+    "new_representative": "$lift_typeParameterListIR",
+    "members": [
+      "$lift_typeParameterListIR"
+    ]
+  },
+  {
+    "old_representative": "$prefixedNonTypeName",
+    "new_representative": "$prefixedNonTypeName",
+    "members": [
+      "$prefixedNonTypeName"
+    ]
+  },
+  {
+    "old_representative": "$optional_annotation_of_parameterIR_prime_prime",
+    "new_representative": "$optional_annotation_of_parameterIR_prime_prime",
+    "members": [
+      "$optional_annotation_of_parameterIR_prime_prime"
+    ]
+  },
+  {
+    "old_representative": "$lift_nameListIR_as_nonTypeNameList",
+    "new_representative": "$lift_nameListIR_as_nonTypeNameList",
+    "members": [
+      "$lift_nameListIR_as_nonTypeNameList"
+    ]
+  },
+  {
+    "old_representative": "$lift_errorDeclarationIR",
+    "new_representative": "$lift_errorDeclarationIR",
+    "members": [
+      "$lift_errorDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_matchKindDeclarationIR",
+    "new_representative": "$lift_matchKindDeclarationIR",
+    "members": [
+      "$lift_matchKindDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lvalue_as_expression",
+    "new_representative": "$lvalue_as_expression",
+    "members": [
+      "$lvalue_as_expression"
+    ]
+  },
+  {
+    "old_representative": "$lift_namedValueListIR",
+    "new_representative": "$lift_namedValueListIR",
+    "members": [
+      "$lift_namedValueListIR"
+    ]
+  },
+  {
+    "old_representative": "$joins_ctk",
+    "new_representative": "$joins_ctk",
+    "members": [
+      "$joins_ctk"
+    ]
+  },
+  {
+    "old_representative": "$update_fieldValue",
+    "new_representative": "$update_fieldValue",
+    "members": [
+      "$update_fieldValue"
+    ]
+  },
+  {
+    "old_representative": "$in_set_nameIR",
+    "new_representative": "$in_set_nameIR",
+    "members": [
+      "$in_set_nameIR"
+    ]
+  },
+  {
+    "old_representative": "$find_parserState_e",
+    "new_representative": "$find_parserState_e",
+    "members": [
+      "$find_parserState_e"
+    ]
+  },
+  {
+    "old_representative": "$in_set_id",
+    "new_representative": "$in_set_id",
+    "members": [
+      "$in_set_id"
+    ]
+  },
+  {
+    "old_representative": "$in_set_typeId",
+    "new_representative": "$in_set_typeId",
+    "members": [
+      "$in_set_typeId"
+    ]
+  },
+  {
+    "old_representative": "$find_action_prime",
+    "new_representative": "$find_action_prime",
+    "members": [
+      "$find_action_prime"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloadeds_callableDef",
+    "new_representative": "$find_non_overloadeds_callableDef",
+    "members": [
+      "$find_non_overloadeds_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloadeds_callableTypeDefIR",
+    "new_representative": "$find_non_overloadeds_callableTypeDefIR",
+    "members": [
+      "$find_non_overloadeds_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloadeds_externMethodTypeDefIR",
+    "new_representative": "$find_non_overloadeds_externMethodTypeDefIR",
+    "members": [
+      "$find_non_overloadeds_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_typeDef_e",
+    "new_representative": "$find_typeDef_e",
+    "members": [
+      "$find_typeDef_e"
+    ]
+  },
+  {
+    "old_representative": "$partition_parameterListIR",
+    "new_representative": "$partition_parameterListIR",
+    "members": [
+      "$partition_parameterListIR"
+    ]
+  },
+  {
+    "old_representative": "$find_action",
+    "new_representative": "$find_action",
+    "members": [
+      "$find_action"
+    ]
+  },
+  {
+    "old_representative": "$find_typeDef_i",
+    "new_representative": "$find_typeDef_i",
+    "members": [
+      "$find_typeDef_i"
+    ]
+  },
+  {
+    "old_representative": "$add_store",
+    "new_representative": "$add_store",
+    "members": [
+      "$add_store"
+    ]
+  },
+  {
+    "old_representative": "$add_typeDef_i",
+    "new_representative": "$add_typeDef_i",
+    "members": [
+      "$add_typeDef_i"
+    ]
+  },
+  {
+    "old_representative": "$find_object_e",
+    "new_representative": "$find_object_e",
+    "members": [
+      "$find_object_e"
+    ]
+  },
+  {
+    "old_representative": "$add_object_e",
+    "new_representative": "$add_object_e",
+    "members": [
+      "$add_object_e"
+    ]
+  },
+  {
+    "old_representative": "$find_object_qualified_e",
+    "new_representative": "$find_object_qualified_e",
+    "members": [
+      "$find_object_qualified_e"
+    ]
+  },
+  {
+    "old_representative": "$find_store",
+    "new_representative": "$find_store",
+    "members": [
+      "$find_store"
+    ]
+  },
+  {
+    "old_representative": "$find_type_e",
+    "new_representative": "$find_type_e",
+    "members": [
+      "$find_type_e"
+    ]
+  },
+  {
+    "old_representative": "$in_set_callableId",
+    "new_representative": "$in_set_callableId",
+    "members": [
+      "$in_set_callableId"
+    ]
+  },
+  {
+    "old_representative": "$merge_frames",
+    "new_representative": "$merge_frames",
+    "members": [
+      "$merge_frames"
+    ]
+  },
+  {
+    "old_representative": "$starts_with",
+    "new_representative": "$starts_with",
+    "members": [
+      "$starts_with"
+    ]
+  },
+  {
+    "old_representative": "$add_type_i",
+    "new_representative": "$add_type_i",
+    "members": [
+      "$add_type_i"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorDef_i",
+    "new_representative": "$add_constructorDef_i",
+    "members": [
+      "$add_constructorDef_i"
+    ]
+  },
+  {
+    "old_representative": "$extend_map_typeId_typeIR",
+    "new_representative": "$extend_map_typeId_typeIR",
+    "members": [
+      "$extend_map_typeId_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$instantiable_package",
+    "new_representative": "$instantiable_package",
+    "members": [
+      "$instantiable_package"
+    ]
+  },
+  {
+    "old_representative": "$instantiable_table",
+    "new_representative": "$instantiable_table",
+    "members": [
+      "$instantiable_table"
+    ]
+  },
+  {
+    "old_representative": "$largest_priority_wins",
+    "new_representative": "$largest_priority_wins",
+    "members": [
+      "$largest_priority_wins"
+    ]
+  },
+  {
+    "old_representative": "$lift_referenceExpressionIR",
+    "new_representative": "$lift_referenceExpressionIR",
+    "members": [
+      "$lift_referenceExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$resolve_constraint",
+    "new_representative": "$resolve_constraint",
+    "members": [
+      "$resolve_constraint"
+    ]
+  },
+  {
+    "old_representative": "$split_dataplane_parameters",
+    "new_representative": "$split_dataplane_parameters",
+    "members": [
+      "$split_dataplane_parameters"
+    ]
+  },
+  {
+    "old_representative": "$add_types_i",
+    "new_representative": "$add_types_i",
+    "members": [
+      "$add_types_i"
+    ]
+  },
+  {
+    "old_representative": "$add_var_e",
+    "new_representative": "$add_var_e",
+    "members": [
+      "$add_var_e"
+    ]
+  },
+  {
+    "old_representative": "$directionless_trailing_prime",
+    "new_representative": "$directionless_trailing_prime",
+    "members": [
+      "$directionless_trailing_prime"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorDefs_i",
+    "new_representative": "$add_constructorDefs_i",
+    "members": [
+      "$add_constructorDefs_i"
+    ]
+  },
+  {
+    "old_representative": "$callable_externMethod",
+    "new_representative": "$callable_externMethod",
+    "members": [
+      "$callable_externMethod"
+    ]
+  },
+  {
+    "old_representative": "$strip_prefix_rec",
+    "new_representative": "$strip_prefix_rec",
+    "members": [
+      "$strip_prefix_rec"
+    ]
+  },
+  {
+    "old_representative": "$add_parserState_i",
+    "new_representative": "$add_parserState_i",
+    "members": [
+      "$add_parserState_i"
+    ]
+  },
+  {
+    "old_representative": "$add_vars_e",
+    "new_representative": "$add_vars_e",
+    "members": [
+      "$add_vars_e"
+    ]
+  },
+  {
+    "old_representative": "$find_var_e",
+    "new_representative": "$find_var_e",
+    "members": [
+      "$find_var_e"
+    ]
+  },
+  {
+    "old_representative": "$directionless_trailing",
+    "new_representative": "$directionless_trailing",
+    "members": [
+      "$directionless_trailing"
+    ]
+  },
+  {
+    "old_representative": "$bound",
+    "new_representative": "$bound",
+    "members": [
+      "$bound"
+    ]
+  },
+  {
+    "old_representative": "$find_typeDef_t",
+    "new_representative": "$find_typeDef_t",
+    "members": [
+      "$find_typeDef_t"
+    ]
+  },
+  {
+    "old_representative": "$find_var_i",
+    "new_representative": "$find_var_i",
+    "members": [
+      "$find_var_i"
+    ]
+  },
+  {
+    "old_representative": "$find_var_t",
+    "new_representative": "$find_var_t",
+    "members": [
+      "$find_var_t"
+    ]
+  },
+  {
+    "old_representative": "$find_var_value_t",
+    "new_representative": "$find_var_value_t",
+    "members": [
+      "$find_var_value_t"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorDef_t",
+    "new_representative": "$add_constructorDef_t",
+    "members": [
+      "$add_constructorDef_t"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloaded_callableDef",
+    "new_representative": "$find_non_overloaded_callableDef",
+    "members": [
+      "$find_non_overloaded_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloaded_callableTypeDefIR",
+    "new_representative": "$find_non_overloaded_callableTypeDefIR",
+    "members": [
+      "$find_non_overloaded_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_non_overloaded_externMethodTypeDefIR",
+    "new_representative": "$find_non_overloaded_externMethodTypeDefIR",
+    "members": [
+      "$find_non_overloaded_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorDefs_t",
+    "new_representative": "$add_constructorDefs_t",
+    "members": [
+      "$add_constructorDefs_t"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorDef_non_overload_t",
+    "new_representative": "$add_constructorDef_non_overload_t",
+    "members": [
+      "$add_constructorDef_non_overload_t"
+    ]
+  },
+  {
+    "old_representative": "$add_typeDef_t",
+    "new_representative": "$add_typeDef_t",
+    "members": [
+      "$add_typeDef_t"
+    ]
+  },
+  {
+    "old_representative": "$add_callableDef_overload_i",
+    "new_representative": "$add_callableDef_overload_i",
+    "members": [
+      "$add_callableDef_overload_i"
+    ]
+  },
+  {
+    "old_representative": "$add_callableDef_overload_t",
+    "new_representative": "$add_callableDef_overload_t",
+    "members": [
+      "$add_callableDef_overload_t"
+    ]
+  },
+  {
+    "old_representative": "$update_var_e",
+    "new_representative": "$update_var_e",
+    "members": [
+      "$update_var_e"
+    ]
+  },
+  {
+    "old_representative": "$add_typeDefs_t",
+    "new_representative": "$add_typeDefs_t",
+    "members": [
+      "$add_typeDefs_t"
+    ]
+  },
+  {
+    "old_representative": "$add_var_i",
+    "new_representative": "$add_var_i",
+    "members": [
+      "$add_var_i"
+    ]
+  },
+  {
+    "old_representative": "$eBPF_setup_headers_argument",
+    "new_representative": "$eBPF_setup_headers_argument",
+    "members": [
+      "$eBPF_setup_headers_argument"
+    ]
+  },
+  {
+    "old_representative": "$add_vars_i",
+    "new_representative": "$add_vars_i",
+    "members": [
+      "$add_vars_i"
+    ]
+  },
+  {
+    "old_representative": "$add_callableDef_non_overload_i",
+    "new_representative": "$add_callableDef_non_overload_i",
+    "members": [
+      "$add_callableDef_non_overload_i"
+    ]
+  },
+  {
+    "old_representative": "$add_callableDef_non_overload_t",
+    "new_representative": "$add_callableDef_non_overload_t",
+    "members": [
+      "$add_callableDef_non_overload_t"
+    ]
+  },
+  {
+    "old_representative": "$add_typeParameters_t",
+    "new_representative": "$add_typeParameters_t",
+    "members": [
+      "$add_typeParameters_t"
+    ]
+  },
+  {
+    "old_representative": "$find_callableDef_non_overloaded_t",
+    "new_representative": "$find_callableDef_non_overloaded_t",
+    "members": [
+      "$find_callableDef_non_overloaded_t"
+    ]
+  },
+  {
+    "old_representative": "$find_callableDef_non_overload_i",
+    "new_representative": "$find_callableDef_non_overload_i",
+    "members": [
+      "$find_callableDef_non_overload_i"
+    ]
+  },
+  {
+    "old_representative": "$find_objectState_e",
+    "new_representative": "$find_objectState_e",
+    "members": [
+      "$find_objectState_e"
+    ]
+  },
+  {
+    "old_representative": "$init_",
+    "new_representative": "$init_",
+    "members": [
+      "$init_"
+    ]
+  },
+  {
+    "old_representative": "$repeat__strict",
+    "new_representative": "$repeat__strict",
+    "members": [
+      "$repeat__strict"
+    ]
+  },
+  {
+    "old_representative": "$repeat__value",
+    "new_representative": "$repeat__value",
+    "members": [
+      "$repeat__value"
+    ]
+  },
+  {
+    "old_representative": "$fresh_typeIds",
+    "new_representative": "$fresh_typeIds",
+    "members": [
+      "$fresh_typeIds"
+    ]
+  },
+  {
+    "old_representative": "$update_objectState_e",
+    "new_representative": "$update_objectState_e",
+    "members": [
+      "$update_objectState_e"
+    ]
+  },
+  {
+    "old_representative": "$ends_with",
+    "new_representative": "$ends_with",
+    "members": [
+      "$ends_with"
+    ]
+  },
+  {
+    "old_representative": "$update_object_unqualified_e",
+    "new_representative": "$update_object_unqualified_e",
+    "members": [
+      "$update_object_unqualified_e"
+    ]
+  },
+  {
+    "old_representative": "$strip_suffix_rec",
+    "new_representative": "$strip_suffix_rec",
+    "members": [
+      "$strip_suffix_rec"
+    ]
+  },
+  {
+    "old_representative": "$select_action",
+    "new_representative": "$select_action",
+    "members": [
+      "$select_action"
+    ]
+  },
+  {
+    "old_representative": "$contains_prime",
+    "new_representative": "$contains_prime",
+    "members": [
+      "$contains_prime"
+    ]
+  },
+  {
+    "old_representative": "$contains",
+    "new_representative": "$contains",
+    "members": [
+      "$contains"
+    ]
+  },
+  {
+    "old_representative": "$replace_text_except_prime",
+    "new_representative": "$replace_text_except_prime",
+    "members": [
+      "$replace_text_except_prime"
+    ]
+  },
+  {
+    "old_representative": "$replace_text_prime",
+    "new_representative": "$replace_text_prime",
+    "members": [
+      "$replace_text_prime"
+    ]
+  },
+  {
+    "old_representative": "$replace_text",
+    "new_representative": "$replace_text",
+    "members": [
+      "$replace_text"
+    ]
+  },
+  {
+    "old_representative": "$replace_text_except",
+    "new_representative": "$replace_text_except",
+    "members": [
+      "$replace_text_except"
+    ]
+  },
+  {
+    "old_representative": "$isValid_header",
+    "new_representative": "$isValid_header",
+    "members": [
+      "$isValid_header"
+    ]
+  },
+  {
+    "old_representative": "$invalidate_headerUnion",
+    "new_representative": "$invalidate_headerUnion",
+    "members": [
+      "$invalidate_headerUnion",
+      "$invalidate_value"
+    ]
+  },
+  {
+    "old_representative": "$modulo",
+    "new_representative": "$modulo",
+    "members": [
+      "$modulo"
+    ]
+  },
+  {
+    "old_representative": "$modulo_42",
+    "new_representative": "$modulo_42",
+    "members": [
+      "$modulo_42"
+    ]
+  },
+  {
+    "old_representative": "$write_bits_from_value",
+    "new_representative": "$write_bits_from_value",
+    "members": [
+      "$write_bits_from_value"
+    ]
+  },
+  {
+    "old_representative": "$un_bnot",
+    "new_representative": "$un_bnot",
+    "members": [
+      "$un_bnot"
+    ]
+  },
+  {
+    "old_representative": "$tableEntry_lpm_prefix_prime",
+    "new_representative": "$tableEntry_lpm_prefix_prime",
+    "members": [
+      "$tableEntry_lpm_prefix_prime"
+    ]
+  },
+  {
+    "old_representative": "$tableEntry_lpm_prefix",
+    "new_representative": "$tableEntry_lpm_prefix",
+    "members": [
+      "$tableEntry_lpm_prefix"
+    ]
+  },
+  {
+    "old_representative": "$update_headerUnion",
+    "new_representative": "$update_headerUnion",
+    "members": [
+      "$update_headerUnion"
+    ]
+  },
+  {
+    "old_representative": "$bin_ge",
+    "new_representative": "$bin_ge",
+    "members": [
+      "$bin_ge"
+    ]
+  },
+  {
+    "old_representative": "$bin_le",
+    "new_representative": "$bin_le",
+    "members": [
+      "$bin_le"
+    ]
+  },
+  {
+    "old_representative": "$bin_gt",
+    "new_representative": "$bin_gt",
+    "members": [
+      "$bin_gt"
+    ]
+  },
+  {
+    "old_representative": "$bin_lt",
+    "new_representative": "$bin_lt",
+    "members": [
+      "$bin_lt"
+    ]
+  },
+  {
+    "old_representative": "$int_of_integerValue",
+    "new_representative": "$int_of_integerValue",
+    "members": [
+      "$int_of_integerValue"
+    ]
+  },
+  {
+    "old_representative": "$nat_of_integerValue",
+    "new_representative": "$nat_of_integerValue",
+    "members": [
+      "$nat_of_integerValue"
+    ]
+  },
+  {
+    "old_representative": "$get_tableEntryPriority",
+    "new_representative": "$get_tableEntryPriority",
+    "members": [
+      "$get_tableEntryPriority"
+    ]
+  },
+  {
+    "old_representative": "$bin_div",
+    "new_representative": "$bin_div",
+    "members": [
+      "$bin_div"
+    ]
+  },
+  {
+    "old_representative": "$bin_mod",
+    "new_representative": "$bin_mod",
+    "members": [
+      "$bin_mod"
+    ]
+  },
+  {
+    "old_representative": "$bin_minus",
+    "new_representative": "$bin_minus",
+    "members": [
+      "$bin_minus"
+    ]
+  },
+  {
+    "old_representative": "$bin_mul",
+    "new_representative": "$bin_mul",
+    "members": [
+      "$bin_mul"
+    ]
+  },
+  {
+    "old_representative": "$bin_plus",
+    "new_representative": "$bin_plus",
+    "members": [
+      "$bin_plus"
+    ]
+  },
+  {
+    "old_representative": "$un_minus",
+    "new_representative": "$un_minus",
+    "members": [
+      "$un_minus"
+    ]
+  },
+  {
+    "old_representative": "$bin_bxor",
+    "new_representative": "$bin_bxor",
+    "members": [
+      "$bin_bxor"
+    ]
+  },
+  {
+    "old_representative": "$bin_concat",
+    "new_representative": "$bin_concat",
+    "members": [
+      "$bin_concat"
+    ]
+  },
+  {
+    "old_representative": "$set_priorities_of_tableEntryListIR_prime",
+    "new_representative": "$set_priorities_of_tableEntryListIR_prime",
+    "members": [
+      "$set_priorities_of_tableEntryListIR_prime"
+    ]
+  },
+  {
+    "old_representative": "$bin_satminus",
+    "new_representative": "$bin_satminus",
+    "members": [
+      "$bin_satminus"
+    ]
+  },
+  {
+    "old_representative": "$bin_satplus",
+    "new_representative": "$bin_satplus",
+    "members": [
+      "$bin_satplus"
+    ]
+  },
+  {
+    "old_representative": "$bin_shl",
+    "new_representative": "$bin_shl",
+    "members": [
+      "$bin_shl"
+    ]
+  },
+  {
+    "old_representative": "$bin_band",
+    "new_representative": "$bin_band",
+    "members": [
+      "$bin_band"
+    ]
+  },
+  {
+    "old_representative": "$bin_bor",
+    "new_representative": "$bin_bor",
+    "members": [
+      "$bin_bor"
+    ]
+  },
+  {
+    "old_representative": "$un_op",
+    "new_representative": "$un_op",
+    "members": [
+      "$un_op"
+    ]
+  },
+  {
+    "old_representative": "$bin_eq",
+    "new_representative": "$bin_eq",
+    "members": [
+      "$bin_eq"
+    ]
+  },
+  {
+    "old_representative": "$bin_ne",
+    "new_representative": "$bin_ne",
+    "members": [
+      "$bin_ne"
+    ]
+  },
+  {
+    "old_representative": "$bin_shr",
+    "new_representative": "$bin_shr",
+    "members": [
+      "$bin_shr"
+    ]
+  },
+  {
+    "old_representative": "$set_priorities_of_tableEntryListIR",
+    "new_representative": "$set_priorities_of_tableEntryListIR",
+    "members": [
+      "$set_priorities_of_tableEntryListIR"
+    ]
+  },
+  {
+    "old_representative": "$name_annotation_opt",
+    "new_representative": "$name_annotation_opt",
+    "members": [
+      "$name_annotation_opt"
+    ]
+  },
+  {
+    "old_representative": "$bitacc_range_op",
+    "new_representative": "$bitacc_range_op",
+    "members": [
+      "$bitacc_range_op"
+    ]
+  },
+  {
+    "old_representative": "$bitacc_offset_op",
+    "new_representative": "$bitacc_offset_op",
+    "members": [
+      "$bitacc_offset_op"
+    ]
+  },
+  {
+    "old_representative": "$match_switchLabelIR_general",
+    "new_representative": "$match_switchLabelIR_general",
+    "members": [
+      "$match_switchLabelIR_general"
+    ]
+  },
+  {
+    "old_representative": "$write_value_field_from_bits_prime",
+    "new_representative": "$write_value_field_from_bits_prime",
+    "members": [
+      "$write_value_field_from_bits_prime",
+      "$write_value_fields_from_bits_prime",
+      "$write_value_from_bits_prime",
+      "$write_values_from_bits_prime"
+    ]
+  },
+  {
+    "old_representative": "$write_value_from_bits",
+    "new_representative": "$write_value_from_bits",
+    "members": [
+      "$write_value_from_bits"
+    ]
+  },
+  {
+    "old_representative": "$bitacc_range_replace_op",
+    "new_representative": "$bitacc_range_replace_op",
+    "members": [
+      "$bitacc_range_replace_op"
+    ]
+  },
+  {
+    "old_representative": "$bitacc_offset_replace_op",
+    "new_representative": "$bitacc_offset_replace_op",
+    "members": [
+      "$bitacc_offset_replace_op"
+    ]
+  },
+  {
+    "old_representative": "$match_keyset",
+    "new_representative": "$match_keyset",
+    "members": [
+      "$match_keyset"
+    ]
+  },
+  {
+    "old_representative": "$match_keysets",
+    "new_representative": "$match_keysets",
+    "members": [
+      "$match_keysets"
+    ]
+  },
+  {
+    "old_representative": "$bin_op",
+    "new_representative": "$bin_op",
+    "members": [
+      "$bin_op"
+    ]
+  },
+  {
+    "old_representative": "$flatten_namedExpressionList",
+    "new_representative": "$flatten_namedExpressionList",
+    "members": [
+      "$flatten_namedExpressionList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_realTypeArgumentList",
+    "new_representative": "$flatten_realTypeArgumentList",
+    "members": [
+      "$flatten_realTypeArgumentList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_expressionList",
+    "new_representative": "$flatten_expressionList",
+    "members": [
+      "$flatten_expressionList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_typeArgumentList",
+    "new_representative": "$flatten_typeArgumentList",
+    "members": [
+      "$flatten_typeArgumentList"
+    ]
+  },
+  {
+    "old_representative": "$expression_as_lvalue",
+    "new_representative": "$expression_as_lvalue",
+    "members": [
+      "$expression_as_lvalue"
+    ]
+  },
+  {
+    "old_representative": "$flatten_argumentList",
+    "new_representative": "$flatten_argumentList",
+    "members": [
+      "$flatten_argumentList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_simpleKeysetExpressionList",
+    "new_representative": "$flatten_simpleKeysetExpressionList",
+    "members": [
+      "$flatten_simpleKeysetExpressionList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_forUpdateStatementList",
+    "new_representative": "$flatten_forUpdateStatementList",
+    "members": [
+      "$flatten_forUpdateStatementList"
+    ]
+  },
+  {
+    "old_representative": "$expression_as_expressionNonBrace",
+    "new_representative": "$expression_as_expressionNonBrace",
+    "members": [
+      "$expression_as_expressionNonBrace"
+    ]
+  },
+  {
+    "old_representative": "$is_singleton_list_expression",
+    "new_representative": "$is_singleton_list_expression",
+    "members": [
+      "$is_singleton_list_expression"
+    ]
+  },
+  {
+    "old_representative": "$add_annotationList",
+    "new_representative": "$add_annotationList",
+    "members": [
+      "$add_annotationList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_annotationList",
+    "new_representative": "$flatten_annotationList",
+    "members": [
+      "$flatten_annotationList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_parameterList",
+    "new_representative": "$flatten_parameterList",
+    "members": [
+      "$flatten_parameterList"
+    ]
+  },
+  {
+    "old_representative": "$flatten_constructorParameterListOpt",
+    "new_representative": "$flatten_constructorParameterListOpt",
+    "members": [
+      "$flatten_constructorParameterListOpt"
+    ]
+  },
+  {
+    "old_representative": "$is_externConstructorPrototype",
+    "new_representative": "$is_externConstructorPrototype",
+    "members": [
+      "$is_externConstructorPrototype"
+    ]
+  },
+  {
+    "old_representative": "$is_externMethodPrototype",
+    "new_representative": "$is_externMethodPrototype",
+    "members": [
+      "$is_externMethodPrototype"
+    ]
+  },
+  {
+    "old_representative": "$callableId_prime",
+    "new_representative": "$callableId_prime",
+    "members": [
+      "$callableId_prime"
+    ]
+  },
+  {
+    "old_representative": "$callableId",
+    "new_representative": "$callableId",
+    "members": [
+      "$callableId"
+    ]
+  },
+  {
+    "old_representative": "$constructorId_of_externConstructorPrototype",
+    "new_representative": "$constructorId_of_externConstructorPrototype",
+    "members": [
+      "$constructorId_of_externConstructorPrototype"
+    ]
+  },
+  {
+    "old_representative": "$callableId_of_externMethodPrototype",
+    "new_representative": "$callableId_of_externMethodPrototype",
+    "members": [
+      "$callableId_of_externMethodPrototype"
+    ]
+  },
+  {
+    "old_representative": "$constructorId",
+    "new_representative": "$constructorId",
+    "members": [
+      "$constructorId"
+    ]
+  },
+  {
+    "old_representative": "$expressionNonBrace_as_expression",
+    "new_representative": "$expressionNonBrace_as_expression",
+    "members": [
+      "$expressionNonBrace_as_expression"
+    ]
+  },
+  {
+    "old_representative": "$optional_annotation_of_parameterIR_prime",
+    "new_representative": "$optional_annotation_of_parameterIR_prime",
+    "members": [
+      "$optional_annotation_of_parameterIR_prime"
+    ]
+  },
+  {
+    "old_representative": "$optional_annotation_of_parameterIR",
+    "new_representative": "$optional_annotation_of_parameterIR",
+    "members": [
+      "$optional_annotation_of_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$is_optional_parameterIR",
+    "new_representative": "$is_optional_parameterIR",
+    "members": [
+      "$is_optional_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$flatten_forInitStatementList",
+    "new_representative": "$flatten_forInitStatementList",
+    "members": [
+      "$flatten_forInitStatementList"
+    ]
+  },
+  {
+    "old_representative": "$find_name_annotation_opt",
+    "new_representative": "$find_name_annotation_opt",
+    "members": [
+      "$find_name_annotation_opt"
+    ]
+  },
+  {
+    "old_representative": "$split_externConstructorOrMethodPrototypeList",
+    "new_representative": "$split_externConstructorOrMethodPrototypeList",
+    "members": [
+      "$split_externConstructorOrMethodPrototypeList"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "new_representative": "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "members": [
+      "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "new_representative": "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "members": [
+      "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "new_representative": "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "members": [
+      "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef",
+    "new_representative": "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef",
+    "members": [
+      "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "new_representative": "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "members": [
+      "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "new_representative": "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "members": [
+      "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "new_representative": "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "members": [
+      "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$flatten_parserStateList",
+    "new_representative": "$flatten_parserStateList",
+    "members": [
+      "$flatten_parserStateList"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_recordElementExpression",
+    "new_representative": "$unflatten_recordElementExpression",
+    "members": [
+      "$unflatten_recordElementExpression"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_recordElementExpression_with_default",
+    "new_representative": "$unflatten_recordElementExpression_with_default",
+    "members": [
+      "$unflatten_recordElementExpression_with_default"
+    ]
+  },
+  {
+    "old_representative": "$name_expression",
+    "new_representative": "$name_expression",
+    "members": [
+      "$name_expression"
+    ]
+  },
+  {
+    "old_representative": "$name_annotation",
+    "new_representative": "$name_annotation",
+    "members": [
+      "$name_annotation"
+    ]
+  },
+  {
+    "old_representative": "$name_annotation_default",
+    "new_representative": "$name_annotation_default",
+    "members": [
+      "$name_annotation_default"
+    ]
+  },
+  {
+    "old_representative": "$has_at_most_one_name_annotation",
+    "new_representative": "$has_at_most_one_name_annotation",
+    "members": [
+      "$has_at_most_one_name_annotation"
+    ]
+  },
+  {
+    "old_representative": "$cast_array",
+    "new_representative": "$cast_array",
+    "members": [
+      "$cast_array"
+    ]
+  },
+  {
+    "old_representative": "$cast_header_stack",
+    "new_representative": "$cast_header_stack",
+    "members": [
+      "$cast_header_stack"
+    ]
+  },
+  {
+    "old_representative": "$cast_header",
+    "new_representative": "$cast_header",
+    "members": [
+      "$cast_header"
+    ]
+  },
+  {
+    "old_representative": "$cast_header_union",
+    "new_representative": "$cast_header_union",
+    "members": [
+      "$cast_header_union"
+    ]
+  },
+  {
+    "old_representative": "$cast_struct",
+    "new_representative": "$cast_struct",
+    "members": [
+      "$cast_struct"
+    ]
+  },
+  {
+    "old_representative": "$resolve_type_alias",
+    "new_representative": "$resolve_type_alias",
+    "members": [
+      "$resolve_type_alias"
+    ]
+  },
+  {
+    "old_representative": "$callTargetKey_prime",
+    "new_representative": "$callTargetKey_prime",
+    "members": [
+      "$callTargetKey_prime"
+    ]
+  },
+  {
+    "old_representative": "$lift_aliasTypeIR",
+    "new_representative": "$lift_aliasTypeIR",
+    "members": [
+      "$lift_aliasTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_functionTypeDefIR",
+    "new_representative": "$parameterListIR_of_functionTypeDefIR",
+    "members": [
+      "$parameterListIR_of_functionTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$callTargetKey",
+    "new_representative": "$callTargetKey",
+    "members": [
+      "$callTargetKey"
+    ]
+  },
+  {
+    "old_representative": "$typedExpressionIR_as_typedLvalueIR",
+    "new_representative": "$typedExpressionIR_as_typedLvalueIR",
+    "members": [
+      "$typedExpressionIR_as_typedLvalueIR"
+    ]
+  },
+  {
+    "old_representative": "$callableTypeIR_of_callableTypeDefIR",
+    "new_representative": "$callableTypeIR_of_callableTypeDefIR",
+    "members": [
+      "$callableTypeIR_of_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$typeParameterListIR_of_callableTypeDefIR",
+    "new_representative": "$typeParameterListIR_of_callableTypeDefIR",
+    "members": [
+      "$typeParameterListIR_of_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$flatten_keysetExpressionIR",
+    "new_representative": "$flatten_keysetExpressionIR",
+    "members": [
+      "$flatten_keysetExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_methodTypeDefIR",
+    "new_representative": "$parameterListIR_of_methodTypeDefIR",
+    "members": [
+      "$parameterListIR_of_methodTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$is_static_assert_callableTypeIR",
+    "new_representative": "$is_static_assert_callableTypeIR",
+    "members": [
+      "$is_static_assert_callableTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$is_static_callableTypeIR",
+    "new_representative": "$is_static_callableTypeIR",
+    "members": [
+      "$is_static_callableTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$typeId_of_typeDefIR",
+    "new_representative": "$typeId_of_typeDefIR",
+    "members": [
+      "$typeId_of_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$typeParameterListIR_of_typeDefIR",
+    "new_representative": "$typeParameterListIR_of_typeDefIR",
+    "members": [
+      "$typeParameterListIR_of_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$is_monomorphic_typeDefIR",
+    "new_representative": "$is_monomorphic_typeDefIR",
+    "members": [
+      "$is_monomorphic_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$is_polymorphic_typeDefIR",
+    "new_representative": "$is_polymorphic_typeDefIR",
+    "members": [
+      "$is_polymorphic_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$typeIR_of_typeDefIR",
+    "new_representative": "$typeIR_of_typeDefIR",
+    "members": [
+      "$typeIR_of_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$init_tableKeys",
+    "new_representative": "$init_tableKeys",
+    "members": [
+      "$init_tableKeys"
+    ]
+  },
+  {
+    "old_representative": "$match_switchLabelIR_table",
+    "new_representative": "$match_switchLabelIR_table",
+    "members": [
+      "$match_switchLabelIR_table"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_callableTypeDefIR",
+    "new_representative": "$parameterListIR_of_callableTypeDefIR",
+    "members": [
+      "$parameterListIR_of_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeDefIR_as_typeName",
+    "new_representative": "$lift_typeDefIR_as_typeName",
+    "members": [
+      "$lift_typeDefIR_as_typeName"
+    ]
+  },
+  {
+    "old_representative": "$compat_lnot",
+    "new_representative": "$compat_lnot",
+    "members": [
+      "$compat_lnot"
+    ]
+  },
+  {
+    "old_representative": "$unroll_typeIR",
+    "new_representative": "$unroll_typeIR",
+    "members": [
+      "$unroll_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$nestable_constructor_package",
+    "new_representative": "$nestable_constructor_package",
+    "members": [
+      "$nestable_constructor_package"
+    ]
+  },
+  {
+    "old_representative": "$nestable_headerUnion",
+    "new_representative": "$nestable_headerUnion",
+    "members": [
+      "$nestable_headerUnion"
+    ]
+  },
+  {
+    "old_representative": "$unroll_aliasTypeIR",
+    "new_representative": "$unroll_aliasTypeIR",
+    "members": [
+      "$unroll_aliasTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$compat_array_index",
+    "new_representative": "$compat_array_index",
+    "members": [
+      "$compat_array_index"
+    ]
+  },
+  {
+    "old_representative": "$compat_bitslice_offset_index",
+    "new_representative": "$compat_bitslice_offset_index",
+    "members": [
+      "$compat_bitslice_offset_index"
+    ]
+  },
+  {
+    "old_representative": "$compat_bitslice_offset_width",
+    "new_representative": "$compat_bitslice_offset_width",
+    "members": [
+      "$compat_bitslice_offset_width"
+    ]
+  },
+  {
+    "old_representative": "$compat_bitslice_range_index",
+    "new_representative": "$compat_bitslice_range_index",
+    "members": [
+      "$compat_bitslice_range_index"
+    ]
+  },
+  {
+    "old_representative": "$compat_bnot",
+    "new_representative": "$compat_bnot",
+    "members": [
+      "$compat_bnot"
+    ]
+  },
+  {
+    "old_representative": "$compat_uplusminus",
+    "new_representative": "$compat_uplusminus",
+    "members": [
+      "$compat_uplusminus"
+    ]
+  },
+  {
+    "old_representative": "$is_table_application",
+    "new_representative": "$is_table_application",
+    "members": [
+      "$is_table_application"
+    ]
+  },
+  {
+    "old_representative": "$nestable_headerStack",
+    "new_representative": "$nestable_headerStack",
+    "members": [
+      "$nestable_headerStack"
+    ]
+  },
+  {
+    "old_representative": "$nestable_constructor_control",
+    "new_representative": "$nestable_constructor_control",
+    "members": [
+      "$nestable_constructor_control"
+    ]
+  },
+  {
+    "old_representative": "$nestable_constructor_parser",
+    "new_representative": "$nestable_constructor_parser",
+    "members": [
+      "$nestable_constructor_parser"
+    ]
+  },
+  {
+    "old_representative": "$nestable_controlApplyMethod",
+    "new_representative": "$nestable_controlApplyMethod",
+    "members": [
+      "$nestable_controlApplyMethod"
+    ]
+  },
+  {
+    "old_representative": "$nestable_new",
+    "new_representative": "$nestable_new",
+    "members": [
+      "$nestable_new"
+    ]
+  },
+  {
+    "old_representative": "$nestable_new_in_enum_serializable",
+    "new_representative": "$nestable_new_in_enum_serializable",
+    "members": [
+      "$nestable_new_in_enum_serializable"
+    ]
+  },
+  {
+    "old_representative": "$compat_switch",
+    "new_representative": "$compat_switch",
+    "members": [
+      "$compat_switch"
+    ]
+  },
+  {
+    "old_representative": "$compat_table_lpm_ternary_range_key",
+    "new_representative": "$compat_table_lpm_ternary_range_key",
+    "members": [
+      "$compat_table_lpm_ternary_range_key"
+    ]
+  },
+  {
+    "old_representative": "$definable_constructor",
+    "new_representative": "$definable_constructor",
+    "members": [
+      "$definable_constructor"
+    ]
+  },
+  {
+    "old_representative": "$nestable_constructor_extern",
+    "new_representative": "$nestable_constructor_extern",
+    "members": [
+      "$nestable_constructor_extern"
+    ]
+  },
+  {
+    "old_representative": "$nestable_externFunction",
+    "new_representative": "$nestable_externFunction",
+    "members": [
+      "$nestable_externFunction"
+    ]
+  },
+  {
+    "old_representative": "$nestable_externMethod",
+    "new_representative": "$nestable_externMethod",
+    "members": [
+      "$nestable_externMethod"
+    ]
+  },
+  {
+    "old_representative": "$nestable_parserApplyMethod",
+    "new_representative": "$nestable_parserApplyMethod",
+    "members": [
+      "$nestable_parserApplyMethod"
+    ]
+  },
+  {
+    "old_representative": "$compat_table_exact_optional_key",
+    "new_representative": "$compat_table_exact_optional_key",
+    "members": [
+      "$compat_table_exact_optional_key"
+    ]
+  },
+  {
+    "old_representative": "$nestable_array_in_header",
+    "new_representative": "$nestable_array_in_header",
+    "members": [
+      "$nestable_array_in_header"
+    ]
+  },
+  {
+    "old_representative": "$nestable_array_in_tuple",
+    "new_representative": "$nestable_array_in_tuple",
+    "members": [
+      "$nestable_array_in_tuple"
+    ]
+  },
+  {
+    "old_representative": "$nestable_array",
+    "new_representative": "$nestable_array",
+    "members": [
+      "$nestable_array"
+    ]
+  },
+  {
+    "old_representative": "$is_castable_typeIR",
+    "new_representative": "$is_castable_typeIR",
+    "members": [
+      "$is_castable_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$nestable_struct_in_header",
+    "new_representative": "$nestable_struct_in_header",
+    "members": [
+      "$nestable_struct_in_header"
+    ]
+  },
+  {
+    "old_representative": "$nestable_tuple_in_set",
+    "new_representative": "$nestable_tuple_in_set",
+    "members": [
+      "$nestable_tuple_in_set"
+    ]
+  },
+  {
+    "old_representative": "$nestable_list",
+    "new_representative": "$nestable_list",
+    "members": [
+      "$nestable_list"
+    ]
+  },
+  {
+    "old_representative": "$nestable_sequence_in_set",
+    "new_representative": "$nestable_sequence_in_set",
+    "members": [
+      "$nestable_sequence_in_set"
+    ]
+  },
+  {
+    "old_representative": "$is_assignable_typeIR",
+    "new_representative": "$is_assignable_typeIR",
+    "members": [
+      "$is_assignable_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$is_equalable_typeIR",
+    "new_representative": "$is_equalable_typeIR",
+    "members": [
+      "$is_equalable_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$nestable_action",
+    "new_representative": "$nestable_action",
+    "members": [
+      "$nestable_action"
+    ]
+  },
+  {
+    "old_representative": "$nestable_definedFunction",
+    "new_representative": "$nestable_definedFunction",
+    "members": [
+      "$nestable_definedFunction"
+    ]
+  },
+  {
+    "old_representative": "$nestable_typedef",
+    "new_representative": "$nestable_typedef",
+    "members": [
+      "$nestable_typedef"
+    ]
+  },
+  {
+    "old_representative": "$compat_bitslice_base",
+    "new_representative": "$compat_bitslice_base",
+    "members": [
+      "$compat_bitslice_base"
+    ]
+  },
+  {
+    "old_representative": "$align_parameterListIR_given",
+    "new_representative": "$align_parameterListIR_given",
+    "members": [
+      "$align_parameterListIR_given"
+    ]
+  },
+  {
+    "old_representative": "$is_serializable_typeIR",
+    "new_representative": "$is_serializable_typeIR",
+    "members": [
+      "$is_serializable_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$callable_definedFunction",
+    "new_representative": "$callable_definedFunction",
+    "members": [
+      "$callable_definedFunction"
+    ]
+  },
+  {
+    "old_representative": "$is_defaultable_typeIR",
+    "new_representative": "$is_defaultable_typeIR",
+    "members": [
+      "$is_defaultable_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$align_parameterListIR",
+    "new_representative": "$align_parameterListIR",
+    "members": [
+      "$align_parameterListIR"
+    ]
+  },
+  {
+    "old_representative": "$nestable_enum_serializable",
+    "new_representative": "$nestable_enum_serializable",
+    "members": [
+      "$nestable_enum_serializable"
+    ]
+  },
+  {
+    "old_representative": "$find_local_return_type_t",
+    "new_representative": "$find_local_return_type_t",
+    "members": [
+      "$find_local_return_type_t"
+    ]
+  },
+  {
+    "old_representative": "$result_concat",
+    "new_representative": "$result_concat",
+    "members": [
+      "$result_concat"
+    ]
+  },
+  {
+    "old_representative": "$subexpressions_of_argumentIR",
+    "new_representative": "$subexpressions_of_argumentIR",
+    "members": [
+      "$subexpressions_of_argumentIR",
+      "$subexpressions_of_argumentListIR",
+      "$subexpressions_of_expressionIR",
+      "$subexpressions_of_typedExpressionIR",
+      "$subexpressions_of_typedExpressionListIR"
+    ]
+  },
+  {
+    "old_representative": "$is_concrete_extern_object_prime",
+    "new_representative": "$is_concrete_extern_object_prime",
+    "members": [
+      "$is_concrete_extern_object_prime"
+    ]
+  },
+  {
+    "old_representative": "$unflatten_constructorParameterList",
+    "new_representative": "$unflatten_constructorParameterList",
+    "members": [
+      "$unflatten_constructorParameterList"
+    ]
+  },
+  {
+    "old_representative": "$nestable_tuple",
+    "new_representative": "$nestable_tuple",
+    "members": [
+      "$nestable_tuple"
+    ]
+  },
+  {
+    "old_representative": "$nestable_struct",
+    "new_representative": "$nestable_struct",
+    "members": [
+      "$nestable_struct"
+    ]
+  },
+  {
+    "old_representative": "$update_mode_tbl",
+    "new_representative": "$update_mode_tbl",
+    "members": [
+      "$update_mode_tbl"
+    ]
+  },
+  {
+    "old_representative": "$resolve_inference_prime",
+    "new_representative": "$resolve_inference_prime",
+    "members": [
+      "$resolve_inference_prime"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_functionDef",
+    "new_representative": "$parameterListIR_of_functionDef",
+    "members": [
+      "$parameterListIR_of_functionDef"
+    ]
+  },
+  {
+    "old_representative": "$resolve_inference",
+    "new_representative": "$resolve_inference",
+    "members": [
+      "$resolve_inference"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum",
+    "new_representative": "$reduce_serenum",
+    "members": [
+      "$reduce_serenum"
+    ]
+  },
+  {
+    "old_representative": "$is_concrete_extern_object",
+    "new_representative": "$is_concrete_extern_object",
+    "members": [
+      "$is_concrete_extern_object"
+    ]
+  },
+  {
+    "old_representative": "$compat_table_key",
+    "new_representative": "$compat_table_key",
+    "members": [
+      "$compat_table_key"
+    ]
+  },
+  {
+    "old_representative": "$init_tableEntries",
+    "new_representative": "$init_tableEntries",
+    "members": [
+      "$init_tableEntries"
+    ]
+  },
+  {
+    "old_representative": "$is_valid_bitslice",
+    "new_representative": "$is_valid_bitslice",
+    "members": [
+      "$is_valid_bitslice"
+    ]
+  },
+  {
+    "old_representative": "$nestable_header",
+    "new_representative": "$nestable_header",
+    "members": [
+      "$nestable_header"
+    ]
+  },
+  {
+    "old_representative": "$add_var_t",
+    "new_representative": "$add_var_t",
+    "members": [
+      "$add_var_t"
+    ]
+  },
+  {
+    "old_representative": "$nestable_set",
+    "new_representative": "$nestable_set",
+    "members": [
+      "$nestable_set"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorParameter_t",
+    "new_representative": "$add_constructorParameter_t",
+    "members": [
+      "$add_constructorParameter_t"
+    ]
+  },
+  {
+    "old_representative": "$add_vars_t",
+    "new_representative": "$add_vars_t",
+    "members": [
+      "$add_vars_t"
+    ]
+  },
+  {
+    "old_representative": "$add_constructorParameters_t",
+    "new_representative": "$add_constructorParameters_t",
+    "members": [
+      "$add_constructorParameters_t"
+    ]
+  },
+  {
+    "old_representative": "$free_callableTypeDefIR",
+    "new_representative": "$free_callableTypeDefIR",
+    "members": [
+      "$free_callableTypeDefIR",
+      "$free_callableTypeIR",
+      "$free_parameterIR",
+      "$free_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$free_parameterIRs",
+    "new_representative": "$free_parameterIRs",
+    "members": [
+      "$free_parameterIRs"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_lnot",
+    "new_representative": "$reduce_serenum_unary_compat_lnot",
+    "members": [
+      "$reduce_serenum_unary_compat_lnot"
+    ]
+  },
+  {
+    "old_representative": "$add_parameter_t",
+    "new_representative": "$add_parameter_t",
+    "members": [
+      "$add_parameter_t"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_array_index",
+    "new_representative": "$reduce_serenum_unary_compat_array_index",
+    "members": [
+      "$reduce_serenum_unary_compat_array_index"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_bitslice_offset_index",
+    "new_representative": "$reduce_serenum_unary_compat_bitslice_offset_index",
+    "members": [
+      "$reduce_serenum_unary_compat_bitslice_offset_index"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_bitslice_offset_width",
+    "new_representative": "$reduce_serenum_unary_compat_bitslice_offset_width",
+    "members": [
+      "$reduce_serenum_unary_compat_bitslice_offset_width"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_bitslice_range_index",
+    "new_representative": "$reduce_serenum_unary_compat_bitslice_range_index",
+    "members": [
+      "$reduce_serenum_unary_compat_bitslice_range_index"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_bnot",
+    "new_representative": "$reduce_serenum_unary_compat_bnot",
+    "members": [
+      "$reduce_serenum_unary_compat_bnot"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_uplusminus",
+    "new_representative": "$reduce_serenum_unary_compat_uplusminus",
+    "members": [
+      "$reduce_serenum_unary_compat_uplusminus"
+    ]
+  },
+  {
+    "old_representative": "$add_parameters_t",
+    "new_representative": "$add_parameters_t",
+    "members": [
+      "$add_parameters_t"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$merge_externMethodDefEnvs",
+    "new_representative": "$merge_externMethodDefEnvs",
+    "members": [
+      "$merge_externMethodDefEnvs"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_unary_compat_bitslice_base",
+    "new_representative": "$reduce_serenum_unary_compat_bitslice_base",
+    "members": [
+      "$reduce_serenum_unary_compat_bitslice_base"
+    ]
+  },
+  {
+    "old_representative": "$free_typeDefIR",
+    "new_representative": "$free_typeDefIR",
+    "members": [
+      "$free_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$init_table",
+    "new_representative": "$init_table",
+    "members": [
+      "$init_table"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$capture_avoiding_",
+    "new_representative": "$capture_avoiding_",
+    "members": [
+      "$capture_avoiding_"
+    ]
+  },
+  {
+    "old_representative": "$find_constructorDef_overloaded_t",
+    "new_representative": "$find_constructorDef_overloaded_t",
+    "members": [
+      "$find_constructorDef_overloaded_t"
+    ]
+  },
+  {
+    "old_representative": "$capture_avoiding",
+    "new_representative": "$capture_avoiding",
+    "members": [
+      "$capture_avoiding"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "new_representative": "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "members": [
+      "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$find_callableDef_overloaded_t",
+    "new_representative": "$find_callableDef_overloaded_t",
+    "members": [
+      "$find_callableDef_overloaded_t"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_methodDef",
+    "new_representative": "$parameterListIR_of_methodDef",
+    "members": [
+      "$parameterListIR_of_methodDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_callableDef",
+    "new_representative": "$parameterListIR_of_callableDef",
+    "members": [
+      "$parameterListIR_of_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$parameterListIR_of_constructorDef",
+    "new_representative": "$parameterListIR_of_constructorDef",
+    "members": [
+      "$parameterListIR_of_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$check_switchLabelIR_default",
+    "new_representative": "$check_switchLabelIR_default",
+    "members": [
+      "$check_switchLabelIR_default"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts",
+    "new_representative": "$chain_casts",
+    "members": [
+      "$chain_casts"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts_sequenceTypeIR",
+    "new_representative": "$chain_casts_sequenceTypeIR",
+    "members": [
+      "$chain_casts_sequenceTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts_sequenceTypeIR_default",
+    "new_representative": "$chain_casts_sequenceTypeIR_default",
+    "members": [
+      "$chain_casts_sequenceTypeIR_default"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "new_representative": "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "members": [
+      "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$callable_controlApplyMethod",
+    "new_representative": "$callable_controlApplyMethod",
+    "members": [
+      "$callable_controlApplyMethod"
+    ]
+  },
+  {
+    "old_representative": "$callable_parserApplyMethod",
+    "new_representative": "$callable_parserApplyMethod",
+    "members": [
+      "$callable_parserApplyMethod"
+    ]
+  },
+  {
+    "old_representative": "$callable_action",
+    "new_representative": "$callable_action",
+    "members": [
+      "$callable_action"
+    ]
+  },
+  {
+    "old_representative": "$callable_tableApplyMethod",
+    "new_representative": "$callable_tableApplyMethod",
+    "members": [
+      "$callable_tableApplyMethod"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "new_representative": "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "members": [
+      "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts_recordTypeIR",
+    "new_representative": "$chain_casts_recordTypeIR",
+    "members": [
+      "$chain_casts_recordTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$chain_casts_recordTypeIR_default",
+    "new_representative": "$chain_casts_recordTypeIR_default",
+    "members": [
+      "$chain_casts_recordTypeIR_default"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_callableDef_callableDef",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_callableDef_callableDef",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_callableDef_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$callable_externFunction",
+    "new_representative": "$callable_externFunction",
+    "members": [
+      "$callable_externFunction"
+    ]
+  },
+  {
+    "old_representative": "$instantiable_control",
+    "new_representative": "$instantiable_control",
+    "members": [
+      "$instantiable_control"
+    ]
+  },
+  {
+    "old_representative": "$instantiable_parser",
+    "new_representative": "$instantiable_parser",
+    "members": [
+      "$instantiable_parser"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+    "new_representative": "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+    "members": [
+      "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+    "new_representative": "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+    "members": [
+      "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_callableDef_callableDef",
+    "new_representative": "$find_overloaded_parameterListIR_of_callableDef_callableDef",
+    "members": [
+      "$find_overloaded_parameterListIR_of_callableDef_callableDef"
+    ]
+  },
+  {
+    "old_representative": "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+    "new_representative": "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+    "members": [
+      "$find_overloaded_parameterListIR_of_constructorDef_constructorDef"
+    ]
+  },
+  {
+    "old_representative": "$find_callableDef_overloaded_e",
+    "new_representative": "$find_callableDef_overloaded_e",
+    "members": [
+      "$find_callableDef_overloaded_e"
+    ]
+  },
+  {
+    "old_representative": "$find_constructorDef_e",
+    "new_representative": "$find_constructorDef_e",
+    "members": [
+      "$find_constructorDef_e"
+    ]
+  },
+  {
+    "old_representative": "$find_constructorDef_i",
+    "new_representative": "$find_constructorDef_i",
+    "members": [
+      "$find_constructorDef_i"
+    ]
+  },
+  {
+    "old_representative": "$cast_bool",
+    "new_representative": "$cast_bool",
+    "members": [
+      "$cast_bool",
+      "$cast_default",
+      "$cast_enum",
+      "$cast_error",
+      "$cast_int",
+      "$cast_invalid_header",
+      "$cast_list",
+      "$cast_op",
+      "$cast_record",
+      "$cast_record_field",
+      "$cast_sequence",
+      "$cast_set",
+      "$cast_to_enum",
+      "$cast_to_enum_prime",
+      "$cast_tuple",
+      "$default"
+    ]
+  },
+  {
+    "old_representative": "$values_of_setValue",
+    "new_representative": "$values_of_setValue",
+    "members": [
+      "$values_of_setValue"
+    ]
+  },
+  {
+    "old_representative": "$update_object_qualified_e",
+    "new_representative": "$update_object_qualified_e",
+    "members": [
+      "$update_object_qualified_e"
+    ]
+  },
+  {
+    "old_representative": "$find_object_unqualified_e",
+    "new_representative": "$find_object_unqualified_e",
+    "members": [
+      "$find_object_unqualified_e"
+    ]
+  },
+  {
+    "old_representative": "$compat_logical",
+    "new_representative": "$compat_logical",
+    "members": [
+      "$compat_logical"
+    ]
+  },
+  {
+    "old_representative": "$compat_concat",
+    "new_representative": "$compat_concat",
+    "members": [
+      "$compat_concat"
+    ]
+  },
+  {
+    "old_representative": "$compat_shift",
+    "new_representative": "$compat_shift",
+    "members": [
+      "$compat_shift"
+    ]
+  },
+  {
+    "old_representative": "$compat_divmod",
+    "new_representative": "$compat_divmod",
+    "members": [
+      "$compat_divmod"
+    ]
+  },
+  {
+    "old_representative": "$compat_bitwise",
+    "new_representative": "$compat_bitwise",
+    "members": [
+      "$compat_bitwise"
+    ]
+  },
+  {
+    "old_representative": "$compat_compare",
+    "new_representative": "$compat_compare",
+    "members": [
+      "$compat_compare"
+    ]
+  },
+  {
+    "old_representative": "$compat_mask",
+    "new_representative": "$compat_mask",
+    "members": [
+      "$compat_mask"
+    ]
+  },
+  {
+    "old_representative": "$compat_plusminusmult",
+    "new_representative": "$compat_plusminusmult",
+    "members": [
+      "$compat_plusminusmult"
+    ]
+  },
+  {
+    "old_representative": "$compat_range",
+    "new_representative": "$compat_range",
+    "members": [
+      "$compat_range"
+    ]
+  },
+  {
+    "old_representative": "$compat_satplusminus",
+    "new_representative": "$compat_satplusminus",
+    "members": [
+      "$compat_satplusminus"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_logical",
+    "new_representative": "$reduce_serenum_binary_compat_logical",
+    "members": [
+      "$reduce_serenum_binary_compat_logical"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_concat",
+    "new_representative": "$reduce_serenum_binary_compat_concat",
+    "members": [
+      "$reduce_serenum_binary_compat_concat"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_shift",
+    "new_representative": "$reduce_serenum_binary_compat_shift",
+    "members": [
+      "$reduce_serenum_binary_compat_shift"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_divmod",
+    "new_representative": "$reduce_serenum_binary_compat_divmod",
+    "members": [
+      "$reduce_serenum_binary_compat_divmod"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_bitwise",
+    "new_representative": "$reduce_serenum_binary_compat_bitwise",
+    "members": [
+      "$reduce_serenum_binary_compat_bitwise"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_compare",
+    "new_representative": "$reduce_serenum_binary_compat_compare",
+    "members": [
+      "$reduce_serenum_binary_compat_compare"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_mask",
+    "new_representative": "$reduce_serenum_binary_compat_mask",
+    "members": [
+      "$reduce_serenum_binary_compat_mask"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_plusminusmult",
+    "new_representative": "$reduce_serenum_binary_compat_plusminusmult",
+    "members": [
+      "$reduce_serenum_binary_compat_plusminusmult"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_range",
+    "new_representative": "$reduce_serenum_binary_compat_range",
+    "members": [
+      "$reduce_serenum_binary_compat_range"
+    ]
+  },
+  {
+    "old_representative": "$reduce_serenum_binary_compat_satplusminus",
+    "new_representative": "$reduce_serenum_binary_compat_satplusminus",
+    "members": [
+      "$reduce_serenum_binary_compat_satplusminus"
+    ]
+  },
+  {
+    "old_representative": "$insert_NoAction_tablePropertyIR",
+    "new_representative": "$insert_NoAction_tablePropertyIR",
+    "members": [
+      "$insert_NoAction_tablePropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_dataTypeIR",
+    "new_representative": "$lift_dataTypeIR",
+    "members": [
+      "$lift_dataTypeIR",
+      "$lift_typeArgumentIR",
+      "$lift_typeArgumentIR_as_realTypeArgument",
+      "$lift_typeArgumentListIR",
+      "$lift_typeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeIR_as_typeOrVoid",
+    "new_representative": "$lift_typeIR_as_typeOrVoid",
+    "members": [
+      "$lift_typeIR_as_typeOrVoid"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_maxSizeInBits_prime",
+    "new_representative": "$sizeof_maxSizeInBits_prime",
+    "members": [
+      "$sizeof_maxSizeInBits_prime"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_minSizeInBits_prime",
+    "new_representative": "$sizeof_minSizeInBits_prime",
+    "members": [
+      "$sizeof_minSizeInBits_prime"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_maxSizeInBits",
+    "new_representative": "$sizeof_maxSizeInBits",
+    "members": [
+      "$sizeof_maxSizeInBits"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_minSizeInBits",
+    "new_representative": "$sizeof_minSizeInBits",
+    "members": [
+      "$sizeof_minSizeInBits"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeArgumentListIR_as_realTypeArgumentList",
+    "new_representative": "$lift_typeArgumentListIR_as_realTypeArgumentList",
+    "members": [
+      "$lift_typeArgumentListIR_as_realTypeArgumentList"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeFieldIR",
+    "new_representative": "$lift_typeFieldIR",
+    "members": [
+      "$lift_typeFieldIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_constantDeclarationIR",
+    "new_representative": "$lift_constantDeclarationIR",
+    "members": [
+      "$lift_constantDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parameterIR",
+    "new_representative": "$lift_parameterIR",
+    "members": [
+      "$lift_parameterIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_constructorParameterIR",
+    "new_representative": "$lift_constructorParameterIR",
+    "members": [
+      "$lift_constructorParameterIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeFieldListIR",
+    "new_representative": "$lift_typeFieldListIR",
+    "members": [
+      "$lift_typeFieldListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parameterListIR",
+    "new_representative": "$lift_parameterListIR",
+    "members": [
+      "$lift_parameterListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_externConstructorPrototypeIR",
+    "new_representative": "$lift_externConstructorPrototypeIR",
+    "members": [
+      "$lift_externConstructorPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_enumTypeDeclarationIR",
+    "new_representative": "$lift_enumTypeDeclarationIR",
+    "members": [
+      "$lift_enumTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_headerTypeDeclarationIR",
+    "new_representative": "$lift_headerTypeDeclarationIR",
+    "members": [
+      "$lift_headerTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_headerUnionTypeDeclarationIR",
+    "new_representative": "$lift_headerUnionTypeDeclarationIR",
+    "members": [
+      "$lift_headerUnionTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_structTypeDeclarationIR",
+    "new_representative": "$lift_structTypeDeclarationIR",
+    "members": [
+      "$lift_structTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_constructorParameterListIR",
+    "new_representative": "$lift_constructorParameterListIR",
+    "members": [
+      "$lift_constructorParameterListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeIR_as_valueSetType",
+    "new_representative": "$lift_typeIR_as_valueSetType",
+    "members": [
+      "$lift_typeIR_as_valueSetType"
+    ]
+  },
+  {
+    "old_representative": "$lift_controlTypeDeclarationIR",
+    "new_representative": "$lift_controlTypeDeclarationIR",
+    "members": [
+      "$lift_controlTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_packageTypeDeclarationIR",
+    "new_representative": "$lift_packageTypeDeclarationIR",
+    "members": [
+      "$lift_packageTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserTypeDeclarationIR",
+    "new_representative": "$lift_parserTypeDeclarationIR",
+    "members": [
+      "$lift_parserTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_functionPrototypeIR",
+    "new_representative": "$lift_functionPrototypeIR",
+    "members": [
+      "$lift_functionPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_externFunctionDeclarationIR",
+    "new_representative": "$lift_externFunctionDeclarationIR",
+    "members": [
+      "$lift_externFunctionDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_externMethodPrototypeIR",
+    "new_representative": "$lift_externMethodPrototypeIR",
+    "members": [
+      "$lift_externMethodPrototypeIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_externObjectDeclarationIR",
+    "new_representative": "$lift_externObjectDeclarationIR",
+    "members": [
+      "$lift_externObjectDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_maxSizeInBytes",
+    "new_representative": "$sizeof_maxSizeInBytes",
+    "members": [
+      "$sizeof_maxSizeInBytes"
+    ]
+  },
+  {
+    "old_representative": "$sizeof_minSizeInBytes",
+    "new_representative": "$sizeof_minSizeInBytes",
+    "members": [
+      "$sizeof_minSizeInBytes"
+    ]
+  },
+  {
+    "old_representative": "$lift_derivedTypeDeclarationIR",
+    "new_representative": "$lift_derivedTypeDeclarationIR",
+    "members": [
+      "$lift_derivedTypeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_externDeclarationIR",
+    "new_representative": "$lift_externDeclarationIR",
+    "members": [
+      "$lift_externDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typedefIR",
+    "new_representative": "$lift_typedefIR",
+    "members": [
+      "$lift_typedefIR"
+    ]
+  },
+  {
+    "old_representative": "$sizeof",
+    "new_representative": "$sizeof",
+    "members": [
+      "$sizeof"
+    ]
+  },
+  {
+    "old_representative": "$lift_typedefDeclarationIR",
+    "new_representative": "$lift_typedefDeclarationIR",
+    "members": [
+      "$lift_typedefDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$instantiable",
+    "new_representative": "$instantiable",
+    "members": [
+      "$instantiable"
+    ]
+  },
+  {
+    "old_representative": "$lift_typeDeclarationIR",
+    "new_representative": "$lift_typeDeclarationIR",
+    "members": [
+      "$lift_typeDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_accessExpressionIR",
+    "new_representative": "$lift_accessExpressionIR",
+    "members": [
+      "$lift_accessExpressionIR",
+      "$lift_argumentIR",
+      "$lift_argumentListIR",
+      "$lift_binaryExpressionIR",
+      "$lift_callExpressionIR",
+      "$lift_callableTargetIR_as_expression",
+      "$lift_castExpressionIR",
+      "$lift_dataExpressionIR",
+      "$lift_expressionIR",
+      "$lift_indexAccessExpressionIR",
+      "$lift_memberAccessBaseIR",
+      "$lift_memberAccessExpressionIR",
+      "$lift_namedExpressionIR",
+      "$lift_parenthesizedExpressionIR",
+      "$lift_sliceAccessExpressionIR",
+      "$lift_ternaryExpressionIR",
+      "$lift_typedExpressionIR",
+      "$lift_typedExpressionListIR",
+      "$lift_unaryExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_initializerIR",
+    "new_representative": "$lift_initializerIR",
+    "members": [
+      "$lift_initializerIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_namedExpressionListIR",
+    "new_representative": "$lift_namedExpressionListIR",
+    "members": [
+      "$lift_namedExpressionListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableKeyIR",
+    "new_representative": "$lift_tableKeyIR",
+    "members": [
+      "$lift_tableKeyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_returnStatementIR",
+    "new_representative": "$lift_returnStatementIR",
+    "members": [
+      "$lift_returnStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_initializerOptIR",
+    "new_representative": "$lift_initializerOptIR",
+    "members": [
+      "$lift_initializerOptIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableActionReferenceIR",
+    "new_representative": "$lift_tableActionReferenceIR",
+    "members": [
+      "$lift_tableActionReferenceIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableActionReferenceIR_as_expression",
+    "new_representative": "$lift_tableActionReferenceIR_as_expression",
+    "members": [
+      "$lift_tableActionReferenceIR_as_expression"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableActionIR",
+    "new_representative": "$lift_tableActionIR",
+    "members": [
+      "$lift_tableActionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_variableDeclarationIR",
+    "new_representative": "$lift_variableDeclarationIR",
+    "members": [
+      "$lift_variableDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_simpleKeysetExpressionIR",
+    "new_representative": "$lift_simpleKeysetExpressionIR",
+    "members": [
+      "$lift_simpleKeysetExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableDefaultActionPropertyIR",
+    "new_representative": "$lift_tableDefaultActionPropertyIR",
+    "members": [
+      "$lift_tableDefaultActionPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableCustomPropertyIR",
+    "new_representative": "$lift_tableCustomPropertyIR",
+    "members": [
+      "$lift_tableCustomPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_typedLvalueIR",
+    "new_representative": "$lift_typedLvalueIR",
+    "members": [
+      "$lift_typedLvalueIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_assignmentStatementIR",
+    "new_representative": "$lift_assignmentStatementIR",
+    "members": [
+      "$lift_assignmentStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableKeyListIR",
+    "new_representative": "$lift_tableKeyListIR",
+    "members": [
+      "$lift_tableKeyListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableKeysPropertyIR",
+    "new_representative": "$lift_tableKeysPropertyIR",
+    "members": [
+      "$lift_tableKeysPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableActionListIR",
+    "new_representative": "$lift_tableActionListIR",
+    "members": [
+      "$lift_tableActionListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_simpleKeysetExpressionListIR",
+    "new_representative": "$lift_simpleKeysetExpressionListIR",
+    "members": [
+      "$lift_simpleKeysetExpressionListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableActionsPropertyIR",
+    "new_representative": "$lift_tableActionsPropertyIR",
+    "members": [
+      "$lift_tableActionsPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_directApplicationStatementIR",
+    "new_representative": "$lift_directApplicationStatementIR",
+    "members": [
+      "$lift_directApplicationStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_callableTargetIR_as_lvalue",
+    "new_representative": "$lift_callableTargetIR_as_lvalue",
+    "members": [
+      "$lift_callableTargetIR_as_lvalue"
+    ]
+  },
+  {
+    "old_representative": "$lift_callStatementIR",
+    "new_representative": "$lift_callStatementIR",
+    "members": [
+      "$lift_callStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_valueSetDeclarationIR",
+    "new_representative": "$lift_valueSetDeclarationIR",
+    "members": [
+      "$lift_valueSetDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$subst_callableTypeDefIR",
+    "new_representative": "$subst_callableTypeDefIR",
+    "members": [
+      "$subst_callableTypeDefIR",
+      "$subst_callableTypeDefIR_prime",
+      "$subst_callableTypeIR_prime",
+      "$subst_parameterIR",
+      "$subst_parameterIR_prime",
+      "$subst_typeIR",
+      "$subst_typeIR_prime"
+    ]
+  },
+  {
+    "old_representative": "$subst_callableTypeIR",
+    "new_representative": "$subst_callableTypeIR",
+    "members": [
+      "$subst_callableTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$subst_constructorTypeIR_prime",
+    "new_representative": "$subst_constructorTypeIR_prime",
+    "members": [
+      "$subst_constructorTypeIR_prime"
+    ]
+  },
+  {
+    "old_representative": "$lift_switchLabelIR",
+    "new_representative": "$lift_switchLabelIR",
+    "members": [
+      "$lift_switchLabelIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tupleKeysetExpressionIR",
+    "new_representative": "$lift_tupleKeysetExpressionIR",
+    "members": [
+      "$lift_tupleKeysetExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$subst_constructorTypeIR",
+    "new_representative": "$subst_constructorTypeIR",
+    "members": [
+      "$subst_constructorTypeIR"
+    ]
+  },
+  {
+    "old_representative": "$subst_type_e",
+    "new_representative": "$subst_type_e",
+    "members": [
+      "$subst_type_e"
+    ]
+  },
+  {
+    "old_representative": "$subst_type_i",
+    "new_representative": "$subst_type_i",
+    "members": [
+      "$subst_type_i"
+    ]
+  },
+  {
+    "old_representative": "$lift_keysetExpressionIR",
+    "new_representative": "$lift_keysetExpressionIR",
+    "members": [
+      "$lift_keysetExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_selectCaseIR",
+    "new_representative": "$lift_selectCaseIR",
+    "members": [
+      "$lift_selectCaseIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableEntryIR",
+    "new_representative": "$lift_tableEntryIR",
+    "members": [
+      "$lift_tableEntryIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_selectCaseListIR",
+    "new_representative": "$lift_selectCaseListIR",
+    "members": [
+      "$lift_selectCaseListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_selectExpressionIR",
+    "new_representative": "$lift_selectExpressionIR",
+    "members": [
+      "$lift_selectExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$specialize_typeDefIR",
+    "new_representative": "$specialize_typeDefIR",
+    "members": [
+      "$specialize_typeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$specialize_callableTypeDefIR",
+    "new_representative": "$specialize_callableTypeDefIR",
+    "members": [
+      "$specialize_callableTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableEntryListIR",
+    "new_representative": "$lift_tableEntryListIR",
+    "members": [
+      "$lift_tableEntryListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableEntriesPropertyIR",
+    "new_representative": "$lift_tableEntriesPropertyIR",
+    "members": [
+      "$lift_tableEntriesPropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$eBPF_setup_packet_in_argument",
+    "new_representative": "$eBPF_setup_packet_in_argument",
+    "members": [
+      "$eBPF_setup_packet_in_argument"
+    ]
+  },
+  {
+    "old_representative": "$specialize_constructorTypeDefIR",
+    "new_representative": "$specialize_constructorTypeDefIR",
+    "members": [
+      "$specialize_constructorTypeDefIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_stateExpressionIR",
+    "new_representative": "$lift_stateExpressionIR",
+    "members": [
+      "$lift_stateExpressionIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_transitionStatementIR",
+    "new_representative": "$lift_transitionStatementIR",
+    "members": [
+      "$lift_transitionStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$eBPF_setup_filter_callee",
+    "new_representative": "$eBPF_setup_filter_callee",
+    "members": [
+      "$eBPF_setup_filter_callee"
+    ]
+  },
+  {
+    "old_representative": "$eBPF_setup_main_callee",
+    "new_representative": "$eBPF_setup_main_callee",
+    "members": [
+      "$eBPF_setup_main_callee"
+    ]
+  },
+  {
+    "old_representative": "$eBPF_setup_parse_callee",
+    "new_representative": "$eBPF_setup_parse_callee",
+    "members": [
+      "$eBPF_setup_parse_callee"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserBlockElementStatementIR",
+    "new_representative": "$lift_parserBlockElementStatementIR",
+    "members": [
+      "$lift_parserBlockElementStatementIR",
+      "$lift_parserBlockElementStatementListIR",
+      "$lift_parserBlockStatementIR",
+      "$lift_parserConditionalStatementIR",
+      "$lift_parserStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserStateIR",
+    "new_representative": "$lift_parserStateIR",
+    "members": [
+      "$lift_parserStateIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserStateListIR",
+    "new_representative": "$lift_parserStateListIR",
+    "members": [
+      "$lift_parserStateListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tablePropertyIR",
+    "new_representative": "$lift_tablePropertyIR",
+    "members": [
+      "$lift_tablePropertyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tablePropertyListIR",
+    "new_representative": "$lift_tablePropertyListIR",
+    "members": [
+      "$lift_tablePropertyListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_tableDeclarationIR",
+    "new_representative": "$lift_tableDeclarationIR",
+    "members": [
+      "$lift_tableDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_blockElementStatementIR",
+    "new_representative": "$lift_blockElementStatementIR",
+    "members": [
+      "$lift_blockElementStatementIR",
+      "$lift_blockStatementIR",
+      "$lift_conditionalStatementIR",
+      "$lift_statementIR",
+      "$lift_switchCaseIR",
+      "$lift_switchCaseListIR",
+      "$lift_switchStatementIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_blockElementStatementListIR",
+    "new_representative": "$lift_blockElementStatementListIR",
+    "members": [
+      "$lift_blockElementStatementListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_controlBodyIR",
+    "new_representative": "$lift_controlBodyIR",
+    "members": [
+      "$lift_controlBodyIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_actionDeclarationIR",
+    "new_representative": "$lift_actionDeclarationIR",
+    "members": [
+      "$lift_actionDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_functionDeclarationIR",
+    "new_representative": "$lift_functionDeclarationIR",
+    "members": [
+      "$lift_functionDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_instantiationIR",
+    "new_representative": "$lift_instantiationIR",
+    "members": [
+      "$lift_instantiationIR",
+      "$lift_objectDeclarationIR",
+      "$lift_objectDeclarationListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserLocalDeclarationIR",
+    "new_representative": "$lift_parserLocalDeclarationIR",
+    "members": [
+      "$lift_parserLocalDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserLocalDeclarationListIR",
+    "new_representative": "$lift_parserLocalDeclarationListIR",
+    "members": [
+      "$lift_parserLocalDeclarationListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_parserDeclarationIR",
+    "new_representative": "$lift_parserDeclarationIR",
+    "members": [
+      "$lift_parserDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_controlLocalDeclarationIR",
+    "new_representative": "$lift_controlLocalDeclarationIR",
+    "members": [
+      "$lift_controlLocalDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_controlLocalDeclarationListIR",
+    "new_representative": "$lift_controlLocalDeclarationListIR",
+    "members": [
+      "$lift_controlLocalDeclarationListIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_controlDeclarationIR",
+    "new_representative": "$lift_controlDeclarationIR",
+    "members": [
+      "$lift_controlDeclarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_declarationIR",
+    "new_representative": "$lift_declarationIR",
+    "members": [
+      "$lift_declarationIR"
+    ]
+  },
+  {
+    "old_representative": "$lift_p4programIR",
+    "new_representative": "$lift_p4programIR",
+    "members": [
+      "$lift_p4programIR"
+    ]
+  },
+  {
+    "old_representative": "$subst_externMethodTypeDefEnv",
+    "new_representative": "$subst_externMethodTypeDefEnv",
+    "members": [
+      "$subst_externMethodTypeDefEnv"
+    ]
+  },
+  {
+    "old_representative": "$cast_unary",
+    "new_representative": "$cast_unary",
+    "members": [
+      "$cast_unary"
+    ]
+  },
+  {
+    "old_representative": "$merge_constraint_prime",
+    "new_representative": "$merge_constraint_prime",
+    "members": [
+      "$merge_constraint_prime"
+    ]
+  },
+  {
+    "old_representative": "$merge_constraint",
+    "new_representative": "$merge_constraint",
+    "members": [
+      "$merge_constraint"
+    ]
+  },
+  {
+    "old_representative": "$merge_constraints",
+    "new_representative": "$merge_constraints",
+    "members": [
+      "$merge_constraints"
+    ]
+  },
+  {
+    "old_representative": "$cast_binary",
+    "new_representative": "$cast_binary",
+    "members": [
+      "$cast_binary"
+    ]
+  },
+  {
+    "old_representative": "$gen_constraint",
+    "new_representative": "$gen_constraint",
+    "members": [
+      "$gen_constraint",
+      "$gen_constraint_pair"
+    ]
+  },
+  {
+    "old_representative": "$infer_pair",
+    "new_representative": "$infer_pair",
+    "members": [
+      "$infer_pair"
+    ]
+  },
+  {
+    "old_representative": "$infer",
+    "new_representative": "$infer",
+    "members": [
+      "$infer"
+    ]
+  }
+]

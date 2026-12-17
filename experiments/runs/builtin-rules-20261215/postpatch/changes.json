@@ -1,0 +1,6078 @@
+[
+  {
+    "symbol": "ConstDecl_eval",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 55,
+    "after_rules": 67
+  },
+  {
+    "symbol": "ConstDecl_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 70,
+    "after_rules": 70
+  },
+  {
+    "symbol": "FuncDecl_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 75,
+    "after_rules": 75
+  },
+  {
+    "symbol": "ExternMethod_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 76,
+    "after_rules": 76
+  },
+  {
+    "symbol": "ActionDecl_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 77,
+    "after_rules": 77
+  },
+  {
+    "symbol": "ExternMethods_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 78,
+    "after_rules": 78
+  },
+  {
+    "symbol": "SwitchLabel_table_ok",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 100,
+    "after_rules": 100
+  },
+  {
+    "symbol": "TypeParameterListOpt_ok",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 100,
+    "after_rules": 100
+  },
+  {
+    "symbol": "Copy_in_default",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 184,
+    "after_rules": 196
+  },
+  {
+    "symbol": "Lvalue_read",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 742,
+    "after_rules": 748
+  },
+  {
+    "symbol": "Lvalue_write",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 923,
+    "after_rules": 946
+  },
+  {
+    "symbol": "Copy_out_argument",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 936,
+    "after_rules": 959
+  },
+  {
+    "symbol": "Copy_out_inner",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 946,
+    "after_rules": 969
+  },
+  {
+    "symbol": "Copy_out",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 950,
+    "after_rules": 973
+  },
+  {
+    "symbol": "SwitchCases_table_eval",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1153,
+    "after_rules": 1153
+  },
+  {
+    "symbol": "TableType_ok",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1278,
+    "after_rules": 1278
+  },
+  {
+    "symbol": "TableAction_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1655,
+    "after_rules": 1655
+  },
+  {
+    "symbol": "TableActions_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1657,
+    "after_rules": 1657
+  },
+  {
+    "symbol": "Constructor_inst",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1694,
+    "after_rules": 1694
+  },
+  {
+    "symbol": "Var_init",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1809,
+    "after_rules": 1821
+  },
+  {
+    "symbol": "EBPF_init_globals",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1828,
+    "after_rules": 1840
+  },
+  {
+    "symbol": "ParameterType_alpha",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2418,
+    "after_rules": 2418
+  },
+  {
+    "symbol": "ExternMethodType_alpha",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2419,
+    "after_rules": 2419
+  },
+  {
+    "symbol": "Type_alpha",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2503,
+    "after_rules": 2503
+  },
+  {
+    "symbol": "ConstructorType_ok",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3230,
+    "after_rules": 3230
+  },
+  {
+    "symbol": "CallableTypeDef_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3924,
+    "after_rules": 3924
+  },
+  {
+    "symbol": "CallableType_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3924,
+    "after_rules": 3924
+  },
+  {
+    "symbol": "ParameterType_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3924,
+    "after_rules": 3924
+  },
+  {
+    "symbol": "ReturnType_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3924,
+    "after_rules": 3924
+  },
+  {
+    "symbol": "Type_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3924,
+    "after_rules": 3924
+  },
+  {
+    "symbol": "ConstructorParameterType_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3925,
+    "after_rules": 3925
+  },
+  {
+    "symbol": "TypeDef_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3955,
+    "after_rules": 3955
+  },
+  {
+    "symbol": "ConstructorType_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4277,
+    "after_rules": 4277
+  },
+  {
+    "symbol": "ExternMethodTypeDef_alpha",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4307,
+    "after_rules": 4307
+  },
+  {
+    "symbol": "ConstructorTypeDef_wf",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4318,
+    "after_rules": 4318
+  },
+  {
+    "symbol": "Argument_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "BlockElementStmtList_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "BlockElementStmt_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Block_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Constructor_call",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ControlLocalDecl_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ControlLocalDecls_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Copy_in_arg_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Copy_in_arg_inst_default",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Copy_in_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Copy_in_inst_default",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "DirectApplicationStmt_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Expr_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Exprs_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "InstDecl_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ObjectDecl_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ObjectDecls_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserBlockElementStmtList_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserBlockElementStmt_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserBlock_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserLocalDecl_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserLocalDecls_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserState_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserStates_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "ParserStmt_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Stmt_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "SwitchCase_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "SwitchCases_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "TableProperties_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "TableProperty_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5271,
+    "after_rules": 5284
+  },
+  {
+    "symbol": "Extern_init",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5278,
+    "after_rules": 5291
+  },
+  {
+    "symbol": "EBPF_init_packet_in",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5291,
+    "after_rules": 5310
+  },
+  {
+    "symbol": "Decl_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5415,
+    "after_rules": 5428
+  },
+  {
+    "symbol": "Decls_inst",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5417,
+    "after_rules": 5430
+  },
+  {
+    "symbol": "Cast_impl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5488,
+    "after_rules": 5488
+  },
+  {
+    "symbol": "Cast_impl_neq",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5488,
+    "after_rules": 5488
+  },
+  {
+    "symbol": "Cast_expl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6826,
+    "after_rules": 6826
+  },
+  {
+    "symbol": "Cast_expl_neq",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6826,
+    "after_rules": 6826
+  },
+  {
+    "symbol": "$annotationList_of_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$cast_string",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$ctk_of_typedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$direction_of_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_callableId_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_callableId_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_callableId_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_constructorId_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_id_parserStateIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_id_value",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_id_varTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_objectId_object",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_typeId_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_map_typeId_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_set",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$empty_tableContext",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$id_of_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$invalidate_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_breakStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_continueStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_defaultExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_emptyStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_exitStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_literalExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_nameIR_as_identifier",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_nameIR_as_typeIdentifier",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_tableEntryPriorityIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$lift_value",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$name_of_parserState",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_actionDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_actionTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_controlApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_definedFunctionDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_definedFunctionTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_externFunctionDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_externFunctionTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_tableApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$parameterListIR_of_tableApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$set_priority_of_tableEntryIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$tableActionReferenceIR_of_tableActionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$tableEntryPriorityOptIR_of_tableEntryIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$typeIR_of_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$type_of_typedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$type_of_typedLvalueIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1,
+    "after_rules": 1
+  },
+  {
+    "symbol": "$apply_cast",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$chain_casts_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_callableDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_callableTypeDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_constructorDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_constructorTypeDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_frame",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_stateEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_store",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_theta",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_typeDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$empty_typeFrame",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$enter_loop_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$find_archState_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$flatten_constOpt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$flatten_objectInitializerOptIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$is_non_fallthrough_switchCaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$is_some_",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_boolValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_callTargetMatch",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_controlPlaneNameIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_int",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_objectId_quest",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_object_quest",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$ite_text",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$lift_constOptIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$lift_nameIR_as_typeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$name_sliceop",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$opt_as_seq__nameIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$opt_as_seq__tableMatch",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$parameterListIR_of_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$set_control_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$set_loop_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$switchLabelIR_of_switchCaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$type_of_externMethodPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_argumentListNonEmpty_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_blockElementStatementList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_controlLocalDeclarationList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_expressionList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_externConstructorOrMethodPrototypeList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_nameList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_namedExpressionList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_nonEmptyParameterList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_objectDeclarationList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_p4program_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_parserBlockElementStatementList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_parserLocalDeclarationList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_parserStateList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_realTypeArgumentList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_selectCaseList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_simpleKeysetExpressionList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_switchCaseList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_tableActionList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_tableEntryList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_tableKeyList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_tablePropertyList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_typeArgumentList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_typeFieldList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$unflatten_typeParameterList_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$update_archState_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2,
+    "after_rules": 2
+  },
+  {
+    "symbol": "$constructorTypeDef_of_externConstructorPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$constructor_of_externConstructorPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$empty_constraint",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$empty_strictness",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__externConstructorOrMethodPrototype",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__fieldValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__id",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__objectId_quest",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__object_quest",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__switchCaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__tableCustomPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__tableKeyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__tableProperty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$filter__tablePropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$instantiable_extern",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$is_lpm_key_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$join_tableEntryState",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$un_lnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_blockElementStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_controlLocalDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_externConstructorOrMethodPrototypeList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_nameList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_objectDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_p4program",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_parserBlockElementStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_parserLocalDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_parserStateList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_realTypeArgumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_selectCaseList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_switchCaseList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_tableActionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_tableEntryList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_tableKeyList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_tablePropertyList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$unflatten_typeFieldList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3,
+    "after_rules": 3
+  },
+  {
+    "symbol": "$callableId_IR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$concat_text",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$exists_",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_blockElementStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_controlLocalDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_externConstructorOrMethodPrototypeList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_objectDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_parserBlockElementStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_parserLocalDeclarationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_prefixedNameIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_selectCaseList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_switchCaseList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_tableActionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_tableEntryList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_tableKeyList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_tablePropertyList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$flatten_typeFieldList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$forall_",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$is_concrete_extern_object_prime_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$is_default_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$is_lpm_key",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$join_flow",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$lift_constantInitializerIR_as_initializer",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$unflatten_expressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$unflatten_typeArgumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4,
+    "after_rules": 4
+  },
+  {
+    "symbol": "$add_action_tbl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$add_key_tbl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$callableId_of_externConstructorPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$codom_map",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_callableId_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_callableId_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_callableId_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_id_value",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_id_varTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_nameIR_parserStateIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_typeId_infer",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$dom_map_typeId_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$enter_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5,
+    "after_rules": 9
+  },
+  {
+    "symbol": "$enter_path_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$exit_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 5,
+    "after_rules": 9
+  },
+  {
+    "symbol": "$flatten_p4program",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$lift_nameTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$lift_typeParameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$unflatten_argumentListNonEmpty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$unflatten_namedExpressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$unflatten_nonEmptyParameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$unflatten_simpleKeysetExpressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$unflatten_typeParameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5,
+    "after_rules": 5
+  },
+  {
+    "symbol": "$callableId_of_externMethodPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$is_tableActionsProperty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$is_tableKeysProperty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$join_control_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$lift_constantInitializerOptIR_as_initializerOpt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$lift_prefixedNameIR_as_prefixedTypeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$signature_of_builtinMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$tableCustomName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6,
+    "after_rules": 6
+  },
+  {
+    "symbol": "$enter_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$enter_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$exit_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$exit_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$requires_priority_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$unflatten_argumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$unflatten_parameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$unflatten_typeParameterListOpt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7,
+    "after_rules": 7
+  },
+  {
+    "symbol": "$is_largest_priority_wins",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 8,
+    "after_rules": 8
+  },
+  {
+    "symbol": "$lift_nameIR_as_tableCustomName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 8,
+    "after_rules": 8
+  },
+  {
+    "symbol": "$requires_priority",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 8,
+    "after_rules": 8
+  },
+  {
+    "symbol": "$copy_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 9,
+    "after_rules": 9
+  },
+  {
+    "symbol": "$empty_typingContext",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 9,
+    "after_rules": 9
+  },
+  {
+    "symbol": "$join_ctk",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 9,
+    "after_rules": 9
+  },
+  {
+    "symbol": "$name",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 10,
+    "after_rules": 10
+  },
+  {
+    "symbol": "$width_of_integerTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 10,
+    "after_rules": 10
+  },
+  {
+    "symbol": "$lift_nameIR_as_nonTypeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 11,
+    "after_rules": 11
+  },
+  {
+    "symbol": "$objectId_ends_with",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 11,
+    "after_rules": 11
+  },
+  {
+    "symbol": "$un_plus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 11,
+    "after_rules": 11
+  },
+  {
+    "symbol": "$lift_nameIR_as_member",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 12,
+    "after_rules": 12
+  },
+  {
+    "symbol": "$prefixedTypeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 12,
+    "after_rules": 12
+  },
+  {
+    "symbol": "$typedLvalueIR_as_typedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 12,
+    "after_rules": 12
+  },
+  {
+    "symbol": "$assignop_as_binop",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$empty_instContext",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$flatten_nameList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$flatten_typeParameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$inherit_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$inherit_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$join_text",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 13,
+    "after_rules": 13
+  },
+  {
+    "symbol": "$flatten_typeParameterListOpt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 15,
+    "after_rules": 15
+  },
+  {
+    "symbol": "$lift_baseTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 15,
+    "after_rules": 15
+  },
+  {
+    "symbol": "$lift_errorAccessExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 15,
+    "after_rules": 15
+  },
+  {
+    "symbol": "$lift_namedValueIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 15,
+    "after_rules": 15
+  },
+  {
+    "symbol": "$lift_prefixedNameIR_as_prefixedNonTypeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 15,
+    "after_rules": 15
+  },
+  {
+    "symbol": "$is_tableDefaultActionProperty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 16,
+    "after_rules": 16
+  },
+  {
+    "symbol": "$is_tableLargestPriorityWinsProperty",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 16,
+    "after_rules": 16
+  },
+  {
+    "symbol": "$lift_typeParameterListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 19,
+    "after_rules": 19
+  },
+  {
+    "symbol": "$prefixedNonTypeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 19,
+    "after_rules": 19
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR_prime_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 20,
+    "after_rules": 20
+  },
+  {
+    "symbol": "$lift_nameListIR_as_nonTypeNameList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 21,
+    "after_rules": 21
+  },
+  {
+    "symbol": "$lift_errorDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 24,
+    "after_rules": 24
+  },
+  {
+    "symbol": "$lift_matchKindDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 24,
+    "after_rules": 24
+  },
+  {
+    "symbol": "$lvalue_as_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 26,
+    "after_rules": 26
+  },
+  {
+    "symbol": "$lift_namedValueListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 27,
+    "after_rules": 27
+  },
+  {
+    "symbol": "$joins_ctk",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 36,
+    "after_rules": 36
+  },
+  {
+    "symbol": "$update_fieldValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 40,
+    "after_rules": 40
+  },
+  {
+    "symbol": "$in_set_nameIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 42,
+    "after_rules": 42
+  },
+  {
+    "symbol": "$find_parserState_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 43,
+    "after_rules": 45
+  },
+  {
+    "symbol": "$in_set_id",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 43,
+    "after_rules": 43
+  },
+  {
+    "symbol": "$in_set_typeId",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 43,
+    "after_rules": 43
+  },
+  {
+    "symbol": "$find_action_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 44,
+    "after_rules": 44
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 44,
+    "after_rules": 44
+  },
+  {
+    "symbol": "$find_non_overloadeds_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 44,
+    "after_rules": 44
+  },
+  {
+    "symbol": "$find_non_overloadeds_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 44,
+    "after_rules": 44
+  },
+  {
+    "symbol": "$find_typeDef_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 45,
+    "after_rules": 47
+  },
+  {
+    "symbol": "$partition_parameterListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 45,
+    "after_rules": 45
+  },
+  {
+    "symbol": "$find_action",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 46,
+    "after_rules": 46
+  },
+  {
+    "symbol": "$find_typeDef_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 46,
+    "after_rules": 46
+  },
+  {
+    "symbol": "$add_store",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 47,
+    "after_rules": 47
+  },
+  {
+    "symbol": "$add_typeDef_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 47,
+    "after_rules": 47
+  },
+  {
+    "symbol": "$find_object_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 48,
+    "after_rules": 48
+  },
+  {
+    "symbol": "$add_object_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 49,
+    "after_rules": 49
+  },
+  {
+    "symbol": "$find_object_qualified_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 49,
+    "after_rules": 49
+  },
+  {
+    "symbol": "$find_store",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 49,
+    "after_rules": 49
+  },
+  {
+    "symbol": "$find_type_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 49,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$in_set_callableId",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 49,
+    "after_rules": 49
+  },
+  {
+    "symbol": "$merge_frames",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 49,
+    "after_rules": 49
+  },
+  {
+    "symbol": "$starts_with",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 50,
+    "after_rules": 50
+  },
+  {
+    "symbol": "$add_type_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 52,
+    "after_rules": 52
+  },
+  {
+    "symbol": "$add_constructorDef_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$extend_map_typeId_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$instantiable_package",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$instantiable_table",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$largest_priority_wins",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$lift_referenceExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$resolve_constraint",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$split_dataplane_parameters",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 53,
+    "after_rules": 53
+  },
+  {
+    "symbol": "$add_types_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 54,
+    "after_rules": 54
+  },
+  {
+    "symbol": "$add_var_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 54,
+    "after_rules": 66
+  },
+  {
+    "symbol": "$directionless_trailing_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 54,
+    "after_rules": 54
+  },
+  {
+    "symbol": "$add_constructorDefs_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 55,
+    "after_rules": 55
+  },
+  {
+    "symbol": "$callable_externMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 55,
+    "after_rules": 55
+  },
+  {
+    "symbol": "$strip_prefix_rec",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 55,
+    "after_rules": 55
+  },
+  {
+    "symbol": "$add_parserState_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 56,
+    "after_rules": 56
+  },
+  {
+    "symbol": "$add_vars_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 56,
+    "after_rules": 68
+  },
+  {
+    "symbol": "$find_var_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 57,
+    "after_rules": 63
+  },
+  {
+    "symbol": "$directionless_trailing",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 58,
+    "after_rules": 58
+  },
+  {
+    "symbol": "$bound",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 60,
+    "after_rules": 60
+  },
+  {
+    "symbol": "$find_typeDef_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 60,
+    "after_rules": 60
+  },
+  {
+    "symbol": "$find_var_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 60,
+    "after_rules": 60
+  },
+  {
+    "symbol": "$find_var_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 60,
+    "after_rules": 60
+  },
+  {
+    "symbol": "$find_var_value_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 61,
+    "after_rules": 61
+  },
+  {
+    "symbol": "$add_constructorDef_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 63,
+    "after_rules": 63
+  },
+  {
+    "symbol": "$find_non_overloaded_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 63,
+    "after_rules": 63
+  },
+  {
+    "symbol": "$find_non_overloaded_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 63,
+    "after_rules": 63
+  },
+  {
+    "symbol": "$find_non_overloaded_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 63,
+    "after_rules": 63
+  },
+  {
+    "symbol": "$add_constructorDefs_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 65,
+    "after_rules": 65
+  },
+  {
+    "symbol": "$add_constructorDef_non_overload_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 67,
+    "after_rules": 67
+  },
+  {
+    "symbol": "$add_typeDef_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 67,
+    "after_rules": 67
+  },
+  {
+    "symbol": "$add_callableDef_overload_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 68,
+    "after_rules": 68
+  },
+  {
+    "symbol": "$add_callableDef_overload_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 68,
+    "after_rules": 68
+  },
+  {
+    "symbol": "$update_var_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 68,
+    "after_rules": 80
+  },
+  {
+    "symbol": "$add_typeDefs_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 69,
+    "after_rules": 69
+  },
+  {
+    "symbol": "$add_var_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 69,
+    "after_rules": 69
+  },
+  {
+    "symbol": "$eBPF_setup_headers_argument",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 69,
+    "after_rules": 69
+  },
+  {
+    "symbol": "$add_vars_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 71,
+    "after_rules": 71
+  },
+  {
+    "symbol": "$add_callableDef_non_overload_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 72,
+    "after_rules": 72
+  },
+  {
+    "symbol": "$add_callableDef_non_overload_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 72,
+    "after_rules": 72
+  },
+  {
+    "symbol": "$add_typeParameters_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 72,
+    "after_rules": 72
+  },
+  {
+    "symbol": "$find_callableDef_non_overloaded_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 74,
+    "after_rules": 74
+  },
+  {
+    "symbol": "$find_callableDef_non_overload_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 75,
+    "after_rules": 75
+  },
+  {
+    "symbol": "$find_objectState_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 75,
+    "after_rules": 78
+  },
+  {
+    "symbol": "$init_",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 77,
+    "after_rules": 77
+  },
+  {
+    "symbol": "$repeat__strict",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 79,
+    "after_rules": 79
+  },
+  {
+    "symbol": "$repeat__value",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 79,
+    "after_rules": 79
+  },
+  {
+    "symbol": "$fresh_typeIds",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 80,
+    "after_rules": 80
+  },
+  {
+    "symbol": "$update_objectState_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 87,
+    "after_rules": 90
+  },
+  {
+    "symbol": "$ends_with",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 88,
+    "after_rules": 88
+  },
+  {
+    "symbol": "$update_object_unqualified_e",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 90,
+    "after_rules": 90
+  },
+  {
+    "symbol": "$strip_suffix_rec",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 91,
+    "after_rules": 91
+  },
+  {
+    "symbol": "$select_action",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 97,
+    "after_rules": 103
+  },
+  {
+    "symbol": "$contains_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 104,
+    "after_rules": 104
+  },
+  {
+    "symbol": "$contains",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 107,
+    "after_rules": 107
+  },
+  {
+    "symbol": "$replace_text_except_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 108,
+    "after_rules": 108
+  },
+  {
+    "symbol": "$replace_text_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 108,
+    "after_rules": 108
+  },
+  {
+    "symbol": "$replace_text",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 111,
+    "after_rules": 111
+  },
+  {
+    "symbol": "$replace_text_except",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 111,
+    "after_rules": 111
+  },
+  {
+    "symbol": "$isValid_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 112,
+    "after_rules": 112
+  },
+  {
+    "symbol": "$invalidate_headerUnion",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 119,
+    "after_rules": 119
+  },
+  {
+    "symbol": "$invalidate_value",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 119,
+    "after_rules": 119
+  },
+  {
+    "symbol": "$modulo",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 125,
+    "after_rules": 125
+  },
+  {
+    "symbol": "$modulo_42",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 128,
+    "after_rules": 128
+  },
+  {
+    "symbol": "$write_bits_from_value",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 137,
+    "after_rules": 290
+  },
+  {
+    "symbol": "$un_bnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 140,
+    "after_rules": 140
+  },
+  {
+    "symbol": "$tableEntry_lpm_prefix_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 170,
+    "after_rules": 170
+  },
+  {
+    "symbol": "$tableEntry_lpm_prefix",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 171,
+    "after_rules": 171
+  },
+  {
+    "symbol": "$update_headerUnion",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 180,
+    "after_rules": 180
+  },
+  {
+    "symbol": "$bin_ge",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 184,
+    "after_rules": 184
+  },
+  {
+    "symbol": "$bin_le",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 184,
+    "after_rules": 184
+  },
+  {
+    "symbol": "$bin_gt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 185,
+    "after_rules": 185
+  },
+  {
+    "symbol": "$bin_lt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 185,
+    "after_rules": 185
+  },
+  {
+    "symbol": "$int_of_integerValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 185,
+    "after_rules": 185
+  },
+  {
+    "symbol": "$nat_of_integerValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 188,
+    "after_rules": 188
+  },
+  {
+    "symbol": "$get_tableEntryPriority",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 192,
+    "after_rules": 192
+  },
+  {
+    "symbol": "$bin_div",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 193,
+    "after_rules": 193
+  },
+  {
+    "symbol": "$bin_mod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 193,
+    "after_rules": 193
+  },
+  {
+    "symbol": "$bin_minus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 194,
+    "after_rules": 194
+  },
+  {
+    "symbol": "$bin_mul",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 194,
+    "after_rules": 194
+  },
+  {
+    "symbol": "$bin_plus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 194,
+    "after_rules": 194
+  },
+  {
+    "symbol": "$un_minus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 198,
+    "after_rules": 198
+  },
+  {
+    "symbol": "$bin_bxor",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 200,
+    "after_rules": 200
+  },
+  {
+    "symbol": "$bin_concat",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 201,
+    "after_rules": 201
+  },
+  {
+    "symbol": "$set_priorities_of_tableEntryListIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 201,
+    "after_rules": 201
+  },
+  {
+    "symbol": "$bin_satminus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 202,
+    "after_rules": 202
+  },
+  {
+    "symbol": "$bin_satplus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 202,
+    "after_rules": 202
+  },
+  {
+    "symbol": "$bin_shl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 202,
+    "after_rules": 202
+  },
+  {
+    "symbol": "$bin_band",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 203,
+    "after_rules": 203
+  },
+  {
+    "symbol": "$bin_bor",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 203,
+    "after_rules": 203
+  },
+  {
+    "symbol": "$un_op",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 211,
+    "after_rules": 211
+  },
+  {
+    "symbol": "$bin_eq",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 212,
+    "after_rules": 212
+  },
+  {
+    "symbol": "$bin_ne",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 215,
+    "after_rules": 215
+  },
+  {
+    "symbol": "$bin_shr",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 216,
+    "after_rules": 216
+  },
+  {
+    "symbol": "$set_priorities_of_tableEntryListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 227,
+    "after_rules": 227
+  },
+  {
+    "symbol": "$name_annotation_opt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 280,
+    "after_rules": 280
+  },
+  {
+    "symbol": "$bitacc_range_op",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 285,
+    "after_rules": 285
+  },
+  {
+    "symbol": "$bitacc_offset_op",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 287,
+    "after_rules": 287
+  },
+  {
+    "symbol": "$match_switchLabelIR_general",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 294,
+    "after_rules": 294
+  },
+  {
+    "symbol": "$write_value_field_from_bits_prime",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 305,
+    "after_rules": 312
+  },
+  {
+    "symbol": "$write_value_fields_from_bits_prime",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 305,
+    "after_rules": 312
+  },
+  {
+    "symbol": "$write_value_from_bits_prime",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 305,
+    "after_rules": 312
+  },
+  {
+    "symbol": "$write_values_from_bits_prime",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 305,
+    "after_rules": 312
+  },
+  {
+    "symbol": "$write_value_from_bits",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 308,
+    "after_rules": 315
+  },
+  {
+    "symbol": "$bitacc_range_replace_op",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 319,
+    "after_rules": 344
+  },
+  {
+    "symbol": "$bitacc_offset_replace_op",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 322,
+    "after_rules": 347
+  },
+  {
+    "symbol": "$match_keyset",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 417,
+    "after_rules": 417
+  },
+  {
+    "symbol": "$match_keysets",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 518,
+    "after_rules": 518
+  },
+  {
+    "symbol": "$bin_op",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 522,
+    "after_rules": 522
+  },
+  {
+    "symbol": "$flatten_namedExpressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 619,
+    "after_rules": 619
+  },
+  {
+    "symbol": "$flatten_realTypeArgumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 619,
+    "after_rules": 619
+  },
+  {
+    "symbol": "$flatten_expressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 620,
+    "after_rules": 620
+  },
+  {
+    "symbol": "$flatten_typeArgumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 620,
+    "after_rules": 620
+  },
+  {
+    "symbol": "$expression_as_lvalue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 641,
+    "after_rules": 641
+  },
+  {
+    "symbol": "$flatten_argumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 654,
+    "after_rules": 654
+  },
+  {
+    "symbol": "$flatten_simpleKeysetExpressionList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 659,
+    "after_rules": 659
+  },
+  {
+    "symbol": "$flatten_forUpdateStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 660,
+    "after_rules": 660
+  },
+  {
+    "symbol": "$expression_as_expressionNonBrace",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 665,
+    "after_rules": 665
+  },
+  {
+    "symbol": "$is_singleton_list_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 681,
+    "after_rules": 681
+  },
+  {
+    "symbol": "$add_annotationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 738,
+    "after_rules": 738
+  },
+  {
+    "symbol": "$flatten_annotationList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 739,
+    "after_rules": 739
+  },
+  {
+    "symbol": "$flatten_parameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 745,
+    "after_rules": 745
+  },
+  {
+    "symbol": "$flatten_constructorParameterListOpt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 747,
+    "after_rules": 747
+  },
+  {
+    "symbol": "$is_externConstructorPrototype",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 747,
+    "after_rules": 747
+  },
+  {
+    "symbol": "$is_externMethodPrototype",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 750,
+    "after_rules": 750
+  },
+  {
+    "symbol": "$callableId_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 755,
+    "after_rules": 755
+  },
+  {
+    "symbol": "$callableId",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 756,
+    "after_rules": 756
+  },
+  {
+    "symbol": "$constructorId_of_externConstructorPrototype",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 757,
+    "after_rules": 757
+  },
+  {
+    "symbol": "$callableId_of_externMethodPrototype",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 758,
+    "after_rules": 758
+  },
+  {
+    "symbol": "$constructorId",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 758,
+    "after_rules": 758
+  },
+  {
+    "symbol": "$expressionNonBrace_as_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 759,
+    "after_rules": 759
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 764,
+    "after_rules": 764
+  },
+  {
+    "symbol": "$optional_annotation_of_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 766,
+    "after_rules": 766
+  },
+  {
+    "symbol": "$is_optional_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 767,
+    "after_rules": 767
+  },
+  {
+    "symbol": "$flatten_forInitStatementList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 777,
+    "after_rules": 777
+  },
+  {
+    "symbol": "$find_name_annotation_opt",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 781,
+    "after_rules": 781
+  },
+  {
+    "symbol": "$split_externConstructorOrMethodPrototypeList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 807,
+    "after_rules": 807
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 847,
+    "after_rules": 847
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 848,
+    "after_rules": 848
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodDef_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 854,
+    "after_rules": 854
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 855,
+    "after_rules": 855
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 878,
+    "after_rules": 878
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 879,
+    "after_rules": 879
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodDef_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 885,
+    "after_rules": 885
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 886,
+    "after_rules": 886
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorTypeDefIR_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodDef_controlApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_controlApplyMethodTypeIR_controlApplyMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodDef_externMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodDef_parserApplyMethodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_parserApplyMethodTypeIR_parserApplyMethodTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 941,
+    "after_rules": 941
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_externMethodTypeDefIR_externMethodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 942,
+    "after_rules": 942
+  },
+  {
+    "symbol": "$flatten_parserStateList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 946,
+    "after_rules": 946
+  },
+  {
+    "symbol": "$unflatten_recordElementExpression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 958,
+    "after_rules": 958
+  },
+  {
+    "symbol": "$unflatten_recordElementExpression_with_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 958,
+    "after_rules": 958
+  },
+  {
+    "symbol": "$name_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1027,
+    "after_rules": 1027
+  },
+  {
+    "symbol": "$name_annotation",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1028,
+    "after_rules": 1028
+  },
+  {
+    "symbol": "$name_annotation_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1036,
+    "after_rules": 1036
+  },
+  {
+    "symbol": "$has_at_most_one_name_annotation",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1057,
+    "after_rules": 1057
+  },
+  {
+    "symbol": "$cast_array",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1105,
+    "after_rules": 1105
+  },
+  {
+    "symbol": "$cast_header_stack",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1105,
+    "after_rules": 1105
+  },
+  {
+    "symbol": "$cast_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1107,
+    "after_rules": 1107
+  },
+  {
+    "symbol": "$cast_header_union",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1107,
+    "after_rules": 1107
+  },
+  {
+    "symbol": "$cast_struct",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1107,
+    "after_rules": 1107
+  },
+  {
+    "symbol": "$resolve_type_alias",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1107,
+    "after_rules": 1107
+  },
+  {
+    "symbol": "$callTargetKey_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1108,
+    "after_rules": 1108
+  },
+  {
+    "symbol": "$lift_aliasTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1108,
+    "after_rules": 1108
+  },
+  {
+    "symbol": "$parameterListIR_of_functionTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1111,
+    "after_rules": 1111
+  },
+  {
+    "symbol": "$callTargetKey",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1113,
+    "after_rules": 1113
+  },
+  {
+    "symbol": "$typedExpressionIR_as_typedLvalueIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1115,
+    "after_rules": 1115
+  },
+  {
+    "symbol": "$callableTypeIR_of_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1116,
+    "after_rules": 1116
+  },
+  {
+    "symbol": "$typeParameterListIR_of_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1116,
+    "after_rules": 1116
+  },
+  {
+    "symbol": "$flatten_keysetExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1119,
+    "after_rules": 1119
+  },
+  {
+    "symbol": "$parameterListIR_of_methodTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1119,
+    "after_rules": 1119
+  },
+  {
+    "symbol": "$is_static_assert_callableTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1120,
+    "after_rules": 1120
+  },
+  {
+    "symbol": "$is_static_callableTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1120,
+    "after_rules": 1120
+  },
+  {
+    "symbol": "$typeId_of_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1120,
+    "after_rules": 1120
+  },
+  {
+    "symbol": "$typeParameterListIR_of_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1120,
+    "after_rules": 1120
+  },
+  {
+    "symbol": "$is_monomorphic_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1122,
+    "after_rules": 1122
+  },
+  {
+    "symbol": "$is_polymorphic_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1125,
+    "after_rules": 1125
+  },
+  {
+    "symbol": "$typeIR_of_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1126,
+    "after_rules": 1126
+  },
+  {
+    "symbol": "$init_tableKeys",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1129,
+    "after_rules": 1129
+  },
+  {
+    "symbol": "$match_switchLabelIR_table",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1134,
+    "after_rules": 1134
+  },
+  {
+    "symbol": "$parameterListIR_of_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1134,
+    "after_rules": 1134
+  },
+  {
+    "symbol": "$lift_typeDefIR_as_typeName",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1137,
+    "after_rules": 1137
+  },
+  {
+    "symbol": "$compat_lnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1140,
+    "after_rules": 1140
+  },
+  {
+    "symbol": "$unroll_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1140,
+    "after_rules": 1140
+  },
+  {
+    "symbol": "$nestable_constructor_package",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1141,
+    "after_rules": 1141
+  },
+  {
+    "symbol": "$nestable_headerUnion",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1141,
+    "after_rules": 1141
+  },
+  {
+    "symbol": "$unroll_aliasTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1141,
+    "after_rules": 1141
+  },
+  {
+    "symbol": "$compat_array_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$compat_bitslice_offset_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$compat_bitslice_offset_width",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$compat_bitslice_range_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$compat_bnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$compat_uplusminus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$is_table_application",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$nestable_headerStack",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1142,
+    "after_rules": 1142
+  },
+  {
+    "symbol": "$nestable_constructor_control",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1143,
+    "after_rules": 1143
+  },
+  {
+    "symbol": "$nestable_constructor_parser",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1143,
+    "after_rules": 1143
+  },
+  {
+    "symbol": "$nestable_controlApplyMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1143,
+    "after_rules": 1143
+  },
+  {
+    "symbol": "$nestable_new",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1143,
+    "after_rules": 1143
+  },
+  {
+    "symbol": "$nestable_new_in_enum_serializable",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1143,
+    "after_rules": 1143
+  },
+  {
+    "symbol": "$compat_switch",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$compat_table_lpm_ternary_range_key",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$definable_constructor",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$nestable_constructor_extern",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$nestable_externFunction",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$nestable_externMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$nestable_parserApplyMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1144,
+    "after_rules": 1144
+  },
+  {
+    "symbol": "$compat_table_exact_optional_key",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1146,
+    "after_rules": 1146
+  },
+  {
+    "symbol": "$nestable_array_in_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1148,
+    "after_rules": 1148
+  },
+  {
+    "symbol": "$nestable_array_in_tuple",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1148,
+    "after_rules": 1148
+  },
+  {
+    "symbol": "$nestable_array",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1149,
+    "after_rules": 1149
+  },
+  {
+    "symbol": "$is_castable_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1150,
+    "after_rules": 1150
+  },
+  {
+    "symbol": "$nestable_struct_in_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1155,
+    "after_rules": 1155
+  },
+  {
+    "symbol": "$nestable_tuple_in_set",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1156,
+    "after_rules": 1156
+  },
+  {
+    "symbol": "$nestable_list",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1158,
+    "after_rules": 1158
+  },
+  {
+    "symbol": "$nestable_sequence_in_set",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1158,
+    "after_rules": 1158
+  },
+  {
+    "symbol": "$is_assignable_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1161,
+    "after_rules": 1161
+  },
+  {
+    "symbol": "$is_equalable_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1161,
+    "after_rules": 1161
+  },
+  {
+    "symbol": "$nestable_action",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1161,
+    "after_rules": 1161
+  },
+  {
+    "symbol": "$nestable_definedFunction",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1161,
+    "after_rules": 1161
+  },
+  {
+    "symbol": "$nestable_typedef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1163,
+    "after_rules": 1163
+  },
+  {
+    "symbol": "$compat_bitslice_base",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1164,
+    "after_rules": 1164
+  },
+  {
+    "symbol": "$align_parameterListIR_given",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1165,
+    "after_rules": 1165
+  },
+  {
+    "symbol": "$is_serializable_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1169,
+    "after_rules": 1169
+  },
+  {
+    "symbol": "$callable_definedFunction",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1170,
+    "after_rules": 1170
+  },
+  {
+    "symbol": "$is_defaultable_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1170,
+    "after_rules": 1170
+  },
+  {
+    "symbol": "$align_parameterListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1179,
+    "after_rules": 1179
+  },
+  {
+    "symbol": "$nestable_enum_serializable",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1182,
+    "after_rules": 1182
+  },
+  {
+    "symbol": "$find_local_return_type_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1183,
+    "after_rules": 1183
+  },
+  {
+    "symbol": "$result_concat",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1183,
+    "after_rules": 1183
+  },
+  {
+    "symbol": "$subexpressions_of_argumentIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1185,
+    "after_rules": 1185
+  },
+  {
+    "symbol": "$subexpressions_of_argumentListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1185,
+    "after_rules": 1185
+  },
+  {
+    "symbol": "$subexpressions_of_expressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1185,
+    "after_rules": 1185
+  },
+  {
+    "symbol": "$subexpressions_of_typedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1185,
+    "after_rules": 1185
+  },
+  {
+    "symbol": "$subexpressions_of_typedExpressionListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1185,
+    "after_rules": 1185
+  },
+  {
+    "symbol": "$is_concrete_extern_object_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1187,
+    "after_rules": 1187
+  },
+  {
+    "symbol": "$unflatten_constructorParameterList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1200,
+    "after_rules": 1200
+  },
+  {
+    "symbol": "$nestable_tuple",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1202,
+    "after_rules": 1202
+  },
+  {
+    "symbol": "$nestable_struct",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1203,
+    "after_rules": 1203
+  },
+  {
+    "symbol": "$update_mode_tbl",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1213,
+    "after_rules": 1213
+  },
+  {
+    "symbol": "$resolve_inference_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1214,
+    "after_rules": 1214
+  },
+  {
+    "symbol": "$parameterListIR_of_functionDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1217,
+    "after_rules": 1217
+  },
+  {
+    "symbol": "$resolve_inference",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1219,
+    "after_rules": 1219
+  },
+  {
+    "symbol": "$reduce_serenum",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1223,
+    "after_rules": 1223
+  },
+  {
+    "symbol": "$is_concrete_extern_object",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1224,
+    "after_rules": 1224
+  },
+  {
+    "symbol": "$compat_table_key",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1226,
+    "after_rules": 1226
+  },
+  {
+    "symbol": "$init_tableEntries",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1232,
+    "after_rules": 1232
+  },
+  {
+    "symbol": "$is_valid_bitslice",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1235,
+    "after_rules": 1235
+  },
+  {
+    "symbol": "$nestable_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1242,
+    "after_rules": 1242
+  },
+  {
+    "symbol": "$add_var_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1248,
+    "after_rules": 1248
+  },
+  {
+    "symbol": "$nestable_set",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1248,
+    "after_rules": 1248
+  },
+  {
+    "symbol": "$add_constructorParameter_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1249,
+    "after_rules": 1249
+  },
+  {
+    "symbol": "$add_vars_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1250,
+    "after_rules": 1250
+  },
+  {
+    "symbol": "$add_constructorParameters_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1251,
+    "after_rules": 1251
+  },
+  {
+    "symbol": "$free_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1254,
+    "after_rules": 1254
+  },
+  {
+    "symbol": "$free_callableTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1254,
+    "after_rules": 1254
+  },
+  {
+    "symbol": "$free_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1254,
+    "after_rules": 1254
+  },
+  {
+    "symbol": "$free_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1254,
+    "after_rules": 1254
+  },
+  {
+    "symbol": "$free_parameterIRs",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1255,
+    "after_rules": 1255
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1258,
+    "after_rules": 1258
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_lnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1259,
+    "after_rules": 1259
+  },
+  {
+    "symbol": "$add_parameter_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1260,
+    "after_rules": 1260
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_array_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_offset_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_offset_width",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_range_index",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bnot",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_uplusminus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1261,
+    "after_rules": 1261
+  },
+  {
+    "symbol": "$add_parameters_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1262,
+    "after_rules": 1262
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1265,
+    "after_rules": 1265
+  },
+  {
+    "symbol": "$merge_externMethodDefEnvs",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1272,
+    "after_rules": 1272
+  },
+  {
+    "symbol": "$reduce_serenum_unary_compat_bitslice_base",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1283,
+    "after_rules": 1283
+  },
+  {
+    "symbol": "$free_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1285,
+    "after_rules": 1285
+  },
+  {
+    "symbol": "$init_table",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1288,
+    "after_rules": 1288
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1289,
+    "after_rules": 1289
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1296,
+    "after_rules": 1296
+  },
+  {
+    "symbol": "$capture_avoiding_",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1326,
+    "after_rules": 1326
+  },
+  {
+    "symbol": "$find_constructorDef_overloaded_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1336,
+    "after_rules": 1336
+  },
+  {
+    "symbol": "$capture_avoiding",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1342,
+    "after_rules": 1342
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableTypeDefIR_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1352,
+    "after_rules": 1352
+  },
+  {
+    "symbol": "$find_callableDef_overloaded_t",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1374,
+    "after_rules": 1374
+  },
+  {
+    "symbol": "$parameterListIR_of_methodDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1377,
+    "after_rules": 1377
+  },
+  {
+    "symbol": "$parameterListIR_of_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1391,
+    "after_rules": 1391
+  },
+  {
+    "symbol": "$parameterListIR_of_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1405,
+    "after_rules": 1405
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_callableDef_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1515,
+    "after_rules": 1515
+  },
+  {
+    "symbol": "$check_switchLabelIR_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1517,
+    "after_rules": 1517
+  },
+  {
+    "symbol": "$chain_casts",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1522,
+    "after_rules": 1522
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_callableDef_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1522,
+    "after_rules": 1522
+  },
+  {
+    "symbol": "$chain_casts_sequenceTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1527,
+    "after_rules": 1527
+  },
+  {
+    "symbol": "$chain_casts_sequenceTypeIR_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1527,
+    "after_rules": 1527
+  },
+  {
+    "symbol": "$match_overloaded_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1529,
+    "after_rules": 1529
+  },
+  {
+    "symbol": "$callable_controlApplyMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1531,
+    "after_rules": 1531
+  },
+  {
+    "symbol": "$callable_parserApplyMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1531,
+    "after_rules": 1531
+  },
+  {
+    "symbol": "$callable_action",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1533,
+    "after_rules": 1533
+  },
+  {
+    "symbol": "$callable_tableApplyMethod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1533,
+    "after_rules": 1533
+  },
+  {
+    "symbol": "$find_overloadeds_unnamed_parameterListIR_of_constructorDef_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1536,
+    "after_rules": 1536
+  },
+  {
+    "symbol": "$chain_casts_recordTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1535,
+    "after_rules": 1535
+  },
+  {
+    "symbol": "$chain_casts_recordTypeIR_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1535,
+    "after_rules": 1535
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_callableDef_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1546,
+    "after_rules": 1546
+  },
+  {
+    "symbol": "$callable_externFunction",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1550,
+    "after_rules": 1550
+  },
+  {
+    "symbol": "$instantiable_control",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1551,
+    "after_rules": 1551
+  },
+  {
+    "symbol": "$instantiable_parser",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1551,
+    "after_rules": 1551
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_callableDef_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1553,
+    "after_rules": 1553
+  },
+  {
+    "symbol": "$match_overloaded_named_parameterListIR_of_constructorDef_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1560,
+    "after_rules": 1560
+  },
+  {
+    "symbol": "$find_overloadeds_named_parameterListIR_of_constructorDef_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1567,
+    "after_rules": 1567
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_callableDef_callableDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1609,
+    "after_rules": 1609
+  },
+  {
+    "symbol": "$find_overloaded_parameterListIR_of_constructorDef_constructorDef",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1623,
+    "after_rules": 1623
+  },
+  {
+    "symbol": "$find_callableDef_overloaded_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1631,
+    "after_rules": 1635
+  },
+  {
+    "symbol": "$find_constructorDef_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1635,
+    "after_rules": 1637
+  },
+  {
+    "symbol": "$find_constructorDef_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1636,
+    "after_rules": 1636
+  },
+  {
+    "symbol": "$cast_bool",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_enum",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_error",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_int",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_invalid_header",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_list",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_op",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_record",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_record_field",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_sequence",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_set",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_to_enum",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_to_enum_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$cast_tuple",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$default",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1794,
+    "after_rules": 1794
+  },
+  {
+    "symbol": "$values_of_setValue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 1807,
+    "after_rules": 1807
+  },
+  {
+    "symbol": "$update_object_qualified_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1969,
+    "after_rules": 1978
+  },
+  {
+    "symbol": "$find_object_unqualified_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 1996,
+    "after_rules": 2005
+  },
+  {
+    "symbol": "$compat_logical",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2375,
+    "after_rules": 2375
+  },
+  {
+    "symbol": "$compat_concat",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2379,
+    "after_rules": 2379
+  },
+  {
+    "symbol": "$compat_shift",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2383,
+    "after_rules": 2383
+  },
+  {
+    "symbol": "$compat_divmod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2410,
+    "after_rules": 2410
+  },
+  {
+    "symbol": "$compat_bitwise",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$compat_compare",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$compat_mask",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$compat_plusminusmult",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$compat_range",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$compat_satplusminus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2411,
+    "after_rules": 2411
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_logical",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2493,
+    "after_rules": 2493
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_concat",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2497,
+    "after_rules": 2497
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_shift",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2501,
+    "after_rules": 2501
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_divmod",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2528,
+    "after_rules": 2528
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_bitwise",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_compare",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_mask",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_plusminusmult",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_range",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$reduce_serenum_binary_compat_satplusminus",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2529,
+    "after_rules": 2529
+  },
+  {
+    "symbol": "$insert_NoAction_tablePropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2645,
+    "after_rules": 2645
+  },
+  {
+    "symbol": "$lift_dataTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2700,
+    "after_rules": 2700
+  },
+  {
+    "symbol": "$lift_typeArgumentIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2700,
+    "after_rules": 2700
+  },
+  {
+    "symbol": "$lift_typeArgumentIR_as_realTypeArgument",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2700,
+    "after_rules": 2700
+  },
+  {
+    "symbol": "$lift_typeArgumentListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2700,
+    "after_rules": 2700
+  },
+  {
+    "symbol": "$lift_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2700,
+    "after_rules": 2700
+  },
+  {
+    "symbol": "$lift_typeIR_as_typeOrVoid",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2702,
+    "after_rules": 2702
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBits_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2706,
+    "after_rules": 2706
+  },
+  {
+    "symbol": "$sizeof_minSizeInBits_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2706,
+    "after_rules": 2706
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBits",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2707,
+    "after_rules": 2707
+  },
+  {
+    "symbol": "$sizeof_minSizeInBits",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2707,
+    "after_rules": 2707
+  },
+  {
+    "symbol": "$lift_typeArgumentListIR_as_realTypeArgumentList",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2710,
+    "after_rules": 2710
+  },
+  {
+    "symbol": "$lift_typeFieldIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2711,
+    "after_rules": 2711
+  },
+  {
+    "symbol": "$lift_constantDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2713,
+    "after_rules": 2713
+  },
+  {
+    "symbol": "$lift_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2716,
+    "after_rules": 2716
+  },
+  {
+    "symbol": "$lift_constructorParameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2717,
+    "after_rules": 2717
+  },
+  {
+    "symbol": "$lift_typeFieldListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2721,
+    "after_rules": 2721
+  },
+  {
+    "symbol": "$lift_parameterListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2728,
+    "after_rules": 2728
+  },
+  {
+    "symbol": "$lift_externConstructorPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2729,
+    "after_rules": 2729
+  },
+  {
+    "symbol": "$lift_enumTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2734,
+    "after_rules": 2734
+  },
+  {
+    "symbol": "$lift_headerTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2735,
+    "after_rules": 2735
+  },
+  {
+    "symbol": "$lift_headerUnionTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2735,
+    "after_rules": 2735
+  },
+  {
+    "symbol": "$lift_structTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2735,
+    "after_rules": 2735
+  },
+  {
+    "symbol": "$lift_constructorParameterListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2741,
+    "after_rules": 2741
+  },
+  {
+    "symbol": "$lift_typeIR_as_valueSetType",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2743,
+    "after_rules": 2743
+  },
+  {
+    "symbol": "$lift_controlTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2744,
+    "after_rules": 2744
+  },
+  {
+    "symbol": "$lift_packageTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2744,
+    "after_rules": 2744
+  },
+  {
+    "symbol": "$lift_parserTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2744,
+    "after_rules": 2744
+  },
+  {
+    "symbol": "$lift_functionPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2746,
+    "after_rules": 2746
+  },
+  {
+    "symbol": "$lift_externFunctionDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2747,
+    "after_rules": 2747
+  },
+  {
+    "symbol": "$lift_externMethodPrototypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2748,
+    "after_rules": 2748
+  },
+  {
+    "symbol": "$lift_externObjectDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2765,
+    "after_rules": 2765
+  },
+  {
+    "symbol": "$sizeof_maxSizeInBytes",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2773,
+    "after_rules": 2773
+  },
+  {
+    "symbol": "$sizeof_minSizeInBytes",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2773,
+    "after_rules": 2773
+  },
+  {
+    "symbol": "$lift_derivedTypeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2779,
+    "after_rules": 2779
+  },
+  {
+    "symbol": "$lift_externDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2783,
+    "after_rules": 2783
+  },
+  {
+    "symbol": "$lift_typedefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2785,
+    "after_rules": 2785
+  },
+  {
+    "symbol": "$sizeof",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2799,
+    "after_rules": 2799
+  },
+  {
+    "symbol": "$lift_typedefDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2837,
+    "after_rules": 2837
+  },
+  {
+    "symbol": "$instantiable",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2888,
+    "after_rules": 2888
+  },
+  {
+    "symbol": "$lift_typeDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2910,
+    "after_rules": 2910
+  },
+  {
+    "symbol": "$lift_accessExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_argumentIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_argumentListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_binaryExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_callExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_callableTargetIR_as_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_castExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_dataExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_expressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_indexAccessExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_memberAccessBaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_memberAccessExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_namedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_parenthesizedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_sliceAccessExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_ternaryExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_typedExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_typedExpressionListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_unaryExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2925,
+    "after_rules": 2925
+  },
+  {
+    "symbol": "$lift_initializerIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2926,
+    "after_rules": 2926
+  },
+  {
+    "symbol": "$lift_namedExpressionListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2926,
+    "after_rules": 2926
+  },
+  {
+    "symbol": "$lift_tableKeyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2926,
+    "after_rules": 2926
+  },
+  {
+    "symbol": "$lift_returnStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2927,
+    "after_rules": 2927
+  },
+  {
+    "symbol": "$lift_initializerOptIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2928,
+    "after_rules": 2928
+  },
+  {
+    "symbol": "$lift_tableActionReferenceIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2928,
+    "after_rules": 2928
+  },
+  {
+    "symbol": "$lift_tableActionReferenceIR_as_expression",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2928,
+    "after_rules": 2928
+  },
+  {
+    "symbol": "$lift_tableActionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2929,
+    "after_rules": 2929
+  },
+  {
+    "symbol": "$lift_variableDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2929,
+    "after_rules": 2929
+  },
+  {
+    "symbol": "$lift_simpleKeysetExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2930,
+    "after_rules": 2930
+  },
+  {
+    "symbol": "$lift_tableDefaultActionPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2931,
+    "after_rules": 2931
+  },
+  {
+    "symbol": "$lift_tableCustomPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2934,
+    "after_rules": 2934
+  },
+  {
+    "symbol": "$lift_typedLvalueIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2934,
+    "after_rules": 2934
+  },
+  {
+    "symbol": "$lift_assignmentStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2935,
+    "after_rules": 2935
+  },
+  {
+    "symbol": "$lift_tableKeyListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2936,
+    "after_rules": 2936
+  },
+  {
+    "symbol": "$lift_tableKeysPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2937,
+    "after_rules": 2937
+  },
+  {
+    "symbol": "$lift_tableActionListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2939,
+    "after_rules": 2939
+  },
+  {
+    "symbol": "$lift_simpleKeysetExpressionListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2940,
+    "after_rules": 2940
+  },
+  {
+    "symbol": "$lift_tableActionsPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2940,
+    "after_rules": 2940
+  },
+  {
+    "symbol": "$lift_directApplicationStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2949,
+    "after_rules": 2949
+  },
+  {
+    "symbol": "$lift_callableTargetIR_as_lvalue",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2951,
+    "after_rules": 2951
+  },
+  {
+    "symbol": "$lift_callStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2953,
+    "after_rules": 2953
+  },
+  {
+    "symbol": "$lift_valueSetDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2969,
+    "after_rules": 2969
+  },
+  {
+    "symbol": "$subst_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_callableTypeDefIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_callableTypeIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_parameterIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_parameterIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_typeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_typeIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2973,
+    "after_rules": 2973
+  },
+  {
+    "symbol": "$subst_callableTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2975,
+    "after_rules": 2975
+  },
+  {
+    "symbol": "$subst_constructorTypeIR_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2976,
+    "after_rules": 2976
+  },
+  {
+    "symbol": "$lift_switchLabelIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2977,
+    "after_rules": 2977
+  },
+  {
+    "symbol": "$lift_tupleKeysetExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2977,
+    "after_rules": 2977
+  },
+  {
+    "symbol": "$subst_constructorTypeIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2978,
+    "after_rules": 2978
+  },
+  {
+    "symbol": "$subst_type_e",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 2987,
+    "after_rules": 2991
+  },
+  {
+    "symbol": "$subst_type_i",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2989,
+    "after_rules": 2989
+  },
+  {
+    "symbol": "$lift_keysetExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2992,
+    "after_rules": 2992
+  },
+  {
+    "symbol": "$lift_selectCaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 2993,
+    "after_rules": 2993
+  },
+  {
+    "symbol": "$lift_tableEntryIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3000,
+    "after_rules": 3000
+  },
+  {
+    "symbol": "$lift_selectCaseListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3003,
+    "after_rules": 3003
+  },
+  {
+    "symbol": "$lift_selectExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3004,
+    "after_rules": 3004
+  },
+  {
+    "symbol": "$specialize_typeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3006,
+    "after_rules": 3006
+  },
+  {
+    "symbol": "$specialize_callableTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3009,
+    "after_rules": 3009
+  },
+  {
+    "symbol": "$lift_tableEntryListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3010,
+    "after_rules": 3010
+  },
+  {
+    "symbol": "$lift_tableEntriesPropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3011,
+    "after_rules": 3011
+  },
+  {
+    "symbol": "$eBPF_setup_packet_in_argument",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 3012,
+    "after_rules": 3014
+  },
+  {
+    "symbol": "$specialize_constructorTypeDefIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3012,
+    "after_rules": 3012
+  },
+  {
+    "symbol": "$lift_stateExpressionIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3017,
+    "after_rules": 3017
+  },
+  {
+    "symbol": "$lift_transitionStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3018,
+    "after_rules": 3018
+  },
+  {
+    "symbol": "$eBPF_setup_filter_callee",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 3026,
+    "after_rules": 3028
+  },
+  {
+    "symbol": "$eBPF_setup_main_callee",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 3026,
+    "after_rules": 3028
+  },
+  {
+    "symbol": "$eBPF_setup_parse_callee",
+    "ctrs_changed": true,
+    "trs_changed": true,
+    "before_rules": 3026,
+    "after_rules": 3028
+  },
+  {
+    "symbol": "$lift_parserBlockElementStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3064,
+    "after_rules": 3064
+  },
+  {
+    "symbol": "$lift_parserBlockElementStatementListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3064,
+    "after_rules": 3064
+  },
+  {
+    "symbol": "$lift_parserBlockStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3064,
+    "after_rules": 3064
+  },
+  {
+    "symbol": "$lift_parserConditionalStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3064,
+    "after_rules": 3064
+  },
+  {
+    "symbol": "$lift_parserStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3064,
+    "after_rules": 3064
+  },
+  {
+    "symbol": "$lift_parserStateIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3136,
+    "after_rules": 3136
+  },
+  {
+    "symbol": "$lift_parserStateListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3146,
+    "after_rules": 3146
+  },
+  {
+    "symbol": "$lift_tablePropertyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3162,
+    "after_rules": 3162
+  },
+  {
+    "symbol": "$lift_tablePropertyListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3172,
+    "after_rules": 3172
+  },
+  {
+    "symbol": "$lift_tableDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3173,
+    "after_rules": 3173
+  },
+  {
+    "symbol": "$lift_blockElementStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_blockStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_conditionalStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_statementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_switchCaseIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_switchCaseListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_switchStatementIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3212,
+    "after_rules": 3212
+  },
+  {
+    "symbol": "$lift_blockElementStatementListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3213,
+    "after_rules": 3213
+  },
+  {
+    "symbol": "$lift_controlBodyIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3213,
+    "after_rules": 3213
+  },
+  {
+    "symbol": "$lift_actionDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3229,
+    "after_rules": 3229
+  },
+  {
+    "symbol": "$lift_functionDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3245,
+    "after_rules": 3245
+  },
+  {
+    "symbol": "$lift_instantiationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3276,
+    "after_rules": 3276
+  },
+  {
+    "symbol": "$lift_objectDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3276,
+    "after_rules": 3276
+  },
+  {
+    "symbol": "$lift_objectDeclarationListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3276,
+    "after_rules": 3276
+  },
+  {
+    "symbol": "$lift_parserLocalDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3324,
+    "after_rules": 3324
+  },
+  {
+    "symbol": "$lift_parserLocalDeclarationListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3334,
+    "after_rules": 3334
+  },
+  {
+    "symbol": "$lift_parserDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3487,
+    "after_rules": 3487
+  },
+  {
+    "symbol": "$lift_controlLocalDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3513,
+    "after_rules": 3513
+  },
+  {
+    "symbol": "$lift_controlLocalDeclarationListIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3523,
+    "after_rules": 3523
+  },
+  {
+    "symbol": "$lift_controlDeclarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3545,
+    "after_rules": 3545
+  },
+  {
+    "symbol": "$lift_declarationIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3938,
+    "after_rules": 3938
+  },
+  {
+    "symbol": "$lift_p4programIR",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 3948,
+    "after_rules": 3948
+  },
+  {
+    "symbol": "$subst_externMethodTypeDefEnv",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 4336,
+    "after_rules": 4336
+  },
+  {
+    "symbol": "$cast_unary",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5495,
+    "after_rules": 5495
+  },
+  {
+    "symbol": "$merge_constraint_prime",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5509,
+    "after_rules": 5509
+  },
+  {
+    "symbol": "$merge_constraint",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5520,
+    "after_rules": 5520
+  },
+  {
+    "symbol": "$merge_constraints",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5522,
+    "after_rules": 5522
+  },
+  {
+    "symbol": "$cast_binary",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 5581,
+    "after_rules": 5581
+  },
+  {
+    "symbol": "$gen_constraint",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6823,
+    "after_rules": 6823
+  },
+  {
+    "symbol": "$gen_constraint_pair",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6823,
+    "after_rules": 6823
+  },
+  {
+    "symbol": "$infer_pair",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 6828,
+    "after_rules": 6828
+  },
+  {
+    "symbol": "$infer",
+    "ctrs_changed": false,
+    "trs_changed": false,
+    "before_rules": 7076,
+    "after_rules": 7076
+  }
+]

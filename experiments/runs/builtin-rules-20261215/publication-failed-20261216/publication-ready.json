@@ -1,0 +1,188 @@
+{
+  "prepared_at": "2026-12-15T06:58:42.483382+00:00",
+  "template_validation": "paper/evidence/2026-12-15-builtin-rule-contract-review/publication/template-build.json",
+  "files": [
+    {
+      "path": "paper/Makefile",
+      "sha256": "a999dda32cdd35e1849f93a1e69286384b598d5960c79e63e6f197596e1adf59"
+    },
+    {
+      "path": "paper/figures/confluence-budget.tex",
+      "sha256": "6eb6165649a3b2187f16d590b031374bf490ff59c0a0f47e676d74c0b502e39c"
+    },
+    {
+      "path": "paper/figures/confluence-outcomes.tex",
+      "sha256": "47a785a29ac70523723ee2b7cbc51db01c279c8fcd2f37ee4570548e8618bedc"
+    },
+    {
+      "path": "paper/figures/confluence-size-time.tex",
+      "sha256": "977c13b0f06859de3d731b9a95aa93bb4d49120e475c6babcba7aaae6727fcaa"
+    },
+    {
+      "path": "paper/figures/pipeline-hierarchy-style.tex",
+      "sha256": "958bc87d44d91a8e87cec36f53bfb6f67a7467e46132ba8d70ff515ab6e0a306"
+    },
+    {
+      "path": "paper/figures/pipeline-overview-style.tex",
+      "sha256": "b55e2f0e8f8dde628c7e0615e66262b9fc68767fc5923577526dbeb7fdbfed20"
+    },
+    {
+      "path": "paper/figures/pipeline-overview.tex",
+      "sha256": "e7de94344e95730d2afc2f02678e88fde7bae44787fbb6ab196223dcf024ddaf"
+    },
+    {
+      "path": "paper/figures/termination-budget.tex",
+      "sha256": "742c616b98f76fd6adffcefd80c4a2e036615cacf06dc8614abdd9e647f72089"
+    },
+    {
+      "path": "paper/figures/termination-matrix.tex",
+      "sha256": "27fdd0c938a2f8c9a4eb8402851cf30f164e7ac8f1c2b58fe49a7e086da60016"
+    },
+    {
+      "path": "paper/figures/termination-size-time.tex",
+      "sha256": "ab6bde701d123c3dd0120c6d850084ccc7e6bdb873aa1de5f754d3fc6130493c"
+    },
+    {
+      "path": "paper/figures/termination-style.tex",
+      "sha256": "2d3395d17cd5e5d84440753900d11906fcc94517d8992b9fa1434448743b4d98"
+    },
+    {
+      "path": "paper/figures/translation-row-b.tex",
+      "sha256": "f4578558634516dcdfb84ab6ad6b805dec4263666dcc2e83171c54aca6193112"
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "06e99c39a51fe1da9384b6002db368fac7944f94fe308790780673c9c8a7e4e0"
+    },
+    {
+      "path": "paper/references.bib",
+      "sha256": "794006eb6477854922ba7c3000ae3f5eae9665aee8dbbfe6ace7978479aca6ee"
+    },
+    {
+      "path": "paper/scripts/assemble_builtin_evaluation.py",
+      "sha256": "c45ac555d9b63d4d8594a9fa9249ace92360d9bfbeea42c4b56c88b29eb531c9"
+    },
+    {
+      "path": "paper/scripts/assemble_evaluation.py",
+      "sha256": "356d44954e3740d10ed27dfa181db5114f7d5f743deca6a982c0fc98cb43ce81"
+    },
+    {
+      "path": "paper/scripts/capture_confluence.py",
+      "sha256": "c8b60bdc076668d51819d5ae3cbb1c8b07f434207f2f01a1270e8afbdd7d5de7"
+    },
+    {
+      "path": "paper/scripts/capture_measurements.py",
+      "sha256": "c70a407391a3eba54e0604661ed44b1a6351d4636578d4856641a05c6aca7910"
+    },
+    {
+      "path": "paper/scripts/classify_crc_maybe.py",
+      "sha256": "7b78db825f03640edaad34e27f82b586dd3a32045d74343d8bdc26a7d1674fbd"
+    },
+    {
+      "path": "paper/scripts/derive_extern_exclusions.py",
+      "sha256": "76d139b61dbc254d6d7007c381558bbe0e055064bf973ecc3483eaea59a064b7"
+    },
+    {
+      "path": "paper/scripts/evaluation_results.py",
+      "sha256": "6071aaa7b657729c206207acc320f6b20020ad9f8b5b88093cf646cb13594224"
+    },
+    {
+      "path": "paper/scripts/evaluation_scope.py",
+      "sha256": "dde9d622b04727b7007f54cc962cf11cc686b7def3baff578b447c7293e30282"
+    },
+    {
+      "path": "paper/scripts/render_builtin_manuscript_statistics.py",
+      "sha256": "51c254379c08c140e63edd2cf9206c29e13498c477af8e8648f774bfee348d7c"
+    },
+    {
+      "path": "paper/scripts/render_confluence_figures.py",
+      "sha256": "72e0702bbb1cc0505d5fa42abf86bef1ddcbb585555d3115df012fcec7c32154"
+    },
+    {
+      "path": "paper/scripts/render_verification_figures.py",
+      "sha256": "1e4cbf5b012e349e79128b5c37699972b5820418531fa7d9f6b5452fc42b322c"
+    },
+    {
+      "path": "paper/scripts/summarize_evaluation_scope.py",
+      "sha256": "679569d6ad23bf76ab00fbfcd86db13e7ffe1b7f7b135994c65ebc6077dbe2a2"
+    },
+    {
+      "path": "paper/scripts/test_builtin_measurement_integration.py",
+      "sha256": "db13e16fc346dfbcac869b240b99b964d88c3de072bbbf11e45d8e3cea9f5d86"
+    },
+    {
+      "path": "paper/scripts/test_capture_confluence.py",
+      "sha256": "eb3fd11e14d88064de971ef13357c47289fe66c92e1776191f8237988815b2c4"
+    },
+    {
+      "path": "paper/scripts/test_evaluation_results.py",
+      "sha256": "043197213e5483e9b2c662141d25f3d1d0fd8e1deac9203815bf12fb285e4e95"
+    },
+    {
+      "path": "paper/scripts/test_evaluation_scope.py",
+      "sha256": "eec0a0658609295b3c5467d8d8f3aa730177723f6c9990c74b29022e4fbce9f9"
+    },
+    {
+      "path": "paper/scripts/test_new_snapshot_renderers.py",
+      "sha256": "4fb4d0e86db10b21b8122ee77c1f5bac098fba0292add2519074298f9b147c36"
+    },
+    {
+      "path": "paper/scripts/test_render_builtin_manuscript_statistics.py",
+      "sha256": "58d10567618ea6670a7663cb278a0c72acae816289785ba434f5f839bf367faf"
+    },
+    {
+      "path": "paper/sections/abstract.tex",
+      "sha256": "c68bb1c6b728a66e3ee9d3c04b6a575fbb6b237bfb65faa2651b2ecf8e5f2128"
+    },
+    {
+      "path": "paper/sections/background.tex",
+      "sha256": "6c5e4db15d55a684e380457798834f387a87d45388f1f9d3a942fc523caa7939"
+    },
+    {
+      "path": "paper/sections/case-study.tex",
+      "sha256": "dd3a202cc111c5a1e7a20dbb1154f630a552c73a773184c65c4fb649e7798600"
+    },
+    {
+      "path": "paper/sections/conclusion.tex",
+      "sha256": "dc430580431ed72309442a54f343093cf4cd5d2c3e69c166d31698c10d8b83b6"
+    },
+    {
+      "path": "paper/sections/discussion.tex",
+      "sha256": "3fc68773fee24db4ece7aab7deec68a65483e2d1be9ea155ae276ef81cb819c3"
+    },
+    {
+      "path": "paper/sections/introduction.tex",
+      "sha256": "82e217e979bdb4b4063fce96eb7d0c0931618e09c2f3510644364e305a3162cd"
+    },
+    {
+      "path": "paper/sections/pipeline.tex",
+      "sha256": "92d817616167a5e66c7b4ed7a6b3119a510bbdb3c90af9c06a5e1362cbf92aea"
+    },
+    {
+      "path": "paper/sections/related-work.tex",
+      "sha256": "c200ff28dfdb5bd4da3f0ad9713308ce130ee6b2596cb4e862f71a098d07339b"
+    },
+    {
+      "path": "paper/sections/validation.tex",
+      "sha256": "5bbeed966867b83b4795a4d864f1f09451f29ec66dde10744360db65ee65fd49"
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/code/finish_publication.py",
+      "sha256": "fdd3fdf88fdc0a365c4acb268124181e39d147479d29b5dd63776dc398e04522"
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/validation-approved.json",
+      "sha256": "236feb7ade63b4de888bb56624f4454658e07bc9233809bb2729fb3982ca5403"
+    }
+  ],
+  "protected_pdfs": [
+    {
+      "path": "paper/build/main.pdf",
+      "sha256": "e778d041b877ec7963f58949b35a655d43f41f7c0570157db4323d5cf1c45654"
+    },
+    {
+      "path": "paper/evidence/2026-12-15-builtin-rule-contract-review/baseline/pdf/main.pdf",
+      "sha256": "02e1ae5e43cbae56f5e3434f39c1ff26dfa551676a5157a73b3e03432a5addba"
+    }
+  ]
+}

@@ -28,6 +28,9 @@ P4 명세 검증 논문의 측정 결과와 측정 환경을 모아 두는 브�
 | 12 | 합류성 재측정 (extern 제외 491정의 / 390 slice) | 12/13 23:38 – 12/14 22:49 | 원 | 634eece0 (`7b449bc4`) | complete 390/390 (YES 31, MAYBE 92, TIMEOUT 264, RL 3; 경고 0) | runs/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered | 원 서버 sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered |
 | 13 | 종료성 32 GiB 기준 미확정 14건 단독 재측정 | 12/14 22:49 – 12/15 02:57 | 원 | 2b913d6c (`146fa693`) | complete 14/14 (YES 1, MAYBE 1, TIMEOUT 7, RL 5; ERROR 4→0) | runs/termination-32g-reruns | 원 서버 sweeps/termination-32g-reruns/run-20261214-224926 |
 | 14 | 원본 명세 종료성 감사 런처 (856정의, 에이전트 검토) | 12/14 23:50 – 12/15 00:15 | 원 | - | complete 856/856 (논문 근거 아카이브는 `new-rewrite-paper`의 `paper/evidence/2026-12-14-source-termination-audit`) | runs/source-termination-audit-20261214 | 원 서버 sweeps/source-termination-audit-20261214 |
+| 15 | Builtin 규칙 보강 종료성 재측정 (변경 72정의 × 6도구) | 12/15 15:55 – 12/16 18:21 | 원 | `db6aa40c` (`eefbd845`) | complete 432/432 (원 상태 YES 96, MAYBE 80, TIMEOUT 238, RL 18; `$write_bits_from_value` 최선 판정 YES→MAYBE) | runs/builtin-rules-20261215/termination | 원 서버 sweeps/builtin-rules-20261215/termination (1.2 GiB) |
+| 16 | Builtin 규칙 보강 합류성 재측정 (변경 72정의 / 40 slice) | 12/16 18:21 – 12/16 20:51 | 원 | `db6aa40c` (`eefbd845`) | complete 40/40 (YES 10, MAYBE 5, TIMEOUT 25; 7정의 MAYBE→YES) | runs/builtin-rules-20261215/confluence | 원 서버 sweeps/builtin-rules-20261215/confluence (48 MiB) |
+| 17 | Builtin 규칙 보강 실행 일치 (P4 코퍼스 1568) | 12/17 09:35 – 12/17 10:09 | 원 | `db6aa40c` (`eefbd845`) | 1239/1239 MATCH, 297/297 STUCK, 미해결 32 (#4와 전 프로그램 일치) | runs/validation-builtin-rules-20261217 | 원 서버 sweeps/validation-builtin-rules-20261217 (29 MiB; `bin/` 제외 전부 보관) |
 
 `…`는 paper/data/remeasure-69145b19다.
 
@@ -38,6 +41,7 @@ P4 명세 검증 논문의 측정 결과와 측정 환경을 모아 두는 브�
 - 논문(`new-rewrite-paper` `paper/data/evaluation-2026-12-15`)의 평가 모집단(extern 미지원 151정의 + 빈 관계 1정의 제외 = **868정의**) 숫자는 다음 조합으로 만든다:
   - 종료성: #1의 미변경 정의 + #8·#9의 69145b19 변경 정의 + #13의 32 GiB 단독 재측정 14건 (작업당 peak RSS ≥ 32 GiB는 `MEMORY_LIMIT`).
   - 합류성: #12의 390작업(491정의) + 입력이 바뀌지 않은 #2의 범위 내 376작업(377정의) (`runs/confluence-matching-fix/README.md`).
+- 최신 논문 스냅샷(`new-rewrite-paper` `paper/data/evaluation-2026-12-15-builtin-rules`)은 위 868정의 스냅샷에서 `db6aa40c`로 입력이 바뀐 72정의(432 종료성 작업, 40 CRC 그룹)를 #15·#16으로 교체하고 나머지 796정의는 그대로 재사용한다.
 
 ## 그 밖의 기록
 - paper/data/confluence-2026-12-07-204454: 12/05 정규화 재시도 합류성 측정의 진행 중 스냅샷(228/828)이다.

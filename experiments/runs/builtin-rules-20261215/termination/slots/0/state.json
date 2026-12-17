@@ -1,0 +1,43 @@
+{
+  "slot": 0,
+  "cpus": [
+    0,
+    1,
+    16,
+    17
+  ],
+  "pid": 3294725,
+  "start_ticks": "388503544",
+  "tool": "aprove",
+  "index": 54,
+  "symbol": "$select_action",
+  "job_id": "attempt-1797412859800466072-54",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-16T18:20:59+09:00",
+  "updated_at": "2026-12-16T18:21:04+09:00",
+  "cli_pid": 3294726,
+  "peak_rss_bytes": 1179000832,
+  "elapsed_seconds": 4.047836150974035,
+  "last_result": {
+    "symbol": "$select_action",
+    "tool": "aprove",
+    "verdict": "YES",
+    "stats": "eqs=103 rules=145 u=42 vars=61 owise=0",
+    "seconds": 2.649,
+    "detail": "",
+    "wall_seconds": 5.055337835103273,
+    "peak_rss_bytes": 1179000832,
+    "started_at": "2026-12-16T18:20:59+09:00",
+    "finished_at": "2026-12-16T18:21:04+09:00",
+    "exit_code": 0,
+    "attempt": "tools/aprove/jobs/0054/attempt-1797412859800466072",
+    "slot": 0,
+    "cpus": [
+      0,
+      1,
+      16,
+      17
+    ]
+  }
+}

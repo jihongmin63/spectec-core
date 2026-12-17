@@ -1,0 +1,43 @@
+{
+  "slot": 4,
+  "cpus": [
+    10,
+    11,
+    26,
+    27
+  ],
+  "pid": 3116534,
+  "start_ticks": "386470217",
+  "tool": "nattpp",
+  "index": 65,
+  "symbol": "$update_object_qualified_e",
+  "job_id": "attempt-1797392526526601244-65",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-16T12:42:06+09:00",
+  "updated_at": "2026-12-16T12:42:14+09:00",
+  "cli_pid": 3116536,
+  "peak_rss_bytes": 519712768,
+  "elapsed_seconds": 7.059333839919418,
+  "last_result": {
+    "symbol": "$update_object_qualified_e",
+    "tool": "nattpp",
+    "verdict": "YES",
+    "stats": "eqs=1978 rules=1985 u=7 vars=38 owise=0",
+    "seconds": 6.033,
+    "detail": "",
+    "wall_seconds": 8.066779690328985,
+    "peak_rss_bytes": 519712768,
+    "started_at": "2026-12-16T12:42:06+09:00",
+    "finished_at": "2026-12-16T12:42:14+09:00",
+    "exit_code": 0,
+    "attempt": "tools/nattpp/jobs/0065/attempt-1797392526526601244",
+    "slot": 4,
+    "cpus": [
+      10,
+      11,
+      26,
+      27
+    ]
+  }
+}

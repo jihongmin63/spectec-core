@@ -1,0 +1,43 @@
+{
+  "slot": 1,
+  "cpus": [
+    2,
+    3,
+    18,
+    19
+  ],
+  "pid": 3103086,
+  "start_ticks": "386295076",
+  "tool": "muterm",
+  "index": 71,
+  "symbol": "$eBPF_setup_parse_callee",
+  "job_id": "attempt-1797390775124337052-71",
+  "state": "finished",
+  "rss_bytes": 0,
+  "started_at": "2026-12-16T12:12:55+09:00",
+  "updated_at": "2026-12-16T12:42:57+09:00",
+  "cli_pid": 3103087,
+  "peak_rss_bytes": 355999744,
+  "elapsed_seconds": 1801.0862456392497,
+  "last_result": {
+    "symbol": "$eBPF_setup_parse_callee",
+    "tool": "muterm",
+    "verdict": "TIMEOUT",
+    "stats": "eqs=3028 rules=3314 u=286 vars=203 owise=0",
+    "seconds": 1800.003,
+    "detail": "",
+    "wall_seconds": 1802.0929138232023,
+    "peak_rss_bytes": 355999744,
+    "started_at": "2026-12-16T12:12:55+09:00",
+    "finished_at": "2026-12-16T12:42:57+09:00",
+    "exit_code": 1,
+    "attempt": "tools/muterm/jobs/0071/attempt-1797390775124337052",
+    "slot": 1,
+    "cpus": [
+      2,
+      3,
+      18,
+      19
+    ]
+  }
+}

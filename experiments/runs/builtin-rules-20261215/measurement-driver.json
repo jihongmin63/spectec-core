@@ -1,0 +1,35 @@
+{
+  "state": "complete",
+  "started_at": "2026-12-15T06:55:50.848249+00:00",
+  "runs": [
+    {
+      "mode": "termination",
+      "command": [
+        "/usr/bin/python3",
+        "/root/spectec-core/sweeps/builtin-rules-20261215/termination/code/termination_full.py",
+        "/root/spectec-core/sweeps/builtin-rules-20261215/termination"
+      ],
+      "started_at": "2026-12-15T06:55:50.848403+00:00",
+      "state": "complete",
+      "returncode": 0,
+      "finished_at": "2026-12-16T09:21:05.801024+00:00",
+      "completed": 432,
+      "total": 432
+    },
+    {
+      "mode": "confluence",
+      "command": [
+        "/usr/bin/python3",
+        "/root/spectec-core/sweeps/builtin-rules-20261215/confluence/code/termination_full.py",
+        "/root/spectec-core/sweeps/builtin-rules-20261215/confluence"
+      ],
+      "started_at": "2026-12-16T09:21:05.801291+00:00",
+      "state": "complete",
+      "returncode": 0,
+      "finished_at": "2026-12-16T11:51:32.926990+00:00",
+      "completed": 40,
+      "total": 40
+    }
+  ],
+  "finished_at": "2026-12-16T11:51:32.927209+00:00"
+}

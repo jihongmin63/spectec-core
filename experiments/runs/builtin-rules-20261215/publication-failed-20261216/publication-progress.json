@@ -1,0 +1,22 @@
+{
+  "state": "failed",
+  "started_at": "2026-12-15T06:58:46.258733+00:00",
+  "commands": [
+    {
+      "name": "assemble",
+      "command": [
+        "/usr/bin/python3",
+        "paper/scripts/assemble_builtin_evaluation.py"
+      ],
+      "cwd": "/root/spectec-core",
+      "started_at": "2026-12-16T11:51:47.027766+00:00",
+      "log": "paper/evidence/2026-12-15-builtin-rule-contract-review/publication/assemble.log",
+      "exit_code": 1,
+      "finished_at": "2026-12-16T11:51:47.290406+00:00",
+      "log_sha256": "83a70c26c88e19910155512840c801b6760497cd136388cd47397f882ca5a849"
+    }
+  ],
+  "updated_at": "2026-12-16T11:51:47.290747+00:00",
+  "error": "RuntimeError('assemble failed; see /root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/publication/assemble.log')",
+  "finished_at": "2026-12-16T11:51:47.290741+00:00"
+}

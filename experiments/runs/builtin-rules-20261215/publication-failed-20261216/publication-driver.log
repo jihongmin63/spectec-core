@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/finish_publication.py", line 72, in main
+    command('assemble', [sys.executable, 'paper/scripts/assemble_builtin_evaluation.py'])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/finish_publication.py", line 50, in command
+    raise RuntimeError(f'{name} failed; see {log_path}')
+RuntimeError: assemble failed; see /root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/publication/assemble.log

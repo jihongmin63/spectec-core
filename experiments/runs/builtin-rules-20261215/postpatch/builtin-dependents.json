@@ -1,0 +1,77 @@
+{
+  "sum_int": [],
+  "max_int": [],
+  "min_int": [],
+  "text_to_int": [],
+  "split_text": [],
+  "sort_": [
+    "$select_action"
+  ],
+  "bits_to_int_unsigned": [
+    "$write_value_field_from_bits_prime",
+    "$write_value_fields_from_bits_prime",
+    "$write_value_from_bits_prime",
+    "$write_values_from_bits_prime",
+    "$write_value_from_bits"
+  ],
+  "bits_to_int_signed": [
+    "$write_value_field_from_bits_prime",
+    "$write_value_fields_from_bits_prime",
+    "$write_value_from_bits_prime",
+    "$write_values_from_bits_prime",
+    "$write_value_from_bits"
+  ],
+  "int_to_bits_unsigned": [
+    "$write_bits_from_value"
+  ],
+  "int_to_bits_signed": [
+    "$write_bits_from_value"
+  ],
+  "bitacc_replace": [
+    "Lvalue_write",
+    "Copy_out_argument",
+    "Copy_out_inner",
+    "Copy_out",
+    "$bitacc_range_replace_op",
+    "$bitacc_offset_replace_op"
+  ],
+  "init_objectState": [
+    "Argument_inst",
+    "BlockElementStmtList_inst",
+    "BlockElementStmt_inst",
+    "Block_inst",
+    "Constructor_call",
+    "ControlLocalDecl_inst",
+    "ControlLocalDecls_inst",
+    "Copy_in_arg_inst",
+    "Copy_in_arg_inst_default",
+    "Copy_in_inst",
+    "Copy_in_inst_default",
+    "DirectApplicationStmt_inst",
+    "Expr_inst",
+    "Exprs_inst",
+    "InstDecl_inst",
+    "ObjectDecl_inst",
+    "ObjectDecls_inst",
+    "ParserBlockElementStmtList_inst",
+    "ParserBlockElementStmt_inst",
+    "ParserBlock_inst",
+    "ParserLocalDecl_inst",
+    "ParserLocalDecls_inst",
+    "ParserState_inst",
+    "ParserStates_inst",
+    "ParserStmt_inst",
+    "Stmt_inst",
+    "SwitchCase_inst",
+    "SwitchCases_inst",
+    "TableProperties_inst",
+    "TableProperty_inst",
+    "Extern_init",
+    "EBPF_init_packet_in",
+    "Decl_inst",
+    "Decls_inst"
+  ],
+  "init_archState": [],
+  "eval_extern_function_call": [],
+  "eval_extern_method_call": []
+}
