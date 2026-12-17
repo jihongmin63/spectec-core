@@ -1,0 +1,24 @@
+CONFIG	mode=IL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs [
+    None custom_const largest_priority_wins = true ;,
+    None custom_const largest_priority_wins = false ;
+  ]
+}
+INPUT	1	[]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+CLAUSE_ENTER	1
+CLAUSE_EXIT	1	false
+CLAUSE_ENTER	2
+CLAUSE_EXIT	2	false
+CLAUSE_ENTER	3
+CLAUSE_EXIT	3	false
+FUNCTION_RESULT	default None ( [] )
+RESULT	RETURNED	
+INPUT_CHECKS	1

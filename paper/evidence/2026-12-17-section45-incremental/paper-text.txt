@@ -1,0 +1,1217 @@
+1    Automated Metatheory Verification of SpecTec Specifications
+2
+3
+     via Term Rewriting Systems
+4
+     ANONYMOUS AUTHOR(S)
+5
+6    Mechanized language specifications reduce ambiguity in language definitions but do not by themselves
+7    establish metatheoretic properties. We investigate how far existing termination and confluence checkers can
+8    support this verification. We translate functions and relations in SpecTecX’s algorithmic language (AL) into
+9    conditional term rewriting systems (CTRSs). The translation produces CTRSs for confluence checking and
+10
+     term rewriting systems for termination checking. We measure verification coverage across time budgets on
+     the P4 specification and investigate unresolved cases for specification defects. We also compare the CTRS for
+11
+     execution validation with the SpecTecX interpreter on P4 programs to validate the core translation.
+12
+13   1   Introduction
+14
+     Mechanized language specifications, such as those written in SpecTec, reduce ambiguity in language
+15
+     definitions by expressing syntax and semantics in a formal notation [30]. When natural-language
+16
+     documents, implementations, and tests are maintained separately, they can disagree about the
+17
+     behavior prescribed by a language definition. SpecTec supports documents and execution through
+18
+     a common notation based on Backus–Naur form and inference rules. Applications of this notation
+19
+     include the WebAssembly specification [30] and the P4 specification [14]. Wasm-SpecTec animates
+20
+     declarative reduction rules into an algorithmic representation, while P4-SpecTec uses algorith-
+21
+     mic inference rules with explicit inputs, outputs, and ordered premises. These representations
+22
+     allow concrete programs to be run according to the rules of the language definition, making the
+23
+     specification itself executable.
+24
+        However, mechanization alone does not establish a specification’s metatheoretic properties.
+25
+     The properties of interest are termination, requiring all computations to finish, including premise
+26
+     evaluation, and determinism, requiring successful computations on the same inputs to agree on their
+27
+     outputs. Interpreter executions and tests observe computations only for selected inputs, leaving the
+28
+     behavior of the specification on other inputs unchecked. Establishing these properties with a proof
+29
+     assistant requires proofs of the obligations associated with each definition [13]. Changes to the
+30
+     definitions can require corresponding proofs to be revised, adding proof maintenance to the work
+31
+     of maintaining the specification. This motivates automatic analysis that can establish properties
+32
+     without requiring the specification author to supply a separate proof for each definition.
+33
+        Existing checkers for term rewriting systems analyze termination and confluence [5, 7, 29].
+34
+     They search for proofs about a supplied term rewriting system without requiring users to direct
+     a proof for each of its definitions. A MAYBE or TIMEOUT verdict leaves the property unproved
+35
+36
+     within the time limit and does not establish a specification bug. Reusing these checkers avoids the
+37
+     substantial work of designing proof procedures and implementing dedicated checkers for executable
+38
+     language specifications. Term rewriting systems already serve as a representation for executable
+39
+     language definitions in ASF+SDF [27], rewriting-logic semantics [18], and K [21]. Applying these
+40
+     checkers to SpecTecX requires a translation: they accept term rewriting systems, whereas SpecTecX
+41
+     specifications consist of functions and relations with premises.
+42
+        We translate functions and relations in SpecTecX’s algorithmic language (AL) into conditional
+43
+     term rewriting systems (CTRSs) to make these tools applicable. AL’s explicit relation input and
+44
+     output positions, variable bindings, and iteration inputs and outputs supply the information needed
+45
+     to translate each function clause or relation rule into a conditional rule with inputs on the left,
+46
+     outputs on the right, and premises as conditions. The CTRS for confluence checking includes guards
+47
+     over preceding clauses’ patterns and premises. These guards allow the Church-Rosser Checker
+48
+49
+     2                                                                                              Anon.
+
+
+50   (CRC) in the Maude Formal Environment (MFE) to examine overlaps under the conditions that
+51   enable otherwise clauses. The term rewriting system (TRS) for termination checking exposes
+52   condition evaluation as unconditional rewrite steps through unraveling and sort erasure. It provides
+53   a common input to AProVE, NaTT, NaTT++, Mint, MU-TERM, and NTI. The verdicts concern
+54   the generated systems. Transferring TRS termination to CTRS operational termination requires a
+55   simulation of condition evaluation that remains unproved for normalized rules. Differential tests
+56   compare success and returned values between the CTRS for execution validation and the SpecTecX
+57   interpreter on the same P4 programs. They provide evidence about tested executions without
+58   establishing a general semantic correspondence with AL.
+59      Using the P4 specification as a case study [14], we examine how far these checkers can verify
+60   termination and confluence of the generated systems. P4 provides a large, real-world specification
+61   from P4-SpecTec whose programs can be run with the SpecTecX interpreter. We analyze the
+62   functions and relations within the evaluation scope defined in Section 4.1 with a thirty-minute
+63   limit per problem and checker. Each definition is analyzed with its transitive dependencies. We
+64   report verification coverage as the proportion of functions and relations whose generated systems
+65   are verified within each time budget, separately for functions and relations and, for termination,
+66   both per checker and for the union of their successes. We report CRC success separately from
+67   global confluence because the latter also requires operational termination and CRC’s other side
+68   conditions [6]. We inspect definitions with a MAYBE result and no termination proof for specification
+69   defects. The diagnosed defect frequencies do not characterize all unverified definitions.
+70      Our contributions are:
+71        • We provide a translation from AL to CTRSs for analysis with existing termination and
+72           confluence tools.
+73        • We measure termination and confluence verification coverage for the P4 specification and
+74           investigate specification bugs revealed by the analysis.
+75
+76   2     Specifications and Metatheoretic Properties
+77   2.1    From SpecTec to SpecTecX
+78
+     SpecTec is a toolchain that provides a domain-specific language for writing formal language
+79
+     specifications. The language expresses syntax using Backus–Naur form and semantics using infer-
+80
+     ence rules and auxiliary functions. The toolchain generates specification documents and supports
+81
+     execution from the same source. It has been used to specify WebAssembly [30] and P4 [14].
+82
+        Figure 1 illustrates this notation with an excerpt from impty, the small imperative language used
+     in Section 3.2. The syntax declarations define types and expressions. The relation declaration
+83
+
+     specifies the form of the typing relation. Each rule declaration defines an inference rule for that
+84
+
+     relation. The addition rule assigns INT to a sum when both operands have that type. The source
+85
+
+     places the conclusion first and introduces each premise with --. Premises can invoke a relation or
+86
+
+     test an expression with if. Auxiliary functions are declared with dec and defined by def clauses.
+87
+88
+     The environment lookup in Section 3.2 is one such function.
+89
+        We use SpecTecX as the frontend for CTRS translation [25]. SpecTecX derives from P4-SpecTec
+90
+     and executes premises in order [14]. Both functions and relations compute outputs from inputs
+91
+     under this execution model. Input hints specify a relation’s input positions. The hint in Figure 1
+     designates the environment and expression as inputs and the type as output. An otherwise clause
+92
+93
+     is tried only if all ordinary clauses fail. Elaboration and algorithmization produce AL with explicit
+94
+     bindings and iteration inputs and outputs. Our translator consumes AL and its interpreter provides
+95
+     reference executions for validation.
+96
+97
+98
+      Automated Metatheory Verification of SpecTec Specifications                                                3
+
+
+99          syntax type = INT | BOOL
+100
+            syntax expr = ... | expr '+' expr
+            var e : expr
+101
+
+            relation Check_expr:
+102
+103
+              tenv |- expr : type
+104           hint(input %0 %1)
+105
+106         rule Check_expr/add:
+107           tenv |- e_l '+' e_r : INT
+108           -- Check_expr: tenv |- e_l : INT
+109           -- Check_expr: tenv |- e_r : INT
+110
+      Fig. 1. Expression typing in impty’s SpecTec specification. The expression grammar is abbreviated and the
+111
+      environment declaration is omitted.
+112
+113
+114   2.2   Properties of Executable Specifications
+115   We study termination and determinism as requirements for specification computations that are
+116   intended to finish with at most one result. The environment lookup in Section 3.2 illustrates these
+117   requirements. The search should finish whether or not the queried identifier occurs in the finite
+118   environment. Computations on the same environment and identifier should agree on the type
+119   found or on its absence.
+120      Termination requires every computation in the stated input domain to finish. Each recursive
+121   lookup call searches the tail of the environment. The number of remaining bindings decreases until
+122   the search finds a matching identifier or reaches the empty environment. Termination also includes
+123   premise evaluation and recursive calls in failed rule attempts. An execution relation that represents
+124   a nonterminating program need not satisfy this requirement.
+125      Determinism requires all successful computations on the same inputs to return the same outputs.
+126   For lookup this excludes returning different types for the same identifier in the same environment.
+127   It also excludes reporting both a matching type and its absence for that input. Determinism does not
+128   require a computation to succeed. A computation that rejects its input therefore does not violate
+129   this property.
+130
+131   2.3   Checking Properties through Term Rewriting Systems
+132   Building dedicated metatheory checkers requires substantial work on proof procedures and their
+133   implementation. Termination analysis needs arguments that exclude infinite computation. Deter-
+134   minism analysis must establish that overlapping rules cannot produce conflicting results. Reuse
+135   replaces these proof procedures with translation to an existing analysis formalism.
+136      Term rewriting systems provide an established representation for executable language specifica-
+137   tions [4, 9, 17, 18, 21, 27]. A CTRS consists of conditional rules ℓ → 𝑟 | 𝑠 1 = 𝑝 1, . . . , 𝑠𝑘 = 𝑝𝑘 . Under
+138   the matching conditions used in Section 3.2, applying a rule matches ℓ and sequentially evaluates
+139   each 𝑠𝑖 to an instance of 𝑝𝑖 , extending variable bindings before replacing the matched term with 𝑟 .
+140   A TRS has no conditions, and an order-sorted system restricts variables, operator arguments, and
+141   results to declared sorts and their subsorts.
+142      Operational termination and confluence are properties of term rewriting systems that correspond
+143   to our requirements, and existing checkers can analyze both [5, 7]. Operational termination includes
+144   condition evaluation [15]: with distinct constants, a → b | a = c has an empty rewrite relation but
+145   repeats condition evaluation indefinitely. Confluence requires that 𝑡 →∗ 𝑢 and 𝑡 →∗ 𝑣 admit 𝑤
+146
+147
+      4                                                                                                                            Anon.
+
+
+148   with 𝑢 →∗ 𝑤 and 𝑣 →∗ 𝑤. Translated values are constructor normal forms, so confluence makes
+149   values reached from the same call coincide. Section 5 addresses correspondence with AL. The
+150   Church–Rosser Checker (CRC) in the Maude Formal Environment (MFE) checks confluence subject
+151   to side conditions that include operational termination [5, 6]. Termination checkers such as AProVE
+152   and NaTT analyze TRS termination [7, 29]. Section 3.3 describes how we prepare their input.
+153
+154   3      Translating AL into Term Rewriting Systems
+155   3.1       Translation Overview
+156
+      A shared translation pipeline converts SpecTecX’s AL into term rewriting systems for static
+157
+      analysis and execution validation as shown in Figure 2. The CTRS used to construct the inputs
+158
+      for static analysis represents scalar values as constructor terms and defines scalar operations by
+159
+      rewrite rules. Adaptation produces a CTRS for confluence checking in Maude format and a TRS
+160
+      for termination checking in the Termination Problem Data Base (TPDB) format. The CTRS for
+161
+      execution validation uses the same specialization and clause translation with Maude’s built-in
+162
+      scalars and skips analysis adaptation. Sections 3.2 and 3.3 detail core translation and analysis
+163
+      adaptation, respectively. Section 4.2 compares the CTRS for execution validation with the SpecTecX
+164
+      interpreter on whole P4 programs.
+165
+166
+                          Translation                                                 Static analysis
+167                                                                                  per function or relation
+
+168
+                                                                 CTRS for                  Confluence
+                                                                                                                             Confluence
+169                                                             confluence                  checker
+                                                                                                                              verdicts
+           SpecTecX                                            Maude module                 MFE CRC
+170                                         Analysis
+          specification   Translation
+171                                        adaptation
+               AL                                                 TRS for                 Termination
+                                                                                                                             Termination
+172                                                             termination                checkers
+                                                                                       AProVE, NaTT, . . .
+                                                                                                                               verdicts
+                                                                  TPDB file
+173
+174
+175                                                                                   Execution validation (whole systems)
+                                   native Maude scalars
+176                               no analysis adaptation         CTRS for
+                                                                                       Rewriting engine
+                                                                 execution                    Maude
+177
+                                                               Maude module
+178                                                                                                              Compare     Agreement
+                                                                                                                  results     verdicts
+179                                                                                         Reference
+                                                                                           interpreter
+180                                                                                         SpecTecX
+181
+182       Test inputs                         same test inputs for every execution
+183       P4 programs
+
+184
+185   Fig. 2. Translation, static analysis, and execution validation. Dashed panels group phases, amber boxes mark
+186   inputs, blue boxes generated systems, double borders existing tools, and teal boxes results.
+187
+188
+189
+      3.2       Core Translation from AL to a CTRS
+190   The first two stages in Figure 3 translate AL into a CTRS. Specialization first removes function and
+191   type parameters. Term and rule generation then represents values as constructor terms and clauses
+192   as conditional rewrite rules.
+193
+194
+195
+196
+      Automated Metatheory Verification of SpecTec Specifications                                                                            5
+
+
+197                            § 3.2   AL to CTRS
+198
+199                             1. Specialize arguments                                   2. Generate terms and rules
+             AL                                                      First-order
+200      specification                                                                                                          CTRS
+                                           (2)                           AL                         (3), (4)
+201
+202
+203
+204
+             § 3.3   Preparation for analysis
+205
+206
+             3. Normalize & reflect       Normalized      4. Slice & recover sorts    CTRS for     5. Unravel & erase sorts     TRS for
+207
+                         (5)                CTRS                    (6)              confluence                (7)            termination
+208
+209
+210
+211   Fig. 3. The five translation stages followed by the lookup example. Parenthesized numbers refer to equations.
+212
+213
+        We follow impty’s environment lookup through all five stages. The function returns the type
+214
+      associated with the first matching identifier:
+215
+216
+                                     lookup( [], 𝑥) = None,
+217                                     lookup((𝑘, 𝑡) :: Γ, 𝑥) = Some(𝑡)                     if 𝑘 = 𝑥,                                      (1)
+218                                     lookup((𝑘, 𝑡) :: Γ, 𝑥) = lookup(Γ, 𝑥)                otherwise.
+219
+      For distinct identifiers 𝑎 and 𝑏 the call lookup( [(𝑎, INT), (𝑏, BOOL)], 𝑏) returns Some(BOOL). We
+220
+      abbreviate generated names and identifier constructors. The displayed list tail Γ also abbreviates
+221
+      impty’s iterated tail pattern and its generated list helpers.
+222
+        The first stage specializes each call’s function and type arguments. It creates a dedicated definition
+223
+      for the concrete arguments and redirects the call to that definition. For our example the type
+224
+      arguments are identifiers and types:
+225
+226                            lookup⟨id, type⟩(Γ, 𝑥) ↦−→ lookupid,type (Γ, 𝑥),
+                                                                                                            (2)
+227                                      lookupid,type : map⟨id, type⟩ × id → type?.
+228
+      The type parameters are fixed in the definition’s name and source type. Its two runtime arguments
+229
+      remain the environment and identifier. We write lookup for this specialized symbol below.
+230
+         The second stage represents source values as first-order constructor terms. Each source con-
+231
+      structor becomes a symbol applied to its translated components:
+232
+233
+                                 [] ↦−→ nil,     (𝑘, 𝑡) :: Γ ↦−→ cons(pair(𝑘, 𝑡), Γ),
+234                                     None ↦−→ none,             Some(𝑡) ↦−→ some(𝑡),                                                     (3)
+235                                       INT ↦−→ intTy,              BOOL ↦−→ boolTy.
+236
+      Scalar values also use constructors with rewrite rules for their operations.
+237
+        Each function or input-moded relation becomes an operator whose arguments are its inputs and
+238
+      whose result encodes its outputs. A single output is returned directly. Multiple outputs form a tuple
+239
+      and an output-free relation returns true on success. The lookup operator takes an environment
+240
+      and an identifier and returns an optional type.
+241
+242
+243
+244
+245
+      6                                                                                                Anon.
+
+
+246     Each source clause becomes a conditional rewrite rule over these symbols. Input patterns form
+247   the left-hand side and the result forms the right-hand side. Premises become conditions:
+248                                     lookup(nil, 𝑥) → none,
+249
+                        lookup(cons(pair(𝑘, 𝑡), Γ), 𝑥) → some(𝑡)            | 𝑘 = 𝑥,                      (4)
+250
+251                     lookup(cons(pair(𝑘, 𝑡), Γ), 𝑥) → lookup(Γ, 𝑥)      [otherwise].
+252   The equality 𝑘 = 𝑥 compares variables bound by the input pattern. The fallback annotation remains
+253   until the third stage replaces it with an explicit guard.
+254      Conditions make premise evaluation and variable binding explicit. A let premise evaluates an
+255   expression and matches its result against the target pattern. A Boolean guard requires its expression
+256   to evaluate to true. Conditions are oriented and scheduled so that each evaluated expression uses
+257   variables bound by the rule’s input pattern or earlier conditions.
+258      Rule generation extends the signature for AL features that require additional computations. Iter-
+259   ations introduce recursive helper symbols. Fresh-name generation adds an explicit state argument
+260   and returns the result with the updated state. This state transformation also applies to transitive
+261   callers.
+262      The translation does not define the behavior of architecture-provided extern operations. Calls to
+263   these operations become symbols without defining rewrite rules. The dynamic extern relations
+264   retain the rules that invoke these operations. The compile-time extern relation has no source rules
+265   and therefore produces no rewrite rules. Definitions that depend on these operations are excluded
+266   from property checking as described in Section 4.1.
+267
+268   3.3   Adapting the CTRS for Static Analysis
+269   The remaining three stages in Figure 3 prepare the generated rules for confluence and termination
+270   checking. Normalization and fallback reflection first simplify the rules and make clause applicability
+271   explicit. Slicing and sort recovery produce the CTRS for confluence checking for each definition.
+272   Unraveling and sort erasure produce the TRS for termination checking.
+273      The third stage normalizes rule heads and conditions. It folds eligible constructor-pattern bindings
+274   into rule heads and inlines intermediate bindings. Evaluation guards test whether an inlined call
+275   reduces beyond a defined function head. The displayed lookup rules already expose their constructor
+276   patterns and contain no intermediate output bindings so this normalization leaves them unchanged.
+277      Fallback reflection replaces the otherwise annotation with a condition excluding the preced-
+278   ing clauses. On a nonempty constructor list the successful and recursive lookup clauses have
+279   complementary guards. Writing the identifier comparison as eq gives
+280
+                       lookup(cons(pair(𝑘, 𝑡), Γ), 𝑥) → some(𝑡)            | eq(𝑘, 𝑥) = true,
+281                                                                                                        (5)
+282
+                       lookup(cons(pair(𝑘, 𝑡), Γ), 𝑥) → lookup(Γ, 𝑥) | eq(𝑘, 𝑥) = false.
+283   The empty-list rule remains lookup(nil, 𝑥) → none. For our input eq(𝑎, 𝑏) reduces to false and
+284   permits the recursive call on the remaining entry for 𝑏. The next comparison eq(𝑏, 𝑏) reduces to
+285   true and selects some(boolTy).
+286      Reflection extends the signature with predicates needed to evaluate the guards. The displayed
+287   guards use eq to compare identifiers and return true or false. More complex guards can require
+288   additional predicate and projection symbols. Their rules are added when needed. Reflection trans-
+289   lates supported pattern, equality, relation and iteration premises into such predicates. Unsupported
+290   fallbacks are reported and retain their annotations.
+291      The fourth stage retains the lookup rules and their transitive dependencies. Dependency traversal
+292   follows symbols in conditions and right-hand sides. The resulting slice includes the comparison
+293
+294
+      Automated Metatheory Verification of SpecTec Specifications                                          7
+
+
+295   rules required by Equation 5. Definitions unreachable from lookup are omitted. The retained
+296   signature includes the symbols in these rules and the sort declarations needed to type them.
+297      Sort recovery assigns argument and result sorts to the retained symbols. It uses the specialized
+298   AL declarations and the full set of rules after normalization and reflection before restricting the
+299   declarations to the slice. For lookup the recovered signature is
+300
+                                                lookup : List × Id → Opt.                                 (6)
+301
+302   Different source list types share List and different option types share Opt. Thus the specialized
+303   source result type type? becomes Opt. MFE’s CRC receives the rules with this order-sorted signature.
+304      The fifth stage removes conditions and sort restrictions for termination checking. It first converts
+305   eligible evaluation guards into binding conditions with fresh variables without undoing other
+306   inlining. Unraveling then replaces each condition with an auxiliary rule chain [16]. For the reflected
+307   fallback in Equation 5 the chain is
+308                          lookup(cons(pair(𝑘, 𝑡), Γ), 𝑥) → 𝑢 (eq(𝑘, 𝑥), 𝑘, 𝑡, Γ, 𝑥),
+                                                                                                          (7)
+309                                       𝑢 (false, 𝑘, 𝑡, Γ, 𝑥) → lookup(Γ, 𝑥).
+310
+311
+      The recursive step becomes available when the comparison reduces to false. Each conditional
+312
+      rule receives its own auxiliary symbols. Unconditional rules such as the empty-list clause remain
+313
+      unchanged.
+314
+         Unraveling extends the signature with auxiliary symbols such as 𝑢 that carry condition results
+315
+      and the variables bound so far. For a rule with several conditions these symbols form a chain that
+316
+      evaluates the conditions in order. In our example eq(𝑎, 𝑏) reduces to false and the second rule
+317
+      continues the search at the binding for 𝑏. The next comparison succeeds and produces some(boolTy).
+318
+         Sort erasure removes the argument and result sorts used for confluence checking. The terms
+319
+      keep their symbols and arguments but the exported TRS has no sort restrictions on lookup calls or
+320
+      the auxiliary rules. It also drops residual fallback annotations that reflection could not replace with
+321
+      explicit guards.
+322
+         This example illustrates the translation but does not establish proof transfer for arbitrary AL def-
+323
+      initions. Sort erasure and removal of residual fallback annotations can admit additional reductions.
+324
+      Inlined function calls in condition patterns can also block the generated rule chain. A termination
+325
+      proof for the TRS therefore does not in general establish operational termination of the CTRS or
+326
+      termination of AL. Section 5 discusses this limitation.
+327
+      4     Evaluation of the P4 Specification
+328
+329
+      4.1    Experimental Setup
+330   We evaluate termination and confluence checking on the P4 specification [14]. Each evaluated
+331   definition is analyzed together with its transitive dependencies. For each definition the six checkers
+332   in Table 1 receive tool-specific encodings of the same TRS for termination checking. MFE’s CRC
+333   receives the corresponding CTRS for confluence checking. Each check has a 1,800-second time
+334   limit.
+335      We evaluate a fixed revision of the P4 specification. After specialization the evaluation includes
+336   795 functions and 73 relations. We exclude 151 definitions whose dependency slices contain un-
+337   supported extern evaluation and one relation with no rules. Specialization can produce multiple
+338   definitions from a single source declaration. We count each specialized definition separately even
+339   when two definitions produce identical slices. The evaluated revision includes the fixes mentioned
+340   in Section 4.5.
+341      The analyses run on servers with an AMD Ryzen 9 9950X processor with 16 physical cores and
+342   32 logical CPUs. Execution validation uses the same CPU model.
+343
+      8                                                                                                 Anon.
+
+
+344      Both analyses use fixed time limits under concurrent scheduling. Each termination check has
+345   a 1,800-second solver limit and a 2,400-second outer limit that includes CLI preprocessing. Up
+346   to six jobs run concurrently on four logical CPUs each. At most one AProVE job runs at a time.
+347   Definitions with identical CTRS slices share one CRC check. Each CRC check has a 1,800-second
+348   checker limit after a 240-second allowance for loading Full Maude and a 2,400-second outer limit.
+349   These checks use the slices directly without secondary retry transformations. Memory monitoring
+350   samples each job’s process tree every second. We use a 32 GiB peak-RSS threshold when reporting
+351   outcomes. Reported elapsed times reflect concurrent workloads.
+352      We distinguish successful proofs from inconclusive and failed checks. A termination YES proves
+353   termination of the supplied TRS. A confluence YES records CRC success on the supplied CTRS.
+354   A MAYBE leaves the property unproved. A NO refutes the property. A TIMEOUT means the checker
+355   exceeded its time limit. Checks stopped by memory monitoring or whose recorded peak RSS reaches
+356   32 GiB are reported as MEMORY_LIMIT. This classification takes precedence over a recorded timeout
+357   or other checker outcome.
+358      Coverage is the fraction of evaluated definitions with a YES. The budget curves count definitions
+359   with a YES or MAYBE reported within 𝑏 checker seconds in the 1,800-second runs. Checker time
+360   excludes CLI preprocessing. MFE does not report CRC time separately. The time of a CRC check
+361   therefore covers its whole MFE run. This includes loading Full Maude, which takes less than one
+362   second, and a coherence check that follows CRC in the same run. All evaluated definitions remain
+363   in the denominator. The curves truncate the recorded runs rather than rerunning checkers with
+364   shorter limits. The termination union curve counts each definition with such a result from at least
+365   one checker within 𝑏 once. Each checker receives its own budget 𝑏.
+366
+367   Table 1. Checkers and experimental parameters. Exact executable versions and SHA-256 manifests are
+368
+      archived in the replication package.
+369
+370             Tool                      Property       Input formalism          Budget / threshold
+371             AProVE, NaTT, NaTT++,     Termination    TRS in tool format       1,800 s solver
+372             Mint, MU-TERM, NTI                                                32 GiB RSS
+373             MFE CRC                   Confluence     CTRS in Maude format     1,800 s checker
+374                                                                               32 GiB RSS
+375
+376
+377   4.2   Execution Validation of the Translation
+378   We validate the core translation by comparing the SpecTecX interpreter with the CTRS for execution
+379   validation in Figure 2. This CTRS shares specialization and clause translation with Section 3.2. It
+380   uses Maude’s built-in scalars and owise attribute for fallbacks. It omits the adaptations of Section 3.3.
+381   Execution agreement therefore provides evidence for core translation on the tested programs but
+382   does not validate the systems used for termination and confluence checking. The counts below come
+383   from the archived 2026-12-10 execution-validation run: both engines used the same P4 specification
+384   tree and the then-current interpreter and execution CTRS. This comparison does not validate the
+385   subsequent builtin-rule patch or its remeasured analysis inputs.
+386      We use 1,568 test programs from the p4c compiler repository [26]. The corpus contains 1,258
+387   programs from p4_16_samples and 310 from p4_16_errors. Their contents match p4c revision
+388   f028707. Each interpreter run has a 300-second time limit.
+389      We partition test programs by the interpreter’s outcome and report successful-value agreement
+390   and ordinary-rejection agreement separately in Table 2. Agreement on a successful execution
+391   requires the Maude reduction to return the same value after canonicalizing generated fresh names
+392
+      Automated Metatheory Verification of SpecTec Specifications                                             9
+
+
+393   and map-entry order. Agreement on an ordinary rejection requires the CTRS to reject the program
+394   as well. Interpreter timeouts and errors are classified as unresolved.
+395      Execution agreement holds for all 1,536 programs with a resolved interpreter outcome. All 1,239
+396   programs on which the interpreter succeeds reduce in Maude to the same value. The CTRS also
+397   rejects all 297 programs that the interpreter rejects ordinarily. The remaining 32 programs have
+398   unresolved interpreter outcomes. These comprise 29 parse errors, two timeouts and one execution
+399   error.
+400
+401
+      Table 2. Agreement between the interpreter and the CTRS for execution validation on successful values and
+      ordinary rejections.
+402
+403
+404                           Check                   Programs checked   Programs agreeing
+405                           Successful values              1,239             1,239
+406                           Ordinary rejections             297               297
+407
+408
+409
+      4.3   Termination Verification
+410
+      We apply six termination checkers to the TRS generated for each of the 868 evaluated definitions.
+411
+      The runs include 89 MEMORY_LIMIT outcomes. No checker proves nontermination of any generated
+412
+      TRS. Figures 4–6 report the results.
+413
+         The six checkers collectively prove termination of the generated TRSs for 715 of 868 definitions
+414
+      as shown in Figure 4. This is 82.4% of the evaluation scope. The proofs cover 689 of 795 functions
+415
+      and 26 of 73 relations. The corresponding coverage is 86.7% for functions and 35.6% for relations.
+416
+      All six checkers succeed on 443 definitions.
+417
+         NaTT++ proves almost every definition proved by any checker. It proves 714 definitions including
+418
+      688 functions and 26 relations. This is 82.3% of all evaluated definitions and 99.9% of the union. It is
+419
+      the only checker to prove 31 definitions. The sole definition proved by another checker but not by
+420
+      NaTT++ is $un_bnot. Differences between successful and inconclusive results reflect differences in
+421
+      proof search. An inconclusive result does not establish nontermination.
+422
+         Figure 5 shows how many definitions receive a termination verdict within each checker time
+423
+      budget. Within 60 seconds at least one checker returns a verdict for 701 functions and 28 relations.
+424
+      The union proves 622 of these definitions, or 71.7% of the evaluation scope: 605 functions and
+425
+      17 relations. AProVE alone proves the same definitions within that budget. At 1,800 seconds 785
+426
+      functions (98.7%) and 71 relations (97.3%) have a verdict. NaTT++ alone returns a verdict for all
+427
+      785 of these functions and for 69 of the relations. The remaining 12 definitions reach the time
+428
+      or memory limit with every checker. At 1,800 seconds the union proves 715 definitions. NaTT++
+429
+      proves 714 definitions and AProVE proves 677. All 26 proved relations finish within 300.8 checker
+430
+      seconds. The curves exclude results reported beyond each time threshold.
+431
+         Figure 6 relates CTRS slice size before unraveling to checker outcome time. Slice size includes
+432
+      transitive dependencies. Each proved definition contributes its fastest YES. Each unproved definition
+433
+      contributes its fastest MAYBE if one exists. Definitions with neither result appear at the 1,800-second
+434
+      timeout limit. A fast MAYBE indicates a quick inconclusive end to proof search. Proved definitions
+435
+      span slice sizes from 1 to 4,318 rules. The 47 unproved relations span 748 to 6,826 rules. The 106
+436
+      unproved functions span 55 to 7,076 rules. These observations do not isolate slice size as the cause
+437
+      of proof difficulty.
+438
+439
+440
+441
+           10                                                                                                                                                             Anon.
+
+
+442                                                      Functions (𝑛 = 795)                                                                              Proved / total
+443                                            AProVE                                                                                                     653/795 (82.1%)
+                                                 NaTT                                                                                                     572/795 (71.9%)
+444                                            NaTT++                                                                                                     688/795 (86.5%)
+445                                           MU-TERM                                                                                                     533/795 (67.0%)
+                                                   NTI                                                                                                    460/795 (57.9%)
+446
+                                                  Mint                                                                                                    556/795 (69.9%)
+447
+                                                         1                    200                     400                     600                   795
+448
+                                                         Relations (𝑛 = 73)                                                                               Proved / total
+449
+                                               AProVE                                                                                                     24/73 (32.9%)
+450                                              NaTT                                                                                                     10/73 (13.7%)
+451                                            NaTT++                                                                                                     26/73 (35.6%)
+                                              MU-TERM                                                                                                     16/73 (21.9%)
+452
+                                                   NTI                                                                                                    10/73 (13.7%)
+453                                               Mint                                                                                                    15/73 (20.5%)
+454                                                      1                     20                        40                         60              73
+455                                                                            Definition index (most to fewest YES checkers)
+
+456                                                                YES       NO (0)        MAYBE                TIMEOUT       MEMORY_LIMIT
+
+457
+         Fig. 4. Termination outcomes by definition and checker. Each column represents one definition across all six
+458
+         rows. Columns are ordered by decreasing number of successful checkers followed by checker combination
+459
+         and definition name. Bottom ticks separate checker combinations. Row labels give proof counts and coverage.
+460      Teal denotes YES and ochre denotes MAYBE. Light gray denotes TIMEOUT. Dark gray denotes MEMORY_LIMIT.
+461
+462
+                                                             Functions (𝑛 = 795)                                             Relations (𝑛 = 73)
+463
+464                                                                                        98.7%                                                               97.3%
+                                       100                                                             100
+465
+
+
+
+
+      Definitions with a verdict (%)
+466
+467                                     75                                                              75
+468
+469
+470                                     50                                                              50
+471
+472
+                                       25                                                               25
+473
+474
+475
+                                        0                                                                   0
+476                                              0.01                1                60      1,800                  0.01                1               60         1,800
+
+477                                                      Checker time threshold (s)                                         Checker time threshold (s)
+478                                                                       AProVE            NaTT                NaTT++          MU-TERM
+479                                                                        NTI              Mint                 Union
+480
+481        Fig. 5. Cumulative fraction of all functions or relations for which each checker returns a verdict within
+482        checker time threshold 𝑏, using a 32 GiB peak-RSS reporting threshold. A verdict is YES or MAYBE. Checker
+483        time excludes CLI preprocessing. The thick Union curve counts definitions with a verdict from at least one
+484        checker, with a separate budget for each checker.
+485
+486        4.4                               Confluence Verification
+487
+        The confluence experiment applies MFE’s CRC to the same 868 definitions. Definitions with identical
+488
+        CTRSs for confluence checking share a check. This yields 766 distinct checks.
+489
+490
+      Automated Metatheory Verification of SpecTec Specifications                                                                                             11
+
+
+491                                         1,800
+492
+493
+                                             100
+
+
+
+
+        Selected checker outcome time (s)
+494
+495
+496
+497
+498                                            1
+499
+500
+501
+502
+                                             0.01
+503
+504
+505                                                 1                        10                        102                        103                 104
+506
+                                                                                    CTRS slice rules, |𝑅 | (scale: log10 |𝑅 | )
+507
+                                                                                         Function     Relation
+508
+                                                                             YES      MAYBE       TIMEOUT (censored at 1,800 s)
+509
+510   Fig. 6. CTRS slice size on a logarithmic scale versus selected checker outcome time with a 1,800 s time limit
+511   and a 32 GiB peak-RSS reporting threshold. Checker time excludes CLI preprocessing. Circles represent
+512   functions and squares represent relations. Teal shows the fastest YES. Ochre shows the fastest MAYBE among
+513   unproved definitions. Open gray marks at 1,800 s denote censored TIMEOUTs. Coincident points overlap.
+514
+515      CRC succeeds for 309 of 868 definitions (35.6%). These comprise 304 of 795 functions (38.2%) and
+516   five of 73 relations (6.8%). It returns MAYBE for 89 definitions, reaches the time limit for 465, and
+517   reaches the memory limit for five. Figure 7 shows these outcomes by definition kind.
+518
+                                                                                                                                            CRC YES / total
+519
+                                            Functions (𝑛 = 795)                                                                             304/795 (38.2%)
+520
+521                                          Relations (𝑛 = 73)                                                                             5/73 (6.8%)
+522
+523                                                               0%             25%                  50%                  75%           100%
+                                                                                    Fraction of all definitions of each kind
+524
+                                                                       YES    NO (0)        MAYBE            TIMEOUT           MEMORY_LIMIT
+525
+526   Fig. 7. Direct CRC outcomes for the evaluated functions and relations. Segment widths count definitions;
+527   definitions with identical CTRSs share a check. Dark gray denotes MEMORY_LIMIT.
+528
+529      The 89 definitions with a MAYBE outcome share 86 distinct CTRSs. Across these checks, CRC
+530   leaves 294 critical pairs unproved. A MAYBE does not establish nonconfluence: the checker has not
+531   proved these pairs joinable. CRC does not decide nonconfluence, so no check returns NO.
+532      Figure 8 shows how many definitions receive a CRC verdict within each time budget. Within
+533   one second CRC returns a verdict for 212 functions, 203 of them YES. Within 60 seconds it returns
+534   a verdict for 352 functions and five relations. At 1,800 seconds 391 functions (49.2%) and seven
+535   relations (9.6%) have a verdict. The remaining definitions reach the time or memory limit.
+536      Figure 9 relates CTRS slice size to the recorded CRC check time. CRC succeeds only on slices of
+537   at most 777 rules. All 453 definitions with more than 807 rules reach the time limit. Timeouts start
+538   at 196 rules. These observations do not isolate slice size as the cause of the timeouts.
+539
+                       12                                                                                                                                                                Anon.
+
+
+540                                                                                  Functions (𝑛 = 795)                                                  Relations (𝑛 = 73)
+541                                    100                                                                                       100
+542
+543
+
+
+
+
+      Definitions with a verdict (%)
+544                                                             75                                                                75
+545
+546
+                                                                                                                   49.2%
+547                                                             50                                                                50
+548
+549
+550                                                             25                                                                25
+551                                                                                                                                                                               9.6%
+552
+553                                                                  0                                                                0
+                                                                                 1       10         60                  1,800                  1             10         60            1,800
+554
+                                                                                       Time threshold (s)                                                  Time threshold (s)
+555
+556
+                       Fig. 8. Cumulative fraction of all functions or relations whose CRC check returns a verdict within time
+557
+                       threshold 𝑏, using a 32 GiB peak-RSS reporting threshold. A verdict is YES or MAYBE; labels give the share with
+558
+                       a verdict at 1,800 s. Time is the recorded MFE run of each check, which also covers Full Maude loading and
+559
+                       the subsequent coherence check. Definitions with identical CTRSs share a check and its time.
+560
+561                                                                      1,800
+562
+563
+564
+
+
+
+
+                                       Recorded CRC check time (s)
+565
+                                                                          100
+566
+567
+568
+569                                                                        10
+570
+571
+572
+573                                                                         1
+
+574
+575                                                                              1                   10                         102                         103                 104
+576
+                                                                                                            CTRS slice rules, |𝑅 | (scale: log10 |𝑅 | )
+577
+                                                                                                                 Function     Relation
+578
+                                                                                                     YES      MAYBE       TIMEOUT (censored at 1,800 s)
+579
+580                    Fig. 9. CTRS slice size on a logarithmic scale versus recorded CRC check time with a 1,800 s time limit and a
+581                    32 GiB peak-RSS reporting threshold. Time covers the whole MFE run of a check. Circles represent functions
+582                    and squares represent relations. Teal shows YES and ochre shows MAYBE. Open gray marks at 1,800 s denote
+583                    censored TIMEOUTs. The five MEMORY_LIMIT definitions have no checker time and are omitted. Definitions
+584                    sharing a check coincide.
+585
+586
+587
+588
+      Automated Metatheory Verification of SpecTec Specifications                                        13
+
+
+589      A CRC YES records successful critical-pair checks for the supplied CTRS. Establishing global
+590   confluence also requires CRC’s side conditions such as operational termination [6]. The proofs
+591   from Section 4.3 apply to the TRSs for termination checking. They do not establish operational
+592   termination of the corresponding CTRSs because condition evaluation is not preserved by all
+593   translation steps. Section 3.3 explains this limitation. The recorded CRC successes therefore do not
+594   establish global confluence.
+595
+596   4.5   Source Audit and Specification Defects
+597   We reconcile the source audits with the measured snapshot used above. The audited populations
+598   and all 103 P4 specification files are unchanged. We reanalyse the two definitions that call newly
+599   registered interpreter builtins, check preservation of the source arguments for the other changed
+600   slices, and reuse the remaining judgments. Both audits examine source calls on finite ground values
+601   of the declared SpecTec input types, including their premises and helper calls. We use TRUE for
+602   a property supported by a source argument and FALSE for a property refuted by a source-level
+603   counterexample. The audits assess two questions: whether checker successes (YES) agree with
+604   source judgments without false positives, and whether inconclusive results (MAYBE) surface genuine
+605   counterexamples.
+606      For termination, we audit the 856 source definitions for which at least one checker returns
+607   YES (715) or MAYBE with no YES (141), classifying 822 as TRUE and 34 as FALSE. The only best-
+608   outcome change under the updated snapshot is $write_bits_from_value, which moves from YES
+609   to MAYBE while retaining its TRUE judgment (the newly registered bit conversions perform finite
+610   work or fail at the width bound, and recursion traverses finite value structure). For confluence,
+611   we audit the 398 definitions (394 checking groups) with a CRC YES or MAYBE, reviewing clause
+612   overlaps, feasible premises, and branch joinability. An initial adversarial Claude review (nine
+613   findings addressed locally) and a subsequent reanalysis of all 80 initially unresolved definitions (77
+614   groups) with independent local cross-review established 78 additional TRUE judgments. Under the
+615   updated snapshot, 18 audited definitions have changed inputs: preservation checks retain 17 TRUE
+616   judgments, and $select_action becomes TRUE under the newly registered stable-sort contract (its
+617   empty, singleton, and multiple-match cases are disjoint, and complementary guards select a unique
+618   match including ties). This yields 397 resolved confluence judgments (396 TRUE and one FALSE). For
+619   $fresh_typeIds (CRC YES), we prove a separate operational result: from the same initial provider,
+620   counter, and cache state, its disjoint zero and positive clauses and the interpreter’s head-before-
+621   tail evaluation yield at most one successful result and final state by induction, considering every
+622   feasible source clause. This does not resolve the original audit’s unspecified treatment of hidden
+623   state and RHS scheduling, so its table judgment remains UNKNOWN. If stateful RHS reductions may
+624   instead occur in either order, length two gives distinct literal-name lists [FRESH__0,FRESH__1]
+625   and [FRESH__1,FRESH__0] from the same initial counter. That counterexample concerns the
+626   unrestricted model, not an alternative execution admitted by the interpreter. No further experiment
+627   is needed to distinguish these two properties. These classifications rely on source arguments and
+628   interpreter traces rather than machine-checked certificates; the planned independent adversarial
+629   review for termination is pending.
+630      Table 3 summarizes both audits in a unified layout. Across both properties, every resolved
+631   definition with a checker YES (715 for termination and 308 for confluence) receives a source
+632   judgment of TRUE with zero FALSE cases. Conversely, all source-level counterexamples appear
+633   under MAYBE: 34 nonterminating definitions out of 141 for termination, and one nonconfluent
+634   definition out of 89 for confluence. The confluence TRUE arguments cover maps with duplicate
+635   keys (retaining the last binding) and numeric values with zero widths or out-of-range payloads
+636   (accounting for partial operations and failed premises).
+637
+      14                                                                                                     Anon.
+
+
+638   Table 3. Checker outcomes against the updated source audit for termination and confluence. For termination,
+639   MAYBE denotes at least one MAYBE and no YES across the six checkers; confluence counts report resolved
+640
+      source judgments.
+641
+642                   Property                   Checker outcome             TRUE               FALSE
+643
+644                   Termination                YES                           715                    0
+645                                              MAYBE                         107                  34
+646
+647                   Confluence                 YES                           308                    0
+648                                              MAYBE                             88                 1
+649
+650
+651      Verified Counterexamples and Specification Defects. Table 4 summarizes the nontermination and
+652   nonconfluence cases found in the evaluated P4 specification, matching the FALSE counts in Table 3.
+653   Intentional P4 runtime divergence (such as parser state-machine loops) lies outside the evaluated
+654   scope due to the extern-evaluation exclusion.
+655
+656
+      Table 4. Nontermination and nonconfluence cases found in the evaluated P4 specification (corresponding to
+      the FALSE column of Table 3).
+657
+658
+659        Property       Case                                     Defs   Status
+660
+661        Termination    Cyclic constructor instantiation          34    Unreported; unfixed
+662
+           Confluence     $partition_parameterListIR overlap         1    Previously reported (#480); fixed later
+663
+664
+665
+         In the evaluated revision, all 34 termination FALSE cases concern relations sharing one constructor-
+666
+      recursion mechanism. A finite global environment contains a control constructor whose local dec-
+667
+      larations instantiate that same constructor. The recursive call preserves the constructor, arguments,
+668
+      and store while extending the instance path; no premise before the next recursive call bounds that
+669
+      path. Archived runs reproduce this path for each relation in both the IL and SL interpreters, with a
+670
+      bounded observer recording 32 constructor entries and no returns, and the repeated source premises
+671
+      support nontermination. The relevant source premises and interpreter behavior are unchanged,
+672
+      so we retain these counterexamples without repeating the runs. On whole P4 programs, direct
+673
+      self-instantiation and self-application are rejected because Program_ok type-checks a control’s
+674
+      body before registering its constructor.
+675
+         The single confluence FALSE in the evaluated revision is $partition_parameterListIR. Let
+676
+      𝑝 = _EMPTY IN BOOL "x" eps. The declared-type input ( [𝑝], ["x"], ["x"]) enables both the de-
+677
+      fault and optional clauses, producing (𝜖, [𝑝], 𝜖) and (𝜖, 𝜖, [𝑝]), respectively. These are distinct
+678
+      constructor normal forms and cannot join. Both original IL and SL interpreters detect the overlap
+679
+      with determinism checking enabled; retaining the base clause and one chosen original clause in
+680
+      memory confirms each derivation without altering its pattern, premises, or body. This overlap
+681
+      was reported upstream and fixed with an explicit disjointness premise;1 the evaluated snapshot
+682
+      predates that fix.
+683
+         Earlier analyses of prior revisions also identified three defects that are corrected in the eval-
+684
+      uated specification: (1) width-0 decoding in $bitstr_to_int (which oscillates 0 → −1 → 0
+685   1 https://github.com/kaist-plrg/p4-spectec/issues/480
+
+686
+      Automated Metatheory Verification of SpecTec Specifications                                                15
+
+
+687   in the interpreter and hangs Program_ok on a two-line P4 program adding bit<0> constants,
+688   fixed upstream together with unsigned $un_minus wrapping);2 (2) empty-pattern divergence in
+689   $strip_prefix_rec and $strip_suffix_rec (which loop in the SpecTec interpreter on "", re-
+690   ported upstream and guarded in the evaluated specification);3 and (3) an overlapping zero-width
+691   clause in $write_value_from_bits’ in 2.1.2-value-aux.spectec (fixed upstream with an ex-
+692   plicit non-zero guard).4
+693
+694   5     Discussion
+695   The reported proofs establish properties of the generated term rewriting systems. A general
+696   correspondence with AL remains unproved because AL uses ordered rule evaluation. The execution
+697   tests establish agreement only for the tested programs.
+698      Unraveling does not yet preserve condition evaluation for all normalized rules. Inlined function
+699   calls can block a continuation in the generated TRS. Termination of that TRS therefore does not
+700   establish operational termination of the CTRS or discharge CRC’s corresponding side condition.
+701      Future work should establish semantic correspondence and preserve condition evaluation during
+702   unraveling.
+703
+704   6     Related Work
+705   6.1    Automated Checkers and Proof Assistants
+706
+      Automated termination and confluence checkers verify fixed properties of a supplied system without
+707
+      requiring author-written proofs for each definition. Our evaluation combines six TRS termination
+708
+      checkers—AProVE [7], NaTT [29], NaTT++ [28], Mint [22], MU-TERM [10], and NTI [20]—with
+709
+      MFE’s Church-Rosser Checker for conditional order-sorted Maude specifications [5, 6]. Other
+710
+      automated confluence tools, including CONFident [11, 12], CSI [31], ACP [3], CO3 [19], and
+711
+      crest [23], target unsorted or differently restricted classes of term rewriting systems. Comparing
+712
+      these tools requires a sound common encoding for our order-sorted conditional specifications and
+713
+      is outside this study.
+714
+         By contrast, logical frameworks and interactive proof assistants offer stronger end-to-end guar-
+715
+      antees at the cost of manual proof effort. Systems such as Twelf [24] support inductive metatheory
+716
+      over LF encodings, while Isabelle/HOL generates termination and pattern-compatibility obligations
+717
+      for recursive definitions [13] that users discharge with a mix of automation and interactive proofs.
+718
+      Unlike our translation into term rewriting systems, proof assistants can directly verify preservation
+719
+      of source semantics, whereas our approach trades formal correspondence proofs for push-button
+720
+      analysis across hundreds of rapidly evolving definitions.
+721
+722   6.2    Semantic Translations and Proof Transfer
+723
+      Existing theory characterizes when metatheoretic properties proved on a transformed term rewrit-
+724
+      ing system transfer back to the original system. Gmeiner et al. establish conditions under which
+725
+      confluence proved on an unraveled TRS transfers to a class of CTRSs [8], and Aoto and Toyama study
+726
+      the persistency of confluence under sort erasure from many-sorted and order-sorted TRSs [1, 2].
+727
+      Similarly, operational termination provides the standard criterion linking conditional rewriting to
+728
+      unconditional termination proofs [15]. Our evaluation highlights where these classical transfer
+729
+      conditions hold for direct translations of SpecTecX rules and where practical analysis adaptations—
+730
+      specifically inlining computed bindings before unraveling—introduce open transfer obligations.
+731
+      2 https://github.com/kaist-plrg/p4-spectec/pull/287
+732   3 https://github.com/kaist-plrg/p4-spectec/pull/293
+733   4 https://github.com/kaist-plrg/p4-spectec/issues/168; https://github.com/kaist-plrg/p4-spectec/pull/169
+734
+735
+      16                                                                                                                     Anon.
+
+
+736   7    Conclusion
+737
+      We presented a translation from SpecTecX’s algorithmic language to term rewriting systems
+738
+      for automated termination and confluence checking. The translation specializes higher-order
+739
+      and polymorphic definitions and represents scalar operations by rewrite rules. It makes fallback
+740
+      conditions explicit and extracts each definition with its transitive dependencies. The resulting
+741
+      CTRSs for confluence checking are passed to MFE’s CRC. The TRSs for termination checking are
+742
+      passed to six checkers. A separate CTRS for execution validation supports comparison with the
+743
+      SpecTecX interpreter.
+744
+         The P4 evaluation demonstrates the coverage and limitations of this translation. The six termi-
+745
+      nation checkers collectively prove termination of the generated TRSs for 715 of 868 definitions
+746
+      (82.4%), including 689 functions and 26 relations. The source audits reuse unchanged judgments
+747
+      and reanalyse the changed builtin dependencies against the current measurement snapshot. Earlier
+748
+      analyses identified two nontermination mechanisms and one clause overlap that are corrected in
+749
+      the evaluated specification. The archived execution validation agrees with the SpecTecX interpreter
+750
+      on all 1,536 programs with resolved interpreter outcomes. CRC succeeds for 309 of 868 definitions
+751
+      (35.6%). Transferring these proofs to AL still requires a proof of semantic correspondence and
+752
+      preservation of condition evaluation during unraveling. Global confluence also requires discharging
+753
+      CRC’s remaining side conditions.
+754
+755   References
+756    [1] Takahito Aoto and Yoshihito Toyama. 1996. Extending Persistency of Confluence with Ordered Sorts. Technical
+757        Report IS-RR-96-0025F. School of Information Science, Japan Advanced Institute of Science and Technology. https:
+758        //www.nue.ie.niigata-u.ac.jp/~aoto/research/papers/report/orderedsort.ps.gz
+       [2] Takahito Aoto and Yoshihito Toyama. 1997. Persistency of Confluence. Journal of Universal Computer Science 3, 11
+759
+           (1997), 1134–1147. https://www.jucs.org/jucs_3_11/persistency_of_confluence/Aoto_T.pdf
+760
+       [3] Takahito Aoto and Yoshihito Toyama. 2016. ACP: System Description for CoCo 2016. Confluence Competition system
+761        description. https://www.csl.sri.com/users/tiwari/iwc2016/iwc2016.pdf
+762    [4] Manuel Clavel, Francisco Durán, Steven Eker, Patrick Lincoln, Narciso Martí-Oliet, José Meseguer, and J. F. Quesada.
+763        2002. Maude: Specification and Programming in Rewriting Logic. Theoretical Computer Science 285, 2 (2002), 187–243.
+           doi:10.1016/S0304-3975(01)00359-0
+764
+       [5] Francisco Durán and José Meseguer. 2010. A Church-Rosser Checker Tool for Conditional Order-Sorted Equational
+765
+           Maude Specifications. In Rewriting Logic and Its Applications (WRLA 2010) (Lecture Notes in Computer Science, Vol. 6381).
+766        Springer, Berlin, Heidelberg, 69–85. doi:10.1007/978-3-642-16310-4_6
+767    [6] Francisco Durán and José Meseguer. 2012. On the Church-Rosser and Coherence Properties of Conditional Order-Sorted
+768        Rewrite Theories. The Journal of Logic and Algebraic Programming 81, 7–8 (2012), 816–850. doi:10.1016/j.jlap.2011.12.004
+       [7] Jürgen Giesl, Cornelius Aschermann, Marc Brockschmidt, Fabian Emmes, Florian Frohn, Carsten Fuhs, Jera Hensel,
+769
+           Carsten Otto, Martin Plücker, Peter Schneider-Kamp, Thomas Ströder, Stephanie Swiderski, and René Thiemann. 2017.
+770
+           Analyzing Program Termination and Complexity Automatically with AProVE. Journal of Automated Reasoning 58, 1
+771        (2017), 3–31. doi:10.1007/s10817-016-9388-y
+772    [8] Karl Gmeiner, Naoki Nishida, and Bernhard Gramlich. 2013. Proving Confluence of Conditional Term Rewriting
+773        Systems via Unravelings. In Proceedings of the 2nd International Workshop on Confluence (IWC 2013). 35–39. https:
+           //www.jaist.ac.jp/~hirokawa/iwc2013/iwc2013.pdf
+774
+       [9] Joseph A. Goguen, Timothy Winkler, José Meseguer, Kokichi Futatsugi, and Jean-Pierre Jouannaud. 2000. Introducing
+775
+           OBJ. In Software Engineering with OBJ: Algebraic Specification in Action, Joseph A. Goguen and Grant Malcolm (Eds.).
+776        Kluwer Academic Publishers, Boston, MA, 3–167. https://homepage.cs.uri.edu/faculty/hamel/obj/iobj.pdf
+777   [10] Raúl Gutiérrez and Salvador Lucas. 2020. MU-TERM: Verify Termination Properties Automatically (System Description).
+778        In Automated Reasoning (IJCAR 2020) (Lecture Notes in Computer Science, Vol. 12167). Springer, Cham, 436–447.
+           doi:10.1007/978-3-030-51054-1_28
+779
+      [11] Raúl Gutiérrez, Salvador Lucas, and Miguel Vítores. 2021. Confluence of Conditional Rewriting in Logic Form. In
+780
+           41st IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2021)
+781        (Leibniz International Proceedings in Informatics, Vol. 213). Schloss Dagstuhl – Leibniz-Zentrum für Informatik, Dagstuhl,
+782        Germany, 44:1–44:18. doi:10.4230/LIPIcs.FSTTCS.2021.44
+783
+784
+      Automated Metatheory Verification of SpecTec Specifications                                                             17
+
+
+785   [12] Raúl Gutiérrez, Salvador Lucas, and Miguel Vítores. 2024. Proving Confluence in the Confluence Framework with
+786        CONFident. Fundamenta Informaticae 192, 2 (2024), 167–218. doi:10.3233/FI-242192
+787   [13] Alexander Krauss. 2006. Partial Recursive Functions in Higher-Order Logic. In Automated Reasoning (IJCAR 2006)
+           (Lecture Notes in Computer Science, Vol. 4130). Springer, Berlin, Heidelberg, 589–603. doi:10.1007/11814771_48
+788
+      [14] Jaehyun Lee, Seokhun Jeong, Sehyuk Ahn, Haechan Kwon, and Sukyoung Ryu. 2026. P4-SpecTec: Integrating a
+789        Language Mechanization Framework into the Real-World P4 Specification. Proceedings of the ACM on Programming
+790        Languages 10, OOPSLA2 (Oct. 2026), 2463–2490. doi:10.1145/3839535
+791   [15] Salvador Lucas, Claude Marché, and José Meseguer. 2005. Operational Termination of Conditional Term Rewriting
+792        Systems. Inform. Process. Lett. 95, 4 (2005), 446–453. doi:10.1016/j.ipl.2005.05.002
+      [16] Massimo Marchiori. 1996. Unravelings and Ultra-Properties. In Algebraic and Logic Programming (ALP 1996) (Lecture
+793
+           Notes in Computer Science, Vol. 1139). Springer, Berlin, Heidelberg, 107–121. doi:10.1007/3-540-61735-3_7
+794   [17] Narciso Martí-Oliet and José Meseguer. 1996. Rewriting Logic as a Logical and Semantic Framework. Electronic Notes
+795        in Theoretical Computer Science 4 (1996), 190–225. doi:10.1016/S1571-0661(04)00040-4
+796   [18] José Meseguer and Grigore Roşu. 2007. The Rewriting Logic Semantics Project. Theoretical Computer Science 373, 3
+797        (2007), 213–237. doi:10.1016/j.tcs.2006.12.018
+      [19] Naoki Nishida, Takayuki Kuroda, Makishi Yanagisawa, and Karl Gmeiner. 2015. CO3: A Converter for Proving
+798
+           Confluence of Conditional TRSs (Version 1.2). Tool description. https://www.trs.cm.is.nagoya-u.ac.jp/co3/papers/
+799        co3_2015_full.pdf
+800   [20] Étienne Payet. n.d.. NTI. Software repository. https://github.com/etiennepayet/nti
+801   [21] Grigore Roşu and Traian Florin Şerbănuţă. 2010. An Overview of the K Semantic Framework. The Journal of Logic and
+802        Algebraic Programming 79, 6 (2010), 397–434. doi:10.1016/j.jlap.2010.03.012
+      [22] Teppei Saito and Nao Hirokawa. 2025. Lexicographic Combination of Reduction Pairs. In Automated Deduction (CADE
+803
+           2025) (Lecture Notes in Computer Science, Vol. 15943). Springer, Cham, 167–186. doi:10.1007/978-3-031-99984-0_10
+804   [23] Jonas Schöpf and Aart Middeldorp. 2025. Automated Analysis of Logically Constrained Rewrite Systems Using crest.
+805        In Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2025) (Lecture Notes in Computer Science,
+806        Vol. 15696). Springer, Cham, 124–144. doi:10.1007/978-3-031-90643-5_7
+807   [24] Carsten Schürmann and Frank Pfenning. 1998. Automated Theorem Proving in a Simple Meta-Logic for LF. In
+           Automated Deduction (CADE 1998) (Lecture Notes in Computer Science, Vol. 1421). Springer, Berlin, Heidelberg, 286–300.
+808
+           doi:10.1007/BFb0054266
+809   [25] SpecTecX contributors. n.d.. SpecTecX: An Executable Subset of SpecTec. https://github.com/kaist-plrg/spectecx.
+810        Accessed November 29, 2026.
+811   [26] The p4c contributors. 2025. p4c Compiler Test Corpus. https://github.com/p4lang/p4c/tree/f028707/testdata Revision
+812        f028707.
+      [27] M. G. J. van den Brand, J. Heering, P. Klint, and P. A. Olivier. 2002. Compiling Language Definitions: The ASF+SDF
+813
+           Compiler. ACM Transactions on Programming Languages and Systems 24, 4 (2002), 334–368. doi:10.1145/567097.567099
+814   [28] Akihisa Yamada. n.d.. NaTT++. Software repository. https://github.com/AkihisaYamada/nattpp
+815   [29] Akihisa Yamada, Keiichirou Kusakari, and Toshiki Sakabe. 2014. Nagoya Termination Tool. In Rewriting and Typed
+816        Lambda Calculi (RTA-TLCA 2014) (Lecture Notes in Computer Science, Vol. 8560). Springer, Cham, 466–475. doi:10.1007/
+817        978-3-319-08918-8_32
+      [30] Dongjun Youn, Wonho Shin, Jaehyun Lee, Sukyoung Ryu, Joachim Breitner, Philippa Gardner, Sam Lindley, Matija
+818
+           Pretnar, Xiaojia Rao, Conrad Watt, and Andreas Rossberg. 2024. Bringing the WebAssembly Standard up to Speed
+819        with SpecTec. Proceedings of the ACM on Programming Languages 8, PLDI, Article 210 (June 2024), 26 pages. doi:10.
+820        1145/3656440
+821   [31] Liao Zhang, Fabian Mitterwallner, Jan Jakubův, and Cezary Kaliszyk. 2025. Automated Strategy Invention for
+822        Confluence of Term Rewrite Systems. In Proceedings of the Thirty-Fourth International Joint Conference on Artificial
+           Intelligence (IJCAI 2025). International Joint Conferences on Artificial Intelligence Organization, 4724–4732. doi:10.
+823
+           24963/ijcai.2025/526
+824
+825
+826
+827
+828
+829
+830
+831
+832
+833
+

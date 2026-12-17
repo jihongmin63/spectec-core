@@ -1,0 +1,14 @@
+[WARNING] Running as root is not recommended
+File "spectec/test/rewrite/dune", line 38, characters 7-27:
+38 |  (name test_builtin_numbers)
+            ^^^^^^^^^^^^^^^^^^^^
+Uncaught exception:
+  
+  Z.Overflow
+
+Raised by primitive operation at Z.to_int in file "z.ml", line 221, characters 46-56
+Called from Builtins_p4__Numerics.bitacc_replace' in file "spectec/targets/p4/builtins/numerics.ml", line 130, characters 24-36
+Called from Builtins_p4__Numerics.bitacc_replace in file "spectec/targets/p4/builtins/numerics.ml", line 143, characters 22-47
+Called from Dune__exe__Test_builtin_numbers.check_native_registry.expect_error in file "spectec/test/rewrite/test_builtin_numbers.ml", line 114, characters 10-24
+Called from Dune__exe__Test_builtin_numbers.check_native_registry in file "spectec/test/rewrite/test_builtin_numbers.ml", line 130, characters 2-125
+Called from Dune__exe__Test_builtin_numbers in file "spectec/test/rewrite/test_builtin_numbers.ml", line 399, characters 2-26

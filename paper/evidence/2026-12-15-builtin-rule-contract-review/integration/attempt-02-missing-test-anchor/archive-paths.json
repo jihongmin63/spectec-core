@@ -1,0 +1,11 @@
+{
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/driver.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/driver.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/build.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/build.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/rewrite-suite.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/rewrite-suite.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/paper-tests.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/paper-tests.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/diff-check.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/diff-check.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/inventory-build.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/inventory-build.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/inventory.log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/inventory.log",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/builtin-inventory.tsv": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/builtin-inventory.tsv",
+  "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/verification.json": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/attempt-02-missing-test-anchor/verification.json"
+}

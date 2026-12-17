@@ -1,0 +1,32 @@
+[WARNING] Running as root is not recommended
+File "spectec/test/rewrite/dune", line 38, characters 7-27:
+38 |  (name test_builtin_numbers)
+            ^^^^^^^^^^^^^^^^^^^^
+FAIL sum-empty: result: $downerr
+FAIL sum-mixed: result: $downerr
+FAIL max-negative: result: $downerr
+FAIL max-empty: result: $downerr
+FAIL min-empty: result: $downerr
+FAIL min-negative: result: $downerr
+FAIL unsigned-empty: result: $downerr
+FAIL unsigned-bits: result: $downerr
+FAIL signed-empty: result: $downerr
+FAIL signed-negative: result: $downerr
+FAIL signed-positive: result: $downerr
+FAIL replace-low: result: $downerr
+FAIL replace-unmasked: result: $downerr
+FAIL replace-negative-rhs: result: $downerr
+FAIL replace-negative-low: result: $downerr
+FAIL replace-reversed: result: $downerr
+FAIL unsigned-width-zero: result: $downerr
+FAIL unsigned-width-four: result: $downerr
+FAIL signed-negative-width-four: result: $downerr
+FAIL signed-width-zero: result: $downerr
+FAIL unsigned-width-over-cap: result: $downerr
+FAIL signed-width-over-cap: result: $downerr
+Uncaught exception:
+  
+  (Failure "22 numeric failures")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_numbers in file "spectec/test/rewrite/test_builtin_numbers.ml", line 103, characters 24-81

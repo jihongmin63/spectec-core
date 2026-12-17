@@ -1,0 +1,79 @@
+{
+  "state": "finished",
+  "ok": true,
+  "checks": [
+    {
+      "label": "paper-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "paper/scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/root/spectec-core",
+      "exit_code": 0,
+      "started_utc": "2026-12-15T05:42:22.188802+00:00"
+    },
+    {
+      "label": "builtin-audit",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; OUT=Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline'); __file__='/root/spectec-core/paper/evidence/2026-12-15-builtin-completeness-impact/verify.py'; exec(compile(Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline/builtin-audit-validator.py').read_text(),__file__,'exec'))"
+      ],
+      "cwd": "/root/spectec-core",
+      "exit_code": 0,
+      "started_utc": "2026-12-15T05:42:22.312114+00:00",
+      "original_script_sha256": "83e8c9ed051aa6fe5e99ce15f0c99f4630b434774ae1e7b5384227455cc48031",
+      "adaptation": "Only final report destination redirected; original __file__ retained; validation assertions unchanged."
+    },
+    {
+      "label": "source-audit",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; OUT=Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline'); __file__='/root/spectec-core/paper/evidence/2026-12-15-confluence-unknown-reanalysis/validate.py'; exec(compile(Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline/source-audit-validator.py').read_text(),__file__,'exec'))"
+      ],
+      "cwd": "/root/spectec-core",
+      "exit_code": 0,
+      "started_utc": "2026-12-15T05:42:22.455657+00:00",
+      "original_script_sha256": "7215f722dc3e0dce8f9ac6cc64a620e12ccb56a82c5de372c012ca634e5073ec",
+      "adaptation": "Only final report destination redirected; original __file__ retained; validation assertions unchanged."
+    },
+    {
+      "label": "runtime-observations",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "from pathlib import Path; OUT=Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline'); __file__='/root/spectec-core/paper/evidence/2026-12-15-confluence-unknown-reanalysis/verify_runtime.py'; exec(compile(Path('/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline/runtime-observations-validator.py').read_text(),__file__,'exec'))"
+      ],
+      "cwd": "/root/spectec-core",
+      "exit_code": 0,
+      "started_utc": "2026-12-15T05:42:22.832718+00:00",
+      "original_script_sha256": "4d0b0da11ab1104ad12293e1f5fe694060d16db2b7a3faec2a4d612650d03f01",
+      "adaptation": "Only final report destination redirected; original __file__ retained; validation assertions unchanged."
+    },
+    {
+      "label": "paper-pdf",
+      "command": [
+        "latexmk",
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-outdir=/root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/baseline/pdf",
+        "main.tex"
+      ],
+      "cwd": "/root/spectec-core/paper",
+      "exit_code": 0,
+      "started_utc": "2026-12-15T05:42:22.849294+00:00"
+    }
+  ],
+  "pdf_sha256": "02e1ae5e43cbae56f5e3434f39c1ff26dfa551676a5157a73b3e03432a5addba",
+  "finished_utc": "2026-12-15T05:42:35.053857+00:00"
+}

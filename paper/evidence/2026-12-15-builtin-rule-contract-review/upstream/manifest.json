@@ -1,0 +1,26 @@
+{
+  "commit": "fa21dcc168052c487946bf5ad54d52346041d4f6",
+  "files": [
+    {
+      "path": "lists.rs",
+      "url": "https://raw.githubusercontent.com/kaist-plrg/p4-spectec/fa21dcc168052c487946bf5ad54d52346041d4f6/p4spectec/core/src/interface/builtin/lists.rs",
+      "sha256": "59a153dd0e58c08d0e8f914c917939a7c7df7f38a8fa6fbfb8d3f011a15ab304"
+    },
+    {
+      "path": "ints.rs",
+      "url": "https://raw.githubusercontent.com/kaist-plrg/p4-spectec/fa21dcc168052c487946bf5ad54d52346041d4f6/p4spectec/core/src/interface/builtin/ints.rs",
+      "sha256": "f354fdac624c306a7c11af1b3002bc858179c5dbe2801fd00c6ab4821e9d54e1"
+    },
+    {
+      "path": "texts.rs",
+      "url": "https://raw.githubusercontent.com/kaist-plrg/p4-spectec/fa21dcc168052c487946bf5ad54d52346041d4f6/p4spectec/core/src/interface/builtin/texts.rs",
+      "sha256": "72450f1da391a4c2752d28ac2f50babafdcef632e5338a69b64384e845ef56dd"
+    },
+    {
+      "path": "numerics.rs",
+      "url": "https://raw.githubusercontent.com/kaist-plrg/p4-spectec/fa21dcc168052c487946bf5ad54d52346041d4f6/p4spectec/core/src/interface/builtin/numerics.rs",
+      "sha256": "b213b618467c2f24a56ea40b18aa7c58e5bcd13854ddc07aa4fe727ae94b9966"
+    }
+  ],
+  "use": "Later upstream contract evidence; not frozen-local runtime oracle."
+}

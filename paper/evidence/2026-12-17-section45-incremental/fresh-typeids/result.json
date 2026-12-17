@@ -1,0 +1,22 @@
+{
+  "definition": "$fresh_typeIds",
+  "representative": "$fresh_typeIds",
+  "prior_verdict": "UNKNOWN",
+  "verdict": "UNKNOWN",
+  "operational_verdict": "TRUE",
+  "unrestricted_stateful_rhs_verdict": "FALSE",
+  "tool_result": "YES",
+  "input_scope": "finite_ground_declared_typed_values",
+  "semantic_scope": "current_source_ground_call",
+  "state_comparison": "Same initial complete P4 runtime configuration, including provider, counter and cache; existing expression evaluation order; exact names and final state, no alpha-equivalence.",
+  "property": "Original source-call audit; hidden-state and RHS scheduling contract remains unsettled. Separate operational and unrestricted-stateful results are not substituted for this property.",
+  "reason": "The fixed-state operational theorem is TRUE by disjoint clauses, deterministic provider/cache and head-before-tail induction. Under an explicitly unrestricted stateful RHS relation, n=2 from counter 0 gives distinct normal forms [FRESH__0,FRESH__1] and [FRESH__1,FRESH__0], hence FALSE. The original table does not settle which scheduling/state relation is intended; no experiment or missing implementation resolves that contract.",
+  "old_reason_comparison": "Independent review rejected the draft's claim that the operational theorem could replace the old table judgment without a scope change. The final record preserves UNKNOWN for that original contract and reports the two concrete semantic results separately.",
+  "global_ctrs_verdict": "UNKNOWN",
+  "remaining_source_obligations": ["Settle the original audit relation's hidden-state and RHS scheduling contract before replacing its table judgment."],
+  "new_checker_runs": 0,
+  "new_interpreter_runs": 0,
+  "evidence": "fresh-typeids/evidence.md",
+  "validation": "fresh-typeids/validation.json",
+  "review": "fresh-typeids/independent-review.md"
+}

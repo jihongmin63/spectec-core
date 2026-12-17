@@ -1,0 +1,19 @@
+{
+  "state": "failed",
+  "started_at": "2026-12-15T07:04:43.900285+00:00",
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "max",
+  "cwd": "/root/spectec-core/paper/evidence/2026-12-15-translation-gap-audit-claude/input",
+  "tool_calls": 273,
+  "observed_models": [
+    "claude-opus-5-5",
+    "<synthetic>"
+  ],
+  "prompt_sha256": "284275d73cbe9d2290f60da19e0ce8df4c4fa0dcce62289bacd857e62d57b131",
+  "updated_at": "2026-12-15T07:43:34.655215+00:00",
+  "pid": 2887522,
+  "last_tool": "Glob",
+  "exit_code": 1,
+  "finished_at": "2026-12-15T07:43:34.655194+00:00",
+  "result_subtype": "success"
+}

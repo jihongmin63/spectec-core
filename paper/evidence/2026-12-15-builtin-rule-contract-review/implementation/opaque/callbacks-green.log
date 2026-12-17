@@ -1,0 +1,17 @@
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+PASS CounterArray rejects unequal arity
+PASS CounterArray increment updates exact store
+PASS CounterArray add updates exact store
+PASS CounterArray out-of-range index preserves store
+PASS CounterArray increment wraps native OCaml int
+PASS verify true preserves context and architecture
+PASS verify false rejects with actual signal
+PASS PacketIn short extract rejects and preserves state
+PASS PacketIn extract writes header and advances cursor
+PASS externally injected PacketIn bit payload
+PASS opaque PacketIn unequal bits compare false
+PASS opaque CounterArray equal values compare true
+PASS opaque state variants compare false
+test_builtin_ebpf: all tests passed

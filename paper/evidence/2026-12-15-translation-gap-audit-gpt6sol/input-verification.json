@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-15T09:27:22.614937+00:00",
+  "manifest": "paper/evidence/2026-12-15-translation-gap-audit-claude/input-manifest.json",
+  "method": "SHA-256 comparison against the original source_files manifest",
+  "checks": [
+    {
+      "scope": "snapshot",
+      "checked_files": 598,
+      "missing": [],
+      "hash_mismatches": []
+    },
+    {
+      "scope": "current_source",
+      "checked_files": 572,
+      "missing": [],
+      "hash_mismatches": []
+    }
+  ],
+  "scope_limit": "This verifies input identity only; it is not semantic validation or execution of proposed regression tests."
+}

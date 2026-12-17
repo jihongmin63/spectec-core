@@ -1,0 +1,46 @@
+[
+  {
+    "source": "spectec/targets/p4/builtins/ints.ml",
+    "installed_source": "_build/install/default/lib/spectec-target-p4/builtins/ints.ml",
+    "source_sha256": "f89fe4f7c9b2519635eb213e5e8d0efb5d5ca658cbaff1e608b2843f6f222180",
+    "installed_sha256": "f89fe4f7c9b2519635eb213e5e8d0efb5d5ca658cbaff1e608b2843f6f222180",
+    "identical": true
+  },
+  {
+    "source": "spectec/targets/p4/builtins/texts.ml",
+    "installed_source": "_build/install/default/lib/spectec-target-p4/builtins/texts.ml",
+    "source_sha256": "91b1293f92ff71db7aa5631e16c9c328a449e3b794d1463784bf4e146a01d037",
+    "installed_sha256": "91b1293f92ff71db7aa5631e16c9c328a449e3b794d1463784bf4e146a01d037",
+    "identical": true
+  },
+  {
+    "source": "spectec/targets/p4/builtins/numerics.ml",
+    "installed_source": "_build/install/default/lib/spectec-target-p4/builtins/numerics.ml",
+    "source_sha256": "33b36a134a4516c3ffd490a2e07ecb52883efdf6f0e03104a457fc4c2b49afa5",
+    "installed_sha256": "33b36a134a4516c3ffd490a2e07ecb52883efdf6f0e03104a457fc4c2b49afa5",
+    "identical": true
+  },
+  {
+    "source": "spectec/targets/p4/builtins/builtins_p4.ml",
+    "installed_source": "_build/install/default/lib/spectec-target-p4/builtins/builtins_p4.ml",
+    "source_sha256": "f469efae563fff85a501048c84f05319d99c73876fda0ef746d5c770a6e2a69b",
+    "installed_sha256": "f469efae563fff85a501048c84f05319d99c73876fda0ef746d5c770a6e2a69b",
+    "identical": true
+  },
+  {
+    "linked_library": "_build/install/default/lib/spectec-target-p4/builtins/builtins_p4.cmxa",
+    "sha256": "37b7838a6bdcd0114fe06a31d3af727114295c45633b29c53d15521c4153d42b"
+  },
+  {
+    "linked_library": "_build/install/default/lib/spectec-target-p4/builtins/builtins_p4.a",
+    "sha256": "9b2098125f68b58ebafa6ae2cb805b736cb9137c9c4f6eb5f2319f60f519d4d1"
+  },
+  {
+    "probe_sha256": "6502455c7c8fc281a84d92c42403b1269de6c9efb1afd4ed43fb944dbc480f48",
+    "observations_sha256": "3b666f4404ec782fd02663ffc47cacb31e547bfb2b124e574ab4118e23cce1bf",
+    "compiler": "5.1.1",
+    "observations": 31,
+    "failures": 0,
+    "scope": "Original registry direct calls; no rewrite preservation or confluence claim; six unregistered builtins only checked absent."
+  }
+]

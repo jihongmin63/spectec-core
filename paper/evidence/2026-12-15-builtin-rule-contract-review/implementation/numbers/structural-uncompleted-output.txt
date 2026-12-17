@@ -1,0 +1,83 @@
+==========================================
+erewrite in MFE : init .
+
+    Full Maude 3.5.1a Nov 12 2025
+
+    The Maude Formal Environment 3.0
+      Church-Rosser Checker 3t - Feb 14 2026
+      Coherence Checker 3t - Feb 14 2026
+      Sufficient Completeness Checker 2b - Feb 14 2026
+
+MFE> set include BOOL off
+  $sum-int (nil )
+result IntV :
+  int-pos (bzero )
+MFE> reduce in NUMBERS :
+  $sum-int (cons (int-neg (bd0 (bone )),cons (int-pos (bd1 (bd0 (bone ))),cons
+    (int-pos (bd1 (bd1 (bone ))),nil ))))
+result IntV :
+  int-pos (bd1 (bd0 (bd0 (bone ))))
+MFE> reduce in NUMBERS :
+  $max-int (cons (int-neg (bd0 (bd1 (bone ))),cons (int-neg (bd0 (bone )),cons
+    (int-neg (bd0 (bd0 (bd0 (bone )))),nil ))))
+result IntV :
+  int-neg (bd0 (bone ))
+MFE> reduce in NUMBERS :
+  $max-int (nil )
+result Val :
+  $max-int (nil )
+MFE> reduce in NUMBERS :
+  $min-int (nil )
+result IntV :
+  int-pos (bzero )
+MFE> reduce in NUMBERS :
+  $bits-to-int-unsigned (cons (true ,cons (false ,cons (true ,nil ))))
+result IntV :
+  int-pos (bd1 (bd0 (bone )))
+MFE> reduce in NUMBERS :
+  $bits-to-int-signed (nil )
+result Val :
+  $bits-to-int-signed (nil )
+MFE> reduce in NUMBERS :
+  $bits-to-int-signed (cons (true ,cons (false ,cons (false ,nil ))))
+result IntV :
+  int-neg (bd1 (bone ))
+MFE> reduce in NUMBERS :
+  $int-to-bits-unsigned (bzero ,int-pos (bd1 (bd0 (bd0 (bone )))))
+result List :
+  nil
+MFE> reduce in NUMBERS :
+  $int-to-bits-signed (bd0 (bd0 (bone )),int-neg (bd0 (bone )))
+result [Val ] :
+  cons (not (eq (int-pos (bsub (bd0 (bd0 (bd0 (bone ))),$band-nat (bd0 (bone ),
+    bd0 (bd0 (bd0 (bone )))))),int-pos (bzero ))),cons (not (eq (int-pos (bsub
+    (bd0 (bd0 (bone )),$band-nat (bd0 (bone ),bd0 (bd0 (bone ))))),int-pos (
+    bzero ))),cons (not (eq (int-pos (bsub (bd0 (bone ),$band-nat (bd0 (bone ),
+    bd0 (bone )))),int-pos (bzero ))),cons (not (eq (int-pos (bsub (bone ,
+    $band-nat (bd0 (bone ),bone ))),int-pos (bzero ))),nil ))))
+MFE> reduce in NUMBERS :
+  $bitacc-replace (int-pos (bzero ),int-pos (bone ),int-pos (bzero ),int-pos (
+    bd0 (bd0 (bone ))))
+result IntV :
+  int-pos (bd0 (bd0 (bone )))
+MFE> reduce in NUMBERS :
+  $bitacc-replace (int-pos (bzero ),int-pos (bzero ),int-pos (bzero ),int-neg (
+    bzero ))
+result IntV :
+  int-neg (bzero )
+MFE> reduce in NUMBERS :
+  $bitacc-replace (int-pos (bzero ),int-pos (bzero ),int-pos (bone ),int-pos (
+    bone ))
+result Val :
+  $bitacc-replace (int-pos (bzero ),int-pos (bzero ),int-pos (bone ),int-pos (
+    bone ))
+MFE> reduce in NUMBERS :
+  $int-to-bits-unsigned (bd1 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0
+    (bone ))))))))))),int-pos (bzero ))
+result Val :
+  $int-to-bits-unsigned (bd1 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0 (bd0
+    (bone ))))))))))),int-pos (bzero ))
+MFE> reduce in NUMBERS :
+  bone
+result NatV :
+  bone

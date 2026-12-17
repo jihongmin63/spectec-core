@@ -1,0 +1,17 @@
+?? paper/evidence/2026-12-15-builtin-completeness-impact/interpreter/harness/inventory.cmi
+?? paper/evidence/2026-12-15-builtin-completeness-impact/interpreter/harness/inventory.cmx
+?? paper/evidence/2026-12-15-builtin-completeness-impact/interpreter/harness/inventory.exe
+?? paper/evidence/2026-12-15-builtin-completeness-impact/interpreter/harness/inventory.o
+?? paper/evidence/2026-12-15-builtin-rule-contract-review/
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/maps/harness/run.cmi
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/maps/harness/run.cmx
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/maps/harness/run.exe
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/maps/harness/run.o
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/numeric-harness.cmi
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/numeric-harness.cmx
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/numeric-harness.exe
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/numeric/numeric-harness.o
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/run.cmi
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/run.cmx
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/run.exe
+?? paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/run.o

@@ -1,0 +1,18 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs []
+}
+INPUT	1	[
+  Some(1) : a None ( [] ),
+  Some(1) : b None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	b None ( [] )
+RESULT	RETURNED	
+INPUT_CHECKS	1

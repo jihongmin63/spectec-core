@@ -1,0 +1,14 @@
+{
+  "command": [
+    "opam",
+    "exec",
+    "--switch=spectecx",
+    "--",
+    "dune",
+    "build",
+    "spectec/lib/spectec.cmxa",
+    "spectec/lib/instrumentation/instrumentation.cmxa",
+    "spectec/targets/p4/builtins/builtins_p4.cmxa"
+  ],
+  "process_status": 0
+}

@@ -1,0 +1,273 @@
+{
+  "cutoff": "2026-12-16T20:51:32+09:00",
+  "recorded_jobs": 766,
+  "planned_jobs": 766,
+  "source_recorded_jobs": 766,
+  "source_planned_jobs": 766,
+  "recorded_definitions": 868,
+  "excluded_empty_definitions": [],
+  "excluded_extern_definitions": [],
+  "population": 868,
+  "memory_limit_gib": 32,
+  "kinds": {
+    "function": {
+      "population": 795,
+      "counts": {
+        "YES": 304,
+        "NO": 0,
+        "MAYBE": 87,
+        "TIMEOUT": 400,
+        "MEMORY_LIMIT": 4,
+        "Inconclusive": 0,
+        "Pending": 0,
+        "ERROR": 0,
+        "HARNESS_TIMEOUT": 0,
+        "DEGENERATE": 0
+      },
+      "upgraded_by_retry": [],
+      "yes_with_termination_yes": 291,
+      "rule_range": {
+        "YES": [
+          1,
+          777
+        ],
+        "MAYBE": [
+          5,
+          807
+        ],
+        "TIMEOUT": [
+          202,
+          7076
+        ]
+      },
+      "maybe": [
+        "$add_callableDef_overload_t",
+        "$add_constructorDef_t",
+        "$add_constructorDefs_t",
+        "$add_typeDef_t",
+        "$add_typeDefs_t",
+        "$add_var_i",
+        "$add_vars_i",
+        "$bin_band",
+        "$bin_bor",
+        "$bin_bxor",
+        "$bin_concat",
+        "$bin_div",
+        "$bin_ge",
+        "$bin_gt",
+        "$bin_le",
+        "$bin_lt",
+        "$bin_minus",
+        "$bin_mod",
+        "$bin_mul",
+        "$bin_plus",
+        "$bin_satminus",
+        "$bin_satplus",
+        "$callable_externMethod",
+        "$exit_i",
+        "$exit_t",
+        "$expression_as_lvalue",
+        "$extend_map_typeId_typeIR",
+        "$find_action",
+        "$find_action_prime",
+        "$find_callableDef_non_overload_i",
+        "$find_callableDef_non_overloaded_t",
+        "$find_name_annotation_opt",
+        "$find_non_overloaded_callableDef",
+        "$find_non_overloaded_callableTypeDefIR",
+        "$find_non_overloaded_externMethodTypeDefIR",
+        "$find_objectState_e",
+        "$find_store",
+        "$find_typeDef_t",
+        "$find_var_i",
+        "$find_var_t",
+        "$find_var_value_t",
+        "$get_tableEntryPriority",
+        "$init_",
+        "$int_of_integerValue",
+        "$is_singleton_list_expression",
+        "$join_text",
+        "$joins_ctk",
+        "$largest_priority_wins",
+        "$lift_errorDeclarationIR",
+        "$lift_matchKindDeclarationIR",
+        "$lift_nameListIR_as_nonTypeNameList",
+        "$lift_nameTypeIR",
+        "$lift_namedValueListIR",
+        "$lift_prefixedNameIR_as_prefixedNonTypeName",
+        "$lift_prefixedNameIR_as_prefixedTypeName",
+        "$lift_referenceExpressionIR",
+        "$lift_typeParameterIR",
+        "$lift_typeParameterListIR",
+        "$lvalue_as_expression",
+        "$modulo_42",
+        "$name_annotation_opt",
+        "$nat_of_integerValue",
+        "$partition_parameterListIR",
+        "$resolve_constraint",
+        "$select_action",
+        "$set_priorities_of_tableEntryListIR",
+        "$set_priorities_of_tableEntryListIR_prime",
+        "$split_dataplane_parameters",
+        "$split_externConstructorOrMethodPrototypeList",
+        "$typedLvalueIR_as_typedExpressionIR",
+        "$un_minus",
+        "$un_op",
+        "$unflatten_argumentList",
+        "$unflatten_argumentListNonEmpty",
+        "$unflatten_namedExpressionList",
+        "$unflatten_nonEmptyParameterList",
+        "$unflatten_parameterList",
+        "$unflatten_simpleKeysetExpressionList",
+        "$unflatten_typeParameterList",
+        "$unflatten_typeParameterListOpt",
+        "$update_objectState_e",
+        "$update_object_unqualified_e",
+        "$write_value_field_from_bits_prime",
+        "$write_value_fields_from_bits_prime",
+        "$write_value_from_bits",
+        "$write_value_from_bits_prime",
+        "$write_values_from_bits_prime"
+      ]
+    },
+    "relation": {
+      "population": 73,
+      "counts": {
+        "YES": 5,
+        "NO": 0,
+        "MAYBE": 2,
+        "TIMEOUT": 65,
+        "MEMORY_LIMIT": 1,
+        "Inconclusive": 0,
+        "Pending": 0,
+        "ERROR": 0,
+        "HARNESS_TIMEOUT": 0,
+        "DEGENERATE": 0
+      },
+      "upgraded_by_retry": [],
+      "yes_with_termination_yes": 5,
+      "rule_range": {
+        "YES": [
+          67,
+          78
+        ],
+        "MAYBE": [
+          70,
+          100
+        ],
+        "TIMEOUT": [
+          196,
+          6826
+        ]
+      },
+      "maybe": [
+        "ConstDecl_inst",
+        "SwitchLabel_table_ok"
+      ]
+    }
+  },
+  "timing": {
+    "function": {
+      "total": 795,
+      "yes": 304,
+      "decided": 391,
+      "yes_at_seconds": {
+        "1": 203,
+        "10": 274,
+        "60": 280,
+        "300": 280,
+        "1800": 304
+      },
+      "decided_at_seconds": {
+        "1": 212,
+        "10": 326,
+        "60": 352,
+        "300": 359,
+        "1800": 391
+      },
+      "decided_past_limit": 2,
+      "yes_seconds_range": [
+        0.9,
+        1676.1
+      ],
+      "plotted": {
+        "YES": 304,
+        "MAYBE": 87,
+        "TIMEOUT": 400
+      },
+      "omitted_memory_limit": 4,
+      "rule_range": {
+        "YES": [
+          1,
+          777
+        ],
+        "MAYBE": [
+          5,
+          807
+        ],
+        "TIMEOUT": [
+          202,
+          7076
+        ],
+        "MEMORY_LIMIT": [
+          72,
+          759
+        ]
+      },
+      "omitted_scatter_by_outcome": {
+        "MEMORY_LIMIT": 4
+      }
+    },
+    "relation": {
+      "total": 73,
+      "yes": 5,
+      "decided": 7,
+      "yes_at_seconds": {
+        "1": 0,
+        "10": 2,
+        "60": 3,
+        "300": 3,
+        "1800": 5
+      },
+      "decided_at_seconds": {
+        "1": 0,
+        "10": 3,
+        "60": 5,
+        "300": 5,
+        "1800": 7
+      },
+      "decided_past_limit": 0,
+      "yes_seconds_range": [
+        5.5,
+        376.5
+      ],
+      "plotted": {
+        "YES": 5,
+        "MAYBE": 2,
+        "TIMEOUT": 65
+      },
+      "omitted_memory_limit": 1,
+      "rule_range": {
+        "YES": [
+          67,
+          78
+        ],
+        "MAYBE": [
+          70,
+          100
+        ],
+        "TIMEOUT": [
+          196,
+          6826
+        ],
+        "MEMORY_LIMIT": [
+          100,
+          100
+        ]
+      },
+      "omitted_scatter_by_outcome": {
+        "MEMORY_LIMIT": 1
+      }
+    }
+  }
+}

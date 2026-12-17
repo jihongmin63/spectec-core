@@ -1,0 +1,10 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+Uncaught exception:
+  
+  (Invalid_argument
+   "meta_term_of_value: an opaque objectState value has no term")
+
+Raised at Stdlib.invalid_arg in file "stdlib.ml", line 30, characters 20-45
+Called from Rewrite__To_maude.meta_term_of_value in file "spectec/lib/rewrite/maude/to_maude.ml", line 1263, characters 40-77
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 34, characters 18-61

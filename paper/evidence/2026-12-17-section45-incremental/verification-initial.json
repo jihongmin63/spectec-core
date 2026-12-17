@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "exception": "IndexError in verify.py: separate source-audit labels no longer present",
+  "cause": "Concurrent manuscript edit merged the two tables into tab:source-audit; the four numerical rows are unchanged.",
+  "source_sha256": "ad4d24a4b31104a46e62f7f5d7776904ef6c43383be31378f20913d12382614a",
+  "resolution": "Retain the concurrent manuscript edit; validate rows within the combined property blocks and rebuild PDF against current source."
+}

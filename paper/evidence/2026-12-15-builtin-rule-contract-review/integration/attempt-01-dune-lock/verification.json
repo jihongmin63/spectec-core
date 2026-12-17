@@ -1,0 +1,2072 @@
+{
+  "state": "failed",
+  "started_at": "2026-12-15T06:37:20.828869+00:00",
+  "production_sources": [
+    {
+      "path": "spectec/bin/dune",
+      "sha256": "55002ca5f2ef158127a68a4eb84e9c88044566ce76205e4edb6b56c7a709a1a6"
+    },
+    {
+      "path": "spectec/bin/lsp_main.ml",
+      "sha256": "2246bf1d6905ad5d8e28662b3ab83864c37974b8de150e98a30526de54e561b7"
+    },
+    {
+      "path": "spectec/bin/main.ml",
+      "sha256": "95a5453885e4a717daae7efcff0fe5eb9c54f60c5727ede44fabadaca16a5153"
+    },
+    {
+      "path": "spectec/lib/backend/splice/anchor.ml",
+      "sha256": "13172d6c350e2460fadc2ce91ac199cbfce59939edb1731e27aead38ce079cec"
+    },
+    {
+      "path": "spectec/lib/backend/splice/anchor.mli",
+      "sha256": "4c136ef6744587522d0d07eb7b1acb1d38321fc1144f7626c4aedf9b22fed24a"
+    },
+    {
+      "path": "spectec/lib/backend/splice/cursor.ml",
+      "sha256": "fe494ae987a2a6a5717923e39f21f17f0263d6a55f48222ee27b8fad96c0faed"
+    },
+    {
+      "path": "spectec/lib/backend/splice/cursor.mli",
+      "sha256": "4e49aac5893cbd160346b1cd3dcd1eb1e2c15269c801cd7ad6d3cbea99717107"
+    },
+    {
+      "path": "spectec/lib/backend/splice/driver.ml",
+      "sha256": "8b87211464ff7fc01b95622e1ac0a0f9e7df125cc6e92abf22123a5e7ac17c74"
+    },
+    {
+      "path": "spectec/lib/backend/splice/driver.mli",
+      "sha256": "745810eec38ab8f663404250ed876175c9d698f8597cf1af010273b79274eba3"
+    },
+    {
+      "path": "spectec/lib/backend/splice/dune",
+      "sha256": "81fef60d45f7d78dbc429e5f5ddd474e50533948a39d79f53ba50f6e59695b64"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/func.ml",
+      "sha256": "038e026d8e2f543c2b9ac692a2e0cf079fb25518deb5de22e57326076d922570"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/func_title.ml",
+      "sha256": "bcb7a26ef92453e4763e018a988d14638d24c7cef0db1c79fc363bcbc854470d"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/group.ml",
+      "sha256": "6b414def414351b47a77d8fb438f326b078ddb32fd0d6b5ad92d9591af14c979"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/rel.ml",
+      "sha256": "a3c560448831b453032f2499b9da7dd352f45f35acb14b30eac386bd84ba8f1d"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/rel_title.ml",
+      "sha256": "3b61c8dec6d5361721ea646bc351c84a43557b206fc364e4fce645a98c844e30"
+    },
+    {
+      "path": "spectec/lib/backend/splice/entries/syntax.ml",
+      "sha256": "3eaebba032e9bd514fe1cedea3e674692fe852fda1e120be104c01ebf909e423"
+    },
+    {
+      "path": "spectec/lib/backend/splice/parser.ml",
+      "sha256": "1e2c77a8a15e2f48ffb31e631bbdc72a2c997f07ee99b352477d3095a8605ccc"
+    },
+    {
+      "path": "spectec/lib/backend/splice/parser.mli",
+      "sha256": "a5f809b89a08bd070ddac7f856949d41ce0098387557c67fddaec782ab57ab21"
+    },
+    {
+      "path": "spectec/lib/backend/splice/registry.ml",
+      "sha256": "457c30b8cf1cce8cec1cf06931bcf0fcbb0e1b94e953b23551c58f0459c56ccc"
+    },
+    {
+      "path": "spectec/lib/backend/splice/report.ml",
+      "sha256": "f2fc89aab5e42980cd7ebcbc99f31a4c97904d0f41d23812483c1a4261909154"
+    },
+    {
+      "path": "spectec/lib/backend/splice/report.mli",
+      "sha256": "6214d12eb879c791959f4b4ad3b30bd89ae4f45f01ea6c18c07e2187457a3e53"
+    },
+    {
+      "path": "spectec/lib/backend/splice/store.ml",
+      "sha256": "9b0f33b604e43f42fca7664f03f63309ddae7ca2e4bec938f9e2fd7135ec095e"
+    },
+    {
+      "path": "spectec/lib/backend/splice/store.mli",
+      "sha256": "1d05e4dc726f0ed709da4f843fa4df2b8622f0bbe575b673ea4d41fbff38f674"
+    },
+    {
+      "path": "spectec/lib/batch/batch.ml",
+      "sha256": "8824a8672db970db428c2e8ecf960d7f8b1b6f3bb0ae659d9395a6911638fb7a"
+    },
+    {
+      "path": "spectec/lib/batch/batch.mli",
+      "sha256": "cff6a5219fe970720551440cb9971ae2e31c8e50f92c343887a88f2f8eb8999f"
+    },
+    {
+      "path": "spectec/lib/batch/dune",
+      "sha256": "4a54c317e1688566c3373593fb7f83c16f21d58059c38b9157b2183841a4134f"
+    },
+    {
+      "path": "spectec/lib/cli/analysis_sweep.ml",
+      "sha256": "8395cc5dd374a52ddc8859d808dcb87b11beb98464437be4b5276dbb84991a19"
+    },
+    {
+      "path": "spectec/lib/cli/analysis_sweep.mli",
+      "sha256": "bbeb2255f9b4a5074b547e8547d661c68bd9db5efbfeb0d265f7dc3d46f99e63"
+    },
+    {
+      "path": "spectec/lib/cli/cli_args.ml",
+      "sha256": "48a264a2e1d2f7854f4cb96641d512687f1f9204b61fbb743284695700ad9dcf"
+    },
+    {
+      "path": "spectec/lib/cli/config_file.ml",
+      "sha256": "ee0e57016f96030d4244afe7007a11496a25a09168fb73eaff9f089c9a5d3d5e"
+    },
+    {
+      "path": "spectec/lib/cli/config_file.mli",
+      "sha256": "6a7989f2b1795cca8e7041fb0ea26734d08443b5c23464a9610f855bb080952c"
+    },
+    {
+      "path": "spectec/lib/cli/dune",
+      "sha256": "fe800c18ee7fb663a40e25a1c6d0b9a44d2d9fca1b21e94d02ddb8b805e4662d"
+    },
+    {
+      "path": "spectec/lib/cli/error_handling.ml",
+      "sha256": "384e8e6fe11b35fb4e1c1d00369a8cee98d1928fd9198c582bdd0f203531ca84"
+    },
+    {
+      "path": "spectec/lib/cli/error_handling.mli",
+      "sha256": "c95a7d32db4b99953f03c32e985bc500ae030b2d0d8f076352f44546759b1323"
+    },
+    {
+      "path": "spectec/lib/cli/plugin_loader.ml",
+      "sha256": "05fd4d2f089b9638d1acabc9a944ffa0d3f5e2b4a37ec9a5f155d49a8dedef02"
+    },
+    {
+      "path": "spectec/lib/cli/plugin_loader.mli",
+      "sha256": "02fb7e71826dcf50a8fb30b99acf307c425c82dcf73c2e5d68ed37c7a88a9b02"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/common.ml",
+      "sha256": "36208a6343afdbe237461d15bcf9eec142108000ee324b0d8cc0ad19202e04e1"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/confluence_command.ml",
+      "sha256": "b33c5ab4a18b90b621c5576f8bbd0956c782d929dee966e5d351571c7333999d"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/confluence_command.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/dune",
+      "sha256": "f8efdaac6c52dc38a36f37c23675e9ca3d408f20b2e476cd1cd459662dd7fe1c"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/emit_command.ml",
+      "sha256": "9510836e51cc5648f50d80e6f53b8f2bc2545234457e4ea0258c186d673b901c"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/emit_command.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/p4_frontend.ml",
+      "sha256": "f95f7fa5aab4381fc4338b1d171e4325c78726fc056716650d0a1282ff0462b1"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/p4_frontend.mli",
+      "sha256": "d2d8878b55d774e9ce765ac9e750379f01c51018c00358ed34e29826957dfac9"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/rewrite_group.ml",
+      "sha256": "122f8e423530eac75006ced2f6ca3cee04b4742d8cbb5406e03b248f14ae36d1"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/rewrite_group.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/run_command.ml",
+      "sha256": "5bf9eed2c89a39ca6991cc0f4ead1462f9415e68e6e8bcca9fa148c59cbf6a5e"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/run_command.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/slice_command.ml",
+      "sha256": "11d6e3aa0e3d2914ee74ea695d99e126ef1bc6b03c57d4bd000d0fa33e60ca9f"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/slice_command.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/termination_command.ml",
+      "sha256": "514e581f6a98ceffab6bbad7c6458b366bb0c4aa0e499eeef14605e64c34ed52"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/termination_command.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/termination_results.ml",
+      "sha256": "5f71584a707c6ef1321e10ee680af0a6ae0a74b1c142234fb15bc71d1139110f"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/termination_results.mli",
+      "sha256": "1a60b23c31ce5809c0874dfc29dfd3403e43af304755bbb3ccf60a31a75a6fc9"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/verify_common.ml",
+      "sha256": "aec8bb29662e2b2d533a08e0354b2f8e5894c7bcb446065b5fad91783b6ace68"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/verify_group.ml",
+      "sha256": "1e97cbf06e078c5da26bd0200de0e3092cd7a00ac05aa2a7fc9978e6f83d52a6"
+    },
+    {
+      "path": "spectec/lib/cli/rewrite/verify_group.mli",
+      "sha256": "1c4c1a46f286082b2ac48f462f2f3be510d46047766a55e598ec6575e53f11dd"
+    },
+    {
+      "path": "spectec/lib/cli/spec_source.ml",
+      "sha256": "2ead61666c6c6f7b8c530fc9ea4917ef96a4ad57d797f5936d8e0f31b26eb870"
+    },
+    {
+      "path": "spectec/lib/cli/spec_source.mli",
+      "sha256": "3bd75bbff2b2ec2d69ce3e731df890fb83fb4045682c4f87b8998c4e550ac029"
+    },
+    {
+      "path": "spectec/lib/cli/subcommand.ml",
+      "sha256": "2e118d70c3ac6221c5ddeaf3a696c79df9957a59081f204de2ac03c2ede7e676"
+    },
+    {
+      "path": "spectec/lib/cli/subcommand.mli",
+      "sha256": "a534a55d03dce5763718b727b367b6f25e9f87a00d76ac24de10ffde06d90cbc"
+    },
+    {
+      "path": "spectec/lib/cli/target_cli.ml",
+      "sha256": "f1a022cfb6e5c5f97e3d1ea92012f89fae341f41b3ea0ded4289d4e1806bc044"
+    },
+    {
+      "path": "spectec/lib/cli/target_cli.mli",
+      "sha256": "11c41949cb90d64cfc8c0db6de18475c6497c861b844880e777de68e00733107"
+    },
+    {
+      "path": "spectec/lib/cli/target_registry.ml",
+      "sha256": "afe89070bb929ffc2088b095ba54577199b3cddd15817e765dd7bbd773705179"
+    },
+    {
+      "path": "spectec/lib/cli/target_registry.mli",
+      "sha256": "1277ab887945974a5595d0a0e05044693705e96ed8fc6d43673d004987dec101"
+    },
+    {
+      "path": "spectec/lib/cli/task_cli.ml",
+      "sha256": "34082aa51e3f0fd3559168493c62934c799721c76985999ca148672d615485ad"
+    },
+    {
+      "path": "spectec/lib/cli/task_cli.mli",
+      "sha256": "fd0bda6645eb8faa64c1058e2c70b051439b427baec3fe02b57ea3c330e74699"
+    },
+    {
+      "path": "spectec/lib/common/annotated.ml",
+      "sha256": "9607e7a42a914d3cf52b607431767a02bb343ab2e8dc52199205bf640b6661f1"
+    },
+    {
+      "path": "spectec/lib/common/attempt.ml",
+      "sha256": "0c1c63cf46f6e619c5cb4e4e618ae3849e4d76aea485f7fe41bddc350c2900ff"
+    },
+    {
+      "path": "spectec/lib/common/common.ml",
+      "sha256": "f1be0f045de192e2ec126bfb8ac03d9c88ad9fc1d08ff63f5b732ab2e0fbbf42"
+    },
+    {
+      "path": "spectec/lib/common/common.mli",
+      "sha256": "d7dad9bce162b5041835da3230ddb49cca9dd6d098e7318e173b124e535bf403"
+    },
+    {
+      "path": "spectec/lib/common/domain.ml",
+      "sha256": "0a80dc645936706ba18ceea383e2f0402afb631627db0070bc421e0187bc11b0"
+    },
+    {
+      "path": "spectec/lib/common/dune",
+      "sha256": "c5bd29e164ad9fc4da68ed507e5a0921dc715add7bfbe1ac20ff5c9c72fda103"
+    },
+    {
+      "path": "spectec/lib/common/error.ml",
+      "sha256": "9a3f1e6476a406cdaeb06fbf947fa32ed44ec53711ab8a13c8422f58035d461f"
+    },
+    {
+      "path": "spectec/lib/common/internal_error.ml",
+      "sha256": "54422bdbb379af60a1ddac777010c55a7be6960c0e402ed6a04e342a0e0117ea"
+    },
+    {
+      "path": "spectec/lib/common/location.ml",
+      "sha256": "0af8052bceeeb6a78ba3bebee9fbca7aa38dae833a057add52edc9c179e4e0c0"
+    },
+    {
+      "path": "spectec/lib/common/location.mli",
+      "sha256": "55541f35dc9b328c198603c9ce404708fcf8d88dedbf492abcd6d49635ac452d"
+    },
+    {
+      "path": "spectec/lib/common/print.ml",
+      "sha256": "a9382c3c0a9208ca3af26df7e1188bb4c06bcc5ea4180a788292216c3eaa0c00"
+    },
+    {
+      "path": "spectec/lib/diag/ansi.ml",
+      "sha256": "1b274e6f597a9ab9e8cd61f4d4997fe0ed2c2e8729be21f7d5f4318e83144fb1"
+    },
+    {
+      "path": "spectec/lib/diag/ansi.mli",
+      "sha256": "2dec879f63df89ddb6fde900480ed4ff9cb269e55714d60bc0d1aa19f882681f"
+    },
+    {
+      "path": "spectec/lib/diag/diag.ml",
+      "sha256": "0869b7112eee2f43f57c21fd9431abcd5b8067efc507a94a8ad21d5cb0c5f5d8"
+    },
+    {
+      "path": "spectec/lib/diag/diag.mli",
+      "sha256": "b4f6bccd3de31d5602da4526e66eac7ad127289b97f642a6fb3fe3f5ec6cb702"
+    },
+    {
+      "path": "spectec/lib/diag/dune",
+      "sha256": "85b1214b9236fa371f57dfdc72a07be93b53ba6fe172b9bab2fb030a427a36fd"
+    },
+    {
+      "path": "spectec/lib/diag/record.ml",
+      "sha256": "5abebdbde52fc9c6bc3d64ea49ddb88f38bc35a4db79ea0b9a813bf0e0013d38"
+    },
+    {
+      "path": "spectec/lib/diag/record.mli",
+      "sha256": "46781816cd16b19a77d8462541e1e1ebd3842c4386a168984159783092e5607e"
+    },
+    {
+      "path": "spectec/lib/diag/render.ml",
+      "sha256": "ceaa8449dc7529e0fde969a751cc204b7c7a653f47beec6485da62dd8af659ea"
+    },
+    {
+      "path": "spectec/lib/diag/render.mli",
+      "sha256": "43b99c88a5184224d862ab759cf6f936676b4a7c8be45b08f3b588b30226af4b"
+    },
+    {
+      "path": "spectec/lib/diag/source_cache.ml",
+      "sha256": "33008277952f1c00289af637467df61881abc27f59a2fd9c3800abf61fe8f319"
+    },
+    {
+      "path": "spectec/lib/diag/source_cache.mli",
+      "sha256": "2da009c859ac66f07506376b08455e4ef05685b1c08962a82fe7e8ca9187cf45"
+    },
+    {
+      "path": "spectec/lib/dune",
+      "sha256": "bd6aaab21e4616fe0c953573e13f0c466948e7ff63a698c6dda3f155bcc960df"
+    },
+    {
+      "path": "spectec/lib/envs/dune",
+      "sha256": "85fff05eba6290d5373df0d8dd446e5f1a77efaf5b1f886ac1c6638b988e9a13"
+    },
+    {
+      "path": "spectec/lib/envs/envs.ml",
+      "sha256": "7c54152c1105286e5bd14b537dec5d875388134b567cfbf605db1e2a9466530b"
+    },
+    {
+      "path": "spectec/lib/envs/il/dune",
+      "sha256": "658ea8dee36cc6b897cff91a28a84cc917f38bab13c4adaf6abce026ef36ecbd"
+    },
+    {
+      "path": "spectec/lib/envs/il/envs_il.ml",
+      "sha256": "d3abbd17d98b7bb94a97867b603dd6fa0df6d7942782b3184c76becf91b4c9d8"
+    },
+    {
+      "path": "spectec/lib/envs/il/typ.ml",
+      "sha256": "42985c6b6dd5164b342f6d2f153ec252582103063239971bba5abb39924dff16"
+    },
+    {
+      "path": "spectec/lib/envs/il/typdef.ml",
+      "sha256": "05367a414a5558cedf8b0b94634ee888438f5ab3403d754114958353b05a3782"
+    },
+    {
+      "path": "spectec/lib/envs/interp/dune",
+      "sha256": "31d807a2f37a0ad9cb291dbf67323e7ad960ce69b941f3a6a8e6380888c4bad3"
+    },
+    {
+      "path": "spectec/lib/envs/interp/envs_interp.ml",
+      "sha256": "ac997c7d9e4e7ffac22dd2d8643262a04eda346de12b8abd04d5ac4c3146587f"
+    },
+    {
+      "path": "spectec/lib/envs/interp/var.ml",
+      "sha256": "7d6da135c039b912b071e1edb31f230d9728435022349741c7a2e16208e51d97"
+    },
+    {
+      "path": "spectec/lib/envs/make/dune",
+      "sha256": "d435501be0d01093283da64731efafd093f3dab9845456dbdf56a33e6a0056ca"
+    },
+    {
+      "path": "spectec/lib/envs/make/envs_make.ml",
+      "sha256": "a8e64a418bae3abea84828d6ac3d70a580d269114a6b300625cd7227b596e163"
+    },
+    {
+      "path": "spectec/lib/error.ml",
+      "sha256": "ee89eed1fdb31ed21fa5d97b8fffe4a6d9e22f5775094e0229687b1240405aab"
+    },
+    {
+      "path": "spectec/lib/grammar/dune",
+      "sha256": "a2552c09cf5ffe716ef8f977457949b35b8ab96b76d79144197fbfd62c55aa38"
+    },
+    {
+      "path": "spectec/lib/grammar/grammar.ml",
+      "sha256": "4b6a12e713f369da78f6a109b497c1ea30f93af250d51d0c60fc8d85548e4dd4"
+    },
+    {
+      "path": "spectec/lib/grammar/grammar.mli",
+      "sha256": "6f6e613627c612038a26bcac926c1e76ea3610c08d38ea4514da347040d2348d"
+    },
+    {
+      "path": "spectec/lib/hints/alter.ml",
+      "sha256": "941878ba86f125bc1b1a923cb345f91bbc711247b67ab49fa22f754756587c43"
+    },
+    {
+      "path": "spectec/lib/hints/alter.mli",
+      "sha256": "407c91acf4103a6de951df5411e83f50e8611e8e8670fba0059af95b5d7634d6"
+    },
+    {
+      "path": "spectec/lib/hints/dune",
+      "sha256": "c6db7bd0756af51eed03efa2a8d280732177a4c139134d47834afbebfd7424a8"
+    },
+    {
+      "path": "spectec/lib/hints/fields.ml",
+      "sha256": "4b5dfb5e1e5a9206e760f3ce5915cfba4f78c85e25f97ee100434f254de1d88c"
+    },
+    {
+      "path": "spectec/lib/hints/henv.ml",
+      "sha256": "3b37a86823a147db99ee0ca4a61011272fc8062522259c421de6418f887968ed"
+    },
+    {
+      "path": "spectec/lib/hints/henv.mli",
+      "sha256": "0140ba946635f44b9fd96ae87ccae4e65850f9dcd713c398eb5ba1b4fe906fef"
+    },
+    {
+      "path": "spectec/lib/hints/input.ml",
+      "sha256": "22430e721a97bc7cc67581d4cd1c1c6cd97b369869339a462d83c842d71b851d"
+    },
+    {
+      "path": "spectec/lib/hints/precedence.ml",
+      "sha256": "471831249ec4bf078406a29d2d8d0f6f9f669a8191f0714802266189b33ddf4c"
+    },
+    {
+      "path": "spectec/lib/hints/precedence.mli",
+      "sha256": "00da6b5d893aa34db97246b1020179ee16cc1a0700f3bd1fb9ea36aef4ce18cd"
+    },
+    {
+      "path": "spectec/lib/hints/registry.ml",
+      "sha256": "1fdc44e6cf8e0107613ed0137a885bf0411354943b31a55b2f1e6ffe406639b4"
+    },
+    {
+      "path": "spectec/lib/hints/registry.mli",
+      "sha256": "4fea51d80480af923d82c7c6fb5c6ea80b692433ecbeb8b24b36f3e63b53470a"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/dune",
+      "sha256": "d9150e7824e7146cbdf7ed20f4ab228286547e548e8a4cd96bbab0d0892a0fb4"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/event.ml",
+      "sha256": "f6373bc88e732ee2a812d58a81b7ab14034a660bfc7fc32723c0e5e76df184b3"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/handler.ml",
+      "sha256": "831f1db70e8f7392d3ba4caf8e921d708d5b9873dac37dafa5f1398de3526653"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/origin.ml",
+      "sha256": "f3635e014ba928fd15272b4d766479f94d6f7d5aa874225b4d7cb886fa1344ba"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/origin.mli",
+      "sha256": "71076db41871a72fab812a30b7d7a16e310766132345d349cf7b287946693735"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/output.ml",
+      "sha256": "218e6d46502f4c716e5b79268f3133d76b00dc080d42f6d3dd0505fc460a6a4b"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/output.mli",
+      "sha256": "14f5230fc42d4372c5fbac32e50822f550406df2f94c3bef1262b897a3bbd3b1"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/value_event.ml",
+      "sha256": "a2e72317159d0b74c805839642609156151ca9a245ad3ade30489a405ef3f0a2"
+    },
+    {
+      "path": "spectec/lib/instrumentation/api/value_event.mli",
+      "sha256": "1393a4a6616022b3a54c2efbfdd2c564a5a0d3033264beb6a3cafe5cc5532d10"
+    },
+    {
+      "path": "spectec/lib/instrumentation/common/dune",
+      "sha256": "48cd728e57149154ad86a2981f2452599c970c64700e7ce72a8349311ffdb427"
+    },
+    {
+      "path": "spectec/lib/instrumentation/common/exn.ml",
+      "sha256": "2d5919af6ae3a6eb4c98dd359743a32c8123910f373527fd63dc4378cc5a28b6"
+    },
+    {
+      "path": "spectec/lib/instrumentation/config/config.ml",
+      "sha256": "6178b768e5912f045133eea6b151ac4cc20e87df294bd83f66cbb4ef3a95e50c"
+    },
+    {
+      "path": "spectec/lib/instrumentation/config/config.mli",
+      "sha256": "59a8bc06c3467520905977415868daa86c9d42fe6fe5705d5c46f636983d0c03"
+    },
+    {
+      "path": "spectec/lib/instrumentation/config/dune",
+      "sha256": "6c937b50e1a3803f99def87fd749a78046d284f473632a5feddd29939a5b61f1"
+    },
+    {
+      "path": "spectec/lib/instrumentation/config/handler_config.ml",
+      "sha256": "fdcc08dc696e704295ed114e7051475225cd4be4bcb4ab8fcd59da7665577f16"
+    },
+    {
+      "path": "spectec/lib/instrumentation/dispatcher/dispatcher.ml",
+      "sha256": "48ad0a49a043166ef4219180dba3f2e63cb2379f63c41d8d1d511037244f674d"
+    },
+    {
+      "path": "spectec/lib/instrumentation/dispatcher/dispatcher.mli",
+      "sha256": "c12796cf2804e2f671c76442b246e4fdd494a4c140dddefcbbf7555b8952763f"
+    },
+    {
+      "path": "spectec/lib/instrumentation/dispatcher/dune",
+      "sha256": "c4d56dbd35740c17d80828d3ef73c2a1dd29eda7e4bd472d308681fa79e5aebf"
+    },
+    {
+      "path": "spectec/lib/instrumentation/dune",
+      "sha256": "81d56239bf1e45d1d11cbdf0134955e02a74e276b19077f025f7843776ca5288"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/branch_coverage.ml",
+      "sha256": "403e303179c3ebc09c8bf07e7b75c443c85dd9d6d6a4236553f787f9234b9816"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/dune",
+      "sha256": "e3aa09ea5f767d854a000499e2692bfc2edccca2a7474ecd65320e4cbe56a269"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/node_coverage_il.ml",
+      "sha256": "c72e3c91bf55fc3674dfb977d4b19fda404a726d72ff8f88f6b17e766c1f2c71"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/node_coverage_sl.ml",
+      "sha256": "a883cb300b6ecf96028bb8e7909c1317eb7980fd7e0eaf6ae23528ea510f1f49"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/profile.ml",
+      "sha256": "30103b520b56cd9a69ec378d3564f24423d74b8b148bb41fd1c2b5580386d05d"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/trace.ml",
+      "sha256": "ea8525d1133d3bf125ab05e3e813ecf7eeec5f0b7ea97063e39d63d57a076984"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/tree.ml",
+      "sha256": "a0ad1ffa6f8e15bd54fded902221fb874fcc3a71367299166b048a916fd1f6ae"
+    },
+    {
+      "path": "spectec/lib/instrumentation/handlers/util.ml",
+      "sha256": "fef31a40c7498f9a7c8d12499f832838a803a33643139ce3dbc963c8825e6594"
+    },
+    {
+      "path": "spectec/lib/instrumentation/instrumentation.ml",
+      "sha256": "273642c5e05932d1b7b45739b203cd8d3e95b6f93df6f09bec7129ea92239998"
+    },
+    {
+      "path": "spectec/lib/instrumentation/instrumentation.mli",
+      "sha256": "7bdc37c019225ba6cba33e5072860c52d50a584b59ecae5201a986e8c5167d79"
+    },
+    {
+      "path": "spectec/lib/instrumentation/spec/dune",
+      "sha256": "539d4a01469d82e87d519a9165253a7c255a3ed15e78c8171b781f0f016010f2"
+    },
+    {
+      "path": "spectec/lib/instrumentation/spec/param_utils.ml",
+      "sha256": "a4191c5a8a57c1fe9368e03e3a2ab307714b40d374652ac911acbfbcec1ab167"
+    },
+    {
+      "path": "spectec/lib/instrumentation/spec/spec.ml",
+      "sha256": "1479f80945f47589302c555deab15b87e74191270b943e7f7d32efdf8bba7db8"
+    },
+    {
+      "path": "spectec/lib/instrumentation/static/dune",
+      "sha256": "bb0fddb2540370be942b401381b722d92fcfb587f41db20b83e4bfe3a72b89cb"
+    },
+    {
+      "path": "spectec/lib/instrumentation/static/premise_uid.ml",
+      "sha256": "21bd32ff5aa9effbee42f6d4f4b5368bb156d2600a1052dc97680989c386a324"
+    },
+    {
+      "path": "spectec/lib/instrumentation/static/static.ml",
+      "sha256": "0731c981da1dc5263e25bbfc8b6cb267d28c54b1560ec5b4102aef4ef0611bbe"
+    },
+    {
+      "path": "spectec/lib/instrumentation/static/static.mli",
+      "sha256": "b56c71821603e977678d6ff01ffcc126c31ba234a216fa21cee02b0b8bd424b7"
+    },
+    {
+      "path": "spectec/lib/interface/concrete/dune",
+      "sha256": "5a97a4d3a1927f490911c831264868f891e10c66a6c71839e9e960cfcebfa99a"
+    },
+    {
+      "path": "spectec/lib/interface/concrete/hint.ml",
+      "sha256": "4a84c1ad53e80dcc8465b41a9c9f3253f00185032cc83b9892c43e57e3d1317e"
+    },
+    {
+      "path": "spectec/lib/interface/concrete/pp.ml",
+      "sha256": "e9edf56d8a4fb6f88642d442f0c4b87dcb4c6fd72390704adb137298e38c4525"
+    },
+    {
+      "path": "spectec/lib/interface/dune",
+      "sha256": "f6ca123d8c3dc76949cb63b8b06da21f87c5a5c9f5dbed1b54c9729a32d1bc67"
+    },
+    {
+      "path": "spectec/lib/interface/interface.ml",
+      "sha256": "ee05e5596d45906bfbde61de23e9235e160807c32b0c7bd665dd145e51f5cc17"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/arg.ml",
+      "sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/builtins.ml",
+      "sha256": "5623fb01bf409fab52393f030642db7fe72a7d139946badcd75486ba3971e266"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/callback.ml",
+      "sha256": "953aac3624363ca32e87b7f2209b1b33806ea945a93e38c9d78a2ec6f8aea02d"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/callback.mli",
+      "sha256": "817ff4bd8cd2415c428096e2b56e1dba3cfabf3c62bed3ada411d7b7c6c8a8f5"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/define.ml",
+      "sha256": "99eb4c75bc0e9552580c09354bbcb46ec3d2ab8ba1b7da3109796131e9a4b0dd"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/define.mli",
+      "sha256": "bf90aa772e8239b73b3ceb208227d9c59283ef2d893dec375cda7be9c8b05db6"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/dune",
+      "sha256": "d5caf1f9c1419b4b1275286ddd5f698bf9d67a6cb5c6cc8df2d92da74de6465d"
+    },
+    {
+      "path": "spectec/lib/interp/builtins/error.ml",
+      "sha256": "f024daa1936257a6c7452e4c943219bc329220524344cfbcc223302bed0cfeee"
+    },
+    {
+      "path": "spectec/lib/interp/dune",
+      "sha256": "a49a81dfbda5bb2170ecbdfcff4177a232adda10b7e6e80175cbe0b6cf1f93fb"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/attempt.ml",
+      "sha256": "a2aee023371e925bd8026c0a738356722d83395e91a2f1eda38e8874fe4fd43d"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/ctx/ctx.ml",
+      "sha256": "7e1edea04be59faef9133e9472a3fcdc9f826a0bebee3f9fc34e54fa28e96f5e"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/ctx/func.ml",
+      "sha256": "3e8e0a992f8efb71beedb6321457dd3636942b217d21385eede90fbb28c0b978"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/ctx/rel.ml",
+      "sha256": "68e902da4d1655de3e3b4518b449c74d58b5f3d14438bb273c388daec5fb9c5b"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/dune",
+      "sha256": "cc13991e5054c0791bd28585a63af590634233d443385fa7dc7c83b6f763f853"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/error.ml",
+      "sha256": "d0b51700fa103344f7856a1929e9a28c4fa39db64cf46cc167ec44c78fb4d76a"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/eval_il.ml",
+      "sha256": "f3ff1d77f26b6494996e86936cfab8fd609d4461b5bde43a3eac58e6ed5631e8"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/eval_il.mli",
+      "sha256": "c2d10d6211ceab7797f3149b45c219ad3761374fabcd5ee64ccae385425640c8"
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/ctx/ctx.ml",
+      "sha256": "7e1edea04be59faef9133e9472a3fcdc9f826a0bebee3f9fc34e54fa28e96f5e"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/ctx/func.ml",
+      "sha256": "03e1cda910db7a74a990a99a844910f2fd8b738b9a3fcd2c01762f2d419c8776"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/ctx/rel.ml",
+      "sha256": "ef8cd75dc3a132732864a773fd7271a9f85684c68d2cbd8a08124c152364d074"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/dune",
+      "sha256": "9c1b9dc6a2754c0337ccdc00569d04b455c55834fa58b5b62c6429d1c13f1261"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/error.ml",
+      "sha256": "539a1e04a8f9d731d4db97df613892590d74840e9885963300f30ea2ccee134f"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/eval_pl.ml",
+      "sha256": "f1e1daa7395f7d4a3fe945e78d9e23a93a592d883634a1e9eee2ecc1edcde7b8"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/eval_pl.mli",
+      "sha256": "a32d3e715ce954cc2d079cf7de336292c5edab7e102a3371eccf869ec953db73"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/interp.ml",
+      "sha256": "20f4223c7623d75d66224201f231fe7d272c31e4f7b1450665359d7fbb3e5a67"
+    },
+    {
+      "path": "spectec/lib/interp/eval_pl/sign.ml",
+      "sha256": "6e8d2ed5c10f1fdc33f88d1da58bb92e7d4a68d715bf7e4806ce1b6a6096f2a0"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/ctx/ctx.ml",
+      "sha256": "7e1edea04be59faef9133e9472a3fcdc9f826a0bebee3f9fc34e54fa28e96f5e"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/ctx/func.ml",
+      "sha256": "4ed30962edd0d0d3d164671bfe382e67c5143539b18b2c65cfb6a93cb4f887ed"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/ctx/rel.ml",
+      "sha256": "9cfd207742849ada0e00ebf8a8d1fd9dbe0f8f726c3843f762771367c0d1de0f"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/dune",
+      "sha256": "b4a538654ea522d63c725cf3cf7dd73b47a2267d5b8fdbc0207cbc9db2416ea3"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/error.ml",
+      "sha256": "84ace69262fb38fc5fb9581e418c9b8d4ecf13181d19679049a8b2985d895e72"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/eval_sl.ml",
+      "sha256": "6f0ada96f833501bac6e52a6bd657d7a4807a72e47aaf4baf2430dee7280ec02"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/eval_sl.mli",
+      "sha256": "5da99af16749945854af6ff2c038119363504ea4d5617ca7f58f215a070e3bbe"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/interp.ml",
+      "sha256": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b"
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/sign.ml",
+      "sha256": "0fa6fee664665a7c4610fdeaabfb8b1ca4aa7f834020fe4aaec06a99f696f89a"
+    },
+    {
+      "path": "spectec/lib/interp/interp.ml",
+      "sha256": "36db26d71887fd4a0fdf0dc197073d575cbd37b274bd78e9c3e03298060e36d3"
+    },
+    {
+      "path": "spectec/lib/interp/interp.mli",
+      "sha256": "99a44e6d7d6994c1268a76f0f980e1a4b59c77c8efddec7ee9b5d79f6023742b"
+    },
+    {
+      "path": "spectec/lib/interp/opaque_types/dune",
+      "sha256": "167537dceae888b76e737b1571ffffccbf735f53818dc91994ae5f8361db122b"
+    },
+    {
+      "path": "spectec/lib/interp/opaque_types/opaque_types.ml",
+      "sha256": "93a36e247593e06758b6efd5b3aa57a39827e6317916ffdfc0c23baabb7e84bd"
+    },
+    {
+      "path": "spectec/lib/interp/opaque_types/opaque_types.mli",
+      "sha256": "232a08f9d312f55e9fb708bc77b8b66f15fa2bd486a560b23b223f47ceadeda2"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/cache.ml",
+      "sha256": "edb060d1dfcf1b496586746c47e9208baeaf827e3158101dcbf3f503a3b321fb"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/context.ml",
+      "sha256": "2deb1f9a0cbb60c576282c1775cedd604e73b7d7d737d982991aadbca07b7b86"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/context.mli",
+      "sha256": "bb3dd92d7b7603154336919e4129e74022edf8ef3790260fc3b7026700ca5473"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/dune",
+      "sha256": "f0d1cdcc8d6f568c2d181b1a07e4f388e5aedeb7d02a26c909035c8cee44fa44"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/emit_value.ml",
+      "sha256": "a392aa9daa183960e830969c9f650d87d55e626a4210e9ff6ae7cc7ceaffb347"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/emit_value.mli",
+      "sha256": "b2bb54d4e5728ca1218b44c5afe5fe9aca4e6f3fd8adb6529ad531b8dc67330a"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/expression.ml",
+      "sha256": "55738a0f53a15733e124457a73f9e4054f1702e14c6c93fa4a78803b9ac5be6a"
+    },
+    {
+      "path": "spectec/lib/interp/runtime/expression.mli",
+      "sha256": "02501bfdd3764bcdcd96b9214b4281104dac224a197bf2e9c2fc2751514cffd9"
+    },
+    {
+      "path": "spectec/lib/interp/target/dune",
+      "sha256": "48378add17e819779ca97440ffe729da75f493e75faa49942a02c7c4eb424367"
+    },
+    {
+      "path": "spectec/lib/interp/target/target.ml",
+      "sha256": "daaeec58079b8db9b57966bd5a157b6de6c214c29cac52c2f04340dafa2ba8c4"
+    },
+    {
+      "path": "spectec/lib/interp/value_typecheck/dune",
+      "sha256": "59434f23bd069051895e2bb72e7c6e90cca339722a8cdf25606018056d75d4b1"
+    },
+    {
+      "path": "spectec/lib/interp/value_typecheck/value_typecheck.ml",
+      "sha256": "9ae36883e8c18531522a3d41c38e42b365d35972e43620b86323bfacdaa14935"
+    },
+    {
+      "path": "spectec/lib/interp/value_typecheck/value_typecheck.mli",
+      "sha256": "2ce58210cafcb5be9a57a399f253563bfca88d1bbaf6d6db6f90dd6d9413ba3d"
+    },
+    {
+      "path": "spectec/lib/interp_mode.ml",
+      "sha256": "2877d2504d94c61df4461cb1b4b93a63f8bab36b62fb57d91c289065cdff406e"
+    },
+    {
+      "path": "spectec/lib/lang/al/al.ml",
+      "sha256": "63326e00038d43baf74a12d383d8e37469eafce47f8c0e6fc04ac5a4b1eed953"
+    },
+    {
+      "path": "spectec/lib/lang/al/al.mli",
+      "sha256": "d0c1520e85c8d56be0185ee82c202650ed68fd8bd0667e7afc6628d2cb196172"
+    },
+    {
+      "path": "spectec/lib/lang/al/dune",
+      "sha256": "fa89b38b9ea50ffe1d1a3cca69ba404ccd2f8f404dcdfc98d48da5f4275c59cf"
+    },
+    {
+      "path": "spectec/lib/lang/al/free.ml",
+      "sha256": "b994c166850dcf99f220495c4c57d8a20cbd588ccb468aaab4887f1afd84d9cc"
+    },
+    {
+      "path": "spectec/lib/lang/al/print.ml",
+      "sha256": "272149adcb16aaee95eea4041c919165e97309691adfcd1b77da9305a1164b9a"
+    },
+    {
+      "path": "spectec/lib/lang/al/types.ml",
+      "sha256": "98367b9bd27afab5b7e82ea0938a5416f4675dd14ca0206181b272820a811eb0"
+    },
+    {
+      "path": "spectec/lib/lang/dune",
+      "sha256": "2d616c400d18cb2f276f5a854623e7c66ce00c919e9a462f266a8b29edfe8802"
+    },
+    {
+      "path": "spectec/lib/lang/el/dune",
+      "sha256": "570ad08130b25c6f65b8716e1e1cd6a6da1c850de4b69e047ffd3398c35b4176"
+    },
+    {
+      "path": "spectec/lib/lang/el/el.ml",
+      "sha256": "2170f278ac5fb42ed7f477b260f445498265ea8c74d71ef2e7ccbbc5eb3927b4"
+    },
+    {
+      "path": "spectec/lib/lang/el/el.mli",
+      "sha256": "afe5dae4bd44a9ea307063a6fc36ce3f74a81906784323fefefbb3609d2bc7a3"
+    },
+    {
+      "path": "spectec/lib/lang/el/eq.ml",
+      "sha256": "246fae23da210d9aca00d3ac82789816cf027cbe4b8c8c5bc8c4571406d137f9"
+    },
+    {
+      "path": "spectec/lib/lang/el/free.ml",
+      "sha256": "0fa7afe61a70459cbb5d00e5fd696b0fc5e8194edc77a8fdad0ce32772bf898b"
+    },
+    {
+      "path": "spectec/lib/lang/el/print.ml",
+      "sha256": "4f66ca1efa02c1ac267043e21450ce8ce1f694353de7557c1f321de36691cdfe"
+    },
+    {
+      "path": "spectec/lib/lang/el/types.ml",
+      "sha256": "762ec297bb3395869a98fb417cd9bc634f2764a38a6f6e0753cb8a5734e96937"
+    },
+    {
+      "path": "spectec/lib/lang/el/unparse.ml",
+      "sha256": "e0ad5c393e688c9903c11cc19136fa4183dfa69ef0184b1efef06df7f52c9daf"
+    },
+    {
+      "path": "spectec/lib/lang/el/unparse.mli",
+      "sha256": "e631f25bb0400f4ba746c94c12640463296ef9306fe05e6e30485ef3a0751240"
+    },
+    {
+      "path": "spectec/lib/lang/il/case.ml",
+      "sha256": "bfdd6a47e56562b9b9b0c1239ea9fe43d2df1151a07e47d36872fd4cf82f1f54"
+    },
+    {
+      "path": "spectec/lib/lang/il/dune",
+      "sha256": "3267b197986e538586e7b150f1dc6aa0afa48d12a25c78d433e5bd96976321b9"
+    },
+    {
+      "path": "spectec/lib/lang/il/eq.ml",
+      "sha256": "4f313e0da02d93f6ca19885b359541b75eb89bbdaf5a99f3953bfac9c5882e05"
+    },
+    {
+      "path": "spectec/lib/lang/il/free.ml",
+      "sha256": "bae50864cba9e0466883fa328e3f3f3c0a81ef644bcb47f9f0ba6c166a81be2e"
+    },
+    {
+      "path": "spectec/lib/lang/il/fresh.ml",
+      "sha256": "55d4fc5c539ffca3f2a33dccba20d2f61de57401a3726b7a715ac40354044e1f"
+    },
+    {
+      "path": "spectec/lib/lang/il/il.ml",
+      "sha256": "b147f3bb0cabd97e270cf9c28bb053200ceaceeec41082a1b422ad6b1de216cc"
+    },
+    {
+      "path": "spectec/lib/lang/il/il.mli",
+      "sha256": "cbacfefe226e541c139ca43d8e41eb1258b44b4f9cfbfdecc5df85905cb209b8"
+    },
+    {
+      "path": "spectec/lib/lang/il/mixfix.ml",
+      "sha256": "0190a127ee458714008a27a02fee4fd0681ee06b25a1b61be1f70f7df391b557"
+    },
+    {
+      "path": "spectec/lib/lang/il/mixfix.mli",
+      "sha256": "0afa2642b651e3dc6ff7376faea27d53241581f6ff2d6836f24d7e96e3374dc1"
+    },
+    {
+      "path": "spectec/lib/lang/il/mode.ml",
+      "sha256": "a9a901b654a4c98a41f6eb12052c33ed463704536a9cf147b8e7ed264c9b2a93"
+    },
+    {
+      "path": "spectec/lib/lang/il/mode.mli",
+      "sha256": "236bbc211edca94e8ee998e14a9731b96215ccf5f9fb7af13cdd27ee9c394594"
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "sha256": "fe635be07a9ca93b3fd891b8bc17af0d55403da00ddb956c3d3ac14f0d037fb5"
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.mli",
+      "sha256": "e59b4d6143cc3199eeca9cd3a02add2c290736e29d7be2dbc864b95cd1edb7be"
+    },
+    {
+      "path": "spectec/lib/lang/il/print.ml",
+      "sha256": "d94c3c015188a2ecc16cabe1c1d325546c42e423486adbc11fbebf4de02eb271"
+    },
+    {
+      "path": "spectec/lib/lang/il/print_debug.ml",
+      "sha256": "084552d8ddcc9ec5ad634e3b62942bee2333a8304b70d89a7c91a64953cb1630"
+    },
+    {
+      "path": "spectec/lib/lang/il/typ.ml",
+      "sha256": "6de5c05e958bfbd0c5f90aff1dc203ae21b0cd7aefcd6543a358be12f308501d"
+    },
+    {
+      "path": "spectec/lib/lang/il/types.ml",
+      "sha256": "9133e384a9813d3136145e018a9685946129f83339e400c621b0a0d0346788dd"
+    },
+    {
+      "path": "spectec/lib/lang/il/value.ml",
+      "sha256": "83ab3c527ff1a3c00a644cd4e15bb48083d2109d2545987212877e8f07960366"
+    },
+    {
+      "path": "spectec/lib/lang/il/var.ml",
+      "sha256": "14a505b306cc94314626820c8611df96e3f6f35375fc8af4582350e689f654c4"
+    },
+    {
+      "path": "spectec/lib/lang/lang.ml",
+      "sha256": "3c7186474497b3c19a60d84c1c5b236c287b0ba251c87a8c0ec3dfad6e1a70ff"
+    },
+    {
+      "path": "spectec/lib/lang/pl/annot.ml",
+      "sha256": "ca4505f628392d3e01c641a279bae19fc9dfb85f8ba306cd0ea08b951c3258c8"
+    },
+    {
+      "path": "spectec/lib/lang/pl/dune",
+      "sha256": "819a4c5299f549e9c7238c822a21e6fb871fd3843f1ce42503083e99ff4741c7"
+    },
+    {
+      "path": "spectec/lib/lang/pl/pl.ml",
+      "sha256": "3557aa1618a74f4a10d84b36d0029b33901d68886bcefef811b944b1ff1a8008"
+    },
+    {
+      "path": "spectec/lib/lang/pl/pl.mli",
+      "sha256": "5a2d1da91228a7266db5498c5b7879d42160f01b848e44cb15fb1a4aa8d18e4e"
+    },
+    {
+      "path": "spectec/lib/lang/pl/print.ml",
+      "sha256": "e99d90d717ba8b35d78ccb956d32e6888a9faa16d082b6ffb749823e3b05cda7"
+    },
+    {
+      "path": "spectec/lib/lang/pl/render.ml",
+      "sha256": "cd2fb1e7307ee4c5eae82d7e21531166bff020f91cdc6532fa8ecaf63815d9b2"
+    },
+    {
+      "path": "spectec/lib/lang/pl/types.ml",
+      "sha256": "34596120513fa32b2b6277f4c55b300b073964ce115c483a87e35fdd096fdd21"
+    },
+    {
+      "path": "spectec/lib/lang/sl/dune",
+      "sha256": "eedb56de3cc548f81d3ae1b34fc49014b0e36e386ac25aef810c829af8e027d3"
+    },
+    {
+      "path": "spectec/lib/lang/sl/eq.ml",
+      "sha256": "3e4bc03eb426c2128482c7ba9c3256b144f049356f513fd3893490f5f57db27f"
+    },
+    {
+      "path": "spectec/lib/lang/sl/free.ml",
+      "sha256": "85401f89a7dc82a54001d28a170aee10b554ed8a828275ad80b537b5de38609e"
+    },
+    {
+      "path": "spectec/lib/lang/sl/print.ml",
+      "sha256": "e4bcc5dfef2b598c8086c499a3d09937ccb549fbafa0b2cf0c196988271b9947"
+    },
+    {
+      "path": "spectec/lib/lang/sl/sl.ml",
+      "sha256": "e3d0597ddd61c8890aa9c87e3d2cd7d877d4bb35b2f9b2659fe38cc31c52a287"
+    },
+    {
+      "path": "spectec/lib/lang/sl/sl.mli",
+      "sha256": "1ab2e9029cc06b0ec2e8b30a2e0e0d12f9bfd8e0c8753a0514c2975ade150110"
+    },
+    {
+      "path": "spectec/lib/lang/sl/types.ml",
+      "sha256": "89a2cea28486bc6f7c1c8094c69694c8151e54e5efc75d39f43e842c13228ec4"
+    },
+    {
+      "path": "spectec/lib/lang/xl/atom.ml",
+      "sha256": "45771c98c465d99dea962017e7c04c8511d10d95ef5fb4393a609ad1e27456cf"
+    },
+    {
+      "path": "spectec/lib/lang/xl/atom.mli",
+      "sha256": "2fa8f0636673ce707190378b11f57a8f6a40e10ca33ca908ff9d887ad66bc331"
+    },
+    {
+      "path": "spectec/lib/lang/xl/bool.ml",
+      "sha256": "786c0ba9b7dcd6192b8ea8feca2229da0d7321d3cab6988bf7f4439f3ced52e4"
+    },
+    {
+      "path": "spectec/lib/lang/xl/dune",
+      "sha256": "a1cd968ed3089dedbb1a883a095424f6a52e86fabcc1beb73ac34a2e18de4757"
+    },
+    {
+      "path": "spectec/lib/lang/xl/num.ml",
+      "sha256": "212637170328ba749aba47b284c2c0742b683aed01617aa0c0a980d96b2c40e4"
+    },
+    {
+      "path": "spectec/lib/lang/xl/utf8.ml",
+      "sha256": "0ef4dae48110091858dfd757d8a2455cac57cfc3e6320aea2f00bddb52d14b87"
+    },
+    {
+      "path": "spectec/lib/lang/xl/var.ml",
+      "sha256": "0e04839c0b2b00179d2cdbda411858ee2c4fc645834d21804d3c81d136379c33"
+    },
+    {
+      "path": "spectec/lib/lsp/check.ml",
+      "sha256": "02dc4d60edba5fde293a91df9bb02acd59b5234d1ae4f25a9766553d604f2376"
+    },
+    {
+      "path": "spectec/lib/lsp/check.mli",
+      "sha256": "23876e99bf6794b248b41b462a3c16c35774f6548a964fb10a41bdf0a4965aaf"
+    },
+    {
+      "path": "spectec/lib/lsp/convert.ml",
+      "sha256": "455a5f646285d5236f7b92803459ef11922ababfa013c6b44a565341ccda1cf6"
+    },
+    {
+      "path": "spectec/lib/lsp/convert.mli",
+      "sha256": "a6e8d5c8727b166f6bba6fd2a04a083aa56454995d732898be136f92a06058fb"
+    },
+    {
+      "path": "spectec/lib/lsp/dune",
+      "sha256": "d509fa59988eeb476b72173caaa3ab5cd0692703ecf302d8ec0e1e4c5332d96d"
+    },
+    {
+      "path": "spectec/lib/lsp/publication.ml",
+      "sha256": "9ae25ac01f4726c3142e468abb2d7a81a9c3593ce1f385a0f61d257775a08c26"
+    },
+    {
+      "path": "spectec/lib/lsp/publication.mli",
+      "sha256": "791985aa3cec58b11dd943f30274c1a4b44321d4d8342a88193b16624e93fab8"
+    },
+    {
+      "path": "spectec/lib/lsp/server.ml",
+      "sha256": "d3705bc401d1c010c7835b713b92e62c6ba4ff666c8d1efe0c629b543dc56cb0"
+    },
+    {
+      "path": "spectec/lib/lsp/server.mli",
+      "sha256": "c313a55625347d05105ce0e57c0664d88b4b26843e4817ad284a74df27ae4a67"
+    },
+    {
+      "path": "spectec/lib/lsp/sources.ml",
+      "sha256": "4c4fd1cddff2696d15c8a5f379382f5024c342552bed7bffe8e676ec46151e3d"
+    },
+    {
+      "path": "spectec/lib/lsp/sources.mli",
+      "sha256": "febee4eeb21e2a12d7b88f9ce334431494ff1d91fc46ce5d2205ef21f55ef957"
+    },
+    {
+      "path": "spectec/lib/lsp/workspace.ml",
+      "sha256": "3a4c746c11c798551708a04d027b239c30c94516b45acc9421cfcbc639927612"
+    },
+    {
+      "path": "spectec/lib/lsp/workspace.mli",
+      "sha256": "a0c9862016d764c3cbb75792336fc9e429d05159385ad5bc02a7ae3c0661a886"
+    },
+    {
+      "path": "spectec/lib/parsegen/dune",
+      "sha256": "250231fb1e819b2d77959691296f354d7b9d07eb15a5838fe4ff215d671b1b4c"
+    },
+    {
+      "path": "spectec/lib/parsegen/parse.ml",
+      "sha256": "e1c92dcdaa4b49f4bbc6b8b8b937f42710e73290eda34954254eaf71295c1e36"
+    },
+    {
+      "path": "spectec/lib/parsegen/parse.mli",
+      "sha256": "5576737239b1947687a1c40c1bda19038922bd758fb9468ce754136eb1373785"
+    },
+    {
+      "path": "spectec/lib/parsegen/print.ml",
+      "sha256": "17ee517498232e51fabba9cfd55ae06a65552a492c68f50da40acd62efc1c65e"
+    },
+    {
+      "path": "spectec/lib/parsegen/print.mli",
+      "sha256": "62d36852af02c9cec662a9df7c5d3df98cf6efefe23927bbd0d591fb59d55f81"
+    },
+    {
+      "path": "spectec/lib/pass/algo/algo.ml",
+      "sha256": "e042637b9336e1d30b26f08ef834aef880b7b01f8a512d7f3c2df1f539ee947a"
+    },
+    {
+      "path": "spectec/lib/pass/algo/algo.mli",
+      "sha256": "c37e8ab05fbd74c170808c1bf0c7f2e98b9a9c211bd9576fb2d4f6e84cfb5403"
+    },
+    {
+      "path": "spectec/lib/pass/algo/bind.ml",
+      "sha256": "a6642eb1ef5aee76676591e7d0150fc8b54f5cbb6f53f82ac6582d8af6ec83cd"
+    },
+    {
+      "path": "spectec/lib/pass/algo/binding.ml",
+      "sha256": "296a25d33ad91df7ed7677ab93bf6292043b33470d0bc03ddcb3df1df10bed23"
+    },
+    {
+      "path": "spectec/lib/pass/algo/collectbind.ml",
+      "sha256": "2b6774fa42683ebbf702a534d7f2aebd56adbea0754010c903894521943e2188"
+    },
+    {
+      "path": "spectec/lib/pass/algo/dctx.ml",
+      "sha256": "d9ccd639be18a38ee9413286f629c9033db0bad704440e8d6107c589bebb725e"
+    },
+    {
+      "path": "spectec/lib/pass/algo/diagnostic.ml",
+      "sha256": "1a5070a3c39053b1bacef17b484ccdad994d79e06e0cd7639a2c18ae203751e6"
+    },
+    {
+      "path": "spectec/lib/pass/algo/dimension.ml",
+      "sha256": "c92a6dfc349b06a12f02ea5dc46bd9014eeca8be8114e37be96cc0b9aa87eeac"
+    },
+    {
+      "path": "spectec/lib/pass/algo/dune",
+      "sha256": "effbd718bb193e2f64fe1ca66f1d95d5013e9dcdc11dd3ded24dbb1f8fe40735"
+    },
+    {
+      "path": "spectec/lib/pass/algo/multibind.ml",
+      "sha256": "8f905817d0d840b6619a9ccdfe0dfd6a752d1c8a04bd64494ca0163cbd3899b5"
+    },
+    {
+      "path": "spectec/lib/pass/algo/partialbind.ml",
+      "sha256": "1ffa14ef2dcdcd376a3653a1044e4c8df1da7384452fa2326c5a0b13896197f6"
+    },
+    {
+      "path": "spectec/lib/pass/algo/typ.ml",
+      "sha256": "90a895ae09143e97c2ea2bcf0e8397df69d8e4a799aa426c49d89799754788ef"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/annotate.ml",
+      "sha256": "c29928ebf3d714ba66462070bc9c6e9cd86acbbeff398349d0a3963b46e5c952"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/ctx.ml",
+      "sha256": "5985d9a7af8717766bda1ad50a10d5515e4046446856882b1a10d6eccfe3a359"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/dune",
+      "sha256": "8f01ff51829d5bd432f83c0692c64fb312548fa5ea5e81b3c6d877429b38ed7c"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/expand.ml",
+      "sha256": "e046029c65c70dff8f71f689b0d7cff39e49e0aba8f42a4f77dcb1fa91bbbf2b"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/linearize.ml",
+      "sha256": "3ffdd13fbc089e3d83f4b2951629e82e928c151fe2c7b79faaac254191051a75"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/ll/dune",
+      "sha256": "221894705edd45fa3516ec48570288e465402658217f00fda4bec0222d00c845"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/ll/ll.ml",
+      "sha256": "87348c3d3d73649fe8a52d7361af1dbddd28771e8c7db51560ecb984c8fe1da3"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/ll/ll.mli",
+      "sha256": "b40e279a50eed1e9dbf4a8a72e4739b93cc36fee2093f3a10d7a3f26244faf20"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/ll/types.ml",
+      "sha256": "361cf44186cc7bb3ffcc431eb99693869876808f931e520c091e98ffa1e2ceb6"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/shorthand.ml",
+      "sha256": "7d822f277028e469d264fa2396b595a1bc06ba30ed4c29aa331b7f63ec09950a"
+    },
+    {
+      "path": "spectec/lib/pass/annotate/vars.ml",
+      "sha256": "660256588db190e54287e1d1e7a4e03f06715d785c6b0afe9c94ded39618cc9f"
+    },
+    {
+      "path": "spectec/lib/pass/dune",
+      "sha256": "f23b2be40e380fd89936c403dc5a680d8e8322015b96518544473fc00178bb9a"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/attempt.ml",
+      "sha256": "6fa30af3c1613a7c671e9e3d3895d2fc46692ef74aeba78dcac6809f2ade61a1"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/ctx.ml",
+      "sha256": "5f6a374e3fc3edada2269dd22491a9ba7dba24a5825bacd82debe59143ae5fa0"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/envs_elab.ml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/func.ml",
+      "sha256": "2560426aa4d887d33fa8142a032010afe63134a890f37b83d1398e9610b37705"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/mixop.ml",
+      "sha256": "72403e5403a75800cee81efaa80fd12bfc343bb77be091570c9846959f14ac74"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/rel.ml",
+      "sha256": "b7a9914f55d853f856ffae2876037d708e172087b1f6e6bae2c05ebd0519ae58"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/ctx/typdef.ml",
+      "sha256": "9cc5025b8c6528f93684d681d4f3d0d358a60a6a5ae5780ffc349c95beaaa4eb"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/diagnostic.ml",
+      "sha256": "a715d11568959878e4de77bdb2676345bfae3ace93ff84f87a97f6eefe79966c"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/diagnostic.mli",
+      "sha256": "daa46a60b08b58190f043c341703f015c17af551f3e422fa0bf94af438486a75"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/dune",
+      "sha256": "e5803ae81b71a11f7d5aa83c79de986ec7dcd8563e89039e61a5edf8fcc35537"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/elaborate.ml",
+      "sha256": "3a6e8e829bf427327b21bdee2a72979b985fc85307bdcae5b27fd4c92c0e2b96"
+    },
+    {
+      "path": "spectec/lib/pass/elaborate/elaborate.mli",
+      "sha256": "0442b6d16202f04912dcdc78e2ecfecf3434eef1ae43910b5967137188f91d93"
+    },
+    {
+      "path": "spectec/lib/pass/parse/diagnostic.ml",
+      "sha256": "1bb77ed42643066255c0ba59ec9a1a4acb4013f8ff4b371ddefbb6c73dffa631"
+    },
+    {
+      "path": "spectec/lib/pass/parse/diagnostic.mli",
+      "sha256": "8d8d4008a5fe18c0691e9782c4267d31277f59b2ba0482db14a9d94a9c445087"
+    },
+    {
+      "path": "spectec/lib/pass/parse/dune",
+      "sha256": "157316d7ee8ebcd6efc6d3053ac0af9ae59739fb7761ecef076c5fefa73c4879"
+    },
+    {
+      "path": "spectec/lib/pass/parse/lexer.mll",
+      "sha256": "6d563a39b588669bc91820c081a9909e5b38fcd321d7a0a1ec191a99535dc68b"
+    },
+    {
+      "path": "spectec/lib/pass/parse/parse.ml",
+      "sha256": "38f39a6f7f3ab8bf662c1a7d4aaaf548eda62b1758aec09588b344c59816ff28"
+    },
+    {
+      "path": "spectec/lib/pass/parse/parse.mli",
+      "sha256": "6b8511830b3467bbcff71c4fde3d412e16f0471780fa5f1165bcf8043e949696"
+    },
+    {
+      "path": "spectec/lib/pass/parse/parser.mly",
+      "sha256": "5ae598879bc5cd7b0032368d092816f66b30475722b3b651c91e142a48609d44"
+    },
+    {
+      "path": "spectec/lib/pass/pass.ml",
+      "sha256": "2566177f429bf0c72ad8f115af1415003bef57d596117ad697d3f3711589a6ad"
+    },
+    {
+      "path": "spectec/lib/pass/pass.mli",
+      "sha256": "1d8cd5f46c5b9dac6c3f56db97f53a0b0c3717c380f6be37b7a5d8849f3d3c38"
+    },
+    {
+      "path": "spectec/lib/pass/structure/antiunify.ml",
+      "sha256": "651575ec4b3f54fc5a537d558e7423c4dbace7eb08c6ced65d4f6008a2cd6ba4"
+    },
+    {
+      "path": "spectec/lib/pass/structure/dune",
+      "sha256": "d80f96a443beaf49a65a73fab402649fb15587af2ad28065e3fc1a6731509110"
+    },
+    {
+      "path": "spectec/lib/pass/structure/instrument.ml",
+      "sha256": "d324679db49923ac3f564e850861c3cd86f2aff04d0a4c4d55cd2c4b238408db"
+    },
+    {
+      "path": "spectec/lib/pass/structure/ol/ast.ml",
+      "sha256": "4e9f37facdbc4e0dce39ca2cf40ad52828592c7f631037c74498303049fa85a5"
+    },
+    {
+      "path": "spectec/lib/pass/structure/ol/eq.ml",
+      "sha256": "003593d9386a49f7b7a5584dca7bdc0160911952be56ad100fc0b1e621dffdc3"
+    },
+    {
+      "path": "spectec/lib/pass/structure/ol/print.ml",
+      "sha256": "cf9f774ec192b5fb58053554c1c619e431d96136f655fe7f85d5fa2c7ad1648f"
+    },
+    {
+      "path": "spectec/lib/pass/structure/optimize.ml",
+      "sha256": "16ef733db98591c144c1af3404326002ec43970a51944a05b0701f1ffe9426a9"
+    },
+    {
+      "path": "spectec/lib/pass/structure/renamer.ml",
+      "sha256": "3eb786466d21ae26dc9ee105e0863337858704fa2234c70506e6737421f5ddc6"
+    },
+    {
+      "path": "spectec/lib/pass/structure/structure.ml",
+      "sha256": "a5896d1935892e4c528eb75e0066d2453822eebd21fcc9a63d7cb74ad88475d4"
+    },
+    {
+      "path": "spectec/lib/pass/structure/structure.mli",
+      "sha256": "0d28b200a105c96a667ab60a41e1502e27521181ec3b11c0b626442953a90cc3"
+    },
+    {
+      "path": "spectec/lib/rewrite/aprove.ml",
+      "sha256": "913f903311416969334777cb3abc79d90ce66f90da3a8c169d9e014e3a0360bc"
+    },
+    {
+      "path": "spectec/lib/rewrite/aprove.mli",
+      "sha256": "857a337d87f527afe73ec6a2e356793a7d44799da176b8fcc20740052ee5421c"
+    },
+    {
+      "path": "spectec/lib/rewrite/crc_surface.ml",
+      "sha256": "89326a1692241b5bc307ede8712222af4dd81d83395e7dd3199350df9f9f2bcd"
+    },
+    {
+      "path": "spectec/lib/rewrite/crc_surface.mli",
+      "sha256": "878352087e94c77c1ae18812333e8ebc44b4bc2ccecde7c563982292408188fc"
+    },
+    {
+      "path": "spectec/lib/rewrite/dune",
+      "sha256": "4369eecfa69a3b2daec1bc88033242d2ba331fe823a1382c35fbcaf6fd0860e0"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/builtin_native_numbers.ml",
+      "sha256": "9c7afce524944e59c3a0dd4a808889f3797b45847b996200e01d02af417af43d"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_ident.ml",
+      "sha256": "5ddd3b14a50839b4cedf4f928f04464bec3b3147cca80f59629f7737e01088a2"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_ident.mli",
+      "sha256": "18be99abbdd4dd1a86c8134d5827089e17ac62eeb9f3e1ca8e8c32e8e7d361a4"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_run.ml",
+      "sha256": "21d50d67cdea8dd5b40d1db5ebc6739d8e796be477f29ab3f155a98b5d39bbf8"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_run.mli",
+      "sha256": "9fa5d714882bba9d1ca4896cbdfb586f5ee836f8adcb0478a97325f49db38414"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_sorts.ml",
+      "sha256": "2d6f279c93d737f67e198c273b31295fb0f97c888bc16d48e56bdd05d1b10317"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_sorts.mli",
+      "sha256": "1b2e9df55d1c570b4d7926eeca8b969cab53fdda5ab97310ada5e4c34218d5f6"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_theory.ml",
+      "sha256": "80b7c3310b94ee1837a8e2a6b4aee5c8f68b7d4e15e1333bf8de2f1c803a8350"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/maude_theory.mli",
+      "sha256": "0011cf5604a3a4ebe0bd8b672762e5d0a988978ac328a35cd39e6e8dc0d4a88a"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/of_maude.ml",
+      "sha256": "9f82acd1f5f4e4b33c2ebf672768b062ba4f743cd29704ecee0e637f07ed70b3"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/of_maude.mli",
+      "sha256": "fbe98d5ced2b5806d785d712e6af911b96308fb3077fa61f2163c673f2704e11"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/to_maude.ml",
+      "sha256": "fe00a3d55aba74da5aef98ec9f759ead2a32f38760041d2af9fa2bb3a75bc9bc"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/to_maude.mli",
+      "sha256": "7b136d956a40f37726b4a4ee8a5bf37b3072b70abb0813ad64d27909a9bfbf88"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/to_mfe.ml",
+      "sha256": "df745725924c3104fd2a7f6186c4d89abc46dcf7edcad5ce0ecc2581d49f743e"
+    },
+    {
+      "path": "spectec/lib/rewrite/maude/to_mfe.mli",
+      "sha256": "7480bcb10fe4c8c19d6234a2d91379e0ec5357ca0a96d682985dd05abfabb69b"
+    },
+    {
+      "path": "spectec/lib/rewrite/mfe.ml",
+      "sha256": "c4b990192b6e03ea71b827926be9914eca547f3ac18423264002c5ab477987fa"
+    },
+    {
+      "path": "spectec/lib/rewrite/mfe.mli",
+      "sha256": "b204acc5da2a9d9058caffdfedb46993eac039a2a2406b9400cec70e15086527"
+    },
+    {
+      "path": "spectec/lib/rewrite/mint.ml",
+      "sha256": "15bcfae8cd91bd34d7db288b07ce1b4db5d2f3abf446a5d27d691ad6e97d0070"
+    },
+    {
+      "path": "spectec/lib/rewrite/mint.mli",
+      "sha256": "39ebdb9840619f6903da8abf7c9c61bb9ca9e76fa42068a5a811ae0aa2940116"
+    },
+    {
+      "path": "spectec/lib/rewrite/muterm.ml",
+      "sha256": "3db46b02bc97624f1a9f6694a3e51b11e09f34a6bcb69f792b8cb67ab1b56588"
+    },
+    {
+      "path": "spectec/lib/rewrite/muterm.mli",
+      "sha256": "8fc0e1a71293e84ec946499e48702bf096e8383f11dfdd4bfe42d72728245ade"
+    },
+    {
+      "path": "spectec/lib/rewrite/natt.ml",
+      "sha256": "9c633088b711df6d76b0ee9f95cea9f21eddafa0739773aab167aa243886c156"
+    },
+    {
+      "path": "spectec/lib/rewrite/natt.mli",
+      "sha256": "e08246fbd646161ed6e8e51d9507a4cf544ae70d180165644a812a9135d726f4"
+    },
+    {
+      "path": "spectec/lib/rewrite/nattpp.ml",
+      "sha256": "e9028a47466ff606b81360c2f9f5978010d3feead0b0299647d6f0b0fa1fd99b"
+    },
+    {
+      "path": "spectec/lib/rewrite/nattpp.mli",
+      "sha256": "1a977b2893efb66f09ee54af2d451f1194be3cec02bbb8c6edb20f5717454d8a"
+    },
+    {
+      "path": "spectec/lib/rewrite/nti.ml",
+      "sha256": "c6fcc52978950f0cd019d75997cbb65abd71341a10020059dacabbaf43143e55"
+    },
+    {
+      "path": "spectec/lib/rewrite/nti.mli",
+      "sha256": "7e8bcfc3e03820eaf11a52ae3f5a0a92739a4bfeea789202a34fd3f7b56b01fb"
+    },
+    {
+      "path": "spectec/lib/rewrite/pipeline.ml",
+      "sha256": "a80a3aca8111849686367c05e49d2a0cfe79b2f078248cce2b27f20fd9ea8166"
+    },
+    {
+      "path": "spectec/lib/rewrite/pipeline.mli",
+      "sha256": "9d94c9bddbf02acd56b20193d8eed093399dd0e332b8d5f83cc4d462af282858"
+    },
+    {
+      "path": "spectec/lib/rewrite/rewrite.ml",
+      "sha256": "db75f0bf4c4fae97b74b078f61aafa6eec04db9d2a2e48a40769356f2ba3c181"
+    },
+    {
+      "path": "spectec/lib/rewrite/rewrite.mli",
+      "sha256": "d47834638d621f9418bd2adc78de6bb5b999c67c35f3b72f2118fc336af45bce"
+    },
+    {
+      "path": "spectec/lib/rewrite/rewrite_system.ml",
+      "sha256": "b01cd51168bdede5317d9eb513ca98f330dc2ce2c6bcd0ae512fc66526d87fa2"
+    },
+    {
+      "path": "spectec/lib/rewrite/rewrite_system.mli",
+      "sha256": "57e55c9e0fe9e84763385bd416041737615f88b7514f82c7b447d5cd0ce2515e"
+    },
+    {
+      "path": "spectec/lib/rewrite/solver.ml",
+      "sha256": "c9ea947d05e164ca39def09bb996dc182beadec76195c14deb586b9b41e34120"
+    },
+    {
+      "path": "spectec/lib/rewrite/solver.mli",
+      "sha256": "736e87fa85f1ef03450f9d640c6ea633235d3ebed29b76162ab120c493dc020f"
+    },
+    {
+      "path": "spectec/lib/rewrite/subproc.ml",
+      "sha256": "10dcd41e9d8e7230649972db34e0b94170b029e22530bc14f251e76d082969ea"
+    },
+    {
+      "path": "spectec/lib/rewrite/subproc.mli",
+      "sha256": "dcf6939771d1769625ba0b3a6e73dc191c4dcbfff346308f14514242e5f60a70"
+    },
+    {
+      "path": "spectec/lib/rewrite/termination.ml",
+      "sha256": "34f20437b345a292174f933fc494ef13559ab7ee50f5ddd4fef9540feccfaaa1"
+    },
+    {
+      "path": "spectec/lib/rewrite/termination.mli",
+      "sha256": "e900fb4f7d55affe5b72b22e6661c82ec19a73bd3ddcb666ed024005aa0496fb"
+    },
+    {
+      "path": "spectec/lib/rewrite/termination_tools.ml",
+      "sha256": "8237f2ebf358b6ab49219a92295b519c7b047491b37e4270080bae6c927f2a9c"
+    },
+    {
+      "path": "spectec/lib/rewrite/termination_tools.mli",
+      "sha256": "229ebf5b02dfd3de03f5b3c659c327f85fa3203cd01fc6fc9d32c67514f74644"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/builtin.ml",
+      "sha256": "18b27ae29d70b6c6aff8ab92729a70cc6d96e66b9f544dd11b73186b5895c8e1"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/builtin.mli",
+      "sha256": "628d23ad53b497e480632623f9ec735a3195ee734251f8ba1d9940fb9b29a08f"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/builtin_ebpf.ml",
+      "sha256": "df6285b273764066831304ffcdea14ccf2d48a06a436b83f8039b97712456cca"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/builtin_numbers.ml",
+      "sha256": "a605eee76fac85df0c1c2af12c739d8b53ee8495797635f425dacba8b18938f6"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/builtin_text_sort.ml",
+      "sha256": "3d073fb4ef7a0679ed70f58b821d8eb23f827dd5baa19c88cc0933ca5d3758ee"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/ctrs_term.ml",
+      "sha256": "ca135a7f3ff20628cbcb2c9de78caf4c73b7b4657606d68bab3637e82cbd4225"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/defunctionalize.ml",
+      "sha256": "61adf707de09a4bddf75c780a3be97c40325e56e465b5ab2df73f49b063482f4"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/defunctionalize.mli",
+      "sha256": "ca5c612dcf28e2bc725bc69d64dfc35e6052c8ef548949f6ebbf7a280ea2d631"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/exp_map.ml",
+      "sha256": "20fd98b20aa4a2b6d3070b463f20f635218580fc244d9304cc707d46dbae7227"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/exp_map.mli",
+      "sha256": "27522099a95f7d03629d65e0b5e21fcc06ea075ce1670c79c0a622b8637a7fdd"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/gensym.ml",
+      "sha256": "3a46f616d4e6a7fc5106715be0dcbeaa39fbc025560c0cd9954dca377ccf9bca"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/gensym.mli",
+      "sha256": "701b684552d03aee20ef1348e19525d05958b9e0d58eedf82cb55148b3553d42"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/monomorphize.ml",
+      "sha256": "534e0a21e3b5634a197c455470c0545d00ed432d1181a18409dd21c2e62ed96d"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/monomorphize.mli",
+      "sha256": "3e722c4d4939dc80c82c46cf1b5506cf1019080eb06821c56495a502bc3dd805"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/prelude.ml",
+      "sha256": "3aa328291f1dc0b2c2ace698adf175645d098c858e13d2330eaea5cf39b0defc"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/prelude.mli",
+      "sha256": "0205117210fbeee815a9386c21d9a12472f3c67b1bd1251e91640be3bf3cc2d9"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/reflect.ml",
+      "sha256": "f5ff489ad5acfa7dd06ecb8ed57af1a23d3db56032b814fa361b3197faf9d1f7"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/reflect.mli",
+      "sha256": "a2fcc961a7e3af39b36eaf81cbd973e8d989cc766db570d2f4ec27c4ef01e02e"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/spec_index.ml",
+      "sha256": "c41f3502c30d5e12f48c7ec226330bd5b4a3f402c76ae8b323b4d650497503a3"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/spec_index.mli",
+      "sha256": "ca1f1ce2594f0e5eb28d32a4e61bf9e5357d613f6c9ebf41e11622978c14d014"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/to_ctrs.ml",
+      "sha256": "ab84516b67833d7e5ba0b64ef01c46aea7590b947151720601b6b847a2ccb8fd"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/to_ctrs.mli",
+      "sha256": "290bc9b3fcd493dfea937d708688595f2ff018d3bd7748f1e51bd42c877f21b8"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/var_hints.ml",
+      "sha256": "783be8a40a5ba5e53308818cde73b5fbd8ba5ca418a82c12faf4ab755a40a8df"
+    },
+    {
+      "path": "spectec/lib/rewrite/translate/var_hints.mli",
+      "sha256": "2b0d0f3cbb756608b1cbeeb3e23a8b603ca98b2bf321f9088d1b56b6a83d4547"
+    },
+    {
+      "path": "spectec/lib/rewrite/trs_input.ml",
+      "sha256": "184c35cbb2239f50f94e27ad9e28481cc7f43049ba3d3986596cddb244b2e2fa"
+    },
+    {
+      "path": "spectec/lib/rewrite/trs_input.mli",
+      "sha256": "c8ff20ac9891cbe29a6893011df47a45bc15dedb2f143b233a77a79cc05dc47d"
+    },
+    {
+      "path": "spectec/lib/rewrite/unravel.ml",
+      "sha256": "fca3f9125bfaa6f5fd924adac4ff7fceb0131477c4c948f31ad1528eb892fbdf"
+    },
+    {
+      "path": "spectec/lib/rewrite/unravel.mli",
+      "sha256": "1dcdcd9ee2229662a01933afccb42b48d4ed04dbd1aec11c3e6c0aabb1e5fef9"
+    },
+    {
+      "path": "spectec/lib/spec_files.ml",
+      "sha256": "ed8723b96de17c07f89ad3315d54f37426a21a1709301f62612eb342a197d9e7"
+    },
+    {
+      "path": "spectec/lib/spectec.ml",
+      "sha256": "fe345b1970a96ac6a1ec633bb9a118ebdbbec7c36acc30db7f1db41658206e9a"
+    },
+    {
+      "path": "spectec/lib/spectec.mli",
+      "sha256": "2f8b17f79d5e3f457885e4889360b3860c330e0dbde02c5795e0a2a8d42f3b34"
+    },
+    {
+      "path": "spectec/lib/target.ml",
+      "sha256": "3c0cb656a3dffaa1c5595fe313f6a01d93b0fc5093dc70999387763bfbf92e3b"
+    },
+    {
+      "path": "spectec/lib/task.ml",
+      "sha256": "4a0835cd43aa45834695b229594c052dd16c21bf571c6bf5367424a3e4570064"
+    },
+    {
+      "path": "spectec/targets/impty/dune",
+      "sha256": "055d69c2c289e101b193eafbe9bbec00a163b9020900b613b56c4e6a99db86c0"
+    },
+    {
+      "path": "spectec/targets/impty/error.ml",
+      "sha256": "e53f840c97b944cae5099b539af59334746e00733aef932523b33a32b74b3b67"
+    },
+    {
+      "path": "spectec/targets/impty/impty.ml",
+      "sha256": "964b9138a7bfdacc115b748ed40f5621dc9bda94c61585f42ed911a999be900f"
+    },
+    {
+      "path": "spectec/targets/impty/lexer.ml",
+      "sha256": "5f521cce9de8f0f5ac48eb9793d0f7c53a7d8690bb7d664d7094f96bcd135c01"
+    },
+    {
+      "path": "spectec/targets/impty/parse.ml",
+      "sha256": "12d954f0cd96d3d23466e3d3b5eba0ff0be57e904678eabaa5e111e715aacee6"
+    },
+    {
+      "path": "spectec/targets/impty/register.ml",
+      "sha256": "295012ddad376a465348afc7e8b0b044f2d9dd0c2cf71f9f167e6947fc9a94b8"
+    },
+    {
+      "path": "spectec/targets/impty/unparse.ml",
+      "sha256": "85886e5de964918642519015a9bcb54e4b407799ae3fbbf68410c3c47759a582"
+    },
+    {
+      "path": "spectec/targets/impty/unparse.mli",
+      "sha256": "660227b181ae6eb01dfdb6a972c8c660479f16de4d96f587e7b2efc3b80efbcc"
+    },
+    {
+      "path": "spectec/targets/itpl/ae.ml",
+      "sha256": "e875ede5195a8255807be89810b8b1a6daf5af4e4a27e085861d726d16db05ea"
+    },
+    {
+      "path": "spectec/targets/itpl/bfae.ml",
+      "sha256": "6c7cd496ee8f9469aeac9b1e8e341e2675a4f8d5c0948d937441d303203f4ab4"
+    },
+    {
+      "path": "spectec/targets/itpl/dune",
+      "sha256": "7901cae8f9d5b8559f433633695fc7a67bfda05cbce0488dce24fa8a5c7074ff"
+    },
+    {
+      "path": "spectec/targets/itpl/f1vae.ml",
+      "sha256": "a2c914ae81c8b5917c2f85140e7b3f439b21c985616670df1ce66a5ef6f4f8bc"
+    },
+    {
+      "path": "spectec/targets/itpl/fae.ml",
+      "sha256": "a8bb9b62f904f8b44aaf5ce49368518a7f8b2207b8a2f455f4465165fd57477e"
+    },
+    {
+      "path": "spectec/targets/itpl/fvae.ml",
+      "sha256": "aad60a06099fd36388a5b856d4ff5baba6b8d472d906b806bbe9c7927bfd1803"
+    },
+    {
+      "path": "spectec/targets/itpl/itpl.ml",
+      "sha256": "c5ee98831fc1924464ff97f8c198f1a5d707e4f0d9f52c102028d175c15b4be6"
+    },
+    {
+      "path": "spectec/targets/itpl/kfae.ml",
+      "sha256": "e1ec7e07b066797638780f89048fe278d0d434be15ce090c9d192c04fe4af9dc"
+    },
+    {
+      "path": "spectec/targets/itpl/lexer.mll",
+      "sha256": "c66995635127862acf69c4f4b2960875a9a2ede0de5a95e91b1f7ede22a3ef4e"
+    },
+    {
+      "path": "spectec/targets/itpl/lfae.ml",
+      "sha256": "2474a9dd20c8179089c87d1c58cdc3c9ed1b41dfd73d2c00d206b1d4122fbb2e"
+    },
+    {
+      "path": "spectec/targets/itpl/mfae.ml",
+      "sha256": "75d5a1deb11ae496bc8029d30ce4bc1453cce49fde1783b47cee377239c15047"
+    },
+    {
+      "path": "spectec/targets/itpl/parse.mly",
+      "sha256": "83d8d9caf6f8fbaa9f495d0bfea63d4ff95c78524cb947f41571cbff75eadefe"
+    },
+    {
+      "path": "spectec/targets/itpl/ptfae.ml",
+      "sha256": "9a4c8e57d80c8326d4cf75f5a1372793a0f7f2d85d3a3b7e97892f56876fefd9"
+    },
+    {
+      "path": "spectec/targets/itpl/register_ae.ml",
+      "sha256": "26a2cf8cb6d23f1aa42d38bf52c90022a79942b2696b0cfbf6a72e1c44959c6a"
+    },
+    {
+      "path": "spectec/targets/itpl/register_bfae.ml",
+      "sha256": "a1d9ef5f9d659274860b66860ab1fda0bcf8cc1bbbf5bf53ce92b74ce9f8afe1"
+    },
+    {
+      "path": "spectec/targets/itpl/register_f1vae.ml",
+      "sha256": "31fbce8fde147153a0690c92230f2e84c84bac4b80351396d0bdf153d4922793"
+    },
+    {
+      "path": "spectec/targets/itpl/register_fae.ml",
+      "sha256": "3ae8d59ea8c993dae5e24c962f22ab63212451e7ba02737d5c28a206c420e085"
+    },
+    {
+      "path": "spectec/targets/itpl/register_fvae.ml",
+      "sha256": "679a13a4981736a202895856688d9d0a273dd6825d3757ee6a1265e1e654416e"
+    },
+    {
+      "path": "spectec/targets/itpl/register_kfae.ml",
+      "sha256": "169baa97799b7168bda5c8961216936b9545350b9ee6159c687d98e90ffbbcf1"
+    },
+    {
+      "path": "spectec/targets/itpl/register_lfae.ml",
+      "sha256": "462ee1e8ea7179e6f3e099dbba8ccaab60b19816dba6ad145cee536c5b591cb2"
+    },
+    {
+      "path": "spectec/targets/itpl/register_mfae.ml",
+      "sha256": "56410f00da41e3ca3d5cdd61b11dfa186698a150c5c815deeb6b318bcb8d1fa5"
+    },
+    {
+      "path": "spectec/targets/itpl/register_ptfae.ml",
+      "sha256": "46dc2ae5ac80617b19df10944a3d73c03e71d673703f5c34765cbde4529595aa"
+    },
+    {
+      "path": "spectec/targets/itpl/register_rfae.ml",
+      "sha256": "16b1ce22f82d71da9c9669fb59d900cbe6c8f132d34edbca92b62babe612e895"
+    },
+    {
+      "path": "spectec/targets/itpl/register_stfae.ml",
+      "sha256": "cd1883c4d7266558219d46c6fabeed5f539b731f00813bf5793dc33a73ba07b9"
+    },
+    {
+      "path": "spectec/targets/itpl/register_tfae.ml",
+      "sha256": "735dc5baa8ef96e365c86cfab0ed6ecdaa4d3d55cb74533cefa1af16771f9827"
+    },
+    {
+      "path": "spectec/targets/itpl/register_tifae.ml",
+      "sha256": "7c4cb0df98861d57b3e8fe387ca6f3fa7f9001e835c9e3e55562bf31512f5c7b"
+    },
+    {
+      "path": "spectec/targets/itpl/register_trfae.ml",
+      "sha256": "4b23bdde690cf904d1ee2bcc2672a25ccb8d89693d2f481d91feb1cab2851a69"
+    },
+    {
+      "path": "spectec/targets/itpl/register_tvfae.ml",
+      "sha256": "b7bb0529a5a425295f20b6974f13960d7ed4476a333e174af540637251504779"
+    },
+    {
+      "path": "spectec/targets/itpl/register_vae.ml",
+      "sha256": "fc7c42e6c96270a443f31c10b7c65e62333b01a96f51af35807409fd25a10fd2"
+    },
+    {
+      "path": "spectec/targets/itpl/rfae.ml",
+      "sha256": "1775c67e7504397be7758e786ea37335939f11a4af1e2d297748c778d58f0924"
+    },
+    {
+      "path": "spectec/targets/itpl/stfae.ml",
+      "sha256": "638839ef7b687b035ab3b67f30a6c136800070bd1f3a7da7b75a56cfbdf05182"
+    },
+    {
+      "path": "spectec/targets/itpl/tfae.ml",
+      "sha256": "c9900b0e41285e417bb3ea9174a3948a7ae008c7f2c3fdefe578e7a095673078"
+    },
+    {
+      "path": "spectec/targets/itpl/tifae.ml",
+      "sha256": "9492d8e42c66153b5d8cd4fc24f8cf53ae8f84dccc43a0fcb2ffd1c58bdca5b0"
+    },
+    {
+      "path": "spectec/targets/itpl/trfae.ml",
+      "sha256": "08ce8a519141f27bbab6815cc725ec8a2b3b8a5a4fff71b28615e09215f5aeb6"
+    },
+    {
+      "path": "spectec/targets/itpl/tvfae.ml",
+      "sha256": "709b963cf189c25369c95cf89afbca069c0c1378833db9924a0c1fc1f9d6923f"
+    },
+    {
+      "path": "spectec/targets/itpl/unparse.ml",
+      "sha256": "8fe1357e0099597d072b708ba70d78d21aa964fce14ae6c7e28c9d1df54a924f"
+    },
+    {
+      "path": "spectec/targets/itpl/unparse.mli",
+      "sha256": "fe426f2f3b3f4d3595e6b811a6f571167fedd8481f1504a9944766b6cbf005c7"
+    },
+    {
+      "path": "spectec/targets/itpl/vae.ml",
+      "sha256": "99f2d8888bf788a2828c13fcdef87ecfa0a19c341db68c213069129837206bda"
+    },
+    {
+      "path": "spectec/targets/miniml/dune",
+      "sha256": "a7bff918ac084534e21c346ab5868a3fc436236456e587f35b2e6e74bd9a579d"
+    },
+    {
+      "path": "spectec/targets/miniml/error.ml",
+      "sha256": "32a06f940d710264e70c81fa8528841a0db76b24effabf1062ea72cf3f83e2f3"
+    },
+    {
+      "path": "spectec/targets/miniml/lexer.mll",
+      "sha256": "44bda31d109097ff297a9db25a6e36cbd0e4843714e842c3a761295c32cdcdd8"
+    },
+    {
+      "path": "spectec/targets/miniml/miniml.ml",
+      "sha256": "7a8942455ab11c0572cb35cab03bff3dd8750e95e0bf17b3499ae694378ca413"
+    },
+    {
+      "path": "spectec/targets/miniml/parse.mly",
+      "sha256": "7a1cec88ac6aafe508f4cb76ac78d763c6bb1b50d70f1e94636761c189696d29"
+    },
+    {
+      "path": "spectec/targets/miniml/register.ml",
+      "sha256": "58f4cc71239bf0cd69f5074f0a230bf79594940bd6882e69f78dcacf68d11695"
+    },
+    {
+      "path": "spectec/targets/miniml/unparse.ml",
+      "sha256": "0ac305a6c250848f3ddf0c9769c2929e81dcc4d23fbac9de0d775e9e33464ea3"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/builtins_p4.ml",
+      "sha256": "f469efae563fff85a501048c84f05319d99c73876fda0ef746d5c770a6e2a69b"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/builtins_p4.mli",
+      "sha256": "4f11f803815bc7abb4181f1727526aa8c371c474fb3a54c729127f499c19aafe"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/dune",
+      "sha256": "67bf9dc57cfb2abacf1540f4bfc1c1dd10cfa3c2a5681d1bafab4ffa6afc74f0"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/ebpf.ml",
+      "sha256": "c4648956ffc54e901f79aeadf4bfcade4ccaca6c6f06b4a4413cbd386b80955f"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/ebpf.mli",
+      "sha256": "e2ae8976646090096839cecb37ff0a60e74d565110ed656430accf35cd38064d"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/fresh.ml",
+      "sha256": "91d9ae39c54efff03494b89b15b5e79ee1ce1d54069b3de783cd402ba6f71b25"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/ints.ml",
+      "sha256": "a9139531531f964f4430e38959adac3797fba543b7d728f10cf1ee071d68d088"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/lists.ml",
+      "sha256": "fd011306850e0caade06b4eaeeead84dec7b1a4e90acb433b2bb41673c08bd60"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/maps.ml",
+      "sha256": "b1e29eef437618c8a0e6a134b8343819f6715cdf34278f4e1e6b3e9c284f9fe1"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/nats.ml",
+      "sha256": "b0ebc634827283c57254f8c725cf1f2b2a3a1e4c3e785b51367cc7c5e3a65434"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "sha256": "7fe1acf17cd78398af55de2c3408de86fe5530dd1f5cd1861dc67dd875e2ef2a"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/p4_values.ml",
+      "sha256": "d1f9572d7463f5e3f2ddc2236ed4469761acc2ef0bbf68e216966d348fec6bc5"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/packet_in.ml",
+      "sha256": "eec03b571bb44077c58c4a77a02dd59f1cfb4bc47e2fa0523392e3ba1397940d"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/packet_in.mli",
+      "sha256": "e3ae4b464a470c6c1622a3c2ea11fdb61244094d146365b04a76f46396b923ab"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/sets.ml",
+      "sha256": "fc56e64e8cb5daf3569d233d7d1e41838cfe70db3230aa1ce783e9238542d493"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/spec_calls.ml",
+      "sha256": "10cd3de26248b22ffd912a829768fa49b8631d40d9ac3f1b0deb1b645347941c"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/texts.ml",
+      "sha256": "6bc89d199a8a33dd9e8d4a9c6261df91cfc59c2a8d66f4d81381a1c21c243a0d"
+    },
+    {
+      "path": "spectec/targets/p4/dune",
+      "sha256": "34d8a945a7177bd77eb72bd7c7fcff89572bd4ec4b896794382712436e68d9ea"
+    },
+    {
+      "path": "spectec/targets/p4/ebpf_sim.ml",
+      "sha256": "7615732e2d7853e0e543dccad876fd26adb7facb776181f56fc86c42b30e8ad2"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/context.ml",
+      "sha256": "2fe6bf34095dd485dd3748298c1d46b6369bed17ee09ebe1259673edf9fa21fd"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/debug_config.ml",
+      "sha256": "56dcc140b3d94d75d71ebc626bebaf782eeeef22425cc05993dcd1bc600295d7"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/dune",
+      "sha256": "52bc54809ae59af05c01f9362134e3f6a7faf967c7a0a326876923f47c9370bf"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/error.ml",
+      "sha256": "1e39041db02bd3ef9a1db453d5c94bd2e57da2c500d10f6907db440502672f5b"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/extract.ml",
+      "sha256": "e7d0fbd865a48eb6801d57c195c7baa45cee9ea927f96a41984d7e614edda400"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/frontend_p4.ml",
+      "sha256": "f7e728bcb1bdee679e98c64c0b61d9d5ad44492c5f67aa875fedf0314c87ce9c"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/lexer.mll",
+      "sha256": "deb1f32e3af4b9bf0a2aa8bda7b7a399cffdf54edea567ecd57fd54dccec5ebd"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/parse.ml",
+      "sha256": "a62546f128068da0375f12de1c0a2e2c690579b52a63524c29f9c9911484c992"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/parser.mly",
+      "sha256": "c1e1731cbbddb1c7da43732cbf8fa0cb1b4b32028ba6f96228499e6b5d7bf1ed"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/parser_debug.ml",
+      "sha256": "e75a101a651a6ae22f4b42d62f8e1529b7f9038915ac44fd3ef0c8dc5c85a145"
+    },
+    {
+      "path": "spectec/targets/p4/frontend/preprocessor.ml",
+      "sha256": "e7669c30fb19e3df75627d6f52ff40335e2ed50a75f1db7fc147dfdf9556bfe2"
+    },
+    {
+      "path": "spectec/targets/p4/p4.ml",
+      "sha256": "0bf47cd1b6a8fae0d29f11dbb7fbbff53b872f9aa47e9201cdab85d814d51e60"
+    },
+    {
+      "path": "spectec/targets/p4/register.ml",
+      "sha256": "37304fae12549407c3d654e26e9f6a2c24b20498104cbc9d27cca0c3e63108aa"
+    },
+    {
+      "path": "spectec/targets/p4/rewrite_frontend.ml",
+      "sha256": "e692acffea4d9ecb8b863b4bddd8874fc641aecc930726ca233cab3f0df10234"
+    },
+    {
+      "path": "spectec/targets/p4/stf.ml",
+      "sha256": "dbdc0d8899f648d6cd88c8ad3e5c64f4c9bb8f4a4da048166144318e69fc08f0"
+    },
+    {
+      "path": "spectec/targets/p4/stf.mli",
+      "sha256": "7a718b345e5d476c256c3e5e0f98b6fc03c4383658f98ae978c29cdfc5f40f8f"
+    }
+  ],
+  "commands": [
+    {
+      "name": "build",
+      "command": [
+        "opam",
+        "exec",
+        "--switch=spectecx",
+        "--",
+        "dune",
+        "build",
+        "@install",
+        "spectec/bin/main.exe"
+      ],
+      "exit_code": 1,
+      "log": "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/build.log",
+      "sha256": "76a306c8fa6e0891fef86f12fff01f472bb776940e1b7b3c38ecc7fb4ef7328d"
+    }
+  ],
+  "build_command": [
+    "opam",
+    "exec",
+    "--switch=spectecx",
+    "--",
+    "dune",
+    "build",
+    "@install",
+    "spectec/bin/main.exe"
+  ],
+  "error": "build failed: 1; see /root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/integration/build.log",
+  "finished_at": "2026-12-15T06:37:20.855830+00:00"
+}

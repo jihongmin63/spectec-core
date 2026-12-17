@@ -1,0 +1,256 @@
+{
+  "state": "complete",
+  "started_at": "2026-12-17T00:29:55.774815+00:00",
+  "commands": [
+    {
+      "name": "assemble",
+      "command": [
+        "/usr/bin/python3",
+        "paper/scripts/assemble_builtin_evaluation.py"
+      ],
+      "cwd": "/root/spectec-core",
+      "started_at": "2026-12-17T00:29:55.775472+00:00",
+      "log": "paper/evidence/2026-12-15-builtin-rule-contract-review/publication/assemble.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-17T00:29:56.024697+00:00",
+      "log_sha256": "fa0fced4395dccc90c9b61835541d58668020d0008b241a7f9a1eed36dfce41e"
+    },
+    {
+      "name": "paper",
+      "command": [
+        "make",
+        "all"
+      ],
+      "cwd": "/root/spectec-core/paper",
+      "started_at": "2026-12-17T00:29:56.024968+00:00",
+      "log": "paper/evidence/2026-12-15-builtin-rule-contract-review/publication/paper.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-17T00:30:07.549888+00:00",
+      "log_sha256": "9d0509f19d30195c41051c2790ee727383fc258fb43ac42ce48c2b3a7f025f4a"
+    }
+  ],
+  "updated_at": "2026-12-17T00:30:07.582383+00:00",
+  "finished_at": "2026-12-17T00:30:07.578680+00:00",
+  "dataset": "paper/data/evaluation-2026-12-15-builtin-rules",
+  "pdf": "paper/build-builtin-rules-20261215/main.pdf",
+  "pdf_sha256": "82d93983ef59c450c66be4c1b8ff90ffa44cbd4567607a06b704f3da567d5b1f",
+  "protected_original_files": 975,
+  "dataset_files": [
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/confluence.tsv",
+      "sha256": "83c7f69512e1f19d70b70d82852688b5b32ec349869304c67504ef994048fc1b"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/crc-coverage-function.tsv",
+      "sha256": "045b21694848326b7802f9db2c792f3d381018dbbbb15bb6a61527ce5a3fbaf8"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/crc-coverage-relation.tsv",
+      "sha256": "c9ebb5723451e87a8056b61991ccdbdf31cb7695b844fd84c50420e78c057909"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/crc-size-time-outcomes.tsv",
+      "sha256": "57c0d18a07bec33c71ae9e42493c58577b35ea854f6e9741a42abe3c1c5f02b0"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/crc-timing-data.tex",
+      "sha256": "e7de1cff1383eda3c1195ab95a54c8c3e18173cf5df4e7d014046464fc715083"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/critical-pair-counts.json",
+      "sha256": "7f651a66a273e0c94c1d420331b8da3068ca6a7df284a6834985120a13b13c25"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/definition-outcomes.tsv",
+      "sha256": "ddd1888d27d3eec8a534d432599313a75029c3ff69affd22126d90998f5d048e"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/definitions.tsv",
+      "sha256": "324cefc129b945d47d9e43c76c25c6249fc4a499e8f2cf78b2b8426c042537d8"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/groups.json",
+      "sha256": "fd9c97b45e6fa09b20cc78ed5199a459706cc7e440fc642be5cb526c9ada2190"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/jobs.tsv",
+      "sha256": "c2e2c88dcbf9c56ef52d58fc699da872cb8c32a2f7d6caf8c10fdd0f0dc7a706"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/metadata.json",
+      "sha256": "0fc64454ad45308a3e435fd42ac554fdf93fec9a3938eb78d5b4dc91266e0aec"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/outcome-data.tex",
+      "sha256": "ebca77d567b9e740e2b8424fc293e5ec7ede635b5684b46dd74036a128503746"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/outcome-summary.json",
+      "sha256": "5c67ef266c05b43c7fe8e9677907e5611430b45486285f12d6e8768ff95bcfba"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/confluence/result-origins.tsv",
+      "sha256": "d9adc8b1354a1683a82001a247aada5be88fdcbc3e80f4c01770ba0421cf99e4"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-crc-groups.json",
+      "sha256": "a3ca53c13a5a1b8c641e743034fe16cb32927d87ffce058fa1d72f88cbd41894"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-crc-jobs.tsv",
+      "sha256": "5274c713d9604565fb169cf7765d36f199ad3de7bbd22bcd9cda37ed5e7446a0"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-crc-pending-pairs.tsv",
+      "sha256": "4acaca42b88ac84f97a92832b5ceb47d799575001690bb642c3efe7a90b75d37"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-crc.tsv",
+      "sha256": "28b8c09aa9cb98c050383bfb34efecf1500ed0377bfdc0db8272428dcf3385ff"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-definitions.tsv",
+      "sha256": "c8b87ac4aaf57ab3f3d182a683cdc9e1352dedf736fd62752b7356d476f99531"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-feed-comparison.json",
+      "sha256": "721c9ff03b7e8677083c3cd874a08b2497ac918fe59e82adc89e69f7616f8e44"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-feeds.json",
+      "sha256": "251faffd69a13ad5f95c9a057c6c9c1cc7139da6ce2cb01cf0b0737e31893f30"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-sources.json",
+      "sha256": "e66a5b891d098d6e0bebc910f5a5c73dc0f74555ab570389250c2d2cd322819d"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-termination-metadata.json",
+      "sha256": "df9e097f641a46c50e2360cffe462cb8249c86256770b292eaa626ca354494d6"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/baseline-termination.tsv",
+      "sha256": "94e7f9193cb10b3e0887b14af4b3545739cb64fe9790741b4351db26168a5de4"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/confluence-config.json",
+      "sha256": "634a1844cfdf9a9c23a2acd5afe7f61316a07d1e4a70e1963015b9abbfa3c1b4"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/confluence-manifest.json",
+      "sha256": "5968d8558410ce5634f2f2254b578ffca62b3685d891ea5be552c02209cbe27e"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/confluence-progress.json",
+      "sha256": "5d6458e34a3d46026b071fb5c29fbaf5151c8ec3abe06b762c8dde98d8cd792c"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/crc-pending-pairs.tsv",
+      "sha256": "d3d2893311be88102b7b6b9d3189a9ea11968c6e4d88c944a54f577cc2029861"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/evaluation-scope.json",
+      "sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/sources.json",
+      "sha256": "4cffffe35fca200d05016cfe14e15c86f03f0db3a0ba47510a46aedf66c4fb6a"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/termination-config.json",
+      "sha256": "d3e38191b1fc66543d51043bc58230f3993bec14151ee4e0ac6eb4803c48ef7a"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/termination-manifest.json",
+      "sha256": "858414b9d5089fffb33956a38795447c0c9b1a515a64174e7fa6b52668dc0cbe"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/termination-progress.json",
+      "sha256": "e8265ffc0b5305e62cdaca529ed53b474c8cc1f169893d557b1769958d288c3a"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/translator-manifest.json",
+      "sha256": "a946e4ca12b0d8915a9d0787ba08a0456d1f89b4aa66a30922b3148c96b2d289"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/updated-crc.tsv",
+      "sha256": "f614568600a6d3ac431c9c3d35068d79959833e73ce179ab290cc7da759eb80e"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/updated-feeds.json",
+      "sha256": "ce4f78c00e342253f0c9fa6e7f3e68dfbbee367d5cc31654e17334cabc575e24"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/updated-termination.tsv",
+      "sha256": "33c461b990169b9eace13de232ca36fc8bab9fc4b2059e1d34fa51c894c537db"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/validation-approved.json",
+      "sha256": "236feb7ade63b4de888bb56624f4454658e07bc9233809bb2729fb3982ca5403"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/manuscript-statistics.tex",
+      "sha256": "af60d18dc46a8444eef0d4d35b50d20dad69b1626b5077ff9ff60483989e6e0b"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/coverage-data.tex",
+      "sha256": "beaf7f1c00f127805f94de4571c6c004ad60c7272b32ad65b9e39a052c8f68f7"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/coverage-function.tsv",
+      "sha256": "0ba0afc81ad24eae90ac4caf625ee815d7d921a6ab73b8d53afe3530a46575bd"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/coverage-relation.tsv",
+      "sha256": "69e71cf0e92c0b470ad1257197fd51f94e7ec91f303f87b2b16b9719e35a62bb"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/definitions.tsv",
+      "sha256": "5b85e6684f5df43db13b1baade9e1e8786510104890181db85ff502757df90f2"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/fastest-proofs.tsv",
+      "sha256": "4feee835043e60464170ee1933339f5e77663b6a99e4c128878cb10a77d76e92"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/metadata.json",
+      "sha256": "046dba19edf6cc09b40946f02704542d616dab260df05ec17b288d3e56ed5930"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/proof-matrix-data.tex",
+      "sha256": "acaa53f4493056d088d964226d193afb0590fd4914b6463c4db0a51b414bbc92"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/proof-matrix-order.tsv",
+      "sha256": "3806440ac43bc2622622955875b143bbab274c956a1127686df67d66365c7b5b"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/proof-size-time-data.tex",
+      "sha256": "ee427c958e8894890e5a79fb0893f07a92fee26612a08cf60c69e3177b654b72"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/raw-termination.tsv",
+      "sha256": "564f4acbb95aeb6e1e02cf3bd02d72c8d7054db0cabdcf5578bf69addd8af433"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/scope-statistics.json",
+      "sha256": "adb331a87cbf29ff82062ceba19bcb36cc4bd581772ef4f73e144e18ee70be9a"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/scoped-source-audit.tsv",
+      "sha256": "59f7b5c974f8fe0e1ca1fcb665cd6a18b7891447afa62af7fc71daa9874ec588"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/size-time-outcomes.tsv",
+      "sha256": "2f9f22c8d669e38ba1806d20a385c39fcd40d0f8aa4c834da6d36c3f71204f0c"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/termination.tsv",
+      "sha256": "e20bcfa3b9bf220839ed089a047ffc69287a5a5f757a5ddef9669df733160f29"
+    },
+    {
+      "path": "paper/data/evaluation-2026-12-15-builtin-rules/termination/verification-figures.json",
+      "sha256": "30c166c8c6ee2dccde3520f23a75b48724e022156ddd5535a937bca3da282d79"
+    }
+  ]
+}

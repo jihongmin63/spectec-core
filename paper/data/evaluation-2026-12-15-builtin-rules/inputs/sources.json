@@ -1,0 +1,445 @@
+{
+  "baseline-sources.json": {
+    "path": "paper/data/evaluation-2026-12-15/inputs/sources.json",
+    "sha256": "e66a5b891d098d6e0bebc910f5a5c73dc0f74555ab570389250c2d2cd322819d"
+  },
+  "evaluation-scope.json": {
+    "path": "paper/data/evaluation-2026-12-15/inputs/evaluation-scope.json",
+    "sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a"
+  },
+  "baseline-feed-comparison.json": {
+    "path": "sweeps/builtin-rules-20261215/prepatch/published-feed-comparison.json",
+    "sha256": "721c9ff03b7e8677083c3cd874a08b2497ac918fe59e82adc89e69f7616f8e44"
+  },
+  "baseline-feeds.json": {
+    "path": "sweeps/builtin-rules-20261215/prepatch/feeds.json",
+    "sha256": "251faffd69a13ad5f95c9a057c6c9c1cc7139da6ce2cb01cf0b0737e31893f30"
+  },
+  "updated-feeds.json": {
+    "path": "sweeps/builtin-rules-20261215/postpatch/feeds.json",
+    "sha256": "ce4f78c00e342253f0c9fa6e7f3e68dfbbee367d5cc31654e17334cabc575e24"
+  },
+  "translator-manifest.json": {
+    "path": "sweeps/builtin-rules-20261215/postpatch/manifest.json",
+    "sha256": "a946e4ca12b0d8915a9d0787ba08a0456d1f89b4aa66a30922b3148c96b2d289"
+  },
+  "validation-approved.json": {
+    "path": "sweeps/builtin-rules-20261215/postpatch/validation-approved.json",
+    "sha256": "236feb7ade63b4de888bb56624f4454658e07bc9233809bb2729fb3982ca5403"
+  },
+  "termination-config.json": {
+    "path": "sweeps/builtin-rules-20261215/termination/config.json",
+    "sha256": "d3e38191b1fc66543d51043bc58230f3993bec14151ee4e0ac6eb4803c48ef7a"
+  },
+  "termination-manifest.json": {
+    "path": "sweeps/builtin-rules-20261215/termination/manifest.json",
+    "sha256": "858414b9d5089fffb33956a38795447c0c9b1a515a64174e7fa6b52668dc0cbe"
+  },
+  "termination-progress.json": {
+    "path": "sweeps/builtin-rules-20261215/termination/progress.json",
+    "sha256": "e8265ffc0b5305e62cdaca529ed53b474c8cc1f169893d557b1769958d288c3a"
+  },
+  "confluence-config.json": {
+    "path": "sweeps/builtin-rules-20261215/confluence/config.json",
+    "sha256": "634a1844cfdf9a9c23a2acd5afe7f61316a07d1e4a70e1963015b9abbfa3c1b4"
+  },
+  "confluence-manifest.json": {
+    "path": "sweeps/builtin-rules-20261215/confluence/manifest.json",
+    "sha256": "5968d8558410ce5634f2f2254b578ffca62b3685d891ea5be552c02209cbe27e"
+  },
+  "confluence-progress.json": {
+    "path": "sweeps/builtin-rules-20261215/confluence/progress.json",
+    "sha256": "5d6458e34a3d46026b071fb5c29fbaf5151c8ec3abe06b762c8dde98d8cd792c"
+  },
+  "baseline-definitions.tsv": {
+    "path": "paper/data/evaluation-2026-12-15/termination/definitions.tsv",
+    "sha256": "c8b87ac4aaf57ab3f3d182a683cdc9e1352dedf736fd62752b7356d476f99531"
+  },
+  "baseline-termination.tsv": {
+    "path": "paper/data/evaluation-2026-12-15/termination/raw-termination.tsv",
+    "sha256": "94e7f9193cb10b3e0887b14af4b3545739cb64fe9790741b4351db26168a5de4"
+  },
+  "updated-termination.tsv": {
+    "path": "sweeps/builtin-rules-20261215/termination/results.tsv",
+    "sha256": "33c461b990169b9eace13de232ca36fc8bab9fc4b2059e1d34fa51c894c537db"
+  },
+  "baseline-termination-metadata.json": {
+    "path": "paper/data/evaluation-2026-12-15/termination/metadata.json",
+    "sha256": "df9e097f641a46c50e2360cffe462cb8249c86256770b292eaa626ca354494d6"
+  },
+  "baseline-crc-groups.json": {
+    "path": "paper/data/evaluation-2026-12-15/confluence/groups.json",
+    "sha256": "a3ca53c13a5a1b8c641e743034fe16cb32927d87ffce058fa1d72f88cbd41894"
+  },
+  "baseline-crc.tsv": {
+    "path": "paper/data/evaluation-2026-12-15/confluence/confluence.tsv",
+    "sha256": "28b8c09aa9cb98c050383bfb34efecf1500ed0377bfdc0db8272428dcf3385ff"
+  },
+  "baseline-crc-jobs.tsv": {
+    "path": "paper/data/evaluation-2026-12-15/confluence/jobs.tsv",
+    "sha256": "5274c713d9604565fb169cf7765d36f199ad3de7bbd22bcd9cda37ed5e7446a0"
+  },
+  "baseline-crc-pending-pairs.tsv": {
+    "path": "paper/data/evaluation-2026-12-15/inputs/crc-pending-pairs.tsv",
+    "sha256": "4acaca42b88ac84f97a92832b5ceb47d799575001690bb642c3efe7a90b75d37"
+  },
+  "updated-crc.tsv": {
+    "path": "sweeps/builtin-rules-20261215/confluence/results.tsv",
+    "sha256": "f614568600a6d3ac431c9c3d35068d79959833e73ce179ab290cc7da759eb80e"
+  },
+  "crc-pending-pairs.tsv": {
+    "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/crc-pending-pairs.tsv",
+    "sha256": "d3d2893311be88102b7b6b9d3189a9ea11968c6e4d88c944a54f577cc2029861",
+    "generated_from": [
+      "baseline-crc-pending-pairs.tsv",
+      "updated-crc.tsv",
+      "confluence-manifest.json"
+    ],
+    "source_logs": [
+      {
+        "path": "sweeps/builtin-rules-20261215/confluence/tools/mfe/jobs/0023/attempt-1797416473610399437/proofs/3328719/stdout.log",
+        "sha256": "d7d1999e752b8755429327ffccd410a520fb370c61e90696bfa2df986359195f"
+      },
+      {
+        "path": "sweeps/builtin-rules-20261215/confluence/tools/mfe/jobs/0024/attempt-1797418443153909839/proofs/3364946/stdout.log",
+        "sha256": "eab5f3f42560ff286f4edb4be32bdf3bc15c089035d74008324273c1444f47b9"
+      },
+      {
+        "path": "sweeps/builtin-rules-20261215/confluence/tools/mfe/jobs/0025/attempt-1797420091706074480/proofs/3381382/stdout.log",
+        "sha256": "a3e195bc09eb12c7ffe0b37411ed400b8068ef4f0754029f4d5639717d67ef45"
+      },
+      {
+        "path": "sweeps/builtin-rules-20261215/confluence/tools/mfe/jobs/0027/attempt-1797418277030568558/proofs/3362206/stdout.log",
+        "sha256": "c02a6dcf78a83eb2f82e64389808bec38977f89036e1969f309a0a5bab58bdeb"
+      },
+      {
+        "path": "sweeps/builtin-rules-20261215/confluence/tools/mfe/jobs/0028/attempt-1797418278021126513/proofs/3362271/stdout.log",
+        "sha256": "fa4cbba1f265fdbbe74969de03abc7fa73e3ec7ad62b1b1b103196533a0cf833"
+      },
+      {
+        "path": "sweeps/confluence-direct-30m-20261210-155810/tools/mfe/jobs/0342/attempt-1796973245383956029/proofs/1613114/stdout.log",
+        "sha256": "2dc924aad1204b20d00bbfd91be79ab9c48aa615b3e48b9230c015408e5f5a8f"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0001/attempt-1797179936840027458/proofs/2434668/stdout.log",
+        "sha256": "f4971cf10b66e925ff36b612f62b80a860b7903f3b1f63d8922efdeca1e4fd31"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0003/attempt-1797179924833408819/proofs/2434632/stdout.log",
+        "sha256": "0565ad2316da17d21b0c7b812ff8aa2851f2cc68604e15531f9fd3000e60efca"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0035/attempt-1797192502296241928/proofs/2449286/stdout.log",
+        "sha256": "bc8be566dd96d90b5b6904538cf5d6110086f262237e3a48077fd5bc1c829527"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0036/attempt-1797251245070072182/proofs/2500329/stdout.log",
+        "sha256": "a4b6bf7a5d2faf17af9e80536b8213c1a750331ce807824127016bb9ff2407ac"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0037/attempt-1797249819810131566/proofs/2498460/stdout.log",
+        "sha256": "9673ee50ef5a1c1974ea8d0de755c4c06a1665d865cfb3ad4c6e0fddc7b6fcea"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0038/attempt-1797185863637479086/proofs/2446042/stdout.log",
+        "sha256": "de7f1f410309c2b3d884c8ce6268bb7d33fc65e838341b575b161892099057f3"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0039/attempt-1797248011883920333/proofs/2497747/stdout.log",
+        "sha256": "63480e67d6e5e3f1fa09d63c3b89dc86ef9d7e5c9c896df64c02af9806dca755"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0040/attempt-1797199934719408137/proofs/2450350/stdout.log",
+        "sha256": "5716e3e480278490720d9770616346bc4f266f0544546839ac5e1538dc84fb30"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0041/attempt-1797246203947361490/proofs/2497073/stdout.log",
+        "sha256": "4f834fbd7a5adb3844867587005e68e0e67af9604fe8a482849678a3abd8fc82"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0045/attempt-1797205329582981357/proofs/2451125/stdout.log",
+        "sha256": "aceb0c2088804b09604ad00aa4baf34510a4b93631354f5e0121e6bb1216b3f6"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0046/attempt-1797221766259412150/proofs/2476748/stdout.log",
+        "sha256": "69f5ee968d3a7b153e16225ad714aa239957fdb5018b703aca6ecb4501961aa6"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0047/attempt-1797183477755237282/proofs/2441791/stdout.log",
+        "sha256": "4181499438bf8829e8e18fa4edb8fb7422ac6ed219809d35b5081c64035028a9"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0048/attempt-1797205333589645123/proofs/2451132/stdout.log",
+        "sha256": "5ea725960481017cc9b753558870c5761e0d9040e5ff952898100e05eff663f0"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0049/attempt-1797207141235692692/proofs/2451386/stdout.log",
+        "sha256": "f25883262ef8dee7fd20c6ff299d7e609045841fa4b4246829c2879b0f9c60e5"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0050/attempt-1797250597051737055/proofs/2500064/stdout.log",
+        "sha256": "bcfc6ee6801caafb14164bd640da5a24440ca3900525ca90b0b81fc94f24b237"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0053/attempt-1797216188952481361/proofs/2463411/stdout.log",
+        "sha256": "d05cdb65345ac8b13348d3e864fde151c064556a55b92f0eb165e36c513e21ba"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0054/attempt-1797242563679708081/proofs/2494430/stdout.log",
+        "sha256": "1189f9416b2d839677ac0349e28dc98f4f822d8fb5684447ecdeab9dc37507bd"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0057/attempt-1797251249087024014/proofs/2500336/stdout.log",
+        "sha256": "b6648f3e52f69b6f3f2106cd412c433160aa2398ffa3bd0a8d468a46c59c3236"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0060/attempt-1797214541292475130/proofs/2458894/stdout.log",
+        "sha256": "be2cd30badffd62b5bc8a049ae71bf81bcf45c4df64eecb1425bbcce1bffcfa5"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0062/attempt-1797222563217996130/proofs/2478564/stdout.log",
+        "sha256": "15c5dcee6d89fa30030b73ec1aa8a888f63dc4a859ad8bb688dd80f199545ce0"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0063/attempt-1797246197935041888/proofs/2497065/stdout.log",
+        "sha256": "59f6ebf4747fa424e0874173461e019d2f7fabbf65dfaf6aba3f25733d9df733"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0064/attempt-1797213074894657602/proofs/2452302/stdout.log",
+        "sha256": "b1515062d74f94ee1c7f5013c6acd8f54d40e5a9a9a13948c7948009821b123a"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0065/attempt-1797244012805024615/proofs/2494884/stdout.log",
+        "sha256": "cf905c083823deb329b1804186fb60b52b640319d5a6d4f777657e8124e95a74"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0066/attempt-1797249826831474490/proofs/2498481/stdout.log",
+        "sha256": "9c5cd8a094309102b1aaa8fea0a7c1c44c1347ced4307123b8b285320caa031f"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0067/attempt-1797185246192091956/proofs/2443706/stdout.log",
+        "sha256": "93b7f1461bba185fd82174a61b7eef23f639c863733ab0ec05ae342a157ea9fa"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0071/attempt-1797221604020522691/proofs/2476625/stdout.log",
+        "sha256": "0b9fddd95daf0c22f4e0f151909aee84e41118c904ea151f635ab2da21cb6a02"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0072/attempt-1797237899829468471/proofs/2491551/stdout.log",
+        "sha256": "b2374b91bc439f41dfb87f68e18adc9e3906b6f6a28da679cfe32f57bd014446"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0073/attempt-1797243506073538419/proofs/2494715/stdout.log",
+        "sha256": "8f5b18067e69c39f16df0c72518a9a88b220df983be55e2923fc9119481e45d1"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0075/attempt-1797214536284754650/proofs/2458887/stdout.log",
+        "sha256": "b19d3b75d618db5b17640e060d24adf941297a73bf509f9ed2d3d44eb689004c"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0076/attempt-1797243746408445711/proofs/2494793/stdout.log",
+        "sha256": "3ad148e7e09fc7a7f8b2b0025095815ee84ba88fb0237998014f6e32b6b85545"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0077/attempt-1797238948185187711/proofs/2492964/stdout.log",
+        "sha256": "bdc4cc9d44fb2dc8bccacee6b467175197f38e571c621fc3e99b0decca1d15fa"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0078/attempt-1797235335075978036/proofs/2490653/stdout.log",
+        "sha256": "157ed489862dfbb3c406a3d688e9db75b42d2f52b9a786b56117af594c82b9f9"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0079/attempt-1797237904834600325/proofs/2491557/stdout.log",
+        "sha256": "fe1e655fd83fbff72da1be4896713a1cd63271400cb7ced02268c13784207dad"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0081/attempt-1797244371328788885/proofs/2495014/stdout.log",
+        "sha256": "df8eb7fc484fad0fd40e8bec34a0aac577a7234acce7591d5d6e001a723ae0b4"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0084/attempt-1797251233059011531/proofs/2500297/stdout.log",
+        "sha256": "7d76e172955dc0fcdf28ce4925d4d4bccc8de729a500421ff561b4016a0e92c4"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0085/attempt-1797236200380069315/proofs/2490973/stdout.log",
+        "sha256": "1a598b509b40e5c2c5eb6c81b67703095517d4c4e397381516a564495f38aacd"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0086/attempt-1797238940169418198/proofs/2492927/stdout.log",
+        "sha256": "7dfe56b9f9830792d25b7ad9a1588b62afd93ed67e68bbdb731c55d0ddf4ee03"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0087/attempt-1797210540499174606/proofs/2451899/stdout.log",
+        "sha256": "7f2314c05b865db85a1346c5c3b3f5bf3d5cb0f82fc611e808e87843ef6d1dc8"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0088/attempt-1797189072530390189/proofs/2448792/stdout.log",
+        "sha256": "785fc27d9999adf828dccb9da0c6408ed5531049ead54e15fd836990e16ed926"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0089/attempt-1797248788177016967/proofs/2498041/stdout.log",
+        "sha256": "404a982525f845b8dd80ed04c5ef6e3f5950995f1df9ef0c4e00b13f18fb780a"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0090/attempt-1797251254089614201/proofs/2500342/stdout.log",
+        "sha256": "0cc99597f16765ea88390823596d5275a4b4c373ff91d335edddb594beb0b20e"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0091/attempt-1797213068889295226/proofs/2452295/stdout.log",
+        "sha256": "a576215db34593ee4a897e689dff97b7801d454022ab2d2a3e78db15815c6089"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0092/attempt-1797231715797377155/proofs/2487873/stdout.log",
+        "sha256": "05c3f811bd8521919b92167273b22b7af08ca1e0f05df1d93826026ae095baec"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0094/attempt-1797208858835204711/proofs/2451659/stdout.log",
+        "sha256": "167d3580f683866138fc29ecd0827fdddac11076cefc7eb295c2a2d6edbf448e"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0095/attempt-1797200087863166163/proofs/2450393/stdout.log",
+        "sha256": "afa4550d1fb96c5be62748c2ded4d44877c5e013cde6b9a977a4bcf58103457a"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0097/attempt-1797216349121161499/proofs/2463988/stdout.log",
+        "sha256": "d0ca6917df84c716b9945e49ed8fa1fc7e61a239cc34eb5d00db753d48744ca8"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0098/attempt-1797197991051836881/proofs/2450075/stdout.log",
+        "sha256": "479744409991a97862281040e45b85531f64b593bc276558fe711ca292e94207"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0100/attempt-1797179994902596749/proofs/2434793/stdout.log",
+        "sha256": "38bad6d81a4b65559aca1015e83893d8013bf655c7ccd45e3381edc70058cfdd"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0104/attempt-1797207554577668594/proofs/2451470/stdout.log",
+        "sha256": "2379eadc074855b4a7c1c06b87a96ff576e369467a09e9e62612a16fc7c9c690"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0105/attempt-1797185362270997126/proofs/2443817/stdout.log",
+        "sha256": "4b1852e63b44542cbfc98d1f54f332309839444f541c2bfe7babc6b6de0803b1"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0107/attempt-1797200095870827822/proofs/2450399/stdout.log",
+        "sha256": "e0c6d87d27d0d62d4c60eec484c4911348c58996a8339b672e1b36bbc73bedf2"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0110/attempt-1797185237181646394/proofs/2443699/stdout.log",
+        "sha256": "50de788bbe17af9860d73f9720af999b4d387846705f2dc7e1d089e469b1d49f"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0112/attempt-1797244380336066508/proofs/2495028/stdout.log",
+        "sha256": "337f866a09183f613817fdcd9a9ba7515270856edfc0b3f5482b2a2e5e1bc0ea"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0117/attempt-1797221732211063867/proofs/2476730/stdout.log",
+        "sha256": "18da9f734ea85ca60d72be97604f62f8c5c4052f4830d9e71f2b319218c181e8"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0118/attempt-1797181729139114952/proofs/2438814/stdout.log",
+        "sha256": "18da9f734ea85ca60d72be97604f62f8c5c4052f4830d9e71f2b319218c181e8"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0119/attempt-1797222529174213451/proofs/2478445/stdout.log",
+        "sha256": "df5c3974b0845f300477f2a1ff36da682a81fd24dd76c068036aefdc3a7a2532"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0120/attempt-1797194490012553409/proofs/2449594/stdout.log",
+        "sha256": "df5c3974b0845f300477f2a1ff36da682a81fd24dd76c068036aefdc3a7a2532"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0121/attempt-1797207562588141630/proofs/2451476/stdout.log",
+        "sha256": "cd6e5df5fcb8443fb41ee8dd18c1b39a73c16cc4a3f1a7d45863fc6528dc53f1"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0122/attempt-1797202109695915675/proofs/2450686/stdout.log",
+        "sha256": "22479f6750d0f8118ee2e740f07bbdb19a37c5013b2af2c3d57e38017c8ad9ef"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0123/attempt-1797210549512305030/proofs/2451905/stdout.log",
+        "sha256": "746f80c6c65dc18bfdae91ec15e7098edad4745a2894c9969d3836c8d4083618"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0124/attempt-1797220171239325241/proofs/2473069/stdout.log",
+        "sha256": "ecdc3f5dad9b633ce922267d88e0454b44cbdd8193e06af1c834a9e5cff32486"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0125/attempt-1797225216778660110/proofs/2480648/stdout.log",
+        "sha256": "ecdc3f5dad9b633ce922267d88e0454b44cbdd8193e06af1c834a9e5cff32486"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0126/attempt-1797238055049365212/proofs/2491625/stdout.log",
+        "sha256": "f64a82814a20f55f4872a5a311643b2a9bc783ec8498901db4cc16b5e1c5b40b"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0127/attempt-1797237088645603466/proofs/2491324/stdout.log",
+        "sha256": "f64a82814a20f55f4872a5a311643b2a9bc783ec8498901db4cc16b5e1c5b40b"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0128/attempt-1797234397730776221/proofs/2490178/stdout.log",
+        "sha256": "f64a82814a20f55f4872a5a311643b2a9bc783ec8498901db4cc16b5e1c5b40b"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0129/attempt-1797247977825777188/proofs/2497728/stdout.log",
+        "sha256": "46bb74dd748fd480ef4b03084c1e283a892a85e3a9c5377f1fcdea8256c21357"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0130/attempt-1797214838548848276/proofs/2460040/stdout.log",
+        "sha256": "1414203939e082eae3653419c703486cbbde373da8c1e8c9a964d20ba2cb7a5b"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0131/attempt-1797185465348913325/proofs/2444207/stdout.log",
+        "sha256": "fa50eefb8d61b175ae114c26f2aba754db30180eca08fbe34a0663af7ef5b903"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0132/attempt-1797243328829964993/proofs/2494662/stdout.log",
+        "sha256": "5f94413785a06893d2abd6ab8217f29f5045492faf60cab891b711cb64bda297"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0133/attempt-1797208815791724623/proofs/2451642/stdout.log",
+        "sha256": "7faebc622f87226643b5f51c3782478fde7682361eb779c10582e620085771fc"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0134/attempt-1797182457688644230/proofs/2441429/stdout.log",
+        "sha256": "c7883013ea664b3d3ac6c5b68a9b9c596c2378572c7512c4b96906dda8fb3aee"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0136/attempt-1797210586547285902/proofs/2451913/stdout.log",
+        "sha256": "06456e8734e46d356ccb54741663efe1543b7b469fb4c09971e24f0c7b9d0ede"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0137/attempt-1797181769168108205/proofs/2438926/stdout.log",
+        "sha256": "aee57d0f1f0fcbe360899b134bdfbc92e0d52a44efdf9ed9b9484f58572b1a38"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0138/attempt-1797185374281354508/proofs/2443858/stdout.log",
+        "sha256": "87ff8cc902a88f191f37482bd61e79239cc7d79ecb36e4ce6ff766e3faec9690"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0142/attempt-1797218299228507418/proofs/2468603/stdout.log",
+        "sha256": "5797c1e0dcf5b10175b3b96ff488bb73e557d4a77c4df2c9cb79624e79b987e9"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0143/attempt-1797227980547178956/proofs/2484087/stdout.log",
+        "sha256": "cb598fef4770d35ff208ce1bb1df1f0d1510cefc294dc92e347738853e2176b4"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0154/attempt-1797241618240396099/proofs/2494107/stdout.log",
+        "sha256": "ebe69e58622fd462ff6226f19ddf0396a010b815a80c11450a5413a7a37d97d0"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0156/attempt-1797208867845996024/proofs/2451665/stdout.log",
+        "sha256": "c4b73ceee23a38815c5bd6b68855e8fce5e583b03851161bc3b6aa76d2bba0dc"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0160/attempt-1797242557675594105/proofs/2494417/stdout.log",
+        "sha256": "ebddd34969ec626332e49bb8f518829611b91d83a6711abb0a96e4fa7975d1cb"
+      },
+      {
+        "path": "sweeps/confluence-matching-fix/confluence-direct-30m-20261213-extern-filtered/tools/mfe/jobs/0161/attempt-1797231677736672459/proofs/2487852/stdout.log",
+        "sha256": "d54aa5aee44d0633cef60b779858c8caabacad8a12ef676872a6359d5ba30a5f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+[WARNING] Running as root is not recommended
+test_builtin_text_sort: 42 initial checks, 42 paired parser oracle cases, 5 companion checks passed

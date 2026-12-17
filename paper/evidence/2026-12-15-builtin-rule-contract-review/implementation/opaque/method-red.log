@@ -1,0 +1,12 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+PASS CounterArray rejects unequal arity
+Uncaught exception:
+  
+  (Failure
+   "counter increment: result: $eval-extern-method-call(struct-evalContext(struct-globalInstLayer( variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil)), struct-blockInstLayer(variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil)), struct-localInstLayer( variant-set-lbrace---rbrace-1(nil), cons(variant-set-lbrace---rbrace-1( cons(variant-pair-colon-2(txt(\"index\"), variant-integerLiteral-W-2(nat(32), int(1))), nil)), nil))), struct-arch(ebpf-arch-unit, variant-set-lbrace---rbrace-1(cons(variant-pair-colon-2(cons(txt( \"counter\"), nil), variant-externObject-EXTERN--lt---gt---lbrace---rbrace-5( txt(\"CounterArray\"), variant-set-lbrace---rbrace-1(nil), ebpf-counter-array(cons(int(0), cons(int(0), nil))), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil))), nil))), cons(txt(\"counter\"), nil), txt(\"increment\"), cons(txt(\"index\"), nil))")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 119, characters 15-77

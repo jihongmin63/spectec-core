@@ -1,0 +1,1 @@
+This candidate promoted the fixed-state operational theorem into the original source-call table. Independent review rejected that scope-preserving claim. These files are retained only as a superseded draft; use the parent audit results and fresh-typeids/evidence.md.

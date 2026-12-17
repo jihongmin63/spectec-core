@@ -1,0 +1,149 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "historical_audits_and_measurements_preserved",
+      "passed": true
+    },
+    {
+      "name": "reconciliation_inputs_unchanged",
+      "passed": true
+    },
+    {
+      "name": "other_case_study_sections_preserved",
+      "passed": true
+    },
+    {
+      "name": "termination_exact_population",
+      "passed": true
+    },
+    {
+      "name": "termination_latest_checker_results",
+      "passed": true
+    },
+    {
+      "name": "termination_summary_counts",
+      "passed": true
+    },
+    {
+      "name": "termination_previous_evidence_resolves",
+      "passed": true
+    },
+    {
+      "name": "termination_incremental_evidence_resolves",
+      "passed": true
+    },
+    {
+      "name": "termination_only_supported_verdict_change",
+      "passed": true
+    },
+    {
+      "name": "termination_paper_table_present",
+      "passed": true
+    },
+    {
+      "name": "termination_YES_summary",
+      "passed": true
+    },
+    {
+      "name": "termination_YES_paper_table",
+      "passed": true
+    },
+    {
+      "name": "termination_MAYBE_summary",
+      "passed": true
+    },
+    {
+      "name": "termination_MAYBE_paper_table",
+      "passed": true
+    },
+    {
+      "name": "confluence_exact_population",
+      "passed": true
+    },
+    {
+      "name": "confluence_latest_checker_results",
+      "passed": true
+    },
+    {
+      "name": "confluence_summary_counts",
+      "passed": true
+    },
+    {
+      "name": "confluence_previous_evidence_resolves",
+      "passed": true
+    },
+    {
+      "name": "confluence_incremental_evidence_resolves",
+      "passed": true
+    },
+    {
+      "name": "confluence_only_supported_verdict_change",
+      "passed": true
+    },
+    {
+      "name": "confluence_paper_table_present",
+      "passed": true
+    },
+    {
+      "name": "confluence_YES_summary",
+      "passed": true
+    },
+    {
+      "name": "confluence_YES_paper_table",
+      "passed": true
+    },
+    {
+      "name": "confluence_MAYBE_summary",
+      "passed": true
+    },
+    {
+      "name": "confluence_MAYBE_paper_table",
+      "passed": true
+    },
+    {
+      "name": "fresh_state_obligation_retained",
+      "passed": true
+    },
+    {
+      "name": "no_new_termination_counterexample_claim",
+      "passed": true
+    },
+    {
+      "name": "boundary_checks_present",
+      "passed": true
+    },
+    {
+      "name": "confluence_preservation_checks_passed",
+      "passed": true
+    },
+    {
+      "name": "select_action_runtime_coverage",
+      "passed": true
+    },
+    {
+      "name": "select_action_runtime_passed",
+      "passed": true
+    },
+    {
+      "name": "select_action_full_clause_determinism_enabled",
+      "passed": true
+    },
+    {
+      "name": "paper_build_passed",
+      "passed": true
+    },
+    {
+      "name": "paper_build_matches_current_inputs",
+      "passed": true
+    },
+    {
+      "name": "pdf_contains_updated_section",
+      "passed": true
+    }
+  ],
+  "protected_files": 1508,
+  "paper_sha256": "ad4d24a4b31104a46e62f7f5d7776904ef6c43383be31378f20913d12382614a",
+  "pdf_sha256": "8cef95925d0d049935fb7f75cb085a2dba81bf63df84187f22ebf32434dd4f57",
+  "summary_sha256": "21eb316747313ae4d3a3da9303294f7e5ebc18b7c3391280f92fd63f83c6f864"
+}

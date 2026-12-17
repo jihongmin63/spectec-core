@@ -1,0 +1,21 @@
+{
+  "run": "paper/data/evaluation-2026-12-15-builtin-rules",
+  "state": "complete",
+  "cutoff": "2026-12-16T20:51:32+09:00",
+  "recorded_jobs": 766,
+  "planned_jobs": 766,
+  "recorded_definitions": 868,
+  "definitions": 868,
+  "checker_limit_seconds": 1800,
+  "memory_limit_bytes": 34359738368,
+  "termination_snapshot": "paper/data/evaluation-2026-12-15-builtin-rules/termination",
+  "normalization_mode": "direct",
+  "translator_revision": "mixed; see result-origins.tsv and inputs/sources.json",
+  "provenance": "../inputs/sources.json",
+  "definitions_sha256": "324cefc129b945d47d9e43c76c25c6249fc4a499e8f2cf78b2b8426c042537d8",
+  "results_sha256": "83c7f69512e1f19d70b70d82852688b5b32ec349869304c67504ef994048fc1b",
+  "groups_sha256": "fd9c97b45e6fa09b20cc78ed5199a459706cc7e440fc642be5cb526c9ada2190",
+  "jobs_sha256": "c2e2c88dcbf9c56ef52d58fc699da872cb8c32a2f7d6caf8c10fdd0f0dc7a706",
+  "remeasured_groups": 40,
+  "reused_groups": 726
+}

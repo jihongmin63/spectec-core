@@ -1,0 +1,101 @@
+{
+  "all_pass": true,
+  "method": "Static premise/provenance checks and reused observations; manual proof in evidence.md.",
+  "implementation_records": [
+    {
+      "path": "spectec/targets/p4/builtins/fresh.ml",
+      "sha256": "91d9ae39c54efff03494b89b15b5e79ee1ce1d54069b3de783cd402ba6f71b25",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/targets/p4/p4.ml",
+      "sha256": "0bf47cd1b6a8fae0d29f11dbb7fbbff53b872f9aa47e9201cdab85d814d51e60",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/runtime/expression.ml",
+      "sha256": "55738a0f53a15733e124457a73f9e4054f1702e14c6c93fa4a78803b9ac5be6a",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/runtime/cache.ml",
+      "sha256": "edb060d1dfcf1b496586746c47e9208baeaf827e3158101dcbf3f503a3b321fb",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/interp.ml",
+      "sha256": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/interp.ml",
+      "sha256": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/target/target.ml",
+      "sha256": "daaeec58079b8db9b57966bd5a157b6de6c214c29cac52c2f04340dafa2ba8c4",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/interp.ml",
+      "sha256": "36db26d71887fd4a0fdf0dc197073d575cbd37b274bd78e9c3e03298060e36d3",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/eval_il.ml",
+      "sha256": "f3ff1d77f26b6494996e86936cfab8fd609d4461b5bde43a3eac58e6ed5631e8",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/eval_sl.ml",
+      "sha256": "6f0ada96f833501bac6e52a6bd657d7a4807a72e47aaf4baf2430dee7280ec02",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    },
+    {
+      "path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5",
+      "frozen_equal": true,
+      "prior_audit_equal": true
+    }
+  ],
+  "preserved_observations": [
+    {
+      "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/fresh-IL-1.log",
+      "sha256": "8638ab698e8ab05b263985c2a5b3824bc6be7abe654333154b7d315b86f02ca7",
+      "reused": true
+    },
+    {
+      "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/fresh-IL-2.log",
+      "sha256": "8638ab698e8ab05b263985c2a5b3824bc6be7abe654333154b7d315b86f02ca7",
+      "reused": true
+    },
+    {
+      "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/fresh-SL-1.log",
+      "sha256": "f6d7dd0c55e879d1561d98ba3e254e354275974f258a19c5ad1a770eee5ea848",
+      "reused": true
+    },
+    {
+      "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/runtime/fresh-SL-2.log",
+      "sha256": "f6d7dd0c55e879d1561d98ba3e254e354275974f258a19c5ad1a770eee5ea848",
+      "reused": true
+    }
+  ],
+  "audited_fresh_dependents": [
+    "$fresh_typeIds"
+  ],
+  "unchanged_feed_hash": "d69467c5fc05767532de11d84bf13773a05d81110a1a70a28db75cc9a6aebd8a",
+  "new_checker_runs": 0,
+  "new_interpreter_runs": 0,
+  "preserved_baseline_files": 16
+}

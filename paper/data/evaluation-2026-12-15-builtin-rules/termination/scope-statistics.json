@@ -1,0 +1,67 @@
+{
+  "results_sha256": "e20bcfa3b9bf220839ed089a047ffc69287a5a5f757a5ddef9669df733160f29",
+  "scope_sha256": "9c8a00fa0200d08132ab9a3be02826c509e5f84c2d65aaa6aca15e98fdd0329a",
+  "population": 868,
+  "checks": 5208,
+  "any_maybe": 382,
+  "maybe_with_yes": 241,
+  "audit_definitions": 140,
+  "audit_by_kind": {
+    "function": 95,
+    "relation": 45
+  },
+  "audited_source_definitions": 139,
+  "all_six_yes": 443,
+  "raw_memory_cancellations": 67,
+  "reported_seconds": 2173145.178,
+  "reported_seconds_by_verdict": {
+    "MAYBE": 102833.949,
+    "MEMORY_LIMIT": 35563.746,
+    "TIMEOUT": 1830762.111,
+    "YES": 203985.372
+  },
+  "maybe_median_seconds": {
+    "aprove": 1380.8135,
+    "mint": 60.1545,
+    "natt": 154.727,
+    "nattpp": 3.6470000000000002,
+    "nti": 91.317
+  },
+  "aprove_log_flags": {
+    "missing_yices": {
+      "attempts": 422,
+      "yes": 358
+    },
+    "java_heap_or_other_oom": {
+      "attempts": 186,
+      "yes": 20
+    },
+    "both": 56
+  },
+  "slice_rule_ranges": {
+    "function_proved": [
+      1,
+      3938
+    ],
+    "function_unproved": [
+      55,
+      7076
+    ],
+    "relation_proved": [
+      67,
+      4318
+    ],
+    "relation_unproved": [
+      748,
+      6826
+    ]
+  },
+  "historical_audit": {
+    "source": "paper/evidence/2026-12-08-termination-maybe-audit",
+    "source_audited_in_current_scope": 140,
+    "current_unproved_maybe": 141,
+    "overlap": 140,
+    "covers_current_unproved_maybe": false,
+    "aprove_flags_source": "paper/evidence/2026-12-06-termination-diagnosis"
+  }
+}

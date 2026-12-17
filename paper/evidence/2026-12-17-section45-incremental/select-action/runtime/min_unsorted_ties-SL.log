@@ -1,0 +1,22 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs [
+    None custom_const largest_priority_wins = false ;
+  ]
+}
+INPUT	1	[
+  Some(3) : high None ( [] ),
+  Some(1) : min_first None ( [] ),
+  Some(2) : middle None ( [] ),
+  Some(1) : min_last None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	min_first None ( [] )
+RESULT	RETURNED	
+INPUT_CHECKS	1

@@ -1,16 +1,20 @@
 """Recompute manuscript statistics from the filtered matrix and archived audits."""
+import argparse
 import collections
 import hashlib
 import json
 import statistics
+from pathlib import Path
 
 from evaluation_scope import SCOPE_PATH
-from render_verification_figures import PAPER, DEFAULT_DATA, TOOLS, read_tsv, write_text, write_tsv
+from render_verification_figures import (PAPER, DEFAULT_DATA, PINNED_RESULTS_SHA256,
+                                         TOOLS, read_tsv, write_text, write_tsv)
 
 
-def main():
-    data = DEFAULT_DATA
+def main(data=DEFAULT_DATA):
+    data = Path(data)
     meta = json.loads((data / 'metadata.json').read_text())
+    pinned = meta['results_sha256'] == PINNED_RESULTS_SHA256
     assert hashlib.sha256((data / 'termination.tsv').read_bytes()).hexdigest() == meta['results_sha256']
     matrix = {r['symbol']: r for r in read_tsv(data / 'proof-matrix-order.tsv')}
     rows = [r for r in read_tsv(data / 'termination.tsv') if r['symbol'] in matrix]
@@ -29,9 +33,11 @@ def main():
     audit_path = PAPER / 'evidence/2026-12-08-termination-maybe-audit'
     entries = [e for e in json.loads((audit_path / 'census.json').read_text())['entries']
                if e['symbol'] in matrix]
-    assert {e['symbol'] for e in entries} == maybe - yes
+    if pinned:
+        assert {e['symbol'] for e in entries} == maybe - yes
     audit_rows = [r for r in read_tsv(audit_path / 'census.tsv') if r['symbol'] in matrix]
-    write_tsv(data / 'scoped-source-audit.tsv', list(audit_rows[0]), audit_rows)
+    audit_fields = (audit_path / 'census.tsv').read_text().splitlines()[0].split('\t')
+    write_tsv(data / 'scoped-source-audit.tsv', audit_fields, audit_rows)
 
     logs = [e for e in json.loads((PAPER / 'evidence/2026-12-06-termination-diagnosis/log-audit.json').read_text())
             if e['symbol'] in matrix and e['tool'] == 'aprove']
@@ -46,7 +52,7 @@ def main():
         for proved in (True, False):
             values = [int(r['ctrs_rules']) for r in sizes
                       if r['kind'] == kind and (r['symbol'] in yes) == proved]
-            ranges[f'{kind}_{"proved" if proved else "unproved"}'] = [min(values), max(values)]
+            ranges[f'{kind}_{"proved" if proved else "unproved"}'] = [min(values), max(values)] if values else []
     report = dict(
         results_sha256=meta['results_sha256'],
         scope_sha256=hashlib.sha256(SCOPE_PATH.read_bytes()).hexdigest(),
@@ -60,9 +66,21 @@ def main():
         reported_seconds_by_verdict={v: sum(xs) for v, xs in sorted(times.items())},
         maybe_median_seconds={t: statistics.median(xs) for (t, v), xs in sorted(tool_times.items()) if v == 'MAYBE'},
         aprove_log_flags=flags, slice_rule_ranges=ranges)
+    if not pinned:
+        # These archived audits describe the historical source and tool runs;
+        # an overlap with the new MAYBE set is not a fresh audit of that set.
+        report['historical_audit'] = dict(
+            source='paper/evidence/2026-12-08-termination-maybe-audit',
+            source_audited_in_current_scope=len(entries),
+            current_unproved_maybe=len(maybe - yes),
+            overlap=len({e['symbol'] for e in entries} & (maybe - yes)),
+            covers_current_unproved_maybe=False,
+            aprove_flags_source='paper/evidence/2026-12-06-termination-diagnosis')
     write_text(data / 'scope-statistics.json', json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data', type=Path, default=DEFAULT_DATA)
+    main(parser.parse_args().data.resolve())

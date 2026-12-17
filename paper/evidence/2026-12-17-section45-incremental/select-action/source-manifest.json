@@ -1,0 +1,119 @@
+[
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec",
+    "sha256": "b0a774e4bc02a557deba3762bb243ad1589f9162352be68ffea841d01389bff7",
+    "lines": "202-255",
+    "previous_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/spec/0-aux/0.0-stdlib.spectec",
+    "sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48",
+    "lines": "188-210"
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/spec/4-p4-ir/4.0-ir-syntax.spectec",
+    "sha256": "27314fa59724e5e8b3fc62aec7d9841d3a5e8f4ead728ae5dee259193d2b2bc3",
+    "lines": "5-7,763-764,814-824"
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/spec/6-dynamic-runtime/6.4.1-object.spectec",
+    "sha256": "815a7c46ae13716199e471a131094dfa733df1584312449fb5647e765f8997fa",
+    "lines": "64-72"
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/targets/p4/builtins/lists.ml",
+    "sha256": "fd011306850e0caade06b4eaeeead84dec7b1a4e90acb433b2bb41673c08bd60",
+    "lines": "7-9,59-85",
+    "live_source_path": "spectec/targets/p4/builtins/lists.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/targets/p4/builtins/builtins_p4.ml",
+    "sha256": "f469efae563fff85a501048c84f05319d99c73876fda0ef746d5c770a6e2a69b",
+    "lines": "5-18",
+    "live_source_path": "spectec/targets/p4/builtins/builtins_p4.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/interp/builtins/arg.ml",
+    "sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff",
+    "lines": "34-38,50-67",
+    "live_source_path": "spectec/lib/interp/builtins/arg.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/builtin_text_sort.ml",
+    "sha256": "3d073fb4ef7a0679ed70f58b821d8eb23f827dd5baa19c88cc0933ca5d3758ee",
+    "lines": "13-31",
+    "live_source_path": "spectec/lib/rewrite/translate/builtin_text_sort.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/builtin.ml",
+    "sha256": "6d576422be955114648279c6ecf064735730bce4c8858301ce0704f3f62a284a",
+    "lines": "179-187,744",
+    "live_source_path": "spectec/lib/rewrite/translate/builtin.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/prelude.ml",
+    "sha256": "3aa328291f1dc0b2c2ace698adf175645d098c858e13d2330eaea5cf39b0defc",
+    "lines": "159-162,374-415",
+    "live_source_path": "spectec/lib/rewrite/translate/prelude.ml",
+    "live_source_identical": true
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/slices/0393.ctrs",
+    "sha256": "5dd5e5da7d7374b69da8f0c5bb40007769506ba72c9fdedfa419d6f46e15db45"
+  },
+  {
+    "path": "sweeps/builtin-rules-20261215/postpatch/manifest.json",
+    "sha256": "a946e4ca12b0d8915a9d0787ba08a0456d1f89b4aa66a30922b3148c96b2d289"
+  },
+  {
+    "path": "paper/data/evaluation-2026-12-15-builtin-rules/inputs/sources.json",
+    "sha256": "4cffffe35fca200d05016cfe14e15c86f03f0db3a0ba47510a46aedf66c4fb6a"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-builtin-rule-contract-review/report.md",
+    "sha256": "92667fda57d09f4259f2fd13fb8c6adc3488c0c8c980b79d981b9c3ad2121a55",
+    "lines": "14"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-builtin-rule-contract-review/sort/findings.md",
+    "sha256": "3f084cb9f216ee7e2e105bf9b9d778bf49bf5193407d05d947c32b78a6f9cf93"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-builtin-rule-contract-review/implementation/review-text-sort.md",
+    "sha256": "16bfeac33da56fc848202d016dc495f6eec6b55f42af72848c3fc7f4a2dd6dd2"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-builtin-rule-contract-review/implementation/text-sort/independent-validation.log",
+    "sha256": "bd026c6dcc7ac2ca294048edebf6f1fd2e53e4e739329068a458d17b0370b800"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/combined-results.json",
+    "sha256": "07dd2c79b365d26c1cc74f81da0166d6f6981a6cfa83a4def822cfb51bcb9f3c"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/group-results.json",
+    "sha256": "40475bbef7a4dbc489548e551658a6699f0c6b5989466c093ea51b2913e1fb29"
+  },
+  {
+    "path": "paper/evidence/2026-12-15-confluence-unknown-reanalysis/batches/other/evidence.md",
+    "sha256": "a8b2f91a000208e5857bc371e742b54084103d804525f4832b9107c5dfda56c9",
+    "lines": "30-42"
+  },
+  {
+    "path": "_build/install/default/lib/spectec/spectec.cmxa",
+    "sha256": "040bdeb2d519d962f230a03f9e5e71344688b97526ab19b5bc5858493b8a017d"
+  },
+  {
+    "path": "_build/install/default/lib/spectec/instrumentation/instrumentation.cmxa",
+    "sha256": "e931a8772d4882f26c3f265314d08f89c64944811ccfb9a43a890bfd5b0dc030"
+  },
+  {
+    "path": "_build/install/default/lib/spectec-target-p4/builtins/builtins_p4.cmxa",
+    "sha256": "97d0302c52098ee9773243d50bf59c2c3d50aaa49a533f6cf0e8974a5cca76aa"
+  }
+]

@@ -1,0 +1,4 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+PASS externally injected PacketIn bit payload
+test_builtin_ebpf: all tests passed

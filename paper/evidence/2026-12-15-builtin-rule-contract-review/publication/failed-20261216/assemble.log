@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/spectec-core/paper/scripts/assemble_builtin_evaluation.py", line 230, in <module>
+    main(parser.parse_args().out.resolve())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/spectec-core/paper/scripts/assemble_builtin_evaluation.py", line 222, in main
+    summary = assemble(stage, out)
+  File "/root/spectec-core/paper/scripts/assemble_builtin_evaluation.py", line 117, in assemble
+    assert len(spec_paths) == 103
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

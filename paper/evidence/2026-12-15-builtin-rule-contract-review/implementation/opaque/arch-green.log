@@ -1,0 +1,3 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+test_builtin_ebpf: all tests passed

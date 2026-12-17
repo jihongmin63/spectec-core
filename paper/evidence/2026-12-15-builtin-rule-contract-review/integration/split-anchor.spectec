@@ -1,0 +1,6 @@
+;; Test-only reachability root; not included in measurement specs.
+dec $builtin_inventory_split() : text*
+def $builtin_inventory_split() = $split_text("a,b", ",")
+
+dec $builtin_inventory_parse() : int
+def $builtin_inventory_parse() = $text_to_int("1")

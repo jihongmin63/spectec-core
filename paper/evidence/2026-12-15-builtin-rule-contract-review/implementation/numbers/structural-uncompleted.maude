@@ -1,0 +1,343 @@
+set include BOOL off .
+
+(mod NUMBERS is
+  sorts Bcmp Bdivmod Bmask BoolV IntV List NatV Opt Text Val .
+  subsorts Bcmp Bdivmod Bmask BoolV IntV List NatV Opt Text < Val .
+  subsort List < Text .
+
+  op $band : Val Val -> Val .
+  op $band-nat : Val Val -> Val .
+  op $band-nat-cross : Val Val -> Val .
+  op $bitacc-replace : Val Val Val Val -> Val .
+  op $bits-to-int-signed : Val -> Val .
+  op $bits-to-int-unsigned : Val -> Val .
+  op $bits-to-int-unsigned-walk : Val Val -> Val .
+  op $bneg : Val -> Val .
+  op $bxor : Val Val -> Val .
+  op $bxor-nat : Val Val -> Val .
+  op $int-to-bits-signed : Val Val -> Val .
+  op $int-to-bits-signed-walk : Val Val -> List .
+  op $int-to-bits-unsigned : Val Val -> Val .
+  op $int-to-bits-unsigned-walk : Val Val -> List .
+  op $max-int : Val -> Val .
+  op $max-int-walk : Val Val -> Val .
+  op $min-int : Val -> Val .
+  op $min-int-walk : Val Val -> Val .
+  op $shl : Val Val -> Val .
+  op $sum-int : Val -> Val .
+  op add-int : IntV IntV -> IntV .
+  op and : BoolV BoolV -> BoolV .
+  op badd : NatV NatV -> NatV .
+  op badd-carry : NatV NatV -> NatV .
+  op bcompare : NatV NatV -> Bcmp .
+  op bcompare-cont : Bcmp NatV NatV -> Bcmp .
+  op bd0 : NatV -> NatV [ctor] .
+  op bd1 : NatV -> NatV [ctor] .
+  op bdiv : NatV NatV -> NatV .
+  op bdivmod : NatV NatV -> Bdivmod [ctor] .
+  op bdivmod-base : BoolV NatV -> Bdivmod .
+  op bdivmod-combine : NatV NatV NatV -> Bdivmod .
+  op bdivmod-dispatch : BoolV NatV NatV NatV -> Bdivmod .
+  op bdivmod-pos : NatV NatV -> Bdivmod .
+  op bdivmod-step0 : Bdivmod NatV -> Bdivmod .
+  op bdivmod-step1 : Bdivmod NatV -> Bdivmod .
+  op bdouble-mask : Bmask -> Bmask .
+  op beq-kind : -> Bcmp [ctor] .
+  op bgt-kind : -> Bcmp [ctor] .
+  op bis-zero : NatV -> BoolV .
+  op ble-of-cmp : Bcmp -> BoolV .
+  op bleq : NatV NatV -> BoolV .
+  op blt : NatV NatV -> BoolV .
+  op blt-kind : -> Bcmp [ctor] .
+  op blt-of-cmp : Bcmp -> BoolV .
+  op bmask-neg : -> Bmask [ctor] .
+  op bmask-nul : -> Bmask [ctor] .
+  op bmask-pos : NatV -> Bmask [ctor] .
+  op bmod : NatV NatV -> NatV .
+  op bmul : NatV NatV -> NatV .
+  op bone : -> NatV [ctor] .
+  op bpred : NatV -> NatV .
+  op bpred-double : NatV -> NatV .
+  op bquot : Bdivmod -> NatV .
+  op brem : Bdivmod -> NatV .
+  op bring0 : NatV -> NatV .
+  op bring1 : NatV -> NatV .
+  op bsub : NatV NatV -> NatV .
+  op bsub-mask : NatV NatV -> Bmask .
+  op bsub-mask-carry : NatV NatV -> Bmask .
+  op bsub-of-mask : Bmask -> NatV .
+  op bsucc : NatV -> NatV .
+  op bsucc-double-mask : Bmask -> Bmask .
+  op bzero : -> NatV [ctor] .
+  op chr : NatV -> Val [ctor] .
+  op cons : Val List -> List [ctor] .
+  op eq : Val Val -> BoolV .
+  op false : -> BoolV [ctor] .
+  op int-neg : NatV -> IntV [ctor] .
+  op int-pos : NatV -> IntV [ctor] .
+  op isStuckHead : Val -> Val .
+  op len : Text -> NatV .
+  op leq : NatV NatV -> BoolV .
+  op leq-int : IntV IntV -> BoolV .
+  op mul-int : IntV IntV -> IntV .
+  op negate-int : IntV -> IntV .
+  op negate-int-pos-aux : Val Val -> Val .
+  op nil : -> List [ctor] .
+  op none : -> Opt [ctor] .
+  op not : BoolV -> BoolV .
+  op pow-int : IntV IntV -> IntV .
+  op pow-int-aux : Val Val Val -> Val .
+  op some : Val -> Opt [ctor] .
+  op sub-int : IntV IntV -> IntV .
+  op sub-int-nat : NatV NatV -> IntV .
+  op sub-int-nat-aux : Val Val Val -> Val .
+  op true : -> BoolV [ctor] .
+
+  eq not(true) = false .
+  eq not(false) = true .
+  eq and(true, y:BoolV) = y:BoolV .
+  eq and(false, y:BoolV) = false .
+  eq leq(x:NatV, y:NatV) = bleq(x:NatV, y:NatV) .
+  eq negate-int(int-pos(x:NatV)) = negate-int-pos-aux(bis-zero(x:NatV), x:NatV) .
+  eq negate-int-pos-aux(true, x:Val) = int-pos(bzero) .
+  eq negate-int-pos-aux(false, x:NatV) = int-neg(bpred(x:NatV)) .
+  eq negate-int(int-neg(x:NatV)) = int-pos(bsucc(x:NatV)) .
+  eq sub-int-nat(x:NatV, y:NatV) = sub-int-nat-aux(bleq(y:NatV, x:NatV), x:NatV, y:NatV) .
+  eq sub-int-nat-aux(true, x:NatV, y:NatV) = int-pos(bsub(x:NatV, y:NatV)) .
+  eq sub-int-nat-aux(false, x:NatV, y:NatV) = int-neg(bpred(bsub(y:NatV, x:NatV))) .
+  eq add-int(int-pos(x:NatV), int-pos(y:NatV)) = int-pos(badd(x:NatV, y:NatV)) .
+  eq add-int(int-neg(x:NatV), int-neg(y:NatV)) = int-neg(bsucc(badd(x:NatV, y:NatV))) .
+  eq add-int(int-pos(x:NatV), int-neg(y:NatV)) = sub-int-nat(x:NatV, bsucc(y:NatV)) .
+  eq add-int(int-neg(x:NatV), int-pos(y:NatV)) = sub-int-nat(y:NatV, bsucc(x:NatV)) .
+  eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .
+  eq mul-int(int-pos(x:NatV), int-pos(y:NatV)) = int-pos(bmul(x:NatV, y:NatV)) .
+  eq mul-int(int-neg(x:NatV), int-neg(y:NatV)) = int-pos(bmul(bsucc(x:NatV), bsucc(y:NatV))) .
+  eq mul-int(int-pos(x:NatV), int-neg(y:NatV)) = negate-int(int-pos(bmul(x:NatV, bsucc(y:NatV)))) .
+  eq mul-int(int-neg(x:NatV), int-pos(y:NatV)) = negate-int(int-pos(bmul(bsucc(x:NatV), y:NatV))) .
+  eq leq-int(int-pos(x:NatV), int-pos(y:NatV)) = bleq(x:NatV, y:NatV) .
+  eq leq-int(int-neg(x:NatV), int-neg(y:NatV)) = bleq(y:NatV, x:NatV) .
+  eq leq-int(int-pos(x:NatV), int-neg(y:NatV)) = false .
+  eq leq-int(int-neg(x:NatV), int-pos(y:NatV)) = true .
+  eq pow-int(x:IntV, int-pos(y:NatV)) = pow-int-aux(bis-zero(y:NatV), x:IntV, y:NatV) .
+  eq pow-int-aux(true, x:Val, y:Val) = int-pos(bone) .
+  eq pow-int-aux(false, x:IntV, y:NatV) = mul-int(x:IntV, pow-int(x:IntV, int-pos(bpred(y:NatV)))) .
+  eq bsucc(bzero) = bone .
+  eq bsucc(bone) = bd0(bone) .
+  eq bsucc(bd0(p:NatV)) = bd1(p:NatV) .
+  eq bsucc(bd1(p:NatV)) = bd0(bsucc(p:NatV)) .
+  eq bis-zero(bzero) = true .
+  eq bis-zero(bone) = false .
+  eq bis-zero(bd0(p:NatV)) = false .
+  eq bis-zero(bd1(p:NatV)) = false .
+  eq bpred-double(bone) = bone .
+  eq bpred-double(bd0(p:NatV)) = bd1(bpred-double(p:NatV)) .
+  eq bpred-double(bd1(p:NatV)) = bd1(bd0(p:NatV)) .
+  eq bpred(bone) = bzero .
+  eq bpred(bd0(p:NatV)) = bpred-double(p:NatV) .
+  eq bpred(bd1(p:NatV)) = bd0(p:NatV) .
+  eq badd(bzero, bzero) = bzero .
+  eq badd(bzero, bone) = bone .
+  eq badd(bzero, bd0(q:NatV)) = bd0(q:NatV) .
+  eq badd(bzero, bd1(q:NatV)) = bd1(q:NatV) .
+  eq badd(bone, bzero) = bone .
+  eq badd(bd0(p:NatV), bzero) = bd0(p:NatV) .
+  eq badd(bd1(p:NatV), bzero) = bd1(p:NatV) .
+  eq badd(bone, bone) = bd0(bone) .
+  eq badd(bone, bd0(q:NatV)) = bd1(q:NatV) .
+  eq badd(bone, bd1(q:NatV)) = bd0(bsucc(q:NatV)) .
+  eq badd(bd0(p:NatV), bone) = bd1(p:NatV) .
+  eq badd(bd0(p:NatV), bd0(q:NatV)) = bd0(badd(p:NatV, q:NatV)) .
+  eq badd(bd0(p:NatV), bd1(q:NatV)) = bd1(badd(p:NatV, q:NatV)) .
+  eq badd(bd1(p:NatV), bone) = bd0(bsucc(p:NatV)) .
+  eq badd(bd1(p:NatV), bd0(q:NatV)) = bd1(badd(p:NatV, q:NatV)) .
+  eq badd(bd1(p:NatV), bd1(q:NatV)) = bd0(badd-carry(p:NatV, q:NatV)) .
+  eq badd-carry(bone, bone) = bd1(bone) .
+  eq badd-carry(bone, bd0(q:NatV)) = bd0(bsucc(q:NatV)) .
+  eq badd-carry(bone, bd1(q:NatV)) = bd1(bsucc(q:NatV)) .
+  eq badd-carry(bd0(p:NatV), bone) = bd0(bsucc(p:NatV)) .
+  eq badd-carry(bd0(p:NatV), bd0(q:NatV)) = bd1(badd(p:NatV, q:NatV)) .
+  eq badd-carry(bd0(p:NatV), bd1(q:NatV)) = bd0(badd-carry(p:NatV, q:NatV)) .
+  eq badd-carry(bd1(p:NatV), bone) = bd1(bsucc(p:NatV)) .
+  eq badd-carry(bd1(p:NatV), bd0(q:NatV)) = bd0(badd-carry(p:NatV, q:NatV)) .
+  eq badd-carry(bd1(p:NatV), bd1(q:NatV)) = bd1(badd-carry(p:NatV, q:NatV)) .
+  eq bmul(bzero, y:NatV) = bzero .
+  eq bmul(bone, bzero) = bzero .
+  eq bmul(bone, bone) = bone .
+  eq bmul(bone, bd0(q:NatV)) = bd0(q:NatV) .
+  eq bmul(bone, bd1(q:NatV)) = bd1(q:NatV) .
+  eq bmul(bd0(p:NatV), bzero) = bzero .
+  eq bmul(bd0(p:NatV), bone) = bd0(p:NatV) .
+  eq bmul(bd0(p:NatV), bd0(q:NatV)) = bd0(bmul(p:NatV, bd0(q:NatV))) .
+  eq bmul(bd0(p:NatV), bd1(q:NatV)) = bd0(bmul(p:NatV, bd1(q:NatV))) .
+  eq bmul(bd1(p:NatV), bzero) = bzero .
+  eq bmul(bd1(p:NatV), bone) = bd1(p:NatV) .
+  eq bmul(bd1(p:NatV), bd0(q:NatV)) = badd(bd0(q:NatV), bd0(bmul(p:NatV, bd0(q:NatV)))) .
+  eq bmul(bd1(p:NatV), bd1(q:NatV)) = badd(bd1(q:NatV), bd0(bmul(p:NatV, bd1(q:NatV)))) .
+  eq bcompare(x:NatV, y:NatV) = bcompare-cont(beq-kind, x:NatV, y:NatV) .
+  eq bcompare-cont(r:Bcmp, bzero, bzero) = r:Bcmp .
+  eq bcompare-cont(r:Bcmp, bzero, bone) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bzero, bd0(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bzero, bd1(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bzero) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bone) = r:Bcmp .
+  eq bcompare-cont(r:Bcmp, bone, bd0(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bone, bd1(q:NatV)) = blt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bone) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bone) = bgt-kind .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bd0(q:NatV)) = bcompare-cont(r:Bcmp, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd0(p:NatV), bd1(q:NatV)) = bcompare-cont(blt-kind, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bd0(q:NatV)) = bcompare-cont(bgt-kind, p:NatV, q:NatV) .
+  eq bcompare-cont(r:Bcmp, bd1(p:NatV), bd1(q:NatV)) = bcompare-cont(r:Bcmp, p:NatV, q:NatV) .
+  eq ble-of-cmp(blt-kind) = true .
+  eq ble-of-cmp(beq-kind) = true .
+  eq ble-of-cmp(bgt-kind) = false .
+  eq blt-of-cmp(blt-kind) = true .
+  eq blt-of-cmp(beq-kind) = false .
+  eq blt-of-cmp(bgt-kind) = false .
+  eq bleq(x:NatV, y:NatV) = ble-of-cmp(bcompare(x:NatV, y:NatV)) .
+  eq blt(x:NatV, y:NatV) = blt-of-cmp(bcompare(x:NatV, y:NatV)) .
+  eq bdouble-mask(bmask-nul) = bmask-nul .
+  eq bdouble-mask(bmask-neg) = bmask-neg .
+  eq bdouble-mask(bmask-pos(p:NatV)) = bmask-pos(bd0(p:NatV)) .
+  eq bsucc-double-mask(bmask-nul) = bmask-pos(bone) .
+  eq bsucc-double-mask(bmask-neg) = bmask-neg .
+  eq bsucc-double-mask(bmask-pos(p:NatV)) = bmask-pos(bd1(p:NatV)) .
+  eq bsub-mask(bzero, bzero) = bmask-nul .
+  eq bsub-mask(bzero, bone) = bmask-neg .
+  eq bsub-mask(bzero, bd0(q:NatV)) = bmask-neg .
+  eq bsub-mask(bzero, bd1(q:NatV)) = bmask-neg .
+  eq bsub-mask(bone, bzero) = bmask-pos(bone) .
+  eq bsub-mask(bd0(p:NatV), bzero) = bmask-pos(bd0(p:NatV)) .
+  eq bsub-mask(bd1(p:NatV), bzero) = bmask-pos(bd1(p:NatV)) .
+  eq bsub-mask(bone, bone) = bmask-nul .
+  eq bsub-mask(bone, bd0(q:NatV)) = bmask-neg .
+  eq bsub-mask(bone, bd1(q:NatV)) = bmask-neg .
+  eq bsub-mask(bd0(p:NatV), bone) = bmask-pos(bpred-double(p:NatV)) .
+  eq bsub-mask(bd1(p:NatV), bone) = bmask-pos(bd0(p:NatV)) .
+  eq bsub-mask(bd0(p:NatV), bd0(q:NatV)) = bdouble-mask(bsub-mask(p:NatV, q:NatV)) .
+  eq bsub-mask(bd0(p:NatV), bd1(q:NatV)) = bsucc-double-mask(bsub-mask-carry(p:NatV, q:NatV)) .
+  eq bsub-mask(bd1(p:NatV), bd0(q:NatV)) = bsucc-double-mask(bsub-mask(p:NatV, q:NatV)) .
+  eq bsub-mask(bd1(p:NatV), bd1(q:NatV)) = bdouble-mask(bsub-mask(p:NatV, q:NatV)) .
+  eq bsub-mask-carry(bone, bone) = bmask-neg .
+  eq bsub-mask-carry(bone, bd0(q:NatV)) = bmask-neg .
+  eq bsub-mask-carry(bone, bd1(q:NatV)) = bmask-neg .
+  eq bsub-mask-carry(bd0(p:NatV), bone) = bdouble-mask(bsub-mask(p:NatV, bone)) .
+  eq bsub-mask-carry(bd1(p:NatV), bone) = bmask-pos(bpred-double(p:NatV)) .
+  eq bsub-mask-carry(bd0(p:NatV), bd0(q:NatV)) = bsucc-double-mask(bsub-mask-carry(p:NatV, q:NatV)) .
+  eq bsub-mask-carry(bd0(p:NatV), bd1(q:NatV)) = bdouble-mask(bsub-mask-carry(p:NatV, q:NatV)) .
+  eq bsub-mask-carry(bd1(p:NatV), bd0(q:NatV)) = bdouble-mask(bsub-mask(p:NatV, q:NatV)) .
+  eq bsub-mask-carry(bd1(p:NatV), bd1(q:NatV)) = bsucc-double-mask(bsub-mask-carry(p:NatV, q:NatV)) .
+  eq bsub-of-mask(bmask-nul) = bzero .
+  eq bsub-of-mask(bmask-neg) = bzero .
+  eq bsub-of-mask(bmask-pos(p:NatV)) = p:NatV .
+  eq bsub(x:NatV, y:NatV) = bsub-of-mask(bsub-mask(x:NatV, y:NatV)) .
+  eq bring0(bzero) = bzero .
+  eq bring0(bone) = bd0(bone) .
+  eq bring0(bd0(p:NatV)) = bd0(bd0(p:NatV)) .
+  eq bring0(bd1(p:NatV)) = bd0(bd1(p:NatV)) .
+  eq bring1(bzero) = bone .
+  eq bring1(bone) = bd1(bone) .
+  eq bring1(bd0(p:NatV)) = bd1(bd0(p:NatV)) .
+  eq bring1(bd1(p:NatV)) = bd1(bd1(p:NatV)) .
+  eq bquot(bdivmod(q:NatV, r:NatV)) = q:NatV .
+  eq brem(bdivmod(q:NatV, r:NatV)) = r:NatV .
+  eq bdivmod-dispatch(true, q:NatV, r2:NatV, y:NatV) = bdivmod(bring0(q:NatV), r2:NatV) .
+  eq bdivmod-dispatch(false, q:NatV, r2:NatV, y:NatV) = bdivmod(bring1(q:NatV), bsub(r2:NatV, y:NatV)) .
+  eq bdivmod-combine(q:NatV, r2:NatV, y:NatV) = bdivmod-dispatch(blt(r2:NatV, y:NatV), q:NatV, r2:NatV, y:NatV) .
+  eq bdivmod-base(true, y:NatV) = bdivmod(bone, bzero) .
+  eq bdivmod-base(false, y:NatV) = bdivmod(bzero, bone) .
+  eq bdivmod-pos(bzero, y:NatV) = bdivmod(bzero, bzero) .
+  eq bdivmod-pos(bone, y:NatV) = bdivmod-base(bleq(y:NatV, bone), y:NatV) .
+  eq bdivmod-pos(bd0(p:NatV), y:NatV) = bdivmod-step0(bdivmod-pos(p:NatV, y:NatV), y:NatV) .
+  eq bdivmod-pos(bd1(p:NatV), y:NatV) = bdivmod-step1(bdivmod-pos(p:NatV, y:NatV), y:NatV) .
+  eq bdivmod-step0(bdivmod(q:NatV, r:NatV), y:NatV) = bdivmod-combine(q:NatV, bring0(r:NatV), y:NatV) .
+  eq bdivmod-step1(bdivmod(q:NatV, r:NatV), y:NatV) = bdivmod-combine(q:NatV, bring1(r:NatV), y:NatV) .
+  eq bdiv(x:NatV, bone) = bquot(bdivmod-pos(x:NatV, bone)) .
+  eq bdiv(x:NatV, bd0(q:NatV)) = bquot(bdivmod-pos(x:NatV, bd0(q:NatV))) .
+  eq bdiv(x:NatV, bd1(q:NatV)) = bquot(bdivmod-pos(x:NatV, bd1(q:NatV))) .
+  eq bmod(x:NatV, bone) = brem(bdivmod-pos(x:NatV, bone)) .
+  eq bmod(x:NatV, bd0(q:NatV)) = brem(bdivmod-pos(x:NatV, bd0(q:NatV))) .
+  eq bmod(x:NatV, bd1(q:NatV)) = brem(bdivmod-pos(x:NatV, bd1(q:NatV))) .
+  eq len(nil) = bzero .
+  eq len(cons(x:Val, xs:List)) = bsucc(len(xs:List)) .
+  eq eq(x:Val, x:Val) = true .
+  eq eq(bzero, bzero) = true .
+  eq eq(bzero, bone) = false .
+  eq eq(bzero, bd0(q:NatV)) = false .
+  eq eq(bzero, bd1(q:NatV)) = false .
+  eq eq(bone, bzero) = false .
+  eq eq(bone, bone) = true .
+  eq eq(bone, bd0(q:NatV)) = false .
+  eq eq(bone, bd1(q:NatV)) = false .
+  eq eq(bd0(p:NatV), bzero) = false .
+  eq eq(bd0(p:NatV), bone) = false .
+  eq eq(bd0(p:NatV), bd0(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(bd0(p:NatV), bd1(q:NatV)) = false .
+  eq eq(bd1(p:NatV), bzero) = false .
+  eq eq(bd1(p:NatV), bone) = false .
+  eq eq(bd1(p:NatV), bd0(q:NatV)) = false .
+  eq eq(bd1(p:NatV), bd1(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(int-pos(x:NatV), int-pos(y:NatV)) = eq(x:NatV, y:NatV) .
+  eq eq(int-neg(x:NatV), int-neg(y:NatV)) = eq(x:NatV, y:NatV) .
+  eq eq(int-pos(x:NatV), int-neg(y:NatV)) = false .
+  eq eq(int-neg(x:NatV), int-pos(y:NatV)) = false .
+  eq eq(true, true) = true .
+  eq eq(true, false) = false .
+  eq eq(false, true) = false .
+  eq eq(false, false) = true .
+  eq eq(none, none) = true .
+  eq eq(none, some(y:Val)) = false .
+  eq eq(some(x:Val), none) = false .
+  eq eq(some(x:Val), some(y:Val)) = eq(x:Val, y:Val) .
+  eq eq(chr(p:NatV), chr(q:NatV)) = eq(p:NatV, q:NatV) .
+  eq eq(nil, nil) = true .
+  eq eq(nil, cons(y:Val, ys:List)) = false .
+  eq eq(cons(x:Val, xs:List), nil) = false .
+  eq eq(cons(x:Val, xs:List), cons(y:Val, ys:List)) = and(eq(x:Val, y:Val), eq(xs:List, ys:List)) .
+  eq $sum-int(nil) = int-pos(bzero) .
+  eq $sum-int(cons(x:IntV, xs:List)) = add-int(x:IntV, $sum-int(xs:List)) .
+  eq $max-int(cons(x:Val, xs:List)) = $max-int-walk(x:Val, xs:List) .
+  eq $max-int-walk(a:Val, nil) = a:Val .
+  ceq $max-int-walk(a:IntV, cons(x:IntV, xs:List)) = $max-int-walk(x:IntV, xs:List) if leq-int(a:IntV, x:IntV) = true .
+  ceq $max-int-walk(a:IntV, cons(x:IntV, xs:List)) = $max-int-walk(a:IntV, xs:List) if leq-int(a:IntV, x:IntV) = false .
+  eq $min-int(nil) = int-pos(bzero) .
+  eq $min-int(cons(x:Val, xs:List)) = $min-int-walk(x:Val, xs:List) .
+  eq $min-int-walk(a:Val, nil) = a:Val .
+  ceq $min-int-walk(a:IntV, cons(x:IntV, xs:List)) = $min-int-walk(a:IntV, xs:List) if leq-int(a:IntV, x:IntV) = true .
+  ceq $min-int-walk(a:IntV, cons(x:IntV, xs:List)) = $min-int-walk(x:IntV, xs:List) if leq-int(a:IntV, x:IntV) = false .
+  eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .
+  eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .
+  eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .
+  eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .
+  eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .
+  eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) .
+  ceq $int-to-bits-unsigned(w:NatV, n:Val) = $int-to-bits-unsigned-walk(w:NatV, n:Val) if leq(w:NatV, bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bone)))))))))))) = true .
+  eq $int-to-bits-unsigned-walk(bzero, n:Val) = nil .
+  ceq $int-to-bits-unsigned-walk(w:NatV, n:Val) = cons(not(eq($band(n:Val, pow-int(int-pos(bd0(bone)), int-pos(bpred(w:NatV)))), int-pos(bzero))), $int-to-bits-unsigned-walk(bpred(w:NatV), n:Val)) if bis-zero(w:NatV) = false .
+  ceq $int-to-bits-signed(w:NatV, n:Val) = $int-to-bits-signed-walk(w:NatV, n:Val) if leq(w:NatV, bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bd0(bone)))))))))))) = true .
+  eq $int-to-bits-signed-walk(bzero, n:Val) = nil .
+  ceq $int-to-bits-signed-walk(w:NatV, n:Val) = cons(not(eq($band(n:Val, pow-int(int-pos(bd0(bone)), int-pos(bpred(w:NatV)))), int-pos(bzero))), $int-to-bits-signed-walk(bpred(w:NatV), n:Val)) if bis-zero(w:NatV) = false .
+  eq $shl(v:IntV, int-pos(o:NatV)) = mul-int(v:IntV, pow-int(int-pos(bd0(bone)), int-pos(o:NatV))) .
+  eq $shl(v:Val, int-neg(o:NatV)) = v:Val .
+  eq $bneg(n:IntV) = negate-int(add-int(n:IntV, int-pos(bone))) .
+  eq $band-nat(bzero, r:Val) = bzero .
+  eq $band-nat(l:Val, bzero) = bzero .
+  ceq $band-nat(l:NatV, r:NatV) = badd(bmul(bmod(l:NatV, bd0(bone)), bmod(r:NatV, bd0(bone))), bmul(bd0(bone), $band-nat(bdiv(l:NatV, bd0(bone)), bdiv(r:NatV, bd0(bone))))) if isStuckHead(bdiv(r:NatV, bd0(bone))) = false /\ isStuckHead(bdiv(l:NatV, bd0(bone))) = false /\ isStuckHead(bmod(r:NatV, bd0(bone))) = false /\ isStuckHead(bmod(l:NatV, bd0(bone))) = false /\ bis-zero(l:NatV) = false /\ bis-zero(r:NatV) = false .
+  eq $band-nat-cross(bzero, r:Val) = r:Val .
+  eq $band-nat-cross(l:Val, bzero) = l:Val .
+  ceq $band-nat-cross(l:NatV, r:NatV) = badd(bsub(badd(bl:NatV, br:NatV), bmul(bl:NatV, br:NatV)), bmul(bd0(bone), $band-nat-cross(bdiv(l:NatV, bd0(bone)), bdiv(r:NatV, bd0(bone))))) if isStuckHead(bdiv(r:NatV, bd0(bone))) = false /\ isStuckHead(bdiv(l:NatV, bd0(bone))) = false /\ bis-zero(l:NatV) = false /\ bis-zero(r:NatV) = false /\ bl:NatV := bmod(l:NatV, bd0(bone)) /\ br:NatV := bmod(r:NatV, bd0(bone)) .
+  eq $band(int-pos(l:NatV), int-pos(r:NatV)) = int-pos($band-nat(l:NatV, r:NatV)) .
+  eq $band(int-neg(l:NatV), int-pos(r:NatV)) = int-pos(bsub(r:NatV, $band-nat(l:NatV, r:NatV))) .
+  eq $band(int-pos(l:NatV), int-neg(r:NatV)) = int-pos(bsub(l:NatV, $band-nat(l:NatV, r:NatV))) .
+  eq $band(int-neg(l:NatV), int-neg(r:NatV)) = int-neg($band-nat-cross(l:NatV, r:NatV)) .
+  eq $bxor-nat(bzero, r:Val) = r:Val .
+  eq $bxor-nat(l:Val, bzero) = l:Val .
+  ceq $bxor-nat(l:NatV, r:NatV) = badd(bmod(badd(bmod(l:NatV, bd0(bone)), bmod(r:NatV, bd0(bone))), bd0(bone)), bmul(bd0(bone), $bxor-nat(bdiv(l:NatV, bd0(bone)), bdiv(r:NatV, bd0(bone))))) if isStuckHead(bdiv(r:NatV, bd0(bone))) = false /\ isStuckHead(bdiv(l:NatV, bd0(bone))) = false /\ isStuckHead(bmod(r:NatV, bd0(bone))) = false /\ isStuckHead(bmod(l:NatV, bd0(bone))) = false /\ bis-zero(l:NatV) = false /\ bis-zero(r:NatV) = false .
+  eq $bxor(int-pos(l:NatV), int-pos(r:NatV)) = int-pos($bxor-nat(l:NatV, r:NatV)) .
+  eq $bxor(int-neg(l:NatV), int-pos(r:NatV)) = int-neg($bxor-nat(l:NatV, r:NatV)) .
+  eq $bxor(int-pos(l:NatV), int-neg(r:NatV)) = int-neg($bxor-nat(l:NatV, r:NatV)) .
+  eq $bxor(int-neg(l:NatV), int-neg(r:NatV)) = int-pos($bxor-nat(l:NatV, r:NatV)) .
+  ceq $bitacc-replace(n:Val, m:IntV, l:IntV, rhs:Val) = $bxor($band(n:Val, $bneg($bxor(sub-int(pow-int(int-pos(bd0(bone)), add-int(m:IntV, int-pos(bone))), int-pos(bone)), sub-int(pow-int(int-pos(bd0(bone)), l:IntV), int-pos(bone))))), $shl(rhs:Val, l:IntV)) if leq-int(int-pos(bzero), l:IntV) = true /\ leq-int(l:IntV, m:IntV) = true /\ leq-int(l:IntV, int-pos(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bd1(bone))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) = true .
+endm)

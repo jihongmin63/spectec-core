@@ -1,0 +1,16 @@
+[
+  "opam",
+  "exec",
+  "--switch=spectecx",
+  "--",
+  "env",
+  "OCAMLPATH=/root/spectec-core/_build/install/default/lib",
+  "ocamlfind",
+  "ocamlopt",
+  "-linkpkg",
+  "-package",
+  "spectec,spectec.instrumentation,spectec-target-p4.builtins",
+  "-o",
+  "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+  "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.ml"
+]

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "latexmk",
+    "-pdf",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-outdir=build-section45-20261217",
+    "main.tex"
+  ],
+  "cwd": "paper",
+  "started_at": "2026-12-17T00:39:58.130546+00:00",
+  "finished_at": "2026-12-17T00:40:10.009651+00:00",
+  "exit_code": 0,
+  "log": "paper-build.log",
+  "pdf": "paper/build-section45-20261217/main.pdf",
+  "pdf_sha256": "f80b5b8a837a14aed4c5a436f102c69088514b4d8463b35ea38a2492ba89ecc8"
+}

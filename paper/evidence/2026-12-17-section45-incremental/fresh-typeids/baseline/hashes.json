@@ -1,0 +1,18 @@
+{
+  "README.md": "4fa34c2412377dd016026dbce0462590e403ab28eab6405149e57cb1f60ef5f3",
+  "review.md": "a931b441fc55290986e781206df5a5d8921490d44b907e31ecef937c8b881454",
+  "reconcile.py": "6ad21709882446ff9a9850edf98eebc894c36e46dd2f7b4b11b967f755773710",
+  "assemble.py": "a8f5bc46d18b68f54c02f5e19e644745de0f23a542ebebe6bf9f2e34b1b798f7",
+  "verify.py": "8e5b914780b083ffe9aa7256fcdcc4244d2ea0c9e19b12c8cc8af6bf80e74b64",
+  "decisions.json": "1fe0e1ff02bbbe5e9dc18542e52e98048af96f9fd8f4368c411df04a6aebae92",
+  "reconciliation.json": "b5fc28ffc56f58e582d5f34b9fd84bdf18ff9b988dd5b4a335c21d0f5c23d589",
+  "summary.json": "21eb316747313ae4d3a3da9303294f7e5ebc18b7c3391280f92fd63f83c6f864",
+  "termination-results.json": "34e2fc316b8fddb6575fab886066dfe50c3204b2f8e3269baed0c1911ecf67bf",
+  "termination-results.tsv": "92f2d2b116787cdacb31b05669bacbb927ee929feb96c9da4db43b84603bf98f",
+  "confluence-results.json": "c0f70b746d09f5bf7a1fba64ed10353f2ebae15753b38db10cd38a1e30785c50",
+  "confluence-results.tsv": "523862c2b985c4df82fe9ee2402bd81861688e2f39bd9b356b382f810b910e17",
+  "verification.json": "5640b3b066e2129e5533451df28b1b5b8496c35195ba3aab06f8e9a571db0eef",
+  "paper-build.json": "b1d4b1b9be914e521918532efa4b0187d84fd0822704219dfb2f7918440257e1",
+  "paper-build.log": "a56289ebf5332924dcc9a7728ec6b5594b070da5bf542f29d4a520b72b90e3ec",
+  "case-study.tex": "127731e326c4e1bfb6160f792aa36267a6748c04bcd14dcc3621ebcf7eec1e36"
+}

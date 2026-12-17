@@ -1,0 +1,40 @@
+# OCaml 5.1.1 int_size=63
+case	builtin	observed	expected	pass
+max-empty	max_int	RUNTIME_ERROR	RUNTIME_ERROR	true
+max-negative	max_int	VALUE:-3	VALUE:-3	true
+max-single	max_int	VALUE:4	VALUE:4	true
+max-equal	max_int	VALUE:4	VALUE:4	true
+unsigned-empty	bits_to_int_unsigned	VALUE:0	VALUE:0	true
+unsigned-msb	bits_to_int_unsigned	VALUE:5	VALUE:5	true
+unsigned-leading-zero	bits_to_int_unsigned	VALUE:1	VALUE:1	true
+signed-empty	bits_to_int_signed	RUNTIME_ERROR	RUNTIME_ERROR	true
+signed-zero	bits_to_int_signed	VALUE:0	VALUE:0	true
+signed-minus-one	bits_to_int_signed	VALUE:-1	VALUE:-1	true
+signed-min	bits_to_int_signed	VALUE:-4	VALUE:-4	true
+signed-positive	bits_to_int_signed	VALUE:3	VALUE:3	true
+replace-low	bitacc_replace	VALUE:9	VALUE:9	true
+replace-single	bitacc_replace	VALUE:1	VALUE:1	true
+replace-negative-base	bitacc_replace	VALUE:-4	VALUE:-4	true
+replace-unmasked-xor	bitacc_replace	VALUE:0	VALUE:0	true
+replace-negative-r	bitacc_replace	VALUE:-1	VALUE:-1	true
+replace-negative-low	bitacc_replace	RUNTIME_ERROR	RUNTIME_ERROR	true
+replace-reversed	bitacc_replace	RUNTIME_ERROR	RUNTIME_ERROR	true
+text-decimal	text_to_int	VALUE:17	VALUE:17	true
+text-negative	text_to_int	VALUE:-3	VALUE:-3	true
+text-hex	text_to_int	VALUE:255	VALUE:255	true
+text-binary	text_to_int	VALUE:5	VALUE:5	true
+text-octal	text_to_int	VALUE:8	VALUE:8	true
+text-underscore	text_to_int	VALUE:12	VALUE:12	true
+text-empty	text_to_int	EXCEPTION:Failure(int_of_string)	EXCEPTION:Failure(int_of_string)	true
+text-junk	text_to_int	EXCEPTION:Failure(int_of_string)	EXCEPTION:Failure(int_of_string)	true
+text-leading-space	text_to_int	EXCEPTION:Failure(int_of_string)	EXCEPTION:Failure(int_of_string)	true
+text-overflow	text_to_int	EXCEPTION:Failure(int_of_string)	EXCEPTION:Failure(int_of_string)	true
+text-max	text_to_int	VALUE:4611686018427387903	VALUE:4611686018427387903	true
+text-unsigned-wrap	text_to_int	VALUE:-4611686018427387904	VALUE:-4611686018427387904	true
+# missing-original sum_int true
+# missing-original min_int true
+# missing-original split_text true
+# missing-original sort_ true
+# missing-original int_to_bits_unsigned true
+# missing-original int_to_bits_signed true
+# observations=31 failures=0

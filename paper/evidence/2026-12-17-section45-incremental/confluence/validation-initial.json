@@ -1,0 +1,381 @@
+{
+  "command": "python3 paper/evidence/2026-12-17-section45-incremental/confluence/validate_delta.py",
+  "method": "Selective static premise/body/hash validation, no rerun of source proofs or checker jobs.",
+  "checks": [
+    {
+      "path": "spectec/targets/p4/builtins/maps.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "b1e29eef437618c8a0e6a134b8343819f6715cdf34278f4e1e6b3e9c284f9fe1",
+      "current_sha256": "b1e29eef437618c8a0e6a134b8343819f6715cdf34278f4e1e6b3e9c284f9fe1",
+      "frozen_sha256": "b1e29eef437618c8a0e6a134b8343819f6715cdf34278f4e1e6b3e9c284f9fe1",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/fresh.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "91d9ae39c54efff03494b89b15b5e79ee1ce1d54069b3de783cd402ba6f71b25",
+      "current_sha256": "91d9ae39c54efff03494b89b15b5e79ee1ce1d54069b3de783cd402ba6f71b25",
+      "frozen_sha256": "91d9ae39c54efff03494b89b15b5e79ee1ce1d54069b3de783cd402ba6f71b25",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/interp/builtins/arg.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff",
+      "current_sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff",
+      "frozen_sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/value.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "83ab3c527ff1a3c00a644cd4e15bb48083d2109d2545987212877e8f07960366",
+      "current_sha256": "83ab3c527ff1a3c00a644cd4e15bb48083d2109d2545987212877e8f07960366",
+      "frozen_sha256": "83ab3c527ff1a3c00a644cd4e15bb48083d2109d2545987212877e8f07960366",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_il/interp.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751",
+      "current_sha256": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751",
+      "frozen_sha256": "6441ab3c40515d2810c4bc5b4ff47078bb907a27252817c63824de863d46f751",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/interp/eval_sl/interp.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b",
+      "current_sha256": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b",
+      "frozen_sha256": "3a9544a0d15418ffd35b69fb123c8f7019e2375c466093cd9598299d3224cb4b",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/interp/runtime/expression.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "55738a0f53a15733e124457a73f9e4054f1702e14c6c93fa4a78803b9ac5be6a",
+      "current_sha256": "55738a0f53a15733e124457a73f9e4054f1702e14c6c93fa4a78803b9ac5be6a",
+      "frozen_sha256": "55738a0f53a15733e124457a73f9e4054f1702e14c6c93fa4a78803b9ac5be6a",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/interp/runtime/cache.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "edb060d1dfcf1b496586746c47e9208baeaf827e3158101dcbf3f503a3b321fb",
+      "current_sha256": "edb060d1dfcf1b496586746c47e9208baeaf827e3158101dcbf3f503a3b321fb",
+      "frozen_sha256": "edb060d1dfcf1b496586746c47e9208baeaf827e3158101dcbf3f503a3b321fb",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/p4.ml",
+      "check": "prior_audit_current_frozen_whole_file_equal",
+      "old_sha256": "0bf47cd1b6a8fae0d29f11dbb7fbbff53b872f9aa47e9201cdab85d814d51e60",
+      "current_sha256": "0bf47cd1b6a8fae0d29f11dbb7fbbff53b872f9aa47e9201cdab85d814d51e60",
+      "frozen_sha256": "0bf47cd1b6a8fae0d29f11dbb7fbbff53b872f9aa47e9201cdab85d814d51e60",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "check": "historical_base_is_prior_audit_and_current_is_frozen",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "definition": "bits_to_int_unsigned'",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "dfec4d062156573c213db5b651ff6381391b17b37963686a432f489313f6dd74",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "definition": "bits_to_int_unsigned",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "73782eb4c66a3ad6b77f3b8a1e7de720972a6cb84344f1d73b9945e0015c903f",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "definition": "bits_to_int_signed",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "643f94b4426dd25e9d57ca81c0399b9b636f75d07a32e290d66dadfc0a102ef1",
+      "pass": true
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "definition": "int_to_bitstr",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "37066cfeb31f7ba76ff1ce7413fcfb768bc0d98b63378a3746ee078e2135cbcb",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "check": "historical_base_is_prior_audit_and_current_is_frozen",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "definition": "compare",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "1bb5d9ccac86cd97af66053705f87a163f947afd1d24515540c23cc2fe04ddff",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "definition": "hash",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "058588d909ab2798f9479d0b0d47763105f282143a09db0566f276cb9c852ed3",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "definition": "to_ocaml_opt",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "51c3792cfe0f5b282828a772ed40ab103df2a54065ddc2a113f2ea2cb55d0dc8",
+      "pass": true
+    },
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "definition": "has_type",
+      "check": "old_current_frozen_let_body_equal",
+      "sha256": "fc9c690f5e2aae0db69168a0ef71a2dc2475a585fd7e34567f2ad6987dbaf2af",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/8-dynamic/8.01.1-eval-context.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "9f6cdc45456702e86d71c2bb3247d51cd3f54b7fb1723a7ca5b14a62a9d4c438",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/8-dynamic/8.01.2-eval-arch.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "08cf9e251d4926335dc50befc2d6f524b623b929866d3aa35c94fae74cf773af",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/8-dynamic/8.07-eval-declaration.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "9133fcbb2f00fdbccd18dec939e6749664929381b4efc13f93d5f165e7ecf4cf",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/2-static-runtime/2.1.2-value-aux.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "e952e0272ec17503169e1f891fd13c08c01974c6a91ee2a10f8b1efaf8b81158",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/2-static-runtime/2.0-domain.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "d7401eb3348d25563b40cdb88d1a1c439b501fb9d3a46c3895da4343b82d83b5",
+      "pass": true
+    },
+    {
+      "path": "spectec/specs/p4/4-p4-ir/4.1-ir-call-helper.spectec",
+      "check": "prepatch_postpatch_current_spec_equal",
+      "sha256": "0b4c398af13ecd95d8df1c4c5b6b5df3f997ae5b395e97eb6b731c40d5a76e39",
+      "pass": true
+    },
+    {
+      "definition": "ConstDecl_eval",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "ConstDecl_eval",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$enter_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$enter_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$exit_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$exit_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$find_parserState_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$find_parserState_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$find_typeDef_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$find_typeDef_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$find_type_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$find_type_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$add_var_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$add_var_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$add_vars_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$add_vars_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$find_var_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$find_var_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$update_var_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$update_var_e",
+      "check": "no_removed_equations",
+      "pass": false
+    },
+    {
+      "definition": "$find_objectState_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$find_objectState_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$update_objectState_e",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$update_objectState_e",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_field_from_bits_prime",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_field_from_bits_prime",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_fields_from_bits_prime",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_fields_from_bits_prime",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_from_bits_prime",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_from_bits_prime",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$write_values_from_bits_prime",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$write_values_from_bits_prime",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_from_bits",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$write_value_from_bits",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$fresh_typeIds",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$fresh_typeIds",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$fresh_typeIds",
+      "check": "unchanged_checker_input",
+      "pass": true
+    },
+    {
+      "definition": "$partition_parameterListIR",
+      "check": "frozen_slice_hashes_match_manifest",
+      "pass": true
+    },
+    {
+      "definition": "$partition_parameterListIR",
+      "check": "no_removed_equations",
+      "pass": true
+    },
+    {
+      "definition": "$partition_parameterListIR",
+      "check": "unchanged_checker_input",
+      "pass": true
+    }
+  ],
+  "all_pass": false
+}

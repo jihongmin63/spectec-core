@@ -1,0 +1,10 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+Uncaught exception:
+  
+  (Failure "verify true: result: $downerr")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 100, characters 15-71

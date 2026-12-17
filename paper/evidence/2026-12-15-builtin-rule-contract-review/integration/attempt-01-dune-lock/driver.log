@@ -1,0 +1,11 @@
+build
+Traceback (most recent call last):
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/verify_integration.py", line 67, in <module>
+    main()
+    ~~~~^^
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/verify_integration.py", line 39, in main
+    run('build', build)
+    ~~~^^^^^^^^^^^^^^^^
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/verify_integration.py", line 34, in run
+    raise RuntimeError(f'{name} failed: {rc}; see {log}')
+RuntimeError: build failed: 1; see /root/spectec-core/paper/evidence/2026-12-15-builtin-rule-contract-review/integration/build.log

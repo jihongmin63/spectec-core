@@ -1,0 +1,19 @@
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+PASS CounterArray rejects unequal arity
+PASS CounterArray increment updates exact store
+PASS verify true returns tuple
+PASS PacketIn short extract rejects and preserves state
+PASS PacketIn extract writes header and advances cursor
+PASS externally injected PacketIn bit payload
+Uncaught exception:
+  
+  (Failure
+    "opaque PacketIn unequal bits compare false\
+   \nactual: eq-objectState(ebpf-packet-in(cons(bool(true), cons(bool(false), nil)), nat(0)), ebpf-packet-in(cons(bool(false), cons(bool(true), nil)), nat(0)))\
+   \nexpected: bool(false)")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf.check_equiv in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 39, characters 22-82
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 200, characters 2-174

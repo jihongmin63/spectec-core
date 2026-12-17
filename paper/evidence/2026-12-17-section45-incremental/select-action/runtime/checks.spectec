@@ -1,0 +1,93 @@
+;; Typed observation wrappers only. Measured source clauses are unchanged.
+dec $audit_ref(nameIR) : tableActionReferenceIR
+def $audit_ref(nameIR) = (_BARE nameIR) eps `( eps `)
+
+dec $audit_tbl(tableCustomPropertyIR*) : tableObjectProperty
+def $audit_tbl(tableCustomPropertyIR*) =
+  { KEYS KEY '=' `{ eps `},
+    ACTIONS ACTIONS '=' `{ eps `},
+    DEFAULT_ACTION _EMPTY eps DEFAULT_ACTION '=' $audit_ref("default") ';',
+    ENTRIES _EMPTY eps ENTRIES '=' `{ eps `},
+    CUSTOMS tableCustomPropertyIR* }
+
+dec $audit_lw(bool) : tableCustomPropertyIR
+def $audit_lw(b) = _EMPTY eps CUSTOM_CONST "largest_priority_wins" ('=' _VALUE (_B b)) ';'
+
+dec $audit_integer_property(nameIR) : tableCustomPropertyIR
+def $audit_integer_property(nameIR) = _EMPTY eps CUSTOM_CONST nameIR ('=' _VALUE (D 7)) ';'
+
+relation Audit_zero: |- AUDIT_OK
+rule Audit_zero: |- AUDIT_OK
+  -- if $audit_ref("default") = $select_action($audit_tbl(eps),
+    eps)
+
+relation Audit_singleton_no_priority: |- AUDIT_OK
+rule Audit_singleton_no_priority: |- AUDIT_OK
+  -- if $audit_ref("single") = $select_action($audit_tbl(eps),
+    (eps ':' $audit_ref("single")) :: eps)
+
+relation Audit_default_equal_ties: |- AUDIT_OK
+rule Audit_default_equal_ties: |- AUDIT_OK
+  -- if $audit_ref("b") = $select_action($audit_tbl(eps),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_explicit_true_equal_ties: |- AUDIT_OK
+rule Audit_explicit_true_equal_ties: |- AUDIT_OK
+  -- if $audit_ref("b") = $select_action($audit_tbl($audit_lw(true)),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_explicit_false_equal_ties: |- AUDIT_OK
+rule Audit_explicit_false_equal_ties: |- AUDIT_OK
+  -- if $audit_ref("a") = $select_action($audit_tbl($audit_lw(false)),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_max_unsorted_ties: |- AUDIT_OK
+rule Audit_max_unsorted_ties: |- AUDIT_OK
+  -- if $audit_ref("max_last") = $select_action($audit_tbl(eps),
+    (3 ':' $audit_ref("max_first")) :: (1 ':' $audit_ref("low")) :: (3 ':' $audit_ref("max_last")) :: (2 ':' $audit_ref("middle")) :: eps)
+
+relation Audit_min_unsorted_ties: |- AUDIT_OK
+rule Audit_min_unsorted_ties: |- AUDIT_OK
+  -- if $audit_ref("min_first") = $select_action($audit_tbl($audit_lw(false)),
+    (3 ':' $audit_ref("high")) :: (1 ':' $audit_ref("min_first")) :: (2 ':' $audit_ref("middle")) :: (1 ':' $audit_ref("min_last")) :: eps)
+
+relation Audit_large_nat: |- AUDIT_OK
+rule Audit_large_nat: |- AUDIT_OK
+  -- if $audit_ref("huge") = $select_action($audit_tbl(eps),
+    (9223372036854775809 ':' $audit_ref("huge")) :: (1 ':' $audit_ref("small")) :: eps)
+
+relation Audit_irrelevant_duplicates: |- AUDIT_OK
+rule Audit_irrelevant_duplicates: |- AUDIT_OK
+  -- if $audit_ref("b") = $select_action($audit_tbl($audit_integer_property("other") :: $audit_integer_property("other") :: eps),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_duplicate_true: |- AUDIT_OK
+rule Audit_duplicate_true: |- AUDIT_OK
+  -- if tableActionReferenceIR = $select_action($audit_tbl($audit_lw(true) :: $audit_lw(true) :: eps),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_duplicate_conflicting: |- AUDIT_OK
+rule Audit_duplicate_conflicting: |- AUDIT_OK
+  -- if tableActionReferenceIR = $select_action($audit_tbl($audit_lw(true) :: $audit_lw(false) :: eps),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_malformed_lw: |- AUDIT_OK
+rule Audit_malformed_lw: |- AUDIT_OK
+  -- if tableActionReferenceIR = $select_action($audit_tbl($audit_integer_property("largest_priority_wins")),
+    (1 ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_multiple_missing_priority: |- AUDIT_OK
+rule Audit_multiple_missing_priority: |- AUDIT_OK
+  -- if tableActionReferenceIR = $select_action($audit_tbl(eps),
+    (eps ':' $audit_ref("a")) :: (1 ':' $audit_ref("b")) :: eps)
+
+relation Audit_zero_ignores_bad_lw: |- AUDIT_OK
+rule Audit_zero_ignores_bad_lw: |- AUDIT_OK
+  -- if $audit_ref("default") = $select_action($audit_tbl($audit_lw(true) :: $audit_lw(false) :: eps),
+    eps)
+
+relation Audit_singleton_ignores_bad_lw: |- AUDIT_OK
+rule Audit_singleton_ignores_bad_lw: |- AUDIT_OK
+  -- if $audit_ref("single") = $select_action($audit_tbl($audit_integer_property("largest_priority_wins")),
+    (eps ':' $audit_ref("single")) :: eps)
+

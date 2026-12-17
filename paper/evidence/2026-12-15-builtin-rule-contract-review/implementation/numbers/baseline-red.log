@@ -1,0 +1,42 @@
+[WARNING] Running as root is not recommended
+File "spectec/test/rewrite/dune", line 38, characters 7-27:
+38 |  (name test_builtin_numbers)
+            ^^^^^^^^^^^^^^^^^^^^
+FAIL sum-empty: FAIL (stuck): $sum-int(nil)
+  unreduced: $sum-int
+FAIL sum-mixed: FAIL (stuck): $sum-int(cons(int(-3), cons(int(5), cons(int(7), nil))))
+  unreduced: $sum-int
+FAIL max-negative: FAIL (stuck): $max-int(cons(int(-7), cons(int(-3), cons(int(-9), nil))))
+  unreduced: $max-int
+FAIL min-empty: FAIL (stuck): $min-int(nil)
+  unreduced: $min-int
+FAIL min-negative: FAIL (stuck): $min-int(cons(int(4), cons(int(-5), cons(int(2), nil))))
+  unreduced: $min-int
+FAIL unsigned-empty: FAIL (stuck): $bits-to-int-unsigned(nil)
+  unreduced: $bits-to-int-unsigned
+FAIL unsigned-bits: FAIL (stuck): $bits-to-int-unsigned(cons(bool(true), cons(bool(false), cons(bool( true), nil))))
+  unreduced: $bits-to-int-unsigned
+FAIL signed-negative: FAIL (stuck): $bits-to-int-signed(cons(bool(true), cons(bool(false), cons(bool( false), nil))))
+  unreduced: $bits-to-int-signed
+FAIL signed-positive: FAIL (stuck): $bits-to-int-signed(cons(bool(false), cons(bool(true), cons(bool( true), nil))))
+  unreduced: $bits-to-int-signed
+FAIL replace-low: FAIL (stuck): $bitacc-replace(int(15), int(2), int(1), int(0))
+  unreduced: $bitacc-replace
+FAIL replace-unmasked: FAIL (stuck): $bitacc-replace(int(0), int(1), int(0), int(4))
+  unreduced: $bitacc-replace
+FAIL replace-negative-rhs: FAIL (stuck): $bitacc-replace(int(0), int(0), int(0), int(-1))
+  unreduced: $bitacc-replace
+FAIL unsigned-width-zero: FAIL (stuck): $int-to-bits-unsigned(nat(0), int(9))
+  unreduced: $int-to-bits-unsigned
+FAIL unsigned-width-four: FAIL (stuck): $int-to-bits-unsigned(nat(4), int(9))
+  unreduced: $int-to-bits-unsigned
+FAIL signed-negative-width-four: FAIL (stuck): $int-to-bits-signed(nat(4), int(-3))
+  unreduced: $int-to-bits-signed
+FAIL signed-width-zero: FAIL (stuck): $int-to-bits-signed(nat(0), int(-1))
+  unreduced: $int-to-bits-signed
+Uncaught exception:
+  
+  (Failure "16 numeric failures")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_numbers in file "spectec/test/rewrite/test_builtin_numbers.ml", line 462, characters 24-81

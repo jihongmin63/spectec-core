@@ -1,0 +1,10 @@
+corpus_dir	interp_status	maude_status	value_match	programs
+p4_16_errors	ERROR	STUCK	-	1
+p4_16_errors	PARSE_ERROR	ERROR	-	28
+p4_16_errors	PASS	OK	MATCH	41
+p4_16_errors	REJECT	STUCK	-	238
+p4_16_errors	TIMEOUT	ERROR	-	1
+p4_16_errors	TIMEOUT	OK	-	1
+p4_16_samples	PARSE_ERROR	ERROR	-	1
+p4_16_samples	PASS	OK	MATCH	1198
+p4_16_samples	REJECT	STUCK	-	59

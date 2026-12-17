@@ -1,0 +1,40 @@
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS hash_table initializes target table payload
+PASS packet_in initializes empty packet
+PASS CounterArray permuted parameters initialize exact counters
+PASS CounterArray accepts sparse=false
+PASS CounterArray rejects unequal arity
+PASS CounterArray missing sparse remains partial
+PASS unsupported constructor remains partial
+PASS CounterArray increment updates exact store
+PASS CounterArray add updates exact store
+PASS CounterArray out-of-range index preserves store
+PASS CounterArray increment wraps native OCaml int
+PASS verify true preserves context and architecture
+PASS verify false rejects with actual signal
+PASS unsupported extern function remains partial
+PASS unsupported extern method remains partial
+PASS unknown extern object remains partial
+PASS PacketIn short extract rejects and preserves state
+PASS PacketIn nonempty exhausted cursor rejects and preserves state
+PASS PacketIn extract writes header and advances cursor
+PASS PacketIn unbound type T remains partial
+PASS externally injected PacketIn bit payload
+PASS externally injected PacketIn cursor payload
+PASS opaque PacketIn unequal bits compare false
+PASS opaque PacketIn unequal cursors compare false
+PASS opaque CounterArray equal values compare true
+PASS opaque CounterArray unequal values compare false
+PASS opaque PacketIn and CounterArray differ
+PASS opaque state variants compare false
+Uncaught exception:
+  
+  (Failure
+    "opaque architecture unit compares equal\
+   \nactual: $downerr\
+   \nexpected: bool(true)")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf.check_equiv in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 39, characters 22-82
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 315, characters 2-198

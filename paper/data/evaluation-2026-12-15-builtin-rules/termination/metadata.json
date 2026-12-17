@@ -1,0 +1,21 @@
+{
+  "cutoff": "2026-12-16T18:21:04+09:00",
+  "state": "complete",
+  "recorded_rows": 6120,
+  "planned_rows": 6120,
+  "in_scope_rows": 5208,
+  "in_scope_definitions": 868,
+  "checker_limit_seconds": 1800,
+  "memory_limit_bytes": 34359738368,
+  "definitions_sha256": "5b85e6684f5df43db13b1baade9e1e8786510104890181db85ff502757df90f2",
+  "results_sha256": "e20bcfa3b9bf220839ed089a047ffc69287a5a5f757a5ddef9669df733160f29",
+  "raw_results_sha256": "564f4acbb95aeb6e1e02cf3bd02d72c8d7054db0cabdcf5578bf69addd8af433",
+  "translator_revision": "mixed; see inputs/sources.json",
+  "builtin_remeasured_pairs": 432,
+  "builtin_reused_scope_pairs": 4776,
+  "spec_sha256": "3b3fcef1f51a200aadf883aeafdf1edc6acd0ea1f4eda1e6f7c7b4cc534cc14d",
+  "spec_hash_format": "SHA256(compact JSON sorted [relative path, file SHA256] pairs)",
+  "baseline_metadata": "../inputs/baseline-termination-metadata.json",
+  "provenance": "../inputs/sources.json",
+  "reporting_rule": "MEMORY_LIMIT for peak RSS >= 32 GiB or recorded memory-monitor cancellation; raw verdicts retained."
+}

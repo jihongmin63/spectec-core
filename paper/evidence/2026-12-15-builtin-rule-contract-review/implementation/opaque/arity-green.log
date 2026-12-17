@@ -1,0 +1,13 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+PASS CounterArray rejects unequal arity
+Uncaught exception:
+  
+  (Failure
+    "verify true: FAIL (stuck): $eval-extern-function-call(struct-evalContext( struct-globalInstLayer(variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil)), struct-blockInstLayer( variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil), variant-set-lbrace---rbrace-1(nil)), struct-localInstLayer(variant-set-lbrace---rbrace-1(nil), cons( variant-set-lbrace---rbrace-1(cons(variant-pair-colon-2(txt(\"check\"), variant-boolValue--B-1(bool(true))), nil)), nil))), struct-arch( ebpf-arch-unit, variant-set-lbrace---rbrace-1(nil)), txt(\"verify\"), cons( txt(\"check\"), cons(txt(\"toSignal\"), nil)))\
+   \n  unreduced: $eval-extern-function-call")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 109, characters 15-71

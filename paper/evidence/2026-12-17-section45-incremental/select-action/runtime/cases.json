@@ -1,0 +1,92 @@
+[
+  {
+    "case": "zero",
+    "relation": "Audit_zero",
+    "expected": "RETURNED",
+    "expected_action": "default"
+  },
+  {
+    "case": "singleton_no_priority",
+    "relation": "Audit_singleton_no_priority",
+    "expected": "RETURNED",
+    "expected_action": "single"
+  },
+  {
+    "case": "default_equal_ties",
+    "relation": "Audit_default_equal_ties",
+    "expected": "RETURNED",
+    "expected_action": "b"
+  },
+  {
+    "case": "explicit_true_equal_ties",
+    "relation": "Audit_explicit_true_equal_ties",
+    "expected": "RETURNED",
+    "expected_action": "b"
+  },
+  {
+    "case": "explicit_false_equal_ties",
+    "relation": "Audit_explicit_false_equal_ties",
+    "expected": "RETURNED",
+    "expected_action": "a"
+  },
+  {
+    "case": "max_unsorted_ties",
+    "relation": "Audit_max_unsorted_ties",
+    "expected": "RETURNED",
+    "expected_action": "max_last"
+  },
+  {
+    "case": "min_unsorted_ties",
+    "relation": "Audit_min_unsorted_ties",
+    "expected": "RETURNED",
+    "expected_action": "min_first"
+  },
+  {
+    "case": "large_nat",
+    "relation": "Audit_large_nat",
+    "expected": "RETURNED",
+    "expected_action": "huge"
+  },
+  {
+    "case": "irrelevant_duplicates",
+    "relation": "Audit_irrelevant_duplicates",
+    "expected": "RETURNED",
+    "expected_action": "b"
+  },
+  {
+    "case": "duplicate_true",
+    "relation": "Audit_duplicate_true",
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null
+  },
+  {
+    "case": "duplicate_conflicting",
+    "relation": "Audit_duplicate_conflicting",
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null
+  },
+  {
+    "case": "malformed_lw",
+    "relation": "Audit_malformed_lw",
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null
+  },
+  {
+    "case": "multiple_missing_priority",
+    "relation": "Audit_multiple_missing_priority",
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null
+  },
+  {
+    "case": "zero_ignores_bad_lw",
+    "relation": "Audit_zero_ignores_bad_lw",
+    "expected": "RETURNED",
+    "expected_action": "default"
+  },
+  {
+    "case": "singleton_ignores_bad_lw",
+    "relation": "Audit_singleton_ignores_bad_lw",
+    "expected": "RETURNED",
+    "expected_action": "single"
+  }
+]

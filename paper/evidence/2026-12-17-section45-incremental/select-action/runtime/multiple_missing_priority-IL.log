@@ -1,0 +1,40 @@
+CONFIG	mode=IL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs []
+}
+INPUT	1	[
+  None : a None ( [] ),
+  Some(1) : b None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	false
+CLAUSE_ENTER	1
+CLAUSE_EXIT	1	false
+CLAUSE_ENTER	2
+CLAUSE_EXIT	2	false
+CLAUSE_ENTER	3
+CLAUSE_EXIT	3	false
+RESULT	EVALUATION_ERROR
+error: invocation of function $select_action($audit_tbl([]), ?() : $audit_ref("a") :: ?(1) : $audit_ref("b") :: []) failed
+  --> /root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec:81:35
+   |
+81 |   -- if tableActionReferenceIR = $select_action($audit_tbl(eps),
+   |                                   ^^^^^^^^^^^^^^
+   |
+   | source: il-interp
+   |
+   | trace:
+   | /root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec:81:35-81:49:
+   | application of clause select_action(TBL, tableMatch*{tableMatch <- tableMatch*}) failed
+   | └── /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:238:10-238:20:
+   |     condition nat?{nat <- nat?} matches (_) was not met
+   | /root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec:81:35-81:49:
+   | application of clause select_action(TBL, tableMatch*{tableMatch <- tableMatch*}) failed
+   | └── /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:249:10-249:20:
+   |     condition nat?{nat <- nat?} matches (_) was not met
+INPUT_CHECKS	1

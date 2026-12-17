@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-15T05:41:51.584572+00:00",
+  "user_timezone": "Asia/Seoul",
+  "head": "d36f570ff94994dcf600cc75b7027e08d6823e3f",
+  "branch": "new-rewrite-paper",
+  "tracked_file_count": 4280,
+  "applicable_AGENTS": [],
+  "AGENTS_search": "/AGENTS.md, /root/AGENTS.md, repository recursive including hidden: none found",
+  "model": {
+    "requested_controller": "gpt-6-sol/xhigh",
+    "controller_actual": "not independently exposed by session tools; no in-session model switching tool available",
+    "requested_subagents": "gpt-6-sol/high",
+    "spawn_configuration": "sort_contract, opaque_contract, measurement_provenance explicitly set model=gpt-6-sol, reasoning_effort=high",
+    "backend_attested": false
+  },
+  "constraints": [
+    "preserve frozen evidence and measurements",
+    "no external Claude transfer",
+    "stop for unresolved sort ties or opaque/extern contract",
+    "do not change scope, input domain, equivalence or exclusions"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "definition": "$select_action",
+  "representative": "$select_action",
+  "prior_verdict": "UNKNOWN",
+  "verdict": "TRUE",
+  "input_scope": "finite_ground_declared_typed_values",
+  "semantic_scope": "current_measured_source_ground_call",
+  "global_ctrs_verdict": "NOT_CLAIMED",
+  "scope": "Finite ground declared typed source inputs, including premise/RHS helper reductions, partial/error inputs and raw duplicates; no accepted-P4 restriction or global CTRS theorem.",
+  "reason": "Root clauses partition empty/singleton/multiple lists. The explicit otherwise predicate and strict-tail Boolean filter give a unique ordered custom-property subset; largest_priority_wins returns one fixed Boolean or is partial. Multiple-match clauses require identical present priorities, stable ascending sort, and complementary Boolean guards. Sort go/insert clauses partition constructors and complementary natural comparisons; induction on finite tails gives the same stable result. Fixed reversal then selects last input among maximum-priority ties for true, or first input among minimum-priority ties for false. Missing priorities or duplicate/malformed retained properties cannot enable competing successful clauses.",
+  "old_reason_comparison": "The old UNKNOWN correctly lacked registered sort/tie semantics. Measured source clauses are unchanged, but the current registered companion and measured rewrite rules now implement the adopted stable ascending sort contract. This discharges the sole old obligation for the current implementation; it does not retroactively prove the old missing-builtin implementation.",
+  "tie_behavior": {
+    "largest_wins": "last input action among maximum-priority ties",
+    "smallest_wins": "first input action among minimum-priority ties"
+  },
+  "partial_paths": [
+    "multiple matches with at least one absent priority",
+    "more than one retained largest_priority_wins custom property, including identical duplicates",
+    "sole retained largest_priority_wins property with non-Boolean value"
+  ],
+  "assumptions": [
+    "current adopted stable ascending natural-key sort preserving original payloads",
+    "finite ground declared typed inputs",
+    "standard source record/list/option matching including explicit otherwise",
+    "deterministic Boolean operations and arbitrary-precision natural comparison",
+    "fixed list reversal"
+  ],
+  "remaining_obligations": [],
+  "counterexample": null,
+  "source_refs": [
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec",
+      "sha256": "b0a774e4bc02a557deba3762bb243ad1589f9162352be68ffea841d01389bff7",
+      "lines": "202-255",
+      "previous_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/spec/0-aux/0.0-stdlib.spectec",
+      "sha256": "ec0f5bc5da2be9ba638a97695928bfaaded71cf51cd9c6d630f8e2a34f473e48",
+      "lines": "188-210"
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/spec/4-p4-ir/4.0-ir-syntax.spectec",
+      "sha256": "27314fa59724e5e8b3fc62aec7d9841d3a5e8f4ead728ae5dee259193d2b2bc3",
+      "lines": "5-7,763-764,814-824"
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/spec/6-dynamic-runtime/6.4.1-object.spectec",
+      "sha256": "815a7c46ae13716199e471a131094dfa733df1584312449fb5647e765f8997fa",
+      "lines": "64-72"
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/targets/p4/builtins/lists.ml",
+      "sha256": "fd011306850e0caade06b4eaeeead84dec7b1a4e90acb433b2bb41673c08bd60",
+      "lines": "7-9,59-85",
+      "live_source_path": "spectec/targets/p4/builtins/lists.ml",
+      "live_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/targets/p4/builtins/builtins_p4.ml",
+      "sha256": "f469efae563fff85a501048c84f05319d99c73876fda0ef746d5c770a6e2a69b",
+      "lines": "5-18",
+      "live_source_path": "spectec/targets/p4/builtins/builtins_p4.ml",
+      "live_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/interp/builtins/arg.ml",
+      "sha256": "e9c0fb651a4816214971bbb292662a3b4673e1e59ae852364fbdb3a85bf0ffff",
+      "lines": "34-38,50-67",
+      "live_source_path": "spectec/lib/interp/builtins/arg.ml",
+      "live_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/builtin_text_sort.ml",
+      "sha256": "3d073fb4ef7a0679ed70f58b821d8eb23f827dd5baa19c88cc0933ca5d3758ee",
+      "lines": "13-31",
+      "live_source_path": "spectec/lib/rewrite/translate/builtin_text_sort.ml",
+      "live_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/builtin.ml",
+      "sha256": "6d576422be955114648279c6ecf064735730bce4c8858301ce0704f3f62a284a",
+      "lines": "179-187,744",
+      "live_source_path": "spectec/lib/rewrite/translate/builtin.ml",
+      "live_source_identical": true
+    },
+    {
+      "path": "sweeps/builtin-rules-20261215/postpatch/source/spectec/lib/rewrite/translate/prelude.ml",
+      "sha256": "3aa328291f1dc0b2c2ace698adf175645d098c858e13d2330eaea5cf39b0defc",
+      "lines": "159-162,374-415",
+      "live_source_path": "spectec/lib/rewrite/translate/prelude.ml",
+      "live_source_identical": true
+    }
+  ],
+  "source_manifest": "source-manifest.json",
+  "evidence": "evidence.md",
+  "measured_slice": {
+    "path": "sweeps/builtin-rules-20261215/postpatch/slices/0393.ctrs",
+    "sha256": "5dd5e5da7d7374b69da8f0c5bb40007769506ba72c9fdedfa419d6f46e15db45",
+    "rules": 103
+  },
+  "validation": {
+    "typed_runtime_cases": 15,
+    "modes": [
+      "IL",
+      "SL"
+    ],
+    "observations": 30,
+    "passed": 30,
+    "all_clauses_retained": true,
+    "check_determinism": true,
+    "actual_inputs_typechecked": true,
+    "runtime_results": "runtime/results.json",
+    "linked_library_build": "runtime/linked-library-build.json",
+    "provenance": "Freshly rebuilt and linked companion against measured full source; cited live implementations byte-identical to frozen source; not the frozen CLI binary.",
+    "limits": "Finite targeted observations support, but do not replace, source partition and helper-induction proof."
+  }
+}

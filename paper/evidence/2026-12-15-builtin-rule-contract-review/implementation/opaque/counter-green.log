@@ -1,0 +1,6 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+PASS array_table initializes target table payload
+PASS CounterArray permuted parameters initialize counters
+PASS externally injected PacketIn bit payload
+test_builtin_ebpf: all tests passed

@@ -1,0 +1,152 @@
+{
+  "snapshot": "paper/data/evaluation-2026-12-15-builtin-rules",
+  "scope": "Finite ground declared-type inputs under the implemented ordered source execution model; stateful calls compared from the same initial runtime configuration, including provider, counter and cache; exact outputs, no alpha-equivalence or accepted-P4 restriction. Global CTRS confluence is separate.",
+  "evaluated_definitions": 868,
+  "source_files_identical": 103,
+  "production_files_match_frozen_measurement": 524,
+  "changed_implementations": [
+    {
+      "path": "spectec/lib/lang/il/opaque.ml",
+      "sha256": "1305d9f7dc07d2371764e75cde5bd34109df6d4e04dafeee75fcf73fcf31d552",
+      "current_sha256": "fe635be07a9ca93b3fd891b8bc17af0d55403da00ddb956c3d3ac14f0d037fb5"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/ebpf.ml",
+      "sha256": "dc9d2a0ffada2790470d561d838cbcf02d65624ccafe29c4e3eba6ce3bbec765",
+      "current_sha256": "c4648956ffc54e901f79aeadf4bfcade4ccaca6c6f06b4a4413cbd386b80955f"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/ints.ml",
+      "sha256": "f89fe4f7c9b2519635eb213e5e8d0efb5d5ca658cbaff1e608b2843f6f222180",
+      "current_sha256": "a9139531531f964f4430e38959adac3797fba543b7d728f10cf1ee071d68d088"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/lists.ml",
+      "sha256": "ae790610838efc1b378682aa6fc3b565a18620b82393f90fda2455eca3527b6d",
+      "current_sha256": "fd011306850e0caade06b4eaeeead84dec7b1a4e90acb433b2bb41673c08bd60"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/numerics.ml",
+      "sha256": "33b36a134a4516c3ffd490a2e07ecb52883efdf6f0e03104a457fc4c2b49afa5",
+      "current_sha256": "7fe1acf17cd78398af55de2c3408de86fe5530dd1f5cd1861dc67dd875e2ef2a"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/packet_in.ml",
+      "sha256": "f749f1c0dede2b8dc11a0d277e9721397917a953bec67c40c2078c51fe2d3b17",
+      "current_sha256": "eec03b571bb44077c58c4a77a02dd59f1cfb4bc47e2fa0523392e3ba1397940d"
+    },
+    {
+      "path": "spectec/targets/p4/builtins/texts.ml",
+      "sha256": "91b1293f92ff71db7aa5631e16c9c328a449e3b794d1463784bf4e146a01d037",
+      "current_sha256": "6bc89d199a8a33dd9e8d4a9c6261df91cfc59c2a8d66f4d81381a1c21c243a0d"
+    }
+  ],
+  "changed_generated_inputs": 72,
+  "newly_registered_builtin_dependents": {
+    "$select_action": [
+      "sort_"
+    ],
+    "$write_bits_from_value": [
+      "int_to_bits_unsigned",
+      "int_to_bits_signed"
+    ]
+  },
+  "dependency_check_limit": "Frozen generated reachability and explicit source closure agree; manual semantic review covers changed existing builtins and opaque observers. Reachability alone is not a source proof.",
+  "termination": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "definition": "$write_bits_from_value",
+        "old": "YES",
+        "new": "MAYBE"
+      }
+    ],
+    "counts": {
+      "YES": 715,
+      "MAYBE": 141
+    },
+    "selected": 856,
+    "affected_selected": 72
+  },
+  "confluence": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "definition": "$add_var_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "$add_vars_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "$exit_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "$find_type_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "$find_var_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "$update_var_e",
+        "old": "MAYBE",
+        "new": "YES"
+      },
+      {
+        "definition": "ConstDecl_eval",
+        "old": "MAYBE",
+        "new": "YES"
+      }
+    ],
+    "counts": {
+      "YES": 309,
+      "MAYBE": 89
+    },
+    "selected": 398,
+    "groups": 394,
+    "affected_selected": 18
+  },
+  "decisions": {
+    "termination": {
+      "reuse-unchanged": 784,
+      "preservation-impact-check": 70,
+      "source-contract-reanalysis": 2
+    },
+    "confluence": {
+      "reuse-unchanged": 379,
+      "preservation-impact-check": 17,
+      "unresolved-source-reanalysis": 1,
+      "source-contract-reanalysis": 1
+    }
+  },
+  "input_hashes": {
+    "paper/evidence/2026-12-14-source-termination-audit/results.tsv": "a3e5f201a26decbb275ded895b3ee58c66476c7a8c1a40bb28b3146873484354",
+    "paper/evidence/2026-12-14-source-termination-audit/source-map.json": "e24b0b1caa1540f32fce8d387218afbfca99f87f94bb25a6487e1c89ea4fcfa2",
+    "paper/evidence/2026-12-15-confluence-unknown-reanalysis/combined-results.json": "07dd2c79b365d26c1cc74f81da0166d6f6981a6cfa83a4def822cfb51bcb9f3c",
+    "paper/evidence/2026-12-15-confluence-unknown-reanalysis/source-hashes.json": "590e64be402c30a6d20d028878f341bfbaebdd01de4d9a26b93923ee4cee07d4",
+    "paper/evidence/2026-12-15-confluence-unknown-reanalysis/implementation-hashes.json": "68c254fb8c4aef62afa9ed37b398d9c367fa00cb55f3b5b1017d221464d1f61f",
+    "paper/evidence/2026-12-15-confluence-unknown-reanalysis/dependency-graph.json": "c30acb4e98b9e6a4912830029c175fec0815efe3199a94c8189703c26650ac9a",
+    "sweeps/builtin-rules-20261215/postpatch/affected-definitions.tsv": "69b23986859d6c601ea3567c140e05b38a9450963860b854b4689ad39b5b1615",
+    "sweeps/builtin-rules-20261215/postpatch/builtin-dependents.json": "2cac52431f1fef34c5dbca2687657823ff5571446056572a330a998add2adbad",
+    "paper/evidence/2026-12-17-section45-incremental/fresh-typeids/result.json": "eff8d426bf16ffd2bf7755409c0715b2075d9f511c4aaee196f27f78db1e376c",
+    "paper/data/evaluation-2026-12-15/termination/termination.tsv": "62d99ab7ebdb5aa105cc26018c353663aa323380774463757cc8bfae35931e83",
+    "paper/data/evaluation-2026-12-15/confluence/confluence.tsv": "28b8c09aa9cb98c050383bfb34efecf1500ed0377bfdc0db8272428dcf3385ff",
+    "paper/data/evaluation-2026-12-15/confluence/definitions.tsv": "ba03daf327f77eb4590a10ff49ad5649abbcabdb246228511ac4edfe087b3d56",
+    "paper/data/evaluation-2026-12-15/confluence/groups.json": "a3ca53c13a5a1b8c641e743034fe16cb32927d87ffce058fa1d72f88cbd41894",
+    "paper/data/evaluation-2026-12-15-builtin-rules/termination/termination.tsv": "e20bcfa3b9bf220839ed089a047ffc69287a5a5f757a5ddef9669df733160f29",
+    "paper/data/evaluation-2026-12-15-builtin-rules/confluence/confluence.tsv": "83c7f69512e1f19d70b70d82852688b5b32ec349869304c67504ef994048fc1b",
+    "paper/data/evaluation-2026-12-15-builtin-rules/confluence/definitions.tsv": "324cefc129b945d47d9e43c76c25c6249fc4a499e8f2cf78b2b8426c042537d8",
+    "paper/data/evaluation-2026-12-15-builtin-rules/confluence/groups.json": "fd9c97b45e6fa09b20cc78ed5199a459706cc7e440fc642be5cb526c9ada2190"
+  }
+}

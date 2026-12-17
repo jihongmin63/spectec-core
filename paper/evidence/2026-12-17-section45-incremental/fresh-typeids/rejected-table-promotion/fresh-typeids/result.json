@@ -1,0 +1,19 @@
+{
+  "definition": "$fresh_typeIds",
+  "representative": "$fresh_typeIds",
+  "prior_verdict": "UNKNOWN",
+  "verdict": "TRUE",
+  "tool_result": "YES",
+  "input_scope": "finite_ground_declared_typed_values",
+  "semantic_scope": "current_source_ground_call",
+  "state_comparison": "Same initial complete P4 runtime configuration, including provider, counter and cache; existing expression evaluation order; exact names and final state, no alpha-equivalence.",
+  "property": "Agreement of all feasible source computations under the implemented source execution model; not arbitrary-strategy stateful rewrite confluence or explicit-argument purity.",
+  "reason": "The zero and positive natural clauses are disjoint; failed clause attempts do not execute the output. The registered P4 fresh transition is deterministic and the shared IL/SL evaluator evaluates the cons head before its recursive tail. Induction on n yields a unique successful result and final state from any fixed admissible runtime configuration. Cache lookup and updates are deterministic from that same fixed configuration.",
+  "old_reason_comparison": "Prior UNKNOWN added an unrequested arbitrary RHS scheduling/state-free obligation to the source execution property. The actual state protocol and evaluation order were already implemented and documented. This review makes the operational comparison explicit in the manuscript; it does not prove the stronger order-free theorem.",
+  "global_ctrs_verdict": "UNKNOWN",
+  "remaining_source_obligations": [],
+  "new_checker_runs": 0,
+  "new_interpreter_runs": 0,
+  "evidence": "fresh-typeids/evidence.md",
+  "validation": "fresh-typeids/validation.json"
+}

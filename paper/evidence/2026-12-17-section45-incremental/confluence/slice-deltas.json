@@ -1,0 +1,549 @@
+[
+  {
+    "definition": "ConstDecl_eval",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0000.ctrs",
+      "slice_sha256": "352e5865b982f4983a630807517edeec68895efe9b96796721abc8ddbf55aa8e",
+      "rules": 55
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0000.ctrs",
+      "slice_sha256": "5ce799d2ba0947bd6c970ea3f703a03c59dc300fa393ad1fb85809e2e7449126",
+      "rules": 67
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-globalInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-blockInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-globalEvalLayer-FRAME(x:GlobalInstLayer) = field-globalInstLayer-FRAME(x:GlobalInstLayer) .",
+      "eq upd-field-globalEvalLayer-FRAME(x:GlobalInstLayer, v:Set) = upd-field-globalInstLayer-FRAME(x:GlobalInstLayer, v:Set) .",
+      "eq field-blockEvalLayer-FRAME(x:BlockInstLayer) = field-blockInstLayer-FRAME(x:BlockInstLayer) .",
+      "eq upd-field-blockEvalLayer-FRAME(x:BlockInstLayer, v:Set) = upd-field-blockInstLayer-FRAME(x:BlockInstLayer, v:Set) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-FRAME",
+      "field-blockInstLayer-FRAME",
+      "field-globalEvalLayer-FRAME",
+      "field-globalInstLayer-FRAME",
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-blockEvalLayer-FRAME",
+      "upd-field-blockInstLayer-FRAME",
+      "upd-field-globalEvalLayer-FRAME",
+      "upd-field-globalInstLayer-FRAME",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$enter_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0254.ctrs",
+      "slice_sha256": "116fd9fb2800a58b081b723e28a139296631e346472b4acf79ed82ca1e497c37",
+      "rules": 5
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0254.ctrs",
+      "slice_sha256": "de21b62e33ddedc2115574eef221f427ce3d2cc559c66474bb007c10d5771a2b",
+      "rules": 9
+    },
+    "added_equations": [
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$exit_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0256.ctrs",
+      "slice_sha256": "582ca3b3dcd64e733d7f88c8cdc0f448742c18af68c2b95eea42a01045208149",
+      "rules": 5
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0256.ctrs",
+      "slice_sha256": "06047cbd013555f50f5b235dce88697b553040ea1c851198c15ac0fa9babd4c1",
+      "rules": 9
+    },
+    "added_equations": [
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$find_parserState_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0320.ctrs",
+      "slice_sha256": "dfeee50a8447b88ed61adbe25b12559953f768c840a6e3f844774e28046ad906",
+      "rules": 43
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0320.ctrs",
+      "slice_sha256": "5895d0e43c1a2672c7993f5eb505967c00aceaca554aae3ed6f91e40da1404c6",
+      "rules": 45
+    },
+    "added_equations": [
+      "eq field-blockInstLayer-STATE(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x2:Set .",
+      "eq field-blockEvalLayer-STATE(x:BlockInstLayer) = field-blockInstLayer-STATE(x:BlockInstLayer) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-STATE",
+      "field-blockInstLayer-STATE"
+    ]
+  },
+  {
+    "definition": "$find_typeDef_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0327.ctrs",
+      "slice_sha256": "1f413642fb7258a4430e595c574c22f8e1102027e0ba3263f76e80f38cf698da",
+      "rules": 45
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0327.ctrs",
+      "slice_sha256": "25cce4c0a9b922ad5f5fe94a539cb2bc9f7ac30956aa828c8098e0c06fe3be2c",
+      "rules": 47
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-TYPE(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x1:Set .",
+      "eq field-globalEvalLayer-TYPE(x:GlobalInstLayer) = field-globalInstLayer-TYPE(x:GlobalInstLayer) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-globalEvalLayer-TYPE",
+      "field-globalInstLayer-TYPE"
+    ]
+  },
+  {
+    "definition": "$find_type_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0337.ctrs",
+      "slice_sha256": "04c6cbb6af93df3139556fce52c1f3079dd2b67bf0a79e4cfcb08b53e0da3eed",
+      "rules": 49
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0337.ctrs",
+      "slice_sha256": "8ff414f5cb41df11c37d6512bbb231ee16d0ba0e9dadfe7cfa1d80fb8cf49ae7",
+      "rules": 53
+    },
+    "added_equations": [
+      "eq field-blockInstLayer-TYPE(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x0:Set .",
+      "eq field-localInstLayer-TYPE(struct-localInstLayer(x0:Set, x1:List)) = x0:Set .",
+      "eq field-blockEvalLayer-TYPE(x:BlockInstLayer) = field-blockInstLayer-TYPE(x:BlockInstLayer) .",
+      "eq field-localEvalLayer-TYPE(x:LocalInstLayer) = field-localInstLayer-TYPE(x:LocalInstLayer) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-TYPE",
+      "field-blockInstLayer-TYPE",
+      "field-localEvalLayer-TYPE",
+      "field-localInstLayer-TYPE"
+    ]
+  },
+  {
+    "definition": "$add_var_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0351.ctrs",
+      "slice_sha256": "114ccff7a06c89c03cd721bc68aa7d407d64b8785659bbaca12dba4bf1ef9c18",
+      "rules": 54
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0351.ctrs",
+      "slice_sha256": "ad72a7c14da76edfa25c4df97f9b3ee0c6abf5383a5a8337f8c7871e13e43c42",
+      "rules": 66
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-globalInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-blockInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-globalEvalLayer-FRAME(x:GlobalInstLayer) = field-globalInstLayer-FRAME(x:GlobalInstLayer) .",
+      "eq upd-field-globalEvalLayer-FRAME(x:GlobalInstLayer, v:Set) = upd-field-globalInstLayer-FRAME(x:GlobalInstLayer, v:Set) .",
+      "eq field-blockEvalLayer-FRAME(x:BlockInstLayer) = field-blockInstLayer-FRAME(x:BlockInstLayer) .",
+      "eq upd-field-blockEvalLayer-FRAME(x:BlockInstLayer, v:Set) = upd-field-blockInstLayer-FRAME(x:BlockInstLayer, v:Set) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-FRAME",
+      "field-blockInstLayer-FRAME",
+      "field-globalEvalLayer-FRAME",
+      "field-globalInstLayer-FRAME",
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-blockEvalLayer-FRAME",
+      "upd-field-blockInstLayer-FRAME",
+      "upd-field-globalEvalLayer-FRAME",
+      "upd-field-globalInstLayer-FRAME",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$add_vars_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0357.ctrs",
+      "slice_sha256": "033236e04ef9753c63e5b049dfd14979c71ea92616ed4ce60624fdd121f7dd58",
+      "rules": 56
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0357.ctrs",
+      "slice_sha256": "a31de1ce0e3ce643ed3a6f44cfbab6a6ef46ee4d762c39aad40aeea6a8f20444",
+      "rules": 68
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-globalInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-blockInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-globalEvalLayer-FRAME(x:GlobalInstLayer) = field-globalInstLayer-FRAME(x:GlobalInstLayer) .",
+      "eq upd-field-globalEvalLayer-FRAME(x:GlobalInstLayer, v:Set) = upd-field-globalInstLayer-FRAME(x:GlobalInstLayer, v:Set) .",
+      "eq field-blockEvalLayer-FRAME(x:BlockInstLayer) = field-blockInstLayer-FRAME(x:BlockInstLayer) .",
+      "eq upd-field-blockEvalLayer-FRAME(x:BlockInstLayer, v:Set) = upd-field-blockInstLayer-FRAME(x:BlockInstLayer, v:Set) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-FRAME",
+      "field-blockInstLayer-FRAME",
+      "field-globalEvalLayer-FRAME",
+      "field-globalInstLayer-FRAME",
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-blockEvalLayer-FRAME",
+      "upd-field-blockInstLayer-FRAME",
+      "upd-field-globalEvalLayer-FRAME",
+      "upd-field-globalInstLayer-FRAME",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$find_var_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0358.ctrs",
+      "slice_sha256": "3618f26e85587f613d8b98ea595bc712907e23e704348e7efdf0a7448d61da88",
+      "rules": 57
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0358.ctrs",
+      "slice_sha256": "af1e39dc46c23d191bee14ea400160bb6cf8c8e38421a9e0b9498c58c0b20989",
+      "rules": 63
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq field-globalEvalLayer-FRAME(x:GlobalInstLayer) = field-globalInstLayer-FRAME(x:GlobalInstLayer) .",
+      "eq field-blockEvalLayer-FRAME(x:BlockInstLayer) = field-blockInstLayer-FRAME(x:BlockInstLayer) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "field-blockEvalLayer-FRAME",
+      "field-blockInstLayer-FRAME",
+      "field-globalEvalLayer-FRAME",
+      "field-globalInstLayer-FRAME",
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$update_var_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0374.ctrs",
+      "slice_sha256": "7b129c484d8c2ea4d770968dd1412161de4e8b989b5f2c5ed048458890fbe1e4",
+      "rules": 68
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0374.ctrs",
+      "slice_sha256": "b888d6a08ea25d6c105f338b7b26b3bf3c25d70b536f4e6fd25727f32b358752",
+      "rules": 80
+    },
+    "added_equations": [
+      "eq field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-globalInstLayer-FRAME(struct-globalInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-globalInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set)) = x3:Set .",
+      "eq upd-field-blockInstLayer-FRAME(struct-blockInstLayer(x0:Set, x1:Set, x2:Set, x3:Set), v:Set) = struct-blockInstLayer(x0:Set, x1:Set, x2:Set, v:Set) .",
+      "eq field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List)) = x1:List .",
+      "eq upd-field-localInstLayer-FRAMES(struct-localInstLayer(x0:Set, x1:List), v:List) = struct-localInstLayer(x0:Set, v:List) .",
+      "eq field-globalEvalLayer-FRAME(x:GlobalInstLayer) = field-globalInstLayer-FRAME(x:GlobalInstLayer) .",
+      "eq upd-field-globalEvalLayer-FRAME(x:GlobalInstLayer, v:Set) = upd-field-globalInstLayer-FRAME(x:GlobalInstLayer, v:Set) .",
+      "eq field-blockEvalLayer-FRAME(x:BlockInstLayer) = field-blockInstLayer-FRAME(x:BlockInstLayer) .",
+      "eq upd-field-blockEvalLayer-FRAME(x:BlockInstLayer, v:Set) = upd-field-blockInstLayer-FRAME(x:BlockInstLayer, v:Set) .",
+      "eq field-localEvalLayer-FRAMES(x:LocalInstLayer) = field-localInstLayer-FRAMES(x:LocalInstLayer) .",
+      "eq upd-field-localEvalLayer-FRAMES(x:LocalInstLayer, v:List) = upd-field-localInstLayer-FRAMES(x:LocalInstLayer, v:List) .",
+      "ceq $update-var-e(variant-cursor-BLOCK-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) = $update-var-e(variant-cursor-GLOBAL-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) if isStuckHead(field-blockEvalLayer-FRAME(field-evalContext-BLOCK(EC:EvalContext))) = false /\\ $in-set-id(id:Text, $dom-map-id-value(field-blockEvalLayer-FRAME(field-evalContext-BLOCK(EC:EvalContext)))) = false .",
+      "ceq $update-var-e(variant-cursor-LOCAL-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) = $update-var-e(variant-cursor-BLOCK-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) if field-localEvalLayer-FRAMES(field-evalContext-LOCAL(EC:EvalContext)) = nil ."
+    ],
+    "removed_equations": [
+      "ceq $update-var-e(variant-cursor-BLOCK-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) = $update-var-e(variant-cursor-GLOBAL-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) if $in-set-id(id:Text, $dom-map-id-value(field-blockEvalLayer-FRAME(field-evalContext-BLOCK(EC:EvalContext)))) = false .",
+      "ceq $update-var-e(variant-cursor-LOCAL-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) = $update-var-e(variant-cursor-BLOCK-0, EC:EvalContext, variant-prefixedNameIR--BARE-1(id:Text), value:Value) if nil = field-localEvalLayer-FRAMES(field-evalContext-LOCAL(EC:EvalContext)) ."
+    ],
+    "added_equation_heads": [
+      "$update-var-e",
+      "field-blockEvalLayer-FRAME",
+      "field-blockInstLayer-FRAME",
+      "field-globalEvalLayer-FRAME",
+      "field-globalInstLayer-FRAME",
+      "field-localEvalLayer-FRAMES",
+      "field-localInstLayer-FRAMES",
+      "upd-field-blockEvalLayer-FRAME",
+      "upd-field-blockInstLayer-FRAME",
+      "upd-field-globalEvalLayer-FRAME",
+      "upd-field-globalInstLayer-FRAME",
+      "upd-field-localEvalLayer-FRAMES",
+      "upd-field-localInstLayer-FRAMES"
+    ]
+  },
+  {
+    "definition": "$find_objectState_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0384.ctrs",
+      "slice_sha256": "02048fa458d4fad5a84437db73fe0fbd6c3b200a58d595f72b5d2b83817f6f20",
+      "rules": 75
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0384.ctrs",
+      "slice_sha256": "809f71805ef5929286dfe655f42268434389ed6ca41056cb3c63410857b54f41",
+      "rules": 78
+    },
+    "added_equations": [
+      "eq subty-objectState(ebpf-table-implementation) = true .",
+      "eq subty-objectState(ebpf-packet-in(bits:Val, cursor:Val)) = true .",
+      "eq subty-objectState(ebpf-counter-array(counts:Val)) = true ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "subty-objectState"
+    ]
+  },
+  {
+    "definition": "$update_objectState_e",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0389.ctrs",
+      "slice_sha256": "adbec7af6db618b9241f7255d45f37ccbb0facfa84480d05e7f9e88cd18fef00",
+      "rules": 87
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0389.ctrs",
+      "slice_sha256": "71b44353e97607d69fd95c53da0d44abc270dc01442d91973c4f5c1c96b6d77f",
+      "rules": 90
+    },
+    "added_equations": [
+      "eq subty-objectState(ebpf-table-implementation) = true .",
+      "eq subty-objectState(ebpf-packet-in(bits:Val, cursor:Val)) = true .",
+      "eq subty-objectState(ebpf-counter-array(counts:Val)) = true ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "subty-objectState"
+    ]
+  },
+  {
+    "definition": "$write_value_field_from_bits_prime",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0440.ctrs",
+      "slice_sha256": "65dc08e74a28d460462a4c28f2f70092ebc9ecbaf0dfdcb0d238a9f23d395940",
+      "rules": 305
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0440.ctrs",
+      "slice_sha256": "8cec2c3f7bb153ced54224d541c866d4e1d407990e04dee2a8aaebaf2c789f2d",
+      "rules": 312
+    },
+    "added_equations": [
+      "eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .",
+      "eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .",
+      "eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .",
+      "eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .",
+      "eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "$bits-to-int-signed",
+      "$bits-to-int-unsigned",
+      "$bits-to-int-unsigned-walk",
+      "sub-int"
+    ]
+  },
+  {
+    "definition": "$write_value_fields_from_bits_prime",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0441.ctrs",
+      "slice_sha256": "65dc08e74a28d460462a4c28f2f70092ebc9ecbaf0dfdcb0d238a9f23d395940",
+      "rules": 305
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0441.ctrs",
+      "slice_sha256": "8cec2c3f7bb153ced54224d541c866d4e1d407990e04dee2a8aaebaf2c789f2d",
+      "rules": 312
+    },
+    "added_equations": [
+      "eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .",
+      "eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .",
+      "eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .",
+      "eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .",
+      "eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "$bits-to-int-signed",
+      "$bits-to-int-unsigned",
+      "$bits-to-int-unsigned-walk",
+      "sub-int"
+    ]
+  },
+  {
+    "definition": "$write_value_from_bits_prime",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0442.ctrs",
+      "slice_sha256": "65dc08e74a28d460462a4c28f2f70092ebc9ecbaf0dfdcb0d238a9f23d395940",
+      "rules": 305
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0442.ctrs",
+      "slice_sha256": "8cec2c3f7bb153ced54224d541c866d4e1d407990e04dee2a8aaebaf2c789f2d",
+      "rules": 312
+    },
+    "added_equations": [
+      "eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .",
+      "eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .",
+      "eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .",
+      "eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .",
+      "eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "$bits-to-int-signed",
+      "$bits-to-int-unsigned",
+      "$bits-to-int-unsigned-walk",
+      "sub-int"
+    ]
+  },
+  {
+    "definition": "$write_values_from_bits_prime",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0443.ctrs",
+      "slice_sha256": "65dc08e74a28d460462a4c28f2f70092ebc9ecbaf0dfdcb0d238a9f23d395940",
+      "rules": 305
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0443.ctrs",
+      "slice_sha256": "8cec2c3f7bb153ced54224d541c866d4e1d407990e04dee2a8aaebaf2c789f2d",
+      "rules": 312
+    },
+    "added_equations": [
+      "eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .",
+      "eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .",
+      "eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .",
+      "eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .",
+      "eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "$bits-to-int-signed",
+      "$bits-to-int-unsigned",
+      "$bits-to-int-unsigned-walk",
+      "sub-int"
+    ]
+  },
+  {
+    "definition": "$write_value_from_bits",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0444.ctrs",
+      "slice_sha256": "74e7892653937387ba8bd3a693147f76c5a5816803b8c5fafd1d06105f0f58e6",
+      "rules": 308
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0444.ctrs",
+      "slice_sha256": "42f813f8746d34b50fb970b977a49d178accfc129a56db28c188b8903f28edf7",
+      "rules": 315
+    },
+    "added_equations": [
+      "eq sub-int(x:IntV, y:IntV) = add-int(x:IntV, negate-int(y:IntV)) .",
+      "eq $bits-to-int-unsigned(xs:Val) = $bits-to-int-unsigned-walk(int-pos(bzero), xs:Val) .",
+      "eq $bits-to-int-unsigned-walk(a:Val, nil) = a:Val .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(true, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bone)), xs:List) .",
+      "eq $bits-to-int-unsigned-walk(a:IntV, cons(false, xs:List)) = $bits-to-int-unsigned-walk(add-int(mul-int(a:IntV, int-pos(bd0(bone))), int-pos(bzero)), xs:List) .",
+      "eq $bits-to-int-signed(cons(false, xs:List)) = $bits-to-int-unsigned(cons(false, xs:List)) .",
+      "eq $bits-to-int-signed(cons(true, xs:List)) = sub-int($bits-to-int-unsigned(cons(true, xs:List)), pow-int(int-pos(bd0(bone)), int-pos(len(cons(true, xs:List))))) ."
+    ],
+    "removed_equations": [],
+    "added_equation_heads": [
+      "$bits-to-int-signed",
+      "$bits-to-int-unsigned",
+      "$bits-to-int-unsigned-walk",
+      "sub-int"
+    ]
+  },
+  {
+    "definition": "$fresh_typeIds",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0388.ctrs",
+      "slice_sha256": "d69467c5fc05767532de11d84bf13773a05d81110a1a70a28db75cc9a6aebd8a",
+      "rules": 80
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0388.ctrs",
+      "slice_sha256": "d69467c5fc05767532de11d84bf13773a05d81110a1a70a28db75cc9a6aebd8a",
+      "rules": 80
+    },
+    "added_equations": [],
+    "removed_equations": [],
+    "added_equation_heads": []
+  },
+  {
+    "definition": "$partition_parameterListIR",
+    "prepatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/prepatch/slices/0328.ctrs",
+      "slice_sha256": "ec359fa67c36e7818929af35c50000b119f34246aa63d1c32779412013c23f1d",
+      "rules": 45
+    },
+    "postpatch": {
+      "ctrs_path": "sweeps/builtin-rules-20261215/postpatch/slices/0328.ctrs",
+      "slice_sha256": "ec359fa67c36e7818929af35c50000b119f34246aa63d1c32779412013c23f1d",
+      "rules": 45
+    },
+    "added_equations": [],
+    "removed_equations": [],
+    "added_equation_heads": []
+  }
+]

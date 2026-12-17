@@ -1,0 +1,9 @@
+[WARNING] Running as root is not recommended
+PASS init_archState returns opaque unit
+Uncaught exception:
+  
+  (Failure
+   "array_table initializes target table payload expected ebpf_table_implementation: result: $init-objectState(txt(\"array_table\"), nil, nil, nil)")
+
+Raised at Stdlib.failwith in file "stdlib.ml", line 29, characters 17-33
+Called from Dune__exe__Test_builtin_ebpf in file "spectec/test/rewrite/test_builtin_ebpf.ml", line 45, characters 2-209

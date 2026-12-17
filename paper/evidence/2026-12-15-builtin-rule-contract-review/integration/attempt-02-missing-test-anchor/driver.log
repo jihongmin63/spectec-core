@@ -1,0 +1,14 @@
+build
+rewrite-suite
+paper-tests
+diff-check
+inventory-build
+inventory
+Traceback (most recent call last):
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/verify_integration.py", line 69, in <module>
+    main()
+    ~~~~^^
+  File "/root/spectec-core/sweeps/builtin-rules-20261215/code/verify_integration.py", line 57, in main
+    assert rc == 0, 'Inventory or compiled anchor checks failed'
+           ^^^^^^^
+AssertionError: Inventory or compiled anchor checks failed

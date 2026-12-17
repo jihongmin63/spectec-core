@@ -1,0 +1,5 @@
+[WARNING] Running as root is not recommended
+File "spectec/test/rewrite/test_builtin_numbers.ml", line 222, characters 7-28:
+222 |     |> Rewrite.Gensym.thread ~scalars:Rewrite.To_ctrs.Structural
+             ^^^^^^^^^^^^^^^^^^^^^
+Error: Unbound module Rewrite.Gensym

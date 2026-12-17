@@ -1,0 +1,84 @@
+{
+  "snapshot": "paper/data/evaluation-2026-12-15-builtin-rules",
+  "scope": "Finite ground declared-type inputs under the implemented ordered source execution model; stateful calls compared from the same initial runtime configuration, including provider, counter and cache; exact outputs, no alpha-equivalence or accepted-P4 restriction. Global CTRS confluence is separate.",
+  "new_checker_runs": 0,
+  "unchanged_counterexample_reruns": 0,
+  "termination": {
+    "definitions": 856,
+    "counts": {
+      "TRUE": 822,
+      "FALSE": 34
+    },
+    "by_tool": {
+      "YES": {
+        "TRUE": 715
+      },
+      "MAYBE": {
+        "TRUE": 107,
+        "FALSE": 34
+      }
+    },
+    "by_kind": {
+      "function": {
+        "TRUE": 785
+      },
+      "relation": {
+        "TRUE": 37,
+        "FALSE": 34
+      }
+    },
+    "dispositions": {
+      "reuse-unchanged": 784,
+      "preservation-impact-check": 70,
+      "source-contract-reanalysis": 2
+    },
+    "changed_source_judgments": [],
+    "unresolved": []
+  },
+  "confluence": {
+    "definitions": 398,
+    "counts": {
+      "TRUE": 397,
+      "FALSE": 1
+    },
+    "by_tool": {
+      "YES": {
+        "TRUE": 309
+      },
+      "MAYBE": {
+        "TRUE": 88,
+        "FALSE": 1
+      }
+    },
+    "by_kind": {
+      "function": {
+        "TRUE": 390,
+        "FALSE": 1
+      },
+      "relation": {
+        "TRUE": 7
+      }
+    },
+    "dispositions": {
+      "reuse-unchanged": 379,
+      "preservation-impact-check": 17,
+      "unresolved-source-reanalysis": 1,
+      "source-contract-reanalysis": 1
+    },
+    "changed_source_judgments": [
+      {
+        "definition": "$fresh_typeIds",
+        "old": "UNKNOWN",
+        "new": "TRUE",
+        "evidence": "fresh-typeids/evidence.md"
+      },
+      {
+        "definition": "$select_action",
+        "old": "UNKNOWN",
+        "new": "TRUE",
+        "evidence": "select-action/evidence.md"
+      }
+    ],
+    "unresolved": []
+  }
+}

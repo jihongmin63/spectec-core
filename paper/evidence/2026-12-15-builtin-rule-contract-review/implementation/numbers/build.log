@@ -1,0 +1,5 @@
+[WARNING] Running as root is not recommended
+File "spectec/lib/lang/il/opaque.ml", line 19, characters 17-22:
+19 | let make_typdef ?reify ~name ~compare ~hash =
+                      ^^^^^
+Warning 16 [unerasable-optional-argument]: this optional argument cannot be erased.

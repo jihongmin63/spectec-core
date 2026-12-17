@@ -1,0 +1,53 @@
+{
+  "state": "approved",
+  "reviewed_at": "2026-12-15T06:55:40.959151+00:00",
+  "reviewer": "root",
+  "scope_changed": false,
+  "definitions": 868,
+  "affected_definitions": 72,
+  "unaffected_definitions": 796,
+  "termination_jobs": 432,
+  "crc_jobs": 40,
+  "groups": 766,
+  "added_alias_dependents": [
+    "ConstDecl_eval",
+    "Copy_in_default",
+    "Lvalue_read",
+    "Var_init",
+    "EBPF_init_globals",
+    "$enter_e",
+    "$exit_e",
+    "$find_parserState_e",
+    "$find_typeDef_e",
+    "$find_type_e",
+    "$add_var_e",
+    "$add_vars_e",
+    "$find_var_e",
+    "$update_var_e",
+    "$find_callableDef_overloaded_e",
+    "$find_constructorDef_e",
+    "$subst_type_e",
+    "$eBPF_setup_packet_in_argument",
+    "$eBPF_setup_filter_callee",
+    "$eBPF_setup_main_callee",
+    "$eBPF_setup_parse_callee"
+  ],
+  "added_opaque_subtype_dependents": [
+    "$find_objectState_e",
+    "$update_objectState_e"
+  ],
+  "added_opaque_equality_dependents": [
+    "$update_object_qualified_e",
+    "$find_object_unqualified_e"
+  ],
+  "group_splits": {},
+  "group_merges": {},
+  "evidence": {
+    "sweeps/builtin-rules-20261215/postpatch/feeds.json": "ce4f78c00e342253f0c9fa6e7f3e68dfbbee367d5cc31654e17334cabc575e24",
+    "sweeps/builtin-rules-20261215/postpatch/groups.json": "fd9c97b45e6fa09b20cc78ed5199a459706cc7e440fc642be5cb526c9ada2190",
+    "sweeps/builtin-rules-20261215/postpatch/impact-summary.json": "9107600d3d4ce6919cf58864e73ca3475b0196caa5ffee319fdcad4cca5adf2f",
+    "sweeps/builtin-rules-20261215/postpatch/affected-definitions.tsv": "69b23986859d6c601ea3567c140e05b38a9450963860b854b4689ad39b5b1615",
+    "paper/evidence/2026-12-15-builtin-rule-contract-review/integration/verification.json": "ba2d6e4d290341af757dca3b712c4e8f96900942b67d738dbb1aa2506d8d10fc",
+    "paper/evidence/2026-12-15-builtin-rule-contract-review/implementation/review-measurement-integration.md": "951d963bc4adbb9470a01c6ea580c58f6c6fa19fbadacbf26793b4a80837bb64"
+  }
+}

@@ -1,0 +1,24 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs []
+}
+INPUT	1	[
+  None : a None ( [] ),
+  Some(1) : b None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	false
+RESULT	EVALUATION_ERROR
+error: function was not matched
+  --> /root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec:81:35
+   |
+81 |   -- if tableActionReferenceIR = $select_action($audit_tbl(eps),
+   |                                   ^^^^^^^^^^^^^^
+   |
+   | source: sl-interp
+INPUT_CHECKS	1

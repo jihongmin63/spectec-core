@@ -1,0 +1,542 @@
+[
+  {
+    "case": "zero",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_zero",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "default",
+    "passed": true,
+    "log": "zero-IL.log"
+  },
+  {
+    "case": "zero",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_zero",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "default",
+    "passed": true,
+    "log": "zero-SL.log"
+  },
+  {
+    "case": "singleton_no_priority",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_singleton_no_priority",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "single",
+    "passed": true,
+    "log": "singleton_no_priority-IL.log"
+  },
+  {
+    "case": "singleton_no_priority",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_singleton_no_priority",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "single",
+    "passed": true,
+    "log": "singleton_no_priority-SL.log"
+  },
+  {
+    "case": "default_equal_ties",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_default_equal_ties",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "default_equal_ties-IL.log"
+  },
+  {
+    "case": "default_equal_ties",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_default_equal_ties",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "default_equal_ties-SL.log"
+  },
+  {
+    "case": "explicit_true_equal_ties",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_explicit_true_equal_ties",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "explicit_true_equal_ties-IL.log"
+  },
+  {
+    "case": "explicit_true_equal_ties",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_explicit_true_equal_ties",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "explicit_true_equal_ties-SL.log"
+  },
+  {
+    "case": "explicit_false_equal_ties",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_explicit_false_equal_ties",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "a",
+    "passed": true,
+    "log": "explicit_false_equal_ties-IL.log"
+  },
+  {
+    "case": "explicit_false_equal_ties",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_explicit_false_equal_ties",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "a",
+    "passed": true,
+    "log": "explicit_false_equal_ties-SL.log"
+  },
+  {
+    "case": "max_unsorted_ties",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_max_unsorted_ties",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "max_last",
+    "passed": true,
+    "log": "max_unsorted_ties-IL.log"
+  },
+  {
+    "case": "max_unsorted_ties",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_max_unsorted_ties",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "max_last",
+    "passed": true,
+    "log": "max_unsorted_ties-SL.log"
+  },
+  {
+    "case": "min_unsorted_ties",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_min_unsorted_ties",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "min_first",
+    "passed": true,
+    "log": "min_unsorted_ties-IL.log"
+  },
+  {
+    "case": "min_unsorted_ties",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_min_unsorted_ties",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "min_first",
+    "passed": true,
+    "log": "min_unsorted_ties-SL.log"
+  },
+  {
+    "case": "large_nat",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_large_nat",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "huge",
+    "passed": true,
+    "log": "large_nat-IL.log"
+  },
+  {
+    "case": "large_nat",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_large_nat",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "huge",
+    "passed": true,
+    "log": "large_nat-SL.log"
+  },
+  {
+    "case": "irrelevant_duplicates",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_irrelevant_duplicates",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "irrelevant_duplicates-IL.log"
+  },
+  {
+    "case": "irrelevant_duplicates",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_irrelevant_duplicates",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "b",
+    "passed": true,
+    "log": "irrelevant_duplicates-SL.log"
+  },
+  {
+    "case": "duplicate_true",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_duplicate_true",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "duplicate_true-IL.log"
+  },
+  {
+    "case": "duplicate_true",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_duplicate_true",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "duplicate_true-SL.log"
+  },
+  {
+    "case": "duplicate_conflicting",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_duplicate_conflicting",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "duplicate_conflicting-IL.log"
+  },
+  {
+    "case": "duplicate_conflicting",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_duplicate_conflicting",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "duplicate_conflicting-SL.log"
+  },
+  {
+    "case": "malformed_lw",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_malformed_lw",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "malformed_lw-IL.log"
+  },
+  {
+    "case": "malformed_lw",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_malformed_lw",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "malformed_lw-SL.log"
+  },
+  {
+    "case": "multiple_missing_priority",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_multiple_missing_priority",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "multiple_missing_priority-IL.log"
+  },
+  {
+    "case": "multiple_missing_priority",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_multiple_missing_priority",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "EVALUATION_ERROR",
+    "expected_action": null,
+    "passed": true,
+    "log": "multiple_missing_priority-SL.log"
+  },
+  {
+    "case": "zero_ignores_bad_lw",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_zero_ignores_bad_lw",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "default",
+    "passed": true,
+    "log": "zero_ignores_bad_lw-IL.log"
+  },
+  {
+    "case": "zero_ignores_bad_lw",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_zero_ignores_bad_lw",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "default",
+    "passed": true,
+    "log": "zero_ignores_bad_lw-SL.log"
+  },
+  {
+    "case": "singleton_ignores_bad_lw",
+    "mode": "IL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_singleton_ignores_bad_lw",
+      "IL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "single",
+    "passed": true,
+    "log": "singleton_ignores_bad_lw-IL.log"
+  },
+  {
+    "case": "singleton_ignores_bad_lw",
+    "mode": "SL",
+    "command": [
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/run.exe",
+      "/root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec",
+      "/root/spectec-core/paper/evidence/2026-12-17-section45-incremental/select-action/runtime/checks.spectec",
+      "Audit_singleton_ignores_bad_lw",
+      "SL",
+      "all",
+      "true"
+    ],
+    "process_status": 0,
+    "expected": "RETURNED",
+    "expected_action": "single",
+    "passed": true,
+    "log": "singleton_ignores_bad_lw-SL.log"
+  }
+]

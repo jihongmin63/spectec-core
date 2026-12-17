@@ -1,0 +1,40 @@
+CONFIG	mode=IL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs [
+    None custom_const largest_priority_wins = true ;,
+    None custom_const largest_priority_wins = false ;
+  ]
+}
+INPUT	1	[
+  Some(1) : a None ( [] ),
+  Some(1) : b None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	false
+CLAUSE_ENTER	1
+CLAUSE_EXIT	1	false
+CLAUSE_ENTER	2
+RESULT	EVALUATION_ERROR
+error: invocation of function $largest_priority_wins(TBL) failed
+  --> /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:243:10
+    |
+243 |   -- if $largest_priority_wins(TBL)
+    |          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    | source: il-interp
+    |
+    | trace:
+    | /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:243:10-243:32:
+    | application of clause largest_priority_wins(TBL) failed
+    | └── /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:215:9-215:51:
+    |     condition tableCustomPropertyIR''*{tableCustomPropertyIR'' <- tableCustomPropertyIR''*} matches [ _/1 ] was not met
+    | /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:243:10-243:32:
+    | application of clause largest_priority_wins(TBL) failed
+    | └── /root/spectec-core/sweeps/builtin-rules-20261215/postpatch/spec/8-dynamic/8.09.1-eval-control-table.spectec:221:9-224:61:
+    |     condition ([] = $filter_<tableCustomPropertyIR>(tableCustomPropertyIR*{tableCustomPropertyIR <- tableCustomPropertyIR*}, $is_largest_priority_wins(tableCustomPropertyIR)*{tableCustomPropertyIR <- tableCustomPropertyIR*})) was not met
+INPUT_CHECKS	1

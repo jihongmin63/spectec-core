@@ -1,0 +1,20 @@
+CONFIG	mode=SL	clauses=all	determinism=true
+INPUT_TYPECHECK	OK
+INPUT	0	{
+  keys key = { [] };
+  actions actions = { [] };
+  default_action None default_action = default None ( [] ) ;;
+  entries None entries = { [] };
+  customs []
+}
+INPUT	1	[
+  Some(3) : max_first None ( [] ),
+  Some(1) : low None ( [] ),
+  Some(3) : max_last None ( [] ),
+  Some(2) : middle None ( [] )
+]
+CLAUSE_ENTER	0
+CLAUSE_EXIT	0	true
+FUNCTION_RESULT	max_last None ( [] )
+RESULT	RETURNED	
+INPUT_CHECKS	1

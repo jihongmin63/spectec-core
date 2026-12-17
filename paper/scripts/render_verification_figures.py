@@ -20,6 +20,7 @@ from evaluation_results import reported_verdict, MEMORY_LIMIT_GIB, MEMORY_LIMIT_
 
 PAPER = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = PAPER / 'data/evaluation-2026-12-15/termination'
+PINNED_RESULTS_SHA256 = '62d99ab7ebdb5aa105cc26018c353663aa323380774463757cc8bfae35931e83'
 TOOLS = ('aprove', 'natt', 'nattpp', 'muterm', 'nti', 'mint')
 KINDS = ('function', 'relation')
 NONPROOFS = {'MAYBE', 'TIMEOUT', 'RESOURCE_LIMIT', 'MEMORY_LIMIT', 'ERROR',
@@ -70,6 +71,7 @@ STATE_LABELS = {
 
 def main(data):
     meta = json.loads((data / 'metadata.json').read_text())
+    pinned = meta['results_sha256'] == PINNED_RESULTS_SHA256
     for name, key in [('definitions.tsv', 'definitions_sha256'),
                       ('termination.tsv', 'results_sha256')]:
         assert hashlib.sha256((data / name).read_bytes()).hexdigest() == meta[key]
@@ -175,16 +177,18 @@ def main(data):
         # Figure 5 counts every definition for which a checker ended with a
         # verdict (YES or MAYBE) within the threshold, like the CRC curve.
         series = {t: sorted(float(observed[s, t]['seconds']) for s in symbols
-                            if verdicts[s][t] in ANSWERS) for t in TOOLS}
+                            if verdicts[s][t] in ANSWERS and
+                            observed[s, t]['seconds'] not in ('', 'None')) for t in TOOLS}
         union = []
         answered = []
         selected = []
         for d in population:
             s = d['symbol']
-            yes_runs = [observed[s, t] for t in proofs[s]]
+            yes_runs = [observed[s, t] for t in proofs[s]
+                        if observed[s, t]['seconds'] not in ('', 'None')]
             best = min(yes_runs, key=lambda r: (float(r['seconds']), r['tool'])) if yes_runs else None
             record = dict(symbol=s, kind=kind, ctrs_rules=int(d['ctrs_rules']),
-                          proved=bool(best), selected_tool=best['tool'] if best else '',
+                          proved=bool(proofs[s]), selected_tool=best['tool'] if best else '',
                           checker_seconds=best['seconds'] if best else '',
                           unproved_category=('' if best else 'MAYBE'
                                              if 'MAYBE' in verdicts[s].values() else 'Other'),
@@ -198,15 +202,22 @@ def main(data):
                 outcome, chosen, display_seconds = 'YES', best, best['seconds']
             else:
                 maybe_runs = [observed[s, t] for t in TOOLS
-                              if verdicts[s][t] == 'MAYBE']
+                              if verdicts[s][t] == 'MAYBE' and
+                              observed[s, t]['seconds'] not in ('', 'None')]
                 if maybe_runs:
                     chosen = min(maybe_runs, key=lambda r: (float(r['seconds']), r['tool']))
                     outcome, display_seconds = 'MAYBE', chosen['seconds']
                 elif 'TIMEOUT' in verdicts[s].values():
                     outcome, chosen, display_seconds = 'TIMEOUT', None, str(upper)
-                else:
-                    assert int(d['ctrs_rules']) == 0 and set(verdicts[s].values()) == {'DEGENERATE'}
+                elif int(d['ctrs_rules']) == 0 and set(verdicts[s].values()) == {'DEGENERATE'}:
                     outcome, chosen, display_seconds = 'DEGENERATE', None, ''
+                else:
+                    # An untimed NO, memory cancellation or harness failure has
+                    # no honest scatter coordinate. Keep its actual status.
+                    priority = ('NO', 'MEMORY_LIMIT', 'HARNESS_TIMEOUT', 'ERROR',
+                                'RESOURCE_LIMIT', 'MAYBE', 'YES', 'Unrecorded')
+                    outcome = next((v for v in priority if v in verdicts[s].values()), 'Other')
+                    chosen, display_seconds = None, ''
             outcome_rows.append(dict(symbol=s, kind=kind,
                                      ctrs_rules=int(d['ctrs_rules']),
                                      selected_outcome=outcome,
@@ -216,7 +227,8 @@ def main(data):
             if best:
                 union.append(float(best['seconds']))
             answer_times = [float(observed[s, t]['seconds']) for t in TOOLS
-                            if verdicts[s][t] in ANSWERS]
+                            if verdicts[s][t] in ANSWERS and
+                            observed[s, t]['seconds'] not in ('', 'None')]
             if answer_times:
                 answered.append(min(answer_times))
         union.sort()
@@ -230,9 +242,12 @@ def main(data):
         write_tsv(data / f'coverage-{kind}.tsv', ['seconds', *series], curve_rows)
 
         displayed = [r for r in outcome_rows if r['kind'] == kind]
-        point_groups = {state: [r for r in displayed if r['selected_outcome'] == state]
+        point_groups = {state: [r for r in displayed if r['selected_outcome'] == state and
+                               (state == 'DEGENERATE' or r['display_seconds'] != '')]
                         for state in ('YES', 'MAYBE', 'TIMEOUT', 'DEGENERATE')}
-        assert sum(map(len, point_groups.values())) == total
+        plotted_ids = {r['symbol'] for records in point_groups.values() for r in records}
+        omitted = [r for r in displayed if r['symbol'] not in plotted_ids]
+        assert sum(map(len, point_groups.values())) + len(omitted) == total
         for state, records in point_groups.items():
             points_tex.append(rf'\def\{kind}{state.lower()}count{{{len(records)}}}')
             if state == 'DEGENERATE':
@@ -242,10 +257,12 @@ def main(data):
                 x = math.log10(record['ctrs_rules'])
                 points_tex.append(f"  ({x:.12f},{record['display_seconds']})%")
             points_tex.append('}')
-        report['kinds'][kind] = dict(total=total, proved=len(union),
-                                   unproved=total-len(union), tool_counts=counts,
-                                   unproved_with_maybe=len(point_groups['MAYBE']),
-                                   unproved_without_maybe=len(point_groups['TIMEOUT']) + len(point_groups['DEGENERATE']),
+        proved_count = sum(bool(proofs[s]) for s in symbols)
+        maybe_unproved = sum(not proofs[s] and 'MAYBE' in verdicts[s].values() for s in symbols)
+        report['kinds'][kind] = dict(total=total, proved=proved_count,
+                                   unproved=total-proved_count, tool_counts=counts,
+                                   unproved_with_maybe=maybe_unproved,
+                                   unproved_without_maybe=total-proved_count-maybe_unproved,
                                    censored_timeouts=len(point_groups['TIMEOUT']),
                                    untimed_empty=len(point_groups['DEGENERATE']),
                                    at_seconds={b: bisect.bisect_right(union, b)
@@ -257,8 +274,12 @@ def main(data):
                                        for t in TOOLS},
                                    tool_proved_at_seconds={
                                        t: {b: sum(verdicts[s][t] == 'YES' and
+                                                  observed[s, t]['seconds'] not in ('', 'None') and
                                                   float(observed[s, t]['seconds']) <= b for s in symbols)
                                            for b in (60, upper)} for t in TOOLS})
+        if not pinned:
+            report['kinds'][kind]['omitted_scatter_by_outcome'] = dict(
+                collections.Counter(r['selected_outcome'] for r in omitted))
         final = 100 * bisect.bisect_right(series['union'], upper) / total
         coverage_tex.append(rf'\def\termination{kind}final{{{final:.9f}}}')
         coverage_tex.append(rf'\def\termination{kind}finallabel{{{final:.1f}\%}}')
@@ -272,12 +293,13 @@ def main(data):
     assert len(matrix_rows) == len(proof_rows) == len(outcome_rows) == len(definitions)
     assert sum(r['recorded_tools'] for r in proof_rows) == len(runs)
     # Exact controls for the frozen snapshot under the paper's evaluation scope.
-    assert [(report['kinds'][k]['total'], report['kinds'][k]['proved']) for k in KINDS] == [(795, 690), (73, 26)]
-    assert [(report['kinds'][k]['unproved_with_maybe'], report['kinds'][k]['unproved_without_maybe'])
-            for k in KINDS] == [(95, 10), (45, 2)]
-    assert [(report['kinds'][k]['censored_timeouts'], report['kinds'][k]['untimed_empty'])
-            for k in KINDS] == [(10, 0), (2, 0)]
-    assert len(runs) == 5208 and report['unrecorded'] == 0
+    if pinned:
+        assert [(report['kinds'][k]['total'], report['kinds'][k]['proved']) for k in KINDS] == [(795, 690), (73, 26)]
+        assert [(report['kinds'][k]['unproved_with_maybe'], report['kinds'][k]['unproved_without_maybe'])
+                for k in KINDS] == [(95, 10), (45, 2)]
+        assert [(report['kinds'][k]['censored_timeouts'], report['kinds'][k]['untimed_empty'])
+                for k in KINDS] == [(10, 0), (2, 0)]
+        assert len(runs) == 5208 and report['unrecorded'] == 0
     write_tsv(data / 'proof-matrix-order.tsv',
               ['kind', 'position', 'symbol', 'proving_tools', *TOOLS], matrix_rows)
     write_tsv(data / 'fastest-proofs.tsv', list(proof_rows[0]), proof_rows)
@@ -286,9 +308,17 @@ def main(data):
     write_text(data / 'proof-size-time-data.tex', '\n'.join(points_tex) + '\n')
     write_text(data / 'coverage-data.tex', '\n'.join(coverage_tex) + '\n')
     write_text(data / 'verification-figures.json', json.dumps(report, indent=2) + '\n')
-    print(f'Verified {len(runs)} records; 795 functions / 73 relations '
-          '(1 empty and 151 extern-dependent definitions excluded); '
-          '690 / 26 proved; 105 / 47 unproved; 0 unrecorded pairs; 0 conflicts.')
+    if pinned:
+        print(f'Verified {len(runs)} records; 795 functions / 73 relations '
+              '(1 empty and 151 extern-dependent definitions excluded); '
+              '690 / 26 proved; 105 / 47 unproved; 0 unrecorded pairs; 0 conflicts.')
+    else:
+        print(f"Verified {len(runs)} records; "
+              f"{report['kinds']['function']['total']} functions / "
+              f"{report['kinds']['relation']['total']} relations; "
+              f"{report['unrecorded']} unrecorded pairs; "
+              f"{sum(sum(k['omitted_scatter_by_outcome'].values()) for k in report['kinds'].values())} "
+              'untimed scatter points omitted.')
 
 
 if __name__ == '__main__':
